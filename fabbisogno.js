@@ -209,4 +209,4 @@ async function calcolaESalvaTarget(supabase, userId) {
   return salvaTarget(supabase, await preparaTarget(supabase, userId));
 }
 
-module.exports = { calcolaESalvaTarget, preparaTarget, salvaTarget, salvaAggiornamentoFabbisogno, calcolaBMR, MET, NEAT };
+module.exports = { calcolaESalvaTarget, preparaTarget, salvaTarget, salvaAggiornamentoFabbisogno, calcolaBMR, proteineTarget, MET, NEAT };

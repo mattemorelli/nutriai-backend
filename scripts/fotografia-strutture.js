@@ -13,9 +13,8 @@
 //
 // 36 profili = 3 fabbisogni (1600/2200/2800 kcal) x 3 diete (onnivoro/
 // vegetariano/pescetariano) x 2 tempi cena (20/40 min) x 2 semi.
-// Il fabbisogno e' iniettato direttamente in una riga energy_targets finta
-// (stesso principio di crea-utenti-test.js: protein_g_min = round(kcal*0.06)):
-// generaESalva legge SOLO kcal/protein_g_min da quella tabella (vedi
+// Il fabbisogno (kcal) e' iniettato direttamente in una riga energy_targets
+// finta: generaESalva legge SOLO kcal/protein_g_min da quella tabella (vedi
 // genera.js riga ~1510), non li calcola da peso/altezza - iniettarli a mano
 // e' il modo gia' esistente per controllare il fabbisogno senza un utente
 // vero. users/user_constraints sono finti (nessun vincolo/allergia); le
@@ -24,6 +23,17 @@
 // quindi tornano vuote senza errore (nessun piatto bloccato, nessuna
 // preferenza di cucina, nessun esito pregresso - esattamente "primo piano,
 // mai usato prima").
+//
+// VERSIONE 2 (29/10, dopo la correzione di Matteo): il protein_g_min della
+// v1 (round(kcal*0.06)) non e' quello dell'app - a 2800 kcal dava 168g,
+// il 24% delle calorie, che il commento sopra proteineTarget() in
+// fabbisogno.js chiama esplicitamente irraggiungibile (e' il motivo per cui
+// quella funzione e' stata riscritta il 9 ottobre). Qui si usa la VERA
+// proteineTarget() di fabbisogno.js (importata, non copiata - unica modifica
+// fuori da questo script: proteineTarget aggiunta a module.exports di
+// fabbisogno.js, un nome in piu' nell'export, zero cambi di logica/valori
+// per chi la chiama gia'), su tre persone rappresentative (peso/altezza/
+// allenamento di forza veri, non piu' una percentuale fissa delle kcal).
 require('dotenv').config({ quiet: true });
 const crypto = require('crypto');
 const fs = require('fs');
@@ -31,14 +41,34 @@ const path = require('path');
 const os = require('os');
 const { Client } = require('pg');
 const { createClient } = require('@supabase/supabase-js');
+const { proteineTarget } = require('../fabbisogno');
 
 const CARTELLA_OUTPUT = path.join(os.homedir(), 'Progetti', 'fotografie-generatore');
-const FILE_OUTPUT = path.join(CARTELLA_OUTPUT, 'fotografia-2026-10-29.json');
+const FILE_OUTPUT = path.join(CARTELLA_OUTPUT, 'fotografia-2026-10-29-v2.json');
 
 const KCAL_TARGETS = [1600, 2200, 2800];
 const DIETE = ['onnivoro', 'vegetariano', 'pescetariano'];
 const TEMPI_CENA = [20, 40];
 const SEMI = [2001, 2002];
+
+// Tre persone rappresentative (richieste da Matteo), una per fabbisogno -
+// minutiForza=0 per le prime due (nessun allenamento di forza), 120 per la
+// terza (>=90 min/sett. in proteineTarget() vale 1.6 g/kg invece di 1.2).
+const PERSONE_RAPPRESENTATIVE = {
+  1600: { peso: 60, altezzaCm: 165, minutiForza: 0 },  // donna
+  2200: { peso: 75, altezzaCm: 178, minutiForza: 0 },  // uomo
+  2800: { peso: 85, altezzaCm: 182, minutiForza: 120 }, // uomo, forza
+};
+
+// ---------- H.2: olio come budget GIORNALIERO, non per pasto ----------
+// progetto-modelli-pasto.md, H.2: "3-4 cucchiai al giorno in totale... circa
+// 27-37g/die, 9,2g per cucchiaio" - un solo numero, non scalato per
+// fabbisogno nel documento (gli esempi lavorati a 2800/3000 kcal restano
+// entrambi dentro questo stesso range, non lo ridefiniscono). Usato identico
+// per tutti e tre i fabbisogni di questa misura - dichiarato qui perche' il
+// resoconto deve riportare il numero usato.
+const OLIO_GIORNALIERO_MIN = 27;
+const OLIO_GIORNALIERO_MAX = 37;
 
 // ---------- B.1: tetto realistico per pasto, per gruppo di alimento ----------
 // (progetto-modelli-pasto.md, sezione B.1 - i numeri "base", non la crescita
@@ -80,10 +110,11 @@ const BANDA_B2 = {
 
 // ================= Classificatore gruppo-alimento =================
 // Priorita': categorie_alimenti dove affidabile (patate/pane/legumi/uova/
-// carne_rossa/carne_bianca/pesce/frutta_guscio), poi regex sul nome per i
-// gruppi senza categoria dedicata nel catalogo (pasta/riso, olio, verdura,
-// formaggio-dentro-latticini). Metodologia best-effort, dichiarata nel
-// resoconto: non e' un audit nutrizionale, e' una fotografia di struttura.
+// carne_rossa/carne_bianca/pesce), foods.categoria_impatto per frutta_secca
+// (l'alimento vero, non l'allergene inclusivo - vedi sotto), poi regex sul
+// nome per i gruppi senza categoria dedicata nel catalogo (pasta/riso, olio,
+// verdura, formaggio-dentro-latticini). Metodologia best-effort, dichiarata
+// nel resoconto: non e' un audit nutrizionale, e' una fotografia di struttura.
 const ESCLUDI_PASTA_RISO = new Set([
   'Pasta di curry rosso', 'Pasta di tamarindo', 'Pasta fillo',
   'Crema di riso, in polvere', 'Carta di riso', 'Farina di riso',
@@ -95,7 +126,7 @@ const RE_OLIO = /^olio\b/i;
 const RE_FORMAGGIO = /formaggio|asiago|brie|caciocavallo|camembert|\bfeta\b|fontina|gorgonzola|gouda|gruyere|monterey|mozzarella|parmigian|pecorino|provola|provolone|queso|ricotta|robiola|scamorza|stracchino|taleggio|cheddar|colby|crescenza|caprino|muenster|mascarpone/i;
 const RE_VERDURA = /\b(pomodor|zucchin|melanzan|peperon|carota|cipoll|scalogn|porr[oi]\b|fung(hi|o)|finocch|sedano|carciof|spinaci|lattuga|insalat|rucola|radicchio|scarola|indivia|valeriana|crescione|cavol|verza|kale|bok ?choy|broccol|asparagi|cetriol|ravanell|rap[ae]\b|barbabiet|zucca|topinambur|rabarbaro|crauti|daikon|okra|mais dolce|germogli|cicoria|gai ?lan|fagiolini|taccole)/i;
 
-function classificaGruppo(foodId, nomeIt, fat100g, categorie) {
+function classificaGruppo(foodId, nomeIt, fat100g, categorie, categoriaImpatto) {
   const cat = categorie.get(foodId) || new Set();
   if (cat.has('patate')) return 'patate';
   if (cat.has('pane')) return 'pane';
@@ -104,7 +135,13 @@ function classificaGruppo(foodId, nomeIt, fat100g, categorie) {
   if (cat.has('carne_rossa')) return 'carne_rossa';
   if (cat.has('carne_bianca')) return 'carne_bianca';
   if (cat.has('pesce')) return /in scatola|sgocciolat/i.test(nomeIt) ? 'pesce_conservato' : 'pesce_fresco';
-  if (cat.has('frutta_guscio')) return 'frutta_secca';
+  // frutta_secca: categoria_impatto, non categorie_alimenti 'frutta_guscio' -
+  // stessa distinzione di grammiFruttaSeccaDi in genera.js (regola 9,
+  // CLAUDE.md): 'frutta_guscio' e' l'allergene, volutamente inclusivo (tagga
+  // anche il latte di mandorla), 'frutta_secca' su categoria_impatto e'
+  // l'alimento vero. Con 'frutta_guscio' il tetto 30g/pasto di B.1 veniva
+  // applicato a 150-325g di latte di mandorla, risultato senza senso.
+  if (categoriaImpatto === 'frutta_secca') return 'frutta_secca';
   if (RE_OLIO.test(nomeIt)) return 'olio';
   if (!ESCLUDI_PASTA_RISO.has(nomeIt) && RE_PASTA_RISO.test(nomeIt)) return 'pasta_riso';
   if (cat.has('latticini') && RE_FORMAGGIO.test(nomeIt)) return { gruppo: 'formaggio', fat100g };
@@ -118,7 +155,7 @@ async function caricaCatalogo(db) {
     `select id, name, meal_slot, ruoli_coperti from dishes`
   );
   const { rows: ingredienti } = await db.query(
-    `select di.dish_id, di.food_id, di.grams, f.name_it, f.fat_100g
+    `select di.dish_id, di.food_id, di.grams, f.name_it, f.fat_100g, f.categoria_impatto
      from dish_ingredients di join foods f on f.id = di.food_id`
   );
   const { rows: catRighe } = await db.query(`select food_id, categoria from categorie_alimenti`);
@@ -133,7 +170,7 @@ async function caricaCatalogo(db) {
   const grammiBasePerDish = new Map();
   for (const r of ingredienti) {
     if (!ingredientiPerDish.has(r.dish_id)) ingredientiPerDish.set(r.dish_id, []);
-    const gruppoRaw = classificaGruppo(r.food_id, r.name_it, Number(r.fat_100g), categorieDi);
+    const gruppoRaw = classificaGruppo(r.food_id, r.name_it, Number(r.fat_100g), categorieDi, r.categoria_impatto);
     const gruppo = (gruppoRaw && typeof gruppoRaw === 'object') ? gruppoRaw.gruppo : gruppoRaw;
     const fat100g = (gruppoRaw && typeof gruppoRaw === 'object') ? gruppoRaw.fat100g : null;
     ingredientiPerDish.get(r.dish_id).push({
@@ -241,8 +278,10 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
   const spuntiniPerGiorno = [];
   let paneColazione = 0;
   const kcalGiornoVsTarget = [];
+  const olioGiornoPerGiorno = [];
 
   for (const [giorno, righeGiorno] of perGiorno) {
+    let olioPerGiorno = 0;
     const kcalGiorno = righeGiorno.reduce((s, r) => s + r.kcal, 0);
     kcalGiornoVsTarget.push({ giorno, kcal: kcalGiorno, target: kcalTarget, differenza: kcalGiorno - kcalTarget });
 
@@ -302,6 +341,13 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
       for (const i of ing) {
         if (!i.gruppo) continue;
         const grammiScalati = i.grams * f;
+        // Olio: solo accumulo giornaliero (punto 2) - il tetto per pasto di
+        // B.1 (15g) non entra piu' nelle violazioni elencate (punto 3, da
+        // escludere dalla classifica dei casi peggiori).
+        if (i.gruppo === 'olio') {
+          olioPerGiorno += grammiScalati;
+          continue;
+        }
         let tetto;
         if (i.gruppo === 'pasta_riso') tetto = tettoPastaRiso(strutturaMeal);
         else if (i.gruppo === 'formaggio') tetto = tettoFormaggio(i.fat100g);
@@ -312,10 +358,13 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
             giorno, meal: r.meal, slot: r.slot, piatto: meta ? meta.nome : r.dish_id,
             ingrediente: i.nome_it, gruppo: i.gruppo, grammi: Number(grammiScalati.toFixed(1)),
             tetto, eccesso: Number((grammiScalati - tetto).toFixed(1)),
+            percentualeOltre: Number((((grammiScalati - tetto) / tetto) * 100).toFixed(1)),
+            struttura: strutturaMeal || r.meal, fabbisogno: kcalTarget,
           });
         }
       }
     }
+    olioGiornoPerGiorno.push({ giorno, grammi: Number(olioPerGiorno.toFixed(1)) });
   }
 
   const deficitProteico = new Set(
@@ -326,6 +375,7 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
     strutture, violazioniB1, violazioniB2,
     spuntiniPerGiorno, spuntiniGiorni3, paneColazione,
     kcalGiornoVsTarget, giorniDeficitProteico: deficitProteico.size,
+    olioGiornoPerGiorno,
   };
 }
 
@@ -342,7 +392,8 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
 
   const risultati = [];
   for (const kcal of KCAL_TARGETS) {
-    const proteinMin = Math.round(kcal * 0.06);
+    const proteinMin = proteineTarget(PERSONE_RAPPRESENTATIVE[kcal]);
+    console.log(`Fabbisogno ${kcal}kcal -> protein_g_min = ${proteinMin}g (persona: ${JSON.stringify(PERSONE_RAPPRESENTATIVE[kcal])})`);
     for (const dieta of DIETE) {
       for (const minutiSera of TEMPI_CENA) {
         for (const seme of SEMI) {
@@ -385,6 +436,7 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
     const strutture = {};
     let totB1 = 0, totB2 = 0, spuntiniGiorni3 = 0, giorniTotali = 0, paneColazione = 0, deficitProteico = 0;
     const violazioniB1Tutte = [];
+    const olioGiorni = [];
     for (const r of lista) {
       const m = r.misura;
       for (const [k, v] of Object.entries(m.strutture)) strutture[k] = (strutture[k] || 0) + v;
@@ -395,12 +447,23 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
       paneColazione += m.paneColazione;
       deficitProteico += m.giorniDeficitProteico;
       violazioniB1Tutte.push(...m.violazioniB1);
+      olioGiorni.push(...m.olioGiornoPerGiorno.map((o) => o.grammi));
     }
     violazioniB1Tutte.sort((a, b) => b.eccesso - a.eccesso);
+    const olioSotto = olioGiorni.filter((g) => g < OLIO_GIORNALIERO_MIN).length;
+    const olioDentro = olioGiorni.filter((g) => g >= OLIO_GIORNALIERO_MIN && g <= OLIO_GIORNALIERO_MAX).length;
+    const olioSopra = olioGiorni.filter((g) => g > OLIO_GIORNALIERO_MAX).length;
+    const olioMedia = olioGiorni.length ? olioGiorni.reduce((s, g) => s + g, 0) / olioGiorni.length : null;
     return {
       strutture, violazioniB1Conteggio: totB1, violazioniB2Conteggio: totB2,
       spuntiniGiorni3, giorniTotali, paneColazione, deficitProteico,
       peggiori10: violazioniB1Tutte.slice(0, 10),
+      olioGiornaliero: {
+        budget: [OLIO_GIORNALIERO_MIN, OLIO_GIORNALIERO_MAX],
+        mediaGrammiGiorno: olioMedia != null ? Number(olioMedia.toFixed(1)) : null,
+        giorniSottoBudget: olioSotto, giorniDentroBudget: olioDentro, giorniSopraBudget: olioSopra,
+        giorniTotali: olioGiorni.length,
+      },
     };
   }
 
@@ -433,11 +496,21 @@ function misuraSettimana(righe, concessioni, kcalTarget, dishMeta, ingredientiPe
 
   console.log('\n=== STRUTTURE (totale) ===');
   console.log(totale.strutture);
-  console.log('\n=== Violazioni B.1 (porzioni), totale:', totale.violazioniB1Conteggio, '===');
+  console.log('\n=== Violazioni B.1 (porzioni, olio escluso), totale:', totale.violazioniB1Conteggio, '===');
   console.log('\n=== Violazioni B.2 (kcal/pasto), totale:', totale.violazioniB2Conteggio, '===');
   console.log('\n=== Giorni con 3 spuntini:', totale.spuntiniGiorni3, '/', totale.giorniTotali, '===');
   console.log('\n=== Pane a colazione (deve essere 0):', totale.paneColazione, '===');
-  console.log('\n=== Giorni con deficit proteico dichiarato:', totale.deficitProteico, '/', totale.giorniTotali, '===');
-  console.log('\n=== 10 casi peggiori (B.1) ===');
-  for (const v of totale.peggiori10) console.log(` ${v.piatto} | ${v.ingrediente} (${v.gruppo}): ${v.grammi}g, tetto ${v.tetto}g, +${v.eccesso}g [giorno ${v.giorno}, ${v.meal}]`);
+  console.log('\n=== Giorni con deficit proteico dichiarato (proteineTarget vera):', totale.deficitProteico, '/', totale.giorniTotali, '===');
+  console.log(`\n=== Olio giornaliero (budget H.2: ${OLIO_GIORNALIERO_MIN}-${OLIO_GIORNALIERO_MAX}g/die) ===`);
+  console.log(`  media ${totale.olioGiornaliero.mediaGrammiGiorno}g/giorno - sotto: ${totale.olioGiornaliero.giorniSottoBudget}, dentro: ${totale.olioGiornaliero.giorniDentroBudget}, sopra: ${totale.olioGiornaliero.giorniSopraBudget} (su ${totale.olioGiornaliero.giorniTotali})`);
+  console.log('\n=== 10 casi peggiori (B.1, olio escluso) ===');
+  for (const v of totale.peggiori10) {
+    console.log(` ${v.piatto} | ${v.ingrediente} (${v.gruppo}): ${v.grammi}g, tetto ${v.tetto}g, +${v.eccesso}g (+${v.percentualeOltre}%) [struttura ${v.struttura}, ${v.fabbisogno}kcal, giorno ${v.giorno} ${v.meal}]`);
+  }
+
+  console.log('\n=== Per fabbisogno: protein_g_min usato e olio giornaliero ===');
+  for (const kcal of KCAL_TARGETS) {
+    const p = perFabbisogno[kcal];
+    console.log(`  ${kcal}kcal: deficit proteico ${p.deficitProteico}/${p.giorniTotali} - olio medio ${p.olioGiornaliero.mediaGrammiGiorno}g/giorno (sotto ${p.olioGiornaliero.giorniSottoBudget}, dentro ${p.olioGiornaliero.giorniDentroBudget}, sopra ${p.olioGiornaliero.giorniSopraBudget})`);
+  }
 })().catch((e) => { console.error('ERRORE nello script:', e); process.exitCode = 1; });
