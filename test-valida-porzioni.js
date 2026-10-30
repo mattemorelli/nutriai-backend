@@ -93,6 +93,29 @@ test('pane a pranzo o cena: ammesso (la regola vieta solo la colazione)', () => 
   assert.equal(validaPorzioni(piano).valido, true);
 });
 
+test('Lavoro 4c: cereali da colazione, fiocchi d\'avena, fette biscottate e biscotti secchi sono ammessi a colazione', () => {
+  for (const gruppo of ['cereali_colazione', 'fette_biscottate', 'biscotti_secchi']) {
+    const piano = [riga(1, 'colazione', 'd1', [{ gruppo, grams: 30 }])];
+    assert.equal(validaPorzioni(piano).valido, true, gruppo);
+  }
+});
+
+test('Lavoro 4c: pasta/riso e patate sono vietati a colazione come il pane (nessuna base amidacea fuori dall\'elenco ammesso)', () => {
+  for (const [gruppo, grams] of [['pasta_riso', 90], ['patate', 200]]) {
+    const piano = [riga(1, 'colazione', 'd1', [{ gruppo, grams }])];
+    const r = validaPorzioni(piano);
+    assert.equal(r.valido, false, gruppo);
+    assert.equal(r.errori.length, 1, gruppo);
+    assert.equal(r.errori[0].tipo, 'base_secca_non_ammessa_a_colazione', gruppo);
+    assert.equal(r.errori[0].gruppo, gruppo);
+  }
+});
+
+test('Lavoro 4c: pasta/riso e patate restano ammessi a pranzo o cena (la regola vieta solo la colazione, come il pane)', () => {
+  const piano = [riga(1, 'pranzo', 'd1', [{ gruppo: 'patate', grams: 200 }, { gruppo: 'pasta_riso', grams: 90, contesto: 'piatto_unico' }])];
+  assert.equal(validaPorzioni(piano).valido, true);
+});
+
 test('le fasce B.2 dei pasti non sono controllate qui: nessun campo kcal in ingresso, nessun errore possibile su quello', () => {
   // Il validatore non riceve nemmeno le kcal per pasto: non puo' rifiutare
   // per quello, per costruzione dell'interfaccia (correzione 5).

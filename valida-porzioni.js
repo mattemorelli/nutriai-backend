@@ -7,7 +7,10 @@
 // resoconto approvato, elenco chiuso - non aggiungere altro qui senza
 // chiederlo): porzione di un ingrediente principale oltre il tetto o sotto
 // il minimo del suo gruppo; olio oltre 37g nel GIORNO; frutta secca oltre
-// 30g o in piu' di un'occasione nel giorno; pane a colazione. Le fasce B.2
+// 30g o in piu' di un'occasione nel giorno; una base secca non ammessa a
+// colazione (Lavoro 4c, 31/10 - pane, pasta_riso o patate; ammessi invece
+// cereali_colazione/fette_biscottate/biscotti_secchi, vedi
+// BASI_SECCHE_COLAZIONE_AMMESSE sotto). Le fasce B.2
 // dei pasti NON bloccano il salvataggio (restano un obiettivo della
 // generazione, concessione se non raggiunto); saltare o spostare un pasto
 // e' una scelta dell'utente e non si rifiuta mai per le kcal.
@@ -86,11 +89,27 @@ function validaOlioEFruttaSeccaGiorno(righeGiorno, giorno, errori) {
   }
 }
 
-function validaPaneAColazione(righeGiorno, giorno, errori) {
+// Lavoro 4c (31/10): basi secche ammesse a colazione - un elenco chiuso, non
+// "tutto tranne il pane". Cereali da colazione/fiocchi d'avena, fette
+// biscottate e biscotti secchi sono ammessi (colazione componibile); pane
+// resta vietato come prima (qualunque quantita', tipo errore invariato per
+// chi gia' lo controlla); pasta_riso e patate, non controllati finora a
+// colazione per nessun motivo esplicito, sono chiusi dallo stesso principio
+// - non sono basi da colazione, in nessuna fascia.
+const BASI_SECCHE_COLAZIONE_AMMESSE = new Set(['cereali_colazione', 'fette_biscottate', 'biscotti_secchi']);
+const BASI_SECCHE_COLAZIONE_VIETATE = ['pane', 'pasta_riso', 'patate'];
+
+function validaBaseSeccaColazione(righeGiorno, giorno, errori) {
   for (const riga of righeGiorno) {
     if (riga.meal !== 'colazione') continue;
-    const pane = (riga.ingredientiServiti || []).find((ing) => ing.gruppo === 'pane' && ing.grams > 1e-6);
-    if (pane) errori.push({ tipo: 'pane_a_colazione', day_of_week: giorno, dish_id: riga.dish_id, grams: pane.grams });
+    for (const ing of riga.ingredientiServiti || []) {
+      if (ing.grams <= 1e-6 || !BASI_SECCHE_COLAZIONE_VIETATE.includes(ing.gruppo)) continue;
+      if (ing.gruppo === 'pane') {
+        errori.push({ tipo: 'pane_a_colazione', day_of_week: giorno, dish_id: riga.dish_id, grams: ing.grams });
+      } else {
+        errori.push({ tipo: 'base_secca_non_ammessa_a_colazione', day_of_week: giorno, dish_id: riga.dish_id, gruppo: ing.gruppo, grams: ing.grams });
+      }
+    }
   }
 }
 
@@ -112,10 +131,10 @@ function validaPorzioni(righePiano) {
   }
   for (const [giorno, righeGiorno] of perGiorno) {
     validaOlioEFruttaSeccaGiorno(righeGiorno, giorno, errori);
-    validaPaneAColazione(righeGiorno, giorno, errori);
+    validaBaseSeccaColazione(righeGiorno, giorno, errori);
   }
 
   return { valido: errori.length === 0, errori };
 }
 
-module.exports = { validaPorzioni, OLIO_GIORNO_MAX, FRUTTA_SECCA_GIORNO_MAX };
+module.exports = { validaPorzioni, OLIO_GIORNO_MAX, FRUTTA_SECCA_GIORNO_MAX, BASI_SECCHE_COLAZIONE_AMMESSE };
