@@ -52,6 +52,24 @@ function test(nome, fn) { fn(); passati++; console.log('OK ' + nome); }
     assert.ok(patate.kcalFascia.kcalMax < patate.kcal, `kcalMax ${patate.kcalFascia.kcalMax} dovrebbe essere sotto kcalBase ${patate.kcal}`);
   });
 
+  test('kcalFascia porta anche i nutrienti reali (Lavoro 3, 31/10): fisso dai condimenti, per-100g sui principali', () => {
+    for (const p of piatti) {
+      assert.ok(p.kcalFascia.fisso, p.name);
+      for (const campo of ['kcal', 'protein', 'satFat', 'fibre', 'salt']) {
+        assert.ok(Number.isFinite(p.kcalFascia.fisso[campo]), `${p.name}: fisso.${campo}`);
+      }
+      for (const pr of p.kcalFascia.principali) {
+        for (const campo of ['kcal100g', 'protein100g', 'satFat100g', 'fibre100g', 'salt100g']) {
+          assert.ok(Number.isFinite(pr[campo]), `${p.name}: principale ${pr.gruppo}.${campo}`);
+        }
+      }
+    }
+    // Il lupino (legumi, principale) porta le sue proteine per 100g - non e'
+    // confuso con un condimento fisso.
+    const lup = lupini.kcalFascia.principali.find((x) => x.gruppo === 'legumi');
+    assert.ok(lup.protein100g > 0, 'i lupini devono avere proteine per 100g sul principale');
+  });
+
   test('un piatto senza principali (tutti gli ingredienti condimento/sotto minimo, o nessun gruppo) ha fascia fissa = kcalBase', () => {
     // Verificato sinteticamente: nessuna dipendenza dal catalogo per questo caso.
     const { classificaGruppo } = require('./gruppi-porzioni');

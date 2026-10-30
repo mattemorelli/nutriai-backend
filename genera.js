@@ -1031,7 +1031,7 @@ function arricchisciPiattiDaCache(piattiGrezzi, cache) {
       v.fibre   += (f.fibre_100g   || 0) * k;
       v.salt    += (f.salt_100g    || 0) * k;
       v.grams   += r.grams;
-      v.ingredienti.push({ food_id: r.food_id, nome: f.name || '', nome_it: f.name_it || null, kcal_100g: f.kcal_100g, fat_100g: f.fat_100g, grams: r.grams, stato: f.stato || null, protein_100g: f.protein_100g || 0, categoria_impatto: f.categoria_impatto || null });
+      v.ingredienti.push({ food_id: r.food_id, nome: f.name || '', nome_it: f.name_it || null, kcal_100g: f.kcal_100g, fat_100g: f.fat_100g, grams: r.grams, stato: f.stato || null, protein_100g: f.protein_100g || 0, sat_fat_100g: f.sat_fat_100g || 0, fibre_100g: f.fibre_100g || 0, salt_100g: f.salt_100g || 0, categoria_impatto: f.categoria_impatto || null });
     }
     valori[p.id] = v;
   }
@@ -1104,12 +1104,26 @@ function arricchisciPiattiDaCache(piattiGrezzi, cache) {
       && copreRuolo(piatto, 'base_amidacea') && copreRuolo(piatto, 'verdura');
     let kcalMin = kcalBase, kcalMax = kcalBase;
     const principali = [];
+    // Nutrienti dei condimenti/guarnizioni (sotto il minimo del gruppo, o
+    // senza gruppo, od olio/frutta secca che CRESCE=false esclude sempre):
+    // restano alla dose della ricetta in ogni punto della fascia (Lavoro 3,
+    // 31/10 - serve a porziona() per calcolare proteine/sale/saturi/fibra
+    // sulle quantita' reali, non sulla densita' media del piatto intero).
+    const fisso = { kcal: 0, protein: 0, satFat: 0, fibre: 0, salt: 0 };
     for (const ing of ingredienti) {
       const cat = categorieDi[ing.food_id] || new Set();
       const gruppoRaw = classificaGruppo(ing.nome_it, ing.fat_100g, cat, ing.categoria_impatto);
       const gruppo = risolviGruppo(gruppoRaw);
-      if (!gruppo || gruppo === 'olio' || gruppo === 'frutta_secca') continue;
-      if (!(ing.grams >= MINIMO[gruppo])) continue; // guarnizione, non principale
+      const k = ing.grams / 100;
+      const nonPrincipale = !gruppo || gruppo === 'olio' || gruppo === 'frutta_secca' || !(ing.grams >= MINIMO[gruppo]);
+      if (nonPrincipale) { // guarnizione/condimento, mai scalato
+        fisso.kcal    += (ing.kcal_100g    || 0) * k;
+        fisso.protein += (ing.protein_100g || 0) * k;
+        fisso.satFat  += (ing.sat_fat_100g || 0) * k;
+        fisso.fibre   += (ing.fibre_100g   || 0) * k;
+        fisso.salt    += (ing.salt_100g    || 0) * k;
+        continue;
+      }
       const tetto = gruppo === 'pasta_riso'
         ? (isPiattoUnico ? TETTO_PASTA_RISO.piatto_unico : TETTO_PASTA_RISO.primo_con_secondo)
         : TETTO[gruppo];
@@ -1118,13 +1132,17 @@ function arricchisciPiattiDaCache(piattiGrezzi, cache) {
       const scalaMax = tetto / ing.grams; // puo' essere <1 se la base supera gia' il tetto - vedi nota sotto
       kcalMin += kcalIngrediente * (scalaMin - 1);
       kcalMax += kcalIngrediente * (scalaMax - 1);
-      principali.push({ gruppo, grams: ing.grams, minimo: MINIMO[gruppo], tetto });
+      principali.push({
+        gruppo, grams: ing.grams, minimo: MINIMO[gruppo], tetto,
+        kcal100g: ing.kcal_100g || 0, protein100g: ing.protein_100g || 0,
+        satFat100g: ing.sat_fat_100g || 0, fibre100g: ing.fibre_100g || 0, salt100g: ing.salt_100g || 0,
+      });
     }
     // Se un principale supera gia' il tetto in ricetta base, kcalMax risulta
     // sotto kcalBase (scalaMax<1): e' il segnale esatto di "ricetta oltre il
     // tetto" (punto 3 del resoconto, non corretto qui), non un bug - un
     // piatto cosi' non ha una fascia che lo contenga com'e' servito oggi.
-    return { kcalMin: Math.max(0, kcalMin), kcalMax: Math.max(kcalMin, kcalMax), principali };
+    return { kcalMin: Math.max(0, kcalMin), kcalMax: Math.max(kcalMin, kcalMax), principali, fisso };
   }
 
   return piattiGrezzi
