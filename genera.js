@@ -11,6 +11,12 @@ console.log('[genera] v6-piano-proteico caricato');
 const { creaRecuperoProteico } = require('./recupero-proteico');
 const { bilanciaProteine } = require('./bilancia-proteine');
 const { ripetizioniSecondi, miglioraModelliPasto } = require('./modelli-pasto');
+// Fase 1 di "prima le porzioni, poi le calorie" (29-30/10/2026): SOLO il
+// calcolo della fascia [kcalMin,kcalMax] di ogni piatto, aggiunto come campo
+// in piu' su ogni piatto arricchito. Nessun chiamante esistente legge ancora
+// kcalFascia - adattaGiornata/limitiDi restano l'unico meccanismo che decide
+// davvero le porzioni, invariato in questa fase.
+const { classificaGruppo, risolviGruppo, MINIMO, TETTO, TETTO_PASTA_RISO } = require('./gruppi-porzioni');
 
 // Il generico è ammesso solo dentro la sua famiglia: un piatto
 // "mediterraneo generico" sta bene in una giornata italiana,
@@ -1083,6 +1089,44 @@ function arricchisciPiattiDaCache(piattiGrezzi, cache) {
       .reduce((s, i) => s + i.grams, 0);
   }
 
+  // Fase 1: fascia [kcalMin,kcalMax] del piatto (gruppi-porzioni.js, non
+  // ancora usata da nessun chiamante - vedi il commento sull'import in
+  // cima al file). Un ingrediente conta come "principale" di un gruppo
+  // SOLO se la ricetta base lo serve gia' almeno al minimo del gruppo
+  // (sotto quella soglia e' condimento/guarnizione, stessa regola di
+  // limitiDi() per la frutta secca - qui estesa a ogni gruppo): un piatto
+  // senza nessun ingrediente sopra il proprio minimo ha una fascia fissa
+  // (kcalMin=kcalMax=kcalBase), niente da scalare. Olio e frutta secca non
+  // contano mai come principali (CRESCE=false in gruppi-porzioni.js):
+  // restano alla dose della ricetta in entrambi gli estremi della fascia.
+  function fasciaKcalDi(piatto, ingredienti, kcalBase) {
+    const isPiattoUnico = copreRuolo(piatto, 'proteina_principale')
+      && copreRuolo(piatto, 'base_amidacea') && copreRuolo(piatto, 'verdura');
+    let kcalMin = kcalBase, kcalMax = kcalBase;
+    const principali = [];
+    for (const ing of ingredienti) {
+      const cat = categorieDi[ing.food_id] || new Set();
+      const gruppoRaw = classificaGruppo(ing.nome_it, ing.fat_100g, cat, ing.categoria_impatto);
+      const gruppo = risolviGruppo(gruppoRaw);
+      if (!gruppo || gruppo === 'olio' || gruppo === 'frutta_secca') continue;
+      if (!(ing.grams >= MINIMO[gruppo])) continue; // guarnizione, non principale
+      const tetto = gruppo === 'pasta_riso'
+        ? (isPiattoUnico ? TETTO_PASTA_RISO.piatto_unico : TETTO_PASTA_RISO.primo_con_secondo)
+        : TETTO[gruppo];
+      const kcalIngrediente = (ing.kcal_100g || 0) * ing.grams / 100;
+      const scalaMin = MINIMO[gruppo] / ing.grams;
+      const scalaMax = tetto / ing.grams; // puo' essere <1 se la base supera gia' il tetto - vedi nota sotto
+      kcalMin += kcalIngrediente * (scalaMin - 1);
+      kcalMax += kcalIngrediente * (scalaMax - 1);
+      principali.push({ gruppo, grams: ing.grams, minimo: MINIMO[gruppo], tetto });
+    }
+    // Se un principale supera gia' il tetto in ricetta base, kcalMax risulta
+    // sotto kcalBase (scalaMax<1): e' il segnale esatto di "ricetta oltre il
+    // tetto" (punto 3 del resoconto, non corretto qui), non un bug - un
+    // piatto cosi' non ha una fascia che lo contenga com'e' servito oggi.
+    return { kcalMin: Math.max(0, kcalMin), kcalMax: Math.max(kcalMin, kcalMax), principali };
+  }
+
   return piattiGrezzi
     .filter(p => valori[p.id])
     .map(p => ({
@@ -1093,6 +1137,7 @@ function arricchisciPiattiDaCache(piattiGrezzi, cache) {
       amidoReale: copreRuolo(p, 'base_amidacea'),
       tipoAmido: tipoAmidoDaIngredienti(valori[p.id].ingredienti),
       grammiFruttaSecca: grammiFruttaSeccaDi(valori[p.id].ingredienti),
+      kcalFascia: fasciaKcalDi(p, valori[p.id].ingredienti, valori[p.id].kcal),
       ...riassuntoNutrizionale(valori[p.id].ingredienti),
     }));
 }
