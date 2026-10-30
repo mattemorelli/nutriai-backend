@@ -45,6 +45,22 @@ const PORZIONE = {
   biscotti_secchi:    { grammi: 25,  fonte: 'nostra scelta (CREA non tratta i prodotti da forno dolci in porzioni; nessun alimento "biscotti secchi" nel catalogo oggi - vedi nota sotto)' },
   tofu_tempeh:        { grammi: 150, fonte: 'nostra scelta, ancorata alla porzione legumi (CREA/LARN non trattano i sostituti della carne)' },
   crostacei_molluschi:{ grammi: 150, fonte: 'nostra scelta, ancorata alla porzione pesce (CREA ha solo "Pesce" generico, non distingue crostacei/molluschi)' },
+
+  // ---------- Gruppo nuovo (Lavoro 2, revisione dei 101 sopra il tetto) ----------
+  // "Polenta cotta" era tagga'ta 'pane' in categorie_alimenti (errore di
+  // classificazione A dell'elenco): non e' pane, e' un contorno di farina
+  // di mais gia' cotta/diluita in acqua, densita' molto piu' bassa del pane
+  // (polenta_it: 70 kcal/100g, vs pane_integrale_it molto piu' denso) - il
+  // tetto 60g del pane la faceva risultare "sopra" a ogni uso reale.
+  // Fonte vera, non "nostra scelta" nel senso di una stima: SINU "Standard
+  // Quantitativi delle Porzioni" (2020), Tabella 3 - conversione crudo/cotto
+  // con metodo di cottura, riga "Farina di mais per polenta istantanea"
+  // (bollitura): fattore di conversione 4,85, porzione standard a crudo 80g
+  // (LARN) -> porzione standard cotta 388g. E' la stessa fonte/metodo che
+  // la tabella usa per pasta/riso (fattori 1,88-3,00 sulla stessa porzione
+  // crudo 80g) - qui il fattore e' solo molto piu' alto perche' la polenta
+  // assorbe molta piu' acqua.
+  polenta:            { grammi: 388, fonte: 'SINU "Standard Quantitativi delle Porzioni" (2020), Tabella 3 (bollitura, farina di mais per polenta istantanea, FC 4,85): porzione crudo 80g (LARN) -> cotto 388g' },
 };
 
 // Tetto: B.1 per i gruppi gia' approvati (pasta_riso ha due tetti distinti,
@@ -57,6 +73,7 @@ const TETTO = {
   olio: 15, frutta_secca: 30, // non scalati da porziona() - vedi CRESCE sotto
   frutta_fresca: 225, latte: 188, yogurt: 188, cereali_colazione: 45,
   fette_biscottate: 30, biscotti_secchi: 38, tofu_tempeh: 200, crostacei_molluschi: 180,
+  polenta: 582, // 1.5x la porzione (nostra scelta, stesso criterio degli altri gruppi nuovi)
 };
 // Pasta/riso: B.1 distingue 110g (piatto unico, l'unico elemento amidaceo+
 // proteico del pasto) da 100g (primo quando il pasto ha anche un secondo).
@@ -128,6 +145,13 @@ const RE_FETTE_BISCOTTATE = /fette biscottate|friselle/i;
 const ESCLUDI_BISCOTTI = new Set(['Biscotto al latticello']); // dolce US salato, non "biscotto secco" italiano
 const RE_BISCOTTI_SECCHI = /\bbiscott[oi]\b/i;
 const RE_TOFU_TEMPEH = /\btofu\b|\btempeh\b/i;
+// Solo la polenta gia' cotta (pronta da servire) va nel gruppo 'polenta':
+// "Farina di mais per polenta" (secca) e "Polenta" (cruda/da preparare)
+// restano in pasta_riso tramite RE_PASTA_RISO (che include 'polenta' per
+// loro) - la porzione CREA 80g a crudo e' gia' corretta cosi'. Elenco per
+// nome esatto, non una regex "polenta": deve intercettare PRIMA del tag
+// 'pane' di categorie_alimenti (vedi classificaGruppo).
+const POLENTA_COTTA_NOMINATIVO = new Set(['Polenta cotta']);
 
 // categorieAlimenti: Set delle categorie dell'alimento (da categorie_alimenti).
 // categoriaImpatto: foods.categoria_impatto (puo' essere null).
@@ -137,6 +161,7 @@ const RE_TOFU_TEMPEH = /\btofu\b|\btempeh\b/i;
 // mai scalato: stessa sorte di olio/erbe/spezie/aceto/miele/zucchero/farine).
 function classificaGruppo(nomeIt, fat100g, categorieAlimenti, categoriaImpatto) {
   const cat = categorieAlimenti || new Set();
+  if (POLENTA_COTTA_NOMINATIVO.has(nomeIt)) return 'polenta';
   if (cat.has('patate')) return 'patate';
   if (cat.has('pane')) return 'pane';
   if (cat.has('legumi')) return 'legumi';

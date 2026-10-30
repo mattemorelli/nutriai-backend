@@ -28,7 +28,7 @@ test('tetti B.1 dei gruppi esistenti sono quelli approvati', () => {
 });
 
 test('i gruppi nuovi hanno un tetto 1.5x la porzione (nostra scelta)', () => {
-  for (const g of ['frutta_fresca', 'latte', 'yogurt', 'cereali_colazione', 'fette_biscottate', 'biscotti_secchi']) {
+  for (const g of ['frutta_fresca', 'latte', 'yogurt', 'cereali_colazione', 'fette_biscottate', 'biscotti_secchi', 'polenta']) {
     assert.ok(Math.abs(TETTO[g] - Math.round(PORZIONE[g].grammi * 1.5)) <= 1, g);
   }
 });
@@ -107,6 +107,18 @@ test('latte e yogurt di soia (Lavoro 1d, 31/10): associati per nome esplicito - 
   assert.equal(classificaGruppo('Latte di soia zuccherato', null, new Set(['soia']), null), null);
   // altre alternative vegetali (mandorla, cocco) restano fuori apposta
   assert.equal(classificaGruppo('Latte di mandorla', null, new Set(['frutta_guscio']), null), null);
+});
+
+test('polenta cotta (Lavoro 2, caso A: errore di classificazione - era "pane")', () => {
+  // "Polenta cotta" e' tagga'ta 'pane' nel catalogo, ma deve finire nel suo
+  // gruppo dedicato (nome esatto), non in pane - il tag non deve vincere.
+  assert.equal(classificaGruppo('Polenta cotta', null, new Set(['glutine', 'pane']), null), 'polenta');
+  // "Polenta" (cruda, da preparare) resta pasta_riso, via RE_PASTA_RISO.
+  assert.equal(classificaGruppo('Polenta', null, new Set(), null), 'pasta_riso');
+  // "Farina di mais per polenta" (farina secca) e' gia' esclusa da
+  // pasta_riso in ESCLUDI_PASTA_RISO (come le altre farine) - resta senza
+  // gruppo, comportamento preesistente non toccato da questo lavoro.
+  assert.equal(classificaGruppo('Farina di mais per polenta', null, new Set(), null), null);
 });
 
 test('cereali da colazione e fette biscottate (nuovo in questa fase)', () => {
