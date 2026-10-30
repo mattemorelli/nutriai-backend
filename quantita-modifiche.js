@@ -1,4 +1,4 @@
-const {chiaveRicetta}=require('./ricette-salvate');
+const {chiaveRicetta,valoriIngredientiRiga}=require('./ricette-salvate');
 const { riferimentoFruttaSecca } = require('./quantita-frutta-secca');
 const { RIFERIMENTO_GRASSI } = require('./bilancia-grassi');
 
@@ -15,7 +15,11 @@ function preservaQuantitaGiornaliere(prima, dopo, perId, target, giorni) {
       const p=perId.get(chiaveRicetta(r)),grammi=Number(r.portion_g);
       if(!p || !(Number.isFinite(grammi)&&grammi>0&&Number.isFinite(p.grams)&&p.grams>0)
         || p.grassiCompleti===false || ['kcal','fat','grammiFruttaSecca'].some(k=>!Number.isFinite(p[k])||p[k]<0)) return null;
-      const f=grammi/p.grams;tot.kcal+=p.kcal*f;tot.grassi+=p.fat*f;tot.fruttaSecca+=p.grammiFruttaSecca*f;
+      if(r.ingredient_grams!=null){
+        const v=valoriIngredientiRiga(r,p);tot.kcal+=v.kcal;tot.grassi+=v.fat;tot.fruttaSecca+=v.grammiFruttaSecca;
+      }else{
+        const f=grammi/p.grams;tot.kcal+=p.kcal*f;tot.grassi+=p.fat*f;tot.fruttaSecca+=p.grammiFruttaSecca*f;
+      }
     }
     return tot.kcal>0 ? tot : null;
   }

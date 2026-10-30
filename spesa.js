@@ -1,4 +1,4 @@
-const {chiaveRicetta,caricaRicetteSalvate}=require('./ricette-salvate');
+const {chiaveRicetta,caricaRicetteSalvate,ingredientiPorzionati}=require('./ricette-salvate');
 const { lettera, puntiCarbonio, motiviConfronto, haImballaggioRiciclabile } = require('./voto');
 const { vociInStagione } = require('./stagionalita');
 const { leggiRighePiano } = require('./modifiche-piano');
@@ -257,21 +257,16 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
     ing.push(...ricetta.ingredienti.map(i=>({...i,ricetta_key:key})));
   }
 
-  // grammi totali della ricetta base, per scalare sulla porzione
-  const baseDi = {};
-  for (const r of ing || []) {
-    baseDi[r.ricetta_key] = (baseDi[r.ricetta_key] || 0) + Number(r.grams || 0);
-  }
+  const ingredientiDiRiga = r => ingredientiPorzionati(r,
+    ing.filter(i=>i.ricetta_key===chiaveRicetta(r)));
 
   // somma per alimento, dato un sottoinsieme di righe attive (tutta la
   // settimana, o solo il giorno gratis)
   function sommaPerAlimento(righeAttive) {
     const totali = {};
     for (const riga of righeAttive) {
-      const base = baseDi[chiaveRicetta(riga)] || 0;
-      const scala = (base > 0 ? Number(riga.portion_g || base) / base : 1) * numeroPersone;
-
-      for (const r of (ing || []).filter(x => x.ricetta_key === chiaveRicetta(riga))) {
+      for (const r of ingredientiDiRiga(riga)) {
+        if(r.grams===0)continue;
         const f = r.foods || {};
         if (!totali[r.food_id]) {
           totali[r.food_id] = {
@@ -287,7 +282,7 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
             giorni: new Set(),
           };
         }
-        totali[r.food_id].grammi += Number(r.grams || 0) * scala;
+        totali[r.food_id].grammi += r.grams * numeroPersone;
         if (nomiPiatto[chiaveRicetta(riga)]) totali[r.food_id].per.add(nomiPiatto[chiaveRicetta(riga)]);
         if (riga.day_of_week != null) totali[r.food_id].giorni.add(riga.day_of_week);
       }
@@ -439,12 +434,10 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
     const candidabili = righeBase.filter(r => !r.bloccato);
     let peggioreRiga = null, peggioreCo2 = 0;
     for (const r of candidabili) {
-      const base = baseDi[chiaveRicetta(r)] || 0;
-      const scala = (base > 0 ? Number(r.portion_g || base) / base : 1) * numeroPersone;
       let co2 = 0;
-      for (const ri of (ing || []).filter(x => x.ricetta_key === chiaveRicetta(r))) {
+      for (const ri of ingredientiDiRiga(r)) {
         const cat = ri.foods && ri.foods.categoria_impatto;
-        if (cat && impattoDi[cat]) co2 += impattoDi[cat].co2 * (Number(ri.grams || 0) * scala / 1000);
+        if (cat && impattoDi[cat]) co2 += impattoDi[cat].co2 * (ri.grams * numeroPersone / 1000);
       }
       if (co2 > peggioreCo2) { peggioreCo2 = co2; peggioreRiga = r; }
     }
@@ -539,16 +532,15 @@ async function ingredientiPiatto(supabase, dishId, portionG, riga=null) {
     .eq('dish_id', dishId);
   if (error) throw new Error(error.message);
 
-  const righe = ing || [];
-  const baseTotale = righe.reduce((s, r) => s + Number(r.grams || 0), 0);
-  const scala = baseTotale > 0 ? Number(portionG || baseTotale) / baseTotale : 1;
+  const righe = ingredientiPorzionati({...riga,portion_g:portionG},ing || []);
 
   return righe
+    .filter(r=>r.grams>0)
     .slice()
     .sort((a, b) => Number(b.grams || 0) - Number(a.grams || 0))
     .map((r) => {
       const f = r.foods || {};
-      const g = Math.round(Number(r.grams || 0) * scala);
+      const g = Math.round(r.grams);
       // A differenza della lista della spesa (quantitaLeggibile, "cosa
       // compri": confezioni, pezzi, mazzi), qui serve quanto di
       // quell'ingrediente finisce davvero in QUESTO piatto - il peso

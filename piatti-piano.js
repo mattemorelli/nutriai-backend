@@ -2,7 +2,7 @@ const {caricaRicetteSalvate,chiaveRicetta}=require('./ricette-salvate');
 const piattoDellaRiga=(perId,riga)=>perId.get(chiaveRicetta(riga));
 // Una sostituzione esplicita sceglie la ricetta attuale, anche quando il
 // nome del piatto e' rimasto uguale. Giorni, salti e Keep mantengono la copia.
-const conPiatto=(riga,dishId,patch={})=>({...riga,...patch,dish_id:dishId,recipe_snapshot_id:null});
+const conPiatto=(riga,dishId,patch={})=>({...riga,...patch,dish_id:dishId,recipe_snapshot_id:null,ingredient_grams:null});
 function creaCaricatorePiattiPiano({caricaPiattiPerId,arricchisciPiattiDaCache}) {
 return async function caricaPiattiPiano(supabase,righe,extraIds=[]) {
   const salvate=await caricaRicetteSalvate(supabase,righe);

@@ -1,4 +1,4 @@
-const {chiaveRicetta}=require('./ricette-salvate');
+const {chiaveRicetta,ingredientiPorzionati}=require('./ricette-salvate');
 const { riepilogoFruttaSecca } = require('./quantita-frutta-secca');
 const { riepilogoGrassi } = require('./bilancia-grassi');
 
@@ -18,13 +18,15 @@ function riepilogoIngredienti(righe, piattiPerId, kcalTarget) {
       || Math.abs(p.ingredienti.reduce((s,i)=>s+i.grams,0)-p.grams)>1e-6) {
       g.mancanti++; g.nutrientiCompleti=false; g.quantitaCompleta=false; continue;
     }
-    const fattore = porzione / p.grams;
+    const ingredienti = ingredientiPorzionati(r,p.ingredienti);
     if (!Number.isFinite(p.grammiFruttaSecca) || p.grammiFruttaSecca < 0) g.quantitaCompleta=false;
-    else g.fruttaSecca += p.grammiFruttaSecca * fattore;
-    for (const i of p.ingredienti) {
+    else g.fruttaSecca += r.ingredient_grams == null ? p.grammiFruttaSecca * porzione / p.grams
+      : ingredienti.filter(i=>i.categoria_impatto==='frutta_secca').reduce((s,i)=>s+i.grams,0);
+    for (const i of ingredienti) {
+      if(i.grams===0)continue;
       const key = JSON.stringify([i.food_id,i.stato || null]);
       if (!g.ingredienti.has(key)) g.ingredienti.set(key, { food_id:i.food_id, nome:i.nome_it || i.nome || i.food_id, stato:i.stato || null, grammi:0 });
-      const grammi = i.grams * fattore;
+      const grammi = i.grams;
       g.ingredienti.get(key).grammi += grammi;
       if (!Number.isFinite(i.kcal_100g) || i.kcal_100g < 0 || !Number.isFinite(i.fat_100g) || i.fat_100g < 0) g.nutrientiCompleti=false;
       else { g.kcal += i.kcal_100g*grammi/100; g.grassi += i.fat_100g*grammi/100; }

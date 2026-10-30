@@ -250,7 +250,7 @@ async function paginaTutto(costruisciQuery) {
   return righe;
 }
 
-const {chiaveRicetta,caricaRicetteSalvate,calcolaIngredienti} = require('./ricette-salvate');
+const {chiaveRicetta,caricaRicetteSalvate,calcolaIngredienti,valoriIngredientiRiga,improntaQuantita} = require('./ricette-salvate');
 
 async function calcolaPiatto(dishId) {
   const { data: ingredienti, error } = await supabase
@@ -388,7 +388,7 @@ app.get('/piano/:planId', richiedeAuth, async (req, res) => {
     const { data: righe, error: errItems } = await supabase
       .from('plan_items')
       .select(`
-        id, day_of_week, meal, slot, dish_id, recipe_snapshot_id, portion_g, avanzi, bloccato, stato,
+        id, day_of_week, meal, slot, dish_id, recipe_snapshot_id, ingredient_grams, portion_g, avanzi, bloccato, stato,
         kcal, protein_g, sat_fat_g, fibre_g, salt_g,
         dishes ( name, name_en, prep_min, steps, steps_en, health_score )
       `)
@@ -418,11 +418,12 @@ app.get('/piano/:planId', richiedeAuth, async (req, res) => {
     for (const r of righe) {
       const salvata=ricetteSalvate.get(chiaveRicetta(r));
       const d = salvata?.piatto || r.dishes || {};
-      const vals = await valoriPiatto(r);
+      const base = await valoriPiatto(r);
+      const vals = r.ingredient_grams == null ? base : valoriIngredientiRiga(r,base);
       // null (non 0) quando il piatto non ha ingredienti calcolabili - un
       // dish_ingredients vuoto per quel dish_id. 0.0 g finto per "dato
       // mancante" sarebbe indistinguibile da un valore vero basso.
-      const fattoreScala = vals.grams > 0 ? (Number(r.portion_g) || 0) / vals.grams : null;
+      const fattoreScala = vals.grams > 0 ? (r.ingredient_grams == null ? (Number(r.portion_g) || 0) / vals.grams : 1) : null;
 
       if (!perGiorno[r.day_of_week]) perGiorno[r.day_of_week] = [];
       perGiorno[r.day_of_week].push({
@@ -435,6 +436,8 @@ app.get('/piano/:planId', richiedeAuth, async (req, res) => {
         passaggi: d.steps || [],
         passaggi_en: d.steps_en || null,
         origine_ricetta: salvata ? 'salvata' : 'catalogo_attuale',
+        origine_quantita: r.ingredient_grams == null ? 'portion_g' : 'ingredient_grams',
+        versione_quantita: improntaQuantita(r),
         passaggi_strutturati: salvata?.passi || null,
         preparazione_anticipo: salvata?.info || null,
         prep_min: d.prep_min,
@@ -1252,7 +1255,7 @@ app.get('/piatto/:planItemId', richiedeAuth, async (req, res) => {
     const { planItemId } = req.params;
     const { data: item, error: errItem } = await supabase
       .from('plan_items')
-      .select('id, plan_id, dish_id, portion_g, recipe_snapshot_id')
+      .select('id, plan_id, dish_id, portion_g, recipe_snapshot_id, ingredient_grams')
       .eq('id', planItemId)
       .single();
     if (errItem || !item) return res.status(404).json({ errore: 'Piatto non trovato' });
