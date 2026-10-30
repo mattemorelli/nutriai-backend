@@ -28,9 +28,14 @@ test('tetti B.1 dei gruppi esistenti sono quelli approvati', () => {
 });
 
 test('i gruppi nuovi hanno un tetto 1.5x la porzione (nostra scelta)', () => {
-  for (const g of ['frutta_fresca', 'latte', 'yogurt', 'cereali_colazione', 'fette_biscottate', 'biscotti_secchi', 'polenta']) {
+  for (const g of ['frutta_fresca', 'yogurt', 'cereali_colazione', 'fette_biscottate', 'biscotti_secchi', 'polenta']) {
     assert.ok(Math.abs(TETTO[g] - Math.round(PORZIONE[g].grammi * 1.5)) <= 1, g);
   }
+});
+
+test('latte: tetto a mano 250g (una tazza grande, 31/10) - non segue il moltiplicatore 1.5x degli altri gruppi nuovi', () => {
+  assert.equal(TETTO.latte, 250);
+  assert.notEqual(TETTO.latte, Math.round(PORZIONE.latte.grammi * 1.5));
 });
 
 // ---------- olio e frutta secca non crescono mai ----------

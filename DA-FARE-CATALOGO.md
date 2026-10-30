@@ -1,7 +1,7 @@
 # Da fare sul catalogo — blocco futuro
 
-Tre voci, nessuna avviata. Ogni script è SOLA LETTURA (nessuno scrive da
-solo): produce l'elenco da correggere a mano, non la correzione.
+Quattro voci, nessuna avviata. Ogni script è SOLA LETTURA (nessuno scrive
+da solo): produce l'elenco da correggere a mano, non la correzione.
 
 ## 1. Voti fuori dalla scala della regola 2
 
@@ -64,3 +64,22 @@ sempre "X min"/"X-Y min", "Mentre"/"While" per le azioni in parallelo.
 Dopo la riscrittura di un blocco, farlo passare da
 `node valida-ricette-cook.js <blocco.json>` prima di considerarlo fatto -
 non limitarsi a contare i passaggi.
+
+## 4. Voto salute dei 14 piatti con lupini/soia (Lavoro 1, 31/10)
+
+**Quanti**: 14 piatti (13 con lupini, 1 con soia gialla cotta al posto
+della soia secca - "Farro con soia e verdure") i cui ingredienti sono
+cambiati (nuovo alimento `lupini_pronti_it`, sostituzione `soia_it` ->
+`soia_gialla_cotta_it`), senza che il voto salute sia stato toccato.
+
+**Perché non è stato fatto subito**: `votoCalcolato` (voto-piatti.js, il
+cross-check automatico) satura a 10 sia prima che dopo per tutti e 14 -
+non distingue i due stati, quindi non dà un segnale utile per decidere se
+il voto a mano deve cambiare. I voti reali di questi piatti (7.9-9.5,
+calibrati a mano) non derivano comunque da quella formula.
+
+**Regola**: quando arriva la prossima calibrazione a mano (stessa
+procedura della voce 1 sopra), ricontrollare questi 14 piatti insieme agli
+altri - i nuovi valori nutrizionali di lupini/soia (più fibra e meno
+saturi/sale della versione precedente) potrebbero spostarli di fascia
+anche se `votoCalcolato` non lo segnala.

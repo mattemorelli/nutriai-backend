@@ -71,7 +71,12 @@ const TETTO = {
   pesce_fresco: 180, pesce_conservato: 80, uova: 100, legumi: 200,
   formaggio_leggero: 100, formaggio_grasso: 50,
   olio: 15, frutta_secca: 30, // non scalati da porziona() - vedi CRESCE sotto
-  frutta_fresca: 225, latte: 188, yogurt: 188, cereali_colazione: 45,
+  frutta_fresca: 225,
+  // Latte: 250g (una tazza grande - "nostra scelta", Matteo 31/10), non piu'
+  // il moltiplicatore 1.5x standard dei gruppi nuovi (sarebbe 188g): qui e'
+  // una scelta a mano dichiarata, non derivata dalla porzione.
+  latte: 250,
+  yogurt: 188, cereali_colazione: 45,
   fette_biscottate: 30, biscotti_secchi: 38, tofu_tempeh: 200, crostacei_molluschi: 180,
   polenta: 582, // 1.5x la porzione (nostra scelta, stesso criterio degli altri gruppi nuovi)
 };
