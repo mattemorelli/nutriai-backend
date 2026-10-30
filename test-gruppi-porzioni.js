@@ -97,8 +97,16 @@ test('latte e yogurt (nuovo in questa fase), con le esclusioni dei derivati conc
   assert.equal(classificaGruppo('Latte parzialmente scremato', null, new Set(['latticini', 'lattosio']), null), 'latte');
   assert.equal(classificaGruppo('Yogurt greco', null, new Set(['latticini', 'lattosio']), null), 'yogurt');
   assert.equal(classificaGruppo('Latte condensato zuccherato', null, new Set(['latticini', 'lattosio']), null), null);
-  // il latte di soia non e' 'latticini' nel catalogo: resta senza gruppo (dichiarato nel resoconto)
-  assert.equal(classificaGruppo('Latte di soia non zuccherato', null, new Set(['soia']), null), null);
+});
+
+test('latte e yogurt di soia (Lavoro 1d, 31/10): associati per nome esplicito - servono alla colazione vegana', () => {
+  assert.equal(classificaGruppo('Latte di soia non zuccherato', null, new Set(['soia']), null), 'latte');
+  assert.equal(classificaGruppo('Yogurt di soia', null, new Set(['soia']), null), 'yogurt');
+  // "Latte di soia zuccherato" non e' nell'elenco esplicito (non richiesto):
+  // resta senza gruppo, a differenza della versione non zuccherata.
+  assert.equal(classificaGruppo('Latte di soia zuccherato', null, new Set(['soia']), null), null);
+  // altre alternative vegetali (mandorla, cocco) restano fuori apposta
+  assert.equal(classificaGruppo('Latte di mandorla', null, new Set(['frutta_guscio']), null), null);
 });
 
 test('cereali da colazione e fette biscottate (nuovo in questa fase)', () => {

@@ -115,6 +115,13 @@ const RE_FRUTTA_FRESCA = /\b(mela\b|mele\b|pera\b|pere\b|banana|arancia|arance|c
 const ESCLUDI_LATTE = new Set(['Latte condensato zuccherato', 'Latte evaporato']);
 const RE_LATTE = /\blatte\b/i;
 const RE_YOGURT = /yogurt/i;
+// Le alternative vegetali non sono taggate 'latticini' nel catalogo (giusto:
+// non lo sono) - senza queste due eccezioni esplicite la colazione
+// componibile non avrebbe un latte/yogurt per la dieta vegana. Elenco
+// chiuso per nome esatto, non una regex: "Latte di mandorla"/"Latte di
+// cocco" restano fuori apposta, non richiesti per questo lavoro.
+const INCLUDI_LATTE_NOMINATIVO = new Set(['Latte di soia non zuccherato']);
+const INCLUDI_YOGURT_NOMINATIVO = new Set(['Yogurt di soia']);
 
 const RE_CEREALI_COLAZIONE = /cornflakes|fiocchi di (avena|mais)/i;
 const RE_FETTE_BISCOTTATE = /fette biscottate|friselle/i;
@@ -143,6 +150,8 @@ function classificaGruppo(nomeIt, fat100g, categorieAlimenti, categoriaImpatto) 
   if (!ESCLUDI_PASTA_RISO.has(nomeIt) && RE_PASTA_RISO.test(nomeIt)) return 'pasta_riso';
   if (RE_TOFU_TEMPEH.test(nomeIt)) return 'tofu_tempeh';
   if (cat.has('latticini') && RE_FORMAGGIO.test(nomeIt)) return { gruppo: 'formaggio', fat100g };
+  if (INCLUDI_LATTE_NOMINATIVO.has(nomeIt)) return 'latte';
+  if (INCLUDI_YOGURT_NOMINATIVO.has(nomeIt)) return 'yogurt';
   if (cat.has('latticini') && !ESCLUDI_LATTE.has(nomeIt) && RE_LATTE.test(nomeIt)) return 'latte';
   if (cat.has('latticini') && RE_YOGURT.test(nomeIt)) return 'yogurt';
   if (RE_CEREALI_COLAZIONE.test(nomeIt)) return 'cereali_colazione';
