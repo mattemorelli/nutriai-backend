@@ -134,6 +134,12 @@ test('verdura per nome, come nella fotografia precedente', () => {
   assert.equal(classificaGruppo('Fagiolini', null, new Set(), null), 'verdura');
 });
 
+test('melanzane sono verdura, non frutta ("mela" senza confine di parola le intercettava)', () => {
+  assert.equal(classificaGruppo('Melanzane', null, new Set(), null), 'verdura');
+  assert.equal(classificaGruppo('Mela', null, new Set(), null), 'frutta_fresca');
+  assert.equal(classificaGruppo('Mela Fuji', null, new Set(), null), 'frutta_fresca');
+});
+
 test('alimenti senza gruppo restano null (erbe, spezie, aceto, farine, pangrattato, zucchero, miele)', () => {
   for (const nome of ['Aglio', 'Basilico fresco', 'Pepe nero', 'Sale', 'Aceto di vino', 'Farina 00', 'Pangrattato', 'Zucchero', 'Miele', 'Vino bianco', 'Cacao in polvere']) {
     assert.equal(classificaGruppo(nome, null, new Set(), null), null, nome);

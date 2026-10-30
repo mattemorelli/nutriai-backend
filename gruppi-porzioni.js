@@ -104,7 +104,13 @@ const RE_FORMAGGIO = /formaggio|asiago|brie|caciocavallo|camembert|\bfeta\b|font
 const RE_VERDURA = /\b(pomodor|zucchin|melanzan|peperon|carota|cipoll|scalogn|porr[oi]\b|fung(hi|o)|finocch|sedano|carciof|spinaci|lattuga|insalat|rucola|radicchio|scarola|indivia|valeriana|crescione|cavol|verza|kale|bok ?choy|broccol|asparagi|cetriol|ravanell|rap[ae]\b|barbabiet|zucca|topinambur|rabarbaro|crauti|daikon|okra|mais dolce|germogli|cicoria|gai ?lan|fagiolini|taccole)/i;
 
 const ESCLUDI_FRUTTA_FRESCA = new Set(['Albicocche secche', 'Fichi secchi', 'Prugne secche', 'Mirtilli rossi secchi', 'Uvetta', 'Datteri', 'Datteri Medjool']);
-const RE_FRUTTA_FRESCA = /\b(mela|mele\b|pera\b|pere\b|banana|arancia|arance|clementine|mandarino|kiwi|fragol|lampon|mirtill|\bmore\b|ciliegi|pesche\b|\bpesca\b|prugn|susin|\buva\b|melone|anguria|ananas|mango\b|papaya|guava|cachi|fich[io]|melagrana|melograno|pompelmo|frutti di bosco|albicocch)/i;
+// "mela" SENZA confine a destra intercettava "MELAnzane" (verdura, non
+// frutta) - trovato misurando i piatti che superano gia' il tetto in
+// ricetta base: 5 piatti di melanzane finivano giudicati come frutta
+// fresca. Tutti i termini qui hanno ora il confine di parola su entrambi i
+// lati dove la parola italiana e' breve abbastanza da rischiare un prefisso
+// involontario.
+const RE_FRUTTA_FRESCA = /\b(mela\b|mele\b|pera\b|pere\b|banana|arancia|arance|clementine|mandarino|kiwi|fragol|lampon|mirtill|more\b|ciliegi|pesche\b|pesca\b|prugn|susin|uva\b|melone|anguria|ananas|mango\b|papaya|guava|cachi|fich[io]|melagrana|melograno|pompelmo|frutti di bosco|albicocch)/i;
 
 const ESCLUDI_LATTE = new Set(['Latte condensato zuccherato', 'Latte evaporato']);
 const RE_LATTE = /\blatte\b/i;
