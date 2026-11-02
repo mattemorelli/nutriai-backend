@@ -1,0 +1,51 @@
+{
+  "verificata_il": "2026-11-02T22:07:18.327Z",
+  "backup_sha256": "09a15b1cb7e7860e220d3796523deabf6b6ebbfd4ca2f893055610f06ad261b0",
+  "righe_verificate": 2,
+  "campo_modificato": "dishes.ruoli_coperti (text[])",
+  "ingredienti_invariati": true,
+  "altri_campi_e_ruoli_invariati": true,
+  "altre_tabelle_catalogo_invariate": true,
+  "catalogo_versione_prima": [
+    {
+      "id": 1,
+      "versione": 39,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ],
+  "catalogo_versione_dopo": [
+    {
+      "id": 1,
+      "versione": 40,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ],
+  "righe": [
+    {
+      "id": "c3000001-0000-0000-0000-000000000006",
+      "name": "Taccole saltate",
+      "verificata": true,
+      "campi_modificati": [
+        "ruoli_coperti"
+      ],
+      "prima": [
+        "proteina_principale"
+      ],
+      "dopo": [],
+      "ruolo_primario_invariato": "proteina_principale"
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000013",
+      "name": "Germogli di soia saltati",
+      "verificata": true,
+      "campi_modificati": [
+        "ruoli_coperti"
+      ],
+      "prima": [
+        "proteina_principale"
+      ],
+      "dopo": [],
+      "ruolo_primario_invariato": "proteina_principale"
+    }
+  ]
+}

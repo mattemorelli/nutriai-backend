@@ -1,0 +1,209 @@
+{
+  "fonte": "decisione di progetto, 2 novembre 2026, PARTE 2D B",
+  "campo_modificato": "dishes.ruoli_coperti (text[])",
+  "prima": {
+    "hash": {
+      "foods": "e2d6cb66ef2cb9c29edca05d524a36bf",
+      "categorie": "60294c9ad74b855d9a3be8e80192f1a4",
+      "altre_dishes": "9e5d0d6bc68cd452e82f7bfdd3b07e55",
+      "alias_categoria": "8970db63faafac7fc89a7f479637434f",
+      "dish_ingredients": "183b8411a73da9cc7e2a4324131bc054",
+      "tag_nutrizionali": "2a5637fc46c84b8d0cdfc0a9c0809554",
+      "categorie_alimenti": "44dd749ee3e1fb6f34f84276205df7f7"
+    },
+    "campo": {
+      "udt": "_text",
+      "tipo": "ARRAY"
+    },
+    "dishes": [
+      {
+        "id": "c3000001-0000-0000-0000-000000000006",
+        "name": "Taccole saltate",
+        "paese": "mediterraneo_generico",
+        "steps": [
+          "Prepara a crudo o con cottura leggera, condendo con olio."
+        ],
+        "cucina": "europea",
+        "mercati": [
+          "it"
+        ],
+        "name_en": "Sautéed Sugar Snap Peas",
+        "profilo": "neutro",
+        "tecnica": "semplice",
+        "famiglia": "neutra",
+        "ha_amido": false,
+        "prep_min": 12,
+        "steps_en": [
+          "Prepare raw or with light cooking, seasoning with oil."
+        ],
+        "meal_slot": "contorno",
+        "occasione": "quotidiano",
+        "alt_dish_id": null,
+        "ha_proteina": false,
+        "health_score": 9.1,
+        "base_amidacea": false,
+        "ruoli_coperti": [
+          "proteina_principale"
+        ],
+        "trasportabile": true,
+        "ruolo_primario": "proteina_principale",
+        "steps_en_backup": [
+          "Prepare raw or with light cooking, seasoning with oil."
+        ],
+        "contiene_glutine": false,
+        "contiene_lattosio": false,
+        "salsa_industriale": false,
+        "steps_detailed_at": null,
+        "contiene_frutta_secca": false
+      },
+      {
+        "id": "c3000001-0000-0000-0000-000000000013",
+        "name": "Germogli di soia saltati",
+        "paese": "mediterraneo_generico",
+        "steps": [
+          "Prepara a crudo o con cottura leggera, condendo con olio."
+        ],
+        "cucina": "europea",
+        "mercati": [
+          "it"
+        ],
+        "name_en": "Sautéed bean sprouts",
+        "profilo": "mediterraneo",
+        "tecnica": "semplice",
+        "famiglia": "mediterranea",
+        "ha_amido": false,
+        "prep_min": 12,
+        "steps_en": [
+          "Prepare raw or with light cooking, seasoning with oil."
+        ],
+        "meal_slot": "contorno",
+        "occasione": "quotidiano",
+        "alt_dish_id": null,
+        "ha_proteina": false,
+        "health_score": 8.8,
+        "base_amidacea": false,
+        "ruoli_coperti": [
+          "proteina_principale"
+        ],
+        "trasportabile": true,
+        "ruolo_primario": "proteina_principale",
+        "steps_en_backup": [
+          "Prepare raw or with light cooking, seasoning with oil."
+        ],
+        "contiene_glutine": false,
+        "contiene_lattosio": false,
+        "salsa_industriale": false,
+        "steps_detailed_at": null,
+        "contiene_frutta_secca": false
+      }
+    ],
+    "acquisita_il": "2026-11-02T22:07:04.328076+00:00",
+    "dish_ingredients": [
+      {
+        "grams": 10,
+        "dish_id": "c3000001-0000-0000-0000-000000000006",
+        "food_id": "171413"
+      },
+      {
+        "grams": 200,
+        "dish_id": "c3000001-0000-0000-0000-000000000006",
+        "food_id": "taccole_it"
+      },
+      {
+        "grams": 10,
+        "dish_id": "c3000001-0000-0000-0000-000000000013",
+        "food_id": "171413"
+      },
+      {
+        "grams": 150,
+        "dish_id": "c3000001-0000-0000-0000-000000000013",
+        "food_id": "germogli_soia_it"
+      }
+    ],
+    "catalogo_versione": [
+      {
+        "id": 1,
+        "versione": 39,
+        "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+      }
+    ]
+  },
+  "dishes_attese": [
+    {
+      "id": "c3000001-0000-0000-0000-000000000006",
+      "name": "Taccole saltate",
+      "paese": "mediterraneo_generico",
+      "steps": [
+        "Prepara a crudo o con cottura leggera, condendo con olio."
+      ],
+      "cucina": "europea",
+      "mercati": [
+        "it"
+      ],
+      "name_en": "Sautéed Sugar Snap Peas",
+      "profilo": "neutro",
+      "tecnica": "semplice",
+      "famiglia": "neutra",
+      "ha_amido": false,
+      "prep_min": 12,
+      "steps_en": [
+        "Prepare raw or with light cooking, seasoning with oil."
+      ],
+      "meal_slot": "contorno",
+      "occasione": "quotidiano",
+      "alt_dish_id": null,
+      "ha_proteina": false,
+      "health_score": 9.1,
+      "base_amidacea": false,
+      "ruoli_coperti": [],
+      "trasportabile": true,
+      "ruolo_primario": "proteina_principale",
+      "steps_en_backup": [
+        "Prepare raw or with light cooking, seasoning with oil."
+      ],
+      "contiene_glutine": false,
+      "contiene_lattosio": false,
+      "salsa_industriale": false,
+      "steps_detailed_at": null,
+      "contiene_frutta_secca": false
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000013",
+      "name": "Germogli di soia saltati",
+      "paese": "mediterraneo_generico",
+      "steps": [
+        "Prepara a crudo o con cottura leggera, condendo con olio."
+      ],
+      "cucina": "europea",
+      "mercati": [
+        "it"
+      ],
+      "name_en": "Sautéed bean sprouts",
+      "profilo": "mediterraneo",
+      "tecnica": "semplice",
+      "famiglia": "mediterranea",
+      "ha_amido": false,
+      "prep_min": 12,
+      "steps_en": [
+        "Prepare raw or with light cooking, seasoning with oil."
+      ],
+      "meal_slot": "contorno",
+      "occasione": "quotidiano",
+      "alt_dish_id": null,
+      "ha_proteina": false,
+      "health_score": 8.8,
+      "base_amidacea": false,
+      "ruoli_coperti": [],
+      "trasportabile": true,
+      "ruolo_primario": "proteina_principale",
+      "steps_en_backup": [
+        "Prepare raw or with light cooking, seasoning with oil."
+      ],
+      "contiene_glutine": false,
+      "contiene_lattosio": false,
+      "salsa_industriale": false,
+      "steps_detailed_at": null,
+      "contiene_frutta_secca": false
+    }
+  ]
+}

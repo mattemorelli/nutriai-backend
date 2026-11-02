@@ -7,8 +7,18 @@ const FONTE_DECISIONI_2C='decisione di progetto, 2 novembre 2026';
 // Assegnazioni approvate per gli alimenti identificati nella PARTE 2B.
 // Categorie allergeniche e classificatore originale restano intatti.
 const ASSEGNAZIONI_2C={gallette_riso_it:'fette_biscottate',bietola_it:'verdura',pastinaca_it:'verdura',grano_saraceno_it:'pasta_riso',miglio_it:'pasta_riso','169745':'pasta_riso',crema_riso_it:'cereali_colazione',latte_mandorla_it:'latte'};
+const FONTE_DECISIONI_2D='decisione di progetto, 2 novembre 2026, PARTE 2D';
+// Soltanto i tipi di alimento approvati; nessuna categoria allergenica modificata.
+const ASSEGNAZIONI_2D={
+ datteri_it:'frutta_essiccata','168191':'frutta_essiccata',fichi_secchi_it:'frutta_essiccata',albicocche_secche_it:'frutta_essiccata',uvetta_it:'frutta_essiccata',
+ farina_ceci_it:'farina_legumi',farina_mais_it:'farine_cereali',farina_mais_bianca_it:'farine_cereali',farina_riso_it:'farine_cereali',farina_riso_glutinoso_it:'farine_cereali',farina_00_it:'farine_cereali',polenta_taragna_it:'farine_cereali',
+ '169094':'olive',olive_verdi_it:'olive',marmellata_it:'marmellata',cioccolato_fondente_it:'cioccolato',miele_it:'miele',
+ zucchero_it:'zucchero',zucchero_canna_it:'zucchero','169655':'zucchero','169656':'zucchero','167557':'fette_biscottate'
+};
 function gruppoIngrediente(f,categorie){
-  return ASSEGNAZIONI_2C[f.id]??risolviGruppo(classificaGruppo(f.name_it,f.fat_100g,categorie,f.categoria_impatto));
+  // Cacao usato come aroma: nessun gruppo e nessun tetto, decisione 2D.
+  if(f.id==='cacao_it')return null;
+  return ASSEGNAZIONI_2D[f.id]??ASSEGNAZIONI_2C[f.id]??risolviGruppo(classificaGruppo(f.name_it,f.fat_100g,categorie,f.categoria_impatto));
 }
 const totaleVuoto=()=>Object.fromEntries(Object.keys(CAMPI).map(k=>[k,0]));
 function indici(foto){
@@ -56,4 +66,4 @@ function ricostruisci(r,idx){
   const totali=totaleVuoto();for(const i of ingredienti)for(const k of Object.keys(CAMPI))totali[k]+=i.grammi*i.nutrienti_100g[k]/100;
   return {dish_id:d.id,nome:d.name,slot:r.slot,porzione_g:r.portion_g,minuti:componente_pronto?0:d.prep_min,minuti_catalogo:d.prep_min,componente_pronto,avanzo:Boolean(r.avanzi),paese:d.paese,profilo:d.profilo,generico:GENERICI.includes(d.paese),ruoli_coperti:d.ruoli_coperti||[],gruppo_proteico:gruppoDa(prot,idx.categorie),ingredienti,totali};
 }
-module.exports={indici,ricostruisci,modello,totaleVuoto,CAMPI,gruppoIngrediente,ASSEGNAZIONI_2C,FONTE_DECISIONI_2C};
+module.exports={indici,ricostruisci,modello,totaleVuoto,CAMPI,gruppoIngrediente,ASSEGNAZIONI_2C,FONTE_DECISIONI_2C,ASSEGNAZIONI_2D,FONTE_DECISIONI_2D};

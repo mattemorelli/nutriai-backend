@@ -3,7 +3,7 @@
 Misura le decisioni del 2 novembre 2026, senza correggere il generatore.
 Tutti i file nuovi stanno in banco; package.json aggiunge soltanto "banco".
 
-1. `node banco/fotografa-catalogo.js`: unica operazione che legge il database,
+1. `node banco/fotografa-catalogo.js`: operazione ordinaria di lettura del database,
    via db.js e transazione esplicita REPEATABLE READ READ ONLY. Una SELECT
    fotografa tutte le tabelle, in pagine da 500 e ordine verificato univoco.
    Comprende tutto il catalogo, non solo mercato IT. Non sovrascrive foto.
@@ -11,7 +11,7 @@ Tutti i file nuovi stanno in banco; package.json aggiunge soltanto "banco".
 3. `node --test banco/test/*.test.js`: verifiche sintetiche del banco, senza
    generazioni di altri profili e senza database.
 
-Senza --profili il comando esegue tutti i 36 profili (autorizzato nelle PARTI 2B/2C). Opzioni disponibili:
+Senza --profili il comando esegue tutti i 36 profili (autorizzato nelle PARTI 2B/2C/2D). Opzioni disponibili:
 --adattatore vecchio, --profili P01,P05, --semi 101,202,303,
 --catalogo banco/catalogo/AAAA-MM-GG.json. Nessun download automatico.
 Il codice di uscita è 1 se il generatore fallisce dei criteri o si verifica
@@ -72,3 +72,29 @@ Le sole scritture DB approvate sono documentate in operazioni-catalogo-2c.json.
 Il backup completo, la transazione SQL e la verifica riga per riga si trovano
 in backup/. Non ripetere l'operazione già verificata. I piani del banco
 continuano a essere generati senza accesso al database.
+
+## Decisioni PARTE 2D — 2 novembre 2026
+
+Otto nuovi gruppi hanno tetti rigidi per ingrediente nella singola portata:
+frutta_essiccata 30 g, farina_legumi 50 g a secco, farine_cereali 80 g a secco,
+olive 30 g edibili, marmellata e cioccolato 10 g, miele e zucchero 5 g.
+Le fonti puntuali approvate da proposte-tetti.md sono in
+soglie.json, criteri.porzioni.fonti_gruppi_2d. Il controllo delle fonti
+originali TETTO/QUOTE resta attivo; i nuovi gruppi non riscrivono le costanti
+fuori banco. Cacao e condimenti non classificati restano senza tetto.
+Le gallette di riso al sesamo passano a fette_biscottate (30 g), anche a colazione.
+La classificazione include le varianti esplicite degli stessi alimenti nel
+catalogo, senza estendersi a farine di tipi non approvati.
+
+Le sole nuove scritture DB sono le due rimozioni di proteina_principale da
+dishes.ruoli_coperti documentate in backup/catalogo-pre-2D.json e nella
+verifica riga per riga. Il relativo comando una tantum è catalogo-2d.js;
+non ripetere la transazione già verificata. Tutti gli altri campi, incluso
+ruolo_primario, e gli ingredienti sono invariati. Il ruolo non viene
+sostituito con un ruolo inventato.
+
+La nuova fotografia si crea con `node banco/fotografa-catalogo.js --etichetta 2D`.
+Esecuzione completa: `npm run banco -- --adattatore vecchio --semi 101,202,303
+--catalogo banco/catalogo/2026-11-02-2D.json`.
+revisione-italia.md contiene soltanto proposte per tutti i generici nel
+mercato italiano: nessuna riclassificazione culinaria è applicata.

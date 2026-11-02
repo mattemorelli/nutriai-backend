@@ -1,0 +1,314 @@
+{
+  "branch": "banco-di-prova",
+  "commit_di_partenza": "affbfde316f852c43fcd40b3b9dae20692e0dea0",
+  "file_tracciati_controllati": 399,
+  "file_modificati": [
+    "banco/README.md",
+    "banco/catalogo.js",
+    "banco/criteri.js",
+    "banco/formato-piano.md",
+    "banco/soglie.json",
+    "banco/test/2c.test.js"
+  ],
+  "fuori_banco_invariato": true,
+  "dodici_file_non_tracciati_pre_esistenti_invariati": true,
+  "risultati_fotografie_backup_precedenti_invariati": true,
+  "profili_invariati": true,
+  "semi": [
+    101,
+    202,
+    303
+  ],
+  "generazioni": 108,
+  "piani": 107,
+  "errori_esecuzione": 0,
+  "tests": {
+    "totale": 31,
+    "superati": 31
+  },
+  "catalogo_sha256": "37e33b80d389381810e2b8487edb6f659b74a5a9218c540a932fd8b335ad39c2",
+  "soglie_sha256": "054d8b68adab4a96cc37995a2730a30be124b5e3a820fc544ca983044b1b39e8",
+  "risultati_sha256": "58b4d6d17ec7dbcea357d9000bc6198714aa91fdb40ef02a144a6ce79ee1d3e1",
+  "differenze_dishes": {
+    "c3000001-0000-0000-0000-000000000006": [
+      "ruoli_coperti"
+    ],
+    "c3000001-0000-0000-0000-000000000013": [
+      "ruoli_coperti"
+    ]
+  },
+  "eccezione_automatica_versione_catalogo": "39 -> 40 tramite trigger della sola UPDATE",
+  "altre_tabelle_fotografia_invariate": true,
+  "revisione_italia": {
+    "righe": 288,
+    "blocchi": [
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      13
+    ],
+    "totali": {
+      "NEUTRO": 120,
+      "ITALIANO DI CASA": 86,
+      "NON ITALIANO": 18,
+      "DUBBIO": 64
+    },
+    "insieme_id_completo_e_senza_duplicati": true,
+    "sha256": "d4bcf6a5f5d4215b6eb21a5d0be77219edff1c07923d5fbf7f2d131094e42672"
+  },
+  "criteri": {
+    "scelte_utente": {
+      "2C": 0,
+      "2D": 0
+    },
+    "calorie": {
+      "2C": 0,
+      "2D": 0
+    },
+    "proteine_minime": {
+      "2C": 0,
+      "2D": 0
+    },
+    "porzioni": {
+      "2C": 36,
+      "2D": 36
+    },
+    "olio": {
+      "2C": 36,
+      "2D": 36
+    },
+    "pane": {
+      "2C": 34,
+      "2D": 31
+    },
+    "sale": {
+      "2C": 0,
+      "2D": 0
+    },
+    "saturi": {
+      "2C": 0,
+      "2D": 0
+    },
+    "tempo": {
+      "2C": 31,
+      "2D": 30
+    },
+    "ripetizioni": {
+      "2C": 4,
+      "2D": 3
+    },
+    "solo_italia": {
+      "2C": 35,
+      "2D": 35
+    },
+    "quote": {
+      "2C": 36,
+      "2D": 36
+    },
+    "spuntini": {
+      "2C": 26,
+      "2D": 25
+    },
+    "modelli": {
+      "2C": 34,
+      "2D": 35
+    }
+  },
+  "nuove_violazioni": {
+    "frutta_essiccata": {
+      "profili": 36,
+      "occorrenze": 165
+    },
+    "farina_legumi": {
+      "profili": 18,
+      "occorrenze": 27
+    },
+    "farine_cereali": {
+      "profili": 13,
+      "occorrenze": 25
+    },
+    "olive": {
+      "profili": 13,
+      "occorrenze": 24
+    },
+    "marmellata": {
+      "profili": 31,
+      "occorrenze": 101
+    },
+    "cioccolato": {
+      "profili": 36,
+      "occorrenze": 167
+    },
+    "miele": {
+      "profili": 9,
+      "occorrenze": 14
+    },
+    "zucchero": {
+      "profili": 0,
+      "occorrenze": 0
+    }
+  },
+  "contorni_sospetti": [
+    {
+      "dish_id": "b78ef98b-d484-4637-9634-ec7373e4799c",
+      "nome": "Erbsen und Möhren (piselli e carote alla tedesca)",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Piselli 150 g; Carota 100 g; Burro 10 g",
+      "ruoli_coperti": [
+        "verdura",
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "a4000001-0000-0000-0000-000000000079",
+      "nome": "Germogli di soia saltati con zenzero",
+      "tipo": "Solo germogli e condimenti",
+      "ingredienti": "Germogli di soia 150 g; Olio di oliva 10 g; Zenzero fresco 5 g",
+      "ruoli_coperti": [
+        "proteina_principale"
+      ],
+      "motivazione": "Analogo al caso corretto: il ruolo proteico è assegnato a un contorno di germogli, senza una portata proteica distinta."
+    },
+    {
+      "dish_id": "b6000002-0000-0000-0000-000000000010",
+      "nome": "Green bean casserole leggera (Ringraziamento)",
+      "tipo": "Caso misto, non solo verdure",
+      "ingredienti": "Semi di soia germogliati 200 g; Funghi champignon 100 g; Latte parzialmente scremato 80 g",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "verdura"
+      ],
+      "motivazione": "Il nome dice fagiolini ma gli ingredienti sono semi di soia germogliati, funghi e latte: verificare ricetta ed etichetta; il latte impedisce di definirlo di sole verdure."
+    },
+    {
+      "dish_id": "ab000001-0000-0000-0000-000000000003",
+      "nome": "Kongnamul (germogli di soia conditi)",
+      "tipo": "Solo germogli e condimenti",
+      "ingredienti": "Germogli di soia 200 g; Aglio 5 g; Olio di sesamo 5 g",
+      "ruoli_coperti": [
+        "proteina_principale"
+      ],
+      "motivazione": "Analogo al caso corretto: il ruolo proteico è assegnato a un contorno di germogli, senza una portata proteica distinta."
+    },
+    {
+      "dish_id": "3c06a9c1-4612-468d-895c-c77037ceffe2",
+      "nome": "Lattuga brasata ai piselli",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Lattuga 300 g; Piselli 150 g; Scalogno 40 g; Olio di oliva 12 g",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "verdura"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "9ba2ee59-4a8b-4a4e-acea-4b8288b767e5",
+      "nome": "Menestra de verduras",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Fagiolini 150 g; Carota 120 g; Piselli 120 g; Olio di oliva 15 g; Aglio 6 g",
+      "ruoli_coperti": [
+        "verdura",
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "75970136-a55f-4d8f-91f3-b43a54e0a61b",
+      "nome": "Mushy peas (piselli schiacciati all'inglese)",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Piselli 250 g; Olio di oliva 8 g",
+      "ruoli_coperti": [
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "760822ec-c36a-46cc-ac01-376e1bb2e561",
+      "nome": "Piselli al burro con aneto",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Piselli 220 g; Burro 10 g; Aneto 3 g",
+      "ruoli_coperti": [
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "bc226114-b59e-40af-926a-e5892a3691ce",
+      "nome": "Piselli alla francese",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Piselli 300 g; Lattuga 100 g; Cipolle 60 g; Olio di oliva 12 g",
+      "ruoli_coperti": [
+        "verdura",
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "7e0cb517-f8e8-4c87-811f-d07346ae84cf",
+      "nome": "Piselli alla menta",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Piselli 220 g; Burro 10 g; Menta fresca 5 g",
+      "ruoli_coperti": [
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "ca03706b-426e-421d-ad0c-ab0050594ca8",
+      "nome": "Piselli e carote al burro",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Piselli 150 g; Carota 100 g; Burro 10 g",
+      "ruoli_coperti": [
+        "verdura",
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    },
+    {
+      "dish_id": "ecb48ecd-ca63-422a-896b-6f1516385cbc",
+      "nome": "Purè di piselli con erba cipollina",
+      "tipo": "Con piselli freschi: da distinguere",
+      "ingredienti": "Piselli 220 g; Erba cipollina 4 g",
+      "ruoli_coperti": [
+        "proteina_principale"
+      ],
+      "motivazione": "Piselli freschi con ortaggi/aromi: possibile contorno da rivedere, ma i piselli sono legumi e possono apportare proteine; non dichiaro errata l’etichetta senza una decisione."
+    }
+  ],
+  "senza_piano": [
+    {
+      "profilo": "P07",
+      "seme": 202,
+      "ricerca_esaurita": false,
+      "motivo": {
+        "codice": "non_identificato",
+        "dettaglio": "Nessuna settimana completabile nonostante la scala di allentamento fino al gradino 5, rispettando sempre dieta, allergie, tempo e le altre scelte dichiarate.",
+        "limite_passi_raggiunto": true
+      }
+    }
+  ],
+  "codice_banco": {
+    "banco/adattatori/vecchio.js": "798913b48138d33b9c4499d17d74ab21106649352f61fe795d8c6ff06e9b292a",
+    "banco/catalogo-2c.js": "7f183bba8e8f3a6cda6d4ae4b74e65953f3f49f76f0f99bf34477341b46d5f18",
+    "banco/catalogo-2d.js": "e762699d53419d557859b46ee4d0cb825765f0a08cdb6aafd2d7642dae1719a5",
+    "banco/catalogo.js": "83d4054049d06442b396afac8370fe09816a9c5036fa1b00db076dfce8df9366",
+    "banco/client-memoria.js": "44bf7dc2b58c7db538dd7d8d7cfb2f7b076c19851f1e9a4cec1e682c713a6612",
+    "banco/criteri.js": "548a0abfe4e7cf0e7a58e6cf5a5baecdff07ba5e00b38720a9f3b880ee4d55bd",
+    "banco/esegui.js": "7d77693ebf34a5c8a88e806a7e2fe07a16100569cb7b8e3af0394896085d17aa",
+    "banco/fotografa-catalogo.js": "5417ec359d085d8157960eba8997530eb128f8553dba631cb3738e9635918c24",
+    "banco/sola-lettura.cjs": "8922b8e79a2f62565599dcf5a8a09e81b05c4f07b3e1e8c897836aa6bd5705f6",
+    "banco/test/2c.test.js": "8d5e62f2f9fae56058bb2b605ff8ebfe073ce27edf08e6489f35c53c6f6905f4",
+    "banco/test/2d.test.js": "93bec1c2287578f7d688154ef1d9967cb4c484f3a32b2c85d025a2a6a3e1a2b6",
+    "banco/test/banco.test.js": "3a8f1343467908b0c1235e0a963339cbeacb217e5cbe8064408215ab59403462",
+    "banco/util.js": "147b4f786aa42f1f8c3dfd1e92a78105674653c2577840319a0d22941ae1847e"
+  }
+}

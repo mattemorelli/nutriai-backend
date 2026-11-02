@@ -75,3 +75,12 @@ proteici dei contorni restano visibili per la diagnosi ma non convalidano
 il modello. Le altre strutture restano invariate. La classificazione dei
 gruppi è quella del banco, con gli otto food_id approvati in catalogo.js;
 le categorie degli allergeni e tutti i grammi/nutrienti restano intatti.
+
+Aggiornamento PARTE 2D: il campo gruppo include anche frutta_essiccata,
+farina_legumi, farine_cereali, olive, marmellata, cioccolato, miele e zucchero.
+I massimi sono applicati ai grammi di ogni ingrediente di ogni portata;
+nessuna somma fra portate e nessun moltiplicatore. Le farine sono pesate a
+secco come registrate nella ricetta del catalogo; la farina per polenta
+resta distinta dal gruppo polenta cotta. Cacao in polvere resta gruppo null,
+registrato senza tetto per decisione esplicita. I restanti nutrienti,
+modelli e tempi mantengono le regole approvate in 2C.

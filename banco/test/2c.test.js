@@ -30,10 +30,10 @@ test('2C: otto assegnazioni approvate, tetti e categorie originali non riscritti
  assert.equal(soglie.criteri.porzioni.valore.gruppi.fette_biscottate,30);
  assert.equal(gruppoIngrediente({id:'gallette_riso_it',name_it:'Gallette di riso'},new Set(['pane'])),'fette_biscottate');
 });
-test('2C: condimenti e gruppi in sola proposta restano senza gruppo',()=>{
+test('2D: condimenti e cacao restano senza gruppo',()=>{
  const foto=JSON.parse(fs.readFileSync(path.join(__dirname,'../catalogo/2026-11-02.json'))),foods=new Map(foto.tabelle.foods.righe.map(f=>[f.id,f])),cat={};
  for(const c of foto.tabelle.categorie_alimenti.righe)(cat[c.food_id]??=new Set()).add(c.categoria);
- for(const id of ['limone_it','succo_limone_it','scorza_limone_it','173468','senape_it','aceto_vino_it','169230','albicocche_secche_it','datteri_it','fichi_secchi_it','uvetta_it','farina_ceci_it','farina_mais_it','farina_riso_it','farina_00_it','polenta_taragna_it','169094','marmellata_it','miele_it','cioccolato_fondente_it','cacao_it','zucchero_it'])assert.equal(gruppoIngrediente(foods.get(id),cat[id]),null,id);
+ for(const id of ['limone_it','succo_limone_it','scorza_limone_it','173468','senape_it','aceto_vino_it','169230','cacao_it'])assert.equal(gruppoIngrediente(foods.get(id),cat[id]),null,id);
 });
 test('2C: tempi esatti, compresi i tre esempi approvati del weekend',()=>{
  for(const [cena,weekend]of [[15,40],[40,55],[60,60]]){
@@ -44,7 +44,9 @@ test('2C: tempi esatti, compresi i tre esempi approvati del weekend',()=>{
  }
 });
 test('2C: tutte le soglie non approvate per modifica restano identiche alla 2B',()=>{
- for(const k of Object.keys(prima.criteri))if(!['tempo','modelli'].includes(k))assert.deepEqual(soglie.criteri[k],prima.criteri[k],k);
+ for(const k of Object.keys(prima.criteri))if(!['tempo','modelli','porzioni'].includes(k))assert.deepEqual(soglie.criteri[k],prima.criteri[k],k);
+ for(const [k,v]of Object.entries(prima.criteri.porzioni.valore.gruppi))assert.equal(soglie.criteri.porzioni.valore.gruppi[k],v,k);
+ assert.deepEqual(soglie.criteri.porzioni.valore.pasta_riso,prima.criteri.porzioni.valore.pasta_riso);
  assert.deepEqual(soglie.criteri.modelli.valore,prima.criteri.modelli.valore);
  assert.deepEqual(soglie.semi,prima.semi);
 });

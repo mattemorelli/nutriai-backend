@@ -16,7 +16,9 @@ function budgetTempo(tipo,giorno,profilo){
   return tipo==='pranzo'?t.pranzo_feriale:profilo.cena_min;
 }
 function verificaFonti(){
-  assert.deepEqual(soglie.criteri.porzioni.valore,{gruppi:TETTO,pasta_riso:TETTO_PASTA_RISO},'I tetti originali sono cambiati: serve revisione esplicita delle soglie');
+  const {gruppi,pasta_riso}=soglie.criteri.porzioni.valore;
+  const originali=Object.fromEntries(Object.entries(gruppi).filter(([k])=>!Object.hasOwn(soglie.criteri.porzioni.fonti_gruppi_2d,k)));
+  assert.deepEqual({gruppi:originali,pasta_riso},{gruppi:TETTO,pasta_riso:TETTO_PASTA_RISO},'I tetti originali sono cambiati: serve revisione esplicita delle soglie');
   assert.deepEqual(soglie.criteri.quote.valore,Object.fromEntries(Object.entries(QUOTE).map(([k,q])=>[k,{min:q.min,max:q.max}])),'QUOTE cambiate: non aggiorno le soglie automaticamente');
 }
 function validaFormato(p){

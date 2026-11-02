@@ -1,0 +1,76 @@
+[genera] v6-piano-proteico caricato
+✔ 2C: piatto unico a pranzo/cena con verdura dentro o in contorno facoltativo (0.434417ms)
+✔ 2C: restano bocciate strutture senza proteina o senza verdura (0.087ms)
+✔ 2C: otto assegnazioni approvate, tetti e categorie originali non riscritti (0.086167ms)
+✔ 2D: condimenti e cacao restano senza gruppo (13.543583ms)
+✔ 2C: tempi esatti, compresi i tre esempi approvati del weekend (0.130417ms)
+✔ 2C: tutte le soglie non approvate per modifica restano identiche alla 2B (0.439125ms)
+[genera] v6-piano-proteico caricato
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+✔ 2D: varianti realmente presenti nel catalogo raggiungono il gruppo atteso (0.40375ms)
+✔ 2D: due portate al tetto individuale non sommano il nuovo gruppo nel pasto (22.588917ms)
+✔ 2D: limiti rigidi per ogni nuovo gruppo, uguale passa e superiore fallisce senza moltiplicatori (11.122417ms)
+✔ 2D: gallette al sesamo ammesse a colazione e comunque soggette a 30g (1.147584ms)
+✔ 2D: cacao registrato senza tetto e fonte esatta per tutti i nuovi tetti (0.649125ms)
+✔ 2D: tutte le altre soglie, tempi, modelli e profili restano quelli della 2C (0.220833ms)
+[genera] v6-piano-proteico caricato
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+Vincoli: 3 alimenti vietati, 42 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+✔ 36 profili, target BMI e traduzione senza alterare i dati (0.810917ms)
+✔ client: colonne ignote anche su tabella vuota, operazioni e RPC vietate (0.600208ms)
+✔ client: paginazione reale, ordinamento, join e colonna annidata ignota (2.294584ms)
+✔ rete bloccata esplicitamente nel processo adattatore (31.120291ms)
+✔ esaurimento: limiti e diagnosi mancanti non diventano impossibilità (0.365917ms)
+✔ criteri: media settimanale distinta dal limite giornaliero; ignoti elencati (26.107708ms)
+✔ criteri: olio sommato per pasto, pane a colazione e tetti senza moltiplicatori (0.984583ms)
+✔ criteri: somma tempi, spuntini e ripetizione portate contro etichette (0.357542ms)
+✔ criteri: proteina dal peso reale/corretto distinta dal target e fibra registrata (0.305708ms)
+✔ formato: nutrienti mancanti e giorni duplicati danno errore esplicito (0.146833ms)
+✔ scelte: allergia assoluta blocca; preferenza resta registrata (0.535459ms)
+✔ saturi: tetto giornaliero distinto da percentuale energetica settimanale (0.383125ms)
+✔ Italia: generico neutro ammesso, paese estero non ammesso neanche con flag generico (0.318625ms)
+✔ pasta/riso: massimo del contesto, senza esenzioni da condimento (0.315292ms)
+✔ esiti: un seme non promuove il profilo; impossibilità non esaurita fallisce (0.092708ms)
+✔ fonti congelate e opzioni: nessun cambio silenzioso di soglia/profilo (5.87975ms)
+✔ gruppo proteico: ancora dai nutrienti reali, non solo ripiego sui nomi (9.960167ms)
+✔ calorie: giornate entro 10% non bastano se la media supera 5% (0.288333ms)
+✔ modello completo massimo due e spuntino massimo tre usi per ricetta (1.319959ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.902958

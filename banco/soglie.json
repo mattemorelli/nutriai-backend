@@ -1,5 +1,5 @@
 {
-  "versione": 2,
+  "versione": 3,
   "data_decisione": "2026-11-02",
   "criteri": {
     "scelte_utente": {
@@ -48,15 +48,89 @@
           "biscotti_secchi": 38,
           "tofu_tempeh": 200,
           "crostacei_molluschi": 180,
-          "polenta": 582
+          "polenta": 582,
+          "frutta_essiccata": 30,
+          "farina_legumi": 50,
+          "farine_cereali": 80,
+          "olive": 30,
+          "marmellata": 10,
+          "cioccolato": 10,
+          "miele": 5,
+          "zucchero": 5
         },
         "pasta_riso": {
           "primo_con_secondo": 100,
           "piatto_unico": 110
         }
       },
-      "fonte": "gruppi-porzioni.js:69-85; decisione di progetto, 2 novembre 2026 (nessun moltiplicatore; ogni ingrediente)",
-      "tipo": "rigido"
+      "fonte": "gruppi-porzioni.js:69-85; decisione di progetto, 2 novembre 2026 (nessun moltiplicatore; ogni ingrediente); PARTE 2D approvata, nuovi gruppi: fonti_gruppi_2d",
+      "tipo": "rigido",
+      "fonti_gruppi_2d": {
+        "frutta_essiccata": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Datteri, fichi secchi, albicocche secche, uvetta\"",
+          "punto_esatto": "CREA Linee guida 2018, tabella 9.1 p. 131, frutta essiccata",
+          "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA%2BDEFINITIVO%2B(1).pdf/3c13ff3d-74dc-88d7-0985-4678aec18537?t=1579191262173",
+          "unita": "g di alimento essiccato",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "farina_legumi": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Farina di ceci\"",
+          "punto_esatto": "SINU LARN V revisione 2024, paragrafo Legumi, p. stampata 10 (pagina PDF 10), farine di legumi",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g a secco",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "farine_cereali": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Farina di mais, di riso, 00; farina di mais per polenta\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Cereali p. stampata 10; tabella 2 p. stampata 16 (pagina PDF 16), farine",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g a secco",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "olive": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Olive\"",
+          "punto_esatto": "CREA Tabelle di composizione, schede 008810 Olive nere e 008820 Olive verdi, campo Porzione",
+          "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/008820",
+          "unita": "g di parte edibile",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "marmellata": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Marmellata\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Dolciumi p. stampata 12; tabella 2 p. stampata 17 (pagina PDF 17), marmellata",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "cioccolato": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Cioccolato fondente\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Dolciumi p. stampata 12; tabella 2 p. stampata 17 (pagina PDF 17), voce generale cioccolato applicata al fondente",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "miele": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Miele\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Dolciumi p. stampata 12; tabella 2 p. stampata 17 (pagina PDF 17), miele",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "zucchero": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Zucchero\"",
+          "punto_esatto": "SINU LARN V revisione 2024, tabella 2 p. stampata 17 (pagina PDF 17), zucchero",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        }
+      }
     },
     "olio": {
       "valore": {
@@ -232,7 +306,15 @@
     "modello": "Decisione di progetto, 2 novembre 2026, PARTE 2C: una portata principale con proteina e base amidacea; verdura nella stessa portata o in un contorno facoltativo. I contorni etichettati proteici non convalidano il modello. Altre strutture invariate.",
     "ricerca_esaurita": "Vero soltanto se i tentativi finali risultano tutti esauriti realmente o impossibili per aritmetica; un limite di passi non prova impossibilita.",
     "P29": "Tre giorni non specificati: scelti lunedi, mercoledi, venerdi (1,3,5).",
-    "classificazione_2c": "decisione di progetto, 2 novembre 2026: otto assegnazioni per food_id in banco/catalogo.js; categorie allergeniche e classificatore originale invariati. Nessun tetto applicato ai gruppi ancora in proposta."
+    "classificazione_2c": "decisione di progetto, 2 novembre 2026: otto assegnazioni per food_id in banco/catalogo.js; categorie allergeniche e classificatore originale invariati. Nessun tetto applicato ai gruppi ancora in proposta.",
+    "classificazione_2d": "decisione di progetto, 2 novembre 2026, PARTE 2D: nuovi gruppi e gallette al sesamo in banco/catalogo.js. Compresi i sinonimi espliciti del catalogo (datteri Medjool, olive verdi, farine di mais bianca/riso glutinoso, zuccheri semolato/a velo/di canna); nessuna estensione a farine non elencate.",
+    "cacao_2d": {
+      "food_id": "cacao_it",
+      "gruppo": null,
+      "tetto_g": null,
+      "motivo": "decisione di progetto: usato come aroma in pochi grammi",
+      "fonte": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+    }
   },
   "semi": [
     101,
