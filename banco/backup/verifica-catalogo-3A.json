@@ -1,0 +1,85 @@
+{
+  "backup_sha256": "451d5dd6bc585ac1500a972779ddcfe7e2b49296b2bfa244dcb54c5929720435",
+  "verificata_il": "2026-11-02T23:12:11.738Z",
+  "foods": [
+    {
+      "id": "rapa_it",
+      "campi_modificati": [],
+      "verificata": true
+    },
+    {
+      "id": "rape_it",
+      "campi_modificati": [
+        {
+          "campo": "unita",
+          "prima": "mazzo",
+          "dopo": "pezzi"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Turnip greens",
+          "dopo": "Turnips"
+        },
+        {
+          "campo": "sinonimi",
+          "prima": [
+            "rape",
+            "cima di rapa",
+            "broccoletto"
+          ],
+          "dopo": [
+            "rape",
+            "rapa"
+          ]
+        }
+      ],
+      "verificata": true
+    }
+  ],
+  "dishes": [
+    {
+      "id": "b1a00001-0000-0000-0000-000000000016",
+      "campi_modificati": [
+        {
+          "campo": "name_en",
+          "prima": "Barley with turnip greens",
+          "dopo": "Barley with turnips"
+        }
+      ],
+      "verificata": true
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000003",
+      "campi_modificati": [],
+      "verificata": true
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000012",
+      "campi_modificati": [
+        {
+          "campo": "name_en",
+          "prima": "Turnip greens and fennel",
+          "dopo": "Turnips and fennel"
+        }
+      ],
+      "verificata": true
+    }
+  ],
+  "ingredienti_invariati": true,
+  "nutrienti_invariati": true,
+  "altri_dati_catalogo_invariati": true,
+  "versione_prima": [
+    {
+      "id": 1,
+      "versione": 42,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ],
+  "versione_dopo": [
+    {
+      "id": 1,
+      "versione": 44,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ]
+}

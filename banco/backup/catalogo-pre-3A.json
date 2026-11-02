@@ -1,0 +1,502 @@
+{
+  "fonte": "PARTE 3 A, brief/blocco-1.md",
+  "prima": {
+    "usi": [
+      {
+        "grams": 150,
+        "dish_id": "b1a00001-0000-0000-0000-000000000016",
+        "food_id": "rape_it"
+      },
+      {
+        "grams": 200,
+        "dish_id": "b3a00001-0000-0000-0000-000000000003",
+        "food_id": "rape_it"
+      },
+      {
+        "grams": 100,
+        "dish_id": "b3a00001-0000-0000-0000-000000000012",
+        "food_id": "rape_it"
+      }
+    ],
+    "hash": {
+      "categorie": "60294c9ad74b855d9a3be8e80192f1a4",
+      "altri_foods": "c06c54cc7403385b02050786f3ddf561",
+      "ingredienti": "177fd991a9520d12eb3181f607eec79d",
+      "altre_dishes": "e8738382f53e3b4ab646e7aada8e4de2",
+      "alias_categoria": "8970db63faafac7fc89a7f479637434f",
+      "tag_nutrizionali": "2a5637fc46c84b8d0cdfc0a9c0809554",
+      "categorie_alimenti": "44dd749ee3e1fb6f34f84276205df7f7"
+    },
+    "foods": [
+      {
+        "id": "rapa_it",
+        "name": "Rapa",
+        "slug": "rapa",
+        "stato": "crudo",
+        "unita": "pezzi",
+        "source": "USDA",
+        "aliases": [],
+        "name_en": "Turnip",
+        "name_it": "Rapa",
+        "reparto": "Produce",
+        "fat_100g": 0.1,
+        "sinonimi": [
+          "rapa",
+          "rapone",
+          "navone"
+        ],
+        "carb_100g": 6.4,
+        "kcal_100g": 28,
+        "prezzo_kg": 1.8,
+        "salt_100g": 0.067,
+        "fibre_100g": 1.8,
+        "sugar_100g": 3.8,
+        "updated_at": "2026-07-31T21:52:18.446282+00:00",
+        "green_score": null,
+        "peso_pezzo_g": 150,
+        "prezzo_fonte": "stima_debole",
+        "protein_100g": 0.9,
+        "sat_fat_100g": 0.01,
+        "co2_kg_per_kg": null,
+        "acqua_l_per_kg": null,
+        "sat_fat_stimato": false,
+        "fonte_ambientale": null,
+        "categoria_impatto": "verdura",
+        "prezzo_aggiornato": "2026-08-20"
+      },
+      {
+        "id": "rape_it",
+        "name": "Rape",
+        "slug": "rape",
+        "stato": "crudo",
+        "unita": "mazzo",
+        "source": "USDA",
+        "aliases": [],
+        "name_en": "Turnip greens",
+        "name_it": "Rape",
+        "reparto": "Produce",
+        "fat_100g": 0.1,
+        "sinonimi": [
+          "rape",
+          "cima di rapa",
+          "broccoletto"
+        ],
+        "carb_100g": 6.4,
+        "kcal_100g": 28,
+        "prezzo_kg": 2,
+        "salt_100g": 0.067,
+        "fibre_100g": 1.8,
+        "sugar_100g": 3.8,
+        "updated_at": "2026-07-30T15:02:57.645242+00:00",
+        "green_score": null,
+        "peso_pezzo_g": 300,
+        "prezzo_fonte": "stima",
+        "protein_100g": 0.9,
+        "sat_fat_100g": 0.01,
+        "co2_kg_per_kg": null,
+        "acqua_l_per_kg": null,
+        "sat_fat_stimato": false,
+        "fonte_ambientale": null,
+        "categoria_impatto": "verdura",
+        "prezzo_aggiornato": "2026-08-20"
+      }
+    ],
+    "dishes": [
+      {
+        "id": "b1a00001-0000-0000-0000-000000000016",
+        "name": "Orzo con rape",
+        "paese": "italia",
+        "steps": [
+          "Cuoci l'orzo perlato.",
+          "Condisci con rape a cubetti e olio."
+        ],
+        "cucina": "europea",
+        "mercati": [
+          "it"
+        ],
+        "name_en": "Barley with turnip greens",
+        "profilo": "neutro",
+        "tecnica": "semplice",
+        "famiglia": "neutra",
+        "ha_amido": true,
+        "prep_min": 30,
+        "steps_en": [
+          "Cook the pearled barley.",
+          "Season with turnips cut into cubes and oil."
+        ],
+        "meal_slot": "primo",
+        "occasione": "quotidiano",
+        "alt_dish_id": null,
+        "ha_proteina": false,
+        "health_score": 9.3,
+        "base_amidacea": false,
+        "ruoli_coperti": [
+          "base_amidacea",
+          "verdura"
+        ],
+        "trasportabile": true,
+        "ruolo_primario": "verdura",
+        "steps_en_backup": [
+          "Cook the pearled barley.",
+          "Season with turnips cut into cubes and oil."
+        ],
+        "contiene_glutine": true,
+        "contiene_lattosio": false,
+        "salsa_industriale": false,
+        "steps_detailed_at": null,
+        "contiene_frutta_secca": false
+      },
+      {
+        "id": "b3a00001-0000-0000-0000-000000000003",
+        "name": "Rape saltate",
+        "paese": "mediterraneo_generico",
+        "steps": [
+          "Cuoci o prepara a crudo secondo il metodo abituale, condendo con olio."
+        ],
+        "cucina": "europea",
+        "mercati": [
+          "it"
+        ],
+        "name_en": "Pan-tossed Turnips",
+        "profilo": "neutro",
+        "tecnica": "semplice",
+        "famiglia": "neutra",
+        "ha_amido": false,
+        "prep_min": 12,
+        "steps_en": [
+          "Cook or prepare raw according to your usual method, seasoning with oil."
+        ],
+        "meal_slot": "contorno",
+        "occasione": "quotidiano",
+        "alt_dish_id": null,
+        "ha_proteina": false,
+        "health_score": 8.5,
+        "base_amidacea": false,
+        "ruoli_coperti": [
+          "verdura"
+        ],
+        "trasportabile": true,
+        "ruolo_primario": "verdura",
+        "steps_en_backup": [
+          "Cook or prepare raw according to your usual method, seasoning with oil."
+        ],
+        "contiene_glutine": false,
+        "contiene_lattosio": false,
+        "salsa_industriale": false,
+        "steps_detailed_at": null,
+        "contiene_frutta_secca": false
+      },
+      {
+        "id": "b3a00001-0000-0000-0000-000000000012",
+        "name": "Rape e finocchi",
+        "paese": "mediterraneo_generico",
+        "steps": [
+          "Cuoci o prepara a crudo secondo il metodo abituale, condendo con olio."
+        ],
+        "cucina": "europea",
+        "mercati": [
+          "it"
+        ],
+        "name_en": "Turnip greens and fennel",
+        "profilo": "neutro",
+        "tecnica": "semplice",
+        "famiglia": "neutra",
+        "ha_amido": false,
+        "prep_min": 12,
+        "steps_en": [
+          "Cook or prepare raw according to your usual method, seasoning with oil."
+        ],
+        "meal_slot": "contorno",
+        "occasione": "quotidiano",
+        "alt_dish_id": null,
+        "ha_proteina": false,
+        "health_score": 8.4,
+        "base_amidacea": false,
+        "ruoli_coperti": [
+          "verdura"
+        ],
+        "trasportabile": true,
+        "ruolo_primario": "verdura",
+        "steps_en_backup": [
+          "Cook or prepare raw according to your usual method, seasoning with oil."
+        ],
+        "contiene_glutine": false,
+        "contiene_lattosio": false,
+        "salsa_industriale": false,
+        "steps_detailed_at": null,
+        "contiene_frutta_secca": false
+      }
+    ],
+    "versione": [
+      {
+        "id": 1,
+        "versione": 42,
+        "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+      }
+    ],
+    "ingredienti": [
+      {
+        "grams": 15,
+        "dish_id": "b1a00001-0000-0000-0000-000000000016",
+        "food_id": "171413"
+      },
+      {
+        "grams": 80,
+        "dish_id": "b1a00001-0000-0000-0000-000000000016",
+        "food_id": "orzo_it"
+      },
+      {
+        "grams": 150,
+        "dish_id": "b1a00001-0000-0000-0000-000000000016",
+        "food_id": "rape_it"
+      },
+      {
+        "grams": 10,
+        "dish_id": "b3a00001-0000-0000-0000-000000000003",
+        "food_id": "171413"
+      },
+      {
+        "grams": 200,
+        "dish_id": "b3a00001-0000-0000-0000-000000000003",
+        "food_id": "rape_it"
+      },
+      {
+        "grams": 10,
+        "dish_id": "b3a00001-0000-0000-0000-000000000012",
+        "food_id": "171413"
+      },
+      {
+        "grams": 100,
+        "dish_id": "b3a00001-0000-0000-0000-000000000012",
+        "food_id": "finocchi_it"
+      },
+      {
+        "grams": 100,
+        "dish_id": "b3a00001-0000-0000-0000-000000000012",
+        "food_id": "rape_it"
+      }
+    ],
+    "acquisita_il": "2026-11-02T23:11:08.41359+00:00",
+    "trigger_foods": [
+      {
+        "nome": "quadrio_catalogo_foods",
+        "funzione": "CREATE OR REPLACE FUNCTION quadrio_internal.registra_contesto_catalogo()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nBEGIN\n IF current_setting('role',true) IN ('anon','authenticated') THEN RAISE EXCEPTION 'Catalogo in sola lettura' USING ERRCODE='42501'; END IF;\n UPDATE quadrio_internal.catalogo_versione SET versione=versione+1 WHERE id=1;\n RETURN NULL;\nEND;\n$function$\n",
+        "definizione": "CREATE TRIGGER quadrio_catalogo_foods BEFORE INSERT OR DELETE OR UPDATE OR TRUNCATE ON public.foods FOR EACH STATEMENT EXECUTE FUNCTION quadrio_internal.registra_contesto_catalogo()"
+      }
+    ]
+  },
+  "foods_attesi": [
+    {
+      "id": "rapa_it",
+      "name": "Rapa",
+      "slug": "rapa",
+      "stato": "crudo",
+      "unita": "pezzi",
+      "source": "USDA",
+      "aliases": [],
+      "name_en": "Turnip",
+      "name_it": "Rapa",
+      "reparto": "Produce",
+      "fat_100g": 0.1,
+      "sinonimi": [
+        "rapa",
+        "rapone",
+        "navone"
+      ],
+      "carb_100g": 6.4,
+      "kcal_100g": 28,
+      "prezzo_kg": 1.8,
+      "salt_100g": 0.067,
+      "fibre_100g": 1.8,
+      "sugar_100g": 3.8,
+      "updated_at": "2026-07-31T21:52:18.446282+00:00",
+      "green_score": null,
+      "peso_pezzo_g": 150,
+      "prezzo_fonte": "stima_debole",
+      "protein_100g": 0.9,
+      "sat_fat_100g": 0.01,
+      "co2_kg_per_kg": null,
+      "acqua_l_per_kg": null,
+      "sat_fat_stimato": false,
+      "fonte_ambientale": null,
+      "categoria_impatto": "verdura",
+      "prezzo_aggiornato": "2026-08-20"
+    },
+    {
+      "id": "rape_it",
+      "name": "Rape",
+      "slug": "rape",
+      "stato": "crudo",
+      "unita": "pezzi",
+      "source": "USDA",
+      "aliases": [],
+      "name_en": "Turnips",
+      "name_it": "Rape",
+      "reparto": "Produce",
+      "fat_100g": 0.1,
+      "sinonimi": [
+        "rape",
+        "rapa"
+      ],
+      "carb_100g": 6.4,
+      "kcal_100g": 28,
+      "prezzo_kg": 2,
+      "salt_100g": 0.067,
+      "fibre_100g": 1.8,
+      "sugar_100g": 3.8,
+      "updated_at": "2026-07-30T15:02:57.645242+00:00",
+      "green_score": null,
+      "peso_pezzo_g": 300,
+      "prezzo_fonte": "stima",
+      "protein_100g": 0.9,
+      "sat_fat_100g": 0.01,
+      "co2_kg_per_kg": null,
+      "acqua_l_per_kg": null,
+      "sat_fat_stimato": false,
+      "fonte_ambientale": null,
+      "categoria_impatto": "verdura",
+      "prezzo_aggiornato": "2026-08-20"
+    }
+  ],
+  "dishes_attese": [
+    {
+      "id": "b1a00001-0000-0000-0000-000000000016",
+      "name": "Orzo con rape",
+      "paese": "italia",
+      "steps": [
+        "Cuoci l'orzo perlato.",
+        "Condisci con rape a cubetti e olio."
+      ],
+      "cucina": "europea",
+      "mercati": [
+        "it"
+      ],
+      "name_en": "Barley with turnips",
+      "profilo": "neutro",
+      "tecnica": "semplice",
+      "famiglia": "neutra",
+      "ha_amido": true,
+      "prep_min": 30,
+      "steps_en": [
+        "Cook the pearled barley.",
+        "Season with turnips cut into cubes and oil."
+      ],
+      "meal_slot": "primo",
+      "occasione": "quotidiano",
+      "alt_dish_id": null,
+      "ha_proteina": false,
+      "health_score": 9.3,
+      "base_amidacea": false,
+      "ruoli_coperti": [
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "ruolo_primario": "verdura",
+      "steps_en_backup": [
+        "Cook the pearled barley.",
+        "Season with turnips cut into cubes and oil."
+      ],
+      "contiene_glutine": true,
+      "contiene_lattosio": false,
+      "salsa_industriale": false,
+      "steps_detailed_at": null,
+      "contiene_frutta_secca": false
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000003",
+      "name": "Rape saltate",
+      "paese": "mediterraneo_generico",
+      "steps": [
+        "Cuoci o prepara a crudo secondo il metodo abituale, condendo con olio."
+      ],
+      "cucina": "europea",
+      "mercati": [
+        "it"
+      ],
+      "name_en": "Pan-tossed Turnips",
+      "profilo": "neutro",
+      "tecnica": "semplice",
+      "famiglia": "neutra",
+      "ha_amido": false,
+      "prep_min": 12,
+      "steps_en": [
+        "Cook or prepare raw according to your usual method, seasoning with oil."
+      ],
+      "meal_slot": "contorno",
+      "occasione": "quotidiano",
+      "alt_dish_id": null,
+      "ha_proteina": false,
+      "health_score": 8.5,
+      "base_amidacea": false,
+      "ruoli_coperti": [
+        "verdura"
+      ],
+      "trasportabile": true,
+      "ruolo_primario": "verdura",
+      "steps_en_backup": [
+        "Cook or prepare raw according to your usual method, seasoning with oil."
+      ],
+      "contiene_glutine": false,
+      "contiene_lattosio": false,
+      "salsa_industriale": false,
+      "steps_detailed_at": null,
+      "contiene_frutta_secca": false
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000012",
+      "name": "Rape e finocchi",
+      "paese": "mediterraneo_generico",
+      "steps": [
+        "Cuoci o prepara a crudo secondo il metodo abituale, condendo con olio."
+      ],
+      "cucina": "europea",
+      "mercati": [
+        "it"
+      ],
+      "name_en": "Turnips and fennel",
+      "profilo": "neutro",
+      "tecnica": "semplice",
+      "famiglia": "neutra",
+      "ha_amido": false,
+      "prep_min": 12,
+      "steps_en": [
+        "Cook or prepare raw according to your usual method, seasoning with oil."
+      ],
+      "meal_slot": "contorno",
+      "occasione": "quotidiano",
+      "alt_dish_id": null,
+      "ha_proteina": false,
+      "health_score": 8.4,
+      "base_amidacea": false,
+      "ruoli_coperti": [
+        "verdura"
+      ],
+      "trasportabile": true,
+      "ruolo_primario": "verdura",
+      "steps_en_backup": [
+        "Cook or prepare raw according to your usual method, seasoning with oil."
+      ],
+      "contiene_glutine": false,
+      "contiene_lattosio": false,
+      "salsa_industriale": false,
+      "steps_detailed_at": null,
+      "contiene_frutta_secca": false
+    }
+  ],
+  "nota_unita": "Allineata solo foods.unita, il campo che vale mazzo; peso_pezzo_g invariato perché non richiesto come scrittura.",
+  "controlli": {
+    "fatti_corrispondono": true,
+    "usi_rape_it": 3,
+    "colonne_nutrizionali_confrontate": [
+      "fat_100g",
+      "carb_100g",
+      "kcal_100g",
+      "salt_100g",
+      "fibre_100g",
+      "sugar_100g",
+      "protein_100g",
+      "sat_fat_100g"
+    ]
+  }
+}
