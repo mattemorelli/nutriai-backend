@@ -1,0 +1,236 @@
+{
+  "versione": 1,
+  "data_decisione": "2026-11-02",
+  "criteri": {
+    "scelte_utente": {
+      "valore": 0,
+      "fonte": "genera.js:417,885,897,1425; decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "calorie": {
+      "valore": {
+        "giorno_tolleranza": 0.1,
+        "media_tolleranza": 0.05
+      },
+      "fonte": "genera.js:375 (giorno); decisione di progetto, 2 novembre 2026 (media)",
+      "tipo": "rigido"
+    },
+    "proteine_minime": {
+      "valore": {
+        "g_kg": 0.9,
+        "bmi_correzione": 30,
+        "bmi_riferimento": 25
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026 (0,9 g/kg adulti, indicato LARN nel prompt); fabbisogno.js:71 (peso)",
+      "tipo": "rigido"
+    },
+    "porzioni": {
+      "valore": {
+        "gruppi": {
+          "pane": 60,
+          "patate": 250,
+          "verdura": 300,
+          "carne_rossa": 100,
+          "carne_bianca": 150,
+          "pesce_fresco": 180,
+          "pesce_conservato": 80,
+          "uova": 100,
+          "legumi": 200,
+          "formaggio_leggero": 100,
+          "formaggio_grasso": 50,
+          "olio": 15,
+          "frutta_secca": 30,
+          "frutta_fresca": 225,
+          "latte": 250,
+          "yogurt": 188,
+          "cereali_colazione": 45,
+          "fette_biscottate": 30,
+          "biscotti_secchi": 38,
+          "tofu_tempeh": 200,
+          "crostacei_molluschi": 180,
+          "polenta": 582
+        },
+        "pasta_riso": {
+          "primo_con_secondo": 100,
+          "piatto_unico": 110
+        }
+      },
+      "fonte": "gruppi-porzioni.js:69-85; decisione di progetto, 2 novembre 2026 (nessun moltiplicatore; ogni ingrediente)",
+      "tipo": "rigido"
+    },
+    "olio": {
+      "valore": {
+        "pasto_g": 15,
+        "giorno_g": 37
+      },
+      "fonte": "gruppi-porzioni.js:73; valida-porzioni.js:38; decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "pane": {
+      "valore": {
+        "giorno_g": 150,
+        "colazione_g": 0
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "sale": {
+      "valore": {
+        "media_g": 5,
+        "giorno_g": 6
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "saturi": {
+      "valore": {
+        "media_frazione_energia": 0.1,
+        "giorno_frazione_energia": 0.12
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "tempo": {
+      "valore": {
+        "cena_feriale": "profilo.cena_min",
+        "pranzo_feriale": 25,
+        "weekend": 75,
+        "colazione": 15,
+        "spuntino": 10,
+        "pronti_min": 0
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "ripetizioni": {
+      "valore": {
+        "principali": 1,
+        "spuntino": 3
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "solo_italia": {
+      "valore": {
+        "paese": "italia",
+        "profilo_generico": "neutro",
+        "paesi_generici": [
+          "mediterraneo_generico",
+          "asia_generico",
+          "latino_generico",
+          "centro_nord_generico"
+        ]
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "quote": {
+      "valore": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 2,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 3
+        },
+        "legumi": {
+          "min": 1,
+          "max": 3
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "fonte": "genera.js:400-405; decisione di progetto, 2 novembre 2026 (esenzione gruppi esclusi dalla dieta)",
+      "tipo": "rigido"
+    },
+    "spuntini": {
+      "valore": 2,
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "modelli": {
+      "valore": {
+        "ammessi": [
+          "completo",
+          "piatto_unico",
+          "secondo_contorno"
+        ],
+        "completo_settimana_max": 2
+      },
+      "fonte": "modelli-pasto.js:99-150; decisione di progetto, 2 novembre 2026 (massimo completo)",
+      "tipo": "rigido"
+    },
+    "fibra": {
+      "valore": {
+        "min_g": 25,
+        "g_kcal": 0.014
+      },
+      "fonte": "genera.js:325",
+      "tipo": "registrato"
+    },
+    "obiettivo_proteico": {
+      "valore": "protein_g_min",
+      "fonte": "fabbisogno.js:92-95",
+      "tipo": "registrato"
+    },
+    "non_graditi": {
+      "valore": "presenze",
+      "fonte": "vincoli-verificabili.js:2; decisione di progetto, 2 novembre 2026",
+      "tipo": "registrato"
+    },
+    "diagnostica": {
+      "valore": [
+        "gradino",
+        "concessioni",
+        "tempo_ms",
+        "seme"
+      ],
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "registrato"
+    },
+    "attrezzi": {
+      "valore": {
+        "attivo": false,
+        "motivo": "Nessun dato strutturato sugli attrezzi necessari ai piatti"
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "registrato"
+    }
+  },
+  "interpretazioni": {
+    "pronti": {
+      "gruppi": [
+        "pane",
+        "frutta_fresca",
+        "frutta_secca",
+        "yogurt",
+        "latte",
+        "cereali_colazione",
+        "fette_biscottate",
+        "biscotti_secchi"
+      ],
+      "nomi_regex": "\\b(gallett[ae]|cracker|acqua|sale|miele|zucchero|cannella|cacao)\\b",
+      "cottura_regex": "boll|cuoc|cuoci|cottura|frig|rosol|tosta|inforn|forno|griglia|scalda|bake|boil|cook|roast|heat|toast",
+      "regola": "Zero solo se tutti gli ingredienti sono pronti e i passi non richiedono cottura. Altrimenti prep_min, mai un tempo inventato.",
+      "fonte": "decisione di progetto, 2 novembre 2026"
+    },
+    "porzioni": "Tetto per ingrediente di ogni portata. Pasta/riso: 110g nel piatto unico, 100g negli altri modelli. Nessuna esenzione per condimenti classificati.",
+    "saturi_media": "9 * somma saturi_g / somma kcal: percentuale energetica della settimana, non media aritmetica delle percentuali giornaliere.",
+    "generici": "Paesi generici elencati in genera.js:36, ammessi soltanto con dishes.profilo=neutro. Altri paesi non ammessi.",
+    "modello": "Derivato dai ruoli e dalle portate effettive secondo modelli-pasto.js; un etichetta dichiarata non rende conforme una struttura incompatibile.",
+    "ricerca_esaurita": "Vero soltanto se i tentativi finali risultano tutti esauriti realmente o impossibili per aritmetica; un limite di passi non prova impossibilita.",
+    "P29": "Tre giorni non specificati: scelti lunedi, mercoledi, venerdi (1,3,5)."
+  },
+  "semi": [
+    101,
+    202,
+    303
+  ]
+}

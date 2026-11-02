@@ -1,0 +1,114 @@
+Via libera alla PARTE 2. Resta sul branch banco-di-prova. Valgono tutte le regole inviolabili della parte 1: nessun file esistente modificato (unica eccezione: aggiungere lo script "banco" in package.json), nessuna scrittura nel database, nessuna soglia cambiata per far passare un profilo.
+
+PRINCIPIO
+Il banco misura le regole DECISE per Quadrio, elencate sotto, NON il comportamento attuale di genera.js. È normale e previsto che il generatore attuale fallisca molti profili: è il punto di partenza. Dove una regola decisa non esiste nel codice, la soglia viene da questo prompt e nel file dei criteri la fonte va scritta come "decisione di progetto, 2 novembre 2026".
+
+========================================
+A. FOTOGRAFIA DEL CATALOGO
+========================================
+- Crea banco/fotografa-catalogo.js: con SQL diretto via db.js (paginazione e ordinamento unico, regola 11) salva in banco/catalogo/AAAA-MM-GG.json tutte le tabelle del catalogo che il generatore legge (dishes, dish_ingredients, foods, categorie, categorie_alimenti e ogni altra che trovi nel codice).
+- Crea un client simulato (prendi spunto da scripts/verifica-matrice-vincoli-estesa.js) che serve al generatore il profilo dalla memoria e il catalogo dalla fotografia, senza nessun accesso al database durante la generazione.
+- Se il generatore prova a leggere una tabella o una colonna che il client simulato non conosce, il client deve dare ERRORE ESPLICITO, mai restituire un risultato vuoto in silenzio.
+- Storico (meal_outcomes, piani precedenti, piatti bloccati): vuoto per tutti i profili.
+
+========================================
+B. FORMATO COMUNE DEL PIANO
+========================================
+- Scrivi banco/formato-piano.md: il formato in cui ogni adattatore deve restituire il piano. Lo userà anche il futuro servizio Python, quindi deve essere completo e indipendente da genera.js:
+  esito ("piano" | "impossibile"), ricerca_esaurita (true/false), motivo, gradino (distinguendo i due passaggi oggi etichettati "5"), concessioni, tempo_ms, seme, e giorni 1-7 con pasti; ogni pasto con modello e piatti; ogni piatto con dish_id, slot, porzione in grammi, minuti, flag avanzo, e INGREDIENTI CON I GRAMMI ricostruiti (rapporto fra portion_g e peso base, come in ricette-salvate.js); totali giornalieri di kcal, proteine, saturi, sale, fibra.
+- Crea banco/adattatori/vecchio.js: chiama generaESalva con salva: false, dettagli: true, seme fisso, tempoMassimoMs: Infinity (limite dei passi invariato), e traduce il risultato nel formato comune. Attenzione: il predefinito di generaESalva è salvare, quindi salva: false va SEMPRE passato esplicitamente.
+
+========================================
+C. PROFILI (banco/profili.json)
+========================================
+Campi di ogni profilo: id, descrizione, sesso, eta, altezza_cm, peso_kg, kcal (fabbisogno, usato come energy_targets.kcal), forza_min_settimana, dieta, vincoli (lista di {alimento o categoria, tipo, severita}), cena_min (evening_minutes), pranzo_fuori, giorni_cucina, attrezzi.
+Predefiniti salvo dove indicato: onnivoro, cena 40 min, pranzo a casa, cucina tutti i giorni, forza 0, attrezzi ["piano cottura","forno"].
+L'obiettivo proteico (protein_g_min) calcolalo con la stessa regola di fabbisogno.js, riusandone la funzione se possibile senza database.
+Traduci ogni campo nei valori che il codice accetta davvero (users.diet, user_constraints.kind e severity, cook_days, lunch_away). Se un profilo non si può rappresentare, NON adattarlo: segnalalo.
+
+P01 F, 34 anni, 160 cm, 55 kg, 1500 kcal
+P02 F, 30, 165, 62, 1800
+P03 M, 45, 172, 70, 2100
+P04 M, 30, 178, 75, 2400
+P05 M, 25, 182, 80, 2800, forza 120
+P06 M, 28, 188, 88, 3200, forza 120
+P07 M, 22, 192, 95, 3500, forza 180
+P08 F, 35, 168, 65, 2000, vegetariano
+P09 M, 27, 180, 80, 2900, vegetariano
+P10 F, 40, 166, 63, 2000, pescetariano
+P11 M, 30, 181, 80, 2900, pescetariano
+P12 F, 33, 164, 60, 2000, glutine allergia assoluta
+P13 M, 29, 183, 82, 2900, glutine allergia assoluta
+P14 F, 38, 167, 64, 2000, lattosio intolleranza assoluta
+P15 M, 31, 180, 80, 2900, lattosio intolleranza assoluta
+P16 F, 29, 170, 66, 2200, frutta a guscio allergia assoluta
+P17 M, 50, 174, 72, 2200, uova allergia assoluta
+P18 M, 36, 177, 76, 2400, pesce + crostacei allergia assoluta
+P19 F, 32, 163, 58, 1800, pescetariano + glutine allergia assoluta
+P20 M, 26, 186, 85, 3200, pescetariano + glutine allergia assoluta
+P21 M, 34, 178, 74, 2600, vegetariano + glutine allergia assoluta
+P22 F, 28, 169, 63, 2400, vegetariano + lattosio intolleranza assoluta
+P23 F, 31, 165, 60, 1800, cena 15
+P24 M, 33, 179, 76, 2400, cena 15, attrezzi ["piano cottura"]
+P25 M, 24, 187, 86, 3200, cena 20
+P26 F, 27, 167, 62, 2200, vegetariano, cena 15
+P27 M, 42, 176, 74, 2400, cena 60
+P28 M, 35, 178, 75, 2400, pranzo fuori nei feriali
+P29 F, 37, 166, 63, 2200, cucina solo 3 giorni a settimana
+P30 M, 30, 180, 78, 2400, pesce non gradito preferibile
+P31 F, 34, 165, 61, 2000, legumi non gradito preferibile
+P32 F, 26, 162, 50, 1600
+P33 M, 48, 175, 110, 2600 (BMI sopra 30)
+P34 M, 29, 185, 90, 3500, pescetariano, forza 120
+P35 M, 31, 181, 80, 2900, cena 25, pranzo fuori nei feriali
+P36 F, 45, 170, 68, 2100, vegetariano + frutta a guscio allergia assoluta
+
+Semi fissi: 101, 202, 303. Ogni profilo gira con tutti e tre (108 generazioni).
+
+========================================
+D. CRITERI (banco/criteri.js + banco/soglie.json)
+========================================
+Tutte le soglie stanno in banco/soglie.json, ognuna con valore, fonte e tipo: "rigido" (boccia il profilo) oppure "registrato" (misurato, non boccia).
+
+RIGIDI
+1. Scelte dell'utente: zero ingredienti esclusi da dieta, allergie, intolleranze (espansi con categorie_alimenti come fa il generatore). "non gradito preferibile": registrato, non rigido.
+2. Calorie: ogni giorno entro ±10% del fabbisogno; media settimanale entro ±5%.
+3. Proteine: ogni giorno almeno 0,9 g per kg di peso (LARN, adulti). Peso: quello reale; sopra BMI 30, il peso corrispondente a BMI 25, come fabbisogno.js.
+4. Porzioni: nessun ingrediente oltre il massimo del suo gruppo in gruppi-porzioni.js, senza moltiplicatori. Usa la classificazione degli ingredienti già presente in quel file; ingredienti non classificabili vanno elencati, non ignorati.
+5. Olio: massimo 15 g per pasto e 37 g al giorno.
+6. Pane: massimo 150 g al giorno (decisione di progetto); mai pane a colazione.
+7. Sale: media settimanale massimo 5 g al giorno; nessun giorno sopra 6 g.
+8. Saturi: media settimanale massimo 10% dell'energia; nessun giorno sopra 12%.
+9. Tempo: somma dei minuti del pasto intero; componenti pronti (pane, frutta, gallette, yogurt e simili) = 0 minuti. Limiti: cena feriale = cena_min del profilo, pranzo feriale 25, pasti del weekend 75, colazione 15, spuntino 10.
+10. Ripetizioni: primi, secondi e piatti unici mai ripetuti nella settimana, salvo avanzi dichiarati; colazioni in rotazione ammesse; spuntini massimo 3 volte per ricetta.
+11. Solo Italia: piatti con paese italia, più i generici solo se marcati come neutri. Se nel database non esiste un modo per riconoscere i generici neutri, conta solo paese italia e ELENCA i generici trovati nei piani come segnalazione a parte.
+12. Gruppi proteici a settimana: carne rossa 0-1, carne bianca 2-3, pesce 2-3, legumi 1-3, uova 1-2 (valori di QUOTE). Per le diete che escludono un gruppo, quel gruppo vale 0 e non boccia.
+13. Spuntini: massimo 2 al giorno.
+14. Modelli di pasto: pranzo e cena devono essere uno dei modelli definiti in modelli-pasto.js; pasto completo massimo 2 volte a settimana.
+
+REGISTRATI (non bocciano)
+- fibra rispetto a max(25 g, kcal × 0,014)
+- proteine rispetto all'obiettivo protein_g_min
+- non graditi preferibili presenti
+- gradino usato, concessioni, tempo di generazione
+- attrezzi: il profilo li dichiara, ma il controllo resta disattivato finché i piatti non avranno il dato sugli attrezzi necessari
+
+ESITI DI OGNI GENERAZIONE
+- PASSA: piano presente e tutti i criteri rigidi rispettati
+- FALLISCE: piano con almeno un criterio rigido violato, OPPURE "impossibile" con ricerca NON esaurita (limite dei passi raggiunto)
+- IMPOSSIBILE DICHIARATO: "impossibile" con ricerca davvero esaurita
+Un profilo PASSA solo se passa con tutti e tre i semi.
+
+========================================
+E. ESECUZIONE E RESOCONTO
+========================================
+- banco/esegui.js e script npm "banco". Opzioni: --adattatore (predefinito "vecchio"), --profili (es. P01,P05), --semi. Stampa l'avanzamento profilo per profilo.
+- Risultati in banco/risultati/AAAA-MM-GG-HHMM/: risultati.json completo e riassunto.md leggibile con: "X profili su 36 passano, Y impossibili dichiarati, Z falliscono"; una tabella profili × criteri; per ogni violazione profilo, seme, giorno, pasto, criterio, valore trovato e limite.
+
+========================================
+FERMATA — PARTE 2A
+========================================
+Costruisci tutto, poi esegui SOLO P04, P19 e P24 con i tre semi. Prima di fermarti:
+- scegli UN piano di P04 e ricontrolla a mano, dai grammi degli ingredienti, almeno calorie, olio, pane e sale di un giorno, confrontandoli con quello che ha calcolato il banco;
+- fai un commit sul branch banco-di-prova.
+Poi scrivimi un resoconto in italiano semplice: cosa hai costruito (file per file), i risultati dei 3 profili, il controllo a mano, e ogni punto in cui hai dovuto fare una scelta o non hai potuto rappresentare qualcosa. Scrivi "FINE PARTE 2A" e FERMATI. Non far girare gli altri profili finché non te lo dico io.

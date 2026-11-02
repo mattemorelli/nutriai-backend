@@ -1,0 +1,96 @@
+{
+  "test_sintetici": 19,
+  "verifiche": [
+    {
+      "profilo": "P04",
+      "seme": 101,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "95b310b3f5c8fd258e7ff9b13978ce4b41e1c5af92745006113b74e1e06cf611",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 603.529167,
+      "tempo_seconda_ms": 621.9811249999999
+    },
+    {
+      "profilo": "P04",
+      "seme": 202,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "d18c15ed6e67f5c4dc4cfb92dff3ca9cff97f89b2ea2a57231bea16d4fa37840",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 1055.56125,
+      "tempo_seconda_ms": 1098.5810840000001
+    },
+    {
+      "profilo": "P04",
+      "seme": 303,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "fc24d69bcf4299636e3630d183636ca92ff1c41af9960d96f59bbefc39f3acf8",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 471.895334,
+      "tempo_seconda_ms": 479.667375
+    },
+    {
+      "profilo": "P19",
+      "seme": 101,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "a871a89ec46850301cc410f342ead77eefb2366ddd8926280c7437a43b98c820",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 2112.6813749999997,
+      "tempo_seconda_ms": 2116.90875
+    },
+    {
+      "profilo": "P19",
+      "seme": 202,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "fdca5025bdc72651e9e9774a50116b2d96794cfd95a03df1741420f8cffaf4f1",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 1406.146667,
+      "tempo_seconda_ms": 1402.456125
+    },
+    {
+      "profilo": "P19",
+      "seme": 303,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "35b77f5ca3075f3223dcce073430add601629e1f9fc3a9a45552f5b64ba5d18c",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 5496.480042,
+      "tempo_seconda_ms": 5433.37925
+    },
+    {
+      "profilo": "P24",
+      "seme": 101,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "fbbe1291d705c96d5bf270821911f38f6c4f0e8d8979982c0e5d2ab3f40db3d8",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 987.261625,
+      "tempo_seconda_ms": 991.043417
+    },
+    {
+      "profilo": "P24",
+      "seme": 202,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "f13b5086f6fa70045b2688e5b84d1eda6d122dfee2427ea1711e5433476e883b",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 620.9032080000001,
+      "tempo_seconda_ms": 621.958584
+    },
+    {
+      "profilo": "P24",
+      "seme": 303,
+      "risposta_generatore_identica": true,
+      "risposta_sha256": "098ff382baf37e841fd253d744bb54b32025d0099c3b52f17886284252bbf4b8",
+      "gruppi_proteici_confrontati_con_arricchisciPiattiDaCache": true,
+      "tempo_prima_ms": 243.25758299999998,
+      "tempo_seconda_ms": 240.303625
+    }
+  ],
+  "ripetizioni_identiche": 9,
+  "totale_chiamate_generatore": 18,
+  "profili_generati": [
+    "P04",
+    "P19",
+    "P24"
+  ],
+  "profili_non_generati": 33,
+  "accessi_database_generazione": 0,
+  "fotografia_transazione_sola_lettura": "on"
+}

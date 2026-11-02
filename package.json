@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "verifica": "node scripts/verifica.js"
+    "verifica": "node scripts/verifica.js",
+    "banco": "node banco/esegui.js"
   },
   "engines": {
     "node": ">=20"

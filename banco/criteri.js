@@ -1,0 +1,127 @@
+'use strict';
+const assert=require('node:assert/strict');
+const soglie=require('./soglie.json');
+const {TETTO,TETTO_PASTA_RISO}=require('../gruppi-porzioni');
+const {QUOTE,CATEGORIE_DIETA,CONTENUTE_IN,GRUPPO_DA_CATEGORIA,caricaVincoli}=require('../genera');
+const {creaClient,ID,datiProfilo}=require('./client-memoria');
+const {modello,CAMPI}=require('./catalogo');
+const RIGIDI=Object.keys(soglie.criteri).filter(k=>soglie.criteri[k].tipo==='rigido');
+const EPS=1e-8; // Solo errore numerico floating point, non tolleranza nutrizionale.
+const finito=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+function verificaFonti(){
+  assert.deepEqual(soglie.criteri.porzioni.valore,{gruppi:TETTO,pasta_riso:TETTO_PASTA_RISO},'I tetti originali sono cambiati: serve revisione esplicita delle soglie');
+  assert.deepEqual(soglie.criteri.quote.valore,Object.fromEntries(Object.entries(QUOTE).map(([k,q])=>[k,{min:q.min,max:q.max}])),'QUOTE cambiate: non aggiorno le soglie automaticamente');
+}
+function validaFormato(p){
+  if(p.versione_formato!==1||!['piano','impossibile'].includes(p.esito)||typeof p.ricerca_esaurita!=='boolean'||!finito(p.tempo_ms)||!Number.isInteger(p.seme)||!Array.isArray(p.concessioni))throw new Error('Formato comune non valido');
+  if(p.esito==='impossibile'){if(!p.motivo||p.giorni?.length)throw new Error('Impossibilità senza motivo o con piano parziale');return;}
+  if(!p.gradino||!Array.isArray(p.giorni)||p.giorni.length!==7||new Set(p.giorni.map(g=>g.giorno)).size!==7)throw new Error('Servono sette giorni distinti e un gradino esplicito');
+  for(const g of p.giorni){
+    if(!Number.isInteger(g.giorno)||g.giorno<1||g.giorno>7||!Array.isArray(g.pasti)||new Set(g.pasti.map(m=>m.id)).size!==g.pasti.length)throw new Error('Giorno o occasioni non validi');
+    const tot=Object.fromEntries(Object.keys(CAMPI).map(k=>[k,0]));
+    for(const m of g.pasti){
+      if(!['colazione','pranzo','cena','spuntino'].includes(m.tipo)||!m.piatti?.length)throw new Error('Pasto non valido');
+      for(const d of m.piatti){
+        if(!d.dish_id||!d.slot||!finito(d.porzione_g)||d.porzione_g<=0||!finito(d.minuti)||typeof d.avanzo!=='boolean'||!Array.isArray(d.ruoli_coperti)||!d.ingredienti?.length)throw new Error('Piatto incompleto');
+        let grammi=0;const t=Object.fromEntries(Object.keys(CAMPI).map(k=>[k,0]));
+        for(const i of d.ingredienti){
+          if(!i.food_id||!finito(i.grammi)||!Object.hasOwn(i,'gruppo')||!Array.isArray(i.categorie))throw new Error('Ingrediente incompleto');
+          grammi+=i.grammi;
+          for(const k of Object.keys(CAMPI)){if(!finito(i.nutrienti_100g?.[k]))throw new Error('Nutriente assente: '+i.food_id+'.'+k);t[k]+=i.grammi*i.nutrienti_100g[k]/100;}
+        }
+        if(Math.abs(grammi-d.porzione_g)>EPS*Math.max(1,grammi))throw new Error('Grammi ingredienti diversi dalla porzione');
+        for(const k of Object.keys(CAMPI)){if(!finito(d.totali?.[k])||Math.abs(t[k]-d.totali[k])>EPS*Math.max(1,t[k]))throw new Error('Totale piatto incoerente: '+k);tot[k]+=t[k];}
+      }
+    }
+    for(const k of Object.keys(CAMPI))if(!finito(g.totali?.[k])||Math.abs(tot[k]-g.totali[k])>EPS*Math.max(1,tot[k]))throw new Error('Totale giorno incoerente: '+k);
+  }
+}
+async function valuta(piano,profilo,foto){
+  verificaFonti();validaFormato(piano);
+  if(piano.esito==='impossibile')return{esito:piano.ricerca_esaurita?'IMPOSSIBILE DICHIARATO':'FALLISCE',criteri:Object.fromEntries(RIGIDI.map(k=>[k,'NON VALUTABILE'])),violazioni:[],registrati:{motivo:piano.motivo,ricerca_esaurita:piano.ricerca_esaurita,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:false}}};
+  const lim=k=>soglie.criteri[k].valore;
+  const violazioni=[],nonClassificati=[],preferenze=[],fibra=[],proteineTarget=[];
+  const segnala=(criterio,giorno,pasto,valore,limite,messaggio,dettagli={})=>violazioni.push({profilo:profilo.id,seme:piano.seme,giorno,pasto,criterio,valore,limite,messaggio,...dettagli});
+  const max=(k,g,m,v,l,msg,extra)=>{if(v>l+EPS)segnala(k,g,m,v,l,msg,extra);};
+  const min=(k,g,m,v,l,msg,extra)=>{if(v+EPS<l)segnala(k,g,m,v,l,msg,extra);};
+  const vincoli=await caricaVincoli(creaClient(foto,profilo),ID,profilo.dieta);
+  const peso=profilo.peso_kg/(profilo.altezza_cm/100)**2>lim('proteine_minime').bmi_correzione?lim('proteine_minime').bmi_riferimento*(profilo.altezza_cm/100)**2:profilo.peso_kg;
+  const target=datiProfilo(profilo).energy_targets[0].protein_g_min;
+  const frequenze={},usiPrincipali=new Map(),usiSpuntini=new Map();let completi=0;
+  const generici=[];
+  for(const g of piano.giorni.slice().sort((a,b)=>a.giorno-b.giorno)){
+    const n=g.giorno,t=g.totali;let olioG=0,paneG=0;
+    const kcal=lim('calorie');
+    min('calorie',n,null,t.kcal,profilo.kcal*(1-kcal.giorno_tolleranza),'Calorie sotto il minimo giornaliero');
+    max('calorie',n,null,t.kcal,profilo.kcal*(1+kcal.giorno_tolleranza),'Calorie sopra il massimo giornaliero');
+    min('proteine_minime',n,null,t.proteine_g,peso*lim('proteine_minime').g_kg,'Proteine sotto il minimo dal peso');
+    max('sale',n,null,t.sale_g,lim('sale').giorno_g,'Sale sopra il massimo giornaliero');
+    if(t.kcal<=0)throw new Error('Energia giornaliera nulla');
+    max('saturi',n,null,t.saturi_g*9/t.kcal,lim('saturi').giorno_frazione_energia,'Saturi sopra il massimo giornaliero');
+    fibra.push({giorno:n,valore:t.fibra_g,minimo:Math.max(lim('fibra').min_g,t.kcal*lim('fibra').g_kcal)});
+    proteineTarget.push({giorno:n,valore:t.proteine_g,obiettivo:target,rapporto:t.proteine_g/target});
+    for(const tipo of ['colazione','pranzo','cena'])if(!g.pasti.some(m=>m.tipo===tipo))segnala(tipo==='colazione'?'tempo':'modelli',n,tipo,0,1,'Pasto obbligatorio assente');
+    max('spuntini',n,'spuntino',g.pasti.filter(m=>m.tipo==='spuntino').length,lim('spuntini'),'Troppi spuntini');
+    for(const m of g.pasti){
+      let olioP=0;const gruppiPasto=new Set();
+      const modelloEffettivo=['pranzo','cena'].includes(m.tipo)?modello(m.piatti):m.tipo;
+      if(['pranzo','cena'].includes(m.tipo)){
+        if(!lim('modelli').ammessi.includes(modelloEffettivo)||m.modello!==modelloEffettivo)segnala('modelli',n,m.id,{dichiarato:m.modello,effettivo:modelloEffettivo},lim('modelli').ammessi,'Struttura del pasto non ammessa');
+        if(modelloEffettivo==='completo')completi++;
+      }
+      const budget=m.tipo==='colazione'?lim('tempo').colazione:m.tipo==='spuntino'?lim('tempo').spuntino:n>5?lim('tempo').weekend:m.tipo==='pranzo'?lim('tempo').pranzo_feriale:profilo.cena_min;
+      max('tempo',n,m.id,m.piatti.reduce((s,d)=>s+d.minuti,0),budget,'Somma dei minuti oltre il tempo del pasto');
+      for(const d of m.piatti){
+        const extra={dish_id:d.dish_id,piatto:d.nome};
+        const generico=lim('solo_italia').paesi_generici.includes(d.paese);
+        if(d.paese!==lim('solo_italia').paese&&!(generico&&d.profilo===lim('solo_italia').profilo_generico))segnala('solo_italia',n,m.id,{paese:d.paese,profilo:d.profilo},lim('solo_italia'),'Piatto fuori dal perimetro Italia/neutri',extra);
+        if(generico)generici.push({giorno:n,pasto:m.id,...extra,paese:d.paese,profilo:d.profilo,ammesso:d.profilo===lim('solo_italia').profilo_generico});
+        if(d.ruoli_coperti.includes('proteina_principale')&&d.gruppo_proteico&&['pranzo','cena'].includes(m.tipo))gruppiPasto.add(d.gruppo_proteico);
+        if(m.tipo==='spuntino'){
+          const v=(usiSpuntini.get(d.dish_id)||0)+1;usiSpuntini.set(d.dish_id,v);
+          max('ripetizioni',n,m.id,v,lim('ripetizioni').spuntino,'Spuntino ripetuto oltre il massimo settimanale',extra);
+        }
+        if(['primo','secondo'].includes(d.slot)||modelloEffettivo==='piatto_unico'){
+          if(!d.avanzo){const v=(usiPrincipali.get(d.dish_id)||0)+1;usiPrincipali.set(d.dish_id,v);max('ripetizioni',n,m.id,v,lim('ripetizioni').principali,'Portata principale ripetuta',extra);}
+          else if(!usiPrincipali.has(d.dish_id))segnala('ripetizioni',n,m.id,'avanzo senza precedente preparazione','preparazione precedente','Avanzo non verificabile',extra);
+        }
+        for(const i of d.ingredienti){
+          const info={...extra,food_id:i.food_id,alimento:i.nome};
+          if(i.grammi>EPS&&vincoli.foodIdVietati.has(i.food_id))segnala('scelte_utente',n,m.id,i.grammi,lim('scelte_utente'),'Ingrediente escluso da dieta o vincolo assoluto',info);
+          if(i.grammi>EPS&&vincoli.foodIdSgraditi.has(i.food_id))preferenze.push({giorno:n,pasto:m.id,grammi:i.grammi,...info});
+          if(i.gruppo==null)nonClassificati.push({giorno:n,pasto:m.id,grammi:i.grammi,...info});
+          else {
+            const tetto=i.gruppo==='pasta_riso'?lim('porzioni').pasta_riso[modelloEffettivo==='piatto_unico'?'piatto_unico':'primo_con_secondo']:lim('porzioni').gruppi[i.gruppo];
+            if(!finito(tetto))throw new Error('Gruppo classificato senza tetto: '+i.gruppo);
+            max('porzioni',n,m.id,i.grammi,tetto,'Ingrediente oltre il massimo senza moltiplicatori',{...info,gruppo:i.gruppo});
+          }
+          if(i.gruppo==='olio')olioP+=i.grammi;
+          if(i.gruppo==='pane'){paneG+=i.grammi;if(m.tipo==='colazione')max('pane',n,m.id,i.grammi,lim('pane').colazione_g,'Pane a colazione',info);}
+        }
+      }
+      for(const gr of gruppiPasto)frequenze[gr]=(frequenze[gr]||0)+1;
+      olioG+=olioP;max('olio',n,m.id,olioP,lim('olio').pasto_g,'Olio oltre il massimo per pasto');
+    }
+    max('olio',n,null,olioG,lim('olio').giorno_g,'Olio oltre il massimo giornaliero');
+    max('pane',n,null,paneG,lim('pane').giorno_g,'Pane oltre il massimo giornaliero');
+  }
+  const somma=k=>piano.giorni.reduce((s,g)=>s+g.totali[k],0);
+  const mediaKcal=somma('kcal')/7;
+  min('calorie',null,null,mediaKcal,profilo.kcal*(1-lim('calorie').media_tolleranza),'Media calorica settimanale sotto il minimo');
+  max('calorie',null,null,mediaKcal,profilo.kcal*(1+lim('calorie').media_tolleranza),'Media calorica settimanale sopra il massimo');
+  max('sale',null,null,somma('sale_g')/7,lim('sale').media_g,'Media settimanale del sale oltre il massimo');
+  max('saturi',null,null,somma('saturi_g')*9/somma('kcal'),lim('saturi').media_frazione_energia,'Saturi oltre il massimo energetico della settimana');
+  max('modelli',null,null,completi,lim('modelli').completo_settimana_max,'Troppi pasti completi nella settimana');
+  const escluse=new Set((CATEGORIE_DIETA[profilo.dieta]||[]).flatMap(c=>[c,...(CONTENUTE_IN[c]||[])]));
+  const esenzioni=[];
+  for(const [gr,q] of Object.entries(lim('quote'))){
+    const categorie=GRUPPO_DA_CATEGORIA.find(([nome])=>nome===gr)[1];
+    const escluso=categorie.every(c=>escluse.has(c));
+    if(escluso)esenzioni.push(gr);
+    const n=frequenze[gr]||0;
+    if(!escluso)min('quote',null,null,n,q.min,'Frequenza proteica sotto il minimo',{gruppo:gr});
+    max('quote',null,null,n,escluso?0:q.max,'Frequenza proteica sopra il massimo',{gruppo:gr});
+  }
+  return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
+}
+module.exports={valuta,validaFormato,verificaFonti,RIGIDI};
