@@ -1,0 +1,24 @@
+{
+  "file_tracciati_preesistenti_verificati": 383,
+  "file_preesistenti_modificati": [],
+  "manifest_prima_sha256": "06cfdce2fb2d47145b24791c3482cb5e3df2c93e4be1bb9d1038d04b097bbf0c",
+  "fotografia_sha256": "482ba68eea06cd49612662540bb3fc4efa15adafb1a774d3f76c7595a1ba0a13",
+  "soglie_sha256": "6089e754f4a218ae4f1a40cc1f8294e0cc9c489de908dffb01acfe779fa372da",
+  "combinazioni_eseguite": 108,
+  "profili": 36,
+  "semi": [
+    101,
+    202,
+    303
+  ],
+  "piani": 104,
+  "impossibili_non_esauriti": 4,
+  "impossibili_dichiarati": 0,
+  "errori_esecuzione": 0,
+  "violazioni": 6961,
+  "modelli_null": 269,
+  "pranzi_proteici_con_contorno_null": 40,
+  "alimenti_non_classificati_unici": 41,
+  "piatti_fuori_perimetro_unici": 33,
+  "test_analisi": "Riconciliazione conteggi con i singoli ingredienti, pasti e segnalazioni originali; completezza delle 108 coppie profilo/seme e delle proposte 41+33 verificata."
+}
