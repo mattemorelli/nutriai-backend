@@ -3,6 +3,13 @@ const {classificaGruppo,risolviGruppo}=require('../gruppi-porzioni');
 const {gruppoDa,GENERICI}=require('../genera');
 const soglie=require('./soglie.json');
 const CAMPI={kcal:'kcal_100g',proteine_g:'protein_100g',saturi_g:'sat_fat_100g',sale_g:'salt_100g',fibra_g:'fibre_100g'};
+const FONTE_DECISIONI_2C='decisione di progetto, 2 novembre 2026';
+// Assegnazioni approvate per gli alimenti identificati nella PARTE 2B.
+// Categorie allergeniche e classificatore originale restano intatti.
+const ASSEGNAZIONI_2C={gallette_riso_it:'fette_biscottate',bietola_it:'verdura',pastinaca_it:'verdura',grano_saraceno_it:'pasta_riso',miglio_it:'pasta_riso','169745':'pasta_riso',crema_riso_it:'cereali_colazione',latte_mandorla_it:'latte'};
+function gruppoIngrediente(f,categorie){
+  return ASSEGNAZIONI_2C[f.id]??risolviGruppo(classificaGruppo(f.name_it,f.fat_100g,categorie,f.categoria_impatto));
+}
 const totaleVuoto=()=>Object.fromEntries(Object.keys(CAMPI).map(k=>[k,0]));
 function indici(foto){
   const tab=n=>{if(!foto.tabelle[n])throw new Error('Tabella assente nella fotografia: '+n);return foto.tabelle[n].righe;};
@@ -12,9 +19,11 @@ function indici(foto){
   return {alimenti,piatti,categorie,ingredienti};
 }
 function modello(piatti){
-  const copre=(p,r)=>p.ruoli_coperti.includes(r),ruoli=new Set(piatti.flatMap(p=>p.ruoli_coperti));
+  const copre=(p,r)=>p.ruoli_coperti.includes(r),principali=piatti.filter(p=>['primo','secondo'].includes(p.slot));
+  // Il ruolo proteico di un contorno (es. taccole/germogli) non basta.
+  const ruoli=new Set(piatti.flatMap(p=>p.ruoli_coperti.filter(r=>r!=='proteina_principale'||p.slot!=='contorno')));
   if(!ruoli.has('proteina_principale')||!ruoli.has('verdura'))return null;
-  if(piatti.length===1&&['proteina_principale','verdura','base_amidacea'].every(r=>copre(piatti[0],r)))return 'piatto_unico';
+  if(principali.length===1&&['proteina_principale','base_amidacea'].every(r=>copre(principali[0],r))&&piatti.every(p=>p===principali[0]||p.slot==='contorno'))return 'piatto_unico';
   const primo=piatti.some(p=>p.slot==='primo'&&!copre(p,'proteina_principale'));
   const secondo=piatti.some(p=>p.slot==='secondo'&&copre(p,'proteina_principale'));
   if(primo&&secondo&&ruoli.has('base_amidacea'))return 'completo';
@@ -34,7 +43,7 @@ function ricostruisci(r,idx){
       if(typeof f[c]!=='number'||!Number.isFinite(f[c])||f[c]<0)throw new Error(`Nutriente non verificabile: ${i.food_id}.${c}`);
       return[k,f[c]];
     }));
-    const gruppo=risolviGruppo(classificaGruppo(f.name_it,f.fat_100g,idx.categorie[f.id],f.categoria_impatto));
+    const gruppo=gruppoIngrediente(f,idx.categorie[f.id]);
     return{food_id:f.id,nome:f.name_it||f.name,stato:f.stato,grammi,gruppo,categorie:[...(idx.categorie[f.id]||[])],nutrienti_100g};
   });
   // gruppoDa legge protein_100g (non un campo proteina precalcolato).
@@ -47,4 +56,4 @@ function ricostruisci(r,idx){
   const totali=totaleVuoto();for(const i of ingredienti)for(const k of Object.keys(CAMPI))totali[k]+=i.grammi*i.nutrienti_100g[k]/100;
   return {dish_id:d.id,nome:d.name,slot:r.slot,porzione_g:r.portion_g,minuti:componente_pronto?0:d.prep_min,minuti_catalogo:d.prep_min,componente_pronto,avanzo:Boolean(r.avanzi),paese:d.paese,profilo:d.profilo,generico:GENERICI.includes(d.paese),ruoli_coperti:d.ruoli_coperti||[],gruppo_proteico:gruppoDa(prot,idx.categorie),ingredienti,totali};
 }
-module.exports={indici,ricostruisci,modello,totaleVuoto,CAMPI};
+module.exports={indici,ricostruisci,modello,totaleVuoto,CAMPI,gruppoIngrediente,ASSEGNAZIONI_2C,FONTE_DECISIONI_2C};

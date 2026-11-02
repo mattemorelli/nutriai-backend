@@ -1,0 +1,214 @@
+{
+  "branch": "banco-di-prova",
+  "commit_di_partenza": "2b4b05a3ab390853d41ded91b9e47495989857b3",
+  "file_tracciati_controllati": 387,
+  "file_modificati": [
+    "banco/README.md",
+    "banco/catalogo.js",
+    "banco/criteri.js",
+    "banco/esegui.js",
+    "banco/formato-piano.md",
+    "banco/fotografa-catalogo.js",
+    "banco/soglie.json",
+    "banco/test/banco.test.js"
+  ],
+  "fuori_banco_invariato": true,
+  "risultati_e_fotografie_precedenti_invariati": true,
+  "profili_invariati": true,
+  "semi_completi": true,
+  "errori_esecuzione": 0,
+  "piani_prodotti": 107,
+  "catalogo_sha256": "c21409ee4bedd6db5ef1296e1f0acfb2dd044036609b5b868ecc623f993d7096",
+  "differenze_dishes": {
+    "1c7fce71-8b53-4e58-83aa-3ac4d12e7317": [
+      "paese"
+    ],
+    "2945e33c-a52f-42e4-b11a-846aa53a46c3": [
+      "paese"
+    ],
+    "4d4581d4-1903-453a-a460-941ba99f4b3b": [
+      "paese"
+    ],
+    "53fa0f8f-8079-4ba0-b64a-9ba3aa3f18d9": [
+      "paese"
+    ],
+    "69f80bbd-ae77-4348-822c-310bd9285ca9": [
+      "paese"
+    ],
+    "7b13a60b-59b2-49ba-8abe-dd5c6444b399": [
+      "paese"
+    ],
+    "7c2eee64-043b-459d-bdaa-85f6e4da55e5": [
+      "paese"
+    ],
+    "85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa": [
+      "paese"
+    ],
+    "8aff5843-2bf3-4f78-acc3-49d05945d35d": [
+      "paese"
+    ],
+    "95167b59-8550-4b85-95b9-0b3d34a437ea": [
+      "paese"
+    ],
+    "a070a043-a86b-4f04-a723-19f3e89cf47b": [
+      "paese"
+    ],
+    "a2900001-0000-0000-0000-000000000003": [
+      "paese"
+    ],
+    "b3000002-0000-0000-0000-000000000008": [
+      "mercati"
+    ],
+    "c2000001-0000-0000-0000-000000000005": [
+      "paese"
+    ],
+    "c2000001-0000-0000-0000-000000000009": [
+      "paese"
+    ],
+    "c2000001-0000-0000-0000-000000000017": [
+      "paese"
+    ],
+    "c2000001-0000-0000-0000-000000000042": [
+      "paese"
+    ],
+    "c2000001-0000-0000-0000-000000000046": [
+      "paese"
+    ],
+    "c2000001-0000-0000-0000-000000000058": [
+      "paese"
+    ],
+    "c2000001-0000-0000-0000-000000000067": [
+      "paese"
+    ],
+    "d4a4ccda-9773-4393-a4a4-5d9225a0258c": [
+      "paese"
+    ],
+    "e63b3c63-6e30-483b-b1c4-52a0c26bd687": [
+      "paese"
+    ],
+    "ecddb9b8-6aaf-44de-aebc-fee009e7a509": [
+      "paese"
+    ],
+    "f2000001-0000-0000-0000-000000000003": [
+      "paese"
+    ],
+    "f27a67f4-1547-4455-8e6d-07b33f2ed596": [
+      "paese"
+    ],
+    "fd453211-c2cf-4ab4-bc0f-eda592f03d3f": [
+      "paese"
+    ],
+    "fdc0cd6b-53f1-4fb0-966f-8728c33fa23b": [
+      "paese"
+    ],
+    "fe51cad8-5beb-4cfc-8a69-12974154ddc7": [
+      "name",
+      "name_en",
+      "paese"
+    ]
+  },
+  "altre_tabelle_fotografia_invariate": true,
+  "eccezione_automatica": "quadrio_internal.catalogo_versione: 36 -> 39 per i trigger delle tre UPDATE",
+  "risultati_sha256": "831bb391922b45950d8a26273f5e5ecfa715379e54acfd58e6ad7aa568d23e9b",
+  "codice_banco_usato": {
+    "banco/adattatori/vecchio.js": "798913b48138d33b9c4499d17d74ab21106649352f61fe795d8c6ff06e9b292a",
+    "banco/catalogo-2c.js": "7f183bba8e8f3a6cda6d4ae4b74e65953f3f49f76f0f99bf34477341b46d5f18",
+    "banco/catalogo.js": "569cb84cd812dd1d9ea6078b46bf3b11bc870448afd178cb85f52079217c1f22",
+    "banco/client-memoria.js": "44bf7dc2b58c7db538dd7d8d7cfb2f7b076c19851f1e9a4cec1e682c713a6612",
+    "banco/criteri.js": "d4df35158797f7650f95e164e1746fff37229df744bded8ec387198d985d8295",
+    "banco/esegui.js": "7d77693ebf34a5c8a88e806a7e2fe07a16100569cb7b8e3af0394896085d17aa",
+    "banco/fotografa-catalogo.js": "5417ec359d085d8157960eba8997530eb128f8553dba631cb3738e9635918c24",
+    "banco/profili.json": "2f2dc0aaff7d4a6244b662917ec32becd3d98874bb8a81c3c74f94cfb7d7a24f",
+    "banco/soglie.json": "f087f6773178aa954fa12a62aa67a14f61257053f46e96a3b2922d63c6f93139",
+    "banco/sola-lettura.cjs": "8922b8e79a2f62565599dcf5a8a09e81b05c4f07b3e1e8c897836aa6bd5705f6",
+    "banco/test/2c.test.js": "97a64c50712caa07537f9e84c85ccf5700b400dccdbd664a0ac0326289b298b9",
+    "banco/test/banco.test.js": "3a8f1343467908b0c1235e0a963339cbeacb217e5cbe8064408215ab59403462",
+    "banco/util.js": "147b4f786aa42f1f8c3dfd1e92a78105674653c2577840319a0d22941ae1847e"
+  },
+  "confronto_criteri": {
+    "scelte_utente": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "calorie": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "proteine_minime": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "porzioni": {
+      "prima": 35,
+      "dopo": 36
+    },
+    "olio": {
+      "prima": 35,
+      "dopo": 36
+    },
+    "pane": {
+      "prima": 34,
+      "dopo": 34
+    },
+    "sale": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "saturi": {
+      "prima": 0,
+      "dopo": 0
+    },
+    "tempo": {
+      "prima": 35,
+      "dopo": 31
+    },
+    "ripetizioni": {
+      "prima": 4,
+      "dopo": 4
+    },
+    "solo_italia": {
+      "prima": 35,
+      "dopo": 35
+    },
+    "quote": {
+      "prima": 35,
+      "dopo": 36
+    },
+    "spuntini": {
+      "prima": 20,
+      "dopo": 26
+    },
+    "modelli": {
+      "prima": 35,
+      "dopo": 34
+    }
+  },
+  "contorni_etichettati_proteici_nei_piani": [
+    {
+      "profilo": "P06",
+      "seme": 303,
+      "giorno": 4,
+      "pasto": "pranzo",
+      "dish_id": "c3000001-0000-0000-0000-000000000006",
+      "piatto": "Taccole saltate",
+      "ruoli": [
+        "proteina_principale"
+      ],
+      "motivo": "Etichetta proteica del contorno da correggere; non convalida il modello del pasto",
+      "fonte": "decisione di progetto, 2 novembre 2026"
+    },
+    {
+      "profilo": "P15",
+      "seme": 202,
+      "giorno": 5,
+      "pasto": "pranzo",
+      "dish_id": "c3000001-0000-0000-0000-000000000006",
+      "piatto": "Taccole saltate",
+      "ruoli": [
+        "proteina_principale"
+      ],
+      "motivo": "Etichetta proteica del contorno da correggere; non convalida il modello del pasto",
+      "fonte": "decisione di progetto, 2 novembre 2026"
+    }
+  ]
+}

@@ -27,8 +27,9 @@ function queryFotografia() {
   });
   return `SELECT jsonb_build_object('acquisita_il',statement_timestamp(),'sola_lettura',current_setting('transaction_read_only'),'tabelle',jsonb_object_agg(nome,dati)) AS fotografia FROM (${parti.join(' UNION ALL ')}) t`;
 }
-function fotografa() {
-  const destinazione = path.join(__dirname,'catalogo',dataIt().giorno+'.json');
+function fotografa(etichetta='') {
+  if(etichetta&&!/^[a-zA-Z0-9_-]+$/.test(etichetta))throw new Error('Etichetta della fotografia non valida');
+  const destinazione = path.join(__dirname,'catalogo',dataIt().giorno+(etichetta?'-'+etichetta:'')+'.json');
   if(fs.existsSync(destinazione))throw new Error('Fotografia già presente: non sovrascrivo '+destinazione);
   const sql = queryFotografia();
   const raw = execFileSync(process.execPath,['--require',path.join(__dirname,'sola-lettura.cjs'),path.join(ROOT,'db.js'),sql],{cwd:ROOT,encoding:'utf8',maxBuffer:100*1024*1024,env:{...process.env,PGOPTIONS:'-c default_transaction_read_only=on -c statement_timeout=120000'}});
@@ -46,5 +47,5 @@ function fotografa() {
   console.log(Object.fromEntries(Object.entries(foto.tabelle).map(([n,t])=>[n,t.conteggio])));
   return destinazione;
 }
-if(require.main===module)fotografa();
+if(require.main===module){const args=process.argv.slice(2);if(args.length&&(args.length!==2||args[0]!=='--etichetta'))throw new Error('Uso: node banco/fotografa-catalogo.js [--etichetta 2C]');fotografa(args[1]||'');}
 module.exports={fotografa,queryFotografia,TABELLE};

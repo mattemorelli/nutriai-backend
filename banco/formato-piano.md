@@ -67,3 +67,11 @@ IMPOSSIBILE DICHIARATO richiede assenza del piano e ricerca_esaurita=true.
 Un profilo passa solo con i tre semi fissi; prove con un sottoinsieme dei
 semi sono PARZIALI. Se almeno un seme è impossibile dichiarato e nessuno
 fallisce, il profilo si conta tra gli impossibili dichiarati.
+
+Aggiornamento PARTE 2C, decisione di progetto, 2 novembre 2026: piatto_unico
+richiede una portata principale con proteina_principale e base_amidacea;
+la verdura può stare nella portata o in un contorno facoltativo. I ruoli
+proteici dei contorni restano visibili per la diagnosi ma non convalidano
+il modello. Le altre strutture restano invariate. La classificazione dei
+gruppi è quella del banco, con gli otto food_id approvati in catalogo.js;
+le categorie degli allergeni e tutti i grammi/nutrienti restano intatti.

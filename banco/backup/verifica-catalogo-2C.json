@@ -1,0 +1,375 @@
+{
+  "backup_sha256": "49e9fd2eb6c2ddc334e144f63675a73bd1aff5eef86f0c3ca9c819c248108394",
+  "verificata_il": "2026-11-02T19:19:43.214Z",
+  "righe_verificate": 28,
+  "cambi_paese": 27,
+  "rinomine": 1,
+  "rimozioni_mercato": 1,
+  "ingredienti_invariati": true,
+  "sei_piatti_protetti_invariati": true,
+  "hash_altre_tabelle_invariati": true,
+  "catalogo_versione_prima": [
+    {
+      "id": 1,
+      "versione": 36,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ],
+  "catalogo_versione_dopo": [
+    {
+      "id": 1,
+      "versione": 39,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ],
+  "righe": [
+    {
+      "id": "1c7fce71-8b53-4e58-83aa-3ac4d12e7317",
+      "name": "Lenticchie in umido veloci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "2945e33c-a52f-42e4-b11a-846aa53a46c3",
+      "name": "Insalata di uova e verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "4d4581d4-1903-453a-a460-941ba99f4b3b",
+      "name": "Uova e peperoni in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "53fa0f8f-8079-4ba0-b64a-9ba3aa3f18d9",
+      "name": "Petto di tacchino al timo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "69f80bbd-ae77-4348-822c-310bd9285ca9",
+      "name": "Gamberi aglio e prezzemolo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "7b13a60b-59b2-49ba-8abe-dd5c6444b399",
+      "name": "Tonno e fagioli con rucola",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "7c2eee64-043b-459d-bdaa-85f6e4da55e5",
+      "name": "Tacchino e verza in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa",
+      "name": "Lupini con finocchi, arancia e aceto",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "8aff5843-2bf3-4f78-acc3-49d05945d35d",
+      "name": "Spinaci e uova in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "95167b59-8550-4b85-95b9-0b3d34a437ea",
+      "name": "Pollo alla griglia con rosmarino",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a070a043-a86b-4f04-a723-19f3e89cf47b",
+      "name": "Merluzzo in padella al limone",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a2900001-0000-0000-0000-000000000003",
+      "name": "Seppie con piselli",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b3000002-0000-0000-0000-000000000008",
+      "name": "Salmorejo (crema fredda di pomodoro spagnola)",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000005",
+      "name": "Rombo al cartoccio",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000009",
+      "name": "Gamberetti in insalata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000017",
+      "name": "Cinghiale in umido",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000042",
+      "name": "Platessa con crescione e maggiorana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000046",
+      "name": "Platessa con scarola e maggiorana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000058",
+      "name": "Merluzzo con indivia e timo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000067",
+      "name": "Merluzzo con scarola e timo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "d4a4ccda-9773-4393-a4a4-5d9225a0258c",
+      "name": "Gamberi e zucchine in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e63b3c63-6e30-483b-b1c4-52a0c26bd687",
+      "name": "Cannellini all'aceto rosso con cipolla e pomodorini",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "ecddb9b8-6aaf-44de-aebc-fee009e7a509",
+      "name": "Lenticchie e spinaci in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f2000001-0000-0000-0000-000000000003",
+      "name": "Tonno con fagioli",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f27a67f4-1547-4455-8e6d-07b33f2ed596",
+      "name": "Pollo al limone e spinaci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
+      "name": "Fave e piselli alla menta con aceto bianco",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "fdc0cd6b-53f1-4fb0-966f-8728c33fa23b",
+      "name": "Frittata di spinaci e cipolla",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "fe51cad8-5beb-4cfc-8a69-12974154ddc7",
+      "name": "Uova e broccoli in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Uova e asparagi in padella",
+          "dopo": "Uova e broccoli in padella"
+        },
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Eggs with green vegetables",
+          "dopo": "Eggs and broccoli in a pan"
+        }
+      ]
+    }
+  ]
+}

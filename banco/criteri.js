@@ -8,6 +8,13 @@ const {modello,CAMPI}=require('./catalogo');
 const RIGIDI=Object.keys(soglie.criteri).filter(k=>soglie.criteri[k].tipo==='rigido');
 const EPS=1e-8; // Solo errore numerico floating point, non tolleranza nutrizionale.
 const finito=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+function budgetTempo(tipo,giorno,profilo){
+  const t=soglie.criteri.tempo.valore;
+  if(tipo==='colazione')return t.colazione;
+  if(tipo==='spuntino')return t.spuntino;
+  if(giorno>5)return Math.max(t.weekend.min,Math.min(t.weekend.max,profilo.cena_min+t.weekend.aggiunta));
+  return tipo==='pranzo'?t.pranzo_feriale:profilo.cena_min;
+}
 function verificaFonti(){
   assert.deepEqual(soglie.criteri.porzioni.valore,{gruppi:TETTO,pasta_riso:TETTO_PASTA_RISO},'I tetti originali sono cambiati: serve revisione esplicita delle soglie');
   assert.deepEqual(soglie.criteri.quote.valore,Object.fromEntries(Object.entries(QUOTE).map(([k,q])=>[k,{min:q.min,max:q.max}])),'QUOTE cambiate: non aggiorno le soglie automaticamente');
@@ -40,7 +47,7 @@ async function valuta(piano,profilo,foto){
   verificaFonti();validaFormato(piano);
   if(piano.esito==='impossibile')return{esito:piano.ricerca_esaurita?'IMPOSSIBILE DICHIARATO':'FALLISCE',criteri:Object.fromEntries(RIGIDI.map(k=>[k,'NON VALUTABILE'])),violazioni:[],registrati:{motivo:piano.motivo,ricerca_esaurita:piano.ricerca_esaurita,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:false}}};
   const lim=k=>soglie.criteri[k].valore;
-  const violazioni=[],nonClassificati=[],preferenze=[],fibra=[],proteineTarget=[];
+  const violazioni=[],nonClassificati=[],preferenze=[],fibra=[],proteineTarget=[],contorniProteici=[];
   const segnala=(criterio,giorno,pasto,valore,limite,messaggio,dettagli={})=>violazioni.push({profilo:profilo.id,seme:piano.seme,giorno,pasto,criterio,valore,limite,messaggio,...dettagli});
   const max=(k,g,m,v,l,msg,extra)=>{if(v>l+EPS)segnala(k,g,m,v,l,msg,extra);};
   const min=(k,g,m,v,l,msg,extra)=>{if(v+EPS<l)segnala(k,g,m,v,l,msg,extra);};
@@ -69,10 +76,11 @@ async function valuta(piano,profilo,foto){
         if(!lim('modelli').ammessi.includes(modelloEffettivo)||m.modello!==modelloEffettivo)segnala('modelli',n,m.id,{dichiarato:m.modello,effettivo:modelloEffettivo},lim('modelli').ammessi,'Struttura del pasto non ammessa');
         if(modelloEffettivo==='completo')completi++;
       }
-      const budget=m.tipo==='colazione'?lim('tempo').colazione:m.tipo==='spuntino'?lim('tempo').spuntino:n>5?lim('tempo').weekend:m.tipo==='pranzo'?lim('tempo').pranzo_feriale:profilo.cena_min;
+      const budget=budgetTempo(m.tipo,n,profilo);
       max('tempo',n,m.id,m.piatti.reduce((s,d)=>s+d.minuti,0),budget,'Somma dei minuti oltre il tempo del pasto');
       for(const d of m.piatti){
         const extra={dish_id:d.dish_id,piatto:d.nome};
+        if(d.slot==='contorno'&&d.ruoli_coperti.includes('proteina_principale'))contorniProteici.push({giorno:n,pasto:m.id,...extra,ruoli:d.ruoli_coperti,motivo:'Etichetta proteica del contorno da correggere; non convalida il modello del pasto',fonte:'decisione di progetto, 2 novembre 2026'});
         const generico=lim('solo_italia').paesi_generici.includes(d.paese);
         if(d.paese!==lim('solo_italia').paese&&!(generico&&d.profilo===lim('solo_italia').profilo_generico))segnala('solo_italia',n,m.id,{paese:d.paese,profilo:d.profilo},lim('solo_italia'),'Piatto fuori dal perimetro Italia/neutri',extra);
         if(generico)generici.push({giorno:n,pasto:m.id,...extra,paese:d.paese,profilo:d.profilo,ammesso:d.profilo===lim('solo_italia').profilo_generico});
@@ -122,6 +130,6 @@ async function valuta(piano,profilo,foto){
     if(!escluso)min('quote',null,null,n,q.min,'Frequenza proteica sotto il minimo',{gruppo:gr});
     max('quote',null,null,n,escluso?0:q.max,'Frequenza proteica sopra il massimo',{gruppo:gr});
   }
-  return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
+  return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,contorni_proteici_da_correggere:contorniProteici,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
 }
-module.exports={valuta,validaFormato,verificaFonti,RIGIDI};
+module.exports={valuta,validaFormato,verificaFonti,RIGIDI,budgetTempo};

@@ -79,7 +79,7 @@ test('criteri: somma tempi, spuntini e ripetizione portate contro etichette',asy
   assert.ok(r.violazioni.some(v=>v.criterio==='tempo'&&v.pasto==='cena'&&v.valore===45));
   assert.ok(r.violazioni.some(v=>v.criterio==='spuntini'&&v.valore===3));
   assert.ok(r.violazioni.some(v=>v.criterio==='ripetizioni'));
-  assert.ok(r.violazioni.some(v=>v.criterio==='modelli'&&v.pasto==='cena'));
+  assert.ok(!r.violazioni.some(v=>v.criterio==='modelli'&&v.pasto==='cena')); // 2C: contorno facoltativo con il piatto unico
 });
 test('criteri: proteina dal peso reale/corretto distinta dal target e fibra registrata',async()=>{
   const x=piano();for(const g of x.giorni)for(const d of g.pasti.flatMap(m=>m.piatti)){d.ingredienti[0].nutrienti_100g.proteine_g=20;d.ingredienti[0].nutrienti_100g.fibra_g=0;}

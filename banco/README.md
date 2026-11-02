@@ -11,8 +11,7 @@ Tutti i file nuovi stanno in banco; package.json aggiunge soltanto "banco".
 3. `node --test banco/test/*.test.js`: verifiche sintetiche del banco, senza
    generazioni di altri profili e senza database.
 
-Senza --profili il comando prepara l'esecuzione di tutti i 36 profili: NON
-eseguirlo prima dell'autorizzazione successiva alla 2A. Opzioni disponibili:
+Senza --profili il comando esegue tutti i 36 profili (autorizzato nelle PARTI 2B/2C). Opzioni disponibili:
 --adattatore vecchio, --profili P01,P05, --semi 101,202,303,
 --catalogo banco/catalogo/AAAA-MM-GG.json. Nessun download automatico.
 Il codice di uscita è 1 se il generatore fallisce dei criteri o si verifica
@@ -50,3 +49,26 @@ Le colonne della tabella profili×criteri aggregano tutti i semi: ✗ se un
 seme viola il criterio, ✓ se tutti i semi eseguiti lo rispettano, N/V se
 manca un piano; la colonna esito distingue le prove parziali. Nessun profilo
 non eseguito viene contato come passato o fallito.
+
+## Decisioni PARTE 2C — 2 novembre 2026
+
+Il banco riconosce piatto_unico come una portata principale con proteina e
+amido: verdura nella portata oppure in un contorno facoltativo. Un ruolo
+proteico sul solo contorno non convalida il modello; viene registrato come
+etichetta da correggere, senza modificare i ruoli del catalogo. Gli altri
+modelli e il conteggio delle quote restano invariati.
+
+Otto food_id ricevono il gruppo approvato in catalogo.js (gallette comprese),
+riusando i tetti già congelati; nessun nuovo tetto è applicato a condimenti,
+farine, frutta essiccata o dolci ancora in proposta.
+Pranzo feriale 40 min; pranzo/cena weekend: cena_min+15, entro [40,60].
+
+La fotografia 2C si crea senza sovrascrivere la precedente:
+`node banco/fotografa-catalogo.js --etichetta 2C`.
+Esecuzione: `npm run banco -- --adattatore vecchio --semi 101,202,303
+--catalogo banco/catalogo/2026-11-02-2C.json`.
+
+Le sole scritture DB approvate sono documentate in operazioni-catalogo-2c.json.
+Il backup completo, la transazione SQL e la verifica riga per riga si trovano
+in backup/. Non ripetere l'operazione già verificata. I piani del banco
+continuano a essere generati senza accesso al database.

@@ -1,5 +1,5 @@
 {
-  "versione": 1,
+  "versione": 2,
   "data_decisione": "2026-11-02",
   "criteri": {
     "scelte_utente": {
@@ -93,8 +93,13 @@
     "tempo": {
       "valore": {
         "cena_feriale": "profilo.cena_min",
-        "pranzo_feriale": 25,
-        "weekend": 75,
+        "pranzo_feriale": 40,
+        "weekend": {
+          "da": "profilo.cena_min",
+          "aggiunta": 15,
+          "min": 40,
+          "max": 60
+        },
         "colazione": 15,
         "spuntino": 10,
         "pronti_min": 0
@@ -164,7 +169,7 @@
         ],
         "completo_settimana_max": 2
       },
-      "fonte": "modelli-pasto.js:99-150; decisione di progetto, 2 novembre 2026 (massimo completo)",
+      "fonte": "decisione di progetto, 2 novembre 2026 (definizione piatto_unico PARTE 2C); modelli-pasto.js:99-150 (altre strutture e massimo completo invariati)",
       "tipo": "rigido"
     },
     "fibra": {
@@ -224,9 +229,10 @@
     "porzioni": "Tetto per ingrediente di ogni portata. Pasta/riso: 110g nel piatto unico, 100g negli altri modelli. Nessuna esenzione per condimenti classificati.",
     "saturi_media": "9 * somma saturi_g / somma kcal: percentuale energetica della settimana, non media aritmetica delle percentuali giornaliere.",
     "generici": "Paesi generici elencati in genera.js:36, ammessi soltanto con dishes.profilo=neutro. Altri paesi non ammessi.",
-    "modello": "Derivato dai ruoli e dalle portate effettive secondo modelli-pasto.js; un etichetta dichiarata non rende conforme una struttura incompatibile.",
+    "modello": "Decisione di progetto, 2 novembre 2026, PARTE 2C: una portata principale con proteina e base amidacea; verdura nella stessa portata o in un contorno facoltativo. I contorni etichettati proteici non convalidano il modello. Altre strutture invariate.",
     "ricerca_esaurita": "Vero soltanto se i tentativi finali risultano tutti esauriti realmente o impossibili per aritmetica; un limite di passi non prova impossibilita.",
-    "P29": "Tre giorni non specificati: scelti lunedi, mercoledi, venerdi (1,3,5)."
+    "P29": "Tre giorni non specificati: scelti lunedi, mercoledi, venerdi (1,3,5).",
+    "classificazione_2c": "decisione di progetto, 2 novembre 2026: otto assegnazioni per food_id in banco/catalogo.js; categorie allergeniche e classificatore originale invariati. Nessun tetto applicato ai gruppi ancora in proposta."
   },
   "semi": [
     101,

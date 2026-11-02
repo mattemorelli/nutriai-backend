@@ -18,7 +18,7 @@ function opzioni(args){
     if(k==='--semi'){if(!/^\d+(,\d+)*$/.test(v))throw new Error('Semi non validi');o.semi=v.split(',').map(Number);if(o.semi.some(s=>s>0xffffffff)||new Set(o.semi).size!==o.semi.length)throw new Error('Semi fuori intervallo o duplicati');}
     if(k==='--catalogo')o.catalogo=path.resolve(v);
   }
-  if(!o.catalogo){const files=fs.readdirSync(path.join(__dirname,'catalogo')).filter(f=>/^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();if(!files.length)throw new Error('Fotografia assente: eseguire fotografa-catalogo.js');o.catalogo=path.join(__dirname,'catalogo',files.at(-1));}
+  if(!o.catalogo){const files=fs.readdirSync(path.join(__dirname,'catalogo')).filter(f=>/^\d{4}-\d{2}-\d{2}(?:-[A-Za-z0-9_-]+)?\.json$/.test(f)).sort((a,b)=>a.replace(/\.json$/,'').localeCompare(b.replace(/\.json$/,'')));if(!files.length)throw new Error('Fotografia assente: eseguire fotografa-catalogo.js');o.catalogo=path.join(__dirname,'catalogo',files.at(-1));}
   return o;
 }
 function esitoProfilo(generazioni,semi){

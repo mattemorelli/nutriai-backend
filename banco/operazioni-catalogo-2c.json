@@ -1,0 +1,149 @@
+{
+  "fonte": "decisione di progetto, 2 novembre 2026",
+  "paese_italia": [
+    {
+      "id": "85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa",
+      "name": "Lupini con finocchi, arancia e aceto"
+    },
+    {
+      "id": "e63b3c63-6e30-483b-b1c4-52a0c26bd687",
+      "name": "Cannellini all'aceto rosso con cipolla e pomodorini"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000046",
+      "name": "Platessa con scarola e maggiorana"
+    },
+    {
+      "id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
+      "name": "Fave e piselli alla menta con aceto bianco"
+    },
+    {
+      "id": "fe51cad8-5beb-4cfc-8a69-12974154ddc7",
+      "name": "Uova e asparagi in padella"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000067",
+      "name": "Merluzzo con scarola e timo"
+    },
+    {
+      "id": "a070a043-a86b-4f04-a723-19f3e89cf47b",
+      "name": "Merluzzo in padella al limone"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000017",
+      "name": "Cinghiale in umido"
+    },
+    {
+      "id": "69f80bbd-ae77-4348-822c-310bd9285ca9",
+      "name": "Gamberi aglio e prezzemolo"
+    },
+    {
+      "id": "fdc0cd6b-53f1-4fb0-966f-8728c33fa23b",
+      "name": "Frittata di spinaci e cipolla"
+    },
+    {
+      "id": "f27a67f4-1547-4455-8e6d-07b33f2ed596",
+      "name": "Pollo al limone e spinaci"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000005",
+      "name": "Rombo al cartoccio"
+    },
+    {
+      "id": "53fa0f8f-8079-4ba0-b64a-9ba3aa3f18d9",
+      "name": "Petto di tacchino al timo"
+    },
+    {
+      "id": "95167b59-8550-4b85-95b9-0b3d34a437ea",
+      "name": "Pollo alla griglia con rosmarino"
+    },
+    {
+      "id": "8aff5843-2bf3-4f78-acc3-49d05945d35d",
+      "name": "Spinaci e uova in padella"
+    },
+    {
+      "id": "2945e33c-a52f-42e4-b11a-846aa53a46c3",
+      "name": "Insalata di uova e verdure"
+    },
+    {
+      "id": "1c7fce71-8b53-4e58-83aa-3ac4d12e7317",
+      "name": "Lenticchie in umido veloci"
+    },
+    {
+      "id": "a2900001-0000-0000-0000-000000000003",
+      "name": "Seppie con piselli"
+    },
+    {
+      "id": "7b13a60b-59b2-49ba-8abe-dd5c6444b399",
+      "name": "Tonno e fagioli con rucola"
+    },
+    {
+      "id": "d4a4ccda-9773-4393-a4a4-5d9225a0258c",
+      "name": "Gamberi e zucchine in padella"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000042",
+      "name": "Platessa con crescione e maggiorana"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000009",
+      "name": "Gamberetti in insalata"
+    },
+    {
+      "id": "4d4581d4-1903-453a-a460-941ba99f4b3b",
+      "name": "Uova e peperoni in padella"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000058",
+      "name": "Merluzzo con indivia e timo"
+    },
+    {
+      "id": "7c2eee64-043b-459d-bdaa-85f6e4da55e5",
+      "name": "Tacchino e verza in padella"
+    },
+    {
+      "id": "ecddb9b8-6aaf-44de-aebc-fee009e7a509",
+      "name": "Lenticchie e spinaci in padella"
+    },
+    {
+      "id": "f2000001-0000-0000-0000-000000000003",
+      "name": "Tonno con fagioli"
+    }
+  ],
+  "non_modificare": [
+    {
+      "id": "c1000001-0000-0000-0000-000000000006",
+      "name": "Farro con soia e verdure"
+    },
+    {
+      "id": "29902941-37b1-4ad2-8eac-e2e6e371fb74",
+      "name": "Tofu all'aceto di mele con erba cipollina e mela"
+    },
+    {
+      "id": "759d8f87-e0f8-4ed1-8ac5-eba765226014",
+      "name": "Tempeh alle erbe in padella"
+    },
+    {
+      "id": "b2a00001-0000-0000-0000-000000000010",
+      "name": "Tempeh con peperoni"
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000066",
+      "name": "Halibut con indivia e rosmarino"
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000013",
+      "name": "Germogli di soia saltati"
+    }
+  ],
+  "rinomina": {
+    "id": "fe51cad8-5beb-4cfc-8a69-12974154ddc7",
+    "name_prima": "Uova e asparagi in padella",
+    "name_dopo": "Uova e broccoli in padella",
+    "name_en_dopo": "Eggs and broccoli in a pan"
+  },
+  "escludi_mercato_it": {
+    "id": "b3000002-0000-0000-0000-000000000008",
+    "name": "Salmorejo (crema fredda di pomodoro spagnola)"
+  }
+}
