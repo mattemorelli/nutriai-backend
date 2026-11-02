@@ -1,0 +1,129 @@
+{
+  "branch": "banco-di-prova",
+  "commit_di_partenza": "b880bb7f0089ea106174a10b4e7a1f73b52e8924",
+  "tutti_i_file_tracciati_precedenti_invariati": true,
+  "numero_file_tracciati_controllati": 411,
+  "file_non_tracciati_precedenti_invariati": true,
+  "numero_non_tracciati_controllati": 12,
+  "soglie_profili_adattatore_generatore_invariati": true,
+  "fotografie_risultati_backup_precedenti_invariati": true,
+  "generazioni": 108,
+  "piani_prodotti": 108,
+  "errori_esecuzione": 0,
+  "impossibili": 0,
+  "criteri": {
+    "scelte_utente": {
+      "2D": 0,
+      "2E": 0
+    },
+    "calorie": {
+      "2D": 0,
+      "2E": 0
+    },
+    "proteine_minime": {
+      "2D": 0,
+      "2E": 0
+    },
+    "porzioni": {
+      "2D": 36,
+      "2E": 36
+    },
+    "olio": {
+      "2D": 36,
+      "2E": 36
+    },
+    "pane": {
+      "2D": 31,
+      "2E": 33
+    },
+    "sale": {
+      "2D": 0,
+      "2E": 0
+    },
+    "saturi": {
+      "2D": 0,
+      "2E": 0
+    },
+    "tempo": {
+      "2D": 30,
+      "2E": 30
+    },
+    "ripetizioni": {
+      "2D": 3,
+      "2E": 6
+    },
+    "solo_italia": {
+      "2D": 35,
+      "2E": 0
+    },
+    "quote": {
+      "2D": 36,
+      "2E": 36
+    },
+    "spuntini": {
+      "2D": 25,
+      "2E": 20
+    },
+    "modelli": {
+      "2D": 35,
+      "2E": 35
+    }
+  },
+  "azioni_288": {
+    "NEUTRO": 158,
+    "ITALIA": 110,
+    "TOGLI IT": 20
+  },
+  "righe_dishes_modificate": 166,
+  "righe_dishes_verificate": 290,
+  "ingredienti_eliminati": [
+    {
+      "grams": 10,
+      "dish_id": "c0000001-0000-0000-0000-000000000007",
+      "food_id": "171413"
+    },
+    {
+      "grams": 10,
+      "dish_id": "c0000001-0000-0000-0000-000000000002",
+      "food_id": "171413"
+    },
+    {
+      "grams": 10,
+      "dish_id": "c0000001-0000-0000-0000-000000000003",
+      "food_id": "171413"
+    }
+  ],
+  "altri_ingredienti_invariati": true,
+  "piselli_protetti": [
+    "3c06a9c1-4612-468d-895c-c77037ceffe2",
+    "7011fbde-cd9e-4e96-860b-f06e58edeac5",
+    "75970136-a55f-4d8f-91f3-b43a54e0a61b",
+    "760822ec-c36a-46cc-ac01-376e1bb2e561",
+    "7e0cb517-f8e8-4c87-811f-d07346ae84cf",
+    "9ba2ee59-4a8b-4a4e-acea-4b8288b767e5",
+    "b78ef98b-d484-4637-9634-ec7373e4799c",
+    "bc226114-b59e-40af-926a-e5892a3691ce",
+    "ca03706b-426e-421d-ad0c-ab0050594ca8",
+    "ecb48ecd-ca63-422a-896b-6f1516385cbc"
+  ],
+  "casserole_invariata": true,
+  "solo_italia": {
+    "occorrenze_prima": 128,
+    "occorrenze_dopo": 0,
+    "piatti_fuori_perimetro": [],
+    "catalogo_mercato_it": {
+      "italia": 329,
+      "generici_neutri": 158
+    }
+  },
+  "fotografia_sha256": "81b1ff7e86cbb695ff49d4463ebec3b8d5ad382130c1fad28201bb6a44af532e",
+  "decisioni_sha256": "7a9e3830d8161e204b0c7ce8bd049a6cb54bb2ad8596332f38c7eb27de102261",
+  "backup_sha256": "4409b6ccb90553024dff939d09f02421bad2b723c568bc8f5a6d09279fafb299",
+  "soglie_sha256": "054d8b68adab4a96cc37995a2730a30be124b5e3a820fc544ca983044b1b39e8",
+  "risultati_sha256": "07e45e0572242025cc9be6c2c3ef2396149c4b98a4a3bb527c4e6d6279abe704",
+  "eccezione_automatica_catalogo_versione": "40 -> 42 tramite i due trigger statement delle UPDATE/DELETE",
+  "nuovi_sorgenti_operazione": {
+    "banco/catalogo-2e.js": "1a454612f590fcdaa8c568242f7735e42d344ca7bb2c54da320cbdeaab18ed7f",
+    "banco/operazioni-catalogo-2e.json": "deecb3f0e56c87fa7c18105845b9e64d034718ad2c189a52b871042804cc0399"
+  }
+}

@@ -1,0 +1,3285 @@
+{
+  "verificata_il": "2026-11-02T22:44:59.752Z",
+  "backup_sha256": "4409b6ccb90553024dff939d09f02421bad2b723c568bc8f5a6d09279fafb299",
+  "decisioni_sha256": "7a9e3830d8161e204b0c7ce8bd049a6cb54bb2ad8596332f38c7eb27de102261",
+  "righe_dishes_verificate": 290,
+  "righe_dishes_modificate": 166,
+  "ingredienti_prima": 860,
+  "ingredienti_dopo": 857,
+  "righe_olio_eliminate": 3,
+  "paese_italia": 110,
+  "mercati_senza_it": 20,
+  "profili_neutri_aggiornati": 30,
+  "neutri_gia_tali": 128,
+  "ricette_corrette": 12,
+  "nomi_italiani_aggiornati": 9,
+  "nomi_inglesi_aggiornati": 9,
+  "ruolo_primario_verdura": 4,
+  "rimozioni_proteina_ruoli_coperti": 2,
+  "altri_ingredienti_invariati": true,
+  "contorni_piselli_invariati": true,
+  "casserole_invariata": true,
+  "altre_tabelle_catalogo_invariate": true,
+  "catalogo_versione_prima": [
+    {
+      "id": 1,
+      "versione": 40,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ],
+  "catalogo_versione_dopo": [
+    {
+      "id": 1,
+      "versione": 42,
+      "catalogo_id": "cf0782a9-c64f-462c-882e-0c69fb2b1072"
+    }
+  ],
+  "nutrienti_ricette": [
+    {
+      "dish_id": "c0000001-0000-0000-0000-000000000007",
+      "nome": "Cereali con latte e kiwi",
+      "meccanismo": "genera.js:1013–1033, arricchisciPiattiDaCache; stesse funzioni usate da caricaPiatti e caricaPiattiPerId",
+      "prima": {
+        "kcal": 348.5,
+        "protein": 9.989999999999998,
+        "fat": 13.84,
+        "satFat": 3.4337999999999997,
+        "fibre": 3.9,
+        "salt": 0.5085,
+        "grams": 340
+      },
+      "dopo": {
+        "kcal": 260.1,
+        "protein": 9.989999999999998,
+        "fat": 3.8400000000000003,
+        "satFat": 2.053,
+        "fibre": 3.9,
+        "salt": 0.508,
+        "grams": 330
+      },
+      "olio_rimosso": {
+        "grams": 10,
+        "dish_id": "c0000001-0000-0000-0000-000000000007",
+        "food_id": "171413"
+      }
+    },
+    {
+      "dish_id": "c0000001-0000-0000-0000-000000000002",
+      "nome": "Fette biscottate con marmellata",
+      "meccanismo": "genera.js:1013–1033, arricchisciPiattiDaCache; stesse funzioni usate da caricaPiatti e caricaPiattiPerId",
+      "prima": {
+        "kcal": 260.8,
+        "protein": 3.26,
+        "fat": 12.479999999999999,
+        "satFat": 1.9208,
+        "fibre": 1.29,
+        "salt": 0.3945,
+        "grams": 60
+      },
+      "dopo": {
+        "kcal": 172.39999999999998,
+        "protein": 3.26,
+        "fat": 2.4799999999999995,
+        "satFat": 0.54,
+        "fibre": 1.29,
+        "salt": 0.394,
+        "grams": 50
+      },
+      "olio_rimosso": {
+        "grams": 10,
+        "dish_id": "c0000001-0000-0000-0000-000000000002",
+        "food_id": "171413"
+      }
+    },
+    {
+      "dish_id": "c0000001-0000-0000-0000-000000000003",
+      "nome": "Latte e cacao con pane",
+      "meccanismo": "genera.js:1013–1033, arricchisciPiattiDaCache; stesse funzioni usate da caricaPiatti e caricaPiattiPerId",
+      "prima": {
+        "kcal": 335.7,
+        "protein": 12.61,
+        "fat": 15.17,
+        "satFat": 4.3158,
+        "fibre": 4.65,
+        "salt": 0.9525,
+        "grams": 270
+      },
+      "dopo": {
+        "kcal": 247.3,
+        "protein": 12.61,
+        "fat": 5.17,
+        "satFat": 2.935,
+        "fibre": 4.65,
+        "salt": 0.952,
+        "grams": 260
+      },
+      "olio_rimosso": {
+        "grams": 10,
+        "dish_id": "c0000001-0000-0000-0000-000000000003",
+        "food_id": "171413"
+      }
+    }
+  ],
+  "righe": [
+    {
+      "id": "03876a15-3217-4c85-9faa-c87d08fce0f1",
+      "name_prima": "Tofu saltato con broccoli",
+      "name_dopo": "Tofu saltato con broccoli",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "072c19c7-f72b-4d60-ac47-3378c2ff9ed8",
+      "name_prima": "Pollo e funghi in padella",
+      "name_dopo": "Pollo e funghi in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "0ef5df81-a692-4f0c-b2b2-b4976236c57f",
+      "name_prima": "Sardine e finocchi in padella",
+      "name_dopo": "Sardine e finocchi in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "11111111-0001-0002-0001-000000000002",
+      "name_prima": "Pollo con due contorni",
+      "name_dopo": "Pollo con due contorni",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "1376803e-3490-44de-a3be-6b05360ff0ce",
+      "name_prima": "Merluzzo e finocchi in padella",
+      "name_dopo": "Merluzzo e finocchi in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "15aaf1a1-f640-49d1-8978-a3c4879d55fb",
+      "name_prima": "Pollo e zucchine alla griglia",
+      "name_dopo": "Pollo e zucchine alla griglia",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "22222222-0001-0001-0001-000000000001",
+      "name_prima": "Riso con verdure",
+      "name_dopo": "Riso con verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "22222222-0001-0002-0001-000000000002",
+      "name_prima": "Merluzzo con due contorni",
+      "name_dopo": "Merluzzo con due contorni",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "29902941-37b1-4ad2-8eac-e2e6e371fb74",
+      "name_prima": "Tofu all'aceto di mele con erba cipollina e mela",
+      "name_dopo": "Tofu all'aceto di mele con erba cipollina e mela",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "2b32550a-6d31-497f-a92c-89138f66f491",
+      "name_prima": "Fagioli e cavolo nero in padella",
+      "name_dopo": "Fagioli e cavolo riccio in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Fagioli e cavolo nero in padella",
+          "dopo": "Fagioli e cavolo riccio in padella"
+        },
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Beans with kale",
+          "dopo": "Beans and curly kale in a pan"
+        }
+      ]
+    },
+    {
+      "id": "2bff380e-430e-4315-b04e-39cef7d60997",
+      "name_prima": "Insalata di tonno e fagioli",
+      "name_dopo": "Insalata di tonno e fagioli",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "2d0adf98-0670-486e-985d-ddc3b11bc6b9",
+      "name_prima": "Farro perlato",
+      "name_dopo": "Farro perlato",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "2d83ecf8-642e-4b34-a46f-c2004822aef5",
+      "name_prima": "Tempeh e verdure al forno",
+      "name_dopo": "Tempeh e verdure al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "33333333-0001-0002-0001-000000000002",
+      "name_prima": "Fagioli con verdure",
+      "name_dopo": "Fagioli con verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "33a16ffd-8333-4672-90e4-75718b384269",
+      "name_prima": "Merluzzo con cavolo nero",
+      "name_dopo": "Merluzzo con cavolo riccio",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Merluzzo con cavolo nero",
+          "dopo": "Merluzzo con cavolo riccio"
+        },
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Cod with kale",
+          "dopo": "Cod with curly kale"
+        }
+      ]
+    },
+    {
+      "id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+      "name_prima": "Pane integrale",
+      "name_dopo": "Pane integrale",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "3cd21c4e-760a-423d-b81d-1fd9704bbec5",
+      "name_prima": "Sardine e pomodori in padella",
+      "name_dopo": "Sardine e pomodori in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "43cb8d0c-4fbd-4874-ac50-9e9b371a1f1f",
+      "name_prima": "Patate lesse",
+      "name_dopo": "Patate lesse",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "44444444-0001-0001-0001-000000000001",
+      "name_prima": "Uova con patate e verdura",
+      "name_dopo": "Uova con patate e verdura",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "44444444-0001-0002-0001-000000000002",
+      "name_prima": "Salmone con due contorni",
+      "name_dopo": "Salmone con due contorni",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "46c211d5-aabf-4b97-a428-453441e8337c",
+      "name_prima": "Salmone e cavolo verza",
+      "name_dopo": "Salmone e cavolo verza",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "49049b50-9e12-4f3f-96be-40144163943b",
+      "name_prima": "Salmone alla piastra con rucola",
+      "name_dopo": "Salmone alla piastra con rucola",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "53fafcd9-8d17-425c-95f8-e3c09a04cd8a",
+      "name_prima": "Uova e cavolo verza",
+      "name_dopo": "Uova e cavolo verza",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "5c26e1c4-ebd3-4777-841a-21c6d4dd66f2",
+      "name_prima": "Couscous integrale",
+      "name_dopo": "Couscous integrale",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "5ec9b0d2-d57e-4ab7-8c95-6fd94bd0541f",
+      "name_prima": "Merluzzo e broccoli al forno",
+      "name_dopo": "Merluzzo e broccoli al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "65e3b8ed-d956-4944-bdc7-f5d98051d2a2",
+      "name_prima": "Riso integrale",
+      "name_dopo": "Riso integrale",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "66666666-0001-0001-0001-000000000001",
+      "name_prima": "Riso con carote e cipolla",
+      "name_dopo": "Riso con carote e cipolla",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "74cc6128-5d99-425e-9bc6-2c919686ffac",
+      "name_prima": "Pollo e peperoni in padella",
+      "name_dopo": "Pollo e peperoni in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "759d8f87-e0f8-4ed1-8ac5-eba765226014",
+      "name_prima": "Tempeh alle erbe in padella",
+      "name_dopo": "Tempeh alle erbe in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "77777777-0001-0002-0001-000000000002",
+      "name_prima": "Salmone con cavolfiore",
+      "name_dopo": "Salmone con cavolfiore",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "7a7fdbe0-9e8e-4d6d-88de-e27a69d5b686",
+      "name_prima": "Ceci e spinaci in padella",
+      "name_dopo": "Ceci e spinaci in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "7ec6212f-a46a-4361-a375-4cf5fab03e67",
+      "name_prima": "Ceci arrostiti al timo con zucca e balsamico",
+      "name_dopo": "Ceci arrostiti al timo con zucca e balsamico",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "82196ad1-441e-451d-9326-e2603423016f",
+      "name_prima": "Tacchino e carciofi in padella",
+      "name_dopo": "Tacchino e carciofi in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "8d57b79e-34d4-40e6-80a3-581f86bc4dac",
+      "name_prima": "Pollo alle erbe con cavolfiore",
+      "name_dopo": "Pollo alle erbe con broccoli",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Pollo alle erbe con cavolfiore",
+          "dopo": "Pollo alle erbe con broccoli"
+        },
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Herb chicken with cauliflower",
+          "dopo": "Herb chicken with broccoli"
+        }
+      ]
+    },
+    {
+      "id": "a1900001-0000-0000-0000-000000000002",
+      "name_prima": "Orzo con funghi e piselli",
+      "name_dopo": "Orzo con funghi e piselli",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a1900001-0000-0000-0000-000000000005",
+      "name_prima": "Farro con radicchio e noci",
+      "name_dopo": "Farro con radicchio e noci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a1900001-0000-0000-0000-000000000007",
+      "name_prima": "Riso con finocchi e arancia",
+      "name_dopo": "Riso con finocchi e arancia",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a1900001-0000-0000-0000-000000000008",
+      "name_prima": "Orzo con pomodorini e rucola",
+      "name_dopo": "Orzo con pomodorini e rucola",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a1900001-0000-0000-0000-000000000011",
+      "name_prima": "Riso con cavoletti e pancetta",
+      "name_dopo": "Riso con cavoletti",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Riso con cavoletti e pancetta",
+          "dopo": "Riso con cavoletti"
+        },
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Rice with Brussels sprouts and pancetta",
+          "dopo": "Rice with Brussels sprouts"
+        }
+      ]
+    },
+    {
+      "id": "a1900001-0000-0000-0000-000000000013",
+      "name_prima": "Farro con sedano e carote",
+      "name_dopo": "Farro con sedano e carote",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a2900001-0000-0000-0000-000000000004",
+      "name_prima": "Polpo con patate",
+      "name_dopo": "Polpo con patate",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a2900001-0000-0000-0000-000000000011",
+      "name_prima": "Tacchino con porri",
+      "name_dopo": "Tacchino con porri",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a2900001-0000-0000-0000-000000000013",
+      "name_prima": "Trota con finocchi",
+      "name_dopo": "Trota con finocchi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a2900001-0000-0000-0000-000000000014",
+      "name_prima": "Manzo con cavoletti",
+      "name_dopo": "Manzo con cavoletti",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000001",
+      "name_prima": "Cavoletti saltati",
+      "name_dopo": "Cavoletti saltati",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000002",
+      "name_prima": "Porri stufati",
+      "name_dopo": "Porri stufati",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000003",
+      "name_prima": "Sedano e carote",
+      "name_dopo": "Sedano e carote",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000004",
+      "name_prima": "Finocchi gratinati",
+      "name_dopo": "Finocchi al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Finocchi gratinati",
+          "dopo": "Finocchi al forno"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Gratinéed fennel",
+          "dopo": "Baked fennel"
+        }
+      ]
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000005",
+      "name_prima": "Rucola e pomodorini",
+      "name_dopo": "Rucola e pomodorini",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000006",
+      "name_prima": "Radicchio grigliato",
+      "name_dopo": "Radicchio grigliato",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000007",
+      "name_prima": "Cetrioli in insalata",
+      "name_dopo": "Cetrioli in insalata",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000008",
+      "name_prima": "Insalata di finocchi e arance",
+      "name_dopo": "Insalata di finocchi e arance",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000009",
+      "name_prima": "Zucchine e menta",
+      "name_dopo": "Zucchine e menta",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000011",
+      "name_prima": "Cavolo e mele",
+      "name_dopo": "Cavolo e mele",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000012",
+      "name_prima": "Peperoni e cipolle",
+      "name_dopo": "Peperoni e cipolle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a3900001-0000-0000-0000-000000000013",
+      "name_prima": "Broccoli e mandorle",
+      "name_dopo": "Broccoli e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a4000001-0000-0000-0000-000000000079",
+      "name_prima": "Germogli di soia saltati con zenzero",
+      "name_dopo": "Germogli di soia saltati con zenzero",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "ruoli_coperti",
+          "prima": [
+            "proteina_principale"
+          ],
+          "dopo": []
+        },
+        {
+          "campo": "ruolo_primario",
+          "prima": "proteina_principale",
+          "dopo": "verdura"
+        }
+      ]
+    },
+    {
+      "id": "a4900001-0000-0000-0000-000000000001",
+      "name_prima": "Yogurt con fragole",
+      "name_dopo": "Yogurt con fragole",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a4900001-0000-0000-0000-000000000003",
+      "name_prima": "Cornflakes con uva",
+      "name_dopo": "Cornflakes con uva",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a4900001-0000-0000-0000-000000000007",
+      "name_prima": "Caffè con pane e marmellata",
+      "name_dopo": "Caffè con pane e marmellata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a4900001-0000-0000-0000-000000000008",
+      "name_prima": "Yogurt con ciliegie",
+      "name_dopo": "Yogurt con ciliegie",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a4900001-0000-0000-0000-000000000012",
+      "name_prima": "Yogurt con cachi",
+      "name_dopo": "Yogurt con cachi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000001",
+      "name_prima": "Fragole e yogurt",
+      "name_dopo": "Fragole e yogurt",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000002",
+      "name_prima": "Uva e mandorle",
+      "name_dopo": "Uva e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000003",
+      "name_prima": "Ananas fresco",
+      "name_dopo": "Ananas fresco",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000005",
+      "name_prima": "Ciliegie fresche",
+      "name_dopo": "Ciliegie fresche",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000006",
+      "name_prima": "Cachi e noci",
+      "name_dopo": "Cachi e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000007",
+      "name_prima": "Yogurt con cioccolato e fragole",
+      "name_dopo": "Yogurt con cioccolato e fragole",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000008",
+      "name_prima": "Savoiardi con caffè",
+      "name_dopo": "Savoiardi con caffè",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000009",
+      "name_prima": "Uva e cioccolato fondente",
+      "name_dopo": "Uva e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000011",
+      "name_prima": "Ananas con mandorle",
+      "name_dopo": "Ananas con mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000012",
+      "name_prima": "Ciliegie e yogurt",
+      "name_dopo": "Ciliegie e yogurt",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a5900001-0000-0000-0000-000000000013",
+      "name_prima": "Cachi e cioccolato fondente",
+      "name_dopo": "Cachi e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "a6900001-0000-0000-0000-000000000004",
+      "name_prima": "Macedonia con uva e ananas",
+      "name_dopo": "Macedonia con uva e ananas",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "a6900001-0000-0000-0000-000000000005",
+      "name_prima": "Ciliegie al forno",
+      "name_dopo": "Ciliegie al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "a6900001-0000-0000-0000-000000000007",
+      "name_prima": "Coppa gelato con frutta",
+      "name_dopo": "Coppa gelato con frutta",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "a6900001-0000-0000-0000-000000000008",
+      "name_prima": "Cachi con mascarpone",
+      "name_dopo": "Cachi con mascarpone",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "a6900001-0000-0000-0000-000000000013",
+      "name_prima": "Gelato alla fragola",
+      "name_dopo": "Gelato alla fragola",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "ab000001-0000-0000-0000-000000000003",
+      "name_prima": "Kongnamul (germogli di soia conditi)",
+      "name_dopo": "Kongnamul (germogli di soia conditi)",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "ruoli_coperti",
+          "prima": [
+            "proteina_principale"
+          ],
+          "dopo": []
+        },
+        {
+          "campo": "ruolo_primario",
+          "prima": "proteina_principale",
+          "dopo": "verdura"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000001",
+      "name_prima": "Miglio con verdure",
+      "name_dopo": "Miglio con verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000002",
+      "name_prima": "Grano saraceno con funghi",
+      "name_dopo": "Grano saraceno con funghi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000003",
+      "name_prima": "Couscous con verdure miste",
+      "name_dopo": "Couscous con verdure miste",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000005",
+      "name_prima": "Riso venere con gamberi",
+      "name_dopo": "Riso venere con gamberi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000006",
+      "name_prima": "Riso basmati con verdure",
+      "name_dopo": "Riso basmati con verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000007",
+      "name_prima": "Farro perlato con pomodoro",
+      "name_dopo": "Farro perlato con pomodoro",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000009",
+      "name_prima": "Couscous con ceci",
+      "name_dopo": "Couscous con ceci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000010",
+      "name_prima": "Grano saraceno con zucca",
+      "name_dopo": "Grano saraceno con zucca",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000012",
+      "name_prima": "Miglio con cavolo verza",
+      "name_dopo": "Miglio con cavolo verza",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000014",
+      "name_prima": "Basmati con pollo e verdure",
+      "name_dopo": "Basmati con pollo e verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000015",
+      "name_prima": "Farro con barbabietole",
+      "name_dopo": "Farro con barbabietole",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000016",
+      "name_prima": "Orzo con rape rosse",
+      "name_dopo": "Orzo con rape",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Orzo con rape rosse",
+          "dopo": "Orzo con rape"
+        },
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Barley with red turnips",
+          "dopo": "Barley with turnip greens"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000017",
+      "name_prima": "Couscous con verdure e mandorle",
+      "name_dopo": "Couscous con verdure e mandorle",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b1a00001-0000-0000-0000-000000000018",
+      "name_prima": "Grano saraceno con carciofi",
+      "name_dopo": "Grano saraceno con carciofi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b2a00001-0000-0000-0000-000000000004",
+      "name_prima": "Acciughe marinate",
+      "name_dopo": "Acciughe marinate",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b2a00001-0000-0000-0000-000000000008",
+      "name_prima": "Pollo coscia al forno con patate",
+      "name_dopo": "Pollo coscia al forno con patate",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b2a00001-0000-0000-0000-000000000009",
+      "name_prima": "Tofu saltato con verdure",
+      "name_dopo": "Tofu saltato con verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "b2a00001-0000-0000-0000-000000000010",
+      "name_prima": "Tempeh con peperoni",
+      "name_dopo": "Tempeh con peperoni",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "b2a00001-0000-0000-0000-000000000016",
+      "name_prima": "Pollo coscia con cavolo verza",
+      "name_dopo": "Pollo coscia con cavolo verza",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000001",
+      "name_prima": "Cavolo verza saltato",
+      "name_dopo": "Cavolo verza saltato",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000002",
+      "name_prima": "Barbabietole in insalata",
+      "name_dopo": "Barbabietole in insalata",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000003",
+      "name_prima": "Rape saltate",
+      "name_dopo": "Rape saltate",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000004",
+      "name_prima": "Scarola ripassata",
+      "name_dopo": "Scarola ripassata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000005",
+      "name_prima": "Bieta saltata",
+      "name_dopo": "Bieta saltata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000006",
+      "name_prima": "Zucca al forno con rosmarino",
+      "name_dopo": "Zucca al forno con rosmarino",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000007",
+      "name_prima": "Insalata di barbabietole e rucola",
+      "name_dopo": "Insalata di barbabietole e rucola",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000008",
+      "name_prima": "Verdure miste al vapore",
+      "name_dopo": "Verdure miste al vapore",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000009",
+      "name_prima": "Insalata di scarola e finocchi",
+      "name_dopo": "Insalata di scarola e finocchi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000010",
+      "name_prima": "Bieta e patate",
+      "name_dopo": "Bieta e patate",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000011",
+      "name_prima": "Cavolo verza e carote",
+      "name_dopo": "Cavolo verza e carote",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b3a00001-0000-0000-0000-000000000012",
+      "name_prima": "Rape rosse e finocchi",
+      "name_dopo": "Rape e finocchi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Rape rosse e finocchi",
+          "dopo": "Rape e finocchi"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Beets and fennel",
+          "dopo": "Turnip greens and fennel"
+        }
+      ]
+    },
+    {
+      "id": "b4a00001-0000-0000-0000-000000000002",
+      "name_prima": "Pane con albicocche",
+      "name_dopo": "Pane con albicocche",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b4a00001-0000-0000-0000-000000000004",
+      "name_prima": "Cornflakes con pesche",
+      "name_dopo": "Cornflakes con pesche",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b4a00001-0000-0000-0000-000000000005",
+      "name_prima": "Pane con crema e albicocche",
+      "name_dopo": "Pane con marmellata e albicocche",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Pane con crema e albicocche",
+          "dopo": "Pane con marmellata e albicocche"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Bread with cream and apricots",
+          "dopo": "Bread with jam and apricots"
+        }
+      ]
+    },
+    {
+      "id": "b4a00001-0000-0000-0000-000000000006",
+      "name_prima": "Fette biscottate con prugne",
+      "name_dopo": "Fette biscottate con prugne",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b4a00001-0000-0000-0000-000000000007",
+      "name_prima": "Yogurt con cereali e pesche",
+      "name_dopo": "Yogurt con cereali e pesche",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b4a00001-0000-0000-0000-000000000009",
+      "name_prima": "Latte con savoiardi e albicocche",
+      "name_dopo": "Latte con savoiardi e albicocche",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b4a00001-0000-0000-0000-000000000012",
+      "name_prima": "Pane tostato con prugne e mandorle",
+      "name_dopo": "Pane tostato con prugne e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000001",
+      "name_prima": "Pesche fresche",
+      "name_dopo": "Pesche fresche",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000002",
+      "name_prima": "Albicocche e mandorle",
+      "name_dopo": "Albicocche e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000003",
+      "name_prima": "Prugne fresche",
+      "name_dopo": "Prugne fresche",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000004",
+      "name_prima": "Yogurt con pesche e miele",
+      "name_dopo": "Yogurt con pesche e miele",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000007",
+      "name_prima": "Albicocche e cioccolato fondente",
+      "name_dopo": "Albicocche e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000008",
+      "name_prima": "Prugne e noci",
+      "name_dopo": "Prugne e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000010",
+      "name_prima": "Yogurt con prugne e mandorle",
+      "name_dopo": "Yogurt con prugne e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000011",
+      "name_prima": "Pesche e cioccolato fondente",
+      "name_dopo": "Pesche e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b5a00001-0000-0000-0000-000000000012",
+      "name_prima": "Frutta secca mista (mandorle e noci)",
+      "name_dopo": "Frutta secca mista (mandorle e noci)",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "b6a00001-0000-0000-0000-000000000001",
+      "name_prima": "Composta di prugne",
+      "name_dopo": "Composta di prugne",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "b6a00001-0000-0000-0000-000000000002",
+      "name_prima": "Pesche con zucchero",
+      "name_dopo": "Pesche con zucchero",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "b6a00001-0000-0000-0000-000000000004",
+      "name_prima": "Yogurt con composta di prugne",
+      "name_dopo": "Yogurt con composta di prugne",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "b6a00001-0000-0000-0000-000000000005",
+      "name_prima": "Macedonia con pesche e albicocche",
+      "name_dopo": "Macedonia con pesche e albicocche",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "b6d7fce8-3d7b-4c07-b88a-bb6bf3eaa8a3",
+      "name_prima": "Pollo e cavolfiore al forno",
+      "name_dopo": "Pollo e broccoli al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "name",
+          "prima": "Pollo e cavolfiore al forno",
+          "dopo": "Pollo e broccoli al forno"
+        },
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        },
+        {
+          "campo": "name_en",
+          "prima": "Baked chicken with cauliflower",
+          "dopo": "Baked chicken and broccoli"
+        }
+      ]
+    },
+    {
+      "id": "b7e7d64c-3767-4ea1-8435-db3a760d2e14",
+      "name_prima": "Salmone e finocchi in padella",
+      "name_dopo": "Salmone e finocchi in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "b9000003-0000-0000-0000-000000000012",
+      "name_prima": "Caldo verde (zuppa di cavolo portoghese)",
+      "name_dopo": "Caldo verde (zuppa di cavolo portoghese)",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "bbb81e98-489c-4a2a-a821-9239c68e3a26",
+      "name_prima": "Pollo e carciofi in padella",
+      "name_dopo": "Pollo e carciofi in padella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "bbbbbbbb-0000-0000-0000-000000000001",
+      "name_prima": "Pane comune",
+      "name_dopo": "Pane comune",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000001-0000-0000-0000-000000000002",
+      "name_prima": "Fette biscottate con marmellata",
+      "name_dopo": "Fette biscottate con marmellata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c0000001-0000-0000-0000-000000000003",
+      "name_prima": "Latte e cacao con pane",
+      "name_dopo": "Latte e cacao con pane",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c0000001-0000-0000-0000-000000000004",
+      "name_prima": "Uova strapazzate con pane",
+      "name_dopo": "Uova strapazzate con pane",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000001-0000-0000-0000-000000000005",
+      "name_prima": "Yogurt con mandorle e miele",
+      "name_dopo": "Yogurt con mandorle e miele",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000001-0000-0000-0000-000000000007",
+      "name_prima": "Cereali con latte e kiwi",
+      "name_dopo": "Cereali con latte e kiwi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000001-0000-0000-0000-000000000008",
+      "name_prima": "Pane con mela e cannella",
+      "name_dopo": "Pane con mela e cannella",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000001",
+      "name_prima": "Insalata di pomodori",
+      "name_dopo": "Insalata di pomodori",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000002",
+      "name_prima": "Carote julienne",
+      "name_dopo": "Carote julienne",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000003",
+      "name_prima": "Zucchine grigliate",
+      "name_dopo": "Zucchine grigliate",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000004",
+      "name_prima": "Spinaci saltati",
+      "name_dopo": "Spinaci saltati",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000005",
+      "name_prima": "Broccoli al vapore",
+      "name_dopo": "Broccoli al vapore",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000006",
+      "name_prima": "Melanzane grigliate",
+      "name_dopo": "Melanzane grigliate",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000007",
+      "name_prima": "Cavolfiore al forno",
+      "name_dopo": "Cavolfiore al forno",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000002-0000-0000-0000-000000000008",
+      "name_prima": "Peperoni saltati",
+      "name_dopo": "Peperoni saltati",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000003-0000-0000-0000-000000000001",
+      "name_prima": "Banana e mandorle",
+      "name_dopo": "Banana e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000003-0000-0000-0000-000000000002",
+      "name_prima": "Pera e noci",
+      "name_dopo": "Pera e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000003-0000-0000-0000-000000000004",
+      "name_prima": "Mela e mandorle",
+      "name_dopo": "Mela e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000003-0000-0000-0000-000000000005",
+      "name_prima": "2 fette biscottate con marmellata",
+      "name_dopo": "2 fette biscottate con marmellata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c0000003-0000-0000-0000-000000000006",
+      "name_prima": "Kiwi e yogurt",
+      "name_dopo": "Kiwi e yogurt",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000003-0000-0000-0000-000000000007",
+      "name_prima": "Arancia e mandorle",
+      "name_dopo": "Arancia e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000002",
+      "name_prima": "Cioccolato fondente",
+      "name_dopo": "Cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000003",
+      "name_prima": "Mela cotta con cannella",
+      "name_dopo": "Mela cotta con cannella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000004",
+      "name_prima": "Yogurt con miele e mandorle",
+      "name_dopo": "Yogurt con miele e mandorle",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000005",
+      "name_prima": "Macedonia di frutta",
+      "name_dopo": "Macedonia di frutta",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000006",
+      "name_prima": "Budino al cacao",
+      "name_dopo": "Budino al cacao",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000007",
+      "name_prima": "Pere al forno",
+      "name_dopo": "Pere al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000008",
+      "name_prima": "Frittelle di mele",
+      "name_dopo": "Frittelle di mele",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c0000004-0000-0000-0000-000000000009",
+      "name_prima": "Crema al cioccolato",
+      "name_dopo": "Crema al cioccolato",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000001",
+      "name_prima": "Avena salata con verdure",
+      "name_dopo": "Avena salata con verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000005",
+      "name_prima": "Riso con lupini e verdure",
+      "name_dopo": "Riso con lupini e verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000006",
+      "name_prima": "Farro con soia e verdure",
+      "name_dopo": "Farro con soia e verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000010",
+      "name_prima": "Orzo con cavolo rapa",
+      "name_dopo": "Orzo con cavolo rapa",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000014",
+      "name_prima": "Grano saraceno con astice",
+      "name_dopo": "Grano saraceno con astice",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000015",
+      "name_prima": "Riso con topinambur",
+      "name_dopo": "Riso con topinambur",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000016",
+      "name_prima": "Farro con pastinaca",
+      "name_dopo": "Farro con pastinaca",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000018",
+      "name_prima": "Riso con valeriana e noci",
+      "name_dopo": "Riso con valeriana e noci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000019",
+      "name_prima": "Couscous con cicoria",
+      "name_dopo": "Couscous con cicoria",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c1000001-0000-0000-0000-000000000020",
+      "name_prima": "Orzo con taccole",
+      "name_dopo": "Orzo con taccole",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000003",
+      "name_prima": "Nasello al forno",
+      "name_dopo": "Nasello al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000006",
+      "name_prima": "Halibut con verdure",
+      "name_dopo": "Halibut con verdure",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000007",
+      "name_prima": "Aringa marinata",
+      "name_dopo": "Aringa marinata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000043",
+      "name_prima": "Halibut con scarola e rosmarino",
+      "name_dopo": "Halibut con scarola e rosmarino",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000048",
+      "name_prima": "Halibut con porro e maggiorana",
+      "name_dopo": "Halibut con porro e maggiorana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000049",
+      "name_prima": "Platessa con porro e timo",
+      "name_dopo": "Platessa con porro e timo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000050",
+      "name_prima": "Quaglia con rape rosse e rosmarino",
+      "name_dopo": "Quaglia con rape rosse e rosmarino",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000052",
+      "name_prima": "Petto di anatra con cavolini di Bruxelles e rosmarino",
+      "name_dopo": "Petto di anatra con cavolini di Bruxelles e rosmarino",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000056",
+      "name_prima": "Halibut con porro e timo",
+      "name_dopo": "Halibut con porro e timo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000057",
+      "name_prima": "Quaglia con porro e timo",
+      "name_dopo": "Quaglia con porro e timo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000060",
+      "name_prima": "Petto di anatra con rape rosse e maggiorana",
+      "name_dopo": "Petto di anatra con rape rosse e maggiorana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000061",
+      "name_prima": "Platessa con rape rosse e rosmarino",
+      "name_dopo": "Platessa con rape rosse e rosmarino",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000062",
+      "name_prima": "Platessa con porro e maggiorana",
+      "name_dopo": "Platessa con porro e maggiorana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000066",
+      "name_prima": "Halibut con indivia e rosmarino",
+      "name_dopo": "Halibut con indivia e rosmarino",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000068",
+      "name_prima": "Quaglia con scarola e maggiorana",
+      "name_dopo": "Quaglia con scarola e maggiorana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000069",
+      "name_prima": "Aringa con cavolini di Bruxelles e timo",
+      "name_dopo": "Aringa con cavolini di Bruxelles e timo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "c2000001-0000-0000-0000-000000000070",
+      "name_prima": "Platessa con rape rosse e maggiorana",
+      "name_dopo": "Platessa con rape rosse e maggiorana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000001",
+      "name_prima": "Cavolo rapa saltato",
+      "name_dopo": "Cavolo rapa saltato",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000002",
+      "name_prima": "Crescione in insalata",
+      "name_dopo": "Crescione in insalata",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000003",
+      "name_prima": "Valeriana con noci",
+      "name_dopo": "Valeriana con noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000004",
+      "name_prima": "Indivia ripassata",
+      "name_dopo": "Indivia ripassata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000005",
+      "name_prima": "Cicoria ripassata",
+      "name_dopo": "Cicoria ripassata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000006",
+      "name_prima": "Taccole saltate",
+      "name_dopo": "Taccole saltate",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "ruolo_primario",
+          "prima": "proteina_principale",
+          "dopo": "verdura"
+        }
+      ]
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000007",
+      "name_prima": "Pastinaca al forno",
+      "name_dopo": "Pastinaca al forno",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000008",
+      "name_prima": "Topinambur saltato",
+      "name_dopo": "Topinambur saltato",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000009",
+      "name_prima": "Ravanelli in insalata",
+      "name_dopo": "Ravanelli in insalata",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000010",
+      "name_prima": "Scalogno stufato",
+      "name_dopo": "Scalogno stufato",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000011",
+      "name_prima": "Funghi porcini trifolati",
+      "name_dopo": "Funghi porcini trifolati",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000012",
+      "name_prima": "Funghi champignon trifolati",
+      "name_dopo": "Funghi champignon trifolati",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000013",
+      "name_prima": "Germogli di soia saltati",
+      "name_dopo": "Germogli di soia saltati",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        },
+        {
+          "campo": "ruolo_primario",
+          "prima": "proteina_principale",
+          "dopo": "verdura"
+        }
+      ]
+    },
+    {
+      "id": "c3000001-0000-0000-0000-000000000015",
+      "name_prima": "Melagrana e finocchi",
+      "name_dopo": "Melagrana e finocchi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c4000001-0000-0000-0000-000000000003",
+      "name_prima": "Yogurt magro con lamponi",
+      "name_dopo": "Yogurt magro con lamponi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c4000001-0000-0000-0000-000000000005",
+      "name_prima": "Avena con mirtilli",
+      "name_dopo": "Avena con mirtilli",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c4000001-0000-0000-0000-000000000006",
+      "name_prima": "Pane con miele e noci",
+      "name_dopo": "Pane con miele e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c4000001-0000-0000-0000-000000000007",
+      "name_prima": "Yogurt con more",
+      "name_dopo": "Yogurt con more",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c4000001-0000-0000-0000-000000000008",
+      "name_prima": "Pane integrale con marmellata",
+      "name_dopo": "Pane integrale con marmellata",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "c4000001-0000-0000-0000-000000000012",
+      "name_prima": "Yogurt con uvetta e nocciole",
+      "name_dopo": "Yogurt con uvetta e nocciole",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c4000001-0000-0000-0000-000000000015",
+      "name_prima": "Succo darancia con pane",
+      "name_dopo": "Succo darancia con pane",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000001",
+      "name_prima": "Anguria fresca",
+      "name_dopo": "Anguria fresca",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000002",
+      "name_prima": "Melone fresco",
+      "name_dopo": "Melone fresco",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000003",
+      "name_prima": "Lamponi freschi",
+      "name_dopo": "Lamponi freschi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000004",
+      "name_prima": "Mirtilli freschi",
+      "name_dopo": "Mirtilli freschi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000005",
+      "name_prima": "More fresche",
+      "name_dopo": "More fresche",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000006",
+      "name_prima": "Pistacchi",
+      "name_dopo": "Pistacchi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000007",
+      "name_prima": "Anacardi",
+      "name_dopo": "Anacardi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000008",
+      "name_prima": "Nocciole",
+      "name_dopo": "Nocciole",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000009",
+      "name_prima": "Datteri",
+      "name_dopo": "Datteri",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000010",
+      "name_prima": "Fichi secchi",
+      "name_dopo": "Fichi secchi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000011",
+      "name_prima": "Albicocche secche e mandorle",
+      "name_dopo": "Albicocche secche e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000012",
+      "name_prima": "Uvetta e noci",
+      "name_dopo": "Uvetta e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000013",
+      "name_prima": "Cocco fresco",
+      "name_dopo": "Cocco fresco",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000014",
+      "name_prima": "Clementine",
+      "name_dopo": "Clementine",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c5000001-0000-0000-0000-000000000015",
+      "name_prima": "Melagrana",
+      "name_dopo": "Melagrana",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "c6000001-0000-0000-0000-000000000002",
+      "name_prima": "Macedonia di anguria e melone",
+      "name_dopo": "Macedonia di anguria e melone",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c6000001-0000-0000-0000-000000000003",
+      "name_prima": "Coppa di mirtilli e yogurt",
+      "name_dopo": "Coppa di mirtilli e yogurt",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c6000001-0000-0000-0000-000000000004",
+      "name_prima": "Datteri ripieni di mascarpone",
+      "name_dopo": "Datteri ripieni di mascarpone",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c6000001-0000-0000-0000-000000000006",
+      "name_prima": "Composta di more",
+      "name_dopo": "Composta di more",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c6000001-0000-0000-0000-000000000007",
+      "name_prima": "Yogurt con fichi secchi",
+      "name_dopo": "Yogurt con fichi secchi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c6000001-0000-0000-0000-000000000010",
+      "name_prima": "Macedonia con melagrana",
+      "name_dopo": "Macedonia con melagrana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "c6000001-0000-0000-0000-000000000015",
+      "name_prima": "Composta di prugne e cannella",
+      "name_dopo": "Composta di prugne e cannella",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "cccccccc-0000-0000-0000-000000000001",
+      "name_prima": "Yogurt e mela",
+      "name_dopo": "Yogurt e mela",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "cccccccc-0000-0000-0000-000000000002",
+      "name_prima": "Yogurt e arancia",
+      "name_dopo": "Yogurt e arancia",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "cccccccc-0000-0000-0000-000000000003",
+      "name_prima": "Yogurt e kiwi",
+      "name_dopo": "Yogurt e kiwi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "d1000001-0000-0000-0000-000000000007",
+      "name_prima": "Cereali con latte di mandorla",
+      "name_dopo": "Cereali con latte di mandorla",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "d1000001-0000-0000-0000-000000000008",
+      "name_prima": "Cereali con latte di soia",
+      "name_dopo": "Cereali con latte di soia",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "d1000001-0000-0000-0000-000000000010",
+      "name_prima": "Yogurt di soia con frutta",
+      "name_dopo": "Yogurt di soia con frutta",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "d1000001-0000-0000-0000-000000000011",
+      "name_prima": "Crepes di farina di riso",
+      "name_dopo": "Crepes di farina di riso",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "dddddddd-0000-0000-0000-000000000001",
+      "name_prima": "Insalata mista",
+      "name_dopo": "Insalata mista",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "e1111111-0000-0000-0000-000000000001",
+      "name_prima": "Farro con verdure e carciofi",
+      "name_dopo": "Farro con verdure e carciofi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e1111111-0000-0000-0000-000000000002",
+      "name_prima": "Riso con zucca e funghi",
+      "name_dopo": "Riso con zucca e funghi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e1111111-0000-0000-0000-000000000004",
+      "name_prima": "Lenticchie in umido con carote",
+      "name_dopo": "Lenticchie in umido con carote",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e2222222-0000-0000-0000-000000000001",
+      "name_prima": "Gamberi con zucchine",
+      "name_dopo": "Gamberi con zucchine",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e2222222-0000-0000-0000-000000000002",
+      "name_prima": "Trota al forno con asparagi",
+      "name_dopo": "Trota al forno con asparagi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e2222222-0000-0000-0000-000000000004",
+      "name_prima": "Petto di tacchino con cavolo",
+      "name_dopo": "Petto di tacchino con cavolo",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e61a45ed-8bab-4bfb-a367-c6fe0f635e8d",
+      "name_prima": "Sardine gratinate veloci",
+      "name_dopo": "Sardine gratinate veloci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "e6b06e0c-bc5d-4d3a-a09e-9eb3d2a5ae20",
+      "name_prima": "Gamberi e finocchi",
+      "name_dopo": "Gamberi e finocchi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "ec92462d-146c-4589-8e86-9e99171acd44",
+      "name_prima": "Tofu alle erbe con pomodori",
+      "name_dopo": "Tofu alle erbe con pomodori",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "mercati",
+          "prima": [
+            "it"
+          ],
+          "dopo": []
+        }
+      ]
+    },
+    {
+      "id": "f1000001-0000-0000-0000-000000000001",
+      "name_prima": "Farro con zucca e funghi",
+      "name_dopo": "Farro con zucca e funghi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f1000001-0000-0000-0000-000000000002",
+      "name_prima": "Ceci e patate al forno",
+      "name_dopo": "Ceci e patate al forno",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f1000001-0000-0000-0000-000000000003",
+      "name_prima": "Riso con carciofi",
+      "name_dopo": "Riso con carciofi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f1000001-0000-0000-0000-000000000005",
+      "name_prima": "Lenticchie con pomodoro",
+      "name_dopo": "Lenticchie con pomodoro",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f1000001-0000-0000-0000-000000000008",
+      "name_prima": "Riso con spinaci e parmigiano",
+      "name_dopo": "Riso con spinaci e parmigiano",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f2000001-0000-0000-0000-000000000001",
+      "name_prima": "Merluzzo con carciofi",
+      "name_dopo": "Merluzzo con carciofi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f2000001-0000-0000-0000-000000000002",
+      "name_prima": "Pollo con funghi",
+      "name_dopo": "Pollo con funghi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f2000001-0000-0000-0000-000000000004",
+      "name_prima": "Salmone con zucca",
+      "name_dopo": "Salmone con zucca",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f2000001-0000-0000-0000-000000000006",
+      "name_prima": "Gamberi con pomodorini",
+      "name_dopo": "Gamberi con pomodorini",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000001",
+      "name_prima": "Carciofi trifolati",
+      "name_dopo": "Carciofi trifolati",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000002",
+      "name_prima": "Funghi trifolati",
+      "name_dopo": "Funghi trifolati",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000003",
+      "name_prima": "Cavolo saltato",
+      "name_dopo": "Cavolo saltato",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000004",
+      "name_prima": "Zucca al forno",
+      "name_dopo": "Zucca al forno",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000005",
+      "name_prima": "Cipolle stufate",
+      "name_dopo": "Cipolle stufate",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000006",
+      "name_prima": "Patate al forno",
+      "name_dopo": "Patate al forno",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000007",
+      "name_prima": "Insalata di carote e arance",
+      "name_dopo": "Insalata di carote e arance",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000008",
+      "name_prima": "Melanzane al forno",
+      "name_dopo": "Melanzane al forno",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f3000001-0000-0000-0000-000000000010",
+      "name_prima": "Zucchine e carote julienne",
+      "name_dopo": "Zucchine e carote julienne",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f4000001-0000-0000-0000-000000000002",
+      "name_prima": "Yogurt con banana e cacao",
+      "name_dopo": "Yogurt con banana e cacao",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f4000001-0000-0000-0000-000000000003",
+      "name_prima": "Cornflakes con latte e mandorle",
+      "name_dopo": "Cornflakes con latte e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f4000001-0000-0000-0000-000000000006",
+      "name_prima": "Yogurt con pera e noci",
+      "name_dopo": "Yogurt con pera e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f4000001-0000-0000-0000-000000000008",
+      "name_prima": "Pane tostato con mandorle e banana",
+      "name_dopo": "Pane tostato con mandorle e banana",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f4000001-0000-0000-0000-000000000009",
+      "name_prima": "Cornflakes con yogurt e kiwi",
+      "name_dopo": "Cornflakes con yogurt e kiwi",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000001",
+      "name_prima": "Banana e cioccolato fondente",
+      "name_dopo": "Banana e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000002",
+      "name_prima": "Yogurt e noci",
+      "name_dopo": "Yogurt e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000003",
+      "name_prima": "Pera e cioccolato fondente",
+      "name_dopo": "Pera e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000005",
+      "name_prima": "Mela e cioccolato fondente",
+      "name_dopo": "Mela e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000006",
+      "name_prima": "Banana e noci",
+      "name_dopo": "Banana e noci",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000007",
+      "name_prima": "Yogurt con banana e mandorle",
+      "name_dopo": "Yogurt con banana e mandorle",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000008",
+      "name_prima": "Arancia e cioccolato fondente",
+      "name_dopo": "Arancia e cioccolato fondente",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f5000001-0000-0000-0000-000000000010",
+      "name_prima": "Pera e yogurt",
+      "name_dopo": "Pera e yogurt",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f6000001-0000-0000-0000-000000000001",
+      "name_prima": "Yogurt con cioccolato fondente e noci",
+      "name_dopo": "Yogurt con cioccolato fondente e noci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "f6000001-0000-0000-0000-000000000002",
+      "name_prima": "Banana con cioccolato fondente fuso",
+      "name_dopo": "Banana con cioccolato fondente fuso",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "f6000001-0000-0000-0000-000000000003",
+      "name_prima": "Macedonia con mandorle",
+      "name_dopo": "Macedonia con mandorle",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "f6000001-0000-0000-0000-000000000004",
+      "name_prima": "Mele al forno con noci",
+      "name_dopo": "Mele al forno con noci",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "f6000001-0000-0000-0000-000000000007",
+      "name_prima": "Budino di banana",
+      "name_dopo": "Budino di banana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "f6000001-0000-0000-0000-000000000009",
+      "name_prima": "Frittelle di banana",
+      "name_dopo": "Frittelle di banana",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": "mediterraneo",
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "f6000001-0000-0000-0000-000000000010",
+      "name_prima": "Kiwi con miele e mandorle",
+      "name_dopo": "Kiwi con miele e mandorle",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "profilo",
+          "prima": null,
+          "dopo": "neutro"
+        }
+      ]
+    },
+    {
+      "id": "f7126097-76f3-4155-a0f1-cc2faf3119b5",
+      "name_prima": "Orzo perlato",
+      "name_dopo": "Orzo perlato",
+      "verificata": true,
+      "campi_modificati": []
+    },
+    {
+      "id": "f7eaa72a-08b3-4124-b0a6-11519288465a",
+      "name_prima": "Tacchino ai funghi",
+      "name_dopo": "Tacchino ai funghi",
+      "verificata": true,
+      "campi_modificati": [
+        {
+          "campo": "paese",
+          "prima": "mediterraneo_generico",
+          "dopo": "italia"
+        }
+      ]
+    }
+  ]
+}
