@@ -13,3 +13,8 @@ snapshot-prima-formula-co2.json
 
 # mockup di lavoro, non codice
 Claude outputs/
+
+# Ambiente locale e cache del generatore Python
+generatore-py/.venv/
+generatore-py/**/__pycache__/
+generatore-py/.pytest_cache/
