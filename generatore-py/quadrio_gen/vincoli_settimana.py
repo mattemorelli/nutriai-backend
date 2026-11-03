@@ -14,7 +14,7 @@ def aggiungi(w):
         main=p in ('pranzo','cena')
         if main:
             amidacei=[]
-            u=next(m.get_bool_var_from_proto_index(i) for i,x in enumerate(m.proto.variables) if x.name==f'unico_{g}_{p}')
+            u=w.unici_reali[g,p]
         for v in vv:
             r=v.ricetta;d=r.riga;fid=d['id'];gr=gruppi[fid]
             avanzo=g not in w.cucina and not r.pronto
@@ -35,7 +35,7 @@ def aggiungi(w):
                 if amido:
                     amidacei.append(v.scelta)
                     if p=='cena' and (d['meal_slot']=='contorno' or gr.intersection(R.GRUPPI_PANE)):
-                        if not gr.intersection(R.GRUPPI_PANE+R.GRUPPI_PATATE) or gr.intersection(R.ALTRI_GRUPPI_AMIDACEI):m.add(v.scelta==0)
+                        if not gr.intersection(R.GRUPPI_PANE+R.GRUPPI_PATATE) or gr.intersection(R.ALTRI_GRUPPI_AMIDACEI):w.regola('amido_unico',v.scelta==0)
             # Una sola occorrenza per food_id nella portata, anche con righe doppie.
             presenti={i['food_id'] for i in r.ingredienti if i['food_id'] not in esclusi and classi[i['food_id']]['gruppo'] not in R.INGREDIENTE_GRUPPI_ESCLUSI}
             for food in presenti:ingredienti[g,food].append(v.scelta)
@@ -46,32 +46,36 @@ def aggiungi(w):
                 # quando l'olio proporzionale alla porzione è inferiore a 5 g.
                 minimo=m.new_int_var(0,R.OLIO_MINIMO_G*R.SCALA_OLIO*den,f'olio_minimo_{g}_{p}_{fid}')
                 m.add_min_equality(minimo,[R.OLIO_MINIMO_G*R.SCALA_OLIO*den*v.scelta,proporzionale.numerator*v.fattore])
-                m.add(sum(v.oli.values())*den>=minimo)
+                w.regola('olio_minimo',sum(v.oli.values())*den>=minimo)
                 # Inviluppo inferiore ridondante della funzione concava min.
                 hi=list(v.fattore.proto.domain)[-1];lo=500
                 flo=min(5000*den,proporzionale.numerator*lo);fhi=min(5000*den,proporzionale.numerator*hi)
-                if hi>lo:m.add(sum(v.oli.values())*den*(hi-lo)>=flo*(hi-lo)*v.scelta+(fhi-flo)*(v.fattore-lo*v.scelta))
+                if hi>lo and not w.diagnostica:m.add(sum(v.oli.values())*den*(hi-lo)>=flo*(hi-lo)*v.scelta+(fhi-flo)*(v.fattore-lo*v.scelta))
         if main:
-            m.add(sum(amidacei)<=R.AMIDO_PORTATE_MAX)
+            w.regola('amido_unico',sum(amidacei)<=R.AMIDO_PORTATE_MAX)
             for gruppo in R.QUOTE:
                 scelte=[v.scelta for v in vv if v.ricetta.riga['meal_slot'] in ('primo','secondo') and 'proteina_principale' in (v.ricetta.riga.get('ruoli_coperti') or []) and w.gruppi_quote[v.ricetta.riga['id']]==gruppo]
                 usa=m.new_bool_var(f'quota_{g}_{p}_{gruppo}')
                 if scelte:m.add(usa==sum(scelte))
                 else:m.add(usa==0)
                 w.frequenze.setdefault(gruppo,[]).append(usa)
-    for ss in principali.values():m.add(sum(ss)<=R.RIPETIZIONI_PRINCIPALI)
-    for ss in spuntini.values():m.add(sum(ss)<=R.RIPETIZIONI_SPUNTINI)
-    for ss in ingredienti.values():m.add(sum(ss)<=R.INGREDIENTE_PORTATE_MAX)
+    for ss in principali.values():w.regola('ripetizioni',sum(ss)<=R.RIPETIZIONI_PRINCIPALI)
+    for ss in spuntini.values():w.regola('ripetizioni',sum(ss)<=R.RIPETIZIONI_SPUNTINI)
+    for ss in ingredienti.values():w.regola('ingrediente_giornaliero',sum(ss)<=R.INGREDIENTE_PORTATE_MAX)
     # Il banco verifica che la portata principale avanzata sia già stata
     # contata come principale; prepararla prima come semplice contorno non basta.
+    precedenti=defaultdict(list)
+    for z in w.voci:
+        if z.scelta.index in contati and (z.giorno in w.cucina or z.ricetta.pronto):precedenti[z.ricetta.riga['id']].append(z)
     for v in w.voci:
         if v.giorno in w.cucina or v.ricetta.pronto or v.scelta.index not in contati:continue
-        prima=[contati[z.scelta.index] for z in w.voci if z.giorno<v.giorno and z.ricetta.riga['id']==v.ricetta.riga['id'] and z.scelta.index in contati and (z.giorno in w.cucina or z.ricetta.pronto)]
-        m.add(contati[v.scelta.index]<=sum(prima))
+        prima=[contati[z.scelta.index] for z in precedenti[v.ricetta.riga['id']] if z.giorno<v.giorno]
+        w.regola('ripetizioni',contati[v.scelta.index]<=sum(prima))
     for gruppo,(lo,hi) in w.quote_limiti.items():
-        m.add(sum(w.frequenze[gruppo])>=lo)
-        if hi is not None:m.add(sum(w.frequenze[gruppo])<=hi)
+        w.regola('quota_'+gruppo+'_min',sum(w.frequenze[gruppo])>=lo)
+        if hi is not None:w.regola('quota_'+gruppo+'_max',sum(w.frequenze[gruppo])<=hi)
 
+    if w.diagnostica:return
     # Conseguenza ridondante dei vincoli precedenti, per la propagazione:
     # 14 principali richiedono 14 pasti con gruppo soggetto a quota, oppure
     # altrettante portate principali con gruppo non soggetto a quota.

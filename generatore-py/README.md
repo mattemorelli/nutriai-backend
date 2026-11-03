@@ -1,4 +1,4 @@
-# Generatore Python — blocco 3
+# Generatore Python — blocco 4
 
 Il servizio richiede Python 3.14: OR-Tools 9.15.6755 dispone della wheel macOS arm64 cp314 usata dal .venv; il Python 3.15 del Mac resta al suo posto. Versioni fissate in requirements.txt. Brief in brief/blocco-3.md e brief/blocco-3-quote.md; decisioni precedenti in brief/blocco-2.md e decisioni-blocco-2.md.
 
@@ -19,3 +19,15 @@ Test da generatore-py: .venv/bin/python -B -m pytest -p no:cacheprovider. Dal ba
 Esecuzione: npm run banco -- --adattatore python --semi 101,202,303 --catalogo banco/catalogo/2026-11-03-2F.json.
 
 Il tempo_ms include lettura/hash, costruzione, suggerimento, unica risoluzione, formato e ricontrolli; esclude import delle librerie, avvio del processo e valutazione Node. Il resoconto finale documenta H1–H6, tempi, preferenze e controllo manuale.
+
+## Blocco 4
+
+Il minimo di una quota è zero per qualunque scelta sulla categoria omonima, di qualunque severità; alimento singolo e soli crostacei/molluschi non azzerano pesce. Allergie e intolleranze trasferiscono la consigliata ai legumi. Massimi, divieti e tutti gli altri criteri restano invariati. Fonte: brief/blocco-4.md, decisione di progetto del 3 novembre 2026.
+
+Quando il modello completo è INFEASIBLE, viene ricostruito lo stesso sistema di regole con tutti i candidati strutturalmente compatibili della fotografia, incluse le ricette escluse dai filtri di scelte, Italia, tempo, pane e trasportabilità. Ogni regola è allora attivata da un'assumption. Il percorso ordinario mantiene i filtri equivalenti con tutte le regole attive, per rispettare il limite dei piani. I test confrontano le regole e controllano l'intero assegnamento delle controprove.
+
+Il nucleo sufficiente restituito da CP-SAT viene ridotto per inclusione: i gruppi esterni al nucleo sono spenti, poi si toglie ciascun gruppo e si ricontrolla. Ogni controllo usa lo stesso budget deterministico di 1,0, un worker e nessun obiettivo; con calorie attive viene usata la linearizzazione del risolutore; non si confonde UNKNOWN con impossibilità. In caso di UNKNOWN il gruppo rimane e minimo_dimostrato è false. Quando è true, ogni gruppo è necessario al nucleo, senza pretendere il numero minimo di gruppi fra tutti i nuclei possibili.
+
+Il motivo v1 ha codice vincoli_in_conflitto, gruppi, minimo_dimostrato e spiegazione, con frasi italiane da regole.py. Nessuna modifica al formato congelato del banco. I limiti massimi vengono separati dai minimi per ogni quota. La struttura obbligatoria dei pasti resta sempre attiva. Nelle sole controprove senza il gruppo porzioni il fattore ha dominio tecnico fino a 100, mentre nei piani restano 0,5–2 e tutti i tetti approvati. Le accelerazioni diagnostiche sono conseguenze dei coefficienti e della disponibilità, guardate dalle assumptions da cui dipendono.
+
+I sei casi I3 sono temporanei nei test; profili.json resta invariato. Il calendario opzionale pranzo_fuori_giorni consente il caso temporaneo di sette pranzi fuori; senza questo campo il booleano conserva i soli feriali. I piani ordinari devono restare entro 10 s, le risposte impossibili con spiegazione entro 30 s nelle verifiche del brief.

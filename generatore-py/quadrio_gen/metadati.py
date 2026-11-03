@@ -36,3 +36,10 @@ def minuti_pasto(tipo,giorno,profilo):
     if tipo=='spuntino':return R.SPUNTINO_MIN
     if giorno>5:return max(R.WEEKEND_MIN,min(R.WEEKEND_MAX,profilo['cena_min']+R.WEEKEND_EXTRA))
     return R.PRANZO_FERIALE if tipo=='pranzo' else profilo['cena_min']
+
+
+def pranzo_fuori_il(profilo,giorno):
+    # Il calendario esplicito serve ai profili temporanei del blocco 4.
+    # Il booleano preesistente conserva esattamente i soli giorni feriali.
+    giorni=profilo.get('pranzo_fuori_giorni')
+    return giorno in giorni if giorni is not None else bool(profilo['pranzo_fuori'] and giorno<=5)

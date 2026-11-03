@@ -99,3 +99,36 @@ HINT_RIPARAZIONI_MAX=20  # solo ricerca del punto iniziale, mai prova di impossi
 FIBRA_MIN_G=25  # criterio fibra registrato; fonte genera.js:325.
 FIBRA_G_KCAL=F(7,500)  # 0,014 g/kcal, stessa fonte.
 HINT_TENTATIVI_TARGET_MORBIDO=50  # poi si cerca il minimo settimanale rigido, senza cambiare il modello.
+
+# Blocco 4: decisione di progetto, 3 novembre 2026. Minimo zero per
+# qualunque scelta sulla categoria omonima; massimi e divieti invariati.
+CATEGORIE_MINIMO_ZERO=['carne_rossa','carne_bianca','pesce','uova','legumi','formaggi']
+# Ogni controllo del nucleo usa lo stesso budget deterministico, senza obiettivo.
+DIAGNOSI_BUDGET_DETERMINISTICO=1.0
+DIAGNOSI_FATTORE_DOMINIO=100000  # solo dominio tecnico dei controfattuali senza porzioni.
+GRUPPI_CONFLITTO=['scelte_utente','solo_italia','porzioni','olio','olio_minimo','pane','sale','saturi','calorie','proteine_minime','tempo','trasportabili','avanzi_giorni_senza_cucina','ripetizioni','spuntini','modelli','amido_unico','ingrediente_giornaliero']+[f'quota_{g}_{lim}' for g in QUOTE for lim in ('min','max')]
+FRASI_CONFLITTO={
+ 'scelte_utente':'Le scelte alimentari ({scelte}) escludono ingredienti necessari insieme alle altre regole indicate.',
+ 'solo_italia':'I piatti devono appartenere al mercato e alla cucina italiana ammessa.',
+ 'porzioni':'Le porzioni devono rispettare i tetti degli ingredienti e il peso fra metà e due volte la ricetta.',
+ 'olio':'L’olio non può superare 15 grammi a pasto e 37 grammi al giorno.',
+ 'olio_minimo':'Ogni ricetta con olio deve conservarne almeno 5 grammi, o la quantità proporzionale se inferiore.',
+ 'pane':'Il pane è escluso a colazione e non può superare 150 grammi al giorno.',
+ 'sale':'Il sale deve restare entro 6 grammi al giorno e 5 grammi di media.',
+ 'saturi':'I grassi saturi devono restare entro il 12% dell’energia del giorno e il 10% della settimana.',
+ 'calorie':'Il piano deve coprire {kcal} kcal: entro il 10% ogni giorno e il 5% di media.',
+ 'proteine_minime':'Il peso e l’altezza del profilo richiedono almeno {proteine} grammi di proteine ogni giorno.',
+ 'tempo':'Il pranzo feriale ha al massimo 40 minuti; la cena ha {cena_min} minuti, con l’estensione prevista nel weekend.',
+ 'trasportabili':'I pranzi feriali portati fuori devono usare solo piatti trasportabili.',
+ 'avanzi_giorni_senza_cucina':'Nei giorni senza cucina ({senza_cucina}) servono componenti pronti o avanzi preparati nei due giorni precedenti della stessa settimana.',
+ 'ripetizioni':'Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.',
+ 'spuntini':'Sono ammessi al massimo due spuntini al giorno.',
+ 'modelli':'Pranzi e cene devono avere una delle composizioni ammesse; il pasto completo compare al massimo due volte.',
+ 'amido_unico':'A pranzo e cena è ammessa una sola portata amidacea; il contorno amidaceo della cena usa pane o patate.',
+ 'ingrediente_giornaliero':'Ogni ingrediente compare in al massimo due portate al giorno, salvo le esclusioni dichiarate.',
+ 'quota_min':'Il gruppo {gruppo} richiede almeno {pasti} nella settimana.',
+ 'quota_max':'Il gruppo {gruppo} ammette al massimo {pasti} nella settimana.',
+}
+
+NOMI_CATEGORIE={'carne_rossa':'carne rossa','carne_bianca':'carne bianca','pesce':'pesce','uova':'uova','legumi':'legumi','formaggi':'formaggi','frutta_guscio':'frutta a guscio','glutine':'glutine','lattosio':'lattosio','crostacei':'crostacei','molluschi':'molluschi'}
+NOMI_GIORNI=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica']

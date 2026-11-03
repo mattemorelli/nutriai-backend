@@ -20,11 +20,14 @@ def assetto(profilo):
     for gr in esenti:
         if gr in ('carne_rossa','carne_bianca','pesce'):consigliate['legumi']+=consigliate[gr]
         consigliate[gr]=0;limiti[gr]=(0,0)
-    cats={v['categoria'] for v in profilo.get('vincoli',[]) if v.get('tipo')=='non_gradito' and v.get('severita')=='preferibile' and v.get('categoria') and not v.get('alimento')}
-    cats|={c2 for c in list(cats) for c2 in R.CONTENUTE.get(c,[])}
-    azzerati=[gr for gr in limiti if gr not in esenti and (gr in cats or all(c in cats for c in categorie[gr]))]
-    for gr in azzerati:limiti[gr]=(0,limiti[gr][1])
-    return limiti,consigliate,esenti,azzerati
+    scelte=[v for v in profilo.get('vincoli',[]) if v.get('categoria') and not v.get('alimento')]
+    azzerati=[gr for gr in limiti if gr not in esenti and any(v['categoria']==gr for v in scelte)]
+    for gr in azzerati:
+        limiti[gr]=(0,limiti[gr][1])
+        if gr!='legumi' and any(v['categoria']==gr and v.get('tipo') in ('allergia','intolleranza') for v in scelte):
+            consigliate['legumi']+=consigliate[gr];consigliate[gr]=0
+    non_graditi=[gr for gr in azzerati if any(v['categoria']==gr and v.get('tipo')=='non_gradito' and v.get('severita')=='preferibile' for v in scelte)]
+    return limiti,consigliate,esenti,non_graditi
 
 
 def sgraditi(catalogo,profilo):

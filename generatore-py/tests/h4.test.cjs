@@ -8,13 +8,13 @@ test('H4: P31 esclusione assoluta INFEASIBLE per tre semi, anche con minimo legu
  for(const variante of ['assoluto','assoluto_minimo_zero'])for(const seme of [101,202,303]){
   const profilo=structuredClone(originale);for(const v of profilo.vincoli)if(v.tipo==='non_gradito'&&v.categoria==='legumi')v.severita='assoluto';
   // Verifica aggiuntiva più permissiva: l'esclusione assoluta resta, mentre
-  // la voce preferibile duplicata mantiene il minimo a zero. Evita una prova
-  // banale dovuta al solo ripristino del minimo ordinario di due pasti.
+  // la voce preferibile duplicata mantiene il minimo a zero. Nel blocco 4 il minimo è zero anche per l’esclusione assoluta;
+  // entrambe le varianti storiche restano provate senza allentare il conflitto.
   if(variante==='assoluto_minimo_zero')profilo.vincoli.push(structuredClone(originale.vincoli.find(v=>v.categoria==='legumi')));
   const limiti=assettoQuote(profilo).limiti;
-  assert.equal(limiti.legumi.min,variante==='assoluto_minimo_zero'?0:2);
+  assert.equal(limiti.legumi.min,0);
   const piano=await genera({profilo,seme,fotografia:foto});
-  assert.equal(piano.esito,'impossibile');assert.equal(piano.motivo.codice,'INFEASIBLE');assert.equal(piano.ricerca_esaurita,true);assert.ok(piano.tempo_ms<=10000);
+  assert.equal(piano.esito,'impossibile');assert.equal(piano.motivo.codice,'vincoli_in_conflitto');assert.equal(piano.motivo.minimo_dimostrato,true);assert.equal(piano.ricerca_esaurita,true);assert.ok(piano.tempo_ms<=30000);
   prove.push({profilo:'P31',variante,seme,input:profilo,limiti,piano});
  }
  if(process.env.QUADRIO_PROVE_H4){

@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from .catalogo import CAMPI
 from .nutrienti import ricostruisci
-from .metadati import modello,minuti_pasto
+from .metadati import modello,minuti_pasto,pranzo_fuori_il
 from .modello import proteine_minime
 from . import regole as R
 
@@ -10,7 +10,7 @@ from . import regole as R
 def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo,kcal):
     out={'versione_formato':1,'esito':'piano' if scelte is not None else 'impossibile','ricerca_esaurita':esaurita,'motivo':None,'gradino':{'id':'nessun_allentamento','soglia_salute':None} if scelte is not None else None,'concessioni':[],'tempo_ms':0,'seme':seme,'protein_g_min':protein_g_min,'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT 9.15.6755','settimana':diagnostica,'olio':[]}}
     if scelte is None:
-        out['motivo']={'codice':motivo['status'],'dettaglio':motivo['status']};return out
+        out['motivo']=motivo.get('conflitto',{'codice':motivo['status'],'dettaglio':motivo['status']});return out
     completi=0;week={k:F(0) for k in CAMPI};preparati={};cucina=set(profilo['giorni_cucina']);vietati=catalogo.vietati(profilo)
     for n,righe in enumerate(scelte,1):
         pasti={};tot={k:0. for k in CAMPI};exact={k:F(0) for k in CAMPI};olio_g=F(0);pane_g=F(0)
@@ -31,7 +31,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
                 if not avanzo or not any(0<n-g<=R.AVANZO_GIORNI and g in cucina for g in preparati.get(r.riga['id'],[])):raise ValueError('Ricontrollo esatto: avanzo senza preparazione')
             elif avanzo:raise ValueError('Ricontrollo esatto: avanzo spurio')
             if n in cucina:preparati.setdefault(r.riga['id'],[]).append(n)
-            if tipo=='pranzo' and n<=5 and profilo['pranzo_fuori'] and r.riga['trasportabile'] is not True:raise ValueError('Ricontrollo esatto: pranzo non trasportabile')
+            if tipo=='pranzo' and pranzo_fuori_il(profilo,n) and r.riga['trasportabile'] is not True:raise ValueError('Ricontrollo esatto: pranzo non trasportabile')
             for k in CAMPI:tot[k]+=d['totali'][k];exact[k]+=ns[k]
             m['piatti'].append(d)
             for i in r.oli:
