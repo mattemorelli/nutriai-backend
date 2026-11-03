@@ -56,7 +56,7 @@ test('2D: cacao registrato senza tetto e fonte esatta per tutti i nuovi tetti',a
  verificaFonti();
 });
 test('2D: tutte le altre soglie, tempi, modelli e profili restano quelli della 2C',()=>{
- for(const [k,v]of Object.entries(fonte.soglie.criteri))if(!['porzioni','quote'].includes(k))assert.deepEqual(soglie.criteri[k],v,k);
+ for(const [k,v]of Object.entries(fonte.soglie.criteri))if(!['porzioni','quote','calorie'].includes(k))assert.deepEqual(soglie.criteri[k],v,k);
  const attuali={...soglie.criteri.porzioni.valore.gruppi};for(const k of Object.keys(caps))delete attuali[k];
  assert.deepEqual(attuali,fonte.soglie.criteri.porzioni.valore.gruppi);
  assert.deepEqual(soglie.criteri.porzioni.valore.pasta_riso,fonte.soglie.criteri.porzioni.valore.pasta_riso);

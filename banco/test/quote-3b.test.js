@@ -50,7 +50,7 @@ test('3b: minimo non gradito verificato anche nella valutazione del piano',async
 });
 test('3b: gli altri sedici criteri restano integralmente congelati dopo la parte 1',()=>{
  const prima=JSON.parse(fs.readFileSync(path.join(__dirname,'../risultati/2026-11-03-1516-rivalutazione3/python-blocco2-rivalutato.json'))).soglie;
- let n=0;for(const [k,v]of Object.entries(prima.criteri))if(k!=='quote'){assert.deepEqual(soglie.criteri[k],v,k);if(v.tipo==='rigido')n++;}assert.equal(n,16);
+ let n=0;for(const [k,v]of Object.entries(prima.criteri))if(!['quote','calorie'].includes(k)){assert.deepEqual(soglie.criteri[k],v,k);if(v.tipo==='rigido')n++;}assert.equal(n,15);
 });
 test('3b: quarto pasto di formaggi viola 3; tre passano; dieta esclusa viola sopra zero',async()=>{
  const idx=indici(foto),base=[...idx.piatti.values()].find(d=>['primo','secondo'].includes(d.meal_slot)&&d.ruoli_coperti?.includes('proteina_principale')&&gruppoQuota({dish_id:d.id,gruppo_proteico:null},idx)==='formaggi');assert.ok(base);

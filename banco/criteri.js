@@ -131,6 +131,7 @@ async function valuta(piano,profilo,foto){
     if(q.max!==null)max('quote',null,null,n,q.max,'Frequenza proteica sopra il massimo',{gruppo:gr});
   }
   violazioni.push(...valutaNuovi(piano,profilo,foto));
+  violazioni.push(...valutaVarieta(piano,profilo));
   return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,contorni_proteici_da_correggere:contorniProteici,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,quote_consigliate:assetto.consigliate,quote_minimi_azzerati_non_graditi:assetto.non_graditi,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
 }
 module.exports={valuta,validaFormato,verificaFonti,RIGIDI,budgetTempo};
@@ -224,3 +225,19 @@ function assettoQuote(profilo){
 }
 module.exports.gruppoQuota=gruppoQuota;
 module.exports.assettoQuote=assettoQuote;
+
+// Blocco 3b-varietà. Fonte: decisione di progetto, 3 novembre 2026.
+function valutaVarieta(piano,profilo){
+  const fuori=[],sett=soglie.criteri.varieta_settimanale.valore,gior=soglie.criteri.varieta_giornaliera.valore;
+  const esclusiSett=new Set(sett.dish_id_esclusi),esclusiGior=new Set(gior.dish_id_esclusi),preparazioni=new Map();
+  function segnala(criterio,g,m,d,n,limite){fuori.push({profilo:profilo.id,seme:piano.seme,giorno:g,pasto:m,valore:n,limite,criterio,dish_id:d.dish_id,piatto:d.nome,messaggio:criterio==='varieta_settimanale'?'Piatto preparato troppe volte nella settimana':'Stesso piatto presente più volte nel giorno'});}
+  for(const g of piano.giorni){
+    const presenze=new Map();
+    for(const m of g.pasti)for(const d of m.piatti){
+      if(!esclusiGior.has(d.dish_id)){const n=(presenze.get(d.dish_id)||0)+1;presenze.set(d.dish_id,n);if(n>gior.massimo)segnala('varieta_giornaliera',g.giorno,m.id,d,n,gior.massimo);}
+      if(!d.avanzo&&!esclusiSett.has(d.dish_id)){const n=(preparazioni.get(d.dish_id)||0)+1;preparazioni.set(d.dish_id,n);if(n>sett.massimo)segnala('varieta_settimanale',g.giorno,m.id,d,n,sett.massimo);}
+    }
+  }
+  return fuori;
+}
+module.exports.valutaVarieta=valutaVarieta;

@@ -10,9 +10,9 @@
     "calorie": {
       "valore": {
         "giorno_tolleranza": 0.1,
-        "media_tolleranza": 0.05
+        "media_tolleranza": 0.03
       },
-      "fonte": "genera.js:375 (giorno); decisione di progetto, 2 novembre 2026 (media)",
+      "fonte": "genera.js:375 (giorno); decisione di progetto, 3 novembre 2026 (media ±3%)",
       "tipo": "rigido"
     },
     "proteine_minime": {
@@ -522,6 +522,90 @@
         "vaniglia_it": "Vaniglia",
         "zenzero_it": "Zenzero fresco"
       }
+    },
+    "varieta_settimanale": {
+      "valore": {
+        "massimo": 2,
+        "dish_id_esclusi": [
+          "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "bbbbbbbb-0000-0000-0000-000000000001"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "piatti_esclusi": [
+        {
+          "dish_id": "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "nome": "Pane",
+          "food_id": "pane_comune_crea"
+        },
+        {
+          "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "nome": "Pane senza glutine",
+          "food_id": "pane_senza_glutine_it"
+        },
+        {
+          "dish_id": "bbbbbbbb-0000-0000-0000-000000000001",
+          "nome": "Pane comune",
+          "food_id": "pane_comune_crea"
+        }
+      ],
+      "interpretazione": "Conta solo le preparazioni: avanzo=true escluso."
+    },
+    "varieta_giornaliera": {
+      "valore": {
+        "massimo": 1,
+        "dish_id_esclusi": [
+          "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "bbbbbbbb-0000-0000-0000-000000000001"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "piatti_esclusi": [
+        {
+          "dish_id": "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "nome": "Pane",
+          "food_id": "pane_comune_crea"
+        },
+        {
+          "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "nome": "Pane senza glutine",
+          "food_id": "pane_senza_glutine_it"
+        },
+        {
+          "dish_id": "bbbbbbbb-0000-0000-0000-000000000001",
+          "nome": "Pane comune",
+          "food_id": "pane_comune_crea"
+        }
+      ],
+      "interpretazione": "Conta ogni presenza nel giorno, anche avanzo=true."
     }
   },
   "interpretazioni": {
