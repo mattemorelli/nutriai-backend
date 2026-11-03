@@ -1,0 +1,33 @@
+{
+  "codice_commit": "3852c910ccc0a268d89a56c8f99b0d10e1e4f358",
+  "fonte": {
+    "file": "banco/catalogo/2026-11-03-2F.json",
+    "sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+    "conteggi": {
+      "foods": 580,
+      "dishes": 2181,
+      "categorie": 17,
+      "alias_categoria": 95,
+      "dish_ingredients": 8906,
+      "tag_nutrizionali": 88,
+      "categorie_alimenti": 440,
+      "quadrio_internal.catalogo_versione": 1
+    }
+  },
+  "prove": [
+    {
+      "profilo": "P07",
+      "seme": 303,
+      "json_identico_tranne_tempo_ms": true,
+      "sha256_senza_tempo": "79ca6bec254cd82d17b66c8a1a67cf414ec216f447c1279814be63b49dad6d52",
+      "tempo_ripetizione_ms": 7600.137374829501
+    },
+    {
+      "profilo": "P34",
+      "seme": 101,
+      "json_identico_tranne_tempo_ms": true,
+      "sha256_senza_tempo": "c4e8cd429fbb221a3bac7fa1edf2fb3ec89a3c8381ea38a36d6862ab5a8e2201",
+      "tempo_ripetizione_ms": 7298.246250022203
+    }
+  ]
+}

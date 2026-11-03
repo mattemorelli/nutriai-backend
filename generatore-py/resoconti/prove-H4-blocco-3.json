@@ -1,0 +1,636 @@
+{
+  "fonte": "test H4; nessun profilo persistente modificato",
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "codice_sha256": {
+    "__init__.py": "a575ef7338fcc5fc800d3f2ecd5bba3836856d2d8518924807e8a54187560741",
+    "catalogo.py": "ca2d14289d709383be7891899f482bdeb5a67efd165244fa438b8a63f2de3030",
+    "formato.py": "0af136e8ae6aad54d994898939c4163540cec95baa6173858c12ea7d6569a903",
+    "main.py": "073260f79d1b9b42584d50c3efb5f03b071ddf554b3dbe2435234ca5b83467d0",
+    "metadati.py": "6ab63bd3d63754d4b266c6c5d49b2f954937da340f770f1129f257627ea47be2",
+    "modello.py": "e23716ef8594e714c48a60580d1f27d63af963874717cdbce96a130b68bad545",
+    "nutrienti.py": "36d5e7a1b7936c2f41dafd579060c7b3723d74997be8aa4cc801dc6de3ac291f",
+    "obiettivo.py": "34f51c91aa58ca8cdd87b1cf21f3f7331e5f801e6b0e07cd27f137a9a430ead7",
+    "quote.py": "f2a36f013ce2d51d0cacd445de90ff15744bf44c6371eb4bf2a020f1ffcf6447",
+    "regole.py": "5edbcdfd43dac34464289eecba326c92a0b890ab02cd353cc00b4ee1f8384a64",
+    "ripara_suggerimento.py": "250e828f429cb501cdeeb4d7f7ee93dd3840b754b981aa0eee03b286cf2d4a1f",
+    "suggerimento.py": "5db27c70d7f03af4a680d1bd190d99a2017a2aeea7700424835a289f81e7756f",
+    "verifica_settimana.py": "65aa115331872aa24e3e31d0a89757469e6caea37a25abab4c248ccaf9307b4c",
+    "vincoli_settimana.py": "24a25a4e615c644582c0f4f0e3c2fa1d57433f372f0f9334e42196cce23dd8b1"
+  },
+  "prove": [
+    {
+      "profilo": "P31",
+      "variante": "assoluto",
+      "seme": 101,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 2,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "INFEASIBLE",
+          "dettaglio": "INFEASIBLE"
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 2031.6519171465188,
+        "seme": 101,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto",
+      "seme": 202,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 2,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "INFEASIBLE",
+          "dettaglio": "INFEASIBLE"
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 2013.174874940887,
+        "seme": 202,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto",
+      "seme": 303,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 2,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "INFEASIBLE",
+          "dettaglio": "INFEASIBLE"
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 1945.7859159447253,
+        "seme": 303,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto_minimo_zero",
+      "seme": 101,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          },
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "preferibile"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "INFEASIBLE",
+          "dettaglio": "INFEASIBLE"
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 1962.3582500498742,
+        "seme": 101,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto_minimo_zero",
+      "seme": 202,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          },
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "preferibile"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "INFEASIBLE",
+          "dettaglio": "INFEASIBLE"
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 1974.6571250725538,
+        "seme": 202,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto_minimo_zero",
+      "seme": 303,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          },
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "preferibile"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "INFEASIBLE",
+          "dettaglio": "INFEASIBLE"
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 1973.0542909819633,
+        "seme": 303,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    }
+  ],
+  "P30_gruppo_intero": [
+    {
+      "profilo": "P30",
+      "seme": 101,
+      "non_graditi_categoria": 0,
+      "portate_gruppo_pesce": 0,
+      "tempo_ms": 3545.318666147068
+    },
+    {
+      "profilo": "P30",
+      "seme": 202,
+      "non_graditi_categoria": 0,
+      "portate_gruppo_pesce": 0,
+      "tempo_ms": 3461.159999947995
+    },
+    {
+      "profilo": "P30",
+      "seme": 303,
+      "non_graditi_categoria": 0,
+      "portate_gruppo_pesce": 0,
+      "tempo_ms": 3468.7600408215076
+    }
+  ]
+}

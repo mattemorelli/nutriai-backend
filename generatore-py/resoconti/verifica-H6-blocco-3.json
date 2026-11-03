@@ -1,0 +1,268 @@
+{
+  "tipo": "prova_di_sviluppo_non_esecuzione_finale",
+  "fotografia": "banco/catalogo/2026-11-03-2F.json",
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "unico_modello_settimanale_per_prova": true,
+  "nessun_suggerimento_o_variabile_fissata": true,
+  "preferenze_blocco3_non_ancora_implementate": true,
+  "parametri_solver": {
+    "num_search_workers": 1,
+    "random_seed": 101,
+    "max_deterministic_time": 3,
+    "cp_model_probing_level": 0,
+    "symmetry_level": 0
+  },
+  "h6_stop": true,
+  "fonti_codice": {
+    "generatore-py/quadrio_gen/modello.py": "88be6d9039eb8d2f6ee3612e806abaef646c090458e40d0e402cac680e39e084",
+    "generatore-py/quadrio_gen/vincoli_settimana.py": "29ada39b8d653e93aee318f3272cb12c6f8ba7217baa21ee79d82f1a07c38844",
+    "generatore-py/quadrio_gen/regole.py": "30a5f0d66d9a3918ad3cd3de8d4f0833cc1582a03e3e47813cdef2bdc1bc9f45",
+    "banco/criteri.js": "10837e7e2623a67b5faffc80a0c4b14bcabba63d8f90a3788be0b1b60a3be177",
+    "banco/soglie.json": "f31a536c9b24917c8b5c84b020e12783b4648a1270950d8a4cb5192ba41423a2"
+  },
+  "prove": [
+    {
+      "profilo": "P08",
+      "seme": 101,
+      "stato": "INFEASIBLE",
+      "ricerca_esaurita": true,
+      "tempo_ms_modello_e_solver": 1056.2932500615716,
+      "deterministic_time": 0.8872808232904248,
+      "modello_sha256": "946402459489adaaf85f680fc03228a1e34ab0e9e242fecbc49c1a12e216a892",
+      "variabili": 13767,
+      "vincoli": 31054,
+      "principali_senza_quota": [
+        {
+          "dish_id": "a1900001-0000-0000-0000-000000000002",
+          "nome": "Orzo con funghi e piselli",
+          "gruppo_proteico": null
+        },
+        {
+          "dish_id": "a2900001-0000-0000-0000-000000000012",
+          "nome": "Pecorino con fave",
+          "gruppo_proteico": "formaggio"
+        },
+        {
+          "dish_id": "c1000001-0000-0000-0000-000000000020",
+          "nome": "Orzo con taccole",
+          "gruppo_proteico": null
+        }
+      ],
+      "massimi_quote_per_dieta": {
+        "carne_rossa": 0,
+        "carne_bianca": 0,
+        "pesce": 0,
+        "legumi": 3,
+        "uova": 2
+      },
+      "limite_superiore_pasti": 8,
+      "pasti_necessari": 14,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 13424\nbooleans: 9750\nconflicts: 1\nbranches: 1344\npropagations: 3546\ninteger_propagations: 6958\nrestarts: 0\nlp_iterations: 662\nwalltime: 0.721855\nusertime: 0.721855\ndeterministic_time: 0.887281\ngap_integral: 0\n"
+    },
+    {
+      "profilo": "P09",
+      "seme": 101,
+      "stato": "INFEASIBLE",
+      "ricerca_esaurita": true,
+      "tempo_ms_modello_e_solver": 1035.5880840215832,
+      "deterministic_time": 0.8885244963035811,
+      "modello_sha256": "01465843ab5d41bc521e3399f623fa2f3a74c9b56ff8e1c150a3f04bec48dbb0",
+      "variabili": 13767,
+      "vincoli": 31054,
+      "principali_senza_quota": [
+        {
+          "dish_id": "a1900001-0000-0000-0000-000000000002",
+          "nome": "Orzo con funghi e piselli",
+          "gruppo_proteico": null
+        },
+        {
+          "dish_id": "a2900001-0000-0000-0000-000000000012",
+          "nome": "Pecorino con fave",
+          "gruppo_proteico": "formaggio"
+        },
+        {
+          "dish_id": "c1000001-0000-0000-0000-000000000020",
+          "nome": "Orzo con taccole",
+          "gruppo_proteico": null
+        }
+      ],
+      "massimi_quote_per_dieta": {
+        "carne_rossa": 0,
+        "carne_bianca": 0,
+        "pesce": 0,
+        "legumi": 3,
+        "uova": 2
+      },
+      "limite_superiore_pasti": 8,
+      "pasti_necessari": 14,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 13424\nbooleans: 9751\nconflicts: 0\nbranches: 620\npropagations: 5015\ninteger_propagations: 8178\nrestarts: 0\nlp_iterations: 774\nwalltime: 0.686015\nusertime: 0.686015\ndeterministic_time: 0.888524\ngap_integral: 0\n"
+    },
+    {
+      "profilo": "P10",
+      "seme": 101,
+      "stato": "INFEASIBLE",
+      "ricerca_esaurita": true,
+      "tempo_ms_modello_e_solver": 2840.875874971971,
+      "deterministic_time": 2.97866632140269,
+      "modello_sha256": "128b65bda553ec9f06c1c2c1b0575e1621178fe29ef769d98ba26d6fe68a3fc1",
+      "variabili": 18183,
+      "vincoli": 40314,
+      "principali_senza_quota": [
+        {
+          "dish_id": "a1900001-0000-0000-0000-000000000002",
+          "nome": "Orzo con funghi e piselli",
+          "gruppo_proteico": null
+        },
+        {
+          "dish_id": "a2900001-0000-0000-0000-000000000012",
+          "nome": "Pecorino con fave",
+          "gruppo_proteico": "formaggio"
+        },
+        {
+          "dish_id": "c1000001-0000-0000-0000-000000000020",
+          "nome": "Orzo con taccole",
+          "gruppo_proteico": null
+        }
+      ],
+      "massimi_quote_per_dieta": {
+        "carne_rossa": 0,
+        "carne_bianca": 0,
+        "pesce": 3,
+        "legumi": 3,
+        "uova": 2
+      },
+      "limite_superiore_pasti": 11,
+      "pasti_necessari": 14,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 18558\nbooleans: 13408\nconflicts: 27\nbranches: 40563\npropagations: 4078021\ninteger_propagations: 8326271\nrestarts: 0\nlp_iterations: 586\nwalltime: 2.38667\nusertime: 2.38667\ndeterministic_time: 2.97867\ngap_integral: 0\n"
+    },
+    {
+      "profilo": "P11",
+      "seme": 101,
+      "stato": "INFEASIBLE",
+      "ricerca_esaurita": true,
+      "tempo_ms_modello_e_solver": 2839.970709057525,
+      "deterministic_time": 2.995772181574816,
+      "modello_sha256": "84430f732e8cf1bdffb4a86dc4ccb26767c6d086c8971a0522631f93d9470e61",
+      "variabili": 18183,
+      "vincoli": 40314,
+      "principali_senza_quota": [
+        {
+          "dish_id": "a1900001-0000-0000-0000-000000000002",
+          "nome": "Orzo con funghi e piselli",
+          "gruppo_proteico": null
+        },
+        {
+          "dish_id": "a2900001-0000-0000-0000-000000000012",
+          "nome": "Pecorino con fave",
+          "gruppo_proteico": "formaggio"
+        },
+        {
+          "dish_id": "c1000001-0000-0000-0000-000000000020",
+          "nome": "Orzo con taccole",
+          "gruppo_proteico": null
+        }
+      ],
+      "massimi_quote_per_dieta": {
+        "carne_rossa": 0,
+        "carne_bianca": 0,
+        "pesce": 3,
+        "legumi": 3,
+        "uova": 2
+      },
+      "limite_superiore_pasti": 11,
+      "pasti_necessari": 14,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 18558\nbooleans: 13408\nconflicts: 26\nbranches: 39020\npropagations: 4072906\ninteger_propagations: 8285306\nrestarts: 0\nlp_iterations: 1095\nwalltime: 2.38553\nusertime: 2.38553\ndeterministic_time: 2.99577\ngap_integral: 0\n"
+    },
+    {
+      "profilo": "P19",
+      "seme": 101,
+      "stato": "INFEASIBLE",
+      "ricerca_esaurita": true,
+      "tempo_ms_modello_e_solver": 1212.502917042002,
+      "deterministic_time": 0.9382334166593289,
+      "modello_sha256": "20ae2db0fc00da39dde9df410ce44b0dd585077082f267f8bcada5a88e8d28b1",
+      "variabili": 15231,
+      "vincoli": 33484,
+      "principali_senza_quota": [
+        {
+          "dish_id": "a2900001-0000-0000-0000-000000000012",
+          "nome": "Pecorino con fave",
+          "gruppo_proteico": "formaggio"
+        }
+      ],
+      "massimi_quote_per_dieta": {
+        "carne_rossa": 0,
+        "carne_bianca": 0,
+        "pesce": 3,
+        "legumi": 3,
+        "uova": 2
+      },
+      "limite_superiore_pasti": 9,
+      "pasti_necessari": 14,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 15257\nbooleans: 10454\nconflicts: 0\nbranches: 1579\npropagations: 4263\ninteger_propagations: 8462\nrestarts: 0\nlp_iterations: 690\nwalltime: 0.802664\nusertime: 0.802664\ndeterministic_time: 0.938233\ngap_integral: 0\n"
+    },
+    {
+      "profilo": "P20",
+      "seme": 101,
+      "stato": "INFEASIBLE",
+      "ricerca_esaurita": true,
+      "tempo_ms_modello_e_solver": 2391.201457940042,
+      "deterministic_time": 2.37477592554609,
+      "modello_sha256": "d9ca4df6f7ec7a534f018054028aa8140a39fdb93e4101a805255e20e96f75f6",
+      "variabili": 15231,
+      "vincoli": 33484,
+      "principali_senza_quota": [
+        {
+          "dish_id": "a2900001-0000-0000-0000-000000000012",
+          "nome": "Pecorino con fave",
+          "gruppo_proteico": "formaggio"
+        }
+      ],
+      "massimi_quote_per_dieta": {
+        "carne_rossa": 0,
+        "carne_bianca": 0,
+        "pesce": 3,
+        "legumi": 3,
+        "uova": 2
+      },
+      "limite_superiore_pasti": 9,
+      "pasti_necessari": 14,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 15257\nbooleans: 10450\nconflicts: 30\nbranches: 33672\npropagations: 3895557\ninteger_propagations: 8032743\nrestarts: 0\nlp_iterations: 1722\nwalltime: 2.01369\nusertime: 2.01369\ndeterministic_time: 2.37478\ngap_integral: 0\n"
+    },
+    {
+      "profilo": "P21",
+      "seme": 101,
+      "stato": "INFEASIBLE",
+      "ricerca_esaurita": true,
+      "tempo_ms_modello_e_solver": 1557.8982499428093,
+      "deterministic_time": 1.5803074559526191,
+      "modello_sha256": "df0239011b6c24b39382804e7ca59c6cca403aa8301170690419a0630b6391c5",
+      "variabili": 11375,
+      "vincoli": 25483,
+      "principali_senza_quota": [
+        {
+          "dish_id": "a2900001-0000-0000-0000-000000000012",
+          "nome": "Pecorino con fave",
+          "gruppo_proteico": "formaggio"
+        }
+      ],
+      "massimi_quote_per_dieta": {
+        "carne_rossa": 0,
+        "carne_bianca": 0,
+        "pesce": 0,
+        "legumi": 3,
+        "uova": 2
+      },
+      "limite_superiore_pasti": 6,
+      "pasti_necessari": 14,
+      "response_stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 10817\nbooleans: 7374\nconflicts: 67\nbranches: 23852\npropagations: 2963510\ninteger_propagations: 5367120\nrestarts: 1\nlp_iterations: 359\nwalltime: 1.28267\nusertime: 1.28267\ndeterministic_time: 1.58031\ngap_integral: 0\n"
+    }
+  ],
+  "controverifica_metadati_principali": {
+    "fonte": "banco/catalogo.js ricostruisci, sola lettura 2F",
+    "piatti_confrontati": 1244,
+    "differenze": 0,
+    "normalizzazione": "ruoli_coperti null equivale a [] come in entrambi i formati"
+  },
+  "script_prova_sviluppo": "\"\"\"Prova di sviluppo: unico modello completo, nessun suggerimento o variabile fissata.\"\"\"\nimport sys,json,time,hashlib,statistics\nfrom pathlib import Path\nroot=Path('/Users/matte/Progetti/nutriai-backend')\nsys.path.insert(0,str(root/'generatore-py'))\nfrom quadrio_gen.catalogo import Catalogo\nfrom quadrio_gen.modello import Settimana\nfrom quadrio_gen import regole as R\nfrom ortools.sat.python import cp_model\nfoto=root/'banco/catalogo/2026-11-03-2F.json'\nc=Catalogo(json.loads(foto.read_bytes()))\nprofili=json.loads((root/'banco/profili.json').read_text())\nrisultati=[];impossibili=set()\nfor id in ['P08','P09','P10','P11','P19','P20','P21']:\n p=next(p for p in profili if p['id']==id)\n inizio=time.perf_counter();w=Settimana(c,p['kcal'],p,101)\n s=cp_model.CpSolver();s.parameters.num_search_workers=1;s.parameters.random_seed=101;s.parameters.max_deterministic_time=3;s.parameters.cp_model_probing_level=0;s.parameters.symmetry_level=0\n status=s.solve(w.m)\n durata=time.perf_counter()-inizio\n # Controllo indipendente necessario: ignora tutte le restrizioni nutrizionali,\n # il tempo e i nuovi tre criteri. Per questi profili non ci sono avanzi.\n assert set(p['giorni_cucina'])==set(range(1,8))\n principali=[r for r in c.ammesse(p) if r.riga['meal_slot'] in ('primo','secondo') and 'proteina_principale' in r.riga['ruoli_coperti']]\n senza_quota=[{'dish_id':r.riga['id'],'nome':r.riga['name'],'gruppo_proteico':r.gruppo_proteico} for r in principali if r.gruppo_proteico not in R.QUOTE]\n dieta=set(R.DIETE.get(p['dieta'],[]));dieta|={c2 for x in list(dieta) for c2 in R.CONTENUTE.get(x,[])}\n massimi={gr:(0 if all(x in dieta for nome,cc in R.GRUPPI_PROTEICI if nome==gr for x in cc) else hi) for gr,(lo,hi) in R.QUOTE.items()}\n r={'profilo':id,'seme':101,'stato':s.status_name(status),'ricerca_esaurita':status==cp_model.INFEASIBLE,'tempo_ms_modello_e_solver':durata*1000,'deterministic_time':s.deterministic_time,'modello_sha256':hashlib.sha256(str(w.m.proto).encode()).hexdigest(),'variabili':len(w.m.proto.variables),'vincoli':len(w.m.proto.constraints),'principali_senza_quota':senza_quota,'massimi_quote_per_dieta':massimi,'limite_superiore_pasti':sum(massimi.values())+len(senza_quota),'pasti_necessari':14,'response_stats':s.response_stats()}\n risultati.append(r)\n print(json.dumps({k:r[k] for k in ['profilo','seme','stato','ricerca_esaurita','tempo_ms_modello_e_solver','limite_superiore_pasti']}),flush=True)\n if status==cp_model.INFEASIBLE:impossibili.add(id)\n if len(impossibili)>6:break\nout={'tipo':'prova_di_sviluppo_non_esecuzione_finale','fotografia':str(foto.relative_to(root)),'fotografia_sha256':hashlib.sha256(foto.read_bytes()).hexdigest(),'unico_modello_settimanale_per_prova':True,'nessun_suggerimento_o_variabile_fissata':True,'preferenze_blocco3_non_ancora_implementate':True,'parametri_solver':{'num_search_workers':1,'random_seed':101,'max_deterministic_time':3,'cp_model_probing_level':0,'symmetry_level':0},'h6_stop':len(impossibili)>6,'fonti_codice':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [root/'generatore-py/quadrio_gen/modello.py',root/'generatore-py/quadrio_gen/vincoli_settimana.py',root/'generatore-py/quadrio_gen/regole.py',root/'banco/criteri.js',root/'banco/soglie.json']},'prove':risultati}\nPath(sys.argv[1]).write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\\n')\n"
+}
