@@ -210,24 +210,125 @@
           "max": 1
         },
         "carne_bianca": {
-          "min": 2,
+          "min": 1,
           "max": 3
         },
         "pesce": {
           "min": 2,
-          "max": 3
+          "max": 4
         },
         "legumi": {
-          "min": 1,
-          "max": 3
+          "min": 2,
+          "max": null
         },
         "uova": {
           "min": 1,
           "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
         }
       },
-      "fonte": "genera.js:400-405; decisione di progetto, 2 novembre 2026 (esenzione gruppi esclusi dalla dieta)",
-      "tipo": "rigido"
+      "fonte": "CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "documento": {
+        "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO.pdf",
+        "sha256": "9b8bb3efe4a575ca456dd6bc5631dae61c15fba01bd25120539811b61965e991",
+        "tabella": "9.1, pagine stampate 130-132 (pagine PDF 131-133)",
+        "testi": {
+          "legumi": "p. 59: 2-4 porzioni, consentito consumo maggiore",
+          "pesce": "p. 75: almeno 2-3 volte",
+          "uova": "pp. 75, 87, 127: 2-4 uova"
+        }
+      },
+      "consigliate": {
+        "colonne_kcal": [
+          1500,
+          2000,
+          2500
+        ],
+        "soglie_colonne": [
+          1750,
+          2250
+        ],
+        "carne_rossa": [
+          1,
+          1,
+          1
+        ],
+        "carne_bianca": [
+          1,
+          2,
+          3
+        ],
+        "pesce": [
+          2,
+          3,
+          4
+        ],
+        "legumi": [
+          3,
+          3,
+          3
+        ],
+        "uova": [
+          1,
+          1.5,
+          2
+        ],
+        "formaggi": [
+          3,
+          3,
+          3
+        ]
+      },
+      "crea_porzione_settimana": {
+        "carne_rossa": [
+          1,
+          1,
+          1
+        ],
+        "carne_bianca": [
+          1,
+          2,
+          3
+        ],
+        "pesce_fresco": [
+          2,
+          2,
+          3
+        ],
+        "pesce_conservato": [
+          0,
+          1,
+          1
+        ],
+        "uova_singole": [
+          2,
+          3,
+          4
+        ],
+        "legumi": [
+          3,
+          3,
+          3
+        ],
+        "formaggi": [
+          3,
+          3,
+          3
+        ]
+      },
+      "interpretazione": {
+        "conteggio": "Un gruppo per pasto di pranzo/cena, dalle sole portate principali primo/secondo con ruolo proteina_principale; duplicati nello stesso pasto contano una volta.",
+        "formaggi": "Ancora proteica F1 della ricetta base in formaggio_leggero o formaggio_grasso; latte e yogurt esclusi. Non cambia il metadato gruppo_proteico del formato.",
+        "uova": "Un pasto corrisponde a due uova: scelta di progetto.",
+        "legumi_max": "null significa nessun massimo; gruppi esclusi dalla dieta sempre a zero.",
+        "non_gradito": "Categoria che copre il gruppo intero: minimo zero, massimo invariato; singolo food_id non basta. P30 pesce e P31 legumi inclusi esplicitamente nella decisione.",
+        "sostituzione": "Consigliata legumi += consigliate di carne_rossa/carne_bianca/pesce esclusi dalla dieta; consigliata dei gruppi esclusi zero.",
+        "consigliate": "Solo registrate, non boccianti. Colonna 1500 sotto 1750 kcal; 2000 da 1750 a 2250 comprese; 2500 sopra 2250."
+      }
     },
     "spuntini": {
       "valore": 2,

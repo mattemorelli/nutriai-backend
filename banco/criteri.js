@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const soglie=require('./soglie.json');
 const {TETTO,TETTO_PASTA_RISO}=require('../gruppi-porzioni');
-const {QUOTE,CATEGORIE_DIETA,CONTENUTE_IN,GRUPPO_DA_CATEGORIA,caricaVincoli}=require('../genera');
+const {CATEGORIE_DIETA,CONTENUTE_IN,GRUPPO_DA_CATEGORIA,caricaVincoli}=require('../genera');
 const {creaClient,ID,datiProfilo}=require('./client-memoria');
 const {modello,CAMPI}=require('./catalogo');
 const RIGIDI=Object.keys(soglie.criteri).filter(k=>soglie.criteri[k].tipo==='rigido');
@@ -19,7 +19,8 @@ function verificaFonti(){
   const {gruppi,pasta_riso}=soglie.criteri.porzioni.valore;
   const originali=Object.fromEntries(Object.entries(gruppi).filter(([k])=>!Object.hasOwn(soglie.criteri.porzioni.fonti_gruppi_2d,k)));
   assert.deepEqual({gruppi:originali,pasta_riso},{gruppi:TETTO,pasta_riso:TETTO_PASTA_RISO},'I tetti originali sono cambiati: serve revisione esplicita delle soglie');
-  assert.deepEqual(soglie.criteri.quote.valore,Object.fromEntries(Object.entries(QUOTE).map(([k,q])=>[k,{min:q.min,max:q.max}])),'QUOTE cambiate: non aggiorno le soglie automaticamente');
+  assert.equal(soglie.criteri.quote.fonte,'CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026','Fonte quote CREA mancante o cambiata');
+  assert.equal(soglie.criteri.quote.documento.url,'https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO.pdf','Documento CREA delle quote cambiato');
 }
 function validaFormato(p){
   if(p.versione_formato!==1||!['piano','impossibile'].includes(p.esito)||typeof p.ricerca_esaurita!=='boolean'||!finito(p.tempo_ms)||!Number.isInteger(p.seme)||!Array.isArray(p.concessioni))throw new Error('Formato comune non valido');
@@ -56,6 +57,7 @@ async function valuta(piano,profilo,foto){
   const vincoli=await caricaVincoli(creaClient(foto,profilo),ID,profilo.dieta);
   const peso=profilo.peso_kg/(profilo.altezza_cm/100)**2>lim('proteine_minime').bmi_correzione?lim('proteine_minime').bmi_riferimento*(profilo.altezza_cm/100)**2:profilo.peso_kg;
   const target=datiProfilo(profilo).energy_targets[0].protein_g_min;
+  const indiceQuote=require('./catalogo').indici(foto);
   const frequenze={},usiPrincipali=new Map(),usiSpuntini=new Map();let completi=0;
   const generici=[];
   for(const g of piano.giorni.slice().sort((a,b)=>a.giorno-b.giorno)){
@@ -86,7 +88,7 @@ async function valuta(piano,profilo,foto){
         const generico=lim('solo_italia').paesi_generici.includes(d.paese);
         if(d.paese!==lim('solo_italia').paese&&!(generico&&d.profilo===lim('solo_italia').profilo_generico))segnala('solo_italia',n,m.id,{paese:d.paese,profilo:d.profilo},lim('solo_italia'),'Piatto fuori dal perimetro Italia/neutri',extra);
         if(generico)generici.push({giorno:n,pasto:m.id,...extra,paese:d.paese,profilo:d.profilo,ammesso:d.profilo===lim('solo_italia').profilo_generico});
-        if(d.ruoli_coperti.includes('proteina_principale')&&d.gruppo_proteico&&['pranzo','cena'].includes(m.tipo))gruppiPasto.add(d.gruppo_proteico);
+        if(d.ruoli_coperti.includes('proteina_principale')&&['primo','secondo'].includes(d.slot)&&['pranzo','cena'].includes(m.tipo)){const gruppo=gruppoQuota(d,indiceQuote);if(gruppo)gruppiPasto.add(gruppo);}
         if(m.tipo==='spuntino'){
           const v=(usiSpuntini.get(d.dish_id)||0)+1;usiSpuntini.set(d.dish_id,v);
           max('ripetizioni',n,m.id,v,lim('ripetizioni').spuntino,'Spuntino ripetuto oltre il massimo settimanale',extra);
@@ -122,18 +124,14 @@ async function valuta(piano,profilo,foto){
   max('sale',null,null,somma('sale_g')/7,lim('sale').media_g,'Media settimanale del sale oltre il massimo');
   max('saturi',null,null,somma('saturi_g')*9/somma('kcal'),lim('saturi').media_frazione_energia,'Saturi oltre il massimo energetico della settimana');
   max('modelli',null,null,completi,lim('modelli').completo_settimana_max,'Troppi pasti completi nella settimana');
-  const escluse=new Set((CATEGORIE_DIETA[profilo.dieta]||[]).flatMap(c=>[c,...(CONTENUTE_IN[c]||[])]));
-  const esenzioni=[];
-  for(const [gr,q] of Object.entries(lim('quote'))){
-    const categorie=GRUPPO_DA_CATEGORIA.find(([nome])=>nome===gr)[1];
-    const escluso=categorie.every(c=>escluse.has(c));
-    if(escluso)esenzioni.push(gr);
+  const assetto=assettoQuote(profilo),esenzioni=assetto.esenti;
+  for(const [gr,q] of Object.entries(assetto.limiti)){
     const n=frequenze[gr]||0;
-    if(!escluso)min('quote',null,null,n,q.min,'Frequenza proteica sotto il minimo',{gruppo:gr});
-    max('quote',null,null,n,escluso?0:q.max,'Frequenza proteica sopra il massimo',{gruppo:gr});
+    min('quote',null,null,n,q.min,'Frequenza proteica sotto il minimo',{gruppo:gr});
+    if(q.max!==null)max('quote',null,null,n,q.max,'Frequenza proteica sopra il massimo',{gruppo:gr});
   }
   violazioni.push(...valutaNuovi(piano,profilo,foto));
-  return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,contorni_proteici_da_correggere:contorniProteici,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
+  return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,contorni_proteici_da_correggere:contorniProteici,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,quote_consigliate:assetto.consigliate,quote_minimi_azzerati_non_graditi:assetto.non_graditi,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
 }
 module.exports={valuta,validaFormato,verificaFonti,RIGIDI,budgetTempo};
 
@@ -190,3 +188,34 @@ function valutaNuovi(piano,profilo,foto){
   return fuori;
 }
 module.exports.valutaNuovi=valutaNuovi;
+
+// Quote 3b: decisione del 3 novembre 2026, fonte CREA 2018 pp. 130-132.
+function gruppoQuota(d,idx){
+  const base=idx.ingredienti.get(d.dish_id);
+  // Le fixture storiche sintetiche non hanno ricetta: per i vecchi gruppi
+  // resta valido il metadato; il gruppo formaggi richiede sempre l'ancora.
+  if(!base){if(d.gruppo_proteico==='formaggio')throw new Error('Ancora formaggi non verificabile: '+d.dish_id);return d.gruppo_proteico;}
+  const contributi=base.map(i=>({food_id:i.food_id,proteina:(idx.alimenti.get(i.food_id).protein_100g||0)*i.grams/100})).filter(x=>x.proteina>0).sort((a,b)=>b.proteina-a.proteina);
+  const top=contributi[0],tot=contributi.reduce((s,i)=>s+i.proteina,0);
+  if(top&&(top.proteina>=10||top.proteina/tot>=0.25)){
+    const {gruppoIngrediente}=require('./catalogo'),f=idx.alimenti.get(top.food_id),gr=gruppoIngrediente(f,idx.categorie[top.food_id]);
+    if(['formaggio_leggero','formaggio_grasso'].includes(gr))return 'formaggi';
+  }
+  // Il vecchio gruppo latticini non distingue latte/yogurt dai formaggi.
+  return d.gruppo_proteico==='formaggio'?null:d.gruppo_proteico;
+}
+function assettoQuote(profilo){
+  const q=soglie.criteri.quote,limiti=structuredClone(q.valore);
+  const col=profilo.kcal<1750?0:profilo.kcal<=2250?1:2;
+  const consigliate=Object.fromEntries(Object.keys(limiti).map(gr=>[gr,q.consigliate[gr][col]]));
+  const dieta=new Set((CATEGORIE_DIETA[profilo.dieta]||[]).flatMap(c=>[c,...(CONTENUTE_IN[c]||[])]));
+  const categorie={...Object.fromEntries(GRUPPO_DA_CATEGORIA),formaggi:['latticini']};
+  const esenti=Object.keys(limiti).filter(gr=>categorie[gr].every(c=>dieta.has(c)));
+  for(const gr of esenti){if(['carne_rossa','carne_bianca','pesce'].includes(gr))consigliate.legumi+=consigliate[gr];consigliate[gr]=0;limiti[gr]={min:0,max:0};}
+  const nonGraditi=new Set((profilo.vincoli||[]).filter(v=>v.tipo==='non_gradito'&&v.severita==='preferibile'&&v.categoria&&!v.alimento).flatMap(v=>[v.categoria,...(CONTENUTE_IN[v.categoria]||[])]));
+  const azzerati=Object.keys(limiti).filter(gr=>!esenti.includes(gr)&&(nonGraditi.has(gr)||categorie[gr].every(c=>nonGraditi.has(c))));
+  for(const gr of azzerati)limiti[gr].min=0;
+  return{limiti,consigliate,esenti,non_graditi:azzerati};
+}
+module.exports.gruppoQuota=gruppoQuota;
+module.exports.assettoQuote=assettoQuote;

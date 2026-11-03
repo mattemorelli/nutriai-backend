@@ -1,0 +1,79 @@
+{
+  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO.pdf",
+  "sha256": "9b8bb3efe4a575ca456dd6bc5631dae61c15fba01bd25120539811b61965e991",
+  "tabella": "9.1, pagine stampate 130-132 (pagine PDF 131-133)",
+  "testi": {
+    "legumi": "p. 59: 2-4 porzioni, consentito consumo maggiore",
+    "pesce": "p. 75: almeno 2-3 volte",
+    "uova": "pp. 75, 87, 127: 2-4 uova"
+  },
+  "fonte": "CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026",
+  "frequenze_verificate": {
+    "carne_rossa": [
+      1,
+      1,
+      1
+    ],
+    "carne_bianca": [
+      1,
+      2,
+      3
+    ],
+    "pesce_fresco": [
+      2,
+      2,
+      3
+    ],
+    "pesce_conservato": [
+      0,
+      1,
+      1
+    ],
+    "uova_singole": [
+      2,
+      3,
+      4
+    ],
+    "legumi": [
+      3,
+      3,
+      3
+    ],
+    "formaggi": [
+      3,
+      3,
+      3
+    ]
+  },
+  "esito": "Tutti i numeri indicati nel brief coincidono con il PDF ufficiale scaricato; tabella controllata anche visivamente.",
+  "formaggi_principali_2F": 3,
+  "formaggi_principali_perimetro_it": 1,
+  "piatti_formaggi": [
+    {
+      "dish_id": "4a8e9326-a949-4585-8097-ff41f69af50c",
+      "nome": "Insalata di lenticchie e capra",
+      "paese": "francia",
+      "profilo": "europeo-leggero",
+      "mercati": [],
+      "slot": "primo"
+    },
+    {
+      "dish_id": "a2900001-0000-0000-0000-000000000012",
+      "nome": "Pecorino con fave",
+      "paese": "italia",
+      "profilo": "mediterraneo",
+      "mercati": [
+        "it"
+      ],
+      "slot": "secondo"
+    },
+    {
+      "dish_id": "d85090fc-b6c5-48a1-9ebc-2a114126178d",
+      "nome": "Insalata di lenticchie e caprino",
+      "paese": "francia",
+      "profilo": "mediterraneo",
+      "mercati": [],
+      "slot": "secondo"
+    }
+  ]
+}

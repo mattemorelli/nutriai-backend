@@ -44,9 +44,11 @@ test('2C: tempi esatti, compresi i tre esempi approvati del weekend',()=>{
  }
 });
 test('2C: tutte le soglie non approvate per modifica restano identiche alla 2B',()=>{
- for(const k of Object.keys(prima.criteri))if(!['tempo','modelli','porzioni'].includes(k))assert.deepEqual(soglie.criteri[k],prima.criteri[k],k);
+ for(const k of Object.keys(prima.criteri))if(!['tempo','modelli','porzioni','quote'].includes(k))assert.deepEqual(soglie.criteri[k],prima.criteri[k],k);
  for(const [k,v]of Object.entries(prima.criteri.porzioni.valore.gruppi))assert.equal(soglie.criteri.porzioni.valore.gruppi[k],v,k);
  assert.deepEqual(soglie.criteri.porzioni.valore.pasta_riso,prima.criteri.porzioni.valore.pasta_riso);
  assert.deepEqual(soglie.criteri.modelli.valore,prima.criteri.modelli.valore);
  assert.deepEqual(soglie.semi,prima.semi);
 });
+
+// Quote aggiornate con autorizzazione 3b: congelamento completo in quote-3b.test.js.
