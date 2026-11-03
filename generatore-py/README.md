@@ -1,49 +1,19 @@
-# Generatore Python — blocco 1
+# Generatore Python — blocco 2
 
-Il servizio richiede **Python 3.14**. Il Mac usa normalmente Python 3.15,
-per cui OR-Tools 9.15.6755 non distribuisce wheel macOS arm64. Python 3.14
-è installato affiancato con Homebrew; il 3.15 rimane invariato.
-Riferimento: https://pypi.org/project/ortools/9.15.6755/ .
+Python 3.14, OR-Tools 9.15.6755 e pytest fissati in requirements.txt. Python 3.15 del Mac resta invariato: il .venv usa la wheel macOS arm64 cp314. Il brief originale e i chiarimenti sono in brief/blocco-2.md e decisioni-blocco-2.md; il resoconto finale riporterà lo stato G1–G6.
 
-Ambiente locale: `python3.14 -m venv generatore-py/.venv`, quindi
-`generatore-py/.venv/bin/python -m pip install -r generatore-py/requirements.txt`.
-I requisiti fissano OR-Tools e pytest. Ambiente e cache sono esclusi da Git.
+Un solo modello CP-SAT contiene tutti i 7 giorni, comprese medie settimanali di calorie, sale e saturi. Regole e fonti in quadrio_gen/regole.py. Dieta, vincoli assoluti e Italia/mercato filtrano gli ingredienti incompatibili; tutte le scelte compatibili restano nel modello. Ripetizioni, quote, fibra, obiettivo proteico e non graditi non sono ottimizzati.
 
-Dal backend: `npm run banco -- --adattatore python --semi 101,202,303 --catalogo banco/catalogo/2026-11-03-2F.json`.
-Dal servizio: `.venv/bin/python -B -m quadrio_gen.main`, JSON da stdin,
-un JSON v1 su stdout; errori su stderr e uscita 1. Richiesta con profilo,
-seme, kcal, protein_g_min, fotografia e fotografia_sha256.
+Il fattore di ogni piatto è una variabile intera in millesimi; tutti i non oli sono esattamente proporzionali. L’olio è in mg e può soltanto scendere. porzione_g è la somma reale, con recinto esterno 0,5–2 volte il peso base. Coefficienti nutrizionali interi arrotondati a scala 100000000; margini tecnici dichiarati. Prima di rispondere Python ricontrolla tutte le regole sui grammi reali in frazioni esatte: non restituisce piani che falliscono tale verifica.
 
-Test: da generatore-py `.venv/bin/python -B -m pytest -p no:cacheprovider`;
-dal backend `node --test generatore-py/tests/adattatore.test.cjs`.
+Un suggerimento iniziale deterministico, autorizzato da Matteo, fornisce un punto iniziale completo. Non modifica candidati, domini, vincoli o obiettivo; nessuna variabile fissata. Il suggerimento usa soltanto l’energia come criterio di vicinanza e le condizioni di ammissibilità. Sui fabbisogni da 2800 kcal parte vicino al 97% del target per trovare rapidamente un punto interno alla tolleranza, mentre l’obiettivo CP-SAT resta il target completo. Gli altri criteri non diventano obiettivi. Il risolutore deve comunque accettare l’intera settimana con status FEASIBLE/OPTIMAL. Non si dichiara ottimalità per una risposta FEASIBLE.
 
-Il catalogo è completo per i quattro slot prescritti, inclusi tutti i paesi,
-diete, voti e tempi. Nessuna regola di settimana oltre all'energia. Cinque
-portate obbligatorie e fino a due spuntini ogni giorno; porzioni intere tra
-metà e doppio del peso base, provvisorie per il solo blocco 1.
+Un worker, seme originale uint32 nel JSON, seme CP-SAT modulo 2147483648. Budget deterministico 0,1 con suggerimento completo, 3 senza suggerimento; nessun limite di ricerca legato all’orologio. Senza suggerimento resta il medesimo modello completo. UNKNOWN non dimostra impossibilità. Nessuna decomposizione della settimana.
 
-Le kcal sono frazioni esatte. Il loro denominatore comune supera int64:
-il modello usa cifre intere con riporti, senza arrotondamenti nei vincoli.
-L'obiettivo floating point di CP-SAT minimizza lo scarto calorico con piccoli
-pesi casuali; non viene usato per verificare i limiti nutrizionali.
-Sette risoluzioni giornaliere con la stessa logica, un worker, seme del banco,
-max_deterministic_time=0.3 per giornata. Nessun budget dipendente dall'orologio.
-Il vincolo sull'energia media lascia alle giornate successive l'intervallo
-residuo ammesso. Un suggerimento energetico deterministico completa anche i riporti interi;
-CP-SAT deve convalidarlo e può scegliere fra tutti i candidati originali.
-Nessuna variabile viene fissata al suggerimento e nessun piano viene
-restituito senza status FEASIBLE/OPTIMAL. La soluzione precedente può
-essere riusata come suggerimento se ancora compatibile, senza obblighi
-di ripetizione o varietà.
+Classificazione offline: node generatore-py/strumenti/esporta-classificazione.js. Legge soltanto 2F e le funzioni di classificazione esistenti e scrive dati/classificazione.json, legato allo SHA della fotografia. In generazione si leggono soltanto fotografia e classificazione locale, non il giudice. Python calcola gruppo proteico, pronto/minuti e modello. L’adattatore usa la funzione pura datiProfilo per i target richiesti, poi passa il JSON Python senza completamenti.
 
-Python calcola e conserva grammi e nutrienti. Dopo la ricerca l'adattatore
-Node completa i soli metadati descrittivi con le stesse funzioni comuni del
-vecchio adattatore: gruppi degli alimenti, gruppo proteico, tempi pronti e
-modello effettivo. Confronta tutti i grammi e nutrienti con la ricostruzione
-comune e li conserva: nessuna correzione di calorie o porzioni nell'adattatore.
-I gruppi non determinano la ricerca. Python non apre configurazioni del giudice.
+Da generatore-py: .venv/bin/python -B -m pytest -p no:cacheprovider. Dal backend: node --test generatore-py/tests/adattatore.test.cjs. Dopo il banco: QUADRIO_RISULTATI=<risultati.json> node --test generatore-py/tests/metadati108.test.cjs.
 
-La rete è disattivata prima di caricare il generatore; il processo riceve solo
-PATH e TZ=Europe/Rome, oltre a eventuale LC_CTYPE introdotto da Python.
-tempo_ms copre lettura catalogo, costruzione, risoluzione e formato Python;
-esclude importazione delle librerie, avvio del processo e valutazione Node.
+Banco: npm run banco -- --adattatore python --semi 101,202,303 --catalogo banco/catalogo/2026-11-03-2F.json.
+
+Rete bloccata all’avvio; ambiente del figlio PATH e TZ=Europe/Rome. tempo_ms include caricamento/hash, costruzione, suggerimento, unica risoluzione, formato e ricontrolli; esclude import delle librerie, avvio processo e giudice Node.

@@ -1,0 +1,2330 @@
+{
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "fonti": {
+    "banco/catalogo.js": "83d4054049d06442b396afac8370fe09816a9c5036fa1b00db076dfce8df9366",
+    "gruppi-porzioni.js": "f053052d16ae156f342228f1cea5541eddd26d8f8e78499a3ad745a85ddcd0b1",
+    "genera.js": "30072ca3bd8e8d6399ccdaf9897fab1a06a0cbd8830a09ec3218923aa40af4ae"
+  },
+  "alimenti": {
+    "167533": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "167555": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "167557": {
+      "gruppo": "fette_biscottate",
+      "gruppo_regex": null
+    },
+    "167622": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "167708": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "167755": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "167758": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "167762": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "167787": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "167793": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "167811": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "167853": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "167859": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "167871": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "167942": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "168162": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168191": {
+      "gruppo": "frutta_essiccata",
+      "gruppo_regex": null
+    },
+    "168226": {
+      "gruppo": null,
+      "gruppo_regex": "carne_rossa"
+    },
+    "168249": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168269": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168277": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168372": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168396": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "168409": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "168421": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "168434": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "168448": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "168457": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168472": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "168556": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168561": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168567": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "168576": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "168607": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168609": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168653": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168726": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "168820": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168877": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "168886": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168892": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168918": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "168936": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "169079": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "169092": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "169094": {
+      "gruppo": "olive",
+      "gruppo_regex": null
+    },
+    "169097": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "169157": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "169205": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "169230": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "169247": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "169279": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "169284": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "169291": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "169295": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "169449": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "169451": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "169606": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "169655": {
+      "gruppo": "zucchero",
+      "gruppo_regex": null
+    },
+    "169656": {
+      "gruppo": "zucchero",
+      "gruppo_regex": null
+    },
+    "169698": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "169699": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "169703": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "169722": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "169736": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "169745": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "169813": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "169868": {
+      "gruppo": "latte",
+      "gruppo_regex": null
+    },
+    "169905": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "169928": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "169949": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "169957": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "169975": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "169991": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "169998": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170000": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170028": {
+      "gruppo": "patate",
+      "gruppo_regex": null
+    },
+    "170051": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170075": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170103": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "170188": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "170196": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "170379": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170383": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170393": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170406": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170419": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "170457": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "170496": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "170569": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "170679": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "170682": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "170783": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "170844": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "170845": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "170848": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "170850": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "170917": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "170923": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "170929": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171017": {
+      "gruppo": "olio",
+      "gruppo_regex": null
+    },
+    "171028": {
+      "gruppo": "olio",
+      "gruppo_regex": null
+    },
+    "171040": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171060": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "171077": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "171093": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "171098": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "171116": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "171129": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "171186": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171241": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "171242": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "171245": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "171255": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171274": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171275": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171284": {
+      "gruppo": "yogurt",
+      "gruppo_regex": null
+    },
+    "171304": {
+      "gruppo": "yogurt",
+      "gruppo_regex": null
+    },
+    "171315": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171319": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171321": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171323": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "171328": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171329": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171400": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "171412": {
+      "gruppo": "olio",
+      "gruppo_regex": null
+    },
+    "171413": {
+      "gruppo": "olio",
+      "gruppo_regex": null
+    },
+    "171493": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "171610": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": null
+    },
+    "171631": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "171719": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "171723": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171796": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "171869": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "171951": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "171952": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "171955": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "171962": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "171964": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "171988": {
+      "gruppo": "pesce_conservato",
+      "gruppo_regex": "pesce"
+    },
+    "172032": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "formaggio"
+    },
+    "172177": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "172178": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "172182": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "172194": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "172223": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "172234": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "172240": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "172385": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "172390": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "172410": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "172413": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "172417": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "172420": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "172475": {
+      "gruppo": "tofu_tempeh",
+      "gruppo_regex": "legumi"
+    },
+    "172481": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "172517": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "172564": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "172738": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "172791": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "172803": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "173177": {
+      "gruppo": "latte",
+      "gruppo_regex": null
+    },
+    "173242": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "173270": {
+      "gruppo": "uova",
+      "gruppo_regex": "uova"
+    },
+    "173416": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "173420": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "173468": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "173469": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "173471": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "173472": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "173475": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "173678": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "173686": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "173698": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "173703": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "173713": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "173725": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "173862": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "173870": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "174186": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "174188": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "174196": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "174204": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "174206": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "174208": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": null
+    },
+    "174285": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "174469": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "174528": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "174842": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "174915": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "174924": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "174957": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "175036": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "175040": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "175043": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "175142": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "175154": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "175176": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "175188": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "175206": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "175303": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "acai_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "acciughe_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "aceto_balsamico_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "aceto_sherry_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "aceto_vino_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "acqua_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "agnello_australiano_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "agnello_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "albicocche_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "albicocche_secche_it": {
+      "gruppo": "frutta_essiccata",
+      "gruppo_regex": null
+    },
+    "albume_it": {
+      "gruppo": "uova",
+      "gruppo_regex": "uova"
+    },
+    "alghe_nori_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "american_cheese_us": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "anacardi_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "anacardi_salt_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "ananas_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "anatra_fesa_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "anatra_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "anatra_petto_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "aneto_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "anguilla_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "anguria_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "anice_stellato_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "arachidi_crude_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "arancia_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "aringa_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "asiago_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": null
+    },
+    "asparagi_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "astice_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "avena_it": {
+      "gruppo": "cereali_colazione",
+      "gruppo_regex": null
+    },
+    "avocado_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "baccala_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "banana_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "barbabietola_australiana_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "barbabietola_cotta_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "barbabietola_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "barbabietole_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "barramundi_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "basilico_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "basilico_thai_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "bbq_sauce_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "bietola_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "bietole_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "birra_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "biscotti_secchi_it": {
+      "gruppo": "biscotti_secchi",
+      "gruppo_regex": null
+    },
+    "biscuit_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "bok_choy_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "branzino_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "bresaola_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "buffalo_sauce_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "bulgur_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "burro_arachidi_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "burro_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "burro_mandorle_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "cacao_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "cachi_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "caciocavallo_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": null
+    },
+    "caffe_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "calamari_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": null
+    },
+    "canguro_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "cannella_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "capesante_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": null
+    },
+    "capperi_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "caprino_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "carciofi_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cardamomo_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "carta_riso_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "castagne_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "cavolfiore_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolini_bruxelles_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolini_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolo_cappuccio_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolo_napa_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolo_rapa_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolo_rosso_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolo_verde_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cavolo_verza_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "ceci_rossi_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "ceci_scatola_sciacquati_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "ceci_secchi_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "cetrioli_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cicoria_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "ciliegie_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "cinghiale_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "cioccolato_fondente_it": {
+      "gruppo": "cioccolato",
+      "gruppo_regex": null
+    },
+    "cipolla_rossa_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "cipollotto_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "citronella_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "clementine_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "cocco_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "concentrato_pomodoro_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "coniglio_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "coriandolo_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "cornflakes_it": {
+      "gruppo": "cereali_colazione",
+      "gruppo_regex": null
+    },
+    "couscous_integrale_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "cozze_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "cranberry_sauce_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "crema_riso_it": {
+      "gruppo": "cereali_colazione",
+      "gruppo_regex": null
+    },
+    "crescenza_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": null
+    },
+    "crescione_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "curcuma_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "curry_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "curry_rosso_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": null
+    },
+    "daikon_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "datteri_it": {
+      "gruppo": "frutta_essiccata",
+      "gruppo_regex": null
+    },
+    "edamame_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "emmental_it": {
+      "gruppo": null,
+      "gruppo_regex": "formaggio"
+    },
+    "erba_cipollina_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "estragone_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "fagioli_borlotti_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "fagioli_cannellini_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "fagioli_mung_cotti_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "fagioli_neri_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "fagioli_rossi_scatola_sciacquati_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "fagioli_secchi_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "fagioli_spagna_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "fagiolini_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": "legumi"
+    },
+    "farina_00_it": {
+      "gruppo": "farine_cereali",
+      "gruppo_regex": null
+    },
+    "farina_avena_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "farina_ceci_it": {
+      "gruppo": "farina_legumi",
+      "gruppo_regex": "legumi"
+    },
+    "farina_mais_bianca_it": {
+      "gruppo": "farine_cereali",
+      "gruppo_regex": null
+    },
+    "farina_mais_it": {
+      "gruppo": "farine_cereali",
+      "gruppo_regex": null
+    },
+    "farina_riso_glutinoso_it": {
+      "gruppo": "farine_cereali",
+      "gruppo_regex": null
+    },
+    "farina_riso_it": {
+      "gruppo": "farine_cereali",
+      "gruppo_regex": null
+    },
+    "farro_integrale_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "farro_perlato_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "fave_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "fave_secche_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "fegato_vitello_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "fette_biscottate_it": {
+      "gruppo": "fette_biscottate",
+      "gruppo_regex": null
+    },
+    "fichi_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "fichi_secchi_it": {
+      "gruppo": "frutta_essiccata",
+      "gruppo_regex": null
+    },
+    "fico_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "finocchi_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "finocchio_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "fiocchi_mais_sg_it": {
+      "gruppo": "cereali_colazione",
+      "gruppo_regex": null
+    },
+    "fontina_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": null
+    },
+    "formaggio_fresco_andino_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "formaggio_fresco_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "formaggio_spalmabile_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "formaggio_stagionato_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "fragole_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "friselle_it": {
+      "gruppo": "fette_biscottate",
+      "gruppo_regex": null
+    },
+    "frutti_bosco_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "funghi_champignon_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "funghi_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "funghi_porcini_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "funghi_portobello_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "gai_lan_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "gallette_riso_it": {
+      "gruppo": "fette_biscottate",
+      "gruppo_regex": null
+    },
+    "gamberetti_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "gelato_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "germogli_soia_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "gochujang_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "gorgonzola_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "granchio_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "granchio_polpa_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "grano_saraceno_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "granola_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "grissini_it": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "guava_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "halibut_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "hamburger_bun_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "hummus_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "indivia_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "italian_dressing_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "kale_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "kamut_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "kefir_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "kimchi_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": null
+    },
+    "kiwi_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "kummel_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "lamponi_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "latte_avena_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "latte_capra_it": {
+      "gruppo": "latte",
+      "gruppo_regex": null
+    },
+    "latte_cocco_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "latte_cocco_leggero_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "latte_mandorla_it": {
+      "gruppo": "latte",
+      "gruppo_regex": null
+    },
+    "latte_ps_it": {
+      "gruppo": "latte",
+      "gruppo_regex": null
+    },
+    "latte_soia_dolce_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "latte_soia_it": {
+      "gruppo": "latte",
+      "gruppo_regex": null
+    },
+    "latticello_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "lattuga_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "lenticchie_cotte_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "lenticchie_rosse_cotte_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "lenticchie_rosse_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "lievito_birra_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "lime_sudam_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "limone_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "lupini_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "lupini_pronti_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "macadamia_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "maggiorana_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "mahi_mahi_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "maiale_lonza_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "maiale_macinato_magro_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "maionese_it": {
+      "gruppo": "uova",
+      "gruppo_regex": null
+    },
+    "mais_bianco_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "mandorle_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "mango_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "manzo_magro_arg_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "marmellata_it": {
+      "gruppo": "marmellata",
+      "gruppo_regex": null
+    },
+    "mascarpone_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": null
+    },
+    "mela_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "melagrana_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "melanzana_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "melone_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "menta_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "miele_it": {
+      "gruppo": "miele",
+      "gruppo_regex": null
+    },
+    "miglio_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "mirtilli_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "miso_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "more_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "mortadella_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "nasello_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "nocciole_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "noce_moscata_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "noci_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "noodle_grano_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "okra_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "olio_arachide_it": {
+      "gruppo": "olio",
+      "gruppo_regex": null
+    },
+    "olio_semi_vari_it": {
+      "gruppo": "olio",
+      "gruppo_regex": null
+    },
+    "olio_sesamo_it": {
+      "gruppo": "olio",
+      "gruppo_regex": null
+    },
+    "olive_verdi_it": {
+      "gruppo": "olive",
+      "gruppo_regex": null
+    },
+    "orata_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "orzo_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "pancetta_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "pane_carasau_it": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "pane_comune_crea": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "pane_integrale_it": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "pane_segale_it": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "pane_senza_glutine_it": {
+      "gruppo": "pane",
+      "gruppo_regex": null
+    },
+    "pangrattato_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "panna_avena_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "panna_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "papaya_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "parmigiano_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": null
+    },
+    "passata_pomodoro_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "pasta_integrale_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "pasta_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "pastinaca_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "paximadia_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "pecorino_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "pepe_nero_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "peperoncino_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "peperoncino_jalapeno_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "peperone_giallo_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "peperone_rosso_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "peperone_verde_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "peperoni_padron_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "pera_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "pesche_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "pesto_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "petto_manzo_magro_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "petto_pollo_affumicato_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "pinoli_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "piselli_occhio_nero_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "piselli_secchi_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "piselli_spezzati_cotti_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "piselli_spezzati_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "piselli_surgelati_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "pistacchi_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "platano_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "platessa_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": null
+    },
+    "polenta_cruda_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "polenta_it": {
+      "gruppo": "polenta",
+      "gruppo_regex": null
+    },
+    "polenta_taragna_it": {
+      "gruppo": "farine_cereali",
+      "gruppo_regex": null
+    },
+    "pollo_coscia_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "polpo_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "pomodorini_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "pompelmo_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "popcorn_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "porri_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "porro_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "prezzemolo_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "provola_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "prugne_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "quaglia_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": null
+    },
+    "quinoa_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "quinoa_rossa_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "radicchio_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "ranch_dressing_us": {
+      "gruppo": "uova",
+      "gruppo_regex": null
+    },
+    "rapa_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "rape_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "rape_rosse_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "ravanelli_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "ravanello_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "ricotta_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "riso_basmati_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "riso_integrale_cotto_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "riso_jasmine_cotto_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "riso_jasmine_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "riso_venere_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "robiola_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": null
+    },
+    "rombo_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "root_beer_us": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "rosmarino_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "rucola_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "salame_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "salmone_affumicato_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "salmone_selvaggio_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "salsa_bbq_aceto_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "salsa_bbq_bianca_it": {
+      "gruppo": "uova",
+      "gruppo_regex": null
+    },
+    "salsa_chimichurri_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "salsa_hoisin_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "salsa_pesce_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": null
+    },
+    "salsa_senape_carolina_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "salsa_soia_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "salsa_teriyaki_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "salvia_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "sardine_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "savoiardi_it": {
+      "gruppo": "uova",
+      "gruppo_regex": null
+    },
+    "scalogno_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "scamorza_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": null
+    },
+    "scampi_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": null
+    },
+    "scarola_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "sciroppo_acero_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "scorza_limone_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "sedano_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "segale_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "seitan_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "semi_chia_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "semi_girasole_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "semi_lino_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "semi_sesamo_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "semi_zucca_it": {
+      "gruppo": "frutta_secca",
+      "gruppo_regex": null
+    },
+    "semola_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "senape_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "seppie_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "sgombro_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "sharp_cheddar_us": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "sidro_secco_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "soba_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "sogliola_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "soia_gialla_cotta_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": "legumi"
+    },
+    "soia_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "spaghetti_riso_it": {
+      "gruppo": "pasta_riso",
+      "gruppo_regex": null
+    },
+    "speck_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "spinaci_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "stracchino_it": {
+      "gruppo": "formaggio_leggero",
+      "gruppo_regex": "formaggio"
+    },
+    "succo_arancia_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "succo_limone_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "succo_mela_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "surimi_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": null
+    },
+    "sweet_corn_canned_us": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "tacchino_macinato_it": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "taccole_it": {
+      "gruppo": "legumi",
+      "gruppo_regex": null
+    },
+    "tahini_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "taleggio_it": {
+      "gruppo": "formaggio_grasso",
+      "gruppo_regex": "formaggio"
+    },
+    "tamarindo_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "taralli_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "te_verde_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "tempeh_it": {
+      "gruppo": "tofu_tempeh",
+      "gruppo_regex": "legumi"
+    },
+    "timo_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "tofu_it": {
+      "gruppo": "tofu_tempeh",
+      "gruppo_regex": "legumi"
+    },
+    "tonno_fresco_it": {
+      "gruppo": "pesce_fresco",
+      "gruppo_regex": "pesce"
+    },
+    "topinambur_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "tuorlo_it": {
+      "gruppo": "uova",
+      "gruppo_regex": "uova"
+    },
+    "turkey_bacon_us": {
+      "gruppo": "carne_bianca",
+      "gruppo_regex": "carne_bianca"
+    },
+    "uova_quaglia_it": {
+      "gruppo": "uova",
+      "gruppo_regex": null
+    },
+    "uovo_grande_it": {
+      "gruppo": "uova",
+      "gruppo_regex": "uova"
+    },
+    "uva_it": {
+      "gruppo": "frutta_fresca",
+      "gruppo_regex": null
+    },
+    "uvetta_it": {
+      "gruppo": "frutta_essiccata",
+      "gruppo_regex": null
+    },
+    "valeriana_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "vaniglia_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "vegemite_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "vino_bianco_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "vino_rosso_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "vitello_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "vitello_magro_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": "carne_rossa"
+    },
+    "vongole_it": {
+      "gruppo": "crostacei_molluschi",
+      "gruppo_regex": "pesce"
+    },
+    "wurstel_it": {
+      "gruppo": "carne_rossa",
+      "gruppo_regex": null
+    },
+    "yogurt_magro_it": {
+      "gruppo": "yogurt",
+      "gruppo_regex": null
+    },
+    "yogurt_soia_it": {
+      "gruppo": "yogurt",
+      "gruppo_regex": null
+    },
+    "yuca_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "zenzero_it": {
+      "gruppo": null,
+      "gruppo_regex": null
+    },
+    "zucca_delicata_it": {
+      "gruppo": "verdura",
+      "gruppo_regex": null
+    },
+    "zucchero_canna_it": {
+      "gruppo": "zucchero",
+      "gruppo_regex": null
+    },
+    "zucchero_it": {
+      "gruppo": "zucchero",
+      "gruppo_regex": null
+    }
+  }
+}

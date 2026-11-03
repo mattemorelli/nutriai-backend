@@ -36,12 +36,12 @@ def esegui(richiesta):
     from .formato import piano
     pulisci_ambiente()
     seme = richiesta["seme"]
-    if not isinstance(seme, int) or not 0 <= seme <= 0x7fffffff:
-        raise ValueError("Seme fuori intervallo CP-SAT int32 non negativo")
+    if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
+        raise ValueError("Seme fuori intervallo uint32 del formato v1")
     inizio = time.perf_counter()
     catalogo = carica(richiesta["fotografia"], richiesta["fotografia_sha256"])
-    giorni, esaurita, motivo, diagnostica = genera(catalogo, richiesta["kcal"], seme)
-    out = piano(catalogo, giorni, seme, richiesta["protein_g_min"], esaurita, motivo, diagnostica)
+    giorni, esaurita, motivo, diagnostica = genera(catalogo, richiesta["kcal"], seme, richiesta["profilo"])
+    out = piano(catalogo, giorni, seme, richiesta["protein_g_min"], esaurita, motivo, diagnostica, richiesta["profilo"], richiesta["kcal"])
     out["tempo_ms"] = (time.perf_counter() - inizio) * 1000
     return out
 

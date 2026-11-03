@@ -11,7 +11,8 @@ FOTO = ROOT / "banco/catalogo/2026-11-03-2F.json"
 
 
 def richiesta(seme=101):
-    return {"profilo": {"id": "P01"}, "seme": seme, "kcal": 1500, "protein_g_min": 50, "fotografia": str(FOTO), "fotografia_sha256": hashlib.sha256(FOTO.read_bytes()).hexdigest()}
+    profilo = next(p for p in json.loads((ROOT / "banco/profili.json").read_text()) if p["id"] == "P01")
+    return {"profilo": profilo, "seme": seme, "kcal": 1500, "protein_g_min": 50, "fotografia": str(FOTO), "fotografia_sha256": hashlib.sha256(FOTO.read_bytes()).hexdigest()}
 
 
 def avvia(req, codice=None):
@@ -24,6 +25,7 @@ def avvia(req, codice=None):
 def controlla(p):
     assert p["esito"] == "piano", p.get("motivo")
     assert p["versione_formato"] == 1 and len(p["giorni"]) == 7
+    assert p["tempo_ms"] <= 10000
     foto = json.loads(FOTO.read_bytes())
     pesi = {}
     for i in foto["tabelle"]["dish_ingredients"]["righe"]:
@@ -33,9 +35,10 @@ def controlla(p):
         assert [m["tipo"] for m in g["pasti"]].count("colazione") == 1
         for m in g["pasti"]:
             if m["tipo"] in {"pranzo", "cena"}:
-                assert [d["slot"] for d in m["piatti"]] == ["secondo", "contorno"]
+                assert m["modello"] in {"piatto_unico", "completo", "secondo_contorno"}
             for d in m["piatti"]:
-                assert isinstance(d["porzione_g"], int)
+                assert d["porzione_g"] > 0
+                assert sum(i["grammi"] for i in d["ingredienti"]) == pytest.approx(d["porzione_g"], abs=1e-10)
                 assert pesi[d["dish_id"]] / 2 <= d["porzione_g"] <= pesi[d["dish_id"]] * 2
                 actual = sum(i["grammi"] * i["nutrienti_100g"]["kcal"] / 100 for i in d["ingredienti"])
                 assert actual == pytest.approx(d["totali"]["kcal"], abs=1e-8)
@@ -86,3 +89,10 @@ json.dump(p,sys.stdout)
     controlla(p)
     assert all(Path(x).name not in {"soglie.json", "criteri.js"} for x in p["prova_test"]["letture"])
     assert set(p["prova_test"]["ambiente"]) <= {"PATH", "TZ", "LC_CTYPE"}
+
+
+@pytest.mark.parametrize("seme", [0, 2147483648, 4294967295])
+def test_semi_uint32_alti_conservano_originale(seme):
+    p = avvia(richiesta(seme))
+    controlla(p)
+    assert p["seme"] == seme

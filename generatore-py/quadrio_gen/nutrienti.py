@@ -1,19 +1,22 @@
-"""Ricostruzione dai grammi effettivi, senza arrotondamenti o zeri impliciti."""
+"""Grammi reali con un fattore unico; solo l'olio può scendere (decisione Matteo)."""
+from fractions import Fraction as F
 from .catalogo import CAMPI
+from . import regole as R
 
-
-def ricostruisci(ricetta, porzione, catalogo):
-    if not isinstance(porzione, int) or isinstance(porzione, bool) or porzione <= 0:
-        raise ValueError("Porzione non intera o non positiva")
-    peso = sum(i["grams"] for i in ricetta.ingredienti)
-    ingredienti = []
-    totali = {k: 0.0 for k in CAMPI}
+def ricostruisci(ricetta,porzione,catalogo,oli=None,avanzo=False):
+    # porzione è il peso nominale prima della riduzione dell'olio.
+    if isinstance(porzione,bool) or not isinstance(porzione,(int,float,F)) or porzione<=0:raise ValueError('Porzione non positiva')
+    fattore=F(str(porzione))/ricetta.peso
+    ingredienti=[];tot={k:0. for k in CAMPI};exact={k:F(0) for k in CAMPI}
     for i in ricetta.ingredienti:
-        f = catalogo.foods[i["food_id"]]
-        grammi = i["grams"] * porzione / peso
-        nutrienti = {k: f[v] for k, v in CAMPI.items()}
-        for k in CAMPI:
-            totali[k] += grammi * nutrienti[k] / 100
-        ingredienti.append({"food_id": f["id"], "nome": f.get("name_it") or f["name"], "stato": f.get("stato"), "grammi": grammi, "gruppo": None, "categorie": catalogo.categorie.get(f["id"], []), "nutrienti_100g": nutrienti})
-    d = ricetta.riga
-    return {"dish_id": d["id"], "nome": d["name"], "slot": d["meal_slot"], "porzione_g": porzione, "minuti": d["prep_min"], "minuti_catalogo": d["prep_min"], "componente_pronto": False, "avanzo": False, "paese": d["paese"], "profilo": d["profilo"], "generico": d["paese"] in {"mediterraneo_generico", "asia_generico", "latino_generico", "centro_nord_generico"}, "ruoli_coperti": d.get("ruoli_coperti") or [], "gruppo_proteico": None, "ingredienti": ingredienti, "totali": totali}
+        f=catalogo.foods[i['food_id']];gruppo=catalogo.classificazione[i['food_id']]['gruppo'];g=F(str(i['grams']))*fattore
+        if gruppo=='olio' and oli is not None:
+            real=F(str(oli[i['food_id']]))
+            if real<0 or real>g:raise ValueError('Olio aumentato rispetto alla proporzione')
+            g=real
+        ns={k:f[v] for k,v in CAMPI.items()}
+        for k in CAMPI:tot[k]+=float(g)*ns[k]/100;exact[k]+=g*F(str(ns[k]))/100
+        ingredienti.append({'food_id':f['id'],'nome':f.get('name_it') or f['name'],'stato':f.get('stato'),'grammi':float(g),'gruppo':gruppo,'categorie':catalogo.categorie.get(f['id'],[]),'nutrienti_100g':ns})
+    d=ricetta.riga
+    out={'dish_id':d['id'],'nome':d['name'],'slot':d['meal_slot'],'porzione_g':sum(i['grammi'] for i in ingredienti),'minuti':0 if ricetta.pronto else d['prep_min'],'minuti_catalogo':d['prep_min'],'componente_pronto':ricetta.pronto,'avanzo':avanzo,'paese':d['paese'],'profilo':d['profilo'],'generico':d['paese'] in R.GENERICI,'ruoli_coperti':d.get('ruoli_coperti') or [],'gruppo_proteico':ricetta.gruppo_proteico,'ingredienti':ingredienti,'totali':tot}
+    return out,exact

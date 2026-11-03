@@ -1,66 +1,79 @@
-"""Fotografia locale verificata prima dell'uso; nessuna connessione al DB."""
+"""Fotografia locale verificata e classificazione offline; nessun accesso al giudice."""
 from dataclasses import dataclass
 from fractions import Fraction
-import hashlib
-import json
-import math
+import hashlib,json,math
 from pathlib import Path
+from . import regole as R
 
-CAMPI = {"kcal": "kcal_100g", "proteine_g": "protein_100g", "saturi_g": "sat_fat_100g", "sale_g": "salt_100g", "fibra_g": "fibre_100g"}
-
-
-def numero(x, contesto):
-    if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x < 0:
-        raise ValueError(f"Numero mancante o non valido: {contesto}")
+CAMPI={'kcal':'kcal_100g','proteine_g':'protein_100g','saturi_g':'sat_fat_100g','sale_g':'salt_100g','fibra_g':'fibre_100g'}
+def numero(x,contesto):
+    if isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) or x<0:raise ValueError('Numero mancante o non valido: '+contesto)
     return Fraction(str(x))
-
 
 @dataclass(frozen=True)
 class Ricetta:
-    riga: dict
-    ingredienti: tuple
-    peso: Fraction
-    kcal_grammo: Fraction
-
+    riga:dict
+    ingredienti:tuple
+    peso:Fraction
+    kcal_grammo:Fraction
+    pronto:bool
+    gruppo_proteico:str|None
+    gruppo_contorno:str|None
+    nutrienti_base:dict
+    oli:tuple
 
 class Catalogo:
-    def __init__(self, fotografia):
-        self.fotografia = fotografia
-        tab = fotografia["tabelle"]
-        self.foods = {f["id"]: f for f in tab["foods"]["righe"]}
-        self.categorie = {}
-        for c in tab["categorie_alimenti"]["righe"]:
-            self.categorie.setdefault(c["food_id"], []).append(c["categoria"])
-        ingredienti = {}
-        for i in tab["dish_ingredients"]["righe"]:
-            ingredienti.setdefault(i["dish_id"], []).append(i)
-        self.ricette = []
-        for d in sorted(tab["dishes"]["righe"], key=lambda r: r["id"]):
-            # Solo gli slot prescritti dal blocco: nessun filtro dietetico, geografico o di tempo/voto.
-            if d["meal_slot"] not in {"colazione", "secondo", "contorno", "spuntino"}:
-                continue
-            righe = ingredienti.get(d["id"])
-            if not righe:
-                raise ValueError("Ricetta senza ingredienti: " + d["id"])
-            peso = Fraction(0)
-            kcal = Fraction(0)
+    def __init__(self,fotografia,classificazione=None):
+        self.fotografia=fotografia;tab=fotografia['tabelle']
+        self.foods={f['id']:f for f in tab['foods']['righe']}
+        self.classificazione=classificazione if classificazione is not None else json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())['alimenti']
+        self.categorie={}
+        for c in tab['categorie_alimenti']['righe']:self.categorie.setdefault(c['food_id'],[]).append(c['categoria'])
+        ingredienti={}
+        for i in tab['dish_ingredients']['righe']:ingredienti.setdefault(i['dish_id'],[]).append(i)
+        self.ricette=[]
+        from .metadati import pronto,gruppo_proteico
+        for d in sorted(tab['dishes']['righe'],key=lambda r:r['id']):
+            if d['meal_slot'] not in {'colazione','primo','secondo','contorno','spuntino'}:continue
+            righe=ingredienti.get(d['id'])
+            if not righe:raise ValueError('Ricetta senza ingredienti: '+d['id'])
+            peso=Fraction(0);nut={k:Fraction(0) for k in CAMPI};oli=[]
             for i in righe:
-                g = numero(i["grams"], i["food_id"] + ".grams")
-                f = self.foods[i["food_id"]]
-                for campo in CAMPI.values():
-                    numero(f.get(campo), f["id"] + "." + campo)
-                peso += g
-                kcal += g * numero(f["kcal_100g"], f["id"]) / 100
-            if peso <= 0:
-                raise ValueError("Peso ricetta nullo: " + d["id"])
-            numero(d.get("prep_min"), d["id"] + ".prep_min")
-            self.ricette.append(Ricetta(d, tuple(righe), peso, kcal / peso))
+                g=numero(i['grams'],i['food_id']+'.grams');f=self.foods[i['food_id']]
+                for k,c in CAMPI.items():nut[k]+=g*numero(f.get(c),f['id']+'.'+c)/100
+                peso+=g
+                if i['food_id'] not in self.classificazione:raise ValueError('Classificazione mancante: '+i['food_id'])
+                if self.classificazione[i['food_id']]['gruppo']=='olio':oli.append(i)
+            if peso<=0:raise ValueError('Peso ricetta nullo: '+d['id'])
+            numero(d.get('prep_min'),d['id']+'.prep_min')
+            gruppi={self.classificazione[i['food_id']]['gruppo'] for i in righe}
+            ruoli=set(d.get('ruoli_coperti') or [])
+            contorno='pane' if 'pane' in gruppi else 'base' if 'base_amidacea' in ruoli else 'verdura' if 'verdura' in ruoli else None
+            self.ricette.append(Ricetta(d,tuple(righe),peso,nut['kcal']/peso,pronto(d,righe,self),gruppo_proteico(righe,self),contorno,nut,tuple(oli)))
 
+    def vietati(self,profilo):
+        dieta=profilo.get('dieta','onnivoro');cats=set(R.DIETE.get(dieta,[]));food=set(R.FOOD_DIETA.get(dieta,[]))
+        for v in profilo.get('vincoli',[]):
+            if v.get('tipo')=='non_gradito' and v.get('severita')=='preferibile':continue
+            if bool(v.get('alimento'))==bool(v.get('categoria')):raise ValueError('Vincolo assoluto senza riferimento univoco')
+            if v.get('alimento'):
+                if v['alimento'] not in self.foods:raise ValueError('Alimento escluso sconosciuto')
+                food.add(v['alimento'])
+            else:
+                c=v['categoria']
+                if not any(c in cc for cc in self.categorie.values()):raise ValueError('Categoria esclusa vuota: '+c)
+                cats.add(c)
+        cats|={c2 for c in list(cats) for c2 in R.CONTENUTE.get(c,[])}
+        return food|{f for f,cc in self.categorie.items() if cats.intersection(cc)}
 
-def carica(percorso, sha256):
-    if not isinstance(sha256, str) or len(sha256) != 64:
-        raise ValueError("SHA-256 obbligatorio")
-    raw = Path(percorso).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != sha256:
-        raise ValueError("SHA-256 della fotografia non corrispondente")
-    return Catalogo(json.loads(raw))
+    def ammesse(self,profilo):
+        vietati=self.vietati(profilo)
+        return [r for r in self.ricette if 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro') and not any(i['food_id'] in vietati for i in r.ingredienti)]
+
+def carica(percorso,sha256):
+    if not isinstance(sha256,str) or len(sha256)!=64:raise ValueError('SHA-256 obbligatorio')
+    raw=Path(percorso).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=sha256:raise ValueError('SHA-256 della fotografia non corrispondente')
+    dati=json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())
+    if dati['fotografia_sha256']!=sha256:raise ValueError('Classificazione di una fotografia diversa')
+    return Catalogo(json.loads(raw),dati['alimenti'])
