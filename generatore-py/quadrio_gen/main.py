@@ -40,7 +40,7 @@ def esegui(richiesta):
         raise ValueError("Seme fuori intervallo uint32 del formato v1")
     inizio = time.perf_counter()
     catalogo = carica(richiesta["fotografia"], richiesta["fotografia_sha256"])
-    giorni, esaurita, motivo, diagnostica = genera(catalogo, richiesta["kcal"], seme, richiesta["profilo"])
+    giorni, esaurita, motivo, diagnostica = genera(catalogo, richiesta["kcal"], seme, richiesta["profilo"], richiesta["protein_g_min"])
     out = piano(catalogo, giorni, seme, richiesta["protein_g_min"], esaurita, motivo, diagnostica, richiesta["profilo"], richiesta["kcal"])
     out["tempo_ms"] = (time.perf_counter() - inizio) * 1000
     return out

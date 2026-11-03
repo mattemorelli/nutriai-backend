@@ -33,17 +33,24 @@ class Voce:
 
 
 class Settimana:
-    def __init__(self,catalogo,kcal,profilo,seme):
+    def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None):
         self.catalogo=catalogo;self.profilo=profilo;self.kcal=F(str(kcal));self.seme=seme
         self.m=cp_model.CpModel();self.voci=[];self.pasti={};self.completi=[];self.rng=random.Random(seme)
         self.objective=[];self.ammessi=catalogo.ammesse(profilo)
+        from .quote import gruppo,assetto,sgraditi
+        self.protein_target=F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
+        self.gruppi_quote={r.riga['id']:gruppo(r,catalogo) for r in self.ammessi}
+        self.quote_limiti,self.quote_consigliate,_,_=assetto({**profilo,'kcal':kcal})
+        self.sgraditi=sgraditi(catalogo,profilo);self.modelli={}
         self.cucina=set(profilo['giorni_cucina'])
         for g in range(1,R.GIORNI+1):
             self.pasto(g,'colazione')
             self.pasto(g,'pranzo');self.pasto(g,'cena')
             self.pasto(g,'spuntino_1');self.pasto(g,'spuntino_2')
         self.m.add(sum(self.completi)<=R.COMPLETI_MAX)
-        self.avanzi();self.nutrizione()
+        self.avanzi();self.nutrizione();self.vincoli_blocco3()
+        from .obiettivo import aggiungi as preferenze
+        preferenze(self)
         self.m.minimize(sum(self.objective))
 
     def aggiungi(self,g,pasto,r,unico):
@@ -53,7 +60,7 @@ class Settimana:
         for i in r.ingredienti:
             gr=self.catalogo.classificazione[i['food_id']]['gruppo']
             if gr is None or gr=='olio' or i['grams']==0:continue
-            tetto=R.PASTA_RISO['piatto_unico'] if gr=='pasta_riso' else R.TETTI[gr]
+            tetto=R.PASTA_RISO['primo_con_secondo' if unico is None else 'piatto_unico'] if gr=='pasta_riso' else R.TETTI[gr]
             massimo=min(massimo,F(str(tetto))/F(str(i['grams'])))
         hi=floor(massimo*R.FATTORE_SCALA)
         q=m.new_int_var(0,max(0,hi),f'q_{g}_{pasto}_{d["id"]}')
@@ -91,7 +98,9 @@ class Settimana:
         main=tipo in ('pranzo','cena');u=m.new_bool_var(f'unico_{g}_{pasto}') if main else None
         c=m.new_bool_var(f'completo_{g}_{pasto}') if main else None
         ss=m.new_bool_var(f'secondo_contorno_{g}_{pasto}') if main else None
-        if main:m.add(u+c+ss==1);self.completi.append(c)
+        if main:
+            m.add(u+c+ss==1);self.completi.append(c)
+            self.modelli[g,pasto]={'unico':u,'completo':c,'secondo_contorno':ss}
         vv=[];budget=minuti_pasto(tipo,g,self.profilo)
         for r in self.ammessi:
             d=r.riga;slot=d['meal_slot'];ruoli=set(d.get('ruoli_coperti') or [])
@@ -159,6 +168,10 @@ class Settimana:
         m.add(lin(wk['sale_g'])<=floor((R.SALE_MEDIA-R.MARGINE_G)*R.GIORNI*S))
         m.add(sat*9*R.SATURI_MEDIA.denominator<=k*R.SATURI_MEDIA.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*R.GIORNI*R.SATURI_MEDIA.denominator))
 
+    def vincoli_blocco3(self):
+        from .vincoli_settimana import aggiungi
+        aggiungi(self)
+
     def risolvi(self):
         from .suggerimento import prepara
         suggerimento=prepara(self)
@@ -175,8 +188,14 @@ class Settimana:
             solver.parameters.search_branching=cp_model.HINT_SEARCH
             solver.parameters.linearization_level=0
             solver.parameters.max_deterministic_time=R.MAX_DETERMINISTIC_TIME_CON_SUGGERIMENTO
+            if not getattr(self,'suggerimento_ammissibile',True):
+                solver.parameters.repair_hint=True
+                solver.parameters.hint_conflict_limit=10000
+                solver.parameters.linearization_level=2
+                solver.parameters.max_deterministic_time=2
+
         status=solver.solve(self.m)
-        info={'status':solver.status_name(status),'deterministic_time':solver.deterministic_time,'modello':'settimanale_unico','variabili':len(self.m.proto.variables),'suggerimento_completo':suggerimento is not None}
+        info={'status':solver.status_name(status),'deterministic_time':solver.deterministic_time,'modello':'settimanale_unico','variabili':len(self.m.proto.variables),'suggerimento_completo':suggerimento is not None,'suggerimento_ammissibile':getattr(self,'suggerimento_ammissibile',False),'suggerimento_debug':dict(self.suggerimento_debug)}
         if status==cp_model.MODEL_INVALID:raise ValueError('CP-SAT MODEL_INVALID: '+solver.solution_info())
         if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return None,status==cp_model.INFEASIBLE,info,[info]
         giorni=[[] for _ in range(R.GIORNI)]
@@ -187,5 +206,5 @@ class Settimana:
         return giorni,False,None,[info]
 
 
-def genera(catalogo,kcal,seme,profilo):
-    return Settimana(catalogo,kcal,profilo,seme).risolvi()
+def genera(catalogo,kcal,seme,profilo,protein_g_min=None):
+    return Settimana(catalogo,kcal,profilo,seme,protein_g_min).risolvi()

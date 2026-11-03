@@ -57,9 +57,45 @@ PASTA_RISO={'primo_con_secondo': 100, 'piatto_unico': 110}  # stessa fonte, past
 HINT_TENTATIVI_SETTIMANA=3
 HINT_TENTATIVI_GIORNO=900
 HINT_ADATTAMENTI=5
-HINT_TARGET_ALTO_DA=2800
+HINT_TARGET_ALTO_DA=2000
 HINT_FRAZIONE_TARGET_ALTO=0.97
 HINT_TOLLERANZA_TARGET=0.01
+HINT_TOLLERANZA_TARGET_ALTO=0.06  # solo suggerimento adattivo; calorie rigide immutate.
 HINT_POTENZA_PESO_ENERGIA=6
 HINT_STIMA_KCAL_OLIO=140
 HINT_MARGINE_SATURI=0.0001  # punto iniziale interno al limite medio; non aggiunto al modello.
+
+# Blocco 3: decisione di progetto, 3 novembre 2026; copie offline dei valori
+# congelati alla conclusione della parte 1. Nessuna lettura del giudice.
+RIPETIZIONI_PRINCIPALI=1
+RIPETIZIONI_SPUNTINI=3
+QUOTE={'carne_rossa': (0,1), 'carne_bianca': (1,3), 'pesce': (2,4), 'legumi': (2,None), 'uova': (1,2), 'formaggi': (0,3)}
+# CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026.
+# Colonne 1500/2000/2500 kcal, uova convertite in pasti di due uova.
+FREQUENZE_CONSIGLIATE={'carne_rossa': (1,1,1), 'carne_bianca': (1,2,3), 'pesce': (2,3,4), 'legumi': (3,3,3), 'uova': (1,F(3,2),2), 'formaggi': (3,3,3)}
+GRUPPI_FORMAGGI={'formaggio_leggero','formaggio_grasso'}
+# Priorità discendenti del brief: costi per portata sgradita, grammo di
+# scostamento proteine/fibra, pasto di quota, modello, punto salute, kcal.
+# Sono pesi morbidi, non nuovi limiti; nessuna garanzia di ottimo globale.
+PESI_PREFERENZE={'non_graditi':1e12,'proteine':1e9,'fibra':1e6,'quote':1e3,'modelli':1e2,'salute':10,'calorie':1}
+AMIDO_PORTATE_MAX=1
+OLIO_MINIMO_G=5
+GRUPPI_PANE=['pane']
+GRUPPI_PATATE=['patate']
+ALTRI_GRUPPI_AMIDACEI=['pasta_riso', 'polenta', 'farine_cereali', 'farina_legumi', 'fette_biscottate', 'cereali_colazione', 'biscotti_secchi']
+INGREDIENTE_PORTATE_MAX=2
+INGREDIENTE_GRUPPI_ESCLUSI=['olio', 'pane']
+INGREDIENTE_FOOD_ESCLUSI=['169230', '170075', '170917', '170923', '170929', '171315', '171321', '171323', '171328', '171329', '173468', '173471', '173475', 'aneto_it', 'anice_stellato_it', 'basilico_it', 'basilico_thai_it', 'cannella_it', 'cardamomo_it', 'citronella_it', 'coriandolo_it', 'curcuma_it', 'curry_it', 'erba_cipollina_it', 'estragone_it', 'kummel_it', 'limone_it', 'maggiorana_it', 'menta_it', 'noce_moscata_it', 'pepe_nero_it', 'prezzemolo_it', 'rosmarino_it', 'salvia_it', 'scorza_limone_it', 'succo_limone_it', 'timo_it', 'vaniglia_it', 'zenzero_it']
+
+# Soltanto suggerimento: nei profili molto calorici si lascia spazio ai due
+# pasti completi nel weekend; CP-SAT mantiene tutte le scelte per tutti i giorni.
+HINT_TARGET_MOLTO_ALTO_DA=3400
+HINT_FRAZIONE_TARGET_MOLTO_ALTO=0.96
+
+HINT_POTENZA_MOLTO_ALTO=30  # solo suggerimento: colazioni/spuntini più densi nei fabbisogni alti.
+
+HINT_RIPARAZIONI_MAX=20  # solo ricerca del punto iniziale, mai prova di impossibilità.
+
+FIBRA_MIN_G=25  # criterio fibra registrato; fonte genera.js:325.
+FIBRA_G_KCAL=F(7,500)  # 0,014 g/kcal, stessa fonte.
+HINT_TENTATIVI_TARGET_MORBIDO=50  # poi si cerca il minimo settimanale rigido, senza cambiare il modello.

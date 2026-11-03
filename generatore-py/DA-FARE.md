@@ -1,9 +1,14 @@
 # Da fare — generatore Python
 
-- Blocco 3 già previsto: varietà, ripetizioni, quote proteiche, abbinamenti e non graditi preferibili. Non corretti nel blocco 2.
+- Blocco 3: codice e verifiche di costruzione completati; manca la campagna finale H1–H6 sui 108 casi.
 - La parte A ha allineato il solo campo testuale unita (mazzo → pezzi); peso_pezzo_g di rape_it resta 300, diverso da rapa_it=150, e va riesaminato nell’unificazione dei doppioni, senza cambiarlo ora.
 - formato v2: documentare l'olio adattabile (decisione del 30 ottobre 2026)
 - Minimo 0,5 provvisorio: manca la fonte. Nessuna fonte inventata; sostituire solo dopo approvazione.
+
+- Primo arresto H6: superato dalla revisione quote CREA 2018 (commit 13e53c5); non cambiare le regole per aggirare eventuali nuove impossibilità.
+- Catalogo 2F: farina_ceci_it non ha categoria legumi. La preferenza/esclusione per categoria non la intercetta; il gruppo proteico della Farinata resta legumi. Da rivedere nel catalogo, senza correzioni in questo blocco.
+
+- Formaggi nella 2F: 12 primi/secondi con ancora di formaggio, 3 con ruolo proteina_principale; nel perimetro italiano 5 e 1. Quattro principali italiani con ancora di formaggio non sono utilizzabili come principale proteica con i modelli congelati. Da riesaminare nel catalogo, senza cambiare ruoli in questo blocco.
 
 ## Problemi risolti durante la costruzione
 

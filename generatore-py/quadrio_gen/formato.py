@@ -66,4 +66,6 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
     if completi>R.COMPLETI_MAX:raise ValueError('Ricontrollo esatto: completi')
     if not F(str(kcal))*(1-R.TOLLERANZA_MEDIA)<=week['kcal']/R.GIORNI<=F(str(kcal))*(1+R.TOLLERANZA_MEDIA):raise ValueError('Ricontrollo esatto: calorie settimana')
     if week['sale_g']>R.SALE_MEDIA*R.GIORNI or week['saturi_g']*9>week['kcal']*R.SATURI_MEDIA:raise ValueError('Ricontrollo esatto: sale/saturi settimana')
+    from .verifica_settimana import verifica
+    verifica(catalogo,out,scelte,profilo)
     return out

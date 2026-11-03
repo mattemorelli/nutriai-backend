@@ -11,6 +11,6 @@ test('adattatore: processo senza credenziali, formato v1 accettato e nutrienti v
  const p=await genera({profilo,seme:101,fotografia});
  assert.deepEqual(Object.keys(ambiente).sort(),['PATH','TZ']);
  assert.deepEqual(p,JSON.parse(risposta));assert.equal(p.esito,'piano');assert.doesNotThrow(()=>validaFormato(p));
- const r=await valuta(p,profilo,foto);for(const k of ['calorie','scelte_utente','solo_italia','porzioni','olio','pane','sale','saturi','tempo','proteine_minime','spuntini','modelli'])assert.equal(r.criteri[k],'PASSA',k);
+ const r=await valuta(p,profilo,foto);for(const k of ['calorie','scelte_utente','solo_italia','porzioni','olio','pane','sale','saturi','tempo','proteine_minime','spuntini','modelli','ripetizioni','quote','amido_unico','olio_minimo','ingrediente_giornaliero'])assert.equal(r.criteri[k],'PASSA',k);
  assert.ok(p.giorni.flatMap(g=>g.pasti).flatMap(m=>m.piatti).flatMap(d=>d.ingredienti).some(i=>i.gruppo!==null));
 });
