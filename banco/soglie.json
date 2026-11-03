@@ -281,6 +281,134 @@
       },
       "fonte": "decisione di progetto, 2 novembre 2026",
       "tipo": "registrato"
+    },
+    "amido_unico": {
+      "valore": {
+        "massimo_portate": 1,
+        "gruppi_pane": [
+          "pane"
+        ],
+        "gruppi_patate": [
+          "patate"
+        ],
+        "altri_gruppi_amidacei": [
+          "pasta_riso",
+          "polenta",
+          "farine_cereali",
+          "farina_legumi",
+          "fette_biscottate",
+          "cereali_colazione",
+          "biscotti_secchi"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "definizione": "Pranzo/cena: portata con ruolo base_amidacea o ingrediente del gruppo pane. A cena il contorno amidaceo deve avere pane o patate, senza altri amidi classificati."
+    },
+    "olio_minimo": {
+      "valore": {
+        "minimo_g": 5,
+        "gruppi_olio": [
+          "olio"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "definizione": "Per portata con olio nella ricetta 2F: somma oli serviti >= min(5, somma oli ricetta * fattore unico dei non oli). Fattori non uniformi o indeterminabili sono errori espliciti."
+    },
+    "ingrediente_giornaliero": {
+      "valore": {
+        "massimo_portate": 2,
+        "gruppi_esclusi": [
+          "olio",
+          "pane"
+        ],
+        "food_id_esclusi": [
+          "169230",
+          "170075",
+          "170917",
+          "170923",
+          "170929",
+          "171315",
+          "171321",
+          "171323",
+          "171328",
+          "171329",
+          "173468",
+          "173471",
+          "173475",
+          "aneto_it",
+          "anice_stellato_it",
+          "basilico_it",
+          "basilico_thai_it",
+          "cannella_it",
+          "cardamomo_it",
+          "citronella_it",
+          "coriandolo_it",
+          "curcuma_it",
+          "curry_it",
+          "erba_cipollina_it",
+          "estragone_it",
+          "kummel_it",
+          "limone_it",
+          "maggiorana_it",
+          "menta_it",
+          "noce_moscata_it",
+          "pepe_nero_it",
+          "prezzemolo_it",
+          "rosmarino_it",
+          "salvia_it",
+          "scorza_limone_it",
+          "succo_limone_it",
+          "timo_it",
+          "vaniglia_it",
+          "zenzero_it"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "fonte_elenco": "foods della fotografia banco/catalogo/2026-11-03-2F.json; sale, aglio, limone (compresi succo/scorza), spezie ed erbe aromatiche, elenco nominativo esplicito; nessuna esclusione per categorie allergeniche o altri gruppi.",
+      "nomi_esclusi": {
+        "169230": "Aglio",
+        "170075": "Erba cipollina disidratata",
+        "170917": "Alloro",
+        "170923": "Semi di cumino",
+        "170929": "Senape in polvere",
+        "171315": "Pepe della Giamaica",
+        "171321": "Chiodi di garofano",
+        "171323": "Semi di finocchio",
+        "171328": "Origano secco",
+        "171329": "Paprika",
+        "173468": "Sale",
+        "173471": "Estratto di vaniglia",
+        "173475": "Menta verde",
+        "aneto_it": "Aneto",
+        "anice_stellato_it": "Anice stellato",
+        "basilico_it": "Basilico fresco",
+        "basilico_thai_it": "Basilico thai",
+        "cannella_it": "Cannella",
+        "cardamomo_it": "Cardamomo",
+        "citronella_it": "Citronella",
+        "coriandolo_it": "Coriandolo fresco",
+        "curcuma_it": "Curcuma in polvere",
+        "curry_it": "Curry in polvere",
+        "erba_cipollina_it": "Erba cipollina",
+        "estragone_it": "Estragone fresco",
+        "kummel_it": "Kümmel (cumino dei prati)",
+        "limone_it": "Limone",
+        "maggiorana_it": "Maggiorana",
+        "menta_it": "Menta fresca",
+        "noce_moscata_it": "Noce moscata",
+        "pepe_nero_it": "Pepe nero",
+        "prezzemolo_it": "Prezzemolo",
+        "rosmarino_it": "Rosmarino",
+        "salvia_it": "Salvia",
+        "scorza_limone_it": "Scorza di limone",
+        "succo_limone_it": "Succo di limone",
+        "timo_it": "Timo fresco",
+        "vaniglia_it": "Vaniglia",
+        "zenzero_it": "Zenzero fresco"
+      }
     }
   },
   "interpretazioni": {

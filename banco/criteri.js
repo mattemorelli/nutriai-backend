@@ -132,6 +132,61 @@ async function valuta(piano,profilo,foto){
     if(!escluso)min('quote',null,null,n,q.min,'Frequenza proteica sotto il minimo',{gruppo:gr});
     max('quote',null,null,n,escluso?0:q.max,'Frequenza proteica sopra il massimo',{gruppo:gr});
   }
+  violazioni.push(...valutaNuovi(piano,profilo,foto));
   return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,contorni_proteici_da_correggere:contorniProteici,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
 }
 module.exports={valuta,validaFormato,verificaFonti,RIGIDI,budgetTempo};
+
+// PARTE 1, blocco 3. Solo aggiunte: i quattordici controlli precedenti restano invariati.
+// Fonte: decisione di progetto, 3 novembre 2026.
+function valutaNuovi(piano,profilo,foto){
+  const fuori=[],nuove=soglie.criteri;
+  const aggiungi=(criterio,giorno,pasto,valore,limite,messaggio,extra={})=>fuori.push({profilo:profilo.id,seme:piano.seme,giorno,pasto,criterio,valore,limite,messaggio,...extra});
+  const {indici,gruppoIngrediente}=require('./catalogo'),idx=indici(foto);
+  const amido=nuove.amido_unico.valore,esclusi=new Set(nuove.ingrediente_giornaliero.valore.food_id_esclusi);
+  const olioGruppi=new Set(nuove.olio_minimo.valore.gruppi_olio);
+  const paneGruppi=new Set(amido.gruppi_pane),patateGruppi=new Set(amido.gruppi_patate);
+  for(const g of piano.giorni){
+    const usi=new Map();
+    for(const m of g.pasti){
+      if(['pranzo','cena'].includes(m.tipo)){
+        const portate=m.piatti.filter(d=>d.ruoli_coperti.includes('base_amidacea')||d.ingredienti.some(i=>paneGruppi.has(i.gruppo)));
+        if(portate.length>amido.massimo_portate)aggiungi('amido_unico',g.giorno,m.id,portate.length,amido.massimo_portate,'Più di una portata amidacea',{piatti:portate.map(d=>({dish_id:d.dish_id,nome:d.nome}))});
+        if(m.tipo==='cena')for(const d of portate){
+          const pane=d.ingredienti.some(i=>paneGruppi.has(i.gruppo));
+          if(d.slot==='contorno'||pane){
+            const ammesso=d.ingredienti.some(i=>paneGruppi.has(i.gruppo)||patateGruppi.has(i.gruppo));
+            const altro=d.ingredienti.some(i=>amido.altri_gruppi_amidacei.includes(i.gruppo));
+            if(!ammesso||altro)aggiungi('amido_unico',g.giorno,m.id,d.ingredienti.map(i=>i.gruppo),[...amido.gruppi_pane,...amido.gruppi_patate],'A cena il contorno amidaceo può essere soltanto pane o patate',{dish_id:d.dish_id,piatto:d.nome});
+          }
+        }
+      }
+      for(const d of m.piatti){
+        const presenti=new Set(d.ingredienti.filter(i=>!nuove.ingrediente_giornaliero.valore.gruppi_esclusi.includes(i.gruppo)&&!esclusi.has(i.food_id)).map(i=>i.food_id));
+        for(const fid of presenti){const elenco=usi.get(fid)||[];elenco.push({pasto:m.id,dish_id:d.dish_id,piatto:d.nome});usi.set(fid,elenco);}
+        const base=idx.ingredienti.get(d.dish_id);
+        // La condizione riguarda le ricette con olio nella fotografia, non il solo gruppo dichiarato nel piano.
+        const oli=base?.filter(i=>olioGruppi.has(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])))||[];
+        if(oli.length){
+          const reali=new Map(d.ingredienti.map(i=>[i.food_id,i]));
+          if(reali.size!==base.length||base.some(i=>!reali.has(i.food_id)))throw new Error('olio_minimo: ingredienti diversi dalla ricetta '+d.dish_id);
+          const idsOlio=new Set(oli.map(i=>i.food_id));
+          const fattori=[];
+          for(const i of base)if(!idsOlio.has(i.food_id)){
+            if(i.grams===0){if(reali.get(i.food_id).grammi!==0)throw new Error('olio_minimo: ingrediente con base zero alterato');}
+            else fattori.push(reali.get(i.food_id).grammi/i.grams);
+          }
+          if(!fattori.length)throw new Error('olio_minimo: fattore non determinabile senza ingrediente non olio');
+          const fattore=fattori[0];
+          if(!Number.isFinite(fattore)||fattore<0||fattori.some(f=>Math.abs(f-fattore)>EPS*Math.max(1,Math.abs(fattore))))throw new Error('olio_minimo: ingredienti non olio non proporzionali in '+d.dish_id);
+          const proporzionale=oli.reduce((s,i)=>s+i.grams*fattore,0),servito=oli.reduce((s,i)=>s+reali.get(i.food_id).grammi,0);
+          const minimo=Math.min(nuove.olio_minimo.valore.minimo_g,proporzionale);
+          if(servito+EPS<minimo)aggiungi('olio_minimo',g.giorno,m.id,servito,minimo,'Olio sotto il minimo della portata',{dish_id:d.dish_id,piatto:d.nome,olio_proporzionale_g:proporzionale,fattore});
+        }
+      }
+    }
+    for(const [fid,portate]of usi)if(portate.length>nuove.ingrediente_giornaliero.valore.massimo_portate)aggiungi('ingrediente_giornaliero',g.giorno,null,portate.length,nuove.ingrediente_giornaliero.valore.massimo_portate,'Ingrediente presente in troppe portate dello stesso giorno',{food_id:fid,alimento:idx.alimenti.get(fid)?.name_it||idx.alimenti.get(fid)?.name||fid,portate});
+  }
+  return fuori;
+}
+module.exports.valutaNuovi=valutaNuovi;

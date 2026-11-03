@@ -1,0 +1,82 @@
+{
+  "originali": [
+    "scelte_utente",
+    "calorie",
+    "proteine_minime",
+    "porzioni",
+    "olio",
+    "pane",
+    "sale",
+    "saturi",
+    "tempo",
+    "ripetizioni",
+    "solo_italia",
+    "quote",
+    "spuntini",
+    "modelli"
+  ],
+  "criteri_sha256": "10837e7e2623a67b5faffc80a0c4b14bcabba63d8f90a3788be0b1b60a3be177",
+  "soglie_sha256": "f31a536c9b24917c8b5c84b020e12783b4648a1270950d8a4cb5192ba41423a2",
+  "archivi": [
+    {
+      "nome": "vecchio 2F",
+      "fonte": "banco/risultati/2026-11-03-0120/risultati.json",
+      "sha256": "19b06b2a326508e903e459131248e8ee1e3e5b175749098a29aff3e4d22a804d",
+      "file": "vecchio-rivalutato.json",
+      "piani_verificati": 108,
+      "piani_identici": true,
+      "quattordici_criteri_identici": true,
+      "violazioni_originali_identiche": true,
+      "registrati_identici": true,
+      "profili_con_violazioni": {
+        "scelte_utente": 0,
+        "calorie": 0,
+        "proteine_minime": 0,
+        "porzioni": 36,
+        "olio": 36,
+        "pane": 33,
+        "sale": 0,
+        "saturi": 0,
+        "tempo": 30,
+        "ripetizioni": 6,
+        "solo_italia": 0,
+        "quote": 36,
+        "spuntini": 20,
+        "modelli": 35,
+        "amido_unico": 19,
+        "olio_minimo": 0,
+        "ingrediente_giornaliero": 17
+      }
+    },
+    {
+      "nome": "Python blocco 2",
+      "fonte": "banco/risultati/2026-11-03-1428/risultati.json",
+      "sha256": "101af2a62f741eba651caa09b106e9e42700d42bef652dc70760061acd48d25d",
+      "file": "python-blocco2-rivalutato.json",
+      "piani_verificati": 108,
+      "piani_identici": true,
+      "quattordici_criteri_identici": true,
+      "violazioni_originali_identiche": true,
+      "registrati_identici": true,
+      "profili_con_violazioni": {
+        "scelte_utente": 0,
+        "calorie": 0,
+        "proteine_minime": 0,
+        "porzioni": 0,
+        "olio": 0,
+        "pane": 0,
+        "sale": 0,
+        "saturi": 0,
+        "tempo": 0,
+        "ripetizioni": 36,
+        "solo_italia": 0,
+        "quote": 36,
+        "spuntini": 0,
+        "modelli": 0,
+        "amido_unico": 36,
+        "olio_minimo": 36,
+        "ingrediente_giornaliero": 32
+      }
+    }
+  ]
+}
