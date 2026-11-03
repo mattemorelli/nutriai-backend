@@ -1,0 +1,54 @@
+{
+  "codice_commit": "88dea809a5ff70f583ed908a2d29365cf39f2f03",
+  "fotografia": {
+    "file": "banco/catalogo/2026-11-03-2F.json",
+    "sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+    "conteggi": {
+      "foods": 580,
+      "dishes": 2181,
+      "categorie": 17,
+      "alias_categoria": 95,
+      "dish_ingredients": 8906,
+      "tag_nutrizionali": 88,
+      "categorie_alimenti": 440,
+      "quadrio_internal.catalogo_versione": 1
+    }
+  },
+  "prove": [
+    {
+      "profilo": "P07",
+      "seme": 303,
+      "esito": "piano",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 7414.088957943022,
+      "sha256_senza_tempo": "569b99f49640fd41d8171234930366da634240c4defedb12db853f87453538b8"
+    },
+    {
+      "profilo": "P34",
+      "seme": 101,
+      "esito": "piano",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 7246.274709003046,
+      "sha256_senza_tempo": "37083369458b6194d4221d82b1aabd5d2b161617778ded44abca1f9818b89578"
+    },
+    {
+      "profilo": "P17",
+      "seme": 101,
+      "esito": "piano",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 3234.129833057523,
+      "sha256_senza_tempo": "ccc1af03babb2cb57bc3c4dcc073fa9b83f47c4aecf2a1ba45326382240dba8d"
+    },
+    {
+      "profilo": "P31_temporaneo_assoluto",
+      "seme": 101,
+      "esito": "impossibile",
+      "json_identico_tranne_tempo_ms": true,
+      "tempi_ms": [
+        7778.372749919072,
+        7728.96470897831
+      ],
+      "sha256_senza_tempo": "7ca549a267798317c4b0c503cfbad2bdb596f6a0b8683aaee3dfaa6e5532477d"
+    }
+  ]
+}

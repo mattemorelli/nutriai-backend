@@ -1,0 +1,294 @@
+{
+  "archivio_vecchio": "banco/risultati/2026-11-03-2200/risultati.json",
+  "archivio_python": "banco/risultati/2026-11-03-2204/risultati.json",
+  "codice_commit": "88dea809a5ff70f583ed908a2d29365cf39f2f03",
+  "riepilogo_vecchio": {
+    "eseguiti": 36,
+    "non_eseguiti": 0,
+    "passano": 0,
+    "impossibili_dichiarati": 0,
+    "falliscono": 36,
+    "parziali": 0
+  },
+  "riepilogo_python": {
+    "eseguiti": 36,
+    "non_eseguiti": 0,
+    "passano": 36,
+    "impossibili_dichiarati": 0,
+    "falliscono": 0,
+    "parziali": 0
+  },
+  "conteggi_vecchio": {
+    "scelte_utente": 0,
+    "calorie": 0,
+    "proteine_minime": 0,
+    "porzioni": 36,
+    "olio": 36,
+    "pane": 33,
+    "sale": 0,
+    "saturi": 0,
+    "tempo": 30,
+    "ripetizioni": 6,
+    "solo_italia": 0,
+    "quote": 32,
+    "spuntini": 20,
+    "modelli": 35,
+    "amido_unico": 19,
+    "olio_minimo": 0,
+    "ingrediente_giornaliero": 17
+  },
+  "conteggi_python": {
+    "scelte_utente": 0,
+    "calorie": 0,
+    "proteine_minime": 0,
+    "porzioni": 0,
+    "olio": 0,
+    "pane": 0,
+    "sale": 0,
+    "saturi": 0,
+    "tempo": 0,
+    "ripetizioni": 0,
+    "solo_italia": 0,
+    "quote": 0,
+    "spuntini": 0,
+    "modelli": 0,
+    "amido_unico": 0,
+    "olio_minimo": 0,
+    "ingrediente_giornaliero": 0
+  },
+  "tempi_vecchio_s": {
+    "minimo": 0.215024875,
+    "mediana": 0.8283253749999999,
+    "massimo": 6.192708792
+  },
+  "tempi_python_s": {
+    "minimo": 1.8361388749908656,
+    "mediana": 3.268534645671025,
+    "massimo": 7.490906790830195
+  },
+  "impossibili": {
+    "vecchio": [],
+    "python": []
+  },
+  "P18_molluschi_vecchio": [
+    {
+      "seme": 101,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 3,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        },
+        {
+          "giorno": 6,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie in umido"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 202,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "pranzo",
+          "piatti": [
+            "Seppie in umido"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 303,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 1,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie in umido"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 7,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        }
+      ]
+    }
+  ],
+  "P18_molluschi_python": [
+    {
+      "seme": 101,
+      "numero_pasti": 1,
+      "pasti": [
+        {
+          "giorno": 5,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con seppie"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 202,
+      "numero_pasti": 0,
+      "pasti": []
+    },
+    {
+      "seme": 303,
+      "numero_pasti": 2,
+      "pasti": [
+        {
+          "giorno": 6,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 7,
+          "pasto": "cena",
+          "piatti": [
+            "Risotto ai frutti di mare"
+          ]
+        }
+      ]
+    }
+  ],
+  "P18_molluschi_blocco3": [
+    {
+      "seme": 101,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Risotto ai frutti di mare"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 7,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con vongole"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 202,
+      "numero_pasti": 4,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "pranzo",
+          "piatti": [
+            "Cozze al pomodoro"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con vongole"
+          ]
+        },
+        {
+          "giorno": 7,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con seppie"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 303,
+      "numero_pasti": 4,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Risotto ai frutti di mare"
+          ]
+        },
+        {
+          "giorno": 3,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con vongole"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "cena",
+          "piatti": [
+            "Capesante con cavolini di Bruxelles e salvia"
+          ]
+        }
+      ]
+    }
+  ],
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240"
+}

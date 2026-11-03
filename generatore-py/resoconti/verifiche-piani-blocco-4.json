@@ -1,0 +1,2497 @@
+{
+  "catalogo_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "codice_commit": "88dea809a5ff70f583ed908a2d29365cf39f2f03",
+  "risultati": "banco/risultati/2026-11-03-2204/risultati.json",
+  "riepilogo": {
+    "eseguiti": 36,
+    "non_eseguiti": 0,
+    "passano": 36,
+    "impossibili_dichiarati": 0,
+    "falliscono": 0,
+    "parziali": 0
+  },
+  "impossibili": [],
+  "tempi_secondi": {
+    "minimo": 1.8361388749908656,
+    "mediana": 3.268534645671025,
+    "massimo": 7.490906790830195
+  },
+  "generazioni": 108,
+  "piani": 108,
+  "giorni": 756,
+  "portate": 6369,
+  "ingredienti": 18598,
+  "giorni_obiettivo_proteico_raggiunto": 448,
+  "giorni_fibra_sotto_pavimento": 1,
+  "modelli": {
+    "piatto_unico": 212,
+    "secondo_contorno": 1244,
+    "completo": 56
+  },
+  "stesso_modello_consecutivo": 939,
+  "olio_ridotto_portate": 2828,
+  "riduzione_olio_media_g": 7.598575318246111,
+  "riduzione_olio_massima_g": 23.0,
+  "ingredienti_al_tetto_per_gruppo": {
+    "biscotti_secchi": 1,
+    "carne_bianca": 21,
+    "cereali_colazione": 61,
+    "cioccolato": 10,
+    "crostacei_molluschi": 7,
+    "farine_cereali": 2,
+    "fette_biscottate": 10,
+    "frutta_essiccata": 11,
+    "frutta_fresca": 276,
+    "frutta_secca": 288,
+    "latte": 15,
+    "legumi": 23,
+    "marmellata": 6,
+    "miele": 3,
+    "olio": 20,
+    "pane": 196,
+    "pasta_riso": 76,
+    "patate": 8,
+    "pesce_fresco": 91,
+    "uova": 1,
+    "verdura": 296,
+    "yogurt": 198
+  },
+  "ingredienti_al_tetto": [
+    {
+      "gruppo": "biscotti_secchi",
+      "food_id": "biscotti_secchi_it",
+      "nome": "Biscotti secchi",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "carne_bianca",
+      "food_id": "171077",
+      "nome": "Petto di pollo",
+      "occorrenze": 11
+    },
+    {
+      "gruppo": "carne_bianca",
+      "food_id": "171098",
+      "nome": "Petto di tacchino senza pelle",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "carne_bianca",
+      "food_id": "anatra_petto_it",
+      "nome": "Petto di anatra",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "carne_bianca",
+      "food_id": "pollo_coscia_it",
+      "nome": "Coscia di pollo",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "carne_bianca",
+      "food_id": "quaglia_it",
+      "nome": "Quaglia",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "food_id": "avena_it",
+      "nome": "Fiocchi di avena",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "food_id": "cornflakes_it",
+      "nome": "Cornflakes",
+      "occorrenze": 42
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "food_id": "crema_riso_it",
+      "nome": "Crema di riso, in polvere",
+      "occorrenze": 14
+    },
+    {
+      "gruppo": "cioccolato",
+      "food_id": "cioccolato_fondente_it",
+      "nome": "Cioccolato fondente",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "crostacei_molluschi",
+      "food_id": "gamberetti_it",
+      "nome": "Gamberetti",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "crostacei_molluschi",
+      "food_id": "seppie_it",
+      "nome": "Seppia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "farine_cereali",
+      "food_id": "farina_mais_it",
+      "nome": "Farina di mais",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "farine_cereali",
+      "food_id": "polenta_taragna_it",
+      "nome": "Farina di mais per polenta",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "fette_biscottate",
+      "food_id": "167557",
+      "nome": "Gallette di riso sesamo",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "fette_biscottate",
+      "food_id": "friselle_it",
+      "nome": "Friselle",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "fette_biscottate",
+      "food_id": "gallette_riso_it",
+      "nome": "Gallette di riso",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "food_id": "albicocche_secche_it",
+      "nome": "Albicocche secche",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "food_id": "datteri_it",
+      "nome": "Datteri",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "food_id": "fichi_secchi_it",
+      "nome": "Fichi secchi",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "food_id": "uvetta_it",
+      "nome": "Uvetta",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "albicocche_it",
+      "nome": "Albicocche",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "ananas_it",
+      "nome": "Ananas",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "anguria_it",
+      "nome": "Anguria",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "arancia_it",
+      "nome": "Arancia",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "banana_it",
+      "nome": "Banana",
+      "occorrenze": 137
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "cachi_it",
+      "nome": "Cachi",
+      "occorrenze": 30
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "ciliegie_it",
+      "nome": "Ciliegie",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "clementine_it",
+      "nome": "Clementine",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "fragole_it",
+      "nome": "Fragole",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "kiwi_it",
+      "nome": "Kiwi",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "mela_it",
+      "nome": "Mela",
+      "occorrenze": 16
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "melagrana_it",
+      "nome": "Melograno",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "melone_it",
+      "nome": "Melone",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "mirtilli_it",
+      "nome": "Mirtilli",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "more_it",
+      "nome": "More",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "pera_it",
+      "nome": "Pera",
+      "occorrenze": 33
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "pesche_it",
+      "nome": "Pesche",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "prugne_it",
+      "nome": "Prugna",
+      "occorrenze": 8
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "food_id": "uva_it",
+      "nome": "Uva",
+      "occorrenze": 11
+    },
+    {
+      "gruppo": "frutta_secca",
+      "food_id": "anacardi_it",
+      "nome": "Anacardi",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_secca",
+      "food_id": "mandorle_it",
+      "nome": "Mandorle",
+      "occorrenze": 182
+    },
+    {
+      "gruppo": "frutta_secca",
+      "food_id": "nocciole_it",
+      "nome": "Nocciole",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_secca",
+      "food_id": "noci_it",
+      "nome": "Noci",
+      "occorrenze": 101
+    },
+    {
+      "gruppo": "frutta_secca",
+      "food_id": "pistacchi_it",
+      "nome": "Pistacchio",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "latte",
+      "food_id": "latte_ps_it",
+      "nome": "Latte parzialmente scremato",
+      "occorrenze": 14
+    },
+    {
+      "gruppo": "latte",
+      "food_id": "latte_soia_it",
+      "nome": "Latte di soia non zuccherato",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "legumi",
+      "food_id": "ceci_scatola_sciacquati_it",
+      "nome": "Ceci in scatola, scolati e sciacquati",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "legumi",
+      "food_id": "fagioli_cannellini_it",
+      "nome": "Fagioli cannellini",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "legumi",
+      "food_id": "lenticchie_cotte_it",
+      "nome": "Lenticchie cotte",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "marmellata",
+      "food_id": "marmellata_it",
+      "nome": "Marmellata",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "miele",
+      "food_id": "miele_it",
+      "nome": "Miele",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "olio",
+      "food_id": "171413",
+      "nome": "Olio di oliva",
+      "occorrenze": 20
+    },
+    {
+      "gruppo": "pane",
+      "food_id": "pane_carasau_it",
+      "nome": "Pane carasau",
+      "occorrenze": 105
+    },
+    {
+      "gruppo": "pane",
+      "food_id": "pane_comune_crea",
+      "nome": "Pane",
+      "occorrenze": 28
+    },
+    {
+      "gruppo": "pane",
+      "food_id": "pane_integrale_it",
+      "nome": "Pane integrale",
+      "occorrenze": 18
+    },
+    {
+      "gruppo": "pane",
+      "food_id": "pane_segale_it",
+      "nome": "Pane di segale",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "pane",
+      "food_id": "pane_senza_glutine_it",
+      "nome": "Pane senza glutine",
+      "occorrenze": 35
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "168877",
+      "nome": "Riso bianco",
+      "occorrenze": 19
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "169736",
+      "nome": "Pasta secca",
+      "occorrenze": 25
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "169745",
+      "nome": "Spelta",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "couscous_integrale_it",
+      "nome": "Couscous integrale",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "farro_perlato_it",
+      "nome": "Farro perlato",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "miglio_it",
+      "nome": "Miglio",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "orzo_it",
+      "nome": "Orzo perlato",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "pasta_integrale_it",
+      "nome": "Pasta integrale",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "pasta_riso",
+      "food_id": "riso_basmati_it",
+      "nome": "Riso basmati",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "patate",
+      "food_id": "170028",
+      "nome": "Patate bianche",
+      "occorrenze": 8
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "171955",
+      "nome": "Merluzzo",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "173686",
+      "nome": "Salmone",
+      "occorrenze": 15
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "175154",
+      "nome": "Trota",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "acciughe_it",
+      "nome": "Acciughe",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "branzino_it",
+      "nome": "Branzino",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "orata_it",
+      "nome": "Orata",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "platessa_it",
+      "nome": "Platessa",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "rombo_it",
+      "nome": "Rombo",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "salmone_selvaggio_it",
+      "nome": "Salmone selvaggio",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "sardine_it",
+      "nome": "Sardine",
+      "occorrenze": 14
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "sgombro_it",
+      "nome": "Sgombro",
+      "occorrenze": 23
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "food_id": "tonno_fresco_it",
+      "nome": "Tonno fresco",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "uova",
+      "food_id": "uovo_grande_it",
+      "nome": "Uovo",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "169205",
+      "nome": "Carciofo",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "169291",
+      "nome": "Zucchina",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "170379",
+      "nome": "Broccoli",
+      "occorrenze": 129
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "170393",
+      "nome": "Carota",
+      "occorrenze": 52
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "170457",
+      "nome": "Pomodoro",
+      "occorrenze": 13
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "bietola_it",
+      "nome": "Bietola",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "cavolo_verza_it",
+      "nome": "Cavolo verza",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "finocchi_it",
+      "nome": "Finocchi",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "funghi_champignon_it",
+      "nome": "Funghi champignon",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "kale_it",
+      "nome": "Cavolo riccio",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "pastinaca_it",
+      "nome": "Pastinaca",
+      "occorrenze": 20
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "porri_it",
+      "nome": "Porri",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "ravanelli_it",
+      "nome": "Ravanelli",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "scalogno_it",
+      "nome": "Scalogno",
+      "occorrenze": 14
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "spinaci_it",
+      "nome": "Spinaci",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "food_id": "topinambur_it",
+      "nome": "Topinambur",
+      "occorrenze": 31
+    },
+    {
+      "gruppo": "yogurt",
+      "food_id": "171284",
+      "nome": "Yogurt bianco",
+      "occorrenze": 84
+    },
+    {
+      "gruppo": "yogurt",
+      "food_id": "yogurt_soia_it",
+      "nome": "Yogurt di soia",
+      "occorrenze": 114
+    }
+  ],
+  "piatti_con_ingredienti_al_tetto": [
+    {
+      "gruppo": "biscotti_secchi",
+      "dish_id": "f24ba93b-9419-46ec-b099-bed3a3572125",
+      "nome": "Biscotti secchi",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "2ba80bbb-b009-4fbf-ac95-91a7ef12ec3c",
+      "nome": "Scaloppine di pollo al limone",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "7dfa226d-40fc-42c8-9714-09b45641a0bf",
+      "nome": "Fettine di tacchino ai ferri",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "93f5f274-c625-4e6c-af34-ec0bc074c7e8",
+      "nome": "Scaloppine di pollo al limone (senza glutine)",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "b2a00001-0000-0000-0000-000000000016",
+      "nome": "Pollo coscia con cavolo verza",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "c0000001-0000-0000-0000-000000000029",
+      "nome": "Pollo al forno con rapa e salvia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "c2000001-0000-0000-0000-000000000044",
+      "nome": "Petto di anatra con scarola e salvia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "c2000001-0000-0000-0000-000000000057",
+      "nome": "Quaglia con porro e timo",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "c2000001-0000-0000-0000-000000000060",
+      "nome": "Petto di anatra con rape rosse e maggiorana",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "carne_bianca",
+      "dish_id": "c2000001-0000-0000-0000-000000000068",
+      "nome": "Quaglia con scarola e maggiorana",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "dish_id": "1c6cc988-b2a1-44f3-8786-de630e7e34cc",
+      "nome": "Crema di riso con frutta",
+      "occorrenze": 14
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "dish_id": "96de5354-7b07-4f5c-8f1e-2f9a2231cc14",
+      "nome": "Fiocchi d'avena",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "dish_id": "c0000001-0000-0000-0000-000000000001",
+      "nome": "Yogurt con cereali e banana",
+      "occorrenze": 36
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "dish_id": "c4000001-0000-0000-0000-000000000005",
+      "nome": "Avena con mirtilli",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "dish_id": "ecea7040-3068-44f2-b4f6-ead15fe4b5d5",
+      "nome": "Cereali da colazione",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "cereali_colazione",
+      "dish_id": "f4000001-0000-0000-0000-000000000009",
+      "nome": "Cornflakes con yogurt e kiwi",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "cioccolato",
+      "dish_id": "a5900001-0000-0000-0000-000000000009",
+      "nome": "Uva e cioccolato fondente",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "cioccolato",
+      "dish_id": "b5a00001-0000-0000-0000-000000000007",
+      "nome": "Albicocche e cioccolato fondente",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "cioccolato",
+      "dish_id": "b5a00001-0000-0000-0000-000000000011",
+      "nome": "Pesche e cioccolato fondente",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "cioccolato",
+      "dish_id": "f5000001-0000-0000-0000-000000000001",
+      "nome": "Banana e cioccolato fondente",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "cioccolato",
+      "dish_id": "f5000001-0000-0000-0000-000000000003",
+      "nome": "Pera e cioccolato fondente",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "cioccolato",
+      "dish_id": "f5000001-0000-0000-0000-000000000005",
+      "nome": "Mela e cioccolato fondente",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "cioccolato",
+      "dish_id": "f5000001-0000-0000-0000-000000000008",
+      "nome": "Arancia e cioccolato fondente",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "crostacei_molluschi",
+      "dish_id": "69f80bbd-ae77-4348-822c-310bd9285ca9",
+      "nome": "Gamberi aglio e prezzemolo",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "crostacei_molluschi",
+      "dish_id": "a2900001-0000-0000-0000-000000000003",
+      "nome": "Seppie con piselli",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "crostacei_molluschi",
+      "dish_id": "d4a4ccda-9773-4393-a4a4-5d9225a0258c",
+      "nome": "Gamberi e zucchine in padella",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "crostacei_molluschi",
+      "dish_id": "e2222222-0000-0000-0000-000000000001",
+      "nome": "Gamberi con zucchine",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "farine_cereali",
+      "dish_id": "c1000001-0000-0000-0000-000000000003",
+      "nome": "Polenta con funghi champignon",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "farine_cereali",
+      "dish_id": "d1000001-0000-0000-0000-000000000006",
+      "nome": "Polenta di mais con funghi",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "fette_biscottate",
+      "dish_id": "9560b1b7-e1d6-40f2-9331-788dee9b6208",
+      "nome": "Gallette di riso",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "fette_biscottate",
+      "dish_id": "a27106fb-e60f-44c7-86f8-faa8ac121ce4",
+      "nome": "Gallette di riso al sesamo",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "fette_biscottate",
+      "dish_id": "d1000001-0000-0000-0000-000000000013",
+      "nome": "Friselle con pomodoro e origano",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "fette_biscottate",
+      "dish_id": "d1000001-0000-0000-0000-000000000020",
+      "nome": "Tonno fresco con friselle",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "dish_id": "c4000001-0000-0000-0000-000000000012",
+      "nome": "Yogurt con uvetta e nocciole",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "dish_id": "c5000001-0000-0000-0000-000000000009",
+      "nome": "Datteri",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "dish_id": "c5000001-0000-0000-0000-000000000010",
+      "nome": "Fichi secchi",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "dish_id": "c5000001-0000-0000-0000-000000000011",
+      "nome": "Albicocche secche e mandorle",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_essiccata",
+      "dish_id": "c5000001-0000-0000-0000-000000000012",
+      "nome": "Uvetta e noci",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "3287d056-ea11-46ab-9070-ca393673de95",
+      "nome": "Arancia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "3c249556-1ef7-46b7-9222-e6b217a8073a",
+      "nome": "Banana",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "a5900001-0000-0000-0000-000000000001",
+      "nome": "Fragole e yogurt",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "a5900001-0000-0000-0000-000000000002",
+      "nome": "Uva e mandorle",
+      "occorrenze": 11
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "a5900001-0000-0000-0000-000000000003",
+      "nome": "Ananas fresco",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "a5900001-0000-0000-0000-000000000005",
+      "nome": "Ciliegie fresche",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "a5900001-0000-0000-0000-000000000006",
+      "nome": "Cachi e noci",
+      "occorrenze": 30
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "a5900001-0000-0000-0000-000000000011",
+      "nome": "Ananas con mandorle",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "b5a00001-0000-0000-0000-000000000001",
+      "nome": "Pesche fresche",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "b5a00001-0000-0000-0000-000000000002",
+      "nome": "Albicocche e mandorle",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "b5a00001-0000-0000-0000-000000000008",
+      "nome": "Prugne e noci",
+      "occorrenze": 8
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c0000003-0000-0000-0000-000000000001",
+      "nome": "Banana e mandorle",
+      "occorrenze": 64
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c0000003-0000-0000-0000-000000000002",
+      "nome": "Pera e noci",
+      "occorrenze": 21
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c0000003-0000-0000-0000-000000000004",
+      "nome": "Mela e mandorle",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c0000003-0000-0000-0000-000000000006",
+      "nome": "Kiwi e yogurt",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c0000003-0000-0000-0000-000000000007",
+      "nome": "Arancia e mandorle",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c2f735ae-fa17-43f1-99e1-1bb3d8c096ef",
+      "nome": "Mela",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c5000001-0000-0000-0000-000000000001",
+      "nome": "Anguria fresca",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c5000001-0000-0000-0000-000000000002",
+      "nome": "Melone fresco",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c5000001-0000-0000-0000-000000000004",
+      "nome": "Mirtilli freschi",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c5000001-0000-0000-0000-000000000005",
+      "nome": "More fresche",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c5000001-0000-0000-0000-000000000014",
+      "nome": "Clementine",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "c5000001-0000-0000-0000-000000000015",
+      "nome": "Melagrana",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "cccccccc-0000-0000-0000-000000000001",
+      "nome": "Yogurt e mela",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "cccccccc-0000-0000-0000-000000000002",
+      "nome": "Yogurt e arancia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "cccccccc-0000-0000-0000-000000000003",
+      "nome": "Yogurt e kiwi",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "f5000001-0000-0000-0000-000000000006",
+      "nome": "Banana e noci",
+      "occorrenze": 72
+    },
+    {
+      "gruppo": "frutta_fresca",
+      "dish_id": "f5000001-0000-0000-0000-000000000010",
+      "nome": "Pera e yogurt",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "frutta_secca",
+      "dish_id": "a3900001-0000-0000-0000-000000000013",
+      "nome": "Broccoli e mandorle",
+      "occorrenze": 129
+    },
+    {
+      "gruppo": "frutta_secca",
+      "dish_id": "b5a00001-0000-0000-0000-000000000012",
+      "nome": "Frutta secca mista (mandorle e noci)",
+      "occorrenze": 106
+    },
+    {
+      "gruppo": "frutta_secca",
+      "dish_id": "c3000001-0000-0000-0000-000000000003",
+      "nome": "Valeriana con noci",
+      "occorrenze": 48
+    },
+    {
+      "gruppo": "frutta_secca",
+      "dish_id": "c5000001-0000-0000-0000-000000000006",
+      "nome": "Pistacchi",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "frutta_secca",
+      "dish_id": "c5000001-0000-0000-0000-000000000007",
+      "nome": "Anacardi",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "frutta_secca",
+      "dish_id": "c5000001-0000-0000-0000-000000000008",
+      "nome": "Nocciole",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "latte",
+      "dish_id": "a4900001-0000-0000-0000-000000000003",
+      "nome": "Cornflakes con uva",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "latte",
+      "dish_id": "c0000001-0000-0000-0000-000000000007",
+      "nome": "Cereali con latte e kiwi",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "latte",
+      "dish_id": "d1000001-0000-0000-0000-000000000008",
+      "nome": "Cereali con latte di soia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "latte",
+      "dish_id": "f4000001-0000-0000-0000-000000000003",
+      "nome": "Cornflakes con latte e mandorle",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "legumi",
+      "dish_id": "6e54ba5c-88d9-49a5-b84a-a7b06f2bac09",
+      "nome": "Polpette di lenticchie al forno con farina di ceci",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "legumi",
+      "dish_id": "ad2810df-f481-42e1-96d6-511df9c18416",
+      "nome": "Verza e fagioli in umido",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "legumi",
+      "dish_id": "cf307144-3424-4119-9082-e5294ea95cfe",
+      "nome": "Insalata di ceci pomodori e cetrioli",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "marmellata",
+      "dish_id": "b959174c-7d47-4492-bb93-cf365ec662ad",
+      "nome": "Gallette di riso con marmellata e frutta",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "marmellata",
+      "dish_id": "c0000001-0000-0000-0000-000000000002",
+      "nome": "Fette biscottate con marmellata",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "miele",
+      "dish_id": "b5a00001-0000-0000-0000-000000000004",
+      "nome": "Yogurt con pesche e miele",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "miele",
+      "dish_id": "c0000001-0000-0000-0000-000000000005",
+      "nome": "Yogurt con mandorle e miele",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "33333333-0001-0002-0001-000000000002",
+      "nome": "Fagioli con verdure",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "44444444-0001-0002-0001-000000000002",
+      "nome": "Salmone con due contorni",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "77eff15b-f845-4093-9209-4e5dc20d8476",
+      "nome": "Fagioli all'uccelletto",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa",
+      "nome": "Lupini con finocchi, arancia e aceto",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "b2a00001-0000-0000-0000-000000000004",
+      "nome": "Acciughe marinate",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "b2a00001-0000-0000-0000-000000000016",
+      "nome": "Pollo coscia con cavolo verza",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "c0000001-0000-0000-0000-000000000001",
+      "nome": "Yogurt con cereali e banana",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "d1000001-0000-0000-0000-000000000001",
+      "nome": "Pasta con lenticchie rosse",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "e2222222-0000-0000-0000-000000000001",
+      "nome": "Gamberi con zucchine",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "e63b3c63-6e30-483b-b1c4-52a0c26bd687",
+      "nome": "Cannellini all'aceto rosso con cipolla e pomodorini",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "olio",
+      "dish_id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
+      "nome": "Fave e piselli alla menta con aceto bianco",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pane",
+      "dish_id": "1ea88888-90e2-4b78-9e89-6c7982e21a4e",
+      "nome": "Pane di segale",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "pane",
+      "dish_id": "310c3710-c4ed-44eb-930d-e9de7413d218",
+      "nome": "Pane integrale",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "pane",
+      "dish_id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+      "nome": "Pane integrale",
+      "occorrenze": 8
+    },
+    {
+      "gruppo": "pane",
+      "dish_id": "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+      "nome": "Pane",
+      "occorrenze": 16
+    },
+    {
+      "gruppo": "pane",
+      "dish_id": "64be79c2-797d-45be-b728-cc9896e46c73",
+      "nome": "Pane carasau",
+      "occorrenze": 105
+    },
+    {
+      "gruppo": "pane",
+      "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+      "nome": "Pane senza glutine",
+      "occorrenze": 35
+    },
+    {
+      "gruppo": "pane",
+      "dish_id": "bbbbbbbb-0000-0000-0000-000000000001",
+      "nome": "Pane comune",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "09624782-535f-445a-836c-a34338a2b427",
+      "nome": "Pasta integrale",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "a1900001-0000-0000-0000-000000000002",
+      "nome": "Orzo con funghi e piselli",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "a1900001-0000-0000-0000-000000000004",
+      "nome": "Risotto ai frutti di mare",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "a1900001-0000-0000-0000-000000000005",
+      "nome": "Farro con radicchio e noci",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "a1900001-0000-0000-0000-000000000007",
+      "nome": "Riso con finocchi e arancia",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "a1900001-0000-0000-0000-000000000011",
+      "nome": "Riso con cavoletti",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "a1900001-0000-0000-0000-000000000012",
+      "nome": "Pasta con porri e pecorino",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "b1a00001-0000-0000-0000-000000000009",
+      "nome": "Couscous con ceci",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "b1a00001-0000-0000-0000-000000000012",
+      "nome": "Miglio con cavolo verza",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "b1a00001-0000-0000-0000-000000000014",
+      "nome": "Basmati con pollo e verdure",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "b1a00001-0000-0000-0000-000000000015",
+      "nome": "Farro con barbabietole",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "c1000001-0000-0000-0000-000000000004",
+      "nome": "Pasta con fave e pecorino",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "c1000001-0000-0000-0000-000000000005",
+      "nome": "Riso con lupini e verdure",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "c1000001-0000-0000-0000-000000000015",
+      "nome": "Riso con topinambur",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "c1000001-0000-0000-0000-000000000018",
+      "nome": "Riso con valeriana e noci",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "d1000001-0000-0000-0000-000000000001",
+      "nome": "Pasta con lenticchie rosse",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "d3000001-0000-0000-0000-000000000047",
+      "nome": "Pasta integrale con tacchino macinato e broccoli",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "d3000001-0000-0000-0000-000000000050",
+      "nome": "Pasta integrale con pollo e zucchine",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "d3000001-0000-0000-0000-000000000056",
+      "nome": "Pasta integrale con pollo e pomodoro",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "d3000001-0000-0000-0000-000000000071",
+      "nome": "Pasta integrale con salmone e cavolo",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "e1111111-0000-0000-0000-000000000002",
+      "nome": "Riso con zucca e funghi",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "e1111111-0000-0000-0000-000000000003",
+      "nome": "Pasta con melanzane e pomodoro",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "e1111111-0000-0000-0000-000000000005",
+      "nome": "Pasta con broccoli e peperoncino",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "f1000001-0000-0000-0000-000000000003",
+      "nome": "Riso con carciofi",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "f1000001-0000-0000-0000-000000000004",
+      "nome": "Pasta con zucchine e mandorle",
+      "occorrenze": 8
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "f1000001-0000-0000-0000-000000000006",
+      "nome": "Pasta con melanzane e peperoni",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pasta_riso",
+      "dish_id": "f1000001-0000-0000-0000-000000000008",
+      "nome": "Riso con spinaci e parmigiano",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "patate",
+      "dish_id": "4de053b4-3d63-4c45-89e0-9cc193bb1b28",
+      "nome": "Patate e fagiolini lessi",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "patate",
+      "dish_id": "f3000001-0000-0000-0000-000000000006",
+      "nome": "Patate al forno",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "0ef5df81-a692-4f0c-b2b2-b4976236c57f",
+      "nome": "Sardine e finocchi in padella",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "1376803e-3490-44de-a3be-6b05360ff0ce",
+      "nome": "Merluzzo e finocchi in padella",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "1927a7c6-1b30-4d74-bde0-cd29d2800d50",
+      "nome": "Sgombro in agrodolce",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "2f64e569-94d4-42b6-bdfc-731bd6c9dae6",
+      "nome": "Branzino all'acqua pazza",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "33fd4b58-0cb4-4695-a423-657371896880",
+      "nome": "Orata al forno con pomodorini",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "3cd21c4e-760a-423d-b81d-1fd9704bbec5",
+      "nome": "Sardine e pomodori in padella",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "44444444-0001-0002-0001-000000000002",
+      "nome": "Salmone con due contorni",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "46c211d5-aabf-4b97-a428-453441e8337c",
+      "nome": "Salmone e cavolo verza",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "46fc23bb-330b-41aa-ac62-65ebca6f01a7",
+      "nome": "Sgombro e rucola",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "49049b50-9e12-4f3f-96be-40144163943b",
+      "nome": "Salmone alla piastra con rucola",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "53299885-d661-410b-836f-615f4ab3891d",
+      "nome": "Branzino e zucchine in padella",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "5ec9b0d2-d57e-4ab7-8c95-6fd94bd0541f",
+      "nome": "Merluzzo e broccoli al forno",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "8bb74269-17fc-4e3a-9676-0944eefdfdf3",
+      "nome": "Sgombro e patate al forno",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "9ffec7b2-e67d-4434-91d5-83b7b8506431",
+      "nome": "Orata e verdure al forno",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "a2900001-0000-0000-0000-000000000013",
+      "nome": "Trota con finocchi",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "a3ff8f9c-c434-410b-83aa-e41490f5acfa",
+      "nome": "Branzino e finocchi al forno",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "a72417f4-86e3-45c9-871d-fdd5d9e22aa2",
+      "nome": "Tonno fresco alla siciliana",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "ab40e566-ce8f-4332-a8c8-4a7014b79254",
+      "nome": "Tonno fresco e pomodorini",
+      "occorrenze": 3
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "b2a00001-0000-0000-0000-000000000004",
+      "nome": "Acciughe marinate",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "b2a00001-0000-0000-0000-000000000014",
+      "nome": "Branzino con carciofi",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "b2a00001-0000-0000-0000-000000000015",
+      "nome": "Sgombro con finocchi",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "b7e7d64c-3767-4ea1-8435-db3a760d2e14",
+      "nome": "Salmone e finocchi in padella",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "c0000001-0000-0000-0000-000000000015",
+      "nome": "Salmone selvaggio al forno con okra e salvia",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "c0013da8-5988-4dbf-9b3b-e6be89ffe149",
+      "nome": "Sgombro al limone in padella",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "c2000001-0000-0000-0000-000000000005",
+      "nome": "Rombo al cartoccio",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "c2000001-0000-0000-0000-000000000045",
+      "nome": "Merluzzo con rape rosse e salvia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "c2000001-0000-0000-0000-000000000061",
+      "nome": "Platessa con rape rosse e rosmarino",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "c2000001-0000-0000-0000-000000000062",
+      "nome": "Platessa con porro e maggiorana",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "c2000001-0000-0000-0000-000000000067",
+      "nome": "Merluzzo con scarola e timo",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "d458356c-24b6-4175-b4d4-b0677ca05fe8",
+      "nome": "Branzino al limone in padella",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "de2f6424-ebba-48df-b0f2-fb0fbaf8bb4a",
+      "nome": "Trancio di platessa al cartoccio veloce",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "e61a45ed-8bab-4bfb-a367-c6fe0f635e8d",
+      "nome": "Sardine gratinate veloci",
+      "occorrenze": 8
+    },
+    {
+      "gruppo": "pesce_fresco",
+      "dish_id": "f2000001-0000-0000-0000-000000000004",
+      "nome": "Salmone con zucca",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "uova",
+      "dish_id": "44444444-0001-0001-0001-000000000001",
+      "nome": "Uova con patate e verdura",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "1c286654-4cf5-4781-b115-bb12687bf91a",
+      "nome": "Insalata di rucola e pomodorini",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "32835875-5e29-4af0-a225-955bbb142e0c",
+      "nome": "Carciofi in padella",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "a3900001-0000-0000-0000-000000000002",
+      "nome": "Porri stufati",
+      "occorrenze": 10
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "a3900001-0000-0000-0000-000000000004",
+      "nome": "Finocchi al forno",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "a3900001-0000-0000-0000-000000000013",
+      "nome": "Broccoli e mandorle",
+      "occorrenze": 129
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "b3a00001-0000-0000-0000-000000000001",
+      "nome": "Cavolo verza saltato",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "b3a00001-0000-0000-0000-000000000010",
+      "nome": "Bieta e patate",
+      "occorrenze": 12
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "b3a00001-0000-0000-0000-000000000011",
+      "nome": "Cavolo verza e carote",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "b5ba0c0b-9fd0-4405-8fbe-2891ae05cc17",
+      "nome": "Cavolo nero saltato",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c0000002-0000-0000-0000-000000000001",
+      "nome": "Insalata di pomodori",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c0000002-0000-0000-0000-000000000002",
+      "nome": "Carote julienne",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c0000002-0000-0000-0000-000000000004",
+      "nome": "Spinaci saltati",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c3000001-0000-0000-0000-000000000007",
+      "nome": "Pastinaca al forno",
+      "occorrenze": 20
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c3000001-0000-0000-0000-000000000008",
+      "nome": "Topinambur saltato",
+      "occorrenze": 31
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c3000001-0000-0000-0000-000000000009",
+      "nome": "Ravanelli in insalata",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c3000001-0000-0000-0000-000000000010",
+      "nome": "Scalogno stufato",
+      "occorrenze": 14
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "c3000001-0000-0000-0000-000000000012",
+      "nome": "Funghi champignon trifolati",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "d3c6cf5e-69e5-4683-abd3-85d86d8f830a",
+      "nome": "Zuppa di lenticchie",
+      "occorrenze": 7
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "d60d204e-35a1-4d24-98d5-fd3c18cf9dcd",
+      "nome": "Zucchine trifolate",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "f3000001-0000-0000-0000-000000000001",
+      "nome": "Carciofi trifolati",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "verdura",
+      "dish_id": "f3000001-0000-0000-0000-000000000007",
+      "nome": "Insalata di carote e arance",
+      "occorrenze": 47
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "3ed55924-781c-4a5d-bf44-8fd77b7555e0",
+      "nome": "Yogurt di soia",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "a4900001-0000-0000-0000-000000000001",
+      "nome": "Yogurt con fragole",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "a4900001-0000-0000-0000-000000000008",
+      "nome": "Yogurt con ciliegie",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "a4900001-0000-0000-0000-000000000012",
+      "nome": "Yogurt con cachi",
+      "occorrenze": 4
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "a5900001-0000-0000-0000-000000000012",
+      "nome": "Ciliegie e yogurt",
+      "occorrenze": 5
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "b4a00001-0000-0000-0000-000000000007",
+      "nome": "Yogurt con cereali e pesche",
+      "occorrenze": 1
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "b5a00001-0000-0000-0000-000000000010",
+      "nome": "Yogurt con prugne e mandorle",
+      "occorrenze": 18
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+      "nome": "Macedonia con yogurt di soia",
+      "occorrenze": 113
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "f4000001-0000-0000-0000-000000000002",
+      "nome": "Yogurt con banana e cacao",
+      "occorrenze": 2
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "f4000001-0000-0000-0000-000000000006",
+      "nome": "Yogurt con pera e noci",
+      "occorrenze": 6
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "f5000001-0000-0000-0000-000000000002",
+      "nome": "Yogurt e noci",
+      "occorrenze": 23
+    },
+    {
+      "gruppo": "yogurt",
+      "dish_id": "f5000001-0000-0000-0000-000000000007",
+      "nome": "Yogurt con banana e mandorle",
+      "occorrenze": 21
+    }
+  ],
+  "non_graditi_P30_P31": {
+    "P30/101": [],
+    "P30/202": [],
+    "P30/303": [],
+    "P31/101": [
+      {
+        "giorno": 6,
+        "pasto": "pranzo",
+        "grammi": 169.4,
+        "dish_id": "45754750-9c4f-4d16-a590-460258cbb5a5",
+        "piatto": "Insalata di lenticchie con sedano e carote",
+        "food_id": "lenticchie_cotte_it",
+        "alimento": "Lenticchie cotte"
+      },
+      {
+        "giorno": 6,
+        "pasto": "cena",
+        "grammi": 66.1,
+        "dish_id": "a2900001-0000-0000-0000-000000000012",
+        "piatto": "Pecorino con fave",
+        "food_id": "fave_it",
+        "alimento": "Fave"
+      },
+      {
+        "giorno": 7,
+        "pasto": "pranzo",
+        "grammi": 148.32,
+        "dish_id": "2b32550a-6d31-497f-a92c-89138f66f491",
+        "piatto": "Fagioli e cavolo riccio in padella",
+        "food_id": "174285",
+        "alimento": "Fagioli rossi"
+      },
+      {
+        "giorno": 7,
+        "pasto": "cena",
+        "grammi": 148.68,
+        "dish_id": "77eff15b-f845-4093-9209-4e5dc20d8476",
+        "piatto": "Fagioli all'uccelletto",
+        "food_id": "fagioli_cannellini_it",
+        "alimento": "Fagioli cannellini"
+      }
+    ],
+    "P31/202": [
+      {
+        "giorno": 6,
+        "pasto": "pranzo",
+        "grammi": 81.5,
+        "dish_id": "a1900001-0000-0000-0000-000000000002",
+        "piatto": "Orzo con funghi e piselli",
+        "food_id": "170419",
+        "alimento": "Piselli"
+      },
+      {
+        "giorno": 6,
+        "pasto": "cena",
+        "grammi": 69.9,
+        "dish_id": "a2900001-0000-0000-0000-000000000012",
+        "piatto": "Pecorino con fave",
+        "food_id": "fave_it",
+        "alimento": "Fave"
+      },
+      {
+        "giorno": 7,
+        "pasto": "pranzo",
+        "grammi": 167.42,
+        "dish_id": "5f5092c7-e4e5-4cea-865d-6884ad3a6af8",
+        "piatto": "Lenticchie saltate con pomodorini e aglio",
+        "food_id": "lenticchie_cotte_it",
+        "alimento": "Lenticchie cotte"
+      },
+      {
+        "giorno": 7,
+        "pasto": "cena",
+        "grammi": 139.2,
+        "dish_id": "c1000001-0000-0000-0000-000000000020",
+        "piatto": "Orzo con taccole",
+        "food_id": "taccole_it",
+        "alimento": "Taccole"
+      }
+    ],
+    "P31/303": [
+      {
+        "giorno": 6,
+        "pasto": "pranzo",
+        "grammi": 68.1,
+        "dish_id": "a2900001-0000-0000-0000-000000000012",
+        "piatto": "Pecorino con fave",
+        "food_id": "fave_it",
+        "alimento": "Fave"
+      },
+      {
+        "giorno": 6,
+        "pasto": "cena",
+        "grammi": 173.04,
+        "dish_id": "53a4eb0d-3695-48fd-97c9-c92f640f64c7",
+        "piatto": "Insalata tiepida di borlotti con cipolla rossa",
+        "food_id": "fagioli_borlotti_it",
+        "alimento": "Fagioli borlotti"
+      },
+      {
+        "giorno": 7,
+        "pasto": "pranzo",
+        "grammi": 153.4,
+        "dish_id": "6e54ba5c-88d9-49a5-b84a-a7b06f2bac09",
+        "piatto": "Polpette di lenticchie al forno con farina di ceci",
+        "food_id": "lenticchie_cotte_it",
+        "alimento": "Lenticchie cotte"
+      },
+      {
+        "giorno": 7,
+        "pasto": "cena",
+        "grammi": 142.65,
+        "dish_id": "c1000001-0000-0000-0000-000000000020",
+        "piatto": "Orzo con taccole",
+        "food_id": "taccole_it",
+        "alimento": "Taccole"
+      }
+    ]
+  },
+  "quote_P30_P31": {
+    "P30/101": {
+      "legumi": 5,
+      "carne_bianca": 3,
+      "uova": 2,
+      "formaggi": 1,
+      "carne_rossa": 1
+    },
+    "P30/202": {
+      "legumi": 6,
+      "carne_bianca": 3,
+      "formaggi": 1,
+      "carne_rossa": 1,
+      "uova": 1
+    },
+    "P30/303": {
+      "legumi": 5,
+      "carne_bianca": 3,
+      "carne_rossa": 1,
+      "uova": 2,
+      "formaggi": 1
+    },
+    "P31/101": {
+      "carne_bianca": 3,
+      "pesce": 4,
+      "carne_rossa": 1,
+      "uova": 2,
+      "legumi": 3,
+      "formaggi": 1
+    },
+    "P31/202": {
+      "carne_bianca": 3,
+      "pesce": 4,
+      "carne_rossa": 1,
+      "uova": 2,
+      "formaggi": 1,
+      "legumi": 1
+    },
+    "P31/303": {
+      "carne_bianca": 3,
+      "pesce": 4,
+      "uova": 2,
+      "carne_rossa": 1,
+      "formaggi": 1,
+      "legumi": 2
+    }
+  },
+  "manuale_P19": {
+    "profilo": "P19",
+    "seme": 101,
+    "giorno": 1,
+    "kcal": 1800.00368,
+    "kcal_esatte": "11250023/6250",
+    "ingredienti_senza_glutine": true,
+    "pasti": [
+      {
+        "pasto": "colazione",
+        "minuti": 8,
+        "limite": 15,
+        "amidi": [],
+        "olio_g": 0.0
+      },
+      {
+        "pasto": "pranzo",
+        "minuti": 32,
+        "limite": 40,
+        "amidi": [
+          "Gallette di riso al sesamo"
+        ],
+        "olio_g": 10.0
+      },
+      {
+        "pasto": "cena",
+        "minuti": 22,
+        "limite": 40,
+        "amidi": [
+          "Bieta e patate"
+        ],
+        "olio_g": 10.0
+      },
+      {
+        "pasto": "spuntino_1",
+        "minuti": 0,
+        "limite": 10,
+        "amidi": [],
+        "olio_g": 0.0
+      },
+      {
+        "pasto": "spuntino_2",
+        "minuti": 0,
+        "limite": 10,
+        "amidi": [],
+        "olio_g": 0.0
+      }
+    ],
+    "portate": [
+      {
+        "pasto": "colazione",
+        "modello": "colazione",
+        "dish_id": "1c6cc988-b2a1-44f3-8786-de630e7e34cc",
+        "piatto": "Crema di riso con frutta",
+        "fattore": "299/200",
+        "amido": false,
+        "olio_g": 0.0,
+        "olio_proporzionale_g": 0.0,
+        "olio_minimo_g": null,
+        "kcal": 356.408,
+        "ingredienti": [
+          {
+            "food_id": "banana_it",
+            "nome": "Banana",
+            "grammi_esatti": "299/2",
+            "grammi": 149.5,
+            "kcal_100g": 89,
+            "kcal_esatte": "26611/200"
+          },
+          {
+            "food_id": "crema_riso_it",
+            "nome": "Crema di riso, in polvere",
+            "grammi_esatti": "897/20",
+            "grammi": 44.85,
+            "kcal_100g": 378,
+            "kcal_esatte": "169533/1000"
+          },
+          {
+            "food_id": "latte_mandorla_it",
+            "nome": "Latte di mandorla",
+            "grammi_esatti": "897/4",
+            "grammi": 224.25,
+            "kcal_100g": 24,
+            "kcal_esatte": "2691/50"
+          }
+        ]
+      },
+      {
+        "pasto": "pranzo",
+        "modello": "secondo_contorno",
+        "dish_id": "1701f535-9e7e-4263-820e-c9c63f547f7c",
+        "piatto": "Farinata di ceci",
+        "fattore": "147/250",
+        "amido": false,
+        "olio_g": 5.0,
+        "olio_proporzionale_g": 6.468,
+        "olio_minimo_g": 5.0,
+        "kcal": 237.6226,
+        "ingredienti": [
+          {
+            "food_id": "171413",
+            "nome": "Olio di oliva",
+            "grammi_esatti": "5",
+            "grammi": 5.0,
+            "kcal_100g": 884,
+            "kcal_esatte": "221/5"
+          },
+          {
+            "food_id": "farina_ceci_it",
+            "nome": "Farina di ceci",
+            "grammi_esatti": "2499/50",
+            "grammi": 49.98,
+            "kcal_100g": 387,
+            "kcal_esatte": "967113/5000"
+          }
+        ]
+      },
+      {
+        "pasto": "pranzo",
+        "modello": "secondo_contorno",
+        "dish_id": "a27106fb-e60f-44c7-86f8-faa8ac121ce4",
+        "piatto": "Gallette di riso al sesamo",
+        "fattore": "299/250",
+        "amido": true,
+        "olio_g": 0.0,
+        "olio_proporzionale_g": 0.0,
+        "olio_minimo_g": null,
+        "kcal": 117.208,
+        "ingredienti": [
+          {
+            "food_id": "167557",
+            "nome": "Gallette di riso sesamo",
+            "grammi_esatti": "299/10",
+            "grammi": 29.9,
+            "kcal_100g": 392,
+            "kcal_esatte": "14651/125"
+          }
+        ]
+      },
+      {
+        "pasto": "pranzo",
+        "modello": "secondo_contorno",
+        "dish_id": "a3900001-0000-0000-0000-000000000007",
+        "piatto": "Cetrioli in insalata",
+        "fattore": "997/500",
+        "amido": false,
+        "olio_g": 5.0,
+        "olio_proporzionale_g": 19.94,
+        "olio_minimo_g": 5.0,
+        "kcal": 89.065,
+        "ingredienti": [
+          {
+            "food_id": "171413",
+            "nome": "Olio di oliva",
+            "grammi_esatti": "5",
+            "grammi": 5.0,
+            "kcal_100g": 884,
+            "kcal_esatte": "221/5"
+          },
+          {
+            "food_id": "cetrioli_it",
+            "nome": "Cetrioli",
+            "grammi_esatti": "2991/10",
+            "grammi": 299.1,
+            "kcal_100g": 15,
+            "kcal_esatte": "8973/200"
+          }
+        ]
+      },
+      {
+        "pasto": "cena",
+        "modello": "secondo_contorno",
+        "dish_id": "b3a00001-0000-0000-0000-000000000010",
+        "piatto": "Bieta e patate",
+        "fattore": "1991/1000",
+        "amido": true,
+        "olio_g": 5.0,
+        "olio_proporzionale_g": 19.91,
+        "olio_minimo_g": 5.0,
+        "kcal": 238.3225,
+        "ingredienti": [
+          {
+            "food_id": "170028",
+            "nome": "Patate bianche",
+            "grammi_esatti": "1991/10",
+            "grammi": 199.1,
+            "kcal_100g": 69,
+            "kcal_esatte": "137379/1000"
+          },
+          {
+            "food_id": "171413",
+            "nome": "Olio di oliva",
+            "grammi_esatti": "5",
+            "grammi": 5.0,
+            "kcal_100g": 884,
+            "kcal_esatte": "221/5"
+          },
+          {
+            "food_id": "bietola_it",
+            "nome": "Bietola",
+            "grammi_esatti": "5973/20",
+            "grammi": 298.65,
+            "kcal_100g": 19,
+            "kcal_esatte": "113487/2000"
+          }
+        ]
+      },
+      {
+        "pasto": "cena",
+        "modello": "secondo_contorno",
+        "dish_id": "c2000001-0000-0000-0000-000000000046",
+        "piatto": "Platessa con scarola e maggiorana",
+        "fattore": "241/250",
+        "amido": false,
+        "olio_g": 5.0,
+        "olio_proporzionale_g": 9.64,
+        "olio_minimo_g": 5.0,
+        "kcal": 197.39888,
+        "ingredienti": [
+          {
+            "food_id": "171413",
+            "nome": "Olio di oliva",
+            "grammi_esatti": "5",
+            "grammi": 5.0,
+            "kcal_100g": 884,
+            "kcal_esatte": "221/5"
+          },
+          {
+            "food_id": "maggiorana_it",
+            "nome": "Maggiorana",
+            "grammi_esatti": "241/125",
+            "grammi": 1.928,
+            "kcal_100g": 271,
+            "kcal_esatte": "65311/12500"
+          },
+          {
+            "food_id": "platessa_it",
+            "nome": "Platessa",
+            "grammi_esatti": "723/5",
+            "grammi": 144.6,
+            "kcal_100g": 91,
+            "kcal_esatte": "65793/500"
+          },
+          {
+            "food_id": "scarola_it",
+            "nome": "Scarola",
+            "grammi_esatti": "482/5",
+            "grammi": 96.4,
+            "kcal_100g": 17,
+            "kcal_esatte": "4097/250"
+          }
+        ]
+      },
+      {
+        "pasto": "spuntino_1",
+        "modello": "spuntino",
+        "dish_id": "cccccccc-0000-0000-0000-000000000001",
+        "piatto": "Yogurt e mela",
+        "fattore": "561/500",
+        "amido": false,
+        "olio_g": 0.0,
+        "olio_proporzionale_g": 0.0,
+        "olio_minimo_g": null,
+        "kcal": 202.2405,
+        "ingredienti": [
+          {
+            "food_id": "171284",
+            "nome": "Yogurt bianco",
+            "grammi_esatti": "561/4",
+            "grammi": 140.25,
+            "kcal_100g": 61,
+            "kcal_esatte": "34221/400"
+          },
+          {
+            "food_id": "mela_it",
+            "nome": "Mela",
+            "grammi_esatti": "1122/5",
+            "grammi": 224.4,
+            "kcal_100g": 52,
+            "kcal_esatte": "14586/125"
+          }
+        ]
+      },
+      {
+        "pasto": "spuntino_2",
+        "modello": "spuntino",
+        "dish_id": "c0000003-0000-0000-0000-000000000001",
+        "piatto": "Banana e mandorle",
+        "fattore": "467/250",
+        "amido": false,
+        "olio_g": 0.0,
+        "olio_proporzionale_g": 0.0,
+        "olio_minimo_g": null,
+        "kcal": 361.7382,
+        "ingredienti": [
+          {
+            "food_id": "banana_it",
+            "nome": "Banana",
+            "grammi_esatti": "5604/25",
+            "grammi": 224.16,
+            "kcal_100g": 89,
+            "kcal_esatte": "124689/625"
+          },
+          {
+            "food_id": "mandorle_it",
+            "nome": "Mandorle",
+            "grammi_esatti": "1401/50",
+            "grammi": 28.02,
+            "kcal_100g": 579,
+            "kcal_esatte": "811179/5000"
+          }
+        ]
+      }
+    ],
+    "food_id_ripetuti": [
+      {
+        "food_id": "banana_it",
+        "nome": "Banana",
+        "portate": 2
+      }
+    ],
+    "massimo_occorrente": 2
+  },
+  "formaggi_2F": {
+    "primi_secondi_ancora_formaggio": 12,
+    "con_ruolo_proteina_principale": 3,
+    "nel_perimetro_italiano": 5,
+    "nel_perimetro_con_ruolo_proteina_principale": 1,
+    "piatti": [
+      {
+        "dish_id": "0352e920-1da1-424d-ad01-883719d7fc41",
+        "nome": "Insalata di rucola, feta e pomodorini",
+        "slot": "primo",
+        "ruoli_coperti": [
+          "latticino",
+          "verdura"
+        ],
+        "paese": "grecia",
+        "profilo": "mediterraneo",
+        "mercati": []
+      },
+      {
+        "dish_id": "19b48973-4dac-4d7a-afd4-093ceb98cb1c",
+        "nome": "Melanzane al forno con mozzarella",
+        "slot": "secondo",
+        "ruoli_coperti": [
+          "verdura",
+          "latticino"
+        ],
+        "paese": "italia",
+        "profilo": "mediterraneo",
+        "mercati": [
+          "it"
+        ]
+      },
+      {
+        "dish_id": "22d328e8-2061-48e9-9131-a1fcba33486e",
+        "nome": "Insalata greca",
+        "slot": "primo",
+        "ruoli_coperti": [
+          "verdura",
+          "condimento",
+          "latticino"
+        ],
+        "paese": "grecia",
+        "profilo": "mediterraneo",
+        "mercati": []
+      },
+      {
+        "dish_id": "40780324-d1f0-4803-ab46-b145d6fcaf7b",
+        "nome": "Parmigiana di melanzane",
+        "slot": "secondo",
+        "ruoli_coperti": [
+          "condimento",
+          "latticino",
+          "verdura"
+        ],
+        "paese": "italia",
+        "profilo": "mediterraneo",
+        "mercati": [
+          "it"
+        ]
+      },
+      {
+        "dish_id": "4a8e9326-a949-4585-8097-ff41f69af50c",
+        "nome": "Insalata di lenticchie e capra",
+        "slot": "primo",
+        "ruoli_coperti": [
+          "proteina_principale",
+          "latticino"
+        ],
+        "paese": "francia",
+        "profilo": "europeo-leggero",
+        "mercati": []
+      },
+      {
+        "dish_id": "6da03221-009a-4e78-a520-127849513f7e",
+        "nome": "Melanzane ripiene al forno",
+        "slot": "secondo",
+        "ruoli_coperti": [
+          "condimento",
+          "verdura",
+          "latticino",
+          "base_amidacea"
+        ],
+        "paese": "italia",
+        "profilo": "mediterraneo",
+        "mercati": [
+          "it"
+        ]
+      },
+      {
+        "dish_id": "a0828146-c98c-4990-9b5d-79756ed53c4f",
+        "nome": "Caprese con mozzarella e basilico",
+        "slot": "secondo",
+        "ruoli_coperti": [
+          "verdura",
+          "latticino"
+        ],
+        "paese": "italia",
+        "profilo": "mediterraneo",
+        "mercati": [
+          "it"
+        ]
+      },
+      {
+        "dish_id": "a16cc5d1-ec4a-4256-820b-d23530bb922c",
+        "nome": "Welsh rarebit (crema di cheddar e senape su pane tostato)",
+        "slot": "secondo",
+        "ruoli_coperti": [
+          "latticino",
+          "base_amidacea"
+        ],
+        "paese": "regno_unito",
+        "profilo": "europeo-ricco",
+        "mercati": []
+      },
+      {
+        "dish_id": "a2900001-0000-0000-0000-000000000012",
+        "nome": "Pecorino con fave",
+        "slot": "secondo",
+        "ruoli_coperti": [
+          "proteina_principale",
+          "latticino"
+        ],
+        "paese": "italia",
+        "profilo": "mediterraneo",
+        "mercati": [
+          "it"
+        ]
+      },
+      {
+        "dish_id": "b9000003-0000-0000-0000-000000000006",
+        "nome": "Maultaschen vegetariani (ravioli tedeschi con spinaci)",
+        "slot": "primo",
+        "ruoli_coperti": [
+          "base_amidacea",
+          "latticino",
+          "verdura"
+        ],
+        "paese": "italia",
+        "profilo": "neutro",
+        "mercati": []
+      },
+      {
+        "dish_id": "bd682e86-5e25-4922-a997-d5331db09d9c",
+        "nome": "Insalata di pomodori e feta",
+        "slot": "primo",
+        "ruoli_coperti": [
+          "verdura",
+          "latticino"
+        ],
+        "paese": "grecia",
+        "profilo": "mediterraneo",
+        "mercati": []
+      },
+      {
+        "dish_id": "d85090fc-b6c5-48a1-9ebc-2a114126178d",
+        "nome": "Insalata di lenticchie e caprino",
+        "slot": "secondo",
+        "ruoli_coperti": [
+          "verdura",
+          "proteina_principale",
+          "latticino"
+        ],
+        "paese": "francia",
+        "profilo": "mediterraneo",
+        "mercati": []
+      }
+    ]
+  },
+  "ricontrollo_esatto_tutti_piani": "PASSA: grammi/fattore, nutrienti dalla fotografia, porzioni, olio minimo e massimi, pane, sale/saturi giorno e settimana, ripetizioni, quote, ingredienti/giorno, calendari, trasporto e tempi"
+}

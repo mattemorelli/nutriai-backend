@@ -1,0 +1,1249 @@
+{
+  "fonte": "test H4; nessun profilo persistente modificato",
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "codice_sha256": {
+    "__init__.py": "a575ef7338fcc5fc800d3f2ecd5bba3836856d2d8518924807e8a54187560741",
+    "catalogo.py": "ca2d14289d709383be7891899f482bdeb5a67efd165244fa438b8a63f2de3030",
+    "conflitti.py": "05e5eb034e96b13c40735fd6f88fae47f1577c1aa5994b47df9d9a64cd4cc0cf",
+    "formato.py": "c5357d18f7abfa39b21c7b8619f76c5b03b4aa4da7623442d0a5fec1c0de6d17",
+    "main.py": "073260f79d1b9b42584d50c3efb5f03b071ddf554b3dbe2435234ca5b83467d0",
+    "metadati.py": "5ae22280af54680d5e432646d56718fb3c5ed300467b8b8c6a1d248201153190",
+    "modello.py": "267f6a09620fa0d8bb0c2c7be5ca24b8f06cfe4ba6d7a947eaf7555ad238be6f",
+    "nutrienti.py": "36d5e7a1b7936c2f41dafd579060c7b3723d74997be8aa4cc801dc6de3ac291f",
+    "obiettivo.py": "34f51c91aa58ca8cdd87b1cf21f3f7331e5f801e6b0e07cd27f137a9a430ead7",
+    "quote.py": "a910b81bcec0a33153258d44f65368cff1589737ccc8d15edfd9ced928d4cf88",
+    "regole.py": "d933f9070ad7562f943e608ba96694379908939f0968138260be470011a446ff",
+    "ripara_suggerimento.py": "250e828f429cb501cdeeb4d7f7ee93dd3840b754b981aa0eee03b286cf2d4a1f",
+    "suggerimento.py": "5db27c70d7f03af4a680d1bd190d99a2017a2aeea7700424835a289f81e7756f",
+    "verifica_settimana.py": "65aa115331872aa24e3e31d0a89757469e6caea37a25abab4c248ccaf9307b4c",
+    "vincoli_settimana.py": "3b8a43c7949533d3ec40e7f033c0c841ecf947d8771bbe3f6e732fc37c87a3d1"
+  },
+  "prove": [
+    {
+      "profilo": "P31",
+      "variante": "assoluto",
+      "seme": 101,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "scelte_utente",
+            "ripetizioni",
+            "quota_carne_rossa_max",
+            "quota_carne_bianca_max",
+            "quota_pesce_max",
+            "quota_uova_max"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "Le scelte alimentari (onnivoro, non gradito legumi) escludono ingredienti necessari insieme alle altre regole indicate.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Il gruppo carne rossa ammette al massimo un pasto nella settimana.",
+            "Il gruppo carne bianca ammette al massimo 3 pasti nella settimana.",
+            "Il gruppo pesce ammette al massimo 4 pasti nella settimana.",
+            "Il gruppo uova ammette al massimo 2 pasti nella settimana."
+          ]
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 8273.087000008672,
+        "seme": 101,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              },
+              "conflitto": {
+                "nucleo_iniziale": [
+                  "scelte_utente",
+                  "ripetizioni",
+                  "quota_carne_rossa_max",
+                  "quota_carne_bianca_max",
+                  "quota_pesce_max",
+                  "quota_uova_max"
+                ],
+                "controlli": [
+                  {
+                    "tolto": "scelte_utente",
+                    "gruppi_attivi": [
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04362605999992899
+                  },
+                  {
+                    "tolto": "ripetizioni",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04367818499992555
+                  },
+                  {
+                    "tolto": "quota_carne_rossa_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04329708699992828
+                  },
+                  {
+                    "tolto": "quota_carne_bianca_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.0435612249999278
+                  },
+                  {
+                    "tolto": "quota_pesce_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04348226799992241
+                  },
+                  {
+                    "tolto": "quota_uova_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.043197853999930313
+                  }
+                ],
+                "budget_deterministico_per_controllo": 1,
+                "variabili": 96561
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto",
+      "seme": 202,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "scelte_utente",
+            "ripetizioni",
+            "quota_carne_rossa_max",
+            "quota_carne_bianca_max",
+            "quota_pesce_max",
+            "quota_uova_max"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "Le scelte alimentari (onnivoro, non gradito legumi) escludono ingredienti necessari insieme alle altre regole indicate.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Il gruppo carne rossa ammette al massimo un pasto nella settimana.",
+            "Il gruppo carne bianca ammette al massimo 3 pasti nella settimana.",
+            "Il gruppo pesce ammette al massimo 4 pasti nella settimana.",
+            "Il gruppo uova ammette al massimo 2 pasti nella settimana."
+          ]
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 8306.404332863167,
+        "seme": 202,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              },
+              "conflitto": {
+                "nucleo_iniziale": [
+                  "scelte_utente",
+                  "ripetizioni",
+                  "quota_carne_rossa_max",
+                  "quota_carne_bianca_max",
+                  "quota_pesce_max",
+                  "quota_uova_max"
+                ],
+                "controlli": [
+                  {
+                    "tolto": "scelte_utente",
+                    "gruppi_attivi": [
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04362605999992899
+                  },
+                  {
+                    "tolto": "ripetizioni",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04367818499992555
+                  },
+                  {
+                    "tolto": "quota_carne_rossa_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04329708699992828
+                  },
+                  {
+                    "tolto": "quota_carne_bianca_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.0435612249999278
+                  },
+                  {
+                    "tolto": "quota_pesce_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04348226799992241
+                  },
+                  {
+                    "tolto": "quota_uova_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.043197853999930313
+                  }
+                ],
+                "budget_deterministico_per_controllo": 1,
+                "variabili": 96561
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto",
+      "seme": 303,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "scelte_utente",
+            "ripetizioni",
+            "quota_carne_rossa_max",
+            "quota_carne_bianca_max",
+            "quota_pesce_max",
+            "quota_uova_max"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "Le scelte alimentari (onnivoro, non gradito legumi) escludono ingredienti necessari insieme alle altre regole indicate.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Il gruppo carne rossa ammette al massimo un pasto nella settimana.",
+            "Il gruppo carne bianca ammette al massimo 3 pasti nella settimana.",
+            "Il gruppo pesce ammette al massimo 4 pasti nella settimana.",
+            "Il gruppo uova ammette al massimo 2 pasti nella settimana."
+          ]
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 8141.01808401756,
+        "seme": 303,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              },
+              "conflitto": {
+                "nucleo_iniziale": [
+                  "scelte_utente",
+                  "ripetizioni",
+                  "quota_carne_rossa_max",
+                  "quota_carne_bianca_max",
+                  "quota_pesce_max",
+                  "quota_uova_max"
+                ],
+                "controlli": [
+                  {
+                    "tolto": "scelte_utente",
+                    "gruppi_attivi": [
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04362605999992899
+                  },
+                  {
+                    "tolto": "ripetizioni",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04367818499992555
+                  },
+                  {
+                    "tolto": "quota_carne_rossa_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04329708699992828
+                  },
+                  {
+                    "tolto": "quota_carne_bianca_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.0435612249999278
+                  },
+                  {
+                    "tolto": "quota_pesce_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04348226799992241
+                  },
+                  {
+                    "tolto": "quota_uova_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.043197853999930313
+                  }
+                ],
+                "budget_deterministico_per_controllo": 1,
+                "variabili": 96561
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto_minimo_zero",
+      "seme": 101,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          },
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "preferibile"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "scelte_utente",
+            "ripetizioni",
+            "quota_carne_rossa_max",
+            "quota_carne_bianca_max",
+            "quota_pesce_max",
+            "quota_uova_max"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "Le scelte alimentari (onnivoro, non gradito legumi, non gradito legumi) escludono ingredienti necessari insieme alle altre regole indicate.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Il gruppo carne rossa ammette al massimo un pasto nella settimana.",
+            "Il gruppo carne bianca ammette al massimo 3 pasti nella settimana.",
+            "Il gruppo pesce ammette al massimo 4 pasti nella settimana.",
+            "Il gruppo uova ammette al massimo 2 pasti nella settimana."
+          ]
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 8188.6413330212235,
+        "seme": 101,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              },
+              "conflitto": {
+                "nucleo_iniziale": [
+                  "scelte_utente",
+                  "ripetizioni",
+                  "quota_carne_rossa_max",
+                  "quota_carne_bianca_max",
+                  "quota_pesce_max",
+                  "quota_uova_max"
+                ],
+                "controlli": [
+                  {
+                    "tolto": "scelte_utente",
+                    "gruppi_attivi": [
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04362605999992899
+                  },
+                  {
+                    "tolto": "ripetizioni",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04367818499992555
+                  },
+                  {
+                    "tolto": "quota_carne_rossa_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04329708699992828
+                  },
+                  {
+                    "tolto": "quota_carne_bianca_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.0435612249999278
+                  },
+                  {
+                    "tolto": "quota_pesce_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04348226799992241
+                  },
+                  {
+                    "tolto": "quota_uova_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.043197853999930313
+                  }
+                ],
+                "budget_deterministico_per_controllo": 1,
+                "variabili": 96561
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto_minimo_zero",
+      "seme": 202,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          },
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "preferibile"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "scelte_utente",
+            "ripetizioni",
+            "quota_carne_rossa_max",
+            "quota_carne_bianca_max",
+            "quota_pesce_max",
+            "quota_uova_max"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "Le scelte alimentari (onnivoro, non gradito legumi, non gradito legumi) escludono ingredienti necessari insieme alle altre regole indicate.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Il gruppo carne rossa ammette al massimo un pasto nella settimana.",
+            "Il gruppo carne bianca ammette al massimo 3 pasti nella settimana.",
+            "Il gruppo pesce ammette al massimo 4 pasti nella settimana.",
+            "Il gruppo uova ammette al massimo 2 pasti nella settimana."
+          ]
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 8396.872749784961,
+        "seme": 202,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              },
+              "conflitto": {
+                "nucleo_iniziale": [
+                  "scelte_utente",
+                  "ripetizioni",
+                  "quota_carne_rossa_max",
+                  "quota_carne_bianca_max",
+                  "quota_pesce_max",
+                  "quota_uova_max"
+                ],
+                "controlli": [
+                  {
+                    "tolto": "scelte_utente",
+                    "gruppi_attivi": [
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04362605999992899
+                  },
+                  {
+                    "tolto": "ripetizioni",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04367818499992555
+                  },
+                  {
+                    "tolto": "quota_carne_rossa_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04329708699992828
+                  },
+                  {
+                    "tolto": "quota_carne_bianca_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.0435612249999278
+                  },
+                  {
+                    "tolto": "quota_pesce_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04348226799992241
+                  },
+                  {
+                    "tolto": "quota_uova_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.043197853999930313
+                  }
+                ],
+                "budget_deterministico_per_controllo": 1,
+                "variabili": 96561
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    },
+    {
+      "profilo": "P31",
+      "variante": "assoluto_minimo_zero",
+      "seme": 303,
+      "input": {
+        "id": "P31",
+        "descrizione": "F, 34 anni, 61 kg, 2000 kcal; onnivoro; cena 40 min; legumi non_gradito preferibile",
+        "sesso": "F",
+        "eta": 34,
+        "altezza_cm": 165,
+        "peso_kg": 61,
+        "kcal": 2000,
+        "forza_min_settimana": 0,
+        "dieta": "onnivoro",
+        "vincoli": [
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "assoluto"
+          },
+          {
+            "categoria": "legumi",
+            "tipo": "non_gradito",
+            "severita": "preferibile"
+          }
+        ],
+        "cena_min": 40,
+        "pranzo_fuori": false,
+        "giorni_cucina": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "attrezzi": [
+          "piano cottura",
+          "forno"
+        ]
+      },
+      "limiti": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 0,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "piano": {
+        "versione_formato": 1,
+        "esito": "impossibile",
+        "ricerca_esaurita": true,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "scelte_utente",
+            "ripetizioni",
+            "quota_carne_rossa_max",
+            "quota_carne_bianca_max",
+            "quota_pesce_max",
+            "quota_uova_max"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "Le scelte alimentari (onnivoro, non gradito legumi, non gradito legumi) escludono ingredienti necessari insieme alle altre regole indicate.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Il gruppo carne rossa ammette al massimo un pasto nella settimana.",
+            "Il gruppo carne bianca ammette al massimo 3 pasti nella settimana.",
+            "Il gruppo pesce ammette al massimo 4 pasti nella settimana.",
+            "Il gruppo uova ammette al massimo 2 pasti nella settimana."
+          ]
+        },
+        "gradino": null,
+        "concessioni": [],
+        "tempo_ms": 8344.93612498045,
+        "seme": 303,
+        "protein_g_min": 73,
+        "giorni": [],
+        "diagnostica": {
+          "risolutore": "OR-Tools CP-SAT 9.15.6755",
+          "settimana": [
+            {
+              "status": "INFEASIBLE",
+              "deterministic_time": 0,
+              "modello": "settimanale_unico",
+              "variabili": 19508,
+              "suggerimento_completo": false,
+              "suggerimento_ammissibile": false,
+              "suggerimento_debug": {
+                "capacita_principali_inferiore_14": 1
+              },
+              "conflitto": {
+                "nucleo_iniziale": [
+                  "scelte_utente",
+                  "ripetizioni",
+                  "quota_carne_rossa_max",
+                  "quota_carne_bianca_max",
+                  "quota_pesce_max",
+                  "quota_uova_max"
+                ],
+                "controlli": [
+                  {
+                    "tolto": "scelte_utente",
+                    "gruppi_attivi": [
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04362605999992899
+                  },
+                  {
+                    "tolto": "ripetizioni",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04367818499992555
+                  },
+                  {
+                    "tolto": "quota_carne_rossa_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04329708699992828
+                  },
+                  {
+                    "tolto": "quota_carne_bianca_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_pesce_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.0435612249999278
+                  },
+                  {
+                    "tolto": "quota_pesce_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_uova_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.04348226799992241
+                  },
+                  {
+                    "tolto": "quota_uova_max",
+                    "gruppi_attivi": [
+                      "scelte_utente",
+                      "ripetizioni",
+                      "quota_carne_rossa_max",
+                      "quota_carne_bianca_max",
+                      "quota_pesce_max"
+                    ],
+                    "stato": "OPTIMAL",
+                    "tempo_deterministico": 0.043197853999930313
+                  }
+                ],
+                "budget_deterministico_per_controllo": 1,
+                "variabili": 96561
+              }
+            }
+          ],
+          "olio": []
+        }
+      }
+    }
+  ],
+  "P30_gruppo_intero": [
+    {
+      "profilo": "P30",
+      "seme": 101,
+      "non_graditi_categoria": 0,
+      "portate_gruppo_pesce": 0,
+      "tempo_ms": 3851.666167145595
+    },
+    {
+      "profilo": "P30",
+      "seme": 202,
+      "non_graditi_categoria": 0,
+      "portate_gruppo_pesce": 0,
+      "tempo_ms": 3787.7836669795215
+    },
+    {
+      "profilo": "P30",
+      "seme": 303,
+      "non_graditi_categoria": 0,
+      "portate_gruppo_pesce": 0,
+      "tempo_ms": 3831.05729194358
+    }
+  ]
+}
