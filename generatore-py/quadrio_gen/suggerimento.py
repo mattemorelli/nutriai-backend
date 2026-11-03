@@ -32,7 +32,7 @@ def prepara(w):
             alimenti={i['food_id'] for i in r.ingredienti if i['food_id'] not in R.INGREDIENTE_FOOD_ESCLUSI and w.catalogo.classificazione[i['food_id']]['gruppo'] not in R.INGREDIENTE_GRUPPI_ESCLUSI}
             amido='base_amidacea' in (r.riga.get('ruoli_coperti') or []) or bool(gr.intersection(R.GRUPPI_PANE))
             cena_no=amido and (r.riga['meal_slot']=='contorno' or gr.intersection(R.GRUPPI_PANE)) and (not gr.intersection(R.GRUPPI_PANE+R.GRUPPI_PATATE) or bool(gr.intersection(R.ALTRI_GRUPPI_AMIDACEI)))
-            rcache[rid]=(low,gr,alimenti,amido,cena_no,raw,any(i['food_id'] in w.sgraditi for i in r.ingredienti))
+            rcache[rid]=(low,gr,alimenti,amido,cena_no,raw,(any(i['food_id'] in w.sgraditi for i in r.ingredienti) or w.gruppi_quote[rid] in w.gruppi_non_graditi))
         qs={k:next(c/S for var,c in v.nutrienti[k] if var.index==v.fattore.index) for k in v.nutrienti}
         os={fid:{k:next(c/S for var,c in v.nutrienti[k] if var.index==o.index) for k in v.nutrienti} for fid,o in v.oli.items()}
         cache[v.scelta.index]=(list(v.fattore.proto.domain)[-1],qs,os)

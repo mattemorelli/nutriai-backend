@@ -11,7 +11,7 @@ def aggiungi(w):
         d=m.new_int_var(0,limite,nome);m.add_abs_equality(d,expr)
         w.objective.append(peso*d);w.ausiliari_obiettivo.append((d,expr,'abs'));return d
     for v in w.voci:
-        if any(i['food_id'] in w.sgraditi for i in v.ricetta.ingredienti):w.objective.append(P['non_graditi']*v.scelta)
+        if any(i['food_id'] in w.sgraditi for i in v.ricetta.ingredienti) or w.gruppi_quote[v.ricetta.riga['id']] in w.gruppi_non_graditi:w.objective.append(P['non_graditi']*v.scelta)
         w.objective.append(-P['salute']*float(v.ricetta.riga['health_score'])*v.scelta)
     for g in range(1,8):
         vs=[v for v in w.voci if v.giorno==g]

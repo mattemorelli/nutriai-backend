@@ -6,7 +6,7 @@ from quadrio_gen.modello import Settimana
 from quadrio_gen.suggerimento import prepara
 
 
-@pytest.mark.parametrize('identificativo',['P01','P34'])
+@pytest.mark.parametrize('identificativo',['P01','P34','P30'])
 def test_suggerimento_non_cambia_variabili_vincoli_o_candidati(identificativo):
     root=Path(__file__).parents[2]
     foto=root/'banco/catalogo/2026-11-03-2F.json'
@@ -25,3 +25,7 @@ def test_suggerimento_non_cambia_variabili_vincoli_o_candidati(identificativo):
     assert candidati==[(v.giorno,v.pasto,v.ricetta.riga['id']) for v in w.voci]
 
     if identificativo=='P34':assert w.suggerimento_debug['riparazioni_due_portate']>0
+
+    if identificativo=='P30':
+        senza_preferenza={**profilo,'vincoli':[]}
+        assert [r.riga['id'] for r in cat.ammesse(profilo)]==[r.riga['id'] for r in cat.ammesse(senza_preferenza)]

@@ -40,7 +40,7 @@ class Settimana:
         from .quote import gruppo,assetto,sgraditi
         self.protein_target=F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
         self.gruppi_quote={r.riga['id']:gruppo(r,catalogo) for r in self.ammessi}
-        self.quote_limiti,self.quote_consigliate,_,_=assetto({**profilo,'kcal':kcal})
+        self.quote_limiti,self.quote_consigliate,_,self.gruppi_non_graditi=assetto({**profilo,'kcal':kcal})
         self.sgraditi=sgraditi(catalogo,profilo);self.modelli={}
         self.cucina=set(profilo['giorni_cucina'])
         for g in range(1,R.GIORNI+1):
