@@ -1,0 +1,5200 @@
+{
+  "versione_formato": 1,
+  "esito": "piano",
+  "ricerca_esaurita": false,
+  "motivo": null,
+  "gradino": {
+    "id": "nessun_allentamento",
+    "soglia_salute": null
+  },
+  "concessioni": [],
+  "tempo_ms": 956.0647080652416,
+  "seme": 101,
+  "protein_g_min": 102,
+  "giorni": [
+    {
+      "giorno": 1,
+      "pasti": [
+        {
+          "id": "colazione",
+          "tipo": "colazione",
+          "modello": "colazione",
+          "piatti": [
+            {
+              "dish_id": "1c6cc988-b2a1-44f3-8786-de630e7e34cc",
+              "nome": "Crema di riso con frutta",
+              "slot": "colazione",
+              "porzione_g": 395.92,
+              "minuti": 8,
+              "minuti_catalogo": 8,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "cereale",
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 141.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "crema_riso_it",
+                  "nome": "Crema di riso, in polvere",
+                  "stato": "crudo",
+                  "grammi": 42.42,
+                  "gruppo": "cereali_colazione",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 378,
+                    "proteine_g": 6.5,
+                    "saturi_g": 0.2,
+                    "sale_g": 0.02,
+                    "fibra_g": 1.5
+                  }
+                },
+                {
+                  "food_id": "latte_mandorla_it",
+                  "nome": "Latte di mandorla",
+                  "stato": "crudo",
+                  "grammi": 212.1,
+                  "gruppo": "latte",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 24,
+                    "proteine_g": 0.4,
+                    "saturi_g": 0.09,
+                    "sale_g": 0.06,
+                    "fibra_g": 0.3
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 337.0976,
+                "proteine_g": 5.14696,
+                "saturi_g": 0.43127,
+                "sale_g": 0.13715799999999997,
+                "fibra_g": 4.949000000000001
+              },
+              "fattore_scala": {
+                "numeratore": 707,
+                "denominatore": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "pranzo",
+          "tipo": "pranzo",
+          "modello": "secondo_contorno",
+          "piatti": [
+            {
+              "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+              "nome": "Polenta",
+              "slot": "contorno",
+              "porzione_g": 374.2,
+              "minuti": 5,
+              "minuti_catalogo": 5,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "polenta_it",
+                  "nome": "Polenta cotta",
+                  "stato": "cotto",
+                  "grammi": 374.2,
+                  "gruppo": "polenta",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 85,
+                    "proteine_g": 2,
+                    "saturi_g": 0.07,
+                    "sale_g": 0.3,
+                    "fibra_g": 1.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 318.07,
+                "proteine_g": 7.484,
+                "saturi_g": 0.26194,
+                "sale_g": 1.1225999999999998,
+                "fibra_g": 6.3614
+              },
+              "fattore_scala": {
+                "numeratore": 1871,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "0ef5df81-a692-4f0c-b2b2-b4976236c57f",
+              "nome": "Sardine e finocchi in padella",
+              "slot": "secondo",
+              "porzione_g": 413.105,
+              "minuti": 20,
+              "minuti_catalogo": 20,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "mediterraneo",
+              "generico": false,
+              "ruoli_coperti": [
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "169230",
+                  "nome": "Aglio",
+                  "stato": "crudo",
+                  "grammi": 5.365,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 149,
+                    "proteine_g": 6.36,
+                    "saturi_g": 0.089,
+                    "sale_g": 0.043,
+                    "fibra_g": 2.1
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "finocchi_it",
+                  "nome": "Finocchi",
+                  "stato": "crudo",
+                  "grammi": 214.6,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 31,
+                    "proteine_g": 1.2,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.086,
+                    "fibra_g": 3.1
+                  }
+                },
+                {
+                  "food_id": "limone_it",
+                  "nome": "Limone",
+                  "stato": "crudo",
+                  "grammi": 21.46,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 29,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.002,
+                    "fibra_g": 2.8
+                  }
+                },
+                {
+                  "food_id": "sardine_it",
+                  "nome": "Sardine",
+                  "stato": "crudo",
+                  "grammi": 171.68,
+                  "gruppo": "pesce_fresco",
+                  "categorie": [
+                    "pesce"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 208,
+                    "proteine_g": 24.6,
+                    "saturi_g": 2.9,
+                    "sale_g": 0.16,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 437.83765,
+                "proteine_g": 45.385754000000006,
+                "saturi_g": 5.07791885,
+                "sale_g": 0.46198015000000003,
+                "fibra_g": 7.3661449999999995
+              },
+              "fattore_scala": {
+                "numeratore": 1073,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 57.42,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 57.42,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 149.292,
+                "proteine_g": 2.0097,
+                "saturi_g": 0.34452,
+                "sale_g": 0.6316200000000001,
+                "fibra_g": 2.0097
+              },
+              "fattore_scala": {
+                "numeratore": 957,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "a3900001-0000-0000-0000-000000000013",
+              "nome": "Broccoli e mandorle",
+              "slot": "contorno",
+              "porzione_g": 309.817,
+              "minuti": 12,
+              "minuti_catalogo": 12,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "verdura"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "170379",
+                  "nome": "Broccoli",
+                  "stato": "crudo",
+                  "grammi": 280.95,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 34,
+                    "proteine_g": 2.82,
+                    "saturi_g": 0.114,
+                    "sale_g": 0.083,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0.772,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 28.095,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 265.01752999999997,
+                "proteine_g": 13.864882499999997,
+                "saturi_g": 1.4944907600000001,
+                "sale_g": 0.23350805000000002,
+                "fibra_g": 10.816575
+              },
+              "fattore_scala": {
+                "numeratore": 1873,
+                "denominatore": 1000
+              }
+            }
+          ]
+        },
+        {
+          "id": "cena",
+          "tipo": "cena",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 57.42,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 57.42,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 149.292,
+                "proteine_g": 2.0097,
+                "saturi_g": 0.34452,
+                "sale_g": 0.6316200000000001,
+                "fibra_g": 2.0097
+              },
+              "fattore_scala": {
+                "numeratore": 957,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "a1900001-0000-0000-0000-000000000004",
+              "nome": "Risotto ai frutti di mare",
+              "slot": "primo",
+              "porzione_g": 444.65999999999997,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 104.16,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 65.1,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 15,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "cozze_it",
+                  "nome": "Cozze",
+                  "stato": "crudo",
+                  "grammi": 130.2,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 86,
+                    "proteine_g": 11.9,
+                    "saturi_g": 0.4,
+                    "sale_g": 0.37,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "vongole_it",
+                  "nome": "Vongole",
+                  "stato": "crudo",
+                  "grammi": 130.2,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 74,
+                    "proteine_g": 12.8,
+                    "saturi_g": 0.1,
+                    "sale_g": 0.6,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 747.144,
+                "proteine_g": 40.302108,
+                "saturi_g": 2.93703,
+                "sale_g": 1.2837408,
+                "fibra_g": 2.4607799999999997
+              },
+              "fattore_scala": {
+                "numeratore": 651,
+                "denominatore": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_1",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "f5000001-0000-0000-0000-000000000006",
+              "nome": "Banana e noci",
+              "slot": "spuntino",
+              "porzione_g": 237.195,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 210.84,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 26.355,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 360.00930000000005,
+                "proteine_g": 6.312022500000001,
+                "saturi_g": 1.8474855000000001,
+                "sale_g": 0.00342615,
+                "fibra_g": 7.247625000000001
+              },
+              "fattore_scala": {
+                "numeratore": 1757,
+                "denominatore": 1000
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_2",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "c0000003-0000-0000-0000-000000000001",
+              "nome": "Banana e mandorle",
+              "slot": "spuntino",
+              "porzione_g": 237.195,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 210.84,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 26.355,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 340.24305000000004,
+                "proteine_g": 7.8722385,
+                "saturi_g": 1.233414,
+                "sale_g": 0.00237195,
+                "fibra_g": 8.776215
+              },
+              "fattore_scala": {
+                "numeratore": 1757,
+                "denominatore": 1000
+              }
+            }
+          ]
+        }
+      ],
+      "totali": {
+        "kcal": 3104.0031299999996,
+        "proteine_g": 130.3873655,
+        "saturi_g": 13.97258911,
+        "sale_g": 4.508025099999999,
+        "fibra_g": 51.99714
+      }
+    },
+    {
+      "giorno": 2,
+      "pasti": [
+        {
+          "id": "colazione",
+          "tipo": "colazione",
+          "modello": "colazione",
+          "piatti": [
+            {
+              "dish_id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+              "nome": "Macedonia con yogurt di soia",
+              "slot": "colazione",
+              "porzione_g": 730.4000000000001,
+              "minuti": 0,
+              "minuti_catalogo": 8,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "frutta",
+                "latticino"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 146.08,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "kiwi_it",
+                  "nome": "Kiwi",
+                  "stato": "crudo",
+                  "grammi": 146.08,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 1.14,
+                    "saturi_g": 0.023,
+                    "sale_g": 0.008,
+                    "fibra_g": 3
+                  }
+                },
+                {
+                  "food_id": "mela_it",
+                  "nome": "Mela",
+                  "stato": "crudo",
+                  "grammi": 146.08,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 52,
+                    "proteine_g": 0.26,
+                    "saturi_g": 0.028,
+                    "sale_g": 0.003,
+                    "fibra_g": 2.4
+                  }
+                },
+                {
+                  "food_id": "uva_it",
+                  "nome": "Uva",
+                  "stato": "crudo",
+                  "grammi": 109.56,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 69,
+                    "proteine_g": 0.72,
+                    "saturi_g": 0.05,
+                    "sale_g": 0.002,
+                    "fibra_g": 0.9
+                  }
+                },
+                {
+                  "food_id": "yogurt_soia_it",
+                  "nome": "Yogurt di soia",
+                  "stato": "crudo",
+                  "grammi": 182.6,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "soia"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 51,
+                    "proteine_g": 3.1,
+                    "saturi_g": 0.3,
+                    "sale_g": 0.04,
+                    "fibra_g": 0.6
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 463.804,
+                "proteine_g": 10.086824,
+                "saturi_g": 0.8377688,
+                "sale_g": 0.0927608,
+                "fibra_g": 13.768040000000001
+              },
+              "fattore_scala": {
+                "numeratore": 913,
+                "denominatore": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "pranzo",
+          "tipo": "pranzo",
+          "modello": "secondo_contorno",
+          "piatti": [
+            {
+              "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+              "nome": "Polenta",
+              "slot": "contorno",
+              "porzione_g": 388.2,
+              "minuti": 5,
+              "minuti_catalogo": 5,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "polenta_it",
+                  "nome": "Polenta cotta",
+                  "stato": "cotto",
+                  "grammi": 388.2,
+                  "gruppo": "polenta",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 85,
+                    "proteine_g": 2,
+                    "saturi_g": 0.07,
+                    "sale_g": 0.3,
+                    "fibra_g": 1.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 329.97,
+                "proteine_g": 7.763999999999999,
+                "saturi_g": 0.27174000000000004,
+                "sale_g": 1.1645999999999999,
+                "fibra_g": 6.599399999999999
+              },
+              "fattore_scala": {
+                "numeratore": 1941,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 58.8,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 58.8,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 152.88,
+                "proteine_g": 2.058,
+                "saturi_g": 0.35279999999999995,
+                "sale_g": 0.6468,
+                "fibra_g": 2.058
+              },
+              "fattore_scala": {
+                "numeratore": 49,
+                "denominatore": 50
+              }
+            },
+            {
+              "dish_id": "c0013da8-5988-4dbf-9b3b-e6be89ffe149",
+              "nome": "Sgombro al limone in padella",
+              "slot": "secondo",
+              "porzione_g": 381.60499999999996,
+              "minuti": 15,
+              "minuti_catalogo": 15,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "mediterraneo",
+              "generico": false,
+              "ruoli_coperti": [
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0.38,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "finocchi_it",
+                  "nome": "Finocchi",
+                  "stato": "crudo",
+                  "grammi": 175.95,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 31,
+                    "proteine_g": 1.2,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.086,
+                    "fibra_g": 3.1
+                  }
+                },
+                {
+                  "food_id": "limone_it",
+                  "nome": "Limone",
+                  "stato": "crudo",
+                  "grammi": 29.325,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 29,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.002,
+                    "fibra_g": 2.8
+                  }
+                },
+                {
+                  "food_id": "sgombro_it",
+                  "nome": "Sgombro",
+                  "stato": "crudo",
+                  "grammi": 175.95,
+                  "gruppo": "pesce_fresco",
+                  "categorie": [
+                    "pesce"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 205,
+                    "proteine_g": 18.6,
+                    "saturi_g": 3.3,
+                    "sale_g": 0.09,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 427.10545,
+                "proteine_g": 35.160675,
+                "saturi_g": 5.940930399999998,
+                "sale_g": 0.31027749999999993,
+                "fibra_g": 6.275549999999999
+              },
+              "fattore_scala": {
+                "numeratore": 1173,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "f3000001-0000-0000-0000-000000000001",
+              "nome": "Carciofi trifolati",
+              "slot": "contorno",
+              "porzione_g": 307.02,
+              "minuti": 15,
+              "minuti_catalogo": 15,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "verdura"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "169205",
+                  "nome": "Carciofo",
+                  "stato": "crudo",
+                  "grammi": 292.4,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 47,
+                    "proteine_g": 3.27,
+                    "saturi_g": 0.036,
+                    "sale_g": 0.235,
+                    "fibra_g": 5.4
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 14.62,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 266.66880000000003,
+                "proteine_g": 9.56148,
+                "saturi_g": 2.1239936,
+                "sale_g": 0.6878709999999999,
+                "fibra_g": 15.7896
+              },
+              "fattore_scala": {
+                "numeratore": 731,
+                "denominatore": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "cena",
+          "tipo": "cena",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 58.8,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 58.8,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 152.88,
+                "proteine_g": 2.058,
+                "saturi_g": 0.35279999999999995,
+                "sale_g": 0.6468,
+                "fibra_g": 2.058
+              },
+              "fattore_scala": {
+                "numeratore": 49,
+                "denominatore": 50
+              }
+            },
+            {
+              "dish_id": "a1900001-0000-0000-0000-000000000004",
+              "nome": "Risotto ai frutti di mare",
+              "slot": "primo",
+              "porzione_g": 443.69899999999996,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 107.36,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 67.1,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0.839,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "cozze_it",
+                  "nome": "Cozze",
+                  "stato": "crudo",
+                  "grammi": 134.2,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 86,
+                    "proteine_g": 11.9,
+                    "saturi_g": 0.4,
+                    "sale_g": 0.37,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "vongole_it",
+                  "nome": "Vongole",
+                  "stato": "crudo",
+                  "grammi": 134.2,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 74,
+                    "proteine_g": 12.8,
+                    "saturi_g": 0.1,
+                    "sale_g": 0.6,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 640.84076,
+                "proteine_g": 41.540268,
+                "saturi_g": 1.00827912,
+                "sale_g": 1.32244875,
+                "fibra_g": 2.53638
+              },
+              "fattore_scala": {
+                "numeratore": 671,
+                "denominatore": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_1",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "f5000001-0000-0000-0000-000000000006",
+              "nome": "Banana e noci",
+              "slot": "spuntino",
+              "porzione_g": 245.835,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 218.52,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 27.315,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 373.1229000000001,
+                "proteine_g": 6.541942500000001,
+                "saturi_g": 1.9147815000000001,
+                "sale_g": 0.0035509499999999998,
+                "fibra_g": 7.511625
+              },
+              "fattore_scala": {
+                "numeratore": 1821,
+                "denominatore": 1000
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_2",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "a5900001-0000-0000-0000-000000000006",
+              "nome": "Cachi e noci",
+              "slot": "spuntino",
+              "porzione_g": 241.065,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "cachi_it",
+                  "nome": "Cachi",
+                  "stato": "crudo",
+                  "grammi": 219.15,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 70,
+                    "proteine_g": 0.58,
+                    "saturi_g": 0,
+                    "sale_g": 0.001,
+                    "fibra_g": 3.6
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 21.915,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 296.7291,
+                "proteine_g": 4.608724499999999,
+                "saturi_g": 1.3433894999999998,
+                "sale_g": 0.0032872500000000002,
+                "fibra_g": 9.357705
+              },
+              "fattore_scala": {
+                "numeratore": 1461,
+                "denominatore": 1000
+              }
+            }
+          ]
+        }
+      ],
+      "totali": {
+        "kcal": 3104.0010100000004,
+        "proteine_g": 119.37991399999999,
+        "saturi_g": 14.14648292,
+        "sale_g": 4.878396249999999,
+        "fibra_g": 65.9543
+      }
+    },
+    {
+      "giorno": 3,
+      "pasti": [
+        {
+          "id": "colazione",
+          "tipo": "colazione",
+          "modello": "colazione",
+          "piatti": [
+            {
+              "dish_id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+              "nome": "Macedonia con yogurt di soia",
+              "slot": "colazione",
+              "porzione_g": 752,
+              "minuti": 0,
+              "minuti_catalogo": 8,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "frutta",
+                "latticino"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 150.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "kiwi_it",
+                  "nome": "Kiwi",
+                  "stato": "crudo",
+                  "grammi": 150.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 1.14,
+                    "saturi_g": 0.023,
+                    "sale_g": 0.008,
+                    "fibra_g": 3
+                  }
+                },
+                {
+                  "food_id": "mela_it",
+                  "nome": "Mela",
+                  "stato": "crudo",
+                  "grammi": 150.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 52,
+                    "proteine_g": 0.26,
+                    "saturi_g": 0.028,
+                    "sale_g": 0.003,
+                    "fibra_g": 2.4
+                  }
+                },
+                {
+                  "food_id": "uva_it",
+                  "nome": "Uva",
+                  "stato": "crudo",
+                  "grammi": 112.8,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 69,
+                    "proteine_g": 0.72,
+                    "saturi_g": 0.05,
+                    "sale_g": 0.002,
+                    "fibra_g": 0.9
+                  }
+                },
+                {
+                  "food_id": "yogurt_soia_it",
+                  "nome": "Yogurt di soia",
+                  "stato": "crudo",
+                  "grammi": 188,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "soia"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 51,
+                    "proteine_g": 3.1,
+                    "saturi_g": 0.3,
+                    "sale_g": 0.04,
+                    "fibra_g": 0.6
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 477.52,
+                "proteine_g": 10.38512,
+                "saturi_g": 0.862544,
+                "sale_g": 0.095504,
+                "fibra_g": 14.1752
+              },
+              "fattore_scala": {
+                "numeratore": 47,
+                "denominatore": 25
+              }
+            }
+          ]
+        },
+        {
+          "id": "pranzo",
+          "tipo": "pranzo",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 60,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 156,
+                "proteine_g": 2.1,
+                "saturi_g": 0.36,
+                "sale_g": 0.66,
+                "fibra_g": 2.1
+              },
+              "fattore_scala": {
+                "numeratore": 1,
+                "denominatore": 1
+              }
+            },
+            {
+              "dish_id": "c1000001-0000-0000-0000-000000000012",
+              "nome": "Risotto agli scampi",
+              "slot": "primo",
+              "porzione_g": 312,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "condimento",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 96,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "scampi_it",
+                  "nome": "Scampi",
+                  "stato": "crudo",
+                  "grammi": 180,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "crostacei"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 84,
+                    "proteine_g": 18.2,
+                    "saturi_g": 0.2,
+                    "sale_g": 0.5,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "vino_bianco_it",
+                  "nome": "Vino bianco",
+                  "stato": "crudo",
+                  "grammi": 36,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 82,
+                    "proteine_g": 0.07,
+                    "saturi_g": 0,
+                    "sale_g": 0.004,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 531.12,
+                "proteine_g": 39.629999999999995,
+                "saturi_g": 0.5327999999999999,
+                "sale_g": 0.9139200000000001,
+                "fibra_g": 1.2480000000000002
+              },
+              "fattore_scala": {
+                "numeratore": 6,
+                "denominatore": 5
+              }
+            },
+            {
+              "dish_id": "f3000001-0000-0000-0000-000000000007",
+              "nome": "Insalata di carote e arance",
+              "slot": "contorno",
+              "porzione_g": 504.469,
+              "minuti": 10,
+              "minuti_catalogo": 10,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "verdura",
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "170393",
+                  "nome": "Carota",
+                  "stato": "crudo",
+                  "grammi": 300,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 41,
+                    "proteine_g": 0.93,
+                    "saturi_g": 0.032,
+                    "sale_g": 0.173,
+                    "fibra_g": 2.8
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 4.469,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "arancia_it",
+                  "nome": "Arancia",
+                  "stato": "crudo",
+                  "grammi": 200,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 47,
+                    "proteine_g": 0.94,
+                    "saturi_g": 0.015,
+                    "sale_g": 0,
+                    "fibra_g": 2.4
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 256.50596,
+                "proteine_g": 4.67,
+                "saturi_g": 0.7430795200000001,
+                "sale_g": 0.51922345,
+                "fibra_g": 13.2
+              },
+              "fattore_scala": {
+                "numeratore": 2,
+                "denominatore": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cena",
+          "tipo": "cena",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 60,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 156,
+                "proteine_g": 2.1,
+                "saturi_g": 0.36,
+                "sale_g": 0.66,
+                "fibra_g": 2.1
+              },
+              "fattore_scala": {
+                "numeratore": 1,
+                "denominatore": 1
+              }
+            },
+            {
+              "dish_id": "c0000002-0000-0000-0000-000000000002",
+              "nome": "Carote julienne",
+              "slot": "contorno",
+              "porzione_g": 300,
+              "minuti": 8,
+              "minuti_catalogo": 8,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "verdura"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "170393",
+                  "nome": "Carota",
+                  "stato": "crudo",
+                  "grammi": 300,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 41,
+                    "proteine_g": 0.93,
+                    "saturi_g": 0.032,
+                    "sale_g": 0.173,
+                    "fibra_g": 2.8
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 123,
+                "proteine_g": 2.79,
+                "saturi_g": 0.096,
+                "sale_g": 0.519,
+                "fibra_g": 8.4
+              },
+              "fattore_scala": {
+                "numeratore": 3,
+                "denominatore": 2
+              }
+            },
+            {
+              "dish_id": "c1000001-0000-0000-0000-000000000005",
+              "nome": "Riso con lupini e verdure",
+              "slot": "primo",
+              "porzione_g": 372.5,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 110,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "169291",
+                  "nome": "Zucchina",
+                  "stato": "crudo",
+                  "grammi": 137.5,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 17,
+                    "proteine_g": 1.21,
+                    "saturi_g": 0.084,
+                    "sale_g": 0.02,
+                    "fibra_g": 1
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 15,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "lupini_pronti_it",
+                  "nome": "Lupini pronti in salamoia, sgocciolati",
+                  "stato": "cotto",
+                  "grammi": 110,
+                  "gruppo": "legumi",
+                  "categorie": [
+                    "legumi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 119,
+                    "proteine_g": 15.6,
+                    "saturi_g": 0.35,
+                    "sale_g": 0.004,
+                    "fibra_g": 2.8
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 688.375,
+                "proteine_g": 26.66675,
+                "saturi_g": 2.7697000000000003,
+                "sale_g": 0.046950000000000006,
+                "fibra_g": 5.885
+              },
+              "fattore_scala": {
+                "numeratore": 11,
+                "denominatore": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_1",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "c0000003-0000-0000-0000-000000000001",
+              "nome": "Banana e mandorle",
+              "slot": "spuntino",
+              "porzione_g": 253.125,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 225,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 28.125,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 363.09375,
+                "proteine_g": 8.4009375,
+                "saturi_g": 1.3162500000000001,
+                "sale_g": 0.0025312500000000005,
+                "fibra_g": 9.365625
+              },
+              "fattore_scala": {
+                "numeratore": 15,
+                "denominatore": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_2",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "f5000001-0000-0000-0000-000000000007",
+              "nome": "Yogurt con banana e mandorle",
+              "slot": "spuntino",
+              "porzione_g": 330.88,
+              "minuti": 0,
+              "minuti_catalogo": 3,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "latticino",
+                "frutta"
+              ],
+              "gruppo_proteico": "formaggio",
+              "ingredienti": [
+                {
+                  "food_id": "171284",
+                  "nome": "Yogurt bianco",
+                  "stato": "crudo",
+                  "grammi": 188,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "latticini",
+                    "lattosio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 3.47,
+                    "saturi_g": 2.096,
+                    "sale_g": 0.115,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 120.32,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 22.56,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 352.3872,
+                "proteine_g": 12.606527999999999,
+                "saturi_g": 4.930112,
+                "sale_g": 0.21762879999999998,
+                "fibra_g": 5.94832
+              },
+              "fattore_scala": {
+                "numeratore": 188,
+                "denominatore": 125
+              }
+            }
+          ]
+        }
+      ],
+      "totali": {
+        "kcal": 3104.00191,
+        "proteine_g": 109.3493355,
+        "saturi_g": 11.97048552,
+        "sale_g": 3.6347575000000005,
+        "fibra_g": 62.422145
+      }
+    },
+    {
+      "giorno": 4,
+      "pasti": [
+        {
+          "id": "colazione",
+          "tipo": "colazione",
+          "modello": "colazione",
+          "piatti": [
+            {
+              "dish_id": "a4900001-0000-0000-0000-000000000001",
+              "nome": "Yogurt con fragole",
+              "slot": "colazione",
+              "porzione_g": 338.4,
+              "minuti": 0,
+              "minuti_catalogo": 5,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "latticino",
+                "frutta"
+              ],
+              "gruppo_proteico": "formaggio",
+              "ingredienti": [
+                {
+                  "food_id": "171284",
+                  "nome": "Yogurt bianco",
+                  "stato": "crudo",
+                  "grammi": 188,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "latticini",
+                    "lattosio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 3.47,
+                    "saturi_g": 2.096,
+                    "sale_g": 0.115,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "fragole_it",
+                  "nome": "Fragole",
+                  "stato": "crudo",
+                  "grammi": 150.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 32,
+                    "proteine_g": 0.67,
+                    "saturi_g": 0.015,
+                    "sale_g": 0.001,
+                    "fibra_g": 2
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 162.808,
+                "proteine_g": 7.531280000000001,
+                "saturi_g": 3.96304,
+                "sale_g": 0.217704,
+                "fibra_g": 3.008
+              },
+              "fattore_scala": {
+                "numeratore": 188,
+                "denominatore": 125
+              }
+            }
+          ]
+        },
+        {
+          "id": "pranzo",
+          "tipo": "pranzo",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 60,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 156,
+                "proteine_g": 2.1,
+                "saturi_g": 0.36,
+                "sale_g": 0.66,
+                "fibra_g": 2.1
+              },
+              "fattore_scala": {
+                "numeratore": 1,
+                "denominatore": 1
+              }
+            },
+            {
+              "dish_id": "a1900001-0000-0000-0000-000000000004",
+              "nome": "Risotto ai frutti di mare",
+              "slot": "primo",
+              "porzione_g": 457.487,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 110,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 68.75,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 3.737,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "cozze_it",
+                  "nome": "Cozze",
+                  "stato": "crudo",
+                  "grammi": 137.5,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 86,
+                    "proteine_g": 11.9,
+                    "saturi_g": 0.4,
+                    "sale_g": 0.37,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "vongole_it",
+                  "nome": "Vongole",
+                  "stato": "crudo",
+                  "grammi": 137.5,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 74,
+                    "proteine_g": 12.8,
+                    "saturi_g": 0.1,
+                    "sale_g": 0.6,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 682.03508,
+                "proteine_g": 42.56175,
+                "saturi_g": 1.43037996,
+                "sale_g": 1.3551118500000001,
+                "fibra_g": 2.59875
+              },
+              "fattore_scala": {
+                "numeratore": 11,
+                "denominatore": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "cena",
+          "tipo": "cena",
+          "modello": "secondo_contorno",
+          "piatti": [
+            {
+              "dish_id": "066def34-6d5d-473c-a4a7-b5c65c6b1d4f",
+              "nome": "Sarde in padella con finocchietto",
+              "slot": "secondo",
+              "porzione_g": 433.125,
+              "minuti": 22,
+              "minuti_catalogo": 22,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "mediterraneo",
+              "generico": false,
+              "ruoli_coperti": [
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "169230",
+                  "nome": "Aglio",
+                  "stato": "crudo",
+                  "grammi": 5.625,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 149,
+                    "proteine_g": 6.36,
+                    "saturi_g": 0.089,
+                    "sale_g": 0.043,
+                    "fibra_g": 2.1
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "finocchi_it",
+                  "nome": "Finocchi",
+                  "stato": "crudo",
+                  "grammi": 225,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 31,
+                    "proteine_g": 1.2,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.086,
+                    "fibra_g": 3.1
+                  }
+                },
+                {
+                  "food_id": "limone_it",
+                  "nome": "Limone",
+                  "stato": "crudo",
+                  "grammi": 22.5,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 29,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.002,
+                    "fibra_g": 2.8
+                  }
+                },
+                {
+                  "food_id": "sardine_it",
+                  "nome": "Sardine",
+                  "stato": "crudo",
+                  "grammi": 180,
+                  "gruppo": "pesce_fresco",
+                  "categorie": [
+                    "pesce"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 208,
+                    "proteine_g": 24.6,
+                    "saturi_g": 2.9,
+                    "sale_g": 0.16,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 459.05625,
+                "proteine_g": 47.58525,
+                "saturi_g": 5.32400625,
+                "sale_g": 0.48436875,
+                "fibra_g": 7.723125
+              },
+              "fattore_scala": {
+                "numeratore": 9,
+                "denominatore": 8
+              }
+            },
+            {
+              "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+              "nome": "Polenta",
+              "slot": "contorno",
+              "porzione_g": 400,
+              "minuti": 5,
+              "minuti_catalogo": 5,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "polenta_it",
+                  "nome": "Polenta cotta",
+                  "stato": "cotto",
+                  "grammi": 400,
+                  "gruppo": "polenta",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 85,
+                    "proteine_g": 2,
+                    "saturi_g": 0.07,
+                    "sale_g": 0.3,
+                    "fibra_g": 1.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 340,
+                "proteine_g": 8,
+                "saturi_g": 0.28,
+                "sale_g": 1.2,
+                "fibra_g": 6.8
+              },
+              "fattore_scala": {
+                "numeratore": 2,
+                "denominatore": 1
+              }
+            },
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 60,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 156,
+                "proteine_g": 2.1,
+                "saturi_g": 0.36,
+                "sale_g": 0.66,
+                "fibra_g": 2.1
+              },
+              "fattore_scala": {
+                "numeratore": 1,
+                "denominatore": 1
+              }
+            },
+            {
+              "dish_id": "a3900001-0000-0000-0000-000000000013",
+              "nome": "Broccoli e mandorle",
+              "slot": "contorno",
+              "porzione_g": 345,
+              "minuti": 12,
+              "minuti_catalogo": 12,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "verdura"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "170379",
+                  "nome": "Broccoli",
+                  "stato": "crudo",
+                  "grammi": 300,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 34,
+                    "proteine_g": 2.82,
+                    "saturi_g": 0.114,
+                    "sale_g": 0.083,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 15,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 30,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 408.29999999999995,
+                "proteine_g": 14.805,
+                "saturi_g": 3.5532000000000004,
+                "sale_g": 0.25005000000000005,
+                "fibra_g": 11.55
+              },
+              "fattore_scala": {
+                "numeratore": 2,
+                "denominatore": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_1",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "b5a00001-0000-0000-0000-000000000012",
+              "nome": "Frutta secca mista (mandorle e noci)",
+              "slot": "spuntino",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "condimento",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 30,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 30,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 369.9,
+                "proteine_g": 10.914,
+                "saturi_g": 2.979,
+                "sale_g": 0.0018,
+                "fibra_g": 5.76
+              },
+              "fattore_scala": {
+                "numeratore": 2,
+                "denominatore": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_2",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "b5a00001-0000-0000-0000-000000000012",
+              "nome": "Frutta secca mista (mandorle e noci)",
+              "slot": "spuntino",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "condimento",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 30,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 30,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 369.9,
+                "proteine_g": 10.914,
+                "saturi_g": 2.979,
+                "sale_g": 0.0018,
+                "fibra_g": 5.76
+              },
+              "fattore_scala": {
+                "numeratore": 2,
+                "denominatore": 1
+              }
+            }
+          ]
+        }
+      ],
+      "totali": {
+        "kcal": 3103.99933,
+        "proteine_g": 146.51127999999997,
+        "saturi_g": 21.228626209999998,
+        "sale_g": 4.830834600000001,
+        "fibra_g": 47.399874999999994
+      }
+    },
+    {
+      "giorno": 5,
+      "pasti": [
+        {
+          "id": "colazione",
+          "tipo": "colazione",
+          "modello": "colazione",
+          "piatti": [
+            {
+              "dish_id": "f4000001-0000-0000-0000-000000000006",
+              "nome": "Yogurt con pera e noci",
+              "slot": "colazione",
+              "porzione_g": 357.6,
+              "minuti": 0,
+              "minuti_catalogo": 5,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "latticino",
+                "frutta"
+              ],
+              "gruppo_proteico": "formaggio",
+              "ingredienti": [
+                {
+                  "food_id": "171284",
+                  "nome": "Yogurt bianco",
+                  "stato": "crudo",
+                  "grammi": 186.25,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "latticini",
+                    "lattosio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 3.47,
+                    "saturi_g": 2.096,
+                    "sale_g": 0.115,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 22.35,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                },
+                {
+                  "food_id": "pera_it",
+                  "nome": "Pera",
+                  "stato": "crudo",
+                  "grammi": 149,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 57,
+                    "proteine_g": 0.36,
+                    "saturi_g": 0.008,
+                    "sale_g": 0.001,
+                    "fibra_g": 3.1
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 344.7115,
+                "proteine_g": 10.40318,
+                "saturi_g": 5.285775,
+                "sale_g": 0.216795,
+                "fibra_g": 6.11645
+              },
+              "fattore_scala": {
+                "numeratore": 149,
+                "denominatore": 100
+              }
+            }
+          ]
+        },
+        {
+          "id": "pranzo",
+          "tipo": "pranzo",
+          "modello": "secondo_contorno",
+          "piatti": [
+            {
+              "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+              "nome": "Polenta",
+              "slot": "contorno",
+              "porzione_g": 395.8,
+              "minuti": 5,
+              "minuti_catalogo": 5,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "polenta_it",
+                  "nome": "Polenta cotta",
+                  "stato": "cotto",
+                  "grammi": 395.8,
+                  "gruppo": "polenta",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 85,
+                    "proteine_g": 2,
+                    "saturi_g": 0.07,
+                    "sale_g": 0.3,
+                    "fibra_g": 1.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 336.43,
+                "proteine_g": 7.916,
+                "saturi_g": 0.27706000000000003,
+                "sale_g": 1.1874,
+                "fibra_g": 6.7286
+              },
+              "fattore_scala": {
+                "numeratore": 1979,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 59.58,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 59.58,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 154.908,
+                "proteine_g": 2.0853,
+                "saturi_g": 0.35747999999999996,
+                "sale_g": 0.65538,
+                "fibra_g": 2.0853
+              },
+              "fattore_scala": {
+                "numeratore": 993,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "ad2810df-f481-42e1-96d6-511df9c18416",
+              "nome": "Verza e fagioli in umido",
+              "slot": "secondo",
+              "porzione_g": 513.497,
+              "minuti": 35,
+              "minuti_catalogo": 35,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "mediterraneo",
+              "generico": false,
+              "ruoli_coperti": [
+                "condimento",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "169230",
+                  "nome": "Aglio",
+                  "stato": "crudo",
+                  "grammi": 2.388,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 149,
+                    "proteine_g": 6.36,
+                    "saturi_g": 0.089,
+                    "sale_g": 0.043,
+                    "fibra_g": 2.1
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 31.84,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0.873,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "cavolo_verza_it",
+                  "nome": "Cavolo verza",
+                  "stato": "crudo",
+                  "grammi": 199,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 27,
+                    "proteine_g": 1.83,
+                    "saturi_g": 0.02,
+                    "sale_g": 0.028,
+                    "fibra_g": 2.5
+                  }
+                },
+                {
+                  "food_id": "fagioli_cannellini_it",
+                  "nome": "Fagioli cannellini",
+                  "stato": "cotto",
+                  "grammi": 199,
+                  "gruppo": "legumi",
+                  "categorie": [
+                    "legumi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 139,
+                    "proteine_g": 9.7,
+                    "saturi_g": 0.1,
+                    "sale_g": 0.001,
+                    "fibra_g": 10.5
+                  }
+                },
+                {
+                  "food_id": "passata_pomodoro_it",
+                  "nome": "Passata di pomodoro",
+                  "stato": "crudo",
+                  "grammi": 79.6,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 24,
+                    "proteine_g": 1.5,
+                    "saturi_g": 0.03,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.2
+                  }
+                },
+                {
+                  "food_id": "salvia_it",
+                  "nome": "Salvia",
+                  "stato": "crudo",
+                  "grammi": 0.796,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 315,
+                    "proteine_g": 10.6,
+                    "saturi_g": 7,
+                    "sale_g": 0.011,
+                    "fibra_g": 40.3
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 375.96284,
+                "proteine_g": 24.7251928,
+                "saturi_g": 0.45444196000000003,
+                "sale_g": 0.07001204999999999,
+                "fibra_g": 27.737416
+              },
+              "fattore_scala": {
+                "numeratore": 199,
+                "denominatore": 250
+              }
+            }
+          ]
+        },
+        {
+          "id": "cena",
+          "tipo": "cena",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 59.58,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 59.58,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 154.908,
+                "proteine_g": 2.0853,
+                "saturi_g": 0.35747999999999996,
+                "sale_g": 0.65538,
+                "fibra_g": 2.0853
+              },
+              "fattore_scala": {
+                "numeratore": 993,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "a1900001-0000-0000-0000-000000000004",
+              "nome": "Risotto ai frutti di mare",
+              "slot": "primo",
+              "porzione_g": 464.79,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 109.04,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 68.15,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 15,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "cozze_it",
+                  "nome": "Cozze",
+                  "stato": "crudo",
+                  "grammi": 136.3,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 86,
+                    "proteine_g": 11.9,
+                    "saturi_g": 0.4,
+                    "sale_g": 0.37,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "vongole_it",
+                  "nome": "Vongole",
+                  "stato": "crudo",
+                  "grammi": 136.3,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 74,
+                    "proteine_g": 12.8,
+                    "saturi_g": 0.1,
+                    "sale_g": 0.6,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 775.936,
+                "proteine_g": 42.19030200000001,
+                "saturi_g": 2.9775950000000004,
+                "sale_g": 1.3438501999999999,
+                "fibra_g": 2.57607
+              },
+              "fattore_scala": {
+                "numeratore": 1363,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "f3000001-0000-0000-0000-000000000007",
+              "nome": "Insalata di carote e arance",
+              "slot": "contorno",
+              "porzione_g": 495,
+              "minuti": 10,
+              "minuti_catalogo": 10,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "verdura",
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "170393",
+                  "nome": "Carota",
+                  "stato": "crudo",
+                  "grammi": 297,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 41,
+                    "proteine_g": 0.93,
+                    "saturi_g": 0.032,
+                    "sale_g": 0.173,
+                    "fibra_g": 2.8
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "arancia_it",
+                  "nome": "Arancia",
+                  "stato": "crudo",
+                  "grammi": 198,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 47,
+                    "proteine_g": 0.94,
+                    "saturi_g": 0.015,
+                    "sale_g": 0,
+                    "fibra_g": 2.4
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 214.82999999999998,
+                "proteine_g": 4.6233,
+                "saturi_g": 0.12473999999999999,
+                "sale_g": 0.5138099999999999,
+                "fibra_g": 13.067999999999998
+              },
+              "fattore_scala": {
+                "numeratore": 99,
+                "denominatore": 50
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_1",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "f5000001-0000-0000-0000-000000000006",
+              "nome": "Banana e noci",
+              "slot": "spuntino",
+              "porzione_g": 250.56,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 222.72,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 27.84,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 380.2944,
+                "proteine_g": 6.667680000000001,
+                "saturi_g": 1.951584,
+                "sale_g": 0.0036192,
+                "fibra_g": 7.656000000000001
+              },
+              "fattore_scala": {
+                "numeratore": 232,
+                "denominatore": 125
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_2",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "b5a00001-0000-0000-0000-000000000012",
+              "nome": "Frutta secca mista (mandorle e noci)",
+              "slot": "spuntino",
+              "porzione_g": 59.37,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "condimento",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 29.685,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 29.685,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 366.01604999999995,
+                "proteine_g": 10.799403,
+                "saturi_g": 2.9477205,
+                "sale_g": 0.0017811,
+                "fibra_g": 5.69952
+              },
+              "fattore_scala": {
+                "numeratore": 1979,
+                "denominatore": 1000
+              }
+            }
+          ]
+        }
+      ],
+      "totali": {
+        "kcal": 3103.99679,
+        "proteine_g": 111.4956578,
+        "saturi_g": 14.733876459999998,
+        "sale_g": 4.64802755,
+        "fibra_g": 73.752656
+      }
+    },
+    {
+      "giorno": 6,
+      "pasti": [
+        {
+          "id": "colazione",
+          "tipo": "colazione",
+          "modello": "colazione",
+          "piatti": [
+            {
+              "dish_id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+              "nome": "Macedonia con yogurt di soia",
+              "slot": "colazione",
+              "porzione_g": 719.5999999999999,
+              "minuti": 0,
+              "minuti_catalogo": 8,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "frutta",
+                "latticino"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 143.92,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "kiwi_it",
+                  "nome": "Kiwi",
+                  "stato": "crudo",
+                  "grammi": 143.92,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 1.14,
+                    "saturi_g": 0.023,
+                    "sale_g": 0.008,
+                    "fibra_g": 3
+                  }
+                },
+                {
+                  "food_id": "mela_it",
+                  "nome": "Mela",
+                  "stato": "crudo",
+                  "grammi": 143.92,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 52,
+                    "proteine_g": 0.26,
+                    "saturi_g": 0.028,
+                    "sale_g": 0.003,
+                    "fibra_g": 2.4
+                  }
+                },
+                {
+                  "food_id": "uva_it",
+                  "nome": "Uva",
+                  "stato": "crudo",
+                  "grammi": 107.94,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 69,
+                    "proteine_g": 0.72,
+                    "saturi_g": 0.05,
+                    "sale_g": 0.002,
+                    "fibra_g": 0.9
+                  }
+                },
+                {
+                  "food_id": "yogurt_soia_it",
+                  "nome": "Yogurt di soia",
+                  "stato": "crudo",
+                  "grammi": 179.9,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "soia"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 51,
+                    "proteine_g": 3.1,
+                    "saturi_g": 0.3,
+                    "sale_g": 0.04,
+                    "fibra_g": 0.6
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 456.946,
+                "proteine_g": 9.937676,
+                "saturi_g": 0.8253811999999999,
+                "sale_g": 0.0913892,
+                "fibra_g": 13.564459999999999
+              },
+              "fattore_scala": {
+                "numeratore": 1799,
+                "denominatore": 1000
+              }
+            }
+          ]
+        },
+        {
+          "id": "pranzo",
+          "tipo": "pranzo",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 58.26,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 58.26,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 151.476,
+                "proteine_g": 2.0391,
+                "saturi_g": 0.34956,
+                "sale_g": 0.64086,
+                "fibra_g": 2.0391
+              },
+              "fattore_scala": {
+                "numeratore": 971,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "a1900001-0000-0000-0000-000000000004",
+              "nome": "Risotto ai frutti di mare",
+              "slot": "primo",
+              "porzione_g": 452.25,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 106,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 66.25,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 15,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "cozze_it",
+                  "nome": "Cozze",
+                  "stato": "crudo",
+                  "grammi": 132.5,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 86,
+                    "proteine_g": 11.9,
+                    "saturi_g": 0.4,
+                    "sale_g": 0.37,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "vongole_it",
+                  "nome": "Vongole",
+                  "stato": "crudo",
+                  "grammi": 132.5,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 74,
+                    "proteine_g": 12.8,
+                    "saturi_g": 0.1,
+                    "sale_g": 0.6,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 758,
+                "proteine_g": 41.01405,
+                "saturi_g": 2.9523249999999996,
+                "sale_g": 1.306405,
+                "fibra_g": 2.50425
+              },
+              "fattore_scala": {
+                "numeratore": 53,
+                "denominatore": 40
+              }
+            },
+            {
+              "dish_id": "c3000001-0000-0000-0000-000000000015",
+              "nome": "Melagrana e finocchi",
+              "slot": "contorno",
+              "porzione_g": 344.34000000000003,
+              "minuti": 12,
+              "minuti_catalogo": 12,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "verdura",
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "finocchi_it",
+                  "nome": "Finocchi",
+                  "stato": "crudo",
+                  "grammi": 191.3,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 31,
+                    "proteine_g": 1.2,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.086,
+                    "fibra_g": 3.1
+                  }
+                },
+                {
+                  "food_id": "melagrana_it",
+                  "nome": "Melograno",
+                  "stato": "crudo",
+                  "grammi": 153.04,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 83,
+                    "proteine_g": 1.7,
+                    "saturi_g": 0.12,
+                    "sale_g": 0.003,
+                    "fibra_g": 4
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 186.3262,
+                "proteine_g": 4.89728,
+                "saturi_g": 0.26016799999999995,
+                "sale_g": 0.1691092,
+                "fibra_g": 12.0519
+              },
+              "fattore_scala": {
+                "numeratore": 1913,
+                "denominatore": 1000
+              }
+            }
+          ]
+        },
+        {
+          "id": "cena",
+          "tipo": "cena",
+          "modello": "secondo_contorno",
+          "piatti": [
+            {
+              "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+              "nome": "Polenta",
+              "slot": "contorno",
+              "porzione_g": 382.4,
+              "minuti": 5,
+              "minuti_catalogo": 5,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "polenta_it",
+                  "nome": "Polenta cotta",
+                  "stato": "cotto",
+                  "grammi": 382.4,
+                  "gruppo": "polenta",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 85,
+                    "proteine_g": 2,
+                    "saturi_g": 0.07,
+                    "sale_g": 0.3,
+                    "fibra_g": 1.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 325.03999999999996,
+                "proteine_g": 7.648,
+                "saturi_g": 0.26768000000000003,
+                "sale_g": 1.1471999999999998,
+                "fibra_g": 6.500799999999999
+              },
+              "fattore_scala": {
+                "numeratore": 239,
+                "denominatore": 125
+              }
+            },
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 58.26,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 58.26,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 151.476,
+                "proteine_g": 2.0391,
+                "saturi_g": 0.34956,
+                "sale_g": 0.64086,
+                "fibra_g": 2.0391
+              },
+              "fattore_scala": {
+                "numeratore": 971,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "d3c6cf5e-69e5-4683-abd3-85d86d8f830a",
+              "nome": "Zuppa di lenticchie",
+              "slot": "secondo",
+              "porzione_g": 817.663,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "mediterraneo",
+              "generico": false,
+              "ruoli_coperti": [
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "169230",
+                  "nome": "Aglio",
+                  "stato": "crudo",
+                  "grammi": 9.565,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 149,
+                    "proteine_g": 6.36,
+                    "saturi_g": 0.089,
+                    "sale_g": 0.043,
+                    "fibra_g": 2.1
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 153.04,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "170393",
+                  "nome": "Carota",
+                  "stato": "crudo",
+                  "grammi": 229.56,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 41,
+                    "proteine_g": 0.93,
+                    "saturi_g": 0.032,
+                    "sale_g": 0.173,
+                    "fibra_g": 2.8
+                  }
+                },
+                {
+                  "food_id": "170457",
+                  "nome": "Pomodoro",
+                  "stato": "crudo",
+                  "grammi": 286.95,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 18,
+                    "proteine_g": 0.88,
+                    "saturi_g": 0.028,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.2
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 0.812,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "lenticchie_cotte_it",
+                  "nome": "Lenticchie cotte",
+                  "stato": "cotto",
+                  "grammi": 133.91,
+                  "gruppo": "legumi",
+                  "categorie": [
+                    "legumi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 116,
+                    "proteine_g": 9.02,
+                    "saturi_g": 0.056,
+                    "sale_g": 0.005,
+                    "fibra_g": 7.9
+                  }
+                },
+                {
+                  "food_id": "rosmarino_it",
+                  "nome": "Rosmarino",
+                  "stato": "crudo",
+                  "grammi": 3.826,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 131,
+                    "proteine_g": 3.3,
+                    "saturi_g": 3.3,
+                    "sale_g": 0.026,
+                    "fibra_g": 14.1
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 388.76419,
+                "proteine_g": 19.156782,
+                "saturi_g": 0.53996341,
+                "sale_g": 0.46159010999999994,
+                "fibra_g": 23.791981
+              },
+              "fattore_scala": {
+                "numeratore": 1913,
+                "denominatore": 1000
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_1",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "c0000003-0000-0000-0000-000000000001",
+              "nome": "Banana e mandorle",
+              "slot": "spuntino",
+              "porzione_g": 242.19,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "frutta"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 215.28,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 26.91,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 347.4081,
+                "proteine_g": 8.038017,
+                "saturi_g": 1.259388,
+                "sale_g": 0.0024219,
+                "fibra_g": 8.961030000000001
+              },
+              "fattore_scala": {
+                "numeratore": 897,
+                "denominatore": 500
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_2",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "f5000001-0000-0000-0000-000000000007",
+              "nome": "Yogurt con banana e mandorle",
+              "slot": "spuntino",
+              "porzione_g": 317.9,
+              "minuti": 0,
+              "minuti_catalogo": 3,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "latticino",
+                "frutta"
+              ],
+              "gruppo_proteico": "formaggio",
+              "ingredienti": [
+                {
+                  "food_id": "171284",
+                  "nome": "Yogurt bianco",
+                  "stato": "crudo",
+                  "grammi": 180.625,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "latticini",
+                    "lattosio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 3.47,
+                    "saturi_g": 2.096,
+                    "sale_g": 0.115,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 115.6,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 21.675,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 338.5635,
+                "proteine_g": 12.11199,
+                "saturi_g": 4.73671,
+                "sale_g": 0.20909149999999999,
+                "fibra_g": 5.714975
+              },
+              "fattore_scala": {
+                "numeratore": 289,
+                "denominatore": 200
+              }
+            }
+          ]
+        }
+      ],
+      "totali": {
+        "kcal": 3103.9999900000003,
+        "proteine_g": 106.881995,
+        "saturi_g": 11.54073561,
+        "sale_g": 4.66892691,
+        "fibra_g": 77.16759599999999
+      }
+    },
+    {
+      "giorno": 7,
+      "pasti": [
+        {
+          "id": "colazione",
+          "tipo": "colazione",
+          "modello": "colazione",
+          "piatti": [
+            {
+              "dish_id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+              "nome": "Macedonia con yogurt di soia",
+              "slot": "colazione",
+              "porzione_g": 752,
+              "minuti": 0,
+              "minuti_catalogo": 8,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "frutta",
+                "latticino"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 150.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "kiwi_it",
+                  "nome": "Kiwi",
+                  "stato": "crudo",
+                  "grammi": 150.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 1.14,
+                    "saturi_g": 0.023,
+                    "sale_g": 0.008,
+                    "fibra_g": 3
+                  }
+                },
+                {
+                  "food_id": "mela_it",
+                  "nome": "Mela",
+                  "stato": "crudo",
+                  "grammi": 150.4,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 52,
+                    "proteine_g": 0.26,
+                    "saturi_g": 0.028,
+                    "sale_g": 0.003,
+                    "fibra_g": 2.4
+                  }
+                },
+                {
+                  "food_id": "uva_it",
+                  "nome": "Uva",
+                  "stato": "crudo",
+                  "grammi": 112.8,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 69,
+                    "proteine_g": 0.72,
+                    "saturi_g": 0.05,
+                    "sale_g": 0.002,
+                    "fibra_g": 0.9
+                  }
+                },
+                {
+                  "food_id": "yogurt_soia_it",
+                  "nome": "Yogurt di soia",
+                  "stato": "crudo",
+                  "grammi": 188,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "soia"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 51,
+                    "proteine_g": 3.1,
+                    "saturi_g": 0.3,
+                    "sale_g": 0.04,
+                    "fibra_g": 0.6
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 477.52,
+                "proteine_g": 10.38512,
+                "saturi_g": 0.862544,
+                "sale_g": 0.095504,
+                "fibra_g": 14.1752
+              },
+              "fattore_scala": {
+                "numeratore": 47,
+                "denominatore": 25
+              }
+            }
+          ]
+        },
+        {
+          "id": "pranzo",
+          "tipo": "pranzo",
+          "modello": "secondo_contorno",
+          "piatti": [
+            {
+              "dish_id": "5a7b2d90-c4b0-4c1e-85e1-8676c9412e37",
+              "nome": "Insalata di ceci e verdure",
+              "slot": "secondo",
+              "porzione_g": 629.937,
+              "minuti": 12,
+              "minuti_catalogo": 12,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "mediterraneo",
+              "generico": false,
+              "ruoli_coperti": [
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "legumi",
+              "ingredienti": [
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 55.55,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "170457",
+                  "nome": "Pomodoro",
+                  "stato": "crudo",
+                  "grammi": 166.65,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 18,
+                    "proteine_g": 0.88,
+                    "saturi_g": 0.028,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.2
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 13.332,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "basilico_it",
+                  "nome": "Basilico fresco",
+                  "stato": "crudo",
+                  "grammi": 5.555,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 23,
+                    "proteine_g": 3.15,
+                    "saturi_g": 0.05,
+                    "sale_g": 0.004,
+                    "fibra_g": 1.6
+                  }
+                },
+                {
+                  "food_id": "ceci_scatola_sciacquati_it",
+                  "nome": "Ceci in scatola, scolati e sciacquati",
+                  "stato": "crudo",
+                  "grammi": 199.98,
+                  "gruppo": "legumi",
+                  "categorie": [
+                    "legumi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 138,
+                    "proteine_g": 7,
+                    "saturi_g": 0.2,
+                    "sale_g": 0.211,
+                    "fibra_g": 6.3
+                  }
+                },
+                {
+                  "food_id": "cetrioli_it",
+                  "nome": "Cetrioli",
+                  "stato": "crudo",
+                  "grammi": 166.65,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 15,
+                    "proteine_g": 0.65,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.002,
+                    "fibra_g": 0.5
+                  }
+                },
+                {
+                  "food_id": "limone_it",
+                  "nome": "Limone",
+                  "stato": "crudo",
+                  "grammi": 22.22,
+                  "gruppo": null,
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 29,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.04,
+                    "sale_g": 0.002,
+                    "fibra_g": 2.8
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 478.76323,
+                "proteine_g": 17.5787975,
+                "saturi_g": 2.38916106,
+                "sale_g": 0.45384349999999996,
+                "fibra_g": 17.08718
+              },
+              "fattore_scala": {
+                "numeratore": 1111,
+                "denominatore": 1000
+              }
+            },
+            {
+              "dish_id": "65e3b8ed-d956-4944-bdc7-f5d98051d2a2",
+              "nome": "Riso integrale",
+              "slot": "contorno",
+              "porzione_g": 99.96,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "169703",
+                  "nome": "Riso integrale",
+                  "stato": "crudo",
+                  "grammi": 99.96,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 367,
+                    "proteine_g": 7.54,
+                    "saturi_g": 0.591,
+                    "sale_g": 0.013,
+                    "fibra_g": 3.6
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 366.8532,
+                "proteine_g": 7.536984,
+                "saturi_g": 0.5907635999999999,
+                "sale_g": 0.012994799999999999,
+                "fibra_g": 3.59856
+              },
+              "fattore_scala": {
+                "numeratore": 357,
+                "denominatore": 250
+              }
+            },
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 60,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 156,
+                "proteine_g": 2.1,
+                "saturi_g": 0.36,
+                "sale_g": 0.66,
+                "fibra_g": 2.1
+              },
+              "fattore_scala": {
+                "numeratore": 1,
+                "denominatore": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "cena",
+          "tipo": "cena",
+          "modello": "piatto_unico",
+          "piatti": [
+            {
+              "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+              "nome": "Pane senza glutine",
+              "slot": "contorno",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 1,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "pane_senza_glutine_it",
+                  "nome": "Pane senza glutine",
+                  "stato": "crudo",
+                  "grammi": 60,
+                  "gruppo": "pane",
+                  "categorie": [
+                    "pane"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 260,
+                    "proteine_g": 3.5,
+                    "saturi_g": 0.6,
+                    "sale_g": 1.1,
+                    "fibra_g": 3.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 156,
+                "proteine_g": 2.1,
+                "saturi_g": 0.36,
+                "sale_g": 0.66,
+                "fibra_g": 2.1
+              },
+              "fattore_scala": {
+                "numeratore": 1,
+                "denominatore": 1
+              }
+            },
+            {
+              "dish_id": "a1900001-0000-0000-0000-000000000004",
+              "nome": "Risotto ai frutti di mare",
+              "slot": "primo",
+              "porzione_g": 468.75,
+              "minuti": 30,
+              "minuti_catalogo": 30,
+              "componente_pronto": false,
+              "avanzo": false,
+              "paese": "italia",
+              "profilo": "neutro",
+              "generico": false,
+              "ruoli_coperti": [
+                "base_amidacea",
+                "verdura",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": "pesce",
+              "ingredienti": [
+                {
+                  "food_id": "168877",
+                  "nome": "Riso bianco",
+                  "stato": "crudo",
+                  "grammi": 110,
+                  "gruppo": "pasta_riso",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 365,
+                    "proteine_g": 7.13,
+                    "saturi_g": 0.18,
+                    "sale_g": 0.013,
+                    "fibra_g": 1.3
+                  }
+                },
+                {
+                  "food_id": "170000",
+                  "nome": "Cipolle",
+                  "stato": "crudo",
+                  "grammi": 68.75,
+                  "gruppo": "verdura",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 40,
+                    "proteine_g": 1.1,
+                    "saturi_g": 0.042,
+                    "sale_g": 0.01,
+                    "fibra_g": 1.7
+                  }
+                },
+                {
+                  "food_id": "171413",
+                  "nome": "Olio di oliva",
+                  "stato": "crudo",
+                  "grammi": 15,
+                  "gruppo": "olio",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 884,
+                    "proteine_g": 0,
+                    "saturi_g": 13.808,
+                    "sale_g": 0.005,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "cozze_it",
+                  "nome": "Cozze",
+                  "stato": "crudo",
+                  "grammi": 137.5,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 86,
+                    "proteine_g": 11.9,
+                    "saturi_g": 0.4,
+                    "sale_g": 0.37,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "vongole_it",
+                  "nome": "Vongole",
+                  "stato": "crudo",
+                  "grammi": 137.5,
+                  "gruppo": "crostacei_molluschi",
+                  "categorie": [
+                    "molluschi"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 74,
+                    "proteine_g": 12.8,
+                    "saturi_g": 0.1,
+                    "sale_g": 0.6,
+                    "fibra_g": 0
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 781.6,
+                "proteine_g": 42.56175,
+                "saturi_g": 2.9855750000000008,
+                "sale_g": 1.355675,
+                "fibra_g": 2.59875
+              },
+              "fattore_scala": {
+                "numeratore": 11,
+                "denominatore": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_1",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "b5a00001-0000-0000-0000-000000000012",
+              "nome": "Frutta secca mista (mandorle e noci)",
+              "slot": "spuntino",
+              "porzione_g": 60,
+              "minuti": 0,
+              "minuti_catalogo": 2,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "condimento",
+                "proteina_principale"
+              ],
+              "gruppo_proteico": null,
+              "ingredienti": [
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 30,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                },
+                {
+                  "food_id": "noci_it",
+                  "nome": "Noci",
+                  "stato": "crudo",
+                  "grammi": 30,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 654,
+                    "proteine_g": 15.23,
+                    "saturi_g": 6.13,
+                    "sale_g": 0.005,
+                    "fibra_g": 6.7
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 369.9,
+                "proteine_g": 10.914,
+                "saturi_g": 2.979,
+                "sale_g": 0.0018,
+                "fibra_g": 5.76
+              },
+              "fattore_scala": {
+                "numeratore": 2,
+                "denominatore": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "spuntino_2",
+          "tipo": "spuntino",
+          "modello": "spuntino",
+          "piatti": [
+            {
+              "dish_id": "f5000001-0000-0000-0000-000000000007",
+              "nome": "Yogurt con banana e mandorle",
+              "slot": "spuntino",
+              "porzione_g": 268.18,
+              "minuti": 0,
+              "minuti_catalogo": 3,
+              "componente_pronto": true,
+              "avanzo": false,
+              "paese": "mediterraneo_generico",
+              "profilo": "neutro",
+              "generico": true,
+              "ruoli_coperti": [
+                "latticino",
+                "frutta"
+              ],
+              "gruppo_proteico": "formaggio",
+              "ingredienti": [
+                {
+                  "food_id": "171284",
+                  "nome": "Yogurt bianco",
+                  "stato": "crudo",
+                  "grammi": 152.375,
+                  "gruppo": "yogurt",
+                  "categorie": [
+                    "latticini",
+                    "lattosio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 61,
+                    "proteine_g": 3.47,
+                    "saturi_g": 2.096,
+                    "sale_g": 0.115,
+                    "fibra_g": 0
+                  }
+                },
+                {
+                  "food_id": "banana_it",
+                  "nome": "Banana",
+                  "stato": "crudo",
+                  "grammi": 97.52,
+                  "gruppo": "frutta_fresca",
+                  "categorie": [],
+                  "nutrienti_100g": {
+                    "kcal": 89,
+                    "proteine_g": 1.09,
+                    "saturi_g": 0.11,
+                    "sale_g": 0.001,
+                    "fibra_g": 2.6
+                  }
+                },
+                {
+                  "food_id": "mandorle_it",
+                  "nome": "Mandorle",
+                  "stato": "crudo",
+                  "grammi": 18.285,
+                  "gruppo": "frutta_secca",
+                  "categorie": [
+                    "frutta_guscio"
+                  ],
+                  "nutrienti_100g": {
+                    "kcal": 579,
+                    "proteine_g": 21.15,
+                    "saturi_g": 3.8,
+                    "sale_g": 0.001,
+                    "fibra_g": 12.5
+                  }
+                }
+              ],
+              "totali": {
+                "kcal": 285.6117,
+                "proteine_g": 10.217658,
+                "saturi_g": 3.995882,
+                "sale_g": 0.17638930000000003,
+                "fibra_g": 4.821145
+              },
+              "fattore_scala": {
+                "numeratore": 1219,
+                "denominatore": 1000
+              }
+            }
+          ]
+        }
+      ],
+      "totali": {
+        "kcal": 3072.24813,
+        "proteine_g": 103.3943095,
+        "saturi_g": 14.52292566,
+        "sale_g": 3.4162065999999998,
+        "fibra_g": 52.240835000000004
+      }
+    }
+  ],
+  "diagnostica": {
+    "risolutore": "OR-Tools CP-SAT 9.15.6755",
+    "settimana": [
+      {
+        "status": "FEASIBLE",
+        "deterministic_time": 0.104521786851003,
+        "modello": "settimanale_unico",
+        "variabili": 10956,
+        "suggerimento_completo": true
+      }
+    ],
+    "olio": [
+      {
+        "giorno": 1,
+        "pasto": "pranzo",
+        "dish_id": "0ef5df81-a692-4f0c-b2b2-b4976236c57f",
+        "food_id": "171413",
+        "fattore_numeratore": 1073,
+        "fattore_denominatore": 1000,
+        "proporzionale_g": 12.876,
+        "reale_g": 0,
+        "riduzione_g": 12.876
+      },
+      {
+        "giorno": 1,
+        "pasto": "pranzo",
+        "dish_id": "a3900001-0000-0000-0000-000000000013",
+        "food_id": "171413",
+        "fattore_numeratore": 1873,
+        "fattore_denominatore": 1000,
+        "proporzionale_g": 18.73,
+        "reale_g": 0.772,
+        "riduzione_g": 17.958
+      },
+      {
+        "giorno": 1,
+        "pasto": "cena",
+        "dish_id": "a1900001-0000-0000-0000-000000000004",
+        "food_id": "171413",
+        "fattore_numeratore": 651,
+        "fattore_denominatore": 500,
+        "proporzionale_g": 19.53,
+        "reale_g": 15,
+        "riduzione_g": 4.53
+      },
+      {
+        "giorno": 2,
+        "pasto": "pranzo",
+        "dish_id": "c0013da8-5988-4dbf-9b3b-e6be89ffe149",
+        "food_id": "171413",
+        "fattore_numeratore": 1173,
+        "fattore_denominatore": 1000,
+        "proporzionale_g": 11.73,
+        "reale_g": 0.38,
+        "riduzione_g": 11.35
+      },
+      {
+        "giorno": 2,
+        "pasto": "pranzo",
+        "dish_id": "f3000001-0000-0000-0000-000000000001",
+        "food_id": "171413",
+        "fattore_numeratore": 731,
+        "fattore_denominatore": 500,
+        "proporzionale_g": 14.62,
+        "reale_g": 14.62,
+        "riduzione_g": 0
+      },
+      {
+        "giorno": 2,
+        "pasto": "cena",
+        "dish_id": "a1900001-0000-0000-0000-000000000004",
+        "food_id": "171413",
+        "fattore_numeratore": 671,
+        "fattore_denominatore": 500,
+        "proporzionale_g": 20.13,
+        "reale_g": 0.839,
+        "riduzione_g": 19.291
+      },
+      {
+        "giorno": 3,
+        "pasto": "pranzo",
+        "dish_id": "c1000001-0000-0000-0000-000000000012",
+        "food_id": "171413",
+        "fattore_numeratore": 6,
+        "fattore_denominatore": 5,
+        "proporzionale_g": 18,
+        "reale_g": 0,
+        "riduzione_g": 18
+      },
+      {
+        "giorno": 3,
+        "pasto": "pranzo",
+        "dish_id": "f3000001-0000-0000-0000-000000000007",
+        "food_id": "171413",
+        "fattore_numeratore": 2,
+        "fattore_denominatore": 1,
+        "proporzionale_g": 20,
+        "reale_g": 4.469,
+        "riduzione_g": 15.531
+      },
+      {
+        "giorno": 3,
+        "pasto": "cena",
+        "dish_id": "c0000002-0000-0000-0000-000000000002",
+        "food_id": "171413",
+        "fattore_numeratore": 3,
+        "fattore_denominatore": 2,
+        "proporzionale_g": 15,
+        "reale_g": 0,
+        "riduzione_g": 15
+      },
+      {
+        "giorno": 3,
+        "pasto": "cena",
+        "dish_id": "c1000001-0000-0000-0000-000000000005",
+        "food_id": "171413",
+        "fattore_numeratore": 11,
+        "fattore_denominatore": 8,
+        "proporzionale_g": 20.625,
+        "reale_g": 15,
+        "riduzione_g": 5.625
+      },
+      {
+        "giorno": 4,
+        "pasto": "pranzo",
+        "dish_id": "a1900001-0000-0000-0000-000000000004",
+        "food_id": "171413",
+        "fattore_numeratore": 11,
+        "fattore_denominatore": 8,
+        "proporzionale_g": 20.625,
+        "reale_g": 3.737,
+        "riduzione_g": 16.888
+      },
+      {
+        "giorno": 4,
+        "pasto": "cena",
+        "dish_id": "066def34-6d5d-473c-a4a7-b5c65c6b1d4f",
+        "food_id": "171413",
+        "fattore_numeratore": 9,
+        "fattore_denominatore": 8,
+        "proporzionale_g": 13.5,
+        "reale_g": 0,
+        "riduzione_g": 13.5
+      },
+      {
+        "giorno": 4,
+        "pasto": "cena",
+        "dish_id": "a3900001-0000-0000-0000-000000000013",
+        "food_id": "171413",
+        "fattore_numeratore": 2,
+        "fattore_denominatore": 1,
+        "proporzionale_g": 20,
+        "reale_g": 15,
+        "riduzione_g": 5
+      },
+      {
+        "giorno": 5,
+        "pasto": "pranzo",
+        "dish_id": "ad2810df-f481-42e1-96d6-511df9c18416",
+        "food_id": "171413",
+        "fattore_numeratore": 199,
+        "fattore_denominatore": 250,
+        "proporzionale_g": 7.96,
+        "reale_g": 0.873,
+        "riduzione_g": 7.087
+      },
+      {
+        "giorno": 5,
+        "pasto": "cena",
+        "dish_id": "a1900001-0000-0000-0000-000000000004",
+        "food_id": "171413",
+        "fattore_numeratore": 1363,
+        "fattore_denominatore": 1000,
+        "proporzionale_g": 20.445,
+        "reale_g": 15,
+        "riduzione_g": 5.445
+      },
+      {
+        "giorno": 5,
+        "pasto": "cena",
+        "dish_id": "f3000001-0000-0000-0000-000000000007",
+        "food_id": "171413",
+        "fattore_numeratore": 99,
+        "fattore_denominatore": 50,
+        "proporzionale_g": 19.8,
+        "reale_g": 0,
+        "riduzione_g": 19.8
+      },
+      {
+        "giorno": 6,
+        "pasto": "pranzo",
+        "dish_id": "a1900001-0000-0000-0000-000000000004",
+        "food_id": "171413",
+        "fattore_numeratore": 53,
+        "fattore_denominatore": 40,
+        "proporzionale_g": 19.875,
+        "reale_g": 15,
+        "riduzione_g": 4.875
+      },
+      {
+        "giorno": 6,
+        "pasto": "pranzo",
+        "dish_id": "c3000001-0000-0000-0000-000000000015",
+        "food_id": "171413",
+        "fattore_numeratore": 1913,
+        "fattore_denominatore": 1000,
+        "proporzionale_g": 19.13,
+        "reale_g": 0,
+        "riduzione_g": 19.13
+      },
+      {
+        "giorno": 6,
+        "pasto": "cena",
+        "dish_id": "d3c6cf5e-69e5-4683-abd3-85d86d8f830a",
+        "food_id": "171413",
+        "fattore_numeratore": 1913,
+        "fattore_denominatore": 1000,
+        "proporzionale_g": 26.782,
+        "reale_g": 0.812,
+        "riduzione_g": 25.97
+      },
+      {
+        "giorno": 7,
+        "pasto": "pranzo",
+        "dish_id": "5a7b2d90-c4b0-4c1e-85e1-8676c9412e37",
+        "food_id": "171413",
+        "fattore_numeratore": 1111,
+        "fattore_denominatore": 1000,
+        "proporzionale_g": 13.332,
+        "reale_g": 13.332,
+        "riduzione_g": 0
+      },
+      {
+        "giorno": 7,
+        "pasto": "cena",
+        "dish_id": "a1900001-0000-0000-0000-000000000004",
+        "food_id": "171413",
+        "fattore_numeratore": 11,
+        "fattore_denominatore": 8,
+        "proporzionale_g": 20.625,
+        "reale_g": 15,
+        "riduzione_g": 5.625
+      }
+    ]
+  }
+}

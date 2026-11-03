@@ -1,0 +1,74 @@
+{
+  "stato": "COMPLETATO_DOPO_AUTORIZZAZIONE_SUGGERIMENTO",
+  "branch": "generatore-python",
+  "commit_base": "f541104004c52f9bb77ae8b84c7516a1547d0f48",
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "prove_settimanali_P01_101": [
+    {
+      "configurazione": "iniziale, budget deterministico 0.5",
+      "status": "UNKNOWN",
+      "tempo_generazione_ms": 1115.8707079011947,
+      "deterministic_time": 0.5082496120063669,
+      "variabili": 15731
+    },
+    {
+      "configurazione": "budget deterministico 3, presolve predefinito",
+      "status": "UNKNOWN",
+      "tempo_generazione_ms": 2920.4299999400973,
+      "deterministic_time": 3.017745446076273
+    },
+    {
+      "configurazione": "sonda linearization_level=0 e symmetry_level=0",
+      "status": "UNKNOWN",
+      "secondi_totali": 2.952826166059822,
+      "secondi_solver": 2.37849,
+      "deterministic_time": 3.0178,
+      "branches": 0
+    },
+    {
+      "configurazione": "collegamenti lineari, probing=0, symmetry=0 (codice corrente)",
+      "status": "UNKNOWN",
+      "tempo_generazione_ms": 2362.8923748619854,
+      "deterministic_time": 3.014300291837613
+    },
+    {
+      "configurazione": "sonda senza presolve, linearization_level=0, symmetry_level=0, budget deterministico 3",
+      "status": "UNKNOWN",
+      "secondi_totali": 20.015124832978472,
+      "secondi_solver": 19.4426,
+      "deterministic_time": 3.00001,
+      "conflicts": 7504,
+      "branches": 43608,
+      "propagations": 750118,
+      "integer_propagations": 6383991
+    }
+  ],
+  "test_punto0_prima_del_modello_settimanale": {
+    "pytest_passati": 8,
+    "pytest_secondi": 24.58,
+    "node_passati": 1,
+    "node_secondi": 5.10991975
+  },
+  "esecuzione_108": "banco/risultati/2026-11-03-1428",
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "commit_effettuati": "Codice prima esecuzione: 1535b31; risultati nel commit successivo",
+  "test_base_durante_sviluppo": {
+    "comando": ".venv/bin/python -B -m pytest -p no:cacheprovider tests/test_core.py tests/test_esiti.py -q",
+    "passati": 5,
+    "secondi": 0.53
+  },
+  "codice_finale": "1535b3131996083099f22f9b26324742335bcb55",
+  "test_finali": {
+    "pytest_passati": 11,
+    "pytest_secondi": 12.91,
+    "node_adattatore_passati": 1,
+    "node_metadati108_passati": 1
+  },
+  "tempo_massimo_finale_secondi": 1.4178320418577641,
+  "autorizzazione_successiva": "Continuare sul modello unico entro 10 s anche con suggerimento iniziale deterministico, senza fissare variabili o ridurre candidati."
+}
