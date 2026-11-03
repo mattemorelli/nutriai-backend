@@ -325,9 +325,21 @@
         "formaggi": "Ancora proteica F1 della ricetta base in formaggio_leggero o formaggio_grasso; latte e yogurt esclusi. Non cambia il metadato gruppo_proteico del formato.",
         "uova": "Un pasto corrisponde a due uova: scelta di progetto.",
         "legumi_max": "null significa nessun massimo; gruppi esclusi dalla dieta sempre a zero.",
-        "non_gradito": "Categoria che copre il gruppo intero: minimo zero, massimo invariato; singolo food_id non basta. P30 pesce e P31 legumi inclusi esplicitamente nella decisione.",
+        "non_gradito": "Sostituita dalla regola minimi_azzerati del blocco 4: qualunque scelta sulla categoria omonima azzera soltanto il minimo; crostacei/molluschi da soli non azzerano pesce.",
         "sostituzione": "Consigliata legumi += consigliate di carne_rossa/carne_bianca/pesce esclusi dalla dieta; consigliata dei gruppi esclusi zero.",
         "consigliate": "Solo registrate, non boccianti. Colonna 1500 sotto 1750 kcal; 2000 da 1750 a 2250 comprese; 2500 sopra 2250."
+      },
+      "minimi_azzerati": {
+        "fonte": "decisione di progetto, 3 novembre 2026",
+        "categorie": [
+          "carne_rossa",
+          "carne_bianca",
+          "pesce",
+          "uova",
+          "legumi",
+          "formaggi"
+        ],
+        "regola": "Minimo zero per qualunque scelta sulla categoria omonima, di qualunque severità; alimento singolo escluso. Massimi invariati; gruppi esclusi dalla dieta a zero. Allergie/intolleranze trasferiscono la consigliata ai legumi."
       }
     },
     "spuntini": {

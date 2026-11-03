@@ -212,10 +212,15 @@ function assettoQuote(profilo){
   const categorie={...Object.fromEntries(GRUPPO_DA_CATEGORIA),formaggi:['latticini']};
   const esenti=Object.keys(limiti).filter(gr=>categorie[gr].every(c=>dieta.has(c)));
   for(const gr of esenti){if(['carne_rossa','carne_bianca','pesce'].includes(gr))consigliate.legumi+=consigliate[gr];consigliate[gr]=0;limiti[gr]={min:0,max:0};}
-  const nonGraditi=new Set((profilo.vincoli||[]).filter(v=>v.tipo==='non_gradito'&&v.severita==='preferibile'&&v.categoria&&!v.alimento).flatMap(v=>[v.categoria,...(CONTENUTE_IN[v.categoria]||[])]));
-  const azzerati=Object.keys(limiti).filter(gr=>!esenti.includes(gr)&&(nonGraditi.has(gr)||categorie[gr].every(c=>nonGraditi.has(c))));
-  for(const gr of azzerati)limiti[gr].min=0;
-  return{limiti,consigliate,esenti,non_graditi:azzerati};
+  const scelte=(profilo.vincoli||[]).filter(v=>v.categoria&&!v.alimento);
+  // Solo la categoria omonima: crostacei/molluschi non azzerano pesce.
+  const azzerati=Object.keys(limiti).filter(gr=>!esenti.includes(gr)&&scelte.some(v=>v.categoria===gr));
+  for(const gr of azzerati){
+    limiti[gr].min=0;
+    if(gr!=='legumi'&&scelte.some(v=>v.categoria===gr&&['allergia','intolleranza'].includes(v.tipo))){consigliate.legumi+=consigliate[gr];consigliate[gr]=0;}
+  }
+  const nonGraditi=azzerati.filter(gr=>scelte.some(v=>v.categoria===gr&&v.tipo==='non_gradito'&&v.severita==='preferibile'));
+  return{limiti,consigliate,esenti,non_graditi:nonGraditi};
 }
 module.exports.gruppoQuota=gruppoQuota;
 module.exports.assettoQuote=assettoQuote;
