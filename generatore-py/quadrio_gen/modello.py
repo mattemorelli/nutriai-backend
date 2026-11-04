@@ -297,7 +297,7 @@ class Settimana:
                 solver.parameters.max_deterministic_time=2
 
         status=solver.solve(self.m)
-        info={'metodo_suggerimento':metodo,'proiezione':proiezione,'certificato_energia':self.certificato_energia,'status':solver.status_name(status),'deterministic_time':solver.deterministic_time,'modello':'settimanale_unico','variabili':len(self.m.proto.variables),'suggerimento_completo':suggerimento is not None and not parziale,'suggerimento_ammissibile':getattr(self,'suggerimento_ammissibile',False),'suggerimento_debug':dict(self.suggerimento_debug)}
+        info={'metodo_suggerimento':metodo,'proiezione':proiezione,'certificato_energia':self.certificato_energia,'status':solver.status_name(status),'deterministic_time':round(solver.deterministic_time,R.DECIMALI_TEMPI_DIAGNOSTICI),'modello':'settimanale_unico','variabili':len(self.m.proto.variables),'suggerimento_completo':suggerimento is not None and not parziale,'suggerimento_ammissibile':getattr(self,'suggerimento_ammissibile',False),'suggerimento_debug':dict(self.suggerimento_debug)}
         if status==cp_model.MODEL_INVALID:raise ValueError('CP-SAT MODEL_INVALID: '+solver.solution_info())
         if status==cp_model.INFEASIBLE:
             from .conflitti import spiega

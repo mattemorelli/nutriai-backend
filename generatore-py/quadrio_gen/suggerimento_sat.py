@@ -23,7 +23,7 @@ def prepara(w,maggiorazione):
     s.parameters.max_deterministic_time=4;s.parameters.cp_model_probing_level=0;s.parameters.symmetry_level=2
     s.parameters.linearization_level=2;s.parameters.max_presolve_iterations=2;s.parameters.search_branching=cp_model.LP_SEARCH if cap<target else cp_model.AUTOMATIC_SEARCH;s.parameters.stop_after_first_solution=True
     status=s.solve(m)
-    info={'status':s.status_name(status),'tempo_deterministico':s.deterministic_time,'variabili':len(m.proto.variables),'target_settimanale_millikcal':target,'maggiorazione_millikcal':maggiorazione}
+    info={'status':s.status_name(status),'tempo_deterministico':round(s.deterministic_time,R.DECIMALI_TEMPI_DIAGNOSTICI),'variabili':len(m.proto.variables),'target_settimanale_millikcal':target,'maggiorazione_millikcal':maggiorazione}
     if status==cp_model.MODEL_INVALID:raise ValueError('Proiezione non valida: '+s.solution_info())
     if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return None,info
     return {v.scelta.index:int(s.boolean_value(idx[v.scelta.index])) for v in w.voci},info

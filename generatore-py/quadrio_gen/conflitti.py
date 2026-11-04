@@ -53,7 +53,7 @@ def riduci(w):
     originale=list(nucleo);w.nucleo_iniziale=set(nucleo);prove=[];sconosciuti=[]
     for g in sorted(nucleo,key=lambda g:not g.startswith('quota_')):
         s,st=controlla(w,set(nucleo)-{g})
-        prove.append({'tolto':g,'gruppi_attivi':[x for x in nucleo if x!=g],'stato':s.status_name(st),'tempo_deterministico':s.deterministic_time+getattr(s,'tempo_deterministico_precedente',0)+getattr(s,'tempo_deterministico_rilassamento',0),'metodo':getattr(s,'metodo_verifica','modello_completo')})
+        prove.append({'tolto':g,'gruppi_attivi':[x for x in nucleo if x!=g],'stato':s.status_name(st),'tempo_deterministico':round(s.deterministic_time+getattr(s,'tempo_deterministico_precedente',0)+getattr(s,'tempo_deterministico_rilassamento',0),R.DECIMALI_TEMPI_DIAGNOSTICI),'metodo':getattr(s,'metodo_verifica','modello_completo')})
         if st==cp_model.INFEASIBLE:nucleo.remove(g)
         elif st not in (cp_model.FEASIBLE,cp_model.OPTIMAL):sconosciuti.append(g)
     spiegazione=[frase(w,g) for g in nucleo]

@@ -142,3 +142,7 @@ FRASI_CONFLITTO.update({'varieta_settimanale':'Ogni piatto può essere preparato
 DIAGNOSI_BUDGET_PROIEZIONE=4.0  # sola ricerca di controprove; limite complessivo resta 30 s.
 
 DIAGNOSI_BUDGET_PROIEZIONE_AUTO=2.0  # primo tentativo, identico per ogni controprova.
+
+# Solo presentazione delle durate diagnostiche: evita differenze di un ULP
+# fra processi. Non cambia budget del solver, tempo_ms, grammi o nutrienti.
+DECIMALI_TEMPI_DIAGNOSTICI=9

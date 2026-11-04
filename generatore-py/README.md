@@ -2,7 +2,7 @@
 
 Il servizio richiede Python 3.14: OR-Tools 9.15.6755 dispone della wheel macOS arm64 cp314 usata dal .venv; il Python 3.15 del Mac resta al suo posto. Versioni fissate in requirements.txt. Brief in brief/blocco-3.md e brief/blocco-3-quote.md; decisioni precedenti in brief/blocco-2.md e decisioni-blocco-2.md.
 
-Un unico CP-SAT per tutti i sette giorni contiene i vincoli del blocco 2 e aggiunge ripetizioni, quote CREA 2018, amido unico, olio minimo e limite giornaliero per ingrediente. Regole e fonti sono copie offline in quadrio_gen/regole.py. Le quote dei legumi non hanno massimo; i formaggi sono distinti da latte e yogurt tramite l'ancora proteica della ricetta base. Il minimo di un intero gruppo non gradito preferibile è zero. Tutti i candidati compatibili con le regole restano nel modello.
+Un solo modello CP-SAT integrale per tutti i sette giorni contiene i vincoli del blocco 2 e aggiunge ripetizioni, quote CREA 2018, amido unico, olio minimo e limite giornaliero per ingrediente. Regole e fonti sono copie offline in quadrio_gen/regole.py. Le quote dei legumi non hanno massimo; i formaggi sono distinti da latte e yogurt tramite l'ancora proteica della ricetta base. Il minimo di un intero gruppo non gradito preferibile è zero. Tutti i candidati compatibili con le regole restano nel modello.
 
 La funzione obiettivo aggiunge, nell'ordine: evitare non graditi, distanza dall'obiettivo proteico, distanza dalla fibra, distanza dalle frequenze consigliate, modelli e alternanza, health_score, calorie e piccolo peso casuale. Pesi dichiarati in regole.py. La preferenza dichiarata per un gruppo intero penalizza anche crostacei/molluschi nel gruppo pesce e ogni portata classificata nel gruppo; tutti restano candidati del modello. Proteine e fibra usano lo scostamento assoluto; la fibra segue max(25 g, energia reale × 0,014). Sono preferenze, non nuovi vincoli.
 
@@ -18,7 +18,7 @@ Test da generatore-py: .venv/bin/python -B -m pytest -p no:cacheprovider. Dal ba
 
 Esecuzione: npm run banco -- --adattatore python --semi 101,202,303 --catalogo banco/catalogo/2026-11-03-2F.json.
 
-Il tempo_ms include lettura/hash, costruzione, suggerimento, unica risoluzione, formato e ricontrolli; esclude import delle librerie, avvio del processo e valutazione Node. Il resoconto finale documenta H1–H6, tempi, preferenze e controllo manuale.
+Il tempo_ms include lettura/hash, costruzione, suggerimento, tutte le risoluzioni necessarie della stessa settimana, formato e ricontrolli; esclude import delle librerie, avvio del processo e valutazione Node. Il resoconto finale documenta H1–H6, tempi, preferenze e controllo manuale.
 
 ## Blocco 4
 
@@ -46,3 +46,5 @@ Nelle controprove si possono propagare gli zeri già imposti dai gruppi attivi: 
 Ogni controprova ha budget deterministico 1 per il modello integrale e, quando necessario, 2 per la ricerca automatica della proiezione più 4 per quella lineare. L'ordine dei due tentativi dipende dal tipo di gruppo rilassato; i budget sono gli stessi. Le quote si controllano prima per ridurre il nucleo. Il limite di tempo complessivo della risposta impossibile resta 30 secondi; i piani restano entro 10 secondi.
 
 ModelloCP registra soltanto gli indici dei vincoli booleani per leggerli più velocemente; un test confronta il proto con la classe OR-Tools originale, identico vincolo per vincolo. I vettori nativi vengono letti per indice per evitare il costo dell'eccezione di fine sequenza. I risultati e le prove definitive di J1–J5 sono nel resoconto del blocco 3b.
+
+Le sole durate deterministiche nella diagnostica sono esposte con nove decimali: OR-Tools può variare di un ULP fra processi distinti. I budget usano i valori nativi; tempo_ms rimane quello misurato. Grammi e nutrienti conservano il ricontrollo con frazioni esatte. Un test ripete anche il conflitto P07 in due processi e confronta tutti i campi, escluso soltanto tempo_ms.

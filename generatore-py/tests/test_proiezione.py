@@ -44,3 +44,15 @@ def test_impossibili_calorici_minimi_con_testimoni_integrali(catalogo,monkeypatc
             from quadrio_gen import regole as R
             assert b*R.SCALA_NUTRIENTI>=energia*1000
     del w,d;gc.collect()
+
+
+def test_riproducibilita_conflitto_fra_processi_distinti():
+    from test_generazione import avvia,richiesta
+    p=PROFILI['P07'];req=richiesta();req.update(profilo=p,kcal=p['kcal'],protein_g_min=152)
+    a,b=avvia(req),avvia(req)
+    for out in (a,b):
+        assert out['esito']=='impossibile' and out['ricerca_esaurita'] is True
+        assert out['motivo']['minimo_dimostrato'] is True
+        assert out['tempo_ms']<=30000
+        del out['tempo_ms']
+    assert a==b
