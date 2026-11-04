@@ -143,6 +143,6 @@ DIAGNOSI_BUDGET_PROIEZIONE=4.0  # sola ricerca di controprove; limite complessiv
 
 DIAGNOSI_BUDGET_PROIEZIONE_AUTO=2.0  # primo tentativo, identico per ogni controprova.
 
-# Solo presentazione delle durate diagnostiche: evita differenze di un ULP
-# fra processi. Non cambia budget del solver, tempo_ms, grammi o nutrienti.
-DECIMALI_TEMPI_DIAGNOSTICI=9
+# Solo presentazione al millesimo delle durate diagnostiche: OR-Tools può
+# variare i contatori di circa 1e-7 fra processi. Non cambia budget del solver, tempo_ms, grammi o nutrienti.
+DECIMALI_TEMPI_DIAGNOSTICI=3

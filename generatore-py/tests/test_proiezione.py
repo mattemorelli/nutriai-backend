@@ -46,13 +46,18 @@ def test_impossibili_calorici_minimi_con_testimoni_integrali(catalogo,monkeypatc
     del w,d;gc.collect()
 
 
-def test_riproducibilita_conflitto_fra_processi_distinti():
+@pytest.mark.parametrize('id,seme,target,esito',[('P07',101,152,'impossibile'),('P25',303,103,'piano')])
+def test_riproducibilita_fra_processi_distinti(id,seme,target,esito):
     from test_generazione import avvia,richiesta
-    p=PROFILI['P07'];req=richiesta();req.update(profilo=p,kcal=p['kcal'],protein_g_min=152)
+    p=PROFILI[id];req=richiesta(seme);req.update(profilo=p,kcal=p['kcal'],protein_g_min=target)
     a,b=avvia(req),avvia(req)
     for out in (a,b):
-        assert out['esito']=='impossibile' and out['ricerca_esaurita'] is True
-        assert out['motivo']['minimo_dimostrato'] is True
-        assert out['tempo_ms']<=30000
+        assert out['esito']==esito
+        if esito=='impossibile':
+            assert out['ricerca_esaurita'] is True
+            assert out['motivo']['minimo_dimostrato'] is True
+            assert out['tempo_ms']<=30000
+        else:
+            assert len(out['giorni'])==7 and out['tempo_ms']<=10000
         del out['tempo_ms']
     assert a==b
