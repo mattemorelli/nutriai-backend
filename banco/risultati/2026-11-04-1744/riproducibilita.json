@@ -1,0 +1,78 @@
+{
+  "codice_commit": "7c3fe058bd5a93a2f95518763c18097a2f221ab1",
+  "fotografia": {
+    "file": "banco/catalogo/2026-11-03-2F.json",
+    "sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+    "conteggi": {
+      "foods": 580,
+      "dishes": 2181,
+      "categorie": 17,
+      "alias_categoria": 95,
+      "dish_ingredients": 8906,
+      "tag_nutrizionali": 88,
+      "categorie_alimenti": 440,
+      "quadrio_internal.catalogo_versione": 1
+    }
+  },
+  "prove": [
+    {
+      "profilo": "P01",
+      "seme": 101,
+      "esito": "piano",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 2481.4475828316063,
+      "sha256_senza_tempo": "88459b7c990b6cecbbf987099e3b2910caa41d3d0a0de551c73da6f04582f02f"
+    },
+    {
+      "profilo": "P20",
+      "seme": 101,
+      "esito": "piano",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 2388.8593749143183,
+      "sha256_senza_tempo": "583cb72b837c71042275d9a07163c37153b7249cc9db9ec515c37d2cb0c851e0"
+    },
+    {
+      "profilo": "P25",
+      "seme": 303,
+      "esito": "piano",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 3288.0746661685407,
+      "sha256_senza_tempo": "fbf7f2108daddecbff8c1eabb9c9be74e378113c91d2de10e5fe7c59a90f7930"
+    },
+    {
+      "profilo": "P07",
+      "seme": 303,
+      "esito": "impossibile",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 26888.268833979964,
+      "sha256_senza_tempo": "9ef1aea905ed4a49d8ace72709e3f162ac3ec9622a1b6d34e14deeac9dbee8db"
+    },
+    {
+      "profilo": "P34",
+      "seme": 101,
+      "esito": "impossibile",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 26863.609791966155,
+      "sha256_senza_tempo": "fa4b3c51bc43d7b28b1824b5bc23b5829f483a6d488dae1ff7d9d8ea87230e74"
+    },
+    {
+      "profilo": "P17",
+      "seme": 101,
+      "esito": "piano",
+      "json_identico_tranne_tempo_ms": true,
+      "tempo_ms": 2281.726208049804,
+      "sha256_senza_tempo": "be9171a802a2a4d6e485520961c93dba449e2d106e3a6679e79a3ecad255e540"
+    },
+    {
+      "profilo": "P31_temporaneo_assoluto",
+      "seme": 101,
+      "esito": "impossibile",
+      "json_identico_tranne_tempo_ms": true,
+      "tempi_ms": [
+        22733.6342909839,
+        22658.654167084023
+      ],
+      "sha256_senza_tempo": "9267b5e7e3b1ef73d14f8bd2108f933c0297928d952c6a0846df0918f8526c6c"
+    }
+  ]
+}

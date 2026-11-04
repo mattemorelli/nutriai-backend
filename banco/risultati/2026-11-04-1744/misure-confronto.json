@@ -1,0 +1,813 @@
+{
+  "archivio_vecchio": "banco/risultati/2026-11-03-2311-rivalutazione3b-varieta/vecchio-rivalutato.json",
+  "archivio_python": "banco/risultati/2026-11-04-1744/risultati.json",
+  "codice_commit": "7c3fe058bd5a93a2f95518763c18097a2f221ab1",
+  "riepilogo_vecchio": {
+    "eseguiti": 36,
+    "non_eseguiti": 0,
+    "passano": 0,
+    "impossibili_dichiarati": 0,
+    "falliscono": 36,
+    "parziali": 0
+  },
+  "riepilogo_python": {
+    "eseguiti": 36,
+    "non_eseguiti": 0,
+    "passano": 34,
+    "impossibili_dichiarati": 2,
+    "falliscono": 0,
+    "parziali": 0
+  },
+  "conteggi_vecchio": {
+    "scelte_utente": 0,
+    "calorie": 0,
+    "proteine_minime": 0,
+    "porzioni": 36,
+    "olio": 36,
+    "pane": 33,
+    "sale": 0,
+    "saturi": 0,
+    "tempo": 30,
+    "ripetizioni": 6,
+    "solo_italia": 0,
+    "quote": 32,
+    "spuntini": 20,
+    "modelli": 35,
+    "amido_unico": 19,
+    "olio_minimo": 0,
+    "ingrediente_giornaliero": 17,
+    "varieta_settimanale": 36,
+    "varieta_giornaliera": 0
+  },
+  "conteggi_python": {
+    "scelte_utente": 0,
+    "calorie": 0,
+    "proteine_minime": 0,
+    "porzioni": 0,
+    "olio": 0,
+    "pane": 0,
+    "sale": 0,
+    "saturi": 0,
+    "tempo": 0,
+    "ripetizioni": 0,
+    "solo_italia": 0,
+    "quote": 0,
+    "spuntini": 0,
+    "modelli": 0,
+    "amido_unico": 0,
+    "olio_minimo": 0,
+    "ingrediente_giornaliero": 0,
+    "varieta_settimanale": 0,
+    "varieta_giornaliera": 0
+  },
+  "conteggi_python4": {
+    "scelte_utente": 0,
+    "calorie": 29,
+    "proteine_minime": 0,
+    "porzioni": 0,
+    "olio": 0,
+    "pane": 0,
+    "sale": 0,
+    "saturi": 0,
+    "tempo": 0,
+    "ripetizioni": 0,
+    "solo_italia": 0,
+    "quote": 0,
+    "spuntini": 0,
+    "modelli": 0,
+    "amido_unico": 0,
+    "olio_minimo": 0,
+    "ingrediente_giornaliero": 0,
+    "varieta_settimanale": 35,
+    "varieta_giornaliera": 32
+  },
+  "tempi_vecchio_s": {
+    "minimo": 0.215024875,
+    "mediana": 0.8283253749999999,
+    "massimo": 6.192708792
+  },
+  "tempi_python_s": {
+    "minimo": 1.3298031659796834,
+    "mediana": 2.3742080410011113,
+    "massimo": 27.15807241690345
+  },
+  "impossibili": {
+    "vecchio": [],
+    "python": [
+      {
+        "profilo": "P07",
+        "seme": 101,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "solo_italia",
+            "porzioni",
+            "olio",
+            "calorie",
+            "tempo",
+            "ripetizioni",
+            "spuntini",
+            "modelli",
+            "amido_unico",
+            "varieta_settimanale"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "I piatti devono appartenere al mercato e alla cucina italiana ammessa.",
+            "Le porzioni devono rispettare i tetti degli ingredienti e il peso fra metà e due volte la ricetta.",
+            "L’olio non può superare 15 grammi a pasto e 37 grammi al giorno.",
+            "Il piano deve coprire 3500.0 kcal: entro il 10% ogni giorno e il 3% di media.",
+            "Il pranzo feriale ha al massimo 40 minuti; la cena ha 40 minuti, con l’estensione prevista nel weekend.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Sono ammessi al massimo due spuntini al giorno.",
+            "Pranzi e cene devono avere una delle composizioni ammesse; il pasto completo compare al massimo due volte.",
+            "A pranzo e cena è ammessa una sola portata amidacea; il contorno amidaceo della cena usa pane o patate.",
+            "Ogni piatto può essere preparato al massimo due volte nella settimana, salvo i pani semplici dichiarati; gli avanzi non contano come preparazione."
+          ]
+        }
+      },
+      {
+        "profilo": "P07",
+        "seme": 202,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "solo_italia",
+            "porzioni",
+            "olio",
+            "calorie",
+            "tempo",
+            "ripetizioni",
+            "spuntini",
+            "modelli",
+            "amido_unico",
+            "varieta_settimanale"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "I piatti devono appartenere al mercato e alla cucina italiana ammessa.",
+            "Le porzioni devono rispettare i tetti degli ingredienti e il peso fra metà e due volte la ricetta.",
+            "L’olio non può superare 15 grammi a pasto e 37 grammi al giorno.",
+            "Il piano deve coprire 3500.0 kcal: entro il 10% ogni giorno e il 3% di media.",
+            "Il pranzo feriale ha al massimo 40 minuti; la cena ha 40 minuti, con l’estensione prevista nel weekend.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Sono ammessi al massimo due spuntini al giorno.",
+            "Pranzi e cene devono avere una delle composizioni ammesse; il pasto completo compare al massimo due volte.",
+            "A pranzo e cena è ammessa una sola portata amidacea; il contorno amidaceo della cena usa pane o patate.",
+            "Ogni piatto può essere preparato al massimo due volte nella settimana, salvo i pani semplici dichiarati; gli avanzi non contano come preparazione."
+          ]
+        }
+      },
+      {
+        "profilo": "P07",
+        "seme": 303,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "solo_italia",
+            "porzioni",
+            "olio",
+            "calorie",
+            "tempo",
+            "ripetizioni",
+            "spuntini",
+            "modelli",
+            "amido_unico",
+            "varieta_settimanale"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "I piatti devono appartenere al mercato e alla cucina italiana ammessa.",
+            "Le porzioni devono rispettare i tetti degli ingredienti e il peso fra metà e due volte la ricetta.",
+            "L’olio non può superare 15 grammi a pasto e 37 grammi al giorno.",
+            "Il piano deve coprire 3500.0 kcal: entro il 10% ogni giorno e il 3% di media.",
+            "Il pranzo feriale ha al massimo 40 minuti; la cena ha 40 minuti, con l’estensione prevista nel weekend.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Sono ammessi al massimo due spuntini al giorno.",
+            "Pranzi e cene devono avere una delle composizioni ammesse; il pasto completo compare al massimo due volte.",
+            "A pranzo e cena è ammessa una sola portata amidacea; il contorno amidaceo della cena usa pane o patate.",
+            "Ogni piatto può essere preparato al massimo due volte nella settimana, salvo i pani semplici dichiarati; gli avanzi non contano come preparazione."
+          ]
+        }
+      },
+      {
+        "profilo": "P34",
+        "seme": 101,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "solo_italia",
+            "porzioni",
+            "olio",
+            "calorie",
+            "tempo",
+            "ripetizioni",
+            "spuntini",
+            "modelli",
+            "amido_unico",
+            "varieta_settimanale"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "I piatti devono appartenere al mercato e alla cucina italiana ammessa.",
+            "Le porzioni devono rispettare i tetti degli ingredienti e il peso fra metà e due volte la ricetta.",
+            "L’olio non può superare 15 grammi a pasto e 37 grammi al giorno.",
+            "Il piano deve coprire 3500.0 kcal: entro il 10% ogni giorno e il 3% di media.",
+            "Il pranzo feriale ha al massimo 40 minuti; la cena ha 40 minuti, con l’estensione prevista nel weekend.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Sono ammessi al massimo due spuntini al giorno.",
+            "Pranzi e cene devono avere una delle composizioni ammesse; il pasto completo compare al massimo due volte.",
+            "A pranzo e cena è ammessa una sola portata amidacea; il contorno amidaceo della cena usa pane o patate.",
+            "Ogni piatto può essere preparato al massimo due volte nella settimana, salvo i pani semplici dichiarati; gli avanzi non contano come preparazione."
+          ]
+        }
+      },
+      {
+        "profilo": "P34",
+        "seme": 202,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "solo_italia",
+            "porzioni",
+            "olio",
+            "calorie",
+            "tempo",
+            "ripetizioni",
+            "spuntini",
+            "modelli",
+            "amido_unico",
+            "varieta_settimanale"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "I piatti devono appartenere al mercato e alla cucina italiana ammessa.",
+            "Le porzioni devono rispettare i tetti degli ingredienti e il peso fra metà e due volte la ricetta.",
+            "L’olio non può superare 15 grammi a pasto e 37 grammi al giorno.",
+            "Il piano deve coprire 3500.0 kcal: entro il 10% ogni giorno e il 3% di media.",
+            "Il pranzo feriale ha al massimo 40 minuti; la cena ha 40 minuti, con l’estensione prevista nel weekend.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Sono ammessi al massimo due spuntini al giorno.",
+            "Pranzi e cene devono avere una delle composizioni ammesse; il pasto completo compare al massimo due volte.",
+            "A pranzo e cena è ammessa una sola portata amidacea; il contorno amidaceo della cena usa pane o patate.",
+            "Ogni piatto può essere preparato al massimo due volte nella settimana, salvo i pani semplici dichiarati; gli avanzi non contano come preparazione."
+          ]
+        }
+      },
+      {
+        "profilo": "P34",
+        "seme": 303,
+        "motivo": {
+          "codice": "vincoli_in_conflitto",
+          "gruppi": [
+            "solo_italia",
+            "porzioni",
+            "olio",
+            "calorie",
+            "tempo",
+            "ripetizioni",
+            "spuntini",
+            "modelli",
+            "amido_unico",
+            "varieta_settimanale"
+          ],
+          "minimo_dimostrato": true,
+          "spiegazione": [
+            "I piatti devono appartenere al mercato e alla cucina italiana ammessa.",
+            "Le porzioni devono rispettare i tetti degli ingredienti e il peso fra metà e due volte la ricetta.",
+            "L’olio non può superare 15 grammi a pasto e 37 grammi al giorno.",
+            "Il piano deve coprire 3500.0 kcal: entro il 10% ogni giorno e il 3% di media.",
+            "Il pranzo feriale ha al massimo 40 minuti; la cena ha 40 minuti, con l’estensione prevista nel weekend.",
+            "Le portate principali non si ripetono nella settimana, salvo avanzi; ogni spuntino si ripete al massimo tre volte.",
+            "Sono ammessi al massimo due spuntini al giorno.",
+            "Pranzi e cene devono avere una delle composizioni ammesse; il pasto completo compare al massimo due volte.",
+            "A pranzo e cena è ammessa una sola portata amidacea; il contorno amidaceo della cena usa pane o patate.",
+            "Ogni piatto può essere preparato al massimo due volte nella settimana, salvo i pani semplici dichiarati; gli avanzi non contano come preparazione."
+          ]
+        }
+      }
+    ]
+  },
+  "P18_molluschi_vecchio": [
+    {
+      "seme": 101,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 3,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        },
+        {
+          "giorno": 6,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie in umido"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 202,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "pranzo",
+          "piatti": [
+            "Seppie in umido"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 303,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 1,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie in umido"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 7,
+          "pasto": "cena",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        }
+      ]
+    }
+  ],
+  "P18_molluschi_python": [
+    {
+      "seme": 101,
+      "numero_pasti": 1,
+      "pasti": [
+        {
+          "giorno": 7,
+          "pasto": "pranzo",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 202,
+      "numero_pasti": 1,
+      "pasti": [
+        {
+          "giorno": 3,
+          "pasto": "pranzo",
+          "piatti": [
+            "Risotto ai frutti di mare"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 303,
+      "numero_pasti": 1,
+      "pasti": [
+        {
+          "giorno": 6,
+          "pasto": "pranzo",
+          "piatti": [
+            "Seppie con piselli"
+          ]
+        }
+      ]
+    }
+  ],
+  "P18_molluschi_blocco3": [
+    {
+      "seme": 101,
+      "numero_pasti": 3,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Risotto ai frutti di mare"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 7,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con vongole"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 202,
+      "numero_pasti": 4,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "pranzo",
+          "piatti": [
+            "Cozze al pomodoro"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con vongole"
+          ]
+        },
+        {
+          "giorno": 7,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con seppie"
+          ]
+        }
+      ]
+    },
+    {
+      "seme": 303,
+      "numero_pasti": 4,
+      "pasti": [
+        {
+          "giorno": 2,
+          "pasto": "cena",
+          "piatti": [
+            "Risotto ai frutti di mare"
+          ]
+        },
+        {
+          "giorno": 3,
+          "pasto": "pranzo",
+          "piatti": [
+            "Pasta con polpo e pomodoro"
+          ]
+        },
+        {
+          "giorno": 4,
+          "pasto": "cena",
+          "piatti": [
+            "Pasta con vongole"
+          ]
+        },
+        {
+          "giorno": 5,
+          "pasto": "cena",
+          "piatti": [
+            "Capesante con cavolini di Bruxelles e salvia"
+          ]
+        }
+      ]
+    }
+  ],
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "varieta_calorie": {
+    "vecchio": {
+      "piani": 108,
+      "profili_con_piano": 36,
+      "massimo_presenze_settimanali_per_slot": {
+        "colazione": 7,
+        "spuntino": 3,
+        "secondo": 3,
+        "primo": 1,
+        "contorno": 1
+      },
+      "massimo_preparazioni_non_esenti_per_slot": {
+        "colazione": 7,
+        "spuntino": 3,
+        "secondo": 2,
+        "primo": 1,
+        "contorno": 1
+      },
+      "piatti_diversi_media_settimana": 38.81481481481482,
+      "kcal_percento_per_profilo": {
+        "minimo": 98.4186016089658,
+        "mediana": 99.83728251451936,
+        "massimo": 100.11745897382742
+      },
+      "top10": [
+        {
+          "dish_id": "a5900001-0000-0000-0000-000000000001",
+          "nome": "Fragole e yogurt",
+          "slot": "spuntino",
+          "occorrenze": 122,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c4000001-0000-0000-0000-000000000003",
+          "nome": "Yogurt magro con lamponi",
+          "slot": "colazione",
+          "occorrenze": 90,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c5000001-0000-0000-0000-000000000009",
+          "nome": "Datteri",
+          "slot": "spuntino",
+          "occorrenze": 81,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "a1900001-0000-0000-0000-000000000002",
+          "nome": "Orzo con funghi e piselli",
+          "slot": "primo",
+          "occorrenze": 80,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c4000001-0000-0000-0000-000000000005",
+          "nome": "Avena con mirtilli",
+          "slot": "colazione",
+          "occorrenze": 70,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "b5a00001-0000-0000-0000-000000000010",
+          "nome": "Yogurt con prugne e mandorle",
+          "slot": "spuntino",
+          "occorrenze": 70,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "e1111111-0000-0000-0000-000000000005",
+          "nome": "Pasta con broccoli e peperoncino",
+          "slot": "primo",
+          "occorrenze": 69,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "d3000001-0000-0000-0000-000000000071",
+          "nome": "Pasta integrale con salmone e cavolo",
+          "slot": "primo",
+          "occorrenze": 68,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c1000001-0000-0000-0000-000000000005",
+          "nome": "Riso con lupini e verdure",
+          "slot": "primo",
+          "occorrenze": 62,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c5000001-0000-0000-0000-000000000006",
+          "nome": "Pistacchi",
+          "slot": "spuntino",
+          "occorrenze": 61,
+          "pane_semplice_esente": false
+        }
+      ]
+    },
+    "python4": {
+      "piani": 108,
+      "profili_con_piano": 36,
+      "massimo_presenze_settimanali_per_slot": {
+        "colazione": 7,
+        "primo": 3,
+        "contorno": 10,
+        "spuntino": 3,
+        "secondo": 4
+      },
+      "massimo_preparazioni_non_esenti_per_slot": {
+        "colazione": 7,
+        "primo": 1,
+        "contorno": 10,
+        "spuntino": 3,
+        "secondo": 1
+      },
+      "piatti_diversi_media_settimana": 39.55555555555556,
+      "kcal_percento_per_profilo": {
+        "minimo": 95.00086016369048,
+        "mediana": 96.59708601190476,
+        "massimo": 99.8523575132275
+      },
+      "top10": [
+        {
+          "dish_id": "a3900001-0000-0000-0000-000000000013",
+          "nome": "Broccoli e mandorle",
+          "slot": "contorno",
+          "occorrenze": 407,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "64be79c2-797d-45be-b728-cc9896e46c73",
+          "nome": "Pane carasau",
+          "slot": "contorno",
+          "occorrenze": 361,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+          "nome": "Macedonia con yogurt di soia",
+          "slot": "colazione",
+          "occorrenze": 335,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+          "nome": "Polenta",
+          "slot": "contorno",
+          "occorrenze": 274,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "f5000001-0000-0000-0000-000000000006",
+          "nome": "Banana e noci",
+          "slot": "spuntino",
+          "occorrenze": 233,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c0000003-0000-0000-0000-000000000001",
+          "nome": "Banana e mandorle",
+          "slot": "spuntino",
+          "occorrenze": 192,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "b5a00001-0000-0000-0000-000000000012",
+          "nome": "Frutta secca mista (mandorle e noci)",
+          "slot": "spuntino",
+          "occorrenze": 169,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "f3000001-0000-0000-0000-000000000007",
+          "nome": "Insalata di carote e arance",
+          "slot": "contorno",
+          "occorrenze": 153,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c3000001-0000-0000-0000-000000000003",
+          "nome": "Valeriana con noci",
+          "slot": "contorno",
+          "occorrenze": 138,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "5c26e1c4-ebd3-4777-841a-21c6d4dd66f2",
+          "nome": "Couscous integrale",
+          "slot": "contorno",
+          "occorrenze": 135,
+          "pane_semplice_esente": false
+        }
+      ]
+    },
+    "python3b": {
+      "piani": 102,
+      "profili_con_piano": 34,
+      "massimo_presenze_settimanali_per_slot": {
+        "colazione": 4,
+        "contorno": 6,
+        "secondo": 3,
+        "spuntino": 2,
+        "primo": 3
+      },
+      "massimo_preparazioni_non_esenti_per_slot": {
+        "colazione": 2,
+        "secondo": 1,
+        "contorno": 2,
+        "spuntino": 2,
+        "primo": 1
+      },
+      "piatti_diversi_media_settimana": 43.30392156862745,
+      "kcal_percento_per_profilo": {
+        "minimo": 97.23693857142857,
+        "mediana": 99.52820462362637,
+        "massimo": 100.00397364285715
+      },
+      "top10": [
+        {
+          "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+          "nome": "Polenta",
+          "slot": "contorno",
+          "occorrenze": 186,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c0000003-0000-0000-0000-000000000001",
+          "nome": "Banana e mandorle",
+          "slot": "spuntino",
+          "occorrenze": 175,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+          "nome": "Macedonia con yogurt di soia",
+          "slot": "colazione",
+          "occorrenze": 173,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "b5a00001-0000-0000-0000-000000000012",
+          "nome": "Frutta secca mista (mandorle e noci)",
+          "slot": "spuntino",
+          "occorrenze": 169,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "f3000001-0000-0000-0000-000000000007",
+          "nome": "Insalata di carote e arance",
+          "slot": "contorno",
+          "occorrenze": 169,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "f5000001-0000-0000-0000-000000000006",
+          "nome": "Banana e noci",
+          "slot": "spuntino",
+          "occorrenze": 166,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "64be79c2-797d-45be-b728-cc9896e46c73",
+          "nome": "Pane carasau",
+          "slot": "contorno",
+          "occorrenze": 161,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "5c26e1c4-ebd3-4777-841a-21c6d4dd66f2",
+          "nome": "Couscous integrale",
+          "slot": "contorno",
+          "occorrenze": 159,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "a3900001-0000-0000-0000-000000000013",
+          "nome": "Broccoli e mandorle",
+          "slot": "contorno",
+          "occorrenze": 154,
+          "pane_semplice_esente": false
+        },
+        {
+          "dish_id": "a5900001-0000-0000-0000-000000000006",
+          "nome": "Cachi e noci",
+          "slot": "spuntino",
+          "occorrenze": 153,
+          "pane_semplice_esente": false
+        }
+      ]
+    }
+  },
+  "tempi_piani_s": {
+    "minimo": 1.3298031659796834,
+    "mediana": 2.3037036873865873,
+    "massimo": 4.007604916812852
+  },
+  "tempi_impossibili_s": {
+    "minimo": 26.966438208008185,
+    "mediana": 27.08604241651483,
+    "massimo": 27.15807241690345
+  }
+}

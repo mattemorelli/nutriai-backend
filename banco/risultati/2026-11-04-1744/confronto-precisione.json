@@ -1,0 +1,663 @@
+{
+  "codice_preliminare": "16f88975b5956004704e198def9647016534cebf",
+  "codice_definitivo": "7c3fe058bd5a93a2f95518763c18097a2f221ab1",
+  "generazioni": 108,
+  "soli_campi_temporali_esclusi_nel_confronto_fra_commit": [
+    "deterministic_time",
+    "tempo_deterministico",
+    "tempo_ms"
+  ],
+  "F3_definitivo": "Il confronto separato di riproducibilità esclude soltanto tempo_ms.",
+  "fotografia_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "sha256_archivio_preliminare": "489fb6578bea393a4af5f0bdbb940542226d9db8c6abf5904119608d4a19600d",
+  "prove": [
+    {
+      "profilo": "P01",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "1a6427de051063821f9f7eb67f69342122f8ca01b1299f7b8ad48068a0891d49"
+    },
+    {
+      "profilo": "P01",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "14ee87ce40cd483593ade543111e182516108312c0b63174bba558ab18d1415c"
+    },
+    {
+      "profilo": "P01",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "be76e17090510b47e9c17faf6e6b5f81117b782bdfd631894974667fb8e58a49"
+    },
+    {
+      "profilo": "P02",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2faa84c118bf0c1e240a7a57575d545f4b538e5f9a877a14bd196bfa986785e4"
+    },
+    {
+      "profilo": "P02",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "3d676b3b7ec1a90e923c96cfe19dfed2b32d45d3fa748e3aed122983a2bcf9f4"
+    },
+    {
+      "profilo": "P02",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "296421c55535a7fe7886206572ccde66739f9d281e9a1aceb073a56b381790d0"
+    },
+    {
+      "profilo": "P03",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "7cd19c0018747eab9369fb935a62af4ba97d7ca75346ec71359408e0f1871067"
+    },
+    {
+      "profilo": "P03",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "bfb34cccb6cff6ffbc957a4ed80cb88a160472be154b12c3e0bc883fa0f3bd75"
+    },
+    {
+      "profilo": "P03",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2c0bfd0885e6183ffdde6ca3a74b9e0a7a6a4fad35bab9a7a23ae2f761770ef4"
+    },
+    {
+      "profilo": "P04",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "bd37e1beadd094d058f931e545ba56a725efe7ae9014c3aea1fc62fc9ba90f5e"
+    },
+    {
+      "profilo": "P04",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2c8af7594a77ad5e6e42f56cdad8c8af68e0f423576aded03b658e847112fde4"
+    },
+    {
+      "profilo": "P04",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "e46b3af4716407d1a2a806d9f514f226ad018adf6b2e46638b542c79a6f5a3fc"
+    },
+    {
+      "profilo": "P05",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "5e487caa77049e5db3a5d3340dfe70b3febfba3191eec394eec2b3b24ec3f3b0"
+    },
+    {
+      "profilo": "P05",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "7cbfefbd54c9760ec42ff80f63de7c477f1f1c5aed8f8d48797a87b941e973ad"
+    },
+    {
+      "profilo": "P05",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "ca1da50705250dfb3ac89970e060dbd407d629cf538755ff8d380ae4bdf94cce"
+    },
+    {
+      "profilo": "P06",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "6d286579b60612c1c4a895b3e11391b7e881e175d8290b2f5cbe2ecabbc7f9e8"
+    },
+    {
+      "profilo": "P06",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "06b2db71da352a1086c36fd9cae4462206db35464ea376d4f6e2264fee3b2d62"
+    },
+    {
+      "profilo": "P06",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "50152248c09c1cbe5d5bcfa835375e29c49a1ce6afdd3315ae18c50d1927a5fe"
+    },
+    {
+      "profilo": "P07",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "5645c11cd7ea6627b3c3446cf0bb8cb3d87c210dd5e06ee2c0ce4860d3b7a9f5"
+    },
+    {
+      "profilo": "P07",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "04a28a89030df18a64459d4ecaf125685fe8c7405c580e99ae641a391493594d"
+    },
+    {
+      "profilo": "P07",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "7b2b1bb3985d9c878b7c551f35306cec59311cd82cccf3b1cca5480470164214"
+    },
+    {
+      "profilo": "P08",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "a8158033f0872a81a3c8f2742acf0be6e8a8c5df686c0d907bf21b892ad8df24"
+    },
+    {
+      "profilo": "P08",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "43f4c0640719791fd6cdcb3c732d98d4a7be8caecbea8fe88d80d4c7541186da"
+    },
+    {
+      "profilo": "P08",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "0846758ba582426c918f0fe4794533f7a2dbaaa9c4a2cd631f07a8f401dfe964"
+    },
+    {
+      "profilo": "P09",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "511de9fe0a0614bf71b9b10c03f3f63fd77a58b28c074b19cd791a04399b3f94"
+    },
+    {
+      "profilo": "P09",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "6f99bfd37898c915a5cbd51b37beb1bd5c1a9c3d2620a40f945f8cdb51a22cff"
+    },
+    {
+      "profilo": "P09",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "843502dc85687fbf6e3e084576b929da868483a8606d60fb78b16d3f54a49cbd"
+    },
+    {
+      "profilo": "P10",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "26f44eeecdfb42e025498d1beb57286872a36659b8138ef6659c8965dad385dd"
+    },
+    {
+      "profilo": "P10",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "6cdecbdef1d6182f7e6b2ae1b6f777afffad3a48203f35cc8d2c7e0bd0957d79"
+    },
+    {
+      "profilo": "P10",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "b8b5f6399a7b3277854c9c82d71a06c683313b32615fd7b925bd136f224189e2"
+    },
+    {
+      "profilo": "P11",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "4b4f850dabe86788079df21cc6b4db837fdc3b49fc7ec52c05c3205998496be3"
+    },
+    {
+      "profilo": "P11",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "95550186a6fb231417c40536ef8cf0212f4aeabbb3ccb19cd3bc259761824acd"
+    },
+    {
+      "profilo": "P11",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "8568c825621642a1a827c1b8d36d2c119672cb04d313178772b05419adffb1a3"
+    },
+    {
+      "profilo": "P12",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "792529add875d3aaf879556ed6bd633a6bbe3db505d7b976a5bf46b806ecdf59"
+    },
+    {
+      "profilo": "P12",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "bbf60db53709801d65fe7619da3d11631313701abc152ec148335c899c001ecd"
+    },
+    {
+      "profilo": "P12",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "e95d85456d63d42d47b6c5f241b7abbc18bf9f86b0ea4345a7e48c5d14d6a49e"
+    },
+    {
+      "profilo": "P13",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "4b31126afecb8987d160b7c45a16d978bd7b87364fbbff321e95e6350148cf85"
+    },
+    {
+      "profilo": "P13",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "1ea240afdc03cfb871e83f1a663cf63c61fea328786636c26aa8cd322dc70dc9"
+    },
+    {
+      "profilo": "P13",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "e6cfed60919bbe9534ee19d08851683d85dda1e2bcb422026d1f668cabd238cf"
+    },
+    {
+      "profilo": "P14",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "072ee8e5124ee2cef66a9196f5e8514e3a7761733c5f020260df1a6ccf784ccb"
+    },
+    {
+      "profilo": "P14",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "8e244776e8c03b2f711a96df4d92b242e340c32668364ffc994f598fe8f3ff5f"
+    },
+    {
+      "profilo": "P14",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "86d295c8183f800f52b9feb0fc63b6e9cc6d4e8388a79b4c0998637c70781f3d"
+    },
+    {
+      "profilo": "P15",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "019e5dabde8541de6ab7ad0af3de3e018428593ceaa9bd204a5038f44830f02f"
+    },
+    {
+      "profilo": "P15",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "79a1fbd09b2f547320fddda1d49184d57bf3f9ee2194559ac8745a421e112532"
+    },
+    {
+      "profilo": "P15",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "8be6a58c468ad6f3713068854af3868c5f47a7295c7e8f7816dd1c26b63fca52"
+    },
+    {
+      "profilo": "P16",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "47c07fac3b991af71118817ddcc6ad6e4db95ab04fe2ea72a7e01934ba72eb4e"
+    },
+    {
+      "profilo": "P16",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "36679e2d054d93d49222746959f867ca5ccdad1f420c69d3d482c8bd463887c5"
+    },
+    {
+      "profilo": "P16",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "1744aa1790deb0bff9f41d50dc98ef8b312de3e72ac53da2c1f25aff189dc5a4"
+    },
+    {
+      "profilo": "P17",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "8ead37ff39059b901375116660222c0e9ec0332cdbcc5d8ac078dd9c1ea78df6"
+    },
+    {
+      "profilo": "P17",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "a5d72fda5d24db4f52c4457163ad437c3f4b0e1c9e41d97cd14f327722c0d158"
+    },
+    {
+      "profilo": "P17",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "bd77a28a3f28d6cdf9bc690d3ee16f60b1cfa5a8c2b6ddcd1b4498c1ce5cef1a"
+    },
+    {
+      "profilo": "P18",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "b16f11fe75118a76fd2f6eafb7e383b085b2b8c62ca3706cbe4dc9bff12571f6"
+    },
+    {
+      "profilo": "P18",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "ddd44680554fe85494acea67032d74c4a31e37b2e8db0c53b5b25125925695b8"
+    },
+    {
+      "profilo": "P18",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "cd30b033bd1b8fad119e00c14b4893c0349b3e8b35dde32bd23fc308f8057661"
+    },
+    {
+      "profilo": "P19",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "84d99aa0ca7a56534cfd5048a536fe18974eb91b3a2311d635d2543b6f9d81be"
+    },
+    {
+      "profilo": "P19",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "519662fc92b491ce5c337dd8b293c29e49c89f4440b092974f48ad14f821258e"
+    },
+    {
+      "profilo": "P19",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "5137097167dc4cfc314412bbcdf801189582c05cf187c59e81667b0bc89a75a7"
+    },
+    {
+      "profilo": "P20",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "f09f3e4485f3fcc6679e14e2c6db2abcae6f08913639fbd1b62e804923f3211f"
+    },
+    {
+      "profilo": "P20",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "bb23b1fd20e815eaf15120c5b7872bde00f6602849c6cbd011219233b67ab097"
+    },
+    {
+      "profilo": "P20",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "4bc03bc79c14e85e60c682de5a4d1acd9d8c0d999a3e143675ae62bf4204d101"
+    },
+    {
+      "profilo": "P21",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "93bd321968e635d61e500aa7c56bff20f52f511413c1508e7a6ae09a5fc42004"
+    },
+    {
+      "profilo": "P21",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "05aef3427554f0c83951586b353bc785ddbdc1f4f526709387e4f9d077d458b3"
+    },
+    {
+      "profilo": "P21",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "429c38c1ff6e2b91bea140fa52b4ad3d27b5eddbdea7399d54f232b5bf9f511b"
+    },
+    {
+      "profilo": "P22",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "d113e9d97557ea1077ee4d004a648c8653dbc73a8023c4438ad8fa58582546c9"
+    },
+    {
+      "profilo": "P22",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "cfab3d1ff88f389a634640f369ebe22eead9641ea1148f536eb711aa60976ac3"
+    },
+    {
+      "profilo": "P22",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "070a8a2be132ce8d78662d58592a289cacccb8426108e7d934127cad488e80f3"
+    },
+    {
+      "profilo": "P23",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "f493c13e68883bb7fd1e3e04c627f5ea0cea11dd512e0ecfbdf7828c3d69bcd6"
+    },
+    {
+      "profilo": "P23",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "d81a68935e6119a084776e2dc2ab3b8ec4f48d5abd27be93c042971712c40144"
+    },
+    {
+      "profilo": "P23",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2ae66c0ee53e0b92b32e29db0a2341685c0237e44b054b9324a1fa8b7505e356"
+    },
+    {
+      "profilo": "P24",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "d9a507e25b0b6b6125d3fd5605ab0db15b4b4645835b35d88b1758503efed185"
+    },
+    {
+      "profilo": "P24",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "85e6a7e1de1d21619f375243a45170f84e9a9b67e7f877529220692068288a50"
+    },
+    {
+      "profilo": "P24",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2c2ab52ddd4d87fc8892787f81b735da01abbd078b5eee39bc19cd50fae6be08"
+    },
+    {
+      "profilo": "P25",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "788c6abb878b55720b80b6a86b20f29207a3e15f5673e8796dd8fa4f2848f6a6"
+    },
+    {
+      "profilo": "P25",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "696b71e6626d9de5afd233978ff8816ef4d24ad49f6434dc377755502fe72ad8"
+    },
+    {
+      "profilo": "P25",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "f48bfe2c6e5498003f97dac751c7f72c015e36349c686018c008abfa029e212c"
+    },
+    {
+      "profilo": "P26",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "5db774a7750925a5496bc29ba725ac6401912b71e98255bcc985b82b3465eaca"
+    },
+    {
+      "profilo": "P26",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "a1c353eeb2248640e46bdb10828ca5a9a5b46eaa753c18bf4f4c44d9fef76191"
+    },
+    {
+      "profilo": "P26",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2068cf6f1585b64437581a35d35b41dfbacc20a8e0ac87c1de4a87d1ed1a9fd2"
+    },
+    {
+      "profilo": "P27",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "8c3ba37128ee0b842c386a8506e7f50c24351bcb16f8c0e170a1ce2185a24be8"
+    },
+    {
+      "profilo": "P27",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "49541d80c678f64754c6193678ca0418b462c3c07d3d1e834d4df12db70511a8"
+    },
+    {
+      "profilo": "P27",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "b068c18a08175577cd5b7427601047a476f498c5015dadec08fe2e35cfd60547"
+    },
+    {
+      "profilo": "P28",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "67026e977e1dc8251e660d7b2ebc3b874421b0a58333eb9f8e2a40a06f4e4b8f"
+    },
+    {
+      "profilo": "P28",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "1b6ce4bcb2565ab3711d1c00ae59c9ba3754d69c2e4c0759e6d89b39cd9f3c92"
+    },
+    {
+      "profilo": "P28",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "9178836fc78ec44d6ebb5884c6f99ccb2106356f4a7c43164f5bc52a885c7436"
+    },
+    {
+      "profilo": "P29",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "92c7268e6bd7add63e522345875e69d59c239a0c8883c20ccbd2673b8b5ae9b1"
+    },
+    {
+      "profilo": "P29",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2c861898f14323a04b9da1c9533939dc460738d8018921bc333236e72b19ef31"
+    },
+    {
+      "profilo": "P29",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "bc165609a33613d2e13de3ca6c979765a9bfd51098cee6862b706e3e2b833788"
+    },
+    {
+      "profilo": "P30",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "b3796d0ce62becb69b36f622ab21c8553fa1f61e6ecdb37d051272d0102b8632"
+    },
+    {
+      "profilo": "P30",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "bdff0c30aec582b93a88516b319fb2647a9135903d9d5435453c345f39e08149"
+    },
+    {
+      "profilo": "P30",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "48070395e14877b883842acb4dd072fefd276c8b478bdfd3c5819eedfd6a9443"
+    },
+    {
+      "profilo": "P31",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "5f04dd0f48593db4b698d965c066b3d71cf16051323b79994edf445f767c86e9"
+    },
+    {
+      "profilo": "P31",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "98d02e6e4206ee3e5f09fe7f5098e2dd787465495b24d4b8879513dad714d392"
+    },
+    {
+      "profilo": "P31",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "ff787a2609cb5da46db8d6314604094d5b51c33e07616e443f6ca20f29c45a3f"
+    },
+    {
+      "profilo": "P32",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "8d4a8b0f95eae998e8d9a733b080b722fec5b1f0f3ce2c5e40988c1d0d8beea3"
+    },
+    {
+      "profilo": "P32",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "7738441ecc55a62994c5aadd1f8a8b255a22edcd942ff09785ead23a2f08844f"
+    },
+    {
+      "profilo": "P32",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "60ea74dd89406473abc65efe842fbfad5b866b834e7a049e5fd361c362307638"
+    },
+    {
+      "profilo": "P33",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "a9a256847c6f15de13364f2e9ccf9a57d978c81b7307b0cd1cb0ca98184bc732"
+    },
+    {
+      "profilo": "P33",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "3e3566c684d7ed5b5aeac436916ac3f47a6f537ce57e0e5d2a16b2b2d16a2b74"
+    },
+    {
+      "profilo": "P33",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "b3a04d920b3a147de183e32f22068e679fdd5b4c674462c83e6db6ccfccd4534"
+    },
+    {
+      "profilo": "P34",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "2bac0a80796ec4ea4626dd14952a861aaf49c7882f9db47fb889703e9a266908"
+    },
+    {
+      "profilo": "P34",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "b3c4e860b22308a81f8a8350f12a75e19e03162d3239c9d36a22e92e6c642b70"
+    },
+    {
+      "profilo": "P34",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "539ec0df2829b3d492318d0d9be002b670857a65b0e868f5604c9501c1696c00"
+    },
+    {
+      "profilo": "P35",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "80a58452f63b1f84fe5a4dddda4e678bb096f0e229fb47760ed1dede4669c9b4"
+    },
+    {
+      "profilo": "P35",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "64924954f9a7c93b2e938dc2f34f74efcab5557398ad98798b3b2dd517658edc"
+    },
+    {
+      "profilo": "P35",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "f471d879a41325fc57c3610db00c54df565dacdc92d2dafe7c90c3e2a1dc5bdf"
+    },
+    {
+      "profilo": "P36",
+      "seme": 101,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "05b57492a70e0acab3f2cc6ba00246b8ec24eebcacea24438c7203f1a15da596"
+    },
+    {
+      "profilo": "P36",
+      "seme": 202,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "9470cc059b56c7681b29582f9f496c60aa55e3b2e435adafc5b41ce7c45ae6c8"
+    },
+    {
+      "profilo": "P36",
+      "seme": 303,
+      "piano_e_giudizio_identici_escluse_sole_durate": true,
+      "sha256_valori": "1a75e4c3f817066fea02bf14c09cbbf30de90a484cd6a8aade9770dc1a7e7989"
+    }
+  ]
+}

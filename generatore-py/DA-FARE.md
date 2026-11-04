@@ -1,8 +1,8 @@
 # Da fare — generatore Python
 
-- Blocco 3b in verifica: varietà settimanale e giornaliera, media calorica ±3%, suggerimento al 100%. Risultati definitivi e stato di J1–J5 nel resoconto del blocco 3b.
+- Blocco 3b concluso: 108 casi Python sulla 2F; 34 profili PASSANO sui tre semi, P07 e P34 IMPOSSIBILI con minimo dimostrato sui tre semi, zero FALLISCE ed errori. Varietà settimanale e giornaliera, media calorica ±3%, suggerimento al 100%. Risultati banco/risultati/2026-11-04-1744; massimo piani 4,007605 s, impossibili con spiegazione 27,158072 s. Confronto e prove J1–J5 nel resoconto del blocco 3b.
 
-- Blocco 4 concluso: 108 casi Python sulla 2F, tutti i 36 profili PASSANO, zero impossibili e zero FALLISCE; sei conflitti temporanei con minimo dimostrato. Confronto con i 108 casi vecchi in generatore-py/confronto. Risultati Python banco/risultati/2026-11-03-2204, massimo 7,490907 s.
+- Esito storico del blocco 4: 108 casi Python sulla 2F, tutti i 36 profili PASSANO, zero impossibili e zero FALLISCE; sei conflitti temporanei con minimo dimostrato. Confronto con i 108 casi vecchi in generatore-py/confronto. Risultati Python banco/risultati/2026-11-03-2204, massimo 7,490907 s.
 
 - Esito storico del blocco 3: 108 casi sulla 2F, 35 profili PASSANO, P17 IMPOSSIBILE sui tre semi, zero FALLISCE; H1–H6 verificati. Risultati definitivi in banco/risultati/2026-11-03-2055; massimo 7,563215 s.
 - La parte A ha allineato il solo campo testuale unita (mazzo → pezzi); peso_pezzo_g di rape_it resta 300, diverso da rapa_it=150, e va riesaminato nell’unificazione dei doppioni, senza cambiarlo ora.

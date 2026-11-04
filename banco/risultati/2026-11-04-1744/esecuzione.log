@@ -1,0 +1,404 @@
+
+> nutriai-backend@1.0.0 banco
+> node banco/esegui.js --adattatore python --semi 101,202,303 --catalogo banco/catalogo/2026-11-03-2F.json
+
+[genera] v6-piano-proteico caricato
+Profilo P01: avvio (3 semi)
+  P01, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P01/101: PASSA, 0 violazioni
+  P01, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P01/202: PASSA, 0 violazioni
+  P01, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P01/303: PASSA, 0 violazioni
+Profilo P01: PASSA
+Profilo P02: avvio (3 semi)
+  P02, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P02/101: PASSA, 0 violazioni
+  P02, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P02/202: PASSA, 0 violazioni
+  P02, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P02/303: PASSA, 0 violazioni
+Profilo P02: PASSA
+Profilo P03: avvio (3 semi)
+  P03, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P03/101: PASSA, 0 violazioni
+  P03, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P03/202: PASSA, 0 violazioni
+  P03, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P03/303: PASSA, 0 violazioni
+Profilo P03: PASSA
+Profilo P04: avvio (3 semi)
+  P04, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P04/101: PASSA, 0 violazioni
+  P04, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P04/202: PASSA, 0 violazioni
+  P04, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P04/303: PASSA, 0 violazioni
+Profilo P04: PASSA
+Profilo P05: avvio (3 semi)
+  P05, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P05/101: PASSA, 0 violazioni
+  P05, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P05/202: PASSA, 0 violazioni
+  P05, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P05/303: PASSA, 0 violazioni
+Profilo P05: PASSA
+Profilo P06: avvio (3 semi)
+  P06, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P06/101: PASSA, 0 violazioni
+  P06, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P06/202: PASSA, 0 violazioni
+  P06, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P06/303: PASSA, 0 violazioni
+Profilo P06: PASSA
+Profilo P07: avvio (3 semi)
+  P07, seme 101: generazione in memoria
+  P07/101: IMPOSSIBILE DICHIARATO, 0 violazioni
+  P07, seme 202: generazione in memoria
+  P07/202: IMPOSSIBILE DICHIARATO, 0 violazioni
+  P07, seme 303: generazione in memoria
+  P07/303: IMPOSSIBILE DICHIARATO, 0 violazioni
+Profilo P07: IMPOSSIBILE DICHIARATO
+Profilo P08: avvio (3 semi)
+  P08, seme 101: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P08/101: PASSA, 0 violazioni
+  P08, seme 202: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P08/202: PASSA, 0 violazioni
+  P08, seme 303: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P08/303: PASSA, 0 violazioni
+Profilo P08: PASSA
+Profilo P09: avvio (3 semi)
+  P09, seme 101: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P09/101: PASSA, 0 violazioni
+  P09, seme 202: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P09/202: PASSA, 0 violazioni
+  P09, seme 303: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P09/303: PASSA, 0 violazioni
+Profilo P09: PASSA
+Profilo P10: avvio (3 semi)
+  P10, seme 101: generazione in memoria
+Vincoli: 72 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P10/101: PASSA, 0 violazioni
+  P10, seme 202: generazione in memoria
+Vincoli: 72 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P10/202: PASSA, 0 violazioni
+  P10, seme 303: generazione in memoria
+Vincoli: 72 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P10/303: PASSA, 0 violazioni
+Profilo P10: PASSA
+Profilo P11: avvio (3 semi)
+  P11, seme 101: generazione in memoria
+Vincoli: 72 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P11/101: PASSA, 0 violazioni
+  P11, seme 202: generazione in memoria
+Vincoli: 72 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P11/202: PASSA, 0 violazioni
+  P11, seme 303: generazione in memoria
+Vincoli: 72 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P11/303: PASSA, 0 violazioni
+Profilo P11: PASSA
+Profilo P12: avvio (3 semi)
+  P12, seme 101: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P12/101: PASSA, 0 violazioni
+  P12, seme 202: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P12/202: PASSA, 0 violazioni
+  P12, seme 303: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P12/303: PASSA, 0 violazioni
+Profilo P12: PASSA
+Profilo P13: avvio (3 semi)
+  P13, seme 101: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P13/101: PASSA, 0 violazioni
+  P13, seme 202: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P13/202: PASSA, 0 violazioni
+  P13, seme 303: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P13/303: PASSA, 0 violazioni
+Profilo P13: PASSA
+Profilo P14: avvio (3 semi)
+  P14, seme 101: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P14/101: PASSA, 0 violazioni
+  P14, seme 202: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P14/202: PASSA, 0 violazioni
+  P14, seme 303: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P14/303: PASSA, 0 violazioni
+Profilo P14: PASSA
+Profilo P15: avvio (3 semi)
+  P15, seme 101: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P15/101: PASSA, 0 violazioni
+  P15, seme 202: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P15/202: PASSA, 0 violazioni
+  P15, seme 303: generazione in memoria
+Vincoli: 63 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P15/303: PASSA, 0 violazioni
+Profilo P15: PASSA
+Profilo P16: avvio (3 semi)
+  P16, seme 101: generazione in memoria
+Vincoli: 17 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P16/101: PASSA, 0 violazioni
+  P16, seme 202: generazione in memoria
+Vincoli: 17 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P16/202: PASSA, 0 violazioni
+  P16, seme 303: generazione in memoria
+Vincoli: 17 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P16/303: PASSA, 0 violazioni
+Profilo P16: PASSA
+Profilo P17: avvio (3 semi)
+  P17, seme 101: generazione in memoria
+Vincoli: 12 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P17/101: PASSA, 0 violazioni
+  P17, seme 202: generazione in memoria
+Vincoli: 12 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P17/202: PASSA, 0 violazioni
+  P17, seme 303: generazione in memoria
+Vincoli: 12 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P17/303: PASSA, 0 violazioni
+Profilo P17: PASSA
+Profilo P18: avvio (3 semi)
+  P18, seme 101: generazione in memoria
+Vincoli: 53 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P18/101: PASSA, 0 violazioni
+  P18, seme 202: generazione in memoria
+Vincoli: 53 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P18/202: PASSA, 0 violazioni
+  P18, seme 303: generazione in memoria
+Vincoli: 53 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P18/303: PASSA, 0 violazioni
+Profilo P18: PASSA
+Profilo P19: avvio (3 semi)
+  P19, seme 101: generazione in memoria
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P19/101: PASSA, 0 violazioni
+  P19, seme 202: generazione in memoria
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P19/202: PASSA, 0 violazioni
+  P19, seme 303: generazione in memoria
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P19/303: PASSA, 0 violazioni
+Profilo P19: PASSA
+Profilo P20: avvio (3 semi)
+  P20, seme 101: generazione in memoria
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P20/101: PASSA, 0 violazioni
+  P20, seme 202: generazione in memoria
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P20/202: PASSA, 0 violazioni
+  P20, seme 303: generazione in memoria
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+  P20/303: PASSA, 0 violazioni
+Profilo P20: PASSA
+Profilo P21: avvio (3 semi)
+  P21, seme 101: generazione in memoria
+Vincoli: 182 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P21/101: PASSA, 0 violazioni
+  P21, seme 202: generazione in memoria
+Vincoli: 182 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P21/202: PASSA, 0 violazioni
+  P21, seme 303: generazione in memoria
+Vincoli: 182 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P21/303: PASSA, 0 violazioni
+Profilo P21: PASSA
+Profilo P22: avvio (3 semi)
+  P22, seme 101: generazione in memoria
+Vincoli: 183 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P22/101: PASSA, 0 violazioni
+  P22, seme 202: generazione in memoria
+Vincoli: 183 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P22/202: PASSA, 0 violazioni
+  P22, seme 303: generazione in memoria
+Vincoli: 183 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P22/303: PASSA, 0 violazioni
+Profilo P22: PASSA
+Profilo P23: avvio (3 semi)
+  P23, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P23/101: PASSA, 0 violazioni
+  P23, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P23/202: PASSA, 0 violazioni
+  P23, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P23/303: PASSA, 0 violazioni
+Profilo P23: PASSA
+Profilo P24: avvio (3 semi)
+  P24, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P24/101: PASSA, 0 violazioni
+  P24, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P24/202: PASSA, 0 violazioni
+  P24, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P24/303: PASSA, 0 violazioni
+Profilo P24: PASSA
+Profilo P25: avvio (3 semi)
+  P25, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P25/101: PASSA, 0 violazioni
+  P25, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P25/202: PASSA, 0 violazioni
+  P25, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P25/303: PASSA, 0 violazioni
+Profilo P25: PASSA
+Profilo P26: avvio (3 semi)
+  P26, seme 101: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P26/101: PASSA, 0 violazioni
+  P26, seme 202: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P26/202: PASSA, 0 violazioni
+  P26, seme 303: generazione in memoria
+Vincoli: 125 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P26/303: PASSA, 0 violazioni
+Profilo P26: PASSA
+Profilo P27: avvio (3 semi)
+  P27, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P27/101: PASSA, 0 violazioni
+  P27, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P27/202: PASSA, 0 violazioni
+  P27, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P27/303: PASSA, 0 violazioni
+Profilo P27: PASSA
+Profilo P28: avvio (3 semi)
+  P28, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P28/101: PASSA, 0 violazioni
+  P28, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P28/202: PASSA, 0 violazioni
+  P28, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P28/303: PASSA, 0 violazioni
+Profilo P28: PASSA
+Profilo P29: avvio (3 semi)
+  P29, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P29/101: PASSA, 0 violazioni
+  P29, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P29/202: PASSA, 0 violazioni
+  P29, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P29/303: PASSA, 0 violazioni
+Profilo P29: PASSA
+Profilo P30: avvio (3 semi)
+  P30, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 42 sgraditi (dieta: onnivoro), 0 non risolti
+  P30/101: PASSA, 0 violazioni
+  P30, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 42 sgraditi (dieta: onnivoro), 0 non risolti
+  P30/202: PASSA, 0 violazioni
+  P30, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 42 sgraditi (dieta: onnivoro), 0 non risolti
+  P30/303: PASSA, 0 violazioni
+Profilo P30: PASSA
+Profilo P31: avvio (3 semi)
+  P31, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 37 sgraditi (dieta: onnivoro), 0 non risolti
+  P31/101: PASSA, 0 violazioni
+  P31, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 37 sgraditi (dieta: onnivoro), 0 non risolti
+  P31/202: PASSA, 0 violazioni
+  P31, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 37 sgraditi (dieta: onnivoro), 0 non risolti
+  P31/303: PASSA, 0 violazioni
+Profilo P31: PASSA
+Profilo P32: avvio (3 semi)
+  P32, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P32/101: PASSA, 0 violazioni
+  P32, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P32/202: PASSA, 0 violazioni
+  P32, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P32/303: PASSA, 0 violazioni
+Profilo P32: PASSA
+Profilo P33: avvio (3 semi)
+  P33, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P33/101: PASSA, 0 violazioni
+  P33, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P33/202: PASSA, 0 violazioni
+  P33, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P33/303: PASSA, 0 violazioni
+Profilo P33: PASSA
+Profilo P34: avvio (3 semi)
+  P34, seme 101: generazione in memoria
+  P34/101: IMPOSSIBILE DICHIARATO, 0 violazioni
+  P34, seme 202: generazione in memoria
+  P34/202: IMPOSSIBILE DICHIARATO, 0 violazioni
+  P34, seme 303: generazione in memoria
+  P34/303: IMPOSSIBILE DICHIARATO, 0 violazioni
+Profilo P34: IMPOSSIBILE DICHIARATO
+Profilo P35: avvio (3 semi)
+  P35, seme 101: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P35/101: PASSA, 0 violazioni
+  P35, seme 202: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P35/202: PASSA, 0 violazioni
+  P35, seme 303: generazione in memoria
+Vincoli: 3 alimenti vietati, 0 sgraditi (dieta: onnivoro), 0 non risolti
+  P35/303: PASSA, 0 violazioni
+Profilo P35: PASSA
+Profilo P36: avvio (3 semi)
+  P36, seme 101: generazione in memoria
+Vincoli: 138 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P36/101: PASSA, 0 violazioni
+  P36, seme 202: generazione in memoria
+Vincoli: 138 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P36/202: PASSA, 0 violazioni
+  P36, seme 303: generazione in memoria
+Vincoli: 138 alimenti vietati, 0 sgraditi (dieta: vegetariano), 0 non risolti
+  P36/303: PASSA, 0 violazioni
+Profilo P36: PASSA
+Risultati: /Users/matte/Progetti/nutriai-backend/banco/risultati/2026-11-04-1744
+{
+  eseguiti: 36,
+  non_eseguiti: 0,
+  passano: 34,
+  impossibili_dichiarati: 2,
+  falliscono: 0,
+  parziali: 0
+}

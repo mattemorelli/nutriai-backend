@@ -1,0 +1,19 @@
+[genera] v6-piano-proteico caricato
+Vincoli: 130 alimenti vietati, 0 sgraditi (dieta: pescetariano), 0 non risolti
+✔ adattatore: processo senza credenziali, formato v1 accettato e nutrienti verificati (2828.847291ms)
+[genera] v6-piano-proteico caricato
+✔ H4: P31 esclusione assoluta INFEASIBLE per tre semi, anche con minimo legumi mantenuto a zero (134341.726834ms)
+Vincoli: 3 alimenti vietati, 42 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 42 sgraditi (dieta: onnivoro), 0 non risolti
+Vincoli: 3 alimenti vietati, 42 sgraditi (dieta: onnivoro), 0 non risolti
+✔ H4: P30 senza alcuna portata del gruppo pesce, crostacei e molluschi compresi, per tutti i semi (8213.001541ms)
+[genera] v6-piano-proteico caricato
+✔ 3b: assetto quote dei 36 profili e gruppo formaggi di tutte le ricette coincidono con il banco (238.580541ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145726.49125

@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.10, pytest-9.0.2, pluggy-1.7.0
+rootdir: /Users/matte/Progetti/nutriai-backend/generatore-py
+collected 37 items
+
+tests/test_blocco3.py ....                                               [ 10%]
+tests/test_conflitti.py .........                                        [ 35%]
+tests/test_core.py ....                                                  [ 45%]
+tests/test_esiti.py .                                                    [ 48%]
+tests/test_generazione.py .....                                          [ 62%]
+tests/test_proiezione.py ......                                          [ 78%]
+tests/test_suggerimento.py ...                                           [ 86%]
+tests/test_varieta.py .....                                              [100%]
+
+======================== 37 passed in 293.41s (0:04:53) ========================
