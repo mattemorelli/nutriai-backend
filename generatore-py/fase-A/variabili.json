@@ -1,0 +1,333 @@
+[
+  {
+    "variabile": "diet",
+    "valori": "onnivoro,pescetariano,vegetariano,vegano",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:44",
+      "validazione-scelte.js:1"
+    ],
+    "genera": "CATEGORIE_DIETA e caricaVincoli",
+    "python": "Catalogo.vietati",
+    "note": "Vegano presente realmente in app e backend."
+  },
+  {
+    "variabile": "allergie_onboarding",
+    "valori": "Qualunque sottoinsieme di glutine,lattosio,frutta_guscio,crostacei,uova,soia",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:51",
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:892"
+    ],
+    "genera": "vincoli assoluti",
+    "python": "profilo.vincoli",
+    "note": "Shellfish si espande in crostacei+molluschi;anche lattosio viene inviato kind=allergia dalla UI."
+  },
+  {
+    "variabile": "vincoli_profilo_API",
+    "valori": "kind=allergia,intolleranza,non_gradito,preferenza;subject libero risolto;severità assoluto/preferibile;onboarding≤40righe,subject≤80caratteri",
+    "riferimenti": [
+      "server.js:115",
+      "server.js:691",
+      "/Users/matte/Progetti/nutriai-app/screens/Profilo.js:796"
+    ],
+    "genera": "caricaVincoli valida risoluzione",
+    "python": "tipo allergia/intolleranza/non_gradito;kind preferenza non rappresentato dal client banco",
+    "note": "Tutte le categorie effettive sono nell’elenco sotto;testo libero non è un dominio finito enumerabile."
+  },
+  {
+    "variabile": "non_graditi_preset",
+    "valori": "coriandolo,funghi,olive,frattaglie,formaggi_erborinati,piccante,seafood +testo separato da virgole",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:77",
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:901"
+    ],
+    "genera": "gradito e gradini4b+",
+    "python": "obiettivo preferenze",
+    "note": "seafood→pesce+molluschi+crostacei."
+  },
+  {
+    "variabile": "sex",
+    "valori": "M,F",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:740",
+      "validazione-fabbisogno.js:34"
+    ],
+    "genera": "solo a monte nel fabbisogno;non letto dal generatore",
+    "python": "ASSENTE",
+    "note": "Serve nel nuovo profilo per i micronutrienti."
+  },
+  {
+    "variabile": "birth_year_eta",
+    "valori": "18–100anni;anno1926–2008 al2026",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:687",
+      "validazione-profilo.js:9"
+    ],
+    "genera": "a monte BMR",
+    "python": "ASSENTE",
+    "note": "Anni interi;per i micronutrienti serve età esplicita o anno di nascita."
+  },
+  {
+    "variabile": "weight_kg",
+    "valori": "40–220kg",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:1064",
+      "validazione-profilo.js:11"
+    ],
+    "genera": "a monte BMR e proteineTarget",
+    "python": "profilo.peso_kg",
+    "note": "SopraBMI30 usa pesoBMI25 per proteine."
+  },
+  {
+    "variabile": "height_cm",
+    "valori": "140–210cm",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:1056",
+      "validazione-profilo.js:13"
+    ],
+    "genera": "a monte BMR e peso riferimento",
+    "python": "profilo.altezza_cm",
+    "note": ""
+  },
+  {
+    "variabile": "goal",
+    "valori": "dimagrimento,mantenimento,massa",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:26",
+      "fabbisogno.js:52"
+    ],
+    "genera": "target kcal a monte",
+    "python": "riceve kcal già calcolate",
+    "note": "Dimagrimento vietato seBMI<18,5;ritmi-0,6%/0/+0,25%peso/settimana."
+  },
+  {
+    "variabile": "occupation_level",
+    "valori": "sedentario,in_piedi,fisico,molto_fisico",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:148",
+      "fabbisogno.js:17"
+    ],
+    "genera": "a monte NEAT1,35/1,50/1,65/1,80",
+    "python": "riceve kcal",
+    "note": "Non è un filtro piatti."
+  },
+  {
+    "variabile": "training_sessions.activity",
+    "valori": "Qualunque sottoinsieme di8sport:camminata,corsa,ciclismo,pesi,nuoto,squadra,hiit,yoga;nessun allenamento=[]",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:180",
+      "validazione-fabbisogno.js:3"
+    ],
+    "genera": "a monte energia e proteine",
+    "python": "solo forza_min_settimana sintetizzato",
+    "note": "UI una sessione per sport;API non vieta duplicati e non limita numero righe."
+  },
+  {
+    "variabile": "training_sessions.minutes_per_week",
+    "valori": "UI60,120,180,240,360 per ciascuno sport;API interi0–1200",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:459",
+      "validazione-fabbisogno.js:27"
+    ],
+    "genera": "kcalAllenamento +forza",
+    "python": "forza_min_settimana per obiettivo proteico",
+    "note": ""
+  },
+  {
+    "variabile": "training_sessions.intensity",
+    "valori": "leggera,moderata,intensa per sport",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:460",
+      "validazione-fabbisogno.js:4"
+    ],
+    "genera": "MET a monte",
+    "python": "riceve kcal",
+    "note": ""
+  },
+  {
+    "variabile": "body_fat_pct",
+    "valori": "facoltativa:null;UI interi5–45%;API numero>3 e<60",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:1177",
+      "validazione-fabbisogno.js:13"
+    ],
+    "genera": "Katch-McArdle a monte al posto Mifflin",
+    "python": "riceve kcal",
+    "note": "Estremi API aperti;non inventare un massimo su un intervallo aperto."
+  },
+  {
+    "variabile": "pasti_casa.pranzo[g]",
+    "valori": "7booleani indipendenti per lunedì–domenica;128configurazioni",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/components/GrigliaPasti.js:4",
+      "server.js:173"
+    ],
+    "genera": "pranzoFuoriIl(g) quando false",
+    "python": "solo profilo.pranzo_fuori_giorni facoltativo;client banco riduce a booleano feriale",
+    "note": "Pranzo fuori non equivale a saltare il pranzo:serve trasportabile."
+  },
+  {
+    "variabile": "pasti_casa.cena[g]",
+    "valori": "7booleani;almeno1cena true nell’app;127configurazioni",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/components/GrigliaPasti.js:23",
+      "server.js:186"
+    ],
+    "genera": "deriva cook_days;giorni senza cucina avanzi",
+    "python": "profilo.giorni_cucina",
+    "note": "Calendari app:128×127=16256;backend derivaPastiCasa accetta anche0cene quando griglia esplicita."
+  },
+  {
+    "variabile": "preset_pranzo_cena",
+    "valori": "ogni_giorno,feriali,weekend,raramente;poi ogni giorno modificabile",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/components/SceltaPasti.js:19"
+    ],
+    "genera": "non riceve il nome preset,solo7booleani",
+    "python": "non riceve nome preset",
+    "note": "Default onboarding pranzoferiali,cena7giorni."
+  },
+  {
+    "variabile": "cook_days_legacy",
+    "valori": "sottoinsiemi non vuoti di1–7;derivati da cene quando pasti_casa esiste",
+    "riferimenti": [
+      "server.js:644",
+      "genera.js:1586"
+    ],
+    "genera": "cucinaOggi(g)",
+    "python": "giorni_cucina",
+    "note": "Nuovo campo calendario può produrre[]nel backend:bug di validazione da registrare."
+  },
+  {
+    "variabile": "lunch_away_legacy",
+    "valori": "true,false;derivato da almeno1pranzo fuori nel calendario",
+    "riferimenti": [
+      "validazione-scelte.js:12",
+      "server.js:187"
+    ],
+    "genera": "globale solo se manca calendario",
+    "python": "pranzo_fuori:true vale solo feriali se non specificati giorni",
+    "note": "Il riassunto booleano perde informazioni:preservare calendario."
+  },
+  {
+    "variabile": "evening_minutes",
+    "valori": "UI20,35,60;API interi10–180",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:1202",
+      "validazione-scelte.js:10"
+    ],
+    "genera": "tetto cena feriale;weekend JS diverso",
+    "python": "cena_min;weekendclamp+15a40–60",
+    "note": "Non esistono domande separate per tempi di colazione,pranzo,spuntini."
+  },
+  {
+    "variabile": "tempi_non_domandati",
+    "valori": "colazione15,spuntino10,pranzoferiale40 nel banco;weekend40–60",
+    "riferimenti": [
+      "banco/criteri.js:11",
+      "generatore-py/quadrio_gen/metadati.py:34"
+    ],
+    "genera": "pranzo almeno25 eweekend almeno75",
+    "python": "costanti interne",
+    "note": "Non presentare come risposte dell’utente;freddo_veloce10min è nuovo modello."
+  },
+  {
+    "variabile": "household_size",
+    "valori": "UI1,2,3,4(etichetta4+);Profilo testo numerico;API interi1–12",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:1215",
+      "validazione-scelte.js:11"
+    ],
+    "genera": "letto ma porzioni individuali;spesa moltiplicata",
+    "python": "ASSENTE",
+    "note": "L’app scrive esplicitamenteSets the shopping list,not the plan."
+  },
+  {
+    "variabile": "attrezzi",
+    "valori": "Ogni sottoinsieme degli8codici:forno,frullatore,mixer,piastra,microonde,friggitrice,vaporiera,pressione",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/mockup/cosa-hai-in-cucina.html:170",
+      "/Users/matte/Progetti/nutriai-app/mockup/cosa-hai-in-cucina.html:121"
+    ],
+    "genera": "ASSENTE:nessuna colonna letta",
+    "python": "ASSENTE",
+    "note": "Solo prototipo,non onboarding reale.API non lo raccoglie.Fornelli e pentole obbligatori impliciti:solo microonde/nessun fornello NON supportati dalla schermata."
+  },
+  {
+    "variabile": "cuisines",
+    "valori": "Onboarding:europea,usa,sud_americana,australiana;Profilo/APIancheasiatica;insiemi non vuoti,rank1–5",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:108",
+      "server.js:552"
+    ],
+    "genera": "pesi famiglie,profilo gusto",
+    "python": "ASSENTE",
+    "note": "Solo misurata come stile,perimetroItalia prevale."
+  },
+  {
+    "variabile": "paesi",
+    "valori": "Onboarding11paesi;Profilo18:Italia,Francia,Spagna,Grecia,Germania,RegnoUnito,Portogallo,Giappone,Cina,Thailandia,Corea,Vietnam,Messico,Argentina,Brasile,Ande,StatiUniti,Australia",
+    "riferimenti": [
+      "/Users/matte/Progetti/nutriai-app/screens/Onboarding.js:115",
+      "/Users/matte/Progetti/nutriai-app/screens/Profilo.js:54"
+    ],
+    "genera": "pesi25/6/1;mercatoit resta cancello",
+    "python": "ASSENTE",
+    "note": "Backend valida solo stringhe non vuote,non enum dei paesi."
+  },
+  {
+    "variabile": "city_region_zone",
+    "valori": "city testo facoltativo;region_zone facoltativa,nessuna UI che la domanda",
+    "riferimenti": [
+      "server.js:731",
+      "stagionalita.js:7"
+    ],
+    "genera": "non usate nella generazione;stagione in spesa",
+    "python": "ASSENTE",
+    "note": "Per stagione nuovo generatore:centroItalia predefinito;corpusignora zona."
+  },
+  {
+    "variabile": "numero_spuntini",
+    "valori": "Scelta rigenerazione0,1,2,3 o automatico/null",
+    "riferimenti": [
+      "richiesta-generazione.js:1",
+      "server.js:1055"
+    ],
+    "genera": "numero esplicito conservato anche su blocchi",
+    "python": "ASSENTE:sempre0–2 disponibili",
+    "note": "Input utente prevale su preferenza tecnica del numero."
+  },
+  {
+    "variabile": "mantieni_bloccati",
+    "valori": "booleano;defaulttrue nella rigenerazione",
+    "riferimenti": [
+      "server.js:1054",
+      "genera.js:1623"
+    ],
+    "genera": "mantiene piatti in giorno/pasto/slot",
+    "python": "ASSENTE",
+    "note": "Regola non nominata:solo misurata nella parte0."
+  },
+  {
+    "variabile": "esiti_pasti",
+    "valori": "cucinato,modificato,saltato;skip_reason tempo,gusto,ingredienti,fuori_casa,altro;liked numerico",
+    "riferimenti": [
+      "server.js:1072",
+      "genera.js:1514"
+    ],
+    "genera": "rifiuti gusto≥2su300esiti;tempo statistica",
+    "python": "ASSENTE",
+    "note": "Non sono domande onboarding;influiscono in JS attuale."
+  },
+  {
+    "variabile": "altri_dati_non_alimentari",
+    "valori": "consenso(versione,lingua it/en),email/login,display_name,avatar,tema,reminders,calendario_regola,impronta_dispositivo",
+    "riferimenti": [
+      "server.js:117",
+      "/Users/matte/Progetti/nutriai-app/screens/Profilo.js:95",
+      "server.js:597"
+    ],
+    "genera": "consenso autorizza registrazione vincoli;altri per account,UI,notifiche,calendario,accesso",
+    "python": "ASSENTE",
+    "note": "Non sono criteri nutrizionali;DA-FARE documenta esclusione motivata dal generatore."
+  }
+]

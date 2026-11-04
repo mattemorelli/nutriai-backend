@@ -1,0 +1,80 @@
+{
+  "piatti_it": 487,
+  "alimenti_it": 215,
+  "regole_decisionali": 60,
+  "variabili": 30,
+  "fonti": 65,
+  "enunciati_indicizzati": 2296,
+  "difetti": {
+    "passi_numero": {
+      "segnalazioni": 757,
+      "piatti": 431
+    },
+    "passi_generici": {
+      "segnalazioni": 485,
+      "piatti": 304
+    },
+    "passi_diversi": {
+      "segnalazioni": 131,
+      "piatti": 131
+    },
+    "ingrediente_titolo": {
+      "segnalazioni": 1,
+      "piatti": 1
+    },
+    "tempo_implausibile": {
+      "segnalazioni": 0,
+      "piatti": 0
+    },
+    "campi_mancanti": {
+      "segnalazioni": 2,
+      "piatti": 2
+    },
+    "perimetro_culinario": {
+      "segnalazioni": 7,
+      "piatti": 7
+    },
+    "piatti_base": {
+      "segnalazioni": 6,
+      "piatti": 6
+    },
+    "sale_non_ingrediente": {
+      "segnalazioni": 114,
+      "piatti": 114
+    }
+  },
+  "attrezzi": [
+    [
+      "forno",
+      "Oven"
+    ],
+    [
+      "frullatore",
+      "Stick blender"
+    ],
+    [
+      "mixer",
+      "Food processor"
+    ],
+    [
+      "piastra",
+      "Grill pan"
+    ],
+    [
+      "microonde",
+      "Microwave"
+    ],
+    [
+      "friggitrice",
+      "Air fryer"
+    ],
+    [
+      "vaporiera",
+      "Steamer"
+    ],
+    [
+      "pressione",
+      "Pressure cooker"
+    ]
+  ]
+}

@@ -21,3 +21,24 @@
 - Prestazioni del blocco 2: dopo la prova da 20,015 s, Matteo ha autorizzato un suggerimento deterministico senza fissare variabili o ridurre candidati. Risolto mantenendo un unico modello settimanale; massimo finale 1,417832042 s.
 - OR-Tools domain non gestiva l'indice negativo come una lista Python: conversione esplicita in lista nel solo suggerimento, senza modificare il modello.
 - generatore-py/dati era ignorata dalla regola dati/ esistente: classificazione.json incluso esplicitamente nel commit, senza cambiare .gitignore.
+
+
+## Blocco A-B — STOP R4, 4 novembre 2026
+
+Prima di procedere occorre una decisione di Matteo sulla non coincidenza fra fonte OMS e soglie di zuccheri liberi (media <10%, giorno <=12%), sale (media <=5 g, giorno <=6 g) e saturi (media <=10%, giorno <=12%). La fonte Healthy diet indica zuccheri liberi <10% dell'energia giornaliera, sale <5 g/giorno, saturi <=10% dell'energia. Occorre inoltre risolvere la classificazione al Livello 2 con fonte ufficiale di vincoli interni (calorie ±10%, olio 15/37 g, health_score >=6, occasionali). Dettagli e proposta non applicata in resoconti/blocco-AB.md. Nessuna modifica a banco, generatore o database.
+
+
+## Blocco A-B — ripresa con correzioni approvate il 4 novembre 2026
+
+Lo STOP R4 precedente è superato da brief/blocco-AB-correzioni.md. Non riaprire la richiesta sulle soglie già corrette.
+
+Nuovi problemi misurati nella PARTE 0 (dettagli in fase-A/catalogo.md e spazio.md):
+- Attrezzi: solo prototipo mockup/cosa-hai-in-cucina.html, non raccolti dall’onboarding né salvati dal backend; otto codici, fornelli e pentole impliciti e non disattivabili.
+- Allenamenti API: array senza limite globale e duplicati ammessi, quindi nessun massimo finito del fabbisogno backend. L’app attuale, con otto sport distinti a 360 min intensi ciascuno, arriva a 22.804 kcal/giorno; minimo 1.200. Non modificati i limiti approvati.
+- pasti_casa: la UI richiede almeno una cena, ma il backend accetta tutte le cene false; genera.js può poi sostituire giorni_cottura=[] con tutti i giorni.
+- Il banco riduce i pranzi fuori ai feriali e imposta household_size=1; il Python non usa sesso/età, attrezzi o il calendario completo.
+- Domande non nutrizionali: persone in casa servono alla spesa; consenso, nome, avatar, email, tema, notifiche, calendario e impronta dispositivo servono ad account/UI/accesso, non alla scelta nutrizionale dei piatti. Attività, obiettivo, antropometria e sport sono già usati a monte dal calcolo del target.
+- Stagionalità: la voce 170000 (cipolle) ha commento Corn e mesi luglio–novembre; verificare prima del nuovo uso nel generatore.
+- Provenienza pepe_nero_it: source dichiara FDC 171331, che in SR Legacy è poultry seasoning; il pepe nero è 170931. Non trasferire nutrienti dall’ID sbagliato.
+- Salvia/maggiorana: stato fresco dichiarato e macro vicini alle spezie secche; verificare prima di arricchire i micronutrienti.
+- Audit ricette: 431 piatti con almeno un conteggio IT/EN fuori 5–8; 131 con conteggi IT/EN diversi; sospetti semantici separati dai difetti certi in fase-A/catalogo-difetti.json.

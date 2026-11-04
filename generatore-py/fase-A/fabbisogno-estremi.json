@@ -1,0 +1,78 @@
+{
+  "dominio": "app attuale: età 18-100, peso40-220, altezza140-210, massa grassa assente o5-45,8sport una volta ciascuno,360min massimi per sport",
+  "casi_valutati": 1056,
+  "minimo": {
+    "kcal": 1200,
+    "profilo": {
+      "sex": "M",
+      "birth_year": 2008,
+      "height_cm": 140,
+      "occupation_level": "sedentario",
+      "goal": "dimagrimento"
+    },
+    "misura": {
+      "weight_kg": 40,
+      "body_fat_pct": 45
+    },
+    "training_sessions": [],
+    "notes": "neat_met | katch_mcardle | BMR 845 | sport 0 kcal/g | TDEE 1268 | rete minimo_clinico"
+  },
+  "massimo": {
+    "kcal": 22804,
+    "profilo": {
+      "sex": "M",
+      "birth_year": 2008,
+      "height_cm": 140,
+      "occupation_level": "molto_fisico",
+      "goal": "massa"
+    },
+    "misura": {
+      "weight_kg": 220,
+      "body_fat_pct": 5
+    },
+    "training_sessions": [
+      {
+        "activity": "camminata",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      },
+      {
+        "activity": "corsa",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      },
+      {
+        "activity": "ciclismo",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      },
+      {
+        "activity": "pesi",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      },
+      {
+        "activity": "nuoto",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      },
+      {
+        "activity": "squadra",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      },
+      {
+        "activity": "hiit",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      },
+      {
+        "activity": "yoga",
+        "minutes_per_week": 360,
+        "intensity": "intensa"
+      }
+    ],
+    "notes": "neat_met | katch_mcardle | BMR 4884 | sport 11187 kcal/g | TDEE 22199"
+  },
+  "backend_massimo": "non finito: allenamenti() non limita la lunghezza dell'array né i duplicati; la somma di sessioni da1200min non ha massimo. PAL legacy ha solo controllo>0."
+}

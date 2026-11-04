@@ -1,0 +1,382 @@
+[
+  {
+    "alias": "affettati",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "agnello",
+    "codice": "carne_rossa"
+  },
+  {
+    "alias": "almond",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "arachidi",
+    "codice": "arachidi"
+  },
+  {
+    "alias": "bacon",
+    "codice": "maiale"
+  },
+  {
+    "alias": "beans",
+    "codice": "legumi"
+  },
+  {
+    "alias": "beef",
+    "codice": "carne_rossa"
+  },
+  {
+    "alias": "calamari",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "carne bianca",
+    "codice": "carne_bianca"
+  },
+  {
+    "alias": "carne conservata",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "carne processata",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "carne rossa",
+    "codice": "carne_rossa"
+  },
+  {
+    "alias": "ceci",
+    "codice": "legumi"
+  },
+  {
+    "alias": "celiac",
+    "codice": "glutine"
+  },
+  {
+    "alias": "celiachia",
+    "codice": "glutine"
+  },
+  {
+    "alias": "cheese",
+    "codice": "latticini"
+  },
+  {
+    "alias": "chicken",
+    "codice": "carne_bianca"
+  },
+  {
+    "alias": "chickpeas",
+    "codice": "legumi"
+  },
+  {
+    "alias": "clams",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "cod",
+    "codice": "pesce"
+  },
+  {
+    "alias": "cozze",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "crostacei",
+    "codice": "crostacei"
+  },
+  {
+    "alias": "cured meat",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "dairy",
+    "codice": "latticini"
+  },
+  {
+    "alias": "deli meat",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "edamame",
+    "codice": "soia"
+  },
+  {
+    "alias": "egg",
+    "codice": "uova"
+  },
+  {
+    "alias": "eggs",
+    "codice": "uova"
+  },
+  {
+    "alias": "fagioli",
+    "codice": "legumi"
+  },
+  {
+    "alias": "fish",
+    "codice": "pesce"
+  },
+  {
+    "alias": "formaggio",
+    "codice": "latticini"
+  },
+  {
+    "alias": "frumento",
+    "codice": "glutine"
+  },
+  {
+    "alias": "frutta a guscio",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "frutta guscio",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "gamberi",
+    "codice": "crostacei"
+  },
+  {
+    "alias": "gluten",
+    "codice": "glutine"
+  },
+  {
+    "alias": "glutine",
+    "codice": "glutine"
+  },
+  {
+    "alias": "hazelnut",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "insaccati",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "lactose",
+    "codice": "lattosio"
+  },
+  {
+    "alias": "lamb",
+    "codice": "carne_rossa"
+  },
+  {
+    "alias": "latticini",
+    "codice": "latticini"
+  },
+  {
+    "alias": "lattosio",
+    "codice": "lattosio"
+  },
+  {
+    "alias": "legumes",
+    "codice": "legumi"
+  },
+  {
+    "alias": "legumi",
+    "codice": "legumi"
+  },
+  {
+    "alias": "lenticchie",
+    "codice": "legumi"
+  },
+  {
+    "alias": "lentils",
+    "codice": "legumi"
+  },
+  {
+    "alias": "maiale",
+    "codice": "maiale"
+  },
+  {
+    "alias": "mandorle",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "manzo",
+    "codice": "carne_rossa"
+  },
+  {
+    "alias": "merluzzo",
+    "codice": "pesce"
+  },
+  {
+    "alias": "milk",
+    "codice": "lattosio"
+  },
+  {
+    "alias": "molluschi",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "molluscs",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "mozzarella",
+    "codice": "latticini"
+  },
+  {
+    "alias": "mussels",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "nocciole",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "noci",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "nuts",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "octopus",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "pancetta",
+    "codice": "maiale"
+  },
+  {
+    "alias": "peanut",
+    "codice": "arachidi"
+  },
+  {
+    "alias": "peanuts",
+    "codice": "arachidi"
+  },
+  {
+    "alias": "pesce",
+    "codice": "pesce"
+  },
+  {
+    "alias": "pollo",
+    "codice": "carne_bianca"
+  },
+  {
+    "alias": "polpo",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "pork",
+    "codice": "maiale"
+  },
+  {
+    "alias": "poultry",
+    "codice": "carne_bianca"
+  },
+  {
+    "alias": "prawn",
+    "codice": "crostacei"
+  },
+  {
+    "alias": "processed meat",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "prosciutto",
+    "codice": "maiale"
+  },
+  {
+    "alias": "red meat",
+    "codice": "carne_rossa"
+  },
+  {
+    "alias": "ricotta",
+    "codice": "latticini"
+  },
+  {
+    "alias": "salame",
+    "codice": "maiale"
+  },
+  {
+    "alias": "salmon",
+    "codice": "pesce"
+  },
+  {
+    "alias": "salmone",
+    "codice": "pesce"
+  },
+  {
+    "alias": "salumi",
+    "codice": "carne_processata"
+  },
+  {
+    "alias": "shellfish",
+    "codice": "crostacei"
+  },
+  {
+    "alias": "shrimp",
+    "codice": "crostacei"
+  },
+  {
+    "alias": "soia",
+    "codice": "soia"
+  },
+  {
+    "alias": "soy",
+    "codice": "soia"
+  },
+  {
+    "alias": "squid",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "tacchino",
+    "codice": "carne_bianca"
+  },
+  {
+    "alias": "tofu",
+    "codice": "soia"
+  },
+  {
+    "alias": "tonno",
+    "codice": "pesce"
+  },
+  {
+    "alias": "tree nuts",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "tuna",
+    "codice": "pesce"
+  },
+  {
+    "alias": "turkey",
+    "codice": "carne_bianca"
+  },
+  {
+    "alias": "uova",
+    "codice": "uova"
+  },
+  {
+    "alias": "uovo",
+    "codice": "uova"
+  },
+  {
+    "alias": "vongole",
+    "codice": "molluschi"
+  },
+  {
+    "alias": "walnut",
+    "codice": "frutta_guscio"
+  },
+  {
+    "alias": "wheat",
+    "codice": "glutine"
+  },
+  {
+    "alias": "white meat",
+    "codice": "carne_bianca"
+  },
+  {
+    "alias": "yogurt",
+    "codice": "latticini"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "sostituisci.js": [
+    "genera.js",
+    "modelli-pasto.js",
+    "modifiche-piano.js",
+    "piatti-piano.js",
+    "vincoli-swap.js"
+  ],
+  "vincoli-swap.js": [],
+  "modelli-pasto.js": [
+    "bilancia-grassi.js"
+  ],
+  "bilancia-grassi.js": [],
+  "modifiche-piano.js": [
+    "contesto-catalogo.js",
+    "modelli-pasto.js",
+    "quantita-modifiche.js",
+    "ricette-salvate.js",
+    "salvataggio-generazione.js",
+    "vincoli-swap.js"
+  ],
+  "quantita-modifiche.js": [
+    "bilancia-grassi.js",
+    "quantita-frutta-secca.js",
+    "ricette-salvate.js"
+  ],
+  "quantita-frutta-secca.js": [],
+  "ricette-salvate.js": [],
+  "salvataggio-generazione.js": [
+    "contesto-catalogo.js"
+  ],
+  "contesto-catalogo.js": [],
+  "genera.js": [
+    "bilancia-grassi.js",
+    "bilancia-proteine.js",
+    "contesto-catalogo.js",
+    "gruppi-porzioni.js",
+    "ingredienti-piano.js",
+    "migliora-ingredienti.js",
+    "modelli-pasto.js",
+    "pranzo-flessibile.js",
+    "quantita-frutta-secca.js",
+    "recupero-proteico.js",
+    "richiesta-generazione.js",
+    "salvataggio-generazione.js",
+    "vincoli-verificabili.js"
+  ],
+  "gruppi-porzioni.js": [],
+  "bilancia-proteine.js": [],
+  "recupero-proteico.js": [],
+  "ingredienti-piano.js": [
+    "bilancia-grassi.js",
+    "quantita-frutta-secca.js",
+    "ricette-salvate.js"
+  ],
+  "migliora-ingredienti.js": [],
+  "pranzo-flessibile.js": [],
+  "vincoli-verificabili.js": [],
+  "richiesta-generazione.js": [],
+  "piatti-piano.js": [
+    "ricette-salvate.js"
+  ]
+}

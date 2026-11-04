@@ -1,0 +1,602 @@
+[
+  {
+    "regola": "dieta",
+    "descrizione": "Esclude categorie della dieta, con categorie contenute; quattro diete compreso vegano.",
+    "genera": "genera.js:417",
+    "banco": "banco/criteri.js:57",
+    "python": "generatore-py/quadrio_gen/catalogo.py:54",
+    "livello": "1",
+    "fonte": "scelta utente; brief A-B",
+    "decisione": "Invariata; tutte le diete nei profili estremi."
+  },
+  {
+    "regola": "allergie_intolleranze",
+    "descrizione": "Vincoli assoluti risolti a food_id o categoria; riferimenti mancanti non verificabili.",
+    "genera": "genera.js:1425",
+    "banco": "banco/criteri.js:102",
+    "python": "generatore-py/quadrio_gen/catalogo.py:58",
+    "livello": "1",
+    "fonte": "scelta utente; vincoli-verificabili.js",
+    "decisione": "Mai allentare; distinguere allergene e ruolo nutrizionale."
+  },
+  {
+    "regola": "non_graditi",
+    "descrizione": "Preferenze preferibili distinte dai vincoli assoluti, anche su un intero gruppo.",
+    "genera": "genera.js:1435",
+    "banco": "banco/criteri.js:103",
+    "python": "generatore-py/quadrio_gen/quote.py:33",
+    "livello": "3 preferenza",
+    "fonte": "decisione di progetto, 3 novembre 2026; brief parte 3",
+    "decisione": "Priorità più alta dell’obiettivo; non trasformare preferibile in allergia."
+  },
+  {
+    "regola": "solo_italia",
+    "descrizione": "Mercato it e Italia oppure generici con profilo neutro.",
+    "genera": "genera.js:59",
+    "banco": "banco/criteri.js:88",
+    "python": "generatore-py/quadrio_gen/catalogo.py:69",
+    "livello": "1",
+    "fonte": "decisione di progetto; brief A-B",
+    "decisione": "Conservare il perimetro; audit culinario separato, senza riclassificare i piatti."
+  },
+  {
+    "regola": "calorie_giorno",
+    "descrizione": "Energia entro ±10% del target.",
+    "genera": "genera.js:338",
+    "banco": "banco/soglie.json:12",
+    "python": "generatore-py/quadrio_gen/regole.py:10",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione di progetto; correzioni 4 novembre 2026",
+    "decisione": "Valore invariato; non attribuire all’OMS."
+  },
+  {
+    "regola": "calorie_media",
+    "descrizione": "Media energetica settimanale ±3%.",
+    "genera": "ASSENTE come soglia ±3%",
+    "banco": "banco/soglie.json:13",
+    "python": "generatore-py/quadrio_gen/regole.py:11",
+    "livello": "3 allentabile 1",
+    "fonte": "decisione di progetto, 3 novembre 2026",
+    "decisione": "±3%→±5% solo con INFEASIBLE e prova minima."
+  },
+  {
+    "regola": "proteine_minime",
+    "descrizione": "0,9 g/kg/die; sopra BMI30 peso a BMI25.",
+    "genera": "genera.js:247",
+    "banco": "banco/soglie.json:20",
+    "python": "generatore-py/quadrio_gen/regole.py:12",
+    "livello": "2 valore da verificare / 3 se interno",
+    "fonte": "LARN dichiarati; correzioni regola generale",
+    "decisione": "Verificare valore per età e separare la correzione BMI interna dalla fonte."
+  },
+  {
+    "regola": "obiettivo_proteico",
+    "descrizione": "1,2/1,4/1,6 g/kg secondo minuti di forza, riferimento BMI.",
+    "genera": "fabbisogno.js:92",
+    "banco": "banco/soglie.json:370",
+    "python": "generatore-py/quadrio_gen/obiettivo.py:18",
+    "livello": "3 preferenza",
+    "fonte": "decisione di progetto, 9 ottobre 2026",
+    "decisione": "Seconda priorità dell’obiettivo; non confondere obiettivo e minimo."
+  },
+  {
+    "regola": "porzioni",
+    "descrizione": "Tetti per ingrediente/portata e pasta 100/110g secondo modello.",
+    "genera": "gruppi-porzioni.js:69",
+    "banco": "banco/soglie.json:27",
+    "python": "generatore-py/quadrio_gen/regole.py:53",
+    "livello": "2 dove ufficiale / 3 senza allentamento per tetti interni",
+    "fonte": "CREA/SINU per porzioni standard; decisioni progetto per moltiplicatori",
+    "decisione": "Verificare ogni numero; una porzione standard ufficiale non è automaticamente un massimo ufficiale."
+  },
+  {
+    "regola": "fattore_porzione",
+    "descrizione": "Fattore ricetta 0,5–2 e massa reale dopo riduzione olio.",
+    "genera": "genera.js:170",
+    "banco": "banco/criteri.js:180",
+    "python": "generatore-py/quadrio_gen/regole.py:8",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione di progetto; minimo0,5 provvisorio già in DA-FARE",
+    "decisione": "Conservare senza attribuzione scientifica; scale JS e Python sono differenti."
+  },
+  {
+    "regola": "olio",
+    "descrizione": "Massimo 15g/pasto,37g/die; olio riducibile indipendentemente dagli altri ingredienti.",
+    "genera": "genera.js:9",
+    "banco": "banco/soglie.json:41",
+    "python": "generatore-py/quadrio_gen/regole.py:15",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione di progetto, 30 ottobre e2 novembre2026",
+    "decisione": "Valori invariati, etichetta corretta."
+  },
+  {
+    "regola": "olio_minimo",
+    "descrizione": "Minimo min(5g,olio proporzionale) per ricetta con olio.",
+    "genera": "ASSENTE come criterio5g",
+    "banco": "banco/soglie.json:421",
+    "python": "generatore-py/quadrio_gen/regole.py:81",
+    "livello": "3 allentabile 5",
+    "fonte": "decisione di progetto,3 novembre2026",
+    "decisione": "5→3g solo con prova; conservare proporzionalità degli altri ingredienti."
+  },
+  {
+    "regola": "pane",
+    "descrizione": "Massimo150g/die e0 a colazione attuali.",
+    "genera": "Tetti diversi in limitiDi",
+    "banco": "banco/soglie.json:30",
+    "python": "generatore-py/quadrio_gen/regole.py:17",
+    "livello": "2 valoreCREA da verificare; divieto colazione3 senza allentamento",
+    "fonte": "CREA2018pp130–132; decisione di progetto",
+    "decisione": "Passare a125/175/225g per fasce kcal se confermati come derivazione; specificare fonte vs scelta."
+  },
+  {
+    "regola": "sale",
+    "descrizione": "Attuale media5g,tetto6g.",
+    "genera": "genera.js:321",
+    "banco": "banco/soglie.json:151",
+    "python": "generatore-py/quadrio_gen/regole.py:18",
+    "livello": "2",
+    "fonte": "OMS Healthy diet26gennaio2026",
+    "decisione": "Sostituire con <5g OGNI giorno; confronto strettamente inferiore."
+  },
+  {
+    "regola": "saturi",
+    "descrizione": "Attuale media10%,tetto12%.",
+    "genera": "genera.js:321",
+    "banco": "banco/soglie.json:159",
+    "python": "generatore-py/quadrio_gen/regole.py:20",
+    "livello": "2",
+    "fonte": "OMS Healthy diet26gennaio2026",
+    "decisione": "Sostituire con ≤10% energia OGNI giorno."
+  },
+  {
+    "regola": "fibra",
+    "descrizione": "Registrata: max25g,0,014g/kcal; preferenza in Python.",
+    "genera": "genera.js:313",
+    "banco": "banco/soglie.json:362",
+    "python": "generatore-py/quadrio_gen/regole.py:98",
+    "livello": "2 minimo;3 preferenza ulteriore",
+    "fonte": "EFSA2017 tabella2",
+    "decisione": "Minimo25g OGNI giorno; la maggiorazione per kcal è interna."
+  },
+  {
+    "regola": "frutta_verdura",
+    "descrizione": "Frutta fresca+verdura, patate escluse.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "2",
+    "fonte": "OMS Healthy diet",
+    "decisione": "Almeno400g OGNI giorno."
+  },
+  {
+    "regola": "zuccheri_liberi",
+    "descrizione": "Zuccheri aggiunti più miele,sciroppi,succhi.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "2",
+    "fonte": "OMS Healthy diet",
+    "decisione": "<10%energia OGNI giorno;<5% preferenza."
+  },
+  {
+    "regola": "carni_trasformate",
+    "descrizione": "Massimo1 pasto/settimana di carne_processata.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "2 se fonte numerica,altrimenti3 senza allentamento",
+    "fonte": "CREA2018 consumo occasionale; brief",
+    "decisione": "Distinguere occasionalità dalla soglia interna di1pasto."
+  },
+  {
+    "regola": "micronutrienti_AR",
+    "descrizione": "Calcio,ferro,zinco,folati secondo sesso/età.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "2",
+    "fonte": "EFSA2017 tabelle4,6,8,10",
+    "decisione": "Media settimanale≥AR; STOP se oltre3profili impossibili."
+  },
+  {
+    "regola": "micronutrienti_PRI",
+    "descrizione": "Copertura PRI degli obbligatori.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 preferenza",
+    "fonte": "EFSA2017",
+    "decisione": "Terza priorità dell’obiettivo."
+  },
+  {
+    "regola": "micronutrienti_AI",
+    "descrizione": "B12,iodio,D,EPA+DHA.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 obiettivo e avviso",
+    "fonte": "EFSA2017",
+    "decisione": "Mai vincolo; NULL=non verificabile,mai zero."
+  },
+  {
+    "regola": "attrezzi",
+    "descrizione": "Tutti gli attrezzi richiesti dal piatto devono essere posseduti.",
+    "genera": "ASSENTE",
+    "banco": "banco/soglie.json:390 disattivato",
+    "python": "ASSENTE",
+    "livello": "1",
+    "fonte": "scelta utente;mockup app",
+    "decisione": "Attivare; otto codici del prototipo; fornelli/pentole impliciti,non disattivabili."
+  },
+  {
+    "regola": "freddo_veloce",
+    "descrizione": "Principale proteico freddo+amido+verdura,tutti freddi,≤10min.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 modello senza allentamento",
+    "fonte": "decisione29ottobre2026;brief",
+    "decisione": "Aggiungere dati e modello."
+  },
+  {
+    "regola": "colazione_componibile",
+    "descrizione": "Latte/yogurt o alternative+base secca+frutta;accessori con tetto.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 modello senza allentamento",
+    "fonte": "decisione30ottobre2026;brief",
+    "decisione": "Aggiungere come alternativa al piatto; pane escluso."
+  },
+  {
+    "regola": "principali_recenti",
+    "descrizione": "Evitare principali della settimana precedente.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 preferenza forte",
+    "fonte": "brief A-B parte3",
+    "decisione": "Nuovo input facoltativo,test dedicato."
+  },
+  {
+    "regola": "integrali",
+    "descrizione": "Almeno metà porzioni cereali integrali come preferenza.",
+    "genera": "ASSENTE",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 preferenza",
+    "fonte": "brief A-B parte3",
+    "decisione": "Nuovo criterio obiettivo,non vincolo rigido."
+  },
+  {
+    "regola": "health_score",
+    "descrizione": "JS gradini7→6,5→6;Python non filtra ancora il punteggio.",
+    "genera": "genera.js:102",
+    "banco": "ASSENTE",
+    "python": "ASSENTE nel filtro ammesse",
+    "livello": "3 senza allentamento minimo6;preferenza sopra6",
+    "fonte": "decisione4novembre2026",
+    "decisione": "Imporre ≥6 in tutti i percorsi; non citare CLAUDE come fonte sanitaria."
+  },
+  {
+    "regola": "occasione",
+    "descrizione": "JS ammette quotidiano/lungo;Python non applica filtro.",
+    "genera": "genera.js:1181",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione4novembre2026",
+    "decisione": "Escludere occasionali dalla rotazione."
+  },
+  {
+    "regola": "tempo",
+    "descrizione": "Cena dal profilo;pranzo40;colazione15;spuntino10;weekend clamp(cena+15,40,60).",
+    "genera": "genera.js:2495",
+    "banco": "banco/criteri.js:11",
+    "python": "generatore-py/quadrio_gen/metadati.py:34",
+    "livello": "1",
+    "fonte": "scelta utente;decisioni2novembre2026",
+    "decisione": "Non derogare ai tempi dichiarati;JS ha ancora limiti differenti per pranzo/weekend."
+  },
+  {
+    "regola": "tecnica_feriali",
+    "descrizione": "Tecnica semplice nei giorni1–5.",
+    "genera": "genera.js:1670",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione di progetto;genera.js",
+    "decisione": "Ripristinare in banco e Python."
+  },
+  {
+    "regola": "trasportabili",
+    "descrizione": "Pranzi fuori:trasportabile=true;JS calendario per giorno.",
+    "genera": "genera.js:1595",
+    "banco": "banco/criteri.js:11",
+    "python": "generatore-py/quadrio_gen/metadati.py:41",
+    "livello": "1",
+    "fonte": "scelta utente",
+    "decisione": "Conservare e rappresentare tutti i7giorni,non solo feriali globali."
+  },
+  {
+    "regola": "giorni_cucina_avanzi",
+    "descrizione": "Giorni senza cucina solo pronti o avanzi entro2giorni precedenti stessa settimana.",
+    "genera": "genera.js:1667",
+    "banco": "ASSENTE come criterio autonomo nel banco;documentato in README",
+    "python": "generatore-py/quadrio_gen/regole.py:30",
+    "livello": "1",
+    "fonte": "decisione2novembre2026",
+    "decisione": "JS può risalire al secondo precedente senza limite2giorni; Python applica2;aggiungere ricontrollo indipendente nel banco."
+  },
+  {
+    "regola": "ripetizioni_principali",
+    "descrizione": "Ogni principale preparato una volta,settimana;avanzi esclusi.",
+    "genera": "genera.js:13",
+    "banco": "banco/soglie.json:184",
+    "python": "generatore-py/quadrio_gen/regole.py:69",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione3novembre2026",
+    "decisione": "Conservare."
+  },
+  {
+    "regola": "ripetizioni_spuntini",
+    "descrizione": "Stesso spuntino massimo3volte/settimana.",
+    "genera": "genera.js:2301",
+    "banco": "banco/soglie.json:184",
+    "python": "generatore-py/quadrio_gen/regole.py:70",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione di progetto",
+    "decisione": "Conservare."
+  },
+  {
+    "regola": "varieta_settimanale",
+    "descrizione": "Ogni piatto massimo2preparazioni;esenti5pani semplici.",
+    "genera": "PARZIALE:secondi/spuntini",
+    "banco": "banco/soglie.json:526",
+    "python": "generatore-py/quadrio_gen/regole.py:136",
+    "livello": "3 allentabile2",
+    "fonte": "decisione3novembre2026",
+    "decisione": "2→3 solo con prova minima."
+  },
+  {
+    "regola": "varieta_giornaliera",
+    "descrizione": "Ogni dish_id massimo1volta al giorno,esclusi5pani semplici.",
+    "genera": "PARZIALE:principale ingrediente",
+    "banco": "banco/soglie.json:568",
+    "python": "generatore-py/quadrio_gen/regole.py:137",
+    "livello": "3 senza allentamento",
+    "fonte": "decisione3novembre2026",
+    "decisione": "Conservare."
+  },
+  {
+    "regola": "spuntini",
+    "descrizione": "Fino a2/die nel Python;JS input0–3 o automatico.",
+    "genera": "richiesta-generazione.js:1",
+    "banco": "banco/soglie.json:345",
+    "python": "generatore-py/quadrio_gen/regole.py:23",
+    "livello": "3 allentabile3",
+    "fonte": "decisione di progetto",
+    "decisione": "2→3 SOLO sopra2800kcal e dopo prova; input utente esplicito è livello1."
+  },
+  {
+    "regola": "modelli",
+    "descrizione": "Completo,piatto_unico,secondo_contorno;ruolo proteico solo contorno non basta.",
+    "genera": "modelli-pasto.js:2",
+    "banco": "banco/catalogo.js:31",
+    "python": "generatore-py/quadrio_gen/metadati.py:22",
+    "livello": "3 senza allentamento per struttura",
+    "fonte": "decisioni2C e brief",
+    "decisione": "Aggiungere freddo_veloce e colazione componibile senza perdere ruoli."
+  },
+  {
+    "regola": "completi",
+    "descrizione": "Massimo2pasti completi/settimana.",
+    "genera": "modelli-pasto.js:44",
+    "banco": "banco/soglie.json:357",
+    "python": "generatore-py/quadrio_gen/regole.py:22",
+    "livello": "3 allentabile6",
+    "fonte": "decisione2novembre2026",
+    "decisione": "2→3 dopo quinto allentamento."
+  },
+  {
+    "regola": "amido_unico",
+    "descrizione": "Una portata amidacea;accompagnamento cena solo pane/patate.",
+    "genera": "genera.js:1289",
+    "banco": "banco/soglie.json:398",
+    "python": "generatore-py/quadrio_gen/regole.py:80",
+    "livello": "3 allentabile4",
+    "fonte": "decisione3novembre2026",
+    "decisione": "Ammettere pane accanto primo/unico;altra regola amidi cena resta come brief."
+  },
+  {
+    "regola": "ingrediente_giornaliero",
+    "descrizione": "Massimo2portate/die con stesso food_id;esclusioni dichiarate.",
+    "genera": "migliora-ingredienti.js:5",
+    "banco": "banco/soglie.json:432",
+    "python": "generatore-py/quadrio_gen/regole.py:85",
+    "livello": "3 allentabile7",
+    "fonte": "decisione3novembre2026",
+    "decisione": "2→3 solo al settimo passo."
+  },
+  {
+    "regola": "quote",
+    "descrizione": "Frequenze settimanali per6gruppi,esenzioni dieta e minimi azzerati da categorie scelte.",
+    "genera": "genera.js:400",
+    "banco": "banco/criteri.js:208",
+    "python": "generatore-py/quadrio_gen/quote.py:14",
+    "livello": "2 se numero ufficiale,3 se derivazione interna",
+    "fonte": "CREA2018pp130–132;decisione3novembre2026",
+    "decisione": "Separare frequenze consigliate e limiti interni;verificare tutte le colonne kcal."
+  },
+  {
+    "regola": "stagionalita",
+    "descrizione": "Corpus presente solo nel riepilogo spesa;nessun uso nella scelta menu.",
+    "genera": "stagionalita.js:19",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 preferenza",
+    "fonte": "corpus interno esistente;brief",
+    "decisione": "Usare mese di inizio settimana,zona centro;non attribuire al corpus fonti assenti."
+  },
+  {
+    "regola": "concessioni",
+    "descrizione": "JS gradini diversi;Python nessuna scala A-B.",
+    "genera": "genera.js:102",
+    "banco": "banco/criteri.js:51",
+    "python": "generatore-py/quadrio_gen/formato.py:11",
+    "livello": "3 meccanismo",
+    "fonte": "brief A-B",
+    "decisione": "Sostituire con7passi ordinati,ogni passaggio preceduto da INFEASIBLE,non UNKNOWN."
+  },
+  {
+    "regola": "impossibile_minimo",
+    "descrizione": "Nucleo ridotto con controprove,same model gruppi.",
+    "genera": "genera.js:61",
+    "banco": "banco/criteri.js:51",
+    "python": "generatore-py/quadrio_gen/conflitti.py:6",
+    "livello": "3 requisito prodotto",
+    "fonte": "brief blocco4 e A-B",
+    "decisione": "Valido solo dopo tutti gli allentamenti;budget totale25s;non spacciare timeout per impossibilità."
+  },
+  {
+    "regola": "seme",
+    "descrizione": "JS RNG dal seme;Python usa anche punto iniziale tecnico0.",
+    "genera": "genera.js:570",
+    "banco": "metadati seme",
+    "python": "generatore-py/quadrio_gen/modello.py:37",
+    "livello": "3 requisito prodotto",
+    "fonte": "brief A-B",
+    "decisione": "Eliminare punto iniziale fisso;test101/202/303≥50%principali diversi."
+  },
+  {
+    "regola": "household_size",
+    "descrizione": "Letto in JS ma porzioni piano personali;spesa moltiplicata.",
+    "genera": "genera.js:1571",
+    "banco": "banco/client-memoria.js:19",
+    "python": "ASSENTE",
+    "livello": "1 dichiarazione;nessun moltiplicatore piano",
+    "fonte": "app Onboarding:Sets the shopping list,not the plan",
+    "decisione": "Documentare come variabile spesa,non moltiplicare fabbisogno individuale."
+  },
+  {
+    "regola": "famiglie_sapori",
+    "descrizione": "Famiglia/profilo compatibili,pesi paese25,generico6,altro1.",
+    "genera": "genera.js:1604",
+    "banco": "solo misurata",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "L3 solo misurata;non introdurre blocchi stilistici."
+  },
+  {
+    "regola": "salse_industriali",
+    "descrizione": "Massimo1piatto distinto con salsa industriale nella ricerca JS.",
+    "genera": "genera.js:2205",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "L3 solo misurata."
+  },
+  {
+    "regola": "sostituti_senza_glutine",
+    "descrizione": "Esclude sostituti SG non richiesti.",
+    "genera": "genera.js:1285",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "L3 solo misurata;non esclusione sanitaria."
+  },
+  {
+    "regola": "tofu_onnivori",
+    "descrizione": "Tofu/tempeh vietati a onnivori/pescetariani per precedente scelta.",
+    "genera": "genera.js:897",
+    "banco": "ereditata da caricaVincoli",
+    "python": "generatore-py/quadrio_gen/regole.py:37",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "L3 solo misurata: non è scelta alimentare dichiarata dalla persona."
+  },
+  {
+    "regola": "esiti_gusto",
+    "descrizione": "Due rifiuti per gusto negli ultimi300esiti escludono piatto.",
+    "genera": "genera.js:1514",
+    "banco": "ASSENTE:storico vuoto",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "L3 solo misurata;tempo/ingredienti/altro non valgono rifiuto gusto."
+  },
+  {
+    "regola": "piatti_bloccati",
+    "descrizione": "Mantiene giorno/pasto/slot del piatto salvo nuovi divieti.",
+    "genera": "genera.js:1631",
+    "banco": "ASSENTE:blocchi vuoti",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "L3 solo misurata,non nominata dal brief;se input rappresentato,documentare."
+  },
+  {
+    "regola": "swap_giri",
+    "descrizione": "Quattro giri:tempoExtra0/10/15/20,score7/7/6.5/6,paese/ripetizioni.",
+    "genera": "sostituisci.js:9",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "Solo inventario;non modificare sostituisci in questo blocco."
+  },
+  {
+    "regola": "swap_preservazione",
+    "descrizione": "Swap conserva ruoli,tempi,porzioni,quantità giorno e quote settimana.",
+    "genera": "sostituisci.js:138",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "Solo inventario;nuovi criteri non sono ancora applicati allo swap."
+  },
+  {
+    "regola": "cook_passi",
+    "descrizione": "IT/EN5–8passaggi,stesso numero,azione singola,tempo Xmin.",
+    "genera": "CLAUDE.md:36",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "Audit catalogo;nessuna riscrittura ricette nella parte0."
+  },
+  {
+    "regola": "cook_temperature",
+    "descrizione": "Temperature per specie e segnali di cottura della regola7.",
+    "genera": "CLAUDE.md:51",
+    "banco": "ASSENTE",
+    "python": "ASSENTE",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "Audit/DA-FARE;non cambiare automaticamente la sicurezza delle ricette."
+  },
+  {
+    "regola": "ruoli",
+    "descrizione": "Ancora proteica su grammi proteina>=10o>=25%;altri ruoli grammi40o20%.",
+    "genera": "CLAUDE.md:72",
+    "banco": "banco/catalogo.js:67",
+    "python": "generatore-py/quadrio_gen/metadati.py:5",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "Mantenere separazione ruoli/categorie;problemi catalogo segnalati."
+  },
+  {
+    "regola": "integrita_dati",
+    "descrizione": "Foto/hash,letture paginate con ordine unico,DB vietato nel generatore.",
+    "genera": "genera.js:82",
+    "banco": "banco/README.md:27",
+    "python": "generatore-py/quadrio_gen/main.py:17",
+    "livello": "3 solo misurata",
+    "fonte": "codice/progetto attuale;CLAUDE dove indicato",
+    "decisione": "Conservare;tecnica di verifica,non soglia nutrizionale."
+  }
+]

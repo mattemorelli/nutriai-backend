@@ -1,0 +1,16 @@
+{
+  "acquisita_il": "2026-11-04T22:55:54.193257+00:00",
+  "sola_lettura": "on",
+  "identica_riga_per_riga_alla_2F": true,
+  "fotografia_2F_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "tabelle": {
+    "foods": 580,
+    "dishes": 2181,
+    "categorie": 17,
+    "alias_categoria": 95,
+    "dish_ingredients": 8906,
+    "tag_nutrizionali": 88,
+    "categorie_alimenti": 440,
+    "quadrio_internal.catalogo_versione": 1
+  }
+}
