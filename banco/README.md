@@ -98,3 +98,15 @@ Esecuzione completa: `npm run banco -- --adattatore vecchio --semi 101,202,303
 --catalogo banco/catalogo/2026-11-02-2D.json`.
 revisione-italia.md contiene soltanto proposte per tutti i generici nel
 mercato italiano: nessuna riclassificazione culinaria è applicata.
+
+
+## Blocco A-B —5novembre2026
+
+Giudice attivo:criteri-ab.js,versione4 delle soglie. Ricalcolo indipendente dai grammi e dalla fotografia,attrezzi attivi,limitiOMS giornalieri,micronutrienti come minimi prudenti. I dati ignoti non valgono zero. Fonti e livelli in soglie.json.
+
+Il banco può selezionare una raccolta senza cambiare profili.json:
+`node banco/esegui.js --adattatore python --file-profili banco/profili-estremi.json --catalogo banco/catalogo/2026-11-05-2G.json --semi 101,202,303`
+
+La2Gèsolooffline;non usa il database. Le concessioni e le impossibilità richiedono proveINFEASIBLE con nucleo minimo e replay del verificatorePython;un verificatore assente non consente promozioni. La PARTE3deve fornire quel verificatore prima delle esecuzioni definitive.
+
+TestA-B:`node --test banco/test/AB.test.js`. I test storici2B–3b contengono soglie e fixture anteriori alla revisione autorizzata;non sono prove di conformitàA-B. I loro25fallimenti dopo la revisione sono registrati per la migrazione,non nascosti modificando i criteri.

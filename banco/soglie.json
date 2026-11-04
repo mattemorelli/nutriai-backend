@@ -1,28 +1,42 @@
 {
-  "versione": 3,
-  "data_decisione": "2026-11-02",
+  "versione": 4,
+  "data_decisione": "2026-11-05",
   "criteri": {
     "scelte_utente": {
       "valore": 0,
       "fonte": "genera.js:417,885,897,1425; decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "tipo": "rigido",
+      "livello": 1,
+      "allentabile": false,
+      "fonte_precedente": "genera.js:417,885,897,1425; decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "calorie": {
       "valore": {
         "giorno_tolleranza": 0.1,
         "media_tolleranza": 0.03
       },
-      "fonte": "genera.js:375 (giorno); decisione di progetto, 3 novembre 2026 (media ±3%)",
-      "tipo": "rigido"
+      "fonte": "decisione di progetto,2–5novembre2026;genera.js:375 (giorno); decisione di progetto, 3 novembre 2026 (media ±3%)",
+      "tipo": "rigido",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "genera.js:375 (giorno); decisione di progetto, 3 novembre 2026 (media ±3%)",
+      "fonte_ufficiale": null
     },
     "proteine_minime": {
       "valore": {
         "g_kg": 0.9,
         "bmi_correzione": 30,
-        "bmi_riferimento": 25
+        "bmi_riferimento": 25,
+        "g_kg_65_piu": 1.1,
+        "eta_anziani": 65
       },
-      "fonte": "decisione di progetto, 2 novembre 2026 (0,9 g/kg adulti, indicato LARN nel prompt); fabbisogno.js:71 (peso)",
-      "tipo": "rigido"
+      "fonte": "SINU LARN V,tabelle riassuntive2025,paginaPDF11:PRI0,9g/kg18–64;SDT1,1g/kg≥65;correzioneBMI decisione progetto",
+      "tipo": "rigido",
+      "livello": 2,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026 (0,9 g/kg adulti, indicato LARN nel prompt); fabbisogno.js:71 (peso)",
+      "fonte_ufficiale": "https://sinu.it/wp-content/uploads/2025/07/Tabelle-riassuntive_online.pdf"
     },
     "porzioni": {
       "valore": {
@@ -63,7 +77,7 @@
           "piatto_unico": 110
         }
       },
-      "fonte": "gruppi-porzioni.js:69-85; decisione di progetto, 2 novembre 2026 (nessun moltiplicatore; ogni ingrediente); PARTE 2D approvata, nuovi gruppi: fonti_gruppi_2d",
+      "fonte": "decisione di progetto,2–5novembre2026;gruppi-porzioni.js:69-85; decisione di progetto, 2 novembre 2026 (nessun moltiplicatore; ogni ingrediente); PARTE 2D approvata, nuovi gruppi: fonti_gruppi_2d",
       "tipo": "rigido",
       "fonti_gruppi_2d": {
         "frutta_essiccata": {
@@ -130,39 +144,66 @@
           "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
           "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
         }
-      }
+      },
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "gruppi-porzioni.js:69-85; decisione di progetto, 2 novembre 2026 (nessun moltiplicatore; ogni ingrediente); PARTE 2D approvata, nuovi gruppi: fonti_gruppi_2d",
+      "fonte_ufficiale": null
     },
     "olio": {
       "valore": {
         "pasto_g": 15,
         "giorno_g": 37
       },
-      "fonte": "gruppi-porzioni.js:73; valida-porzioni.js:38; decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "fonte": "decisione di progetto,2–5novembre2026;gruppi-porzioni.js:73; valida-porzioni.js:38; decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "gruppi-porzioni.js:73; valida-porzioni.js:38; decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "pane": {
       "valore": {
-        "giorno_g": 150,
+        "giorno_g_per_fascia": [
+          125,
+          175,
+          225
+        ],
+        "confini_kcal": [
+          1750,
+          2250
+        ],
         "colazione_g": 0
       },
-      "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "fonte": "decisione di progetto,2–5novembre2026;decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": "CREA2018,tabella9.1,p130,50g×2,5/3,5/4,5porzioni;uso come tetto=decisione progetto"
     },
     "sale": {
       "valore": {
-        "media_g": 5,
-        "giorno_g": 6
+        "giorno_g": 5,
+        "strettamente_inferiore": true
       },
-      "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "fonte": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+      "tipo": "rigido",
+      "livello": 2,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"
     },
     "saturi": {
       "valore": {
-        "media_frazione_energia": 0.1,
-        "giorno_frazione_energia": 0.12
+        "giorno_frazione_energia": 0.1
       },
-      "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "fonte": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+      "tipo": "rigido",
+      "livello": 2,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"
     },
     "tempo": {
       "valore": {
@@ -179,15 +220,23 @@
         "pronti_min": 0
       },
       "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "tipo": "rigido",
+      "livello": 1,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "ripetizioni": {
       "valore": {
         "principali": 1,
         "spuntino": 3
       },
-      "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "fonte": "decisione di progetto,2–5novembre2026;decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "solo_italia": {
       "valore": {
@@ -201,7 +250,11 @@
         ]
       },
       "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "tipo": "rigido",
+      "livello": 1,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "quote": {
       "valore": {
@@ -230,7 +283,7 @@
           "max": 3
         }
       },
-      "fonte": "CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026",
+      "fonte": "decisione di progetto,2–5novembre2026;CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026",
       "tipo": "rigido",
       "documento": {
         "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO.pdf",
@@ -340,42 +393,66 @@
           "formaggi"
         ],
         "regola": "Minimo zero per qualunque scelta sulla categoria omonima, di qualunque severità; alimento singolo escluso. Massimi invariati; gruppi esclusi dalla dieta a zero. Allergie/intolleranze trasferiscono la consigliata ai legumi."
-      }
+      },
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026",
+      "fonte_ufficiale": null
     },
     "spuntini": {
       "valore": 2,
       "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "rigido"
+      "tipo": "rigido",
+      "livello": 3,
+      "allentabile": true,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "modelli": {
       "valore": {
         "ammessi": [
           "completo",
           "piatto_unico",
-          "secondo_contorno"
+          "secondo_contorno",
+          "freddo_veloce"
         ],
         "completo_settimana_max": 2
       },
-      "fonte": "decisione di progetto, 2 novembre 2026 (definizione piatto_unico PARTE 2C); modelli-pasto.js:99-150 (altre strutture e massimo completo invariati)",
-      "tipo": "rigido"
+      "fonte": "decisione di progetto,2–5novembre2026;decisione di progetto, 2 novembre 2026 (definizione piatto_unico PARTE 2C); modelli-pasto.js:99-150 (altre strutture e massimo completo invariati)",
+      "tipo": "rigido",
+      "livello": 3,
+      "allentabile": true,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026 (definizione piatto_unico PARTE 2C); modelli-pasto.js:99-150 (altre strutture e massimo completo invariati)",
+      "fonte_ufficiale": null
     },
     "fibra": {
       "valore": {
-        "min_g": 25,
-        "g_kcal": 0.014
+        "min_g": 25
       },
-      "fonte": "genera.js:325",
-      "tipo": "registrato"
+      "fonte": "EFSA2017 Dietary Reference Values Summary report;https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf tabella2,25g/die",
+      "tipo": "rigido",
+      "livello": 2,
+      "allentabile": false,
+      "fonte_precedente": "genera.js:325",
+      "fonte_ufficiale": "EFSA2017 Dietary Reference Values Summary report;https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf tabella2,25g/die"
     },
     "obiettivo_proteico": {
       "valore": "protein_g_min",
       "fonte": "fabbisogno.js:92-95",
-      "tipo": "registrato"
+      "tipo": "registrato",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "fabbisogno.js:92-95",
+      "fonte_ufficiale": null
     },
     "non_graditi": {
       "valore": "presenze",
       "fonte": "vincoli-verificabili.js:2; decisione di progetto, 2 novembre 2026",
-      "tipo": "registrato"
+      "tipo": "registrato",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "vincoli-verificabili.js:2; decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "diagnostica": {
       "valore": [
@@ -385,15 +462,33 @@
         "seme"
       ],
       "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "registrato"
+      "tipo": "registrato",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "attrezzi": {
       "valore": {
-        "attivo": false,
-        "motivo": "Nessun dato strutturato sugli attrezzi necessari ai piatti"
+        "attivo": true,
+        "codici": [
+          "forno",
+          "frullatore",
+          "mixer",
+          "piastra",
+          "microonde",
+          "friggitrice",
+          "vaporiera",
+          "pressione"
+        ],
+        "fornelli_pentole_impliciti": true
       },
       "fonte": "decisione di progetto, 2 novembre 2026",
-      "tipo": "registrato"
+      "tipo": "rigido",
+      "livello": 1,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 2 novembre 2026",
+      "fonte_ufficiale": null
     },
     "amido_unico": {
       "valore": {
@@ -416,7 +511,11 @@
       },
       "fonte": "decisione di progetto, 3 novembre 2026",
       "tipo": "rigido",
-      "definizione": "Pranzo/cena: portata con ruolo base_amidacea o ingrediente del gruppo pane. A cena il contorno amidaceo deve avere pane o patate, senza altri amidi classificati."
+      "definizione": "Pranzo/cena: portata con ruolo base_amidacea o ingrediente del gruppo pane. A cena il contorno amidaceo deve avere pane o patate, senza altri amidi classificati.",
+      "livello": 3,
+      "allentabile": true,
+      "fonte_precedente": "decisione di progetto, 3 novembre 2026",
+      "fonte_ufficiale": null
     },
     "olio_minimo": {
       "valore": {
@@ -427,7 +526,11 @@
       },
       "fonte": "decisione di progetto, 3 novembre 2026",
       "tipo": "rigido",
-      "definizione": "Per portata con olio nella ricetta 2F: somma oli serviti >= min(5, somma oli ricetta * fattore unico dei non oli). Fattori non uniformi o indeterminabili sono errori espliciti."
+      "definizione": "Per portata con olio nella ricetta 2F: somma oli serviti >= min(5, somma oli ricetta * fattore unico dei non oli). Fattori non uniformi o indeterminabili sono errori espliciti.",
+      "livello": 3,
+      "allentabile": true,
+      "fonte_precedente": "decisione di progetto, 3 novembre 2026",
+      "fonte_ufficiale": null
     },
     "ingrediente_giornaliero": {
       "valore": {
@@ -521,7 +624,11 @@
         "timo_it": "Timo fresco",
         "vaniglia_it": "Vaniglia",
         "zenzero_it": "Zenzero fresco"
-      }
+      },
+      "livello": 3,
+      "allentabile": true,
+      "fonte_precedente": "decisione di progetto, 3 novembre 2026",
+      "fonte_ufficiale": null
     },
     "varieta_settimanale": {
       "valore": {
@@ -563,7 +670,11 @@
           "food_id": "pane_comune_crea"
         }
       ],
-      "interpretazione": "Conta solo le preparazioni: avanzo=true escluso."
+      "interpretazione": "Conta solo le preparazioni: avanzo=true escluso.",
+      "livello": 3,
+      "allentabile": true,
+      "fonte_precedente": "decisione di progetto, 3 novembre 2026",
+      "fonte_ufficiale": null
     },
     "varieta_giornaliera": {
       "valore": {
@@ -605,7 +716,186 @@
           "food_id": "pane_comune_crea"
         }
       ],
-      "interpretazione": "Conta ogni presenza nel giorno, anche avanzo=true."
+      "interpretazione": "Conta ogni presenza nel giorno, anche avanzo=true.",
+      "livello": 3,
+      "allentabile": false,
+      "fonte_precedente": "decisione di progetto, 3 novembre 2026",
+      "fonte_ufficiale": null
+    },
+    "calorie_media": {
+      "valore": {
+        "tolleranza": 0.03,
+        "rilassata": 0.05
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto,3novembre2026",
+      "tipo": "rigido",
+      "allentabile": true,
+      "fonte_ufficiale": null
+    },
+    "frutta_verdura": {
+      "valore": {
+        "min_g_giorno": 400,
+        "patate_escluse": true
+      },
+      "livello": 2,
+      "fonte": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"
+    },
+    "zuccheri_liberi": {
+      "valore": {
+        "massima_frazione_energia": 0.1,
+        "strettamente_inferiore": true,
+        "preferenza": 0.05
+      },
+      "livello": 2,
+      "fonte": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": "OMS Healthy diet,26gennaio2026;https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"
+    },
+    "carni_trasformate": {
+      "valore": {
+        "massimo_pasti_settimana": 1
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto,4novembre2026;CREA2018diceoccasionale,non prescrive1pasto",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "voto_salute": {
+      "valore": {
+        "minimo": 6
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto,4novembre2026",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "piatti_occasionali": {
+      "valore": {
+        "ammessi": false
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto,4novembre2026",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "tecnica_feriali": {
+      "valore": {
+        "ammessa": "semplice"
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto;regola esistente genera.js,confermata4novembre2026",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "pane_colazione": {
+      "valore": {
+        "massimo_g": 0
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto,2novembre2026",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "trasportabili": {
+      "valore": {
+        "pranzi_fuori": true
+      },
+      "livello": 1,
+      "fonte": "scelta dichiarata utente",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "avanzi_giorni_senza_cucina": {
+      "valore": {
+        "massimo_giorni": 2,
+        "stessa_settimana": true
+      },
+      "livello": 1,
+      "fonte": "decisione di progetto,sicurezza avanzi,2novembre2026",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "micronutrienti": {
+      "valore": {
+        "AR": {
+          "calcio_18_24": 860,
+          "calcio_25_piu": 750,
+          "ferro_uomini_menopausa": 6,
+          "ferro_donne_fertili": 7,
+          "zinco_uomini_fitati600": 9.3,
+          "zinco_uomini_fitati900": 11,
+          "zinco_donne_fitati600": 7.6,
+          "zinco_donne_fitati900": 8.9,
+          "folati_DFE": 250
+        },
+        "PRI": {
+          "calcio_18_24": 1000,
+          "calcio_25_piu": 950,
+          "ferro_uomini_menopausa": 11,
+          "ferro_donne_fertili": 16,
+          "zinco_uomini_fitati600": 11.7,
+          "zinco_uomini_fitati900": 14,
+          "zinco_donne_fitati600": 9.3,
+          "zinco_donne_fitati900": 11,
+          "folati_DFE": 330
+        },
+        "stato_dalla_fotografia": true,
+        "somme_solo_valori_noti": true
+      },
+      "livello": 2,
+      "fonte": "EFSA2017 Dietary Reference Values Summary report;https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdftabelle4–11;fitati600/900 e menopausa50anni=ipotesi di progetto",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": "EFSA2017 Dietary Reference Values Summary report;https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdftabelle4–11;fitati600/900 e menopausa50anni=ipotesi di progetto"
+    },
+    "micronutrienti_AI": {
+      "valore": {
+        "B12_ug": 4,
+        "iodio_ug": 150,
+        "vitaminaD_ug": 15,
+        "EPA_DHA_mg": 250
+      },
+      "livello": 3,
+      "fonte": "EFSA2017 Dietary Reference Values Summary report;https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdfAI,soloobiettivoeavviso",
+      "tipo": "registrato",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "trasparenza_nutrizionale": {
+      "valore": {
+        "minimi_prudenti": true,
+        "percentuale_grammi_ignoti": true,
+        "avvisi_obbligatori": true
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto,5novembre2026",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
+    },
+    "concessioni": {
+      "valore": {
+        "richiede_INFEASIBLE": true,
+        "richiede_minimo": true,
+        "replay_banco": true
+      },
+      "livello": 3,
+      "fonte": "decisione di progetto,4novembre2026",
+      "tipo": "rigido",
+      "allentabile": false,
+      "fonte_ufficiale": null
     }
   },
   "interpretazioni": {
@@ -645,5 +935,43 @@
     101,
     202,
     303
+  ],
+  "allentamenti": [
+    {
+      "criterio": "calorie_media",
+      "prima": 0.03,
+      "dopo": 0.05
+    },
+    {
+      "criterio": "varieta_settimanale",
+      "prima": 2,
+      "dopo": 3
+    },
+    {
+      "criterio": "spuntini",
+      "prima": 2,
+      "dopo": 3,
+      "condizione": "kcal>2800"
+    },
+    {
+      "criterio": "amido_unico",
+      "prima": "solo1portata",
+      "dopo": "pane accanto primo/unico"
+    },
+    {
+      "criterio": "olio_minimo",
+      "prima": 5,
+      "dopo": 3
+    },
+    {
+      "criterio": "modelli",
+      "prima": 2,
+      "dopo": 3
+    },
+    {
+      "criterio": "ingrediente_giornaliero",
+      "prima": 2,
+      "dopo": 3
+    }
   ]
 }

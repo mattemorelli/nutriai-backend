@@ -52,3 +52,5 @@ Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86
 ## Modalità notte — 5 novembre 2026
 - Backend: limitare numero di sessioni, duplicati e carico globale di allenamento. Il massimoUI22804kcal deriva da8sport distinti contemporaneamente al massimo; la duplicazione non limitata nell'API rende il massimo illimitato. Non attribuire il massimoUI finito ai duplicati: sono due problemi separati. Per il bloccoA-B massimo5000kcal autorizzato.
 - STOP1.1 precedente superato dal criterio ponderato e dalle stime autorizzate in chat. Nessun DB modificato: 2G/2H solo offline.
+
+- Test storici del banco:59PASSA prima della revisione;dopo A-B34PASSA/25FALLISCE perché fixture/snapshot impongono regole precedenti e mancano i nuovi dati. Migrare a scenariA-B mantenendo i controlli sostanziali;non ridurre i nuovi criteri per farli passare.9testA-B dedicati già passano.

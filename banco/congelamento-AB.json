@@ -1,0 +1,10 @@
+{
+  "decisione": "R1:congelamento dopoPARTE2,5novembre2026",
+  "sha256": {
+    "banco/soglie.json": "8a56884d384e9be382dbb249d233f8fdb15396327d139ba0f3149d35f1f7f61b",
+    "banco/criteri.js": "fbd86905aeb246378c849934aa2e1f4dc71c5ea92fc686907a8a6903a7dd236e",
+    "banco/criteri-ab.js": "7c283edffc33546bf53a953733828e9a315989e072020e7cf0efbc497cb006af",
+    "banco/profili.json": "2f2dc0aaff7d4a6244b662917ec32becd3d98874bb8a81c3c74f94cfb7d7a24f",
+    "banco/profili-estremi.json": "92b2c344e281c11140d9436d60814b532b3fbd0f8cd3e6a645324a3c3abc533d"
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "versione": 3,
+  "data_decisione": "2026-11-02",
+  "criteri": {
+    "scelte_utente": {
+      "valore": 0,
+      "fonte": "genera.js:417,885,897,1425; decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "calorie": {
+      "valore": {
+        "giorno_tolleranza": 0.1,
+        "media_tolleranza": 0.03
+      },
+      "fonte": "genera.js:375 (giorno); decisione di progetto, 3 novembre 2026 (media ±3%)",
+      "tipo": "rigido"
+    },
+    "proteine_minime": {
+      "valore": {
+        "g_kg": 0.9,
+        "bmi_correzione": 30,
+        "bmi_riferimento": 25
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026 (0,9 g/kg adulti, indicato LARN nel prompt); fabbisogno.js:71 (peso)",
+      "tipo": "rigido"
+    },
+    "porzioni": {
+      "valore": {
+        "gruppi": {
+          "pane": 60,
+          "patate": 250,
+          "verdura": 300,
+          "carne_rossa": 100,
+          "carne_bianca": 150,
+          "pesce_fresco": 180,
+          "pesce_conservato": 80,
+          "uova": 100,
+          "legumi": 200,
+          "formaggio_leggero": 100,
+          "formaggio_grasso": 50,
+          "olio": 15,
+          "frutta_secca": 30,
+          "frutta_fresca": 225,
+          "latte": 250,
+          "yogurt": 188,
+          "cereali_colazione": 45,
+          "fette_biscottate": 30,
+          "biscotti_secchi": 38,
+          "tofu_tempeh": 200,
+          "crostacei_molluschi": 180,
+          "polenta": 582,
+          "frutta_essiccata": 30,
+          "farina_legumi": 50,
+          "farine_cereali": 80,
+          "olive": 30,
+          "marmellata": 10,
+          "cioccolato": 10,
+          "miele": 5,
+          "zucchero": 5
+        },
+        "pasta_riso": {
+          "primo_con_secondo": 100,
+          "piatto_unico": 110
+        }
+      },
+      "fonte": "gruppi-porzioni.js:69-85; decisione di progetto, 2 novembre 2026 (nessun moltiplicatore; ogni ingrediente); PARTE 2D approvata, nuovi gruppi: fonti_gruppi_2d",
+      "tipo": "rigido",
+      "fonti_gruppi_2d": {
+        "frutta_essiccata": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Datteri, fichi secchi, albicocche secche, uvetta\"",
+          "punto_esatto": "CREA Linee guida 2018, tabella 9.1 p. 131, frutta essiccata",
+          "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA%2BDEFINITIVO%2B(1).pdf/3c13ff3d-74dc-88d7-0985-4678aec18537?t=1579191262173",
+          "unita": "g di alimento essiccato",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "farina_legumi": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Farina di ceci\"",
+          "punto_esatto": "SINU LARN V revisione 2024, paragrafo Legumi, p. stampata 10 (pagina PDF 10), farine di legumi",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g a secco",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "farine_cereali": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Farina di mais, di riso, 00; farina di mais per polenta\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Cereali p. stampata 10; tabella 2 p. stampata 16 (pagina PDF 16), farine",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g a secco",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "olive": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Olive\"",
+          "punto_esatto": "CREA Tabelle di composizione, schede 008810 Olive nere e 008820 Olive verdi, campo Porzione",
+          "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/008820",
+          "unita": "g di parte edibile",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "marmellata": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Marmellata\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Dolciumi p. stampata 12; tabella 2 p. stampata 17 (pagina PDF 17), marmellata",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "cioccolato": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Cioccolato fondente\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Dolciumi p. stampata 12; tabella 2 p. stampata 17 (pagina PDF 17), voce generale cioccolato applicata al fondente",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "miele": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Miele\"",
+          "punto_esatto": "SINU LARN V revisione 2024, Dolciumi p. stampata 12; tabella 2 p. stampata 17 (pagina PDF 17), miele",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        },
+        "zucchero": {
+          "riferimento": "banco/proposte-tetti.md, riga \"Zucchero\"",
+          "punto_esatto": "SINU LARN V revisione 2024, tabella 2 p. stampata 17 (pagina PDF 17), zucchero",
+          "url": "https://sinu.it/wp-content/uploads/2025/01/Standard-Quantitativi-delle-Porzioni.pdf",
+          "unita": "g",
+          "applicazione": "per ingrediente nella singola portata, senza moltiplicatori",
+          "approvazione": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+        }
+      }
+    },
+    "olio": {
+      "valore": {
+        "pasto_g": 15,
+        "giorno_g": 37
+      },
+      "fonte": "gruppi-porzioni.js:73; valida-porzioni.js:38; decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "pane": {
+      "valore": {
+        "giorno_g": 150,
+        "colazione_g": 0
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "sale": {
+      "valore": {
+        "media_g": 5,
+        "giorno_g": 6
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "saturi": {
+      "valore": {
+        "media_frazione_energia": 0.1,
+        "giorno_frazione_energia": 0.12
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "tempo": {
+      "valore": {
+        "cena_feriale": "profilo.cena_min",
+        "pranzo_feriale": 40,
+        "weekend": {
+          "da": "profilo.cena_min",
+          "aggiunta": 15,
+          "min": 40,
+          "max": 60
+        },
+        "colazione": 15,
+        "spuntino": 10,
+        "pronti_min": 0
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "ripetizioni": {
+      "valore": {
+        "principali": 1,
+        "spuntino": 3
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "solo_italia": {
+      "valore": {
+        "paese": "italia",
+        "profilo_generico": "neutro",
+        "paesi_generici": [
+          "mediterraneo_generico",
+          "asia_generico",
+          "latino_generico",
+          "centro_nord_generico"
+        ]
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "quote": {
+      "valore": {
+        "carne_rossa": {
+          "min": 0,
+          "max": 1
+        },
+        "carne_bianca": {
+          "min": 1,
+          "max": 3
+        },
+        "pesce": {
+          "min": 2,
+          "max": 4
+        },
+        "legumi": {
+          "min": 2,
+          "max": null
+        },
+        "uova": {
+          "min": 1,
+          "max": 2
+        },
+        "formaggi": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "fonte": "CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "documento": {
+        "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO.pdf",
+        "sha256": "9b8bb3efe4a575ca456dd6bc5631dae61c15fba01bd25120539811b61965e991",
+        "tabella": "9.1, pagine stampate 130-132 (pagine PDF 131-133)",
+        "testi": {
+          "legumi": "p. 59: 2-4 porzioni, consentito consumo maggiore",
+          "pesce": "p. 75: almeno 2-3 volte",
+          "uova": "pp. 75, 87, 127: 2-4 uova"
+        }
+      },
+      "consigliate": {
+        "colonne_kcal": [
+          1500,
+          2000,
+          2500
+        ],
+        "soglie_colonne": [
+          1750,
+          2250
+        ],
+        "carne_rossa": [
+          1,
+          1,
+          1
+        ],
+        "carne_bianca": [
+          1,
+          2,
+          3
+        ],
+        "pesce": [
+          2,
+          3,
+          4
+        ],
+        "legumi": [
+          3,
+          3,
+          3
+        ],
+        "uova": [
+          1,
+          1.5,
+          2
+        ],
+        "formaggi": [
+          3,
+          3,
+          3
+        ]
+      },
+      "crea_porzione_settimana": {
+        "carne_rossa": [
+          1,
+          1,
+          1
+        ],
+        "carne_bianca": [
+          1,
+          2,
+          3
+        ],
+        "pesce_fresco": [
+          2,
+          2,
+          3
+        ],
+        "pesce_conservato": [
+          0,
+          1,
+          1
+        ],
+        "uova_singole": [
+          2,
+          3,
+          4
+        ],
+        "legumi": [
+          3,
+          3,
+          3
+        ],
+        "formaggi": [
+          3,
+          3,
+          3
+        ]
+      },
+      "interpretazione": {
+        "conteggio": "Un gruppo per pasto di pranzo/cena, dalle sole portate principali primo/secondo con ruolo proteina_principale; duplicati nello stesso pasto contano una volta.",
+        "formaggi": "Ancora proteica F1 della ricetta base in formaggio_leggero o formaggio_grasso; latte e yogurt esclusi. Non cambia il metadato gruppo_proteico del formato.",
+        "uova": "Un pasto corrisponde a due uova: scelta di progetto.",
+        "legumi_max": "null significa nessun massimo; gruppi esclusi dalla dieta sempre a zero.",
+        "non_gradito": "Sostituita dalla regola minimi_azzerati del blocco 4: qualunque scelta sulla categoria omonima azzera soltanto il minimo; crostacei/molluschi da soli non azzerano pesce.",
+        "sostituzione": "Consigliata legumi += consigliate di carne_rossa/carne_bianca/pesce esclusi dalla dieta; consigliata dei gruppi esclusi zero.",
+        "consigliate": "Solo registrate, non boccianti. Colonna 1500 sotto 1750 kcal; 2000 da 1750 a 2250 comprese; 2500 sopra 2250."
+      },
+      "minimi_azzerati": {
+        "fonte": "decisione di progetto, 3 novembre 2026",
+        "categorie": [
+          "carne_rossa",
+          "carne_bianca",
+          "pesce",
+          "uova",
+          "legumi",
+          "formaggi"
+        ],
+        "regola": "Minimo zero per qualunque scelta sulla categoria omonima, di qualunque severità; alimento singolo escluso. Massimi invariati; gruppi esclusi dalla dieta a zero. Allergie/intolleranze trasferiscono la consigliata ai legumi."
+      }
+    },
+    "spuntini": {
+      "valore": 2,
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "rigido"
+    },
+    "modelli": {
+      "valore": {
+        "ammessi": [
+          "completo",
+          "piatto_unico",
+          "secondo_contorno"
+        ],
+        "completo_settimana_max": 2
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026 (definizione piatto_unico PARTE 2C); modelli-pasto.js:99-150 (altre strutture e massimo completo invariati)",
+      "tipo": "rigido"
+    },
+    "fibra": {
+      "valore": {
+        "min_g": 25,
+        "g_kcal": 0.014
+      },
+      "fonte": "genera.js:325",
+      "tipo": "registrato"
+    },
+    "obiettivo_proteico": {
+      "valore": "protein_g_min",
+      "fonte": "fabbisogno.js:92-95",
+      "tipo": "registrato"
+    },
+    "non_graditi": {
+      "valore": "presenze",
+      "fonte": "vincoli-verificabili.js:2; decisione di progetto, 2 novembre 2026",
+      "tipo": "registrato"
+    },
+    "diagnostica": {
+      "valore": [
+        "gradino",
+        "concessioni",
+        "tempo_ms",
+        "seme"
+      ],
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "registrato"
+    },
+    "attrezzi": {
+      "valore": {
+        "attivo": false,
+        "motivo": "Nessun dato strutturato sugli attrezzi necessari ai piatti"
+      },
+      "fonte": "decisione di progetto, 2 novembre 2026",
+      "tipo": "registrato"
+    },
+    "amido_unico": {
+      "valore": {
+        "massimo_portate": 1,
+        "gruppi_pane": [
+          "pane"
+        ],
+        "gruppi_patate": [
+          "patate"
+        ],
+        "altri_gruppi_amidacei": [
+          "pasta_riso",
+          "polenta",
+          "farine_cereali",
+          "farina_legumi",
+          "fette_biscottate",
+          "cereali_colazione",
+          "biscotti_secchi"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "definizione": "Pranzo/cena: portata con ruolo base_amidacea o ingrediente del gruppo pane. A cena il contorno amidaceo deve avere pane o patate, senza altri amidi classificati."
+    },
+    "olio_minimo": {
+      "valore": {
+        "minimo_g": 5,
+        "gruppi_olio": [
+          "olio"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "definizione": "Per portata con olio nella ricetta 2F: somma oli serviti >= min(5, somma oli ricetta * fattore unico dei non oli). Fattori non uniformi o indeterminabili sono errori espliciti."
+    },
+    "ingrediente_giornaliero": {
+      "valore": {
+        "massimo_portate": 2,
+        "gruppi_esclusi": [
+          "olio",
+          "pane"
+        ],
+        "food_id_esclusi": [
+          "169230",
+          "170075",
+          "170917",
+          "170923",
+          "170929",
+          "171315",
+          "171321",
+          "171323",
+          "171328",
+          "171329",
+          "173468",
+          "173471",
+          "173475",
+          "aneto_it",
+          "anice_stellato_it",
+          "basilico_it",
+          "basilico_thai_it",
+          "cannella_it",
+          "cardamomo_it",
+          "citronella_it",
+          "coriandolo_it",
+          "curcuma_it",
+          "curry_it",
+          "erba_cipollina_it",
+          "estragone_it",
+          "kummel_it",
+          "limone_it",
+          "maggiorana_it",
+          "menta_it",
+          "noce_moscata_it",
+          "pepe_nero_it",
+          "prezzemolo_it",
+          "rosmarino_it",
+          "salvia_it",
+          "scorza_limone_it",
+          "succo_limone_it",
+          "timo_it",
+          "vaniglia_it",
+          "zenzero_it"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "fonte_elenco": "foods della fotografia banco/catalogo/2026-11-03-2F.json; sale, aglio, limone (compresi succo/scorza), spezie ed erbe aromatiche, elenco nominativo esplicito; nessuna esclusione per categorie allergeniche o altri gruppi.",
+      "nomi_esclusi": {
+        "169230": "Aglio",
+        "170075": "Erba cipollina disidratata",
+        "170917": "Alloro",
+        "170923": "Semi di cumino",
+        "170929": "Senape in polvere",
+        "171315": "Pepe della Giamaica",
+        "171321": "Chiodi di garofano",
+        "171323": "Semi di finocchio",
+        "171328": "Origano secco",
+        "171329": "Paprika",
+        "173468": "Sale",
+        "173471": "Estratto di vaniglia",
+        "173475": "Menta verde",
+        "aneto_it": "Aneto",
+        "anice_stellato_it": "Anice stellato",
+        "basilico_it": "Basilico fresco",
+        "basilico_thai_it": "Basilico thai",
+        "cannella_it": "Cannella",
+        "cardamomo_it": "Cardamomo",
+        "citronella_it": "Citronella",
+        "coriandolo_it": "Coriandolo fresco",
+        "curcuma_it": "Curcuma in polvere",
+        "curry_it": "Curry in polvere",
+        "erba_cipollina_it": "Erba cipollina",
+        "estragone_it": "Estragone fresco",
+        "kummel_it": "Kümmel (cumino dei prati)",
+        "limone_it": "Limone",
+        "maggiorana_it": "Maggiorana",
+        "menta_it": "Menta fresca",
+        "noce_moscata_it": "Noce moscata",
+        "pepe_nero_it": "Pepe nero",
+        "prezzemolo_it": "Prezzemolo",
+        "rosmarino_it": "Rosmarino",
+        "salvia_it": "Salvia",
+        "scorza_limone_it": "Scorza di limone",
+        "succo_limone_it": "Succo di limone",
+        "timo_it": "Timo fresco",
+        "vaniglia_it": "Vaniglia",
+        "zenzero_it": "Zenzero fresco"
+      }
+    },
+    "varieta_settimanale": {
+      "valore": {
+        "massimo": 2,
+        "dish_id_esclusi": [
+          "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "bbbbbbbb-0000-0000-0000-000000000001"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "piatti_esclusi": [
+        {
+          "dish_id": "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "nome": "Pane",
+          "food_id": "pane_comune_crea"
+        },
+        {
+          "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "nome": "Pane senza glutine",
+          "food_id": "pane_senza_glutine_it"
+        },
+        {
+          "dish_id": "bbbbbbbb-0000-0000-0000-000000000001",
+          "nome": "Pane comune",
+          "food_id": "pane_comune_crea"
+        }
+      ],
+      "interpretazione": "Conta solo le preparazioni: avanzo=true escluso."
+    },
+    "varieta_giornaliera": {
+      "valore": {
+        "massimo": 1,
+        "dish_id_esclusi": [
+          "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "bbbbbbbb-0000-0000-0000-000000000001"
+        ]
+      },
+      "fonte": "decisione di progetto, 3 novembre 2026",
+      "tipo": "rigido",
+      "piatti_esclusi": [
+        {
+          "dish_id": "310c3710-c4ed-44eb-930d-e9de7413d218",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+          "nome": "Pane integrale",
+          "food_id": "pane_integrale_it"
+        },
+        {
+          "dish_id": "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+          "nome": "Pane",
+          "food_id": "pane_comune_crea"
+        },
+        {
+          "dish_id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+          "nome": "Pane senza glutine",
+          "food_id": "pane_senza_glutine_it"
+        },
+        {
+          "dish_id": "bbbbbbbb-0000-0000-0000-000000000001",
+          "nome": "Pane comune",
+          "food_id": "pane_comune_crea"
+        }
+      ],
+      "interpretazione": "Conta ogni presenza nel giorno, anche avanzo=true."
+    }
+  },
+  "interpretazioni": {
+    "pronti": {
+      "gruppi": [
+        "pane",
+        "frutta_fresca",
+        "frutta_secca",
+        "yogurt",
+        "latte",
+        "cereali_colazione",
+        "fette_biscottate",
+        "biscotti_secchi"
+      ],
+      "nomi_regex": "\\b(gallett[ae]|cracker|acqua|sale|miele|zucchero|cannella|cacao)\\b",
+      "cottura_regex": "boll|cuoc|cuoci|cottura|frig|rosol|tosta|inforn|forno|griglia|scalda|bake|boil|cook|roast|heat|toast",
+      "regola": "Zero solo se tutti gli ingredienti sono pronti e i passi non richiedono cottura. Altrimenti prep_min, mai un tempo inventato.",
+      "fonte": "decisione di progetto, 2 novembre 2026"
+    },
+    "porzioni": "Tetto per ingrediente di ogni portata. Pasta/riso: 110g nel piatto unico, 100g negli altri modelli. Nessuna esenzione per condimenti classificati.",
+    "saturi_media": "9 * somma saturi_g / somma kcal: percentuale energetica della settimana, non media aritmetica delle percentuali giornaliere.",
+    "generici": "Paesi generici elencati in genera.js:36, ammessi soltanto con dishes.profilo=neutro. Altri paesi non ammessi.",
+    "modello": "Decisione di progetto, 2 novembre 2026, PARTE 2C: una portata principale con proteina e base amidacea; verdura nella stessa portata o in un contorno facoltativo. I contorni etichettati proteici non convalidano il modello. Altre strutture invariate.",
+    "ricerca_esaurita": "Vero soltanto se i tentativi finali risultano tutti esauriti realmente o impossibili per aritmetica; un limite di passi non prova impossibilita.",
+    "P29": "Tre giorni non specificati: scelti lunedi, mercoledi, venerdi (1,3,5).",
+    "classificazione_2c": "decisione di progetto, 2 novembre 2026: otto assegnazioni per food_id in banco/catalogo.js; categorie allergeniche e classificatore originale invariati. Nessun tetto applicato ai gruppi ancora in proposta.",
+    "classificazione_2d": "decisione di progetto, 2 novembre 2026, PARTE 2D: nuovi gruppi e gallette al sesamo in banco/catalogo.js. Compresi i sinonimi espliciti del catalogo (datteri Medjool, olive verdi, farine di mais bianca/riso glutinoso, zuccheri semolato/a velo/di canna); nessuna estensione a farine non elencate.",
+    "cacao_2d": {
+      "food_id": "cacao_it",
+      "gruppo": null,
+      "tetto_g": null,
+      "motivo": "decisione di progetto: usato come aroma in pochi grammi",
+      "fonte": "decisione di progetto, 2 novembre 2026, PARTE 2D"
+    }
+  },
+  "semi": [
+    101,
+    202,
+    303
+  ]
+}

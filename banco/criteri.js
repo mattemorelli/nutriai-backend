@@ -19,7 +19,7 @@ function verificaFonti(){
   const {gruppi,pasta_riso}=soglie.criteri.porzioni.valore;
   const originali=Object.fromEntries(Object.entries(gruppi).filter(([k])=>!Object.hasOwn(soglie.criteri.porzioni.fonti_gruppi_2d,k)));
   assert.deepEqual({gruppi:originali,pasta_riso},{gruppi:TETTO,pasta_riso:TETTO_PASTA_RISO},'I tetti originali sono cambiati: serve revisione esplicita delle soglie');
-  assert.equal(soglie.criteri.quote.fonte,'CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026','Fonte quote CREA mancante o cambiata');
+  assert.equal(soglie.criteri.quote.livello,3,'Quote rigide interne devono restare Livello3');assert.ok(soglie.criteri.quote.fonte.includes('decisione di progetto'),'Fonte delle quote interne assente');
   assert.equal(soglie.criteri.quote.documento.url,'https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO.pdf','Documento CREA delle quote cambiato');
 }
 function validaFormato(p){
@@ -46,7 +46,7 @@ function validaFormato(p){
     for(const k of Object.keys(CAMPI))if(!finito(g.totali?.[k])||Math.abs(tot[k]-g.totali[k])>EPS*Math.max(1,tot[k]))throw new Error('Totale giorno incoerente: '+k);
   }
 }
-async function valuta(piano,profilo,foto){
+async function valutaStorico(piano,profilo,foto){
   verificaFonti();validaFormato(piano);
   if(piano.esito==='impossibile')return{esito:piano.ricerca_esaurita?'IMPOSSIBILE DICHIARATO':'FALLISCE',criteri:Object.fromEntries(RIGIDI.map(k=>[k,'NON VALUTABILE'])),violazioni:[],registrati:{motivo:piano.motivo,ricerca_esaurita:piano.ricerca_esaurita,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:false}}};
   const lim=k=>soglie.criteri[k].valore;
@@ -134,7 +134,8 @@ async function valuta(piano,profilo,foto){
   violazioni.push(...valutaVarieta(piano,profilo));
   return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,contorni_proteici_da_correggere:contorniProteici,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,quote_consigliate:assetto.consigliate,quote_minimi_azzerati_non_graditi:assetto.non_graditi,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
 }
-module.exports={valuta,validaFormato,verificaFonti,RIGIDI,budgetTempo};
+async function valuta(piano,profilo,foto){return require('./criteri-ab').valuta(piano,profilo,foto);}
+module.exports={valuta,valutaStorico,validaFormato,verificaFonti,RIGIDI,budgetTempo};
 
 // PARTE 1, blocco 3. Solo aggiunte: i quattordici controlli precedenti restano invariati.
 // Fonte: decisione di progetto, 3 novembre 2026.

@@ -1,0 +1,38 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {valuta,soglieMicro,attrezziUtente,provaRisolutore}=require('../criteri-ab');
+const root=path.resolve(__dirname,'../..');
+const foto=JSON.parse(fs.readFileSync(path.join(root,'banco/catalogo/2026-11-05-2G.json')));
+const profili=require('../profili.json'),ext=require('../profili-estremi.json'),S=require('../soglie.json');
+const archivio=JSON.parse(fs.readFileSync(path.join(root,'banco/risultati/2026-11-04-1744/risultati.json')));
+const p=profili[0],g=archivio.generazioni.find(x=>x.profilo===p.id&&x.piano.esito==='piano');
+test('A-B: ogni criterio ha livello,fonte e tipo;allentamenti ordinati congelati',()=>{
+ for(const c of Object.values(S.criteri)){assert([1,2,3].includes(c.livello));assert(c.fonte);assert(['rigido','registrato'].includes(c.tipo));}
+ assert.deepEqual(S.allentamenti.map(x=>x.criterio),['calorie_media','varieta_settimanale','spuntini','amido_unico','olio_minimo','modelli','ingrediente_giornaliero']);
+ assert.equal(S.criteri.sale.valore.giorno_g,5);assert.equal(S.criteri.sale.valore.strettamente_inferiore,true);assert.equal(S.criteri.saturi.valore.giorno_frazione_energia,.1);assert.equal(S.criteri.fibra.valore.min_g,25);
+});
+test('A-B: 52 profili estremi senza alterare i36 originali',()=>{assert.equal(profili.length,36);assert(ext.length>=30);assert.equal(new Set(ext.map(x=>x.id)).size,ext.length);assert(ext.every(x=>x.motivazione&&x.kcal<=5000));assert(ext.some(x=>x.dieta==='vegano'));assert(ext.some(x=>x.cena_min===10));assert(ext.some(x=>x.eta===100));});
+test('A-B: confini età,sesso,dieta per AR indipendenti dai dati del piano',()=>{
+ assert.equal(soglieMicro({sesso:'F',eta:24,dieta:'onnivoro'}).calcium_mg_100g,860);assert.equal(soglieMicro({sesso:'M',eta:25,dieta:'onnivoro'}).calcium_mg_100g,750);
+ assert.equal(soglieMicro({sesso:'F',eta:49,dieta:'onnivoro'}).iron_mg_100g,7);assert.equal(soglieMicro({sesso:'F',eta:50,dieta:'onnivoro'}).iron_mg_100g,6);
+ assert.equal(soglieMicro({sesso:'M',eta:30,dieta:'vegano'}).zinc_mg_100g,11);assert.equal(soglieMicro({sesso:'F',eta:30,dieta:'vegetariano'}).zinc_mg_100g,8.9);
+});
+test('A-B: il banco rigetta concessioni e impossibilità autoattribuite',()=>{
+ assert.equal(provaRisolutore({esito:'piano',concessioni:[{regola:'calorie_media',frase:'Concessione'}]},p,foto).ok,false);
+ assert.equal(provaRisolutore({esito:'impossibile',concessioni:[],ricerca_esaurita:true,motivo:{minimo_dimostrato:true}},p,foto).ok,false);
+});
+test('A-B: nessun attrezzo opzionale non equivale ad avere forno e frullatore',()=>{assert.deepEqual([...attrezziUtente({attrezzi:['piano cottura']})],[]);assert.deepEqual([...attrezziUtente({attrezzi:['piano cottura','microonde']})],['microonde']);});
+test('A-B: l’archivio si rivaluta senza rigenerarlo e segnala nuovi controlli',async()=>{const r=await valuta(g.piano,p,foto);assert.equal(r.esito,'FALLISCE');assert(r.violazioni.some(v=>v.criterio==='trasparenza_nutrizionale'));assert(r.registrati.micronutrienti.length===8);});
+test('A-B: totali fabbricati e food_id sconosciuti sono errori,non PASSA',async()=>{
+ const x=structuredClone(g.piano);x.giorni[0].pasti[0].piatti[0].totali.kcal+=10;await assert.rejects(valuta(x,p,foto),/Totale portata/);
+ const y=structuredClone(g.piano);y.giorni[0].pasti[0].piatti[0].ingredienti[0].food_id='inventato';await assert.rejects(valuta(y,p,foto),/Ingredienti alterati|Ingrediente/);
+});
+test('A-B: salute e attrezzi letti dalla fotografia,non promessi dal piano',async()=>{
+ const f=structuredClone(foto),rid=g.piano.giorni[0].pasti[0].piatti[0].dish_id,d=f.tabelle.dishes.righe.find(d=>d.id===rid);d.health_score=5;d.attrezzi=['frullatore'];
+ const x=structuredClone(g.piano);x.giorni[0].pasti[0].piatti[0].health_score=10;x.giorni[0].pasti[0].piatti[0].attrezzi=[];
+ const r=await valuta(x,p,f);assert(r.violazioni.some(v=>v.criterio==='voto_salute'));assert(r.violazioni.some(v=>v.criterio==='attrezzi'));
+});
+test('A-B: dieta e allergia restano assolute anche se il piano promette preferenze',async()=>{
+ const profile={...p,dieta:'vegano',vincoli:[{tipo:'allergia',severita:'preferibile',categoria:'glutine'}]};
+ const r=await valuta(g.piano,profile,foto);assert(r.violazioni.some(v=>v.criterio==='scelte_utente'));
+});

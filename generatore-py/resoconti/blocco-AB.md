@@ -14,3 +14,12 @@ Attrezzi e freddo stimati per tutti i piatti;57 componenti colazione;118 casi it
 Prove: fase-A/verifica-indipendente-2G-notte.json, banco/backup/verifica-2G-offline.json, fase-A/copertura-micronutrienti-notte.json e micronutrienti-staging-notte.json. Fonti e motivazioni conservate per campo.
 
 Da eseguire: PARTI2,3,4 e continuazione notturna. Il blocco completo non è ancora concluso.
+
+
+## PARTE2 — banco a livelli e profili estremi
+
+Versione4 delle soglie,giudice indipendente criteri-ab.js,52profili estremi senza cambiare i36 originali. Le9proveA-B dedicate passano;runner esteso a --file-profili. FontiOMS,CREA,EFSA eSINU controllate;le ipotesi e le decisioni interne sono distinte dalle fonti sanitarie. Proteine≥65anni:1,1g/kg secondoSINU aggiornato,registrato nelle decisioni.
+
+Archivio2026-11-04-1744 rivalutato sulla2G SENZA rigenerare:108FALLISCE,0errori di esecuzione. Le nuove violazioni sono in fase-A/rivalutazione-archivio-AB.md eJSON,criterio per criterio. Sono soprattutto attrezzi,tecnica feriale e metadati nutrizionali assenti,oltre ai limiti nutrizionali nuovi. Non sono risultati del nuovo generatore,che non è ancora implementato.
+
+Le59prove storiche passavano prima della revisione;ora34passano e25falliscono per fixture/soglie precedenti. Non sono state indebolite o riscritte per forzare il risultato. La loro migrazione resta nelDA-FARE. I criteriA-B sono congelati in banco/congelamento-AB.json prima dellaPARTE3. Il verificatore delle prove CP-SAT atteso dal giudice dovrà essere implementato nellaPARTE3:finché manca,nessuna concessione o impossibilità viene promossa.

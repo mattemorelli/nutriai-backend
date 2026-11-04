@@ -1,0 +1,160 @@
+'use strict';
+// Giudice A-B: ricalcola dai grammi e dalla fotografia, mai dai totali promessi.
+const fs=require('node:fs'),path=require('node:path');
+const {execFileSync}=require('node:child_process');
+const soglie=require('./soglie.json');
+const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
+const EPS=1e-7;
+const MICRO=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g'];
+const AI={vitamin_b12_ug_100g:4,iodine_ug_100g:150,vitamin_d_ug_100g:15,epa_dha_mg_100g:250};
+const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+function attrezziUtente(p){return new Set((p.attrezzi||[]).filter(x=>!['piano cottura','piano_cottura','padella','pentola'].includes(x)));}
+function soglieMicro(p){const female=p.sesso==='F',young=p.eta<25,veg=['vegano','vegetariano'].includes(p.dieta);return {calcium_mg_100g:young?860:750,iron_mg_100g:female&&p.eta<50?7:6,zinc_mg_100g:female?(veg?8.9:7.6):(veg?11:9.3),folate_ug_dfe_100g:250};}
+function budget(tipo,g,p){if(tipo==='colazione')return 15;if(tipo==='spuntino')return 10;const t=p.tempi_pasti?.[String(g)]?.[tipo];if(t!==undefined)return t;if(g>5)return Math.max(40,Math.min(60,p.cena_min+15));return tipo==='pranzo'?40:p.cena_min;}
+function composizioneColazione(d,idx){
+ if(!Array.isArray(d.componenti_colazione)||!d.componenti_colazione.length)return false;
+ if(d.componenti_colazione.length!==d.ingredienti.length)return false;
+ const gr=d.ingredienti.map(i=>gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id]));
+ return d.ingredienti.every(i=>idx.alimenti.get(i.food_id)?.componente_colazione===true||['miele','marmellata'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])))&&gr.filter(x=>['latte','yogurt'].includes(x)).length===1&&gr.filter(x=>['cereali_colazione','fette_biscottate','biscotti_secchi'].includes(x)).length===1&&gr.includes('frutta_fresca')&&!gr.includes('pane');
+}
+function provaRisolutore(piano,profilo,foto){
+ const prove=piano.diagnostica?.prove_allentamenti||[];
+ const passi=piano.concessioni||[];
+ if(!passi.length&&piano.esito!=='impossibile')return {ok:true};
+ if(passi.length>7||prove.length<passi.length)return {ok:false,motivo:'Mancano le prove di impossibilità prima degli allentamenti'};
+ if(passi.some((c,i)=>c.regola!==soglie.allentamenti[i].criterio||typeof c.frase!=='string'||!c.frase.trim()))return {ok:false,motivo:'Concessioni fuori ordine o prive della frase italiana'};
+ if(prove.some(p=>p.status!=='INFEASIBLE'||p.minimo_dimostrato!==true||!Array.isArray(p.nucleo)))return {ok:false,motivo:'UNKNOWN o nucleo non minimo non autorizza una concessione'};
+ if(piano.esito==='impossibile'&&(passi.length!==7||piano.motivo?.minimo_dimostrato!==true||piano.ricerca_esaurita!==true))return {ok:false,motivo:'Impossibilità senza tutti i sette allentamenti e nucleo minimo'};
+ // Replay del modello del risolutore, in processo isolato. Un file mancante
+ // o una prova non confermata fallisce: non ci si fida del testo del piano.
+ const file=path.resolve(__dirname,'../generatore-py/strumenti/verifica-prove-AB.py');
+ if(!fs.existsSync(file))return {ok:false,motivo:'Verificatore indipendente delle prove non disponibile'};
+ try{
+  const raw=execFileSync(path.resolve(__dirname,'../generatore-py/.venv/bin/python'),['-B',file],{input:JSON.stringify({piano,profilo,fotografia:foto}),encoding:'utf8',timeout:120000,maxBuffer:4*1024*1024,env:{PATH:process.env.PATH,TZ:'Europe/Rome'}});
+  const r=JSON.parse(raw);return r.ok===true?r:{ok:false,motivo:r.motivo||'Replay non confermato'};
+ }catch(e){return {ok:false,motivo:'Replay fallito: '+String(e.message).slice(0,250)};}
+}
+async function valuta(piano,p,foto){
+ const idx=indici(foto),violazioni=[],registrati={micronutrienti:[],avvisi_attesi:[],non_graditi:[]};
+ const rigid=Object.keys(soglie.criteri).filter(k=>soglie.criteri[k].tipo==='rigido');
+ const err=(criterio,messaggio,valore=null,limite=null,extra={})=>violazioni.push({profilo:p.id,seme:piano?.seme,criterio,messaggio,valore,limite,...extra});
+ const max=(k,v,l,msg,e)=>{if(v>l+EPS)err(k,msg,v,l,e);};const min=(k,v,l,msg,e)=>{if(v+EPS<l)err(k,msg,v,l,e);};
+ if(piano?.versione_formato!==1||!['piano','impossibile'].includes(piano.esito)||!Array.isArray(piano.concessioni)||!valid(piano.tempo_ms))throw Error('Formato A-B non valido');
+ const proof=provaRisolutore(piano,p,foto);if(!proof.ok)err('concessioni',proof.motivo);
+ if(piano.esito==='impossibile')return {esito:violazioni.length?'FALLISCE':'IMPOSSIBILE DICHIARATO',criteri:Object.fromEntries(rigid.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'NON VALUTABILE'])),violazioni,registrati};
+ if(!Array.isArray(piano.giorni)||piano.giorni.length!==7||new Set(piano.giorni.map(g=>g.giorno)).size!==7)throw Error('Sette giorni distinti richiesti');
+ const relax=piano.concessioni.length,eff={media:relax>=1?.05:.03,varieta:relax>=2?3:2,spuntini:relax>=3&&p.kcal>2800?3:2,paneAccanto:relax>=4,olioMin:relax>=5?3:5,completi:relax>=6?3:2,ingrediente:relax>=7?3:2};
+ const dieta={vegano:['carne_rossa','maiale','carne_bianca','pesce','crostacei','molluschi','uova','latticini','lattosio'],vegetariano:['carne_rossa','maiale','carne_bianca','pesce','crostacei','molluschi'],pescetariano:['carne_rossa','maiale','carne_bianca']}[p.dieta]||[];
+ const bannedCats=new Set(dieta),bannedFood=new Set();for(const v of p.vincoli||[]){if(v.tipo==='non_gradito'&&v.severita==='preferibile')continue;if(v.alimento)bannedFood.add(v.alimento);if(v.categoria)bannedCats.add(v.categoria);}
+ if(bannedCats.has('latticini'))bannedCats.add('lattosio');if(bannedCats.has('carne_rossa'))bannedCats.add('maiale');
+ const ban=fid=>bannedFood.has(fid)||[...(idx.categorie[fid]||[])].some(c=>bannedCats.has(c));
+ const opt=attrezziUtente(p),cucina=new Set(p.giorni_cucina||[]),preparati=new Map(),usiSet=new Map(),usiMain=new Map(),usiSnack=new Map(),frequenze={};
+ const esentiPane=new Set(soglie.criteri.varieta_settimanale.valore.dish_id_esclusi),excludeIng=new Set(soglie.criteri.ingrediente_giornaliero.valore.food_id_esclusi);
+ const wk={},unknown={},ar=soglieMicro(p),coverage=foto.origine_offline?.copertura_micronutrienti||{};let weekKcal=0,completi=0,processati=0,weekGrams=0;
+ for(const day of [...piano.giorni].sort((a,b)=>a.giorno-b.giorno)){
+  const g=day.giorno;if(!Number.isInteger(g)||g<1||g>7||!Array.isArray(day.pasti)||new Set(day.pasti.map(m=>m.id)).size!==day.pasti.length)throw Error('Giorno/pasti non validi');
+  const total=Object.fromEntries(Object.keys(CAMPI).map(k=>[k,0])),micro={},unk={},dailyDishes=new Map(),ingredienti=new Map();let olio=0,pane=0,fv=0,sugar=0,grammi=0;
+  for(const required of ['colazione','pranzo','cena'])if(!day.pasti.some(m=>m.tipo===required))err('modelli','Pasto obbligatorio assente',required,null,{giorno:g});
+  max('spuntini',day.pasti.filter(m=>m.tipo==='spuntino').length,eff.spuntini,'Troppi spuntini',{giorno:g});
+  if(p.numero_spuntini!=null&&day.pasti.filter(m=>m.tipo==='spuntino').length!==p.numero_spuntini)err('scelte_utente','Numero spuntini dichiarato non rispettato',null,p.numero_spuntini,{giorno:g});
+  for(const meal of day.pasti){
+   if(!['colazione','pranzo','cena','spuntino'].includes(meal.tipo)||!meal.piatti?.length)throw Error('Pasto incompleto');
+   const ctx={giorno:g,pasto:meal.id};let minuti=0,olioP=0,amidi=0,allCold=true,processed=false;const gruppiP=new Set();
+   const copy=[];
+   for(const d of meal.piatti){
+    const base=idx.piatti.get(d.dish_id),compound=meal.tipo==='colazione'&&d.componenti_colazione;
+    if(!base&&!compound)throw Error('Piatto sconosciuto: '+d.dish_id);
+    if(!Array.isArray(d.ingredienti)||!d.ingredienti.length)throw Error('Ingredienti assenti');
+    const synthetic=compound&&composizioneColazione(d,idx);if(compound&&!synthetic)err('modelli','Colazione componibile non ammessa',null,null,ctx);
+    const src=base||{meal_slot:'colazione',ruoli_coperti:['latticino','frutta','base_amidacea'],paese:'italia',profilo:'neutro',mercati:['it'],attrezzi:[],freddo:true,prep_min:10,health_score:8,occasione:'quotidiano',tecnica:'semplice',trasportabile:true};
+    if(!src.mercati?.includes('it')||!(src.paese==='italia'||['mediterraneo_generico','asia_generico','latino_generico','centro_nord_generico'].includes(src.paese)&&src.profilo==='neutro'))err('solo_italia','Fuori perimetro',d.dish_id,null,ctx);
+    if(!(src.health_score>=6))err('voto_salute','Punteggio sotto6',src.health_score,6,ctx);
+    if(src.occasione==='occasionale')err('piatti_occasionali','Piatto occasionale nella rotazione',d.dish_id,null,ctx);
+    if(g<=5&&src.tecnica&&src.tecnica!=='semplice')err('tecnica_feriali','Tecnica non semplice nei feriali',src.tecnica,'semplice',ctx);
+    if(!Array.isArray(src.attrezzi))err('attrezzi','Attrezzi non verificabili',d.dish_id,null,ctx);else for(const x of src.attrezzi)if(!opt.has(x))err('attrezzi','Attrezzo non posseduto',x,[...opt],ctx);
+    const fuori=p.pasti_casa? p.pasti_casa[String(g)]?.pranzo===false:p.pranzo_fuori_giorni?p.pranzo_fuori_giorni.includes(g):p.pranzo_fuori&&g<=5;
+    if(meal.tipo==='pranzo'&&fuori&&src.trasportabile!==true)err('trasportabili','Pranzo fuori non trasportabile',d.dish_id,null,ctx);
+    const pronto=compound||d.componente_pronto===true; // ricontrollato sotto per ricette normali
+    const baseIng=base?idx.ingredienti.get(base.id):null,served=new Map(d.ingredienti.map(i=>[i.food_id,i]));
+    if(served.size!==d.ingredienti.length||baseIng&&(baseIng.length!==served.size||baseIng.some(i=>!served.has(i.food_id))))throw Error('Ingredienti alterati o duplicati');
+    let factor=null,nomOlio=0,actualOlio=0,mass=0;const actualTotals=Object.fromEntries(Object.keys(CAMPI).map(k=>[k,0]));const groups=new Set();
+    const present=new Set();
+    for(const i of d.ingredienti){
+     const food=idx.alimenti.get(i.food_id);if(!food||!valid(i.grammi))throw Error('Ingrediente o quantità non validi');
+     const gr=gruppoIngrediente(food,idx.categorie[i.food_id]);groups.add(gr);mass+=i.grammi;grammi+=i.grammi;
+     if(i.grammi>EPS&&ban(i.food_id))err('scelte_utente','Ingrediente escluso',i.food_id,0,ctx);
+     for(const [k,col]of Object.entries(CAMPI)){if(!valid(food[col]))throw Error('Nutriente base non verificabile');actualTotals[k]+=i.grammi*food[col]/100;}
+     if(baseIng){const nominal=baseIng.find(x=>x.food_id===i.food_id).grams;if(gr==='olio'){actualOlio+=i.grammi;}else if(nominal>0){const f=i.grammi/nominal;if(factor===null)factor=f;else if(Math.abs(f-factor)>EPS*Math.max(1,factor))err('porzioni','Ingredienti non olio non proporzionali',i.food_id,null,ctx);}else if(i.grammi>EPS)err('porzioni','Ingrediente base0 aumentato',i.food_id,0,ctx);}
+     let cap=gr==='pasta_riso'?soglie.criteri.porzioni.valore.pasta_riso[meal.modello==='piatto_unico'?'piatto_unico':'primo_con_secondo']:soglie.criteri.porzioni.valore.gruppi[gr];
+     if(gr!=null){if(!valid(cap))throw Error('Gruppo senza tetto: '+gr);max('porzioni',i.grammi,cap,'Porzione ingrediente sopra tetto',{...ctx,food_id:i.food_id});}
+     if(gr==='olio')olioP+=i.grammi;
+     if(gr==='pane'){pane+=i.grammi;if(meal.tipo==='colazione'&&i.grammi>EPS)err('pane_colazione','Pane a colazione',i.grammi,0,ctx);}
+     if(['verdura','frutta_fresca'].includes(gr))fv+=i.grammi;
+     if(!valid(food.free_sugar_g_100g)){err('zuccheri_liberi','Zuccheri liberi non verificabili',i.food_id,null,ctx);}else sugar+=i.grammi*food.free_sugar_g_100g/100;
+     for(const field of [...MICRO,...Object.keys(AI)]){if(valid(food[field]))micro[field]=(micro[field]||0)+i.grammi*food[field]/100;else unk[field]=(unk[field]||0)+i.grammi;}
+     if(idx.categorie[i.food_id]?.has('carne_processata')&&i.grammi>EPS)processed=true;
+     if(i.grammi>EPS&&!['olio','pane'].includes(gr)&&!excludeIng.has(i.food_id))present.add(i.food_id);
+    }
+    for(const f of present)ingredienti.set(f,(ingredienti.get(f)||0)+1);
+    if(baseIng){factor=factor??0;nomOlio=baseIng.filter(i=>gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])==='olio').reduce((s,i)=>s+i.grams*factor,0);max('olio',actualOlio,nomOlio,'Olio aumentato oltre proporzione',ctx);if(nomOlio>EPS)min('olio_minimo',actualOlio,Math.min(eff.olioMin,nomOlio),'Olio sotto minimo',ctx);const rawMass=baseIng.reduce((s,i)=>s+i.grams,0);min('porzioni',mass,rawMass*.5,'Portata sotto metà ricetta',ctx);max('porzioni',mass,rawMass*2,'Portata oltre doppia ricetta',ctx);}
+    if(!valid(d.porzione_g)||Math.abs(mass-d.porzione_g)>EPS*Math.max(1,mass))throw Error('Massa portata incoerente');
+    for(const k of Object.keys(CAMPI)){if(!valid(d.totali?.[k])||Math.abs(d.totali[k]-actualTotals[k])>EPS*Math.max(1,actualTotals[k]))throw Error('Totale portata diverso dalla fotografia: '+k);total[k]+=actualTotals[k];}
+    const ready=compound||src.freddo===true;allCold&&=ready;
+    // Pronto richiede solo ingredienti già consumabili e assenza di cottura.
+    const noCookIngredients=d.ingredienti.every(i=>['pane','frutta_fresca','frutta_secca','latte','yogurt','cereali_colazione','fette_biscottate','biscotti_secchi'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id]))||/sale|miele|zucchero|cannella|cacao/i.test(idx.alimenti.get(i.food_id).name_it||''));
+    const noHeat=!/boll|cuoc|cook|boil|roast|heat|toast|forno|griglia|rosol|tosta/i.test(JSON.stringify(src.steps||[]));
+    const verifiedReady=compound||noCookIngredients&&noHeat;
+    if(pronto&&!verifiedReady&&src.freddo!==true)err('tempo','Componente dichiarato pronto senza prova',d.dish_id,null,ctx);
+    if(d.avanzo){const origins=preparati.get(d.dish_id)||[];if(!origins.some(n=>n<g&&g-n<=2&&cucina.has(n)))err('avanzi_giorni_senza_cucina','Avanzo senza origine entro2giorni',d.dish_id,null,ctx);}
+    if(!cucina.has(g)&&!verifiedReady&&!ready&&!d.avanzo)err('avanzi_giorni_senza_cucina','Preparazione nuova in giorno senza cucina',d.dish_id,null,ctx);
+    if(!d.avanzo&&cucina.has(g))preparati.set(d.dish_id,[...(preparati.get(d.dish_id)||[]),g]);
+    const minutes=d.avanzo||verifiedReady?0:src.prep_min;if(!valid(minutes))throw Error('Minuti non verificabili');minuti+=minutes;
+    if(!esentiPane.has(d.dish_id)){dailyDishes.set(d.dish_id,(dailyDishes.get(d.dish_id)||0)+1);if(!d.avanzo)usiSet.set(d.dish_id,(usiSet.get(d.dish_id)||0)+1);}
+    if(['primo','secondo'].includes(src.meal_slot)&&!d.avanzo)usiMain.set(d.dish_id,(usiMain.get(d.dish_id)||0)+1);
+    if(meal.tipo==='spuntino')usiSnack.set(d.dish_id,(usiSnack.get(d.dish_id)||0)+1);
+    if(groups.has('pane')||src.ruoli_coperti?.includes('base_amidacea')){if(!(eff.paneAccanto&&groups.has('pane')))amidi++;if(meal.tipo==='cena'&&(src.meal_slot==='contorno'||groups.has('pane'))&&!groups.has('pane')&&!groups.has('patate'))err('amido_unico','Accompagnamento cena non pane/patate',d.dish_id,null,ctx);}
+    const grProteico=baseIng?require('../genera').gruppoDa(baseIng.map(i=>({food_id:i.food_id,nome:idx.alimenti.get(i.food_id).name,grams:i.grams,protein_100g:idx.alimenti.get(i.food_id).protein_100g})),idx.categorie):null;
+    copy.push({...d,slot:src.meal_slot,ruoli_coperti:src.ruoli_coperti||[],paese:src.paese,profilo:src.profilo,gruppo_proteico:grProteico,ingredienti:d.ingredienti.map(i=>({...i,gruppo:gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])}))});
+   }
+   if(['pranzo','cena'].includes(meal.tipo)){
+    let detected=modello(copy);if(meal.modello==='freddo_veloce'&&allCold&&minuti<=10&&detected)detected='freddo_veloce';
+    if(detected!==meal.modello||!soglie.criteri.modelli.valore.ammessi.includes(detected))err('modelli','Modello non confermato dal catalogo',meal.modello,detected,ctx);
+    if(detected==='completo')completi++;max('amido_unico',amidi,1,'Più portate amidacee',ctx);
+    const {gruppoQuota}=require('./criteri');for(const d of copy)if(['primo','secondo'].includes(d.slot)&&d.ruoli_coperti.includes('proteina_principale')){const gr=gruppoQuota(d,idx);if(gr)gruppiP.add(gr);}
+   }
+   for(const gr of gruppiP)frequenze[gr]=(frequenze[gr]||0)+1;
+   if(processed)processati++;
+   max('tempo',minuti,meal.modello==='freddo_veloce'?Math.min(10,budget(meal.tipo,g,p)):budget(meal.tipo,g,p),'Tempo oltre scelta utente',ctx);max('olio',olioP,15,'Olio oltre15g/pasto',ctx);olio+=olioP;
+  }
+  min('calorie',total.kcal,p.kcal*.9,'Calorie sotto90%',{giorno:g});max('calorie',total.kcal,p.kcal*1.1,'Calorie sopra110%',{giorno:g});weekKcal+=total.kcal;
+  let peso=p.peso_kg;if(peso/(p.altezza_cm/100)**2>30)peso=25*(p.altezza_cm/100)**2;
+  min('proteine_minime',total.proteine_g,peso*(p.eta>=65?1.1:.9),'Proteine sotto riferimento',{giorno:g});
+  if(total.sale_g>=5-EPS)err('sale','Sale deve essere strettamente sotto5g',total.sale_g,5,{giorno:g});
+  max('saturi',9*total.saturi_g,total.kcal*.1,'Saturi sopra10% energia',{giorno:g});min('fibra',total.fibra_g,25,'Fibra sotto25g',{giorno:g});min('frutta_verdura',fv,400,'Frutta/verdura sotto400g',{giorno:g});
+  if(sugar*4>=total.kcal*.1-EPS)err('zuccheri_liberi','Zuccheri liberi devono restare sotto10%',sugar*4/total.kcal,.1,{giorno:g});
+  max('olio',olio,37,'Olio oltre37g/die',{giorno:g});max('pane',pane,p.kcal<1750?125:p.kcal<=2250?175:225,'Pane sopra tetto calorico',{giorno:g});
+  for(const n of dailyDishes.values())max('varieta_giornaliera',n,1,'Stesso piatto ripetuto nel giorno',{giorno:g});for(const n of ingredienti.values())max('ingrediente_giornaliero',n,eff.ingrediente,'Ingrediente in troppe portate',{giorno:g});
+  for(const field of [...MICRO,...Object.keys(AI)]){wk[field]=(wk[field]||0)+(micro[field]||0);unknown[field]=(unknown[field]||0)+(unk[field]||0);}
+  for(const k of Object.keys(CAMPI))if(!valid(day.totali?.[k])||Math.abs(day.totali[k]-total[k])>EPS*Math.max(1,total[k]))throw Error('Totale giorno non coerente: '+k);
+  weekGrams+=grammi;
+ }
+ min('calorie_media',weekKcal/7,p.kcal*(1-eff.media),'Media calorica sotto limite');max('calorie_media',weekKcal/7,p.kcal*(1+eff.media),'Media calorica sopra limite');max('modelli',completi,eff.completi,'Troppi pasti completi');max('carni_trasformate',processati,1,'Carni trasformate oltre1pasto');
+ for(const n of usiSet.values())max('varieta_settimanale',n,eff.varieta,'Troppe preparazioni');for(const n of usiMain.values())max('ripetizioni',n,1,'Principale ripetuta');for(const n of usiSnack.values())max('ripetizioni',n,3,'Spuntino ripetuto oltre3');
+ const {assettoQuote}=require('./criteri');for(const [gr,q]of Object.entries(assettoQuote(p).limiti)){min('quote',frequenze[gr]||0,q.min,'Quota sotto minimo',{gruppo:gr});if(q.max!==null)max('quote',frequenze[gr]||0,q.max,'Quota sopra massimo',{gruppo:gr});}
+ for(const field of [...MICRO,...Object.keys(AI)]){
+  const n=wk[field]/7,nonVer=100*unknown[field]/Math.max(1,weekGrams),stato=coverage[field]?.stato||'solo_misurato_con_avviso';
+  registrati.micronutrienti.push({campo:field,media_minima_nota:n,percentuale_grammi_non_verificabili:nonVer,stato});
+  if(MICRO.includes(field)&&stato==='obbligatorio')min('micronutrienti',n,ar[field],'Micronutriente sottoAR',{campo:field});
+  const dichiarato=piano.micronutrienti?.find(x=>x.campo===field);
+  if(!dichiarato||!valid(dichiarato.media_minima_nota)||!valid(dichiarato.percentuale_grammi_non_verificabili)||Math.abs(dichiarato.media_minima_nota-n)>EPS*Math.max(1,n)||Math.abs(dichiarato.percentuale_grammi_non_verificabili-nonVer)>EPS)err('trasparenza_nutrizionale','Valore o copertura micronutriente non corrispondente al ricalcolo',dichiarato,{campo:field,media_minima_nota:n,percentuale_grammi_non_verificabili:nonVer});
+  if(nonVer>EPS||MICRO.includes(field)&&stato!=='obbligatorio'||AI[field]&&n<AI[field])registrati.avvisi_attesi.push(field);
+ }
+ if(p.dieta==='vegano')registrati.avvisi_attesi.push('scegli bevande arricchite in calcio','integrazione B12');
+ for(const expected of registrati.avvisi_attesi){
+  const present=Array.isArray(piano.avvisi)&&piano.avvisi.some(x=>typeof x==='string'?x.toLowerCase().includes(expected.toLowerCase()):x.campo===expected&&typeof x.frase==='string'&&x.frase.trim());
+  if(!present)err('trasparenza_nutrizionale','Manca un avviso richiesto',expected);
+ }
+ if(!Array.isArray(piano.micronutrienti))err('trasparenza_nutrizionale','Mancano copertura e minimi prudenti dei micronutrienti');
+ return {esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(rigid.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati};
+}
+module.exports={valuta,soglieMicro,budget,attrezziUtente,provaRisolutore,composizioneColazione};
