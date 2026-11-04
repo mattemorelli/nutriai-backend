@@ -1,5 +1,7 @@
 # Da fare — generatore Python
 
+- Blocco 3b in verifica: varietà settimanale e giornaliera, media calorica ±3%, suggerimento al 100%. Risultati definitivi e stato di J1–J5 nel resoconto del blocco 3b.
+
 - Blocco 4 concluso: 108 casi Python sulla 2F, tutti i 36 profili PASSANO, zero impossibili e zero FALLISCE; sei conflitti temporanei con minimo dimostrato. Confronto con i 108 casi vecchi in generatore-py/confronto. Risultati Python banco/risultati/2026-11-03-2204, massimo 7,490907 s.
 
 - Esito storico del blocco 3: 108 casi sulla 2F, 35 profili PASSANO, P17 IMPOSSIBILE sui tre semi, zero FALLISCE; H1–H6 verificati. Risultati definitivi in banco/risultati/2026-11-03-2055; massimo 7,563215 s.

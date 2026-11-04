@@ -16,7 +16,8 @@ def aggiungi(w):
     for g in range(1,8):
         vs=[v for v in w.voci if v.giorno==g]
         ns={k:[t for v in vs for t in v.nutrienti[k]] for k in ('kcal','proteine_g','fibra_g')}
-        bound=lambda k:sum(abs(c)*list(v.proto.domain)[-1] for v,c in ns[k])
+        bounds={k:sum(abs(c)*list(v.proto.domain)[-1] for v,c in tt) for k,tt in ns.items()}
+        bound=lambda k:bounds[k]
         target=round(w.protein_target*S)
         assoluto(f'proteina_obiettivo_{g}',lin(ns['proteine_g'])-target,bound('proteine_g')+abs(target),P['proteine']/S)
         ft=m.new_int_var(0,max(R.FIBRA_MIN_G*S*R.FIBRA_G_KCAL.denominator,bound('kcal')*R.FIBRA_G_KCAL.numerator),f'fibra_target_{g}')

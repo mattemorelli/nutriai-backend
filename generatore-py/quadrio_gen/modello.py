@@ -6,6 +6,7 @@ import random
 from ortools.sat.python import cp_model
 from . import regole as R
 from .catalogo import CAMPI
+from .modello_cp import ModelloCP
 from .metadati import minuti_pasto,pranzo_fuori_il
 
 
@@ -33,13 +34,17 @@ class Voce:
 
 
 class Settimana:
-    def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None,*,diagnostica=False,quote_limiti=None):
-        self.diagnostica=diagnostica
+    def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None,*,diagnostica=False,quote_limiti=None,gruppi_attivi=None):
+        self.diagnostica=diagnostica;self.gruppi_attivi=gruppi_attivi
+        self._limiti_cache={};self._massa_cache={};self._coefficienti_base={};self._coefficienti_olio={};self._grammi_cache={}
         self.catalogo=catalogo;self.profilo=profilo;self.kcal=F(str(kcal));self.seme=seme
-        self.m=cp_model.CpModel();self.voci=[];self.pasti={};self.completi=[];self.rng=random.Random(seme)
+        self.m=(cp_model.CpModel() if diagnostica and gruppi_attivi is None else ModelloCP());self.voci=[];self.pasti={};self.completi=[];self.rng=random.Random(seme)
         self.assunzioni={g:self.m.new_bool_var("assunzione_"+g) for g in R.GRUPPI_CONFLITTO} if diagnostica else {}
         self.objective=[];self.ammessi=catalogo.ricette if diagnostica else catalogo.ammesse(profilo)
         self.vietati=catalogo.vietati(profilo)
+        if gruppi_attivi is not None:
+            if 'scelte_utente' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if not any(i['food_id'] in self.vietati for i in r.ingredienti)]
+            if 'solo_italia' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro')]
         from .quote import gruppo,assetto,sgraditi
         self.protein_target=F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
         self.gruppi_quote={r.riga['id']:gruppo(r,catalogo) for r in self.ammessi}
@@ -53,6 +58,8 @@ class Settimana:
             self.pasto(g,'spuntino_1');self.pasto(g,'spuntino_2')
         self.regola("modelli",sum(self.completi)<=R.COMPLETI_MAX)
         self.avanzi();self.nutrizione();self.vincoli_blocco3()
+        from .varieta import aggiungi as varieta
+        varieta(self)
         if not diagnostica:
             from .obiettivo import aggiungi as preferenze
             preferenze(self)
@@ -63,52 +70,78 @@ class Settimana:
             self.m.add_assumptions(list(self.assunzioni.values()))
 
     def regola(self,gruppo,expr):
-        c=self.m.add(expr)
-        if self.diagnostica:c.only_enforce_if(self.assunzioni[gruppo])
+        c=self.m.add(expr if self.gruppi_attivi is None or gruppo in self.gruppi_attivi else True)
+        if self.diagnostica and self.gruppi_attivi is None:c.only_enforce_if(self.assunzioni[gruppo])
         return c
 
     def conseguenza(self,gruppi,expr):
-        c=self.m.add(expr)
-        if self.diagnostica:c.only_enforce_if([self.assunzioni[g] for g in gruppi])
+        c=self.m.add(expr if self.gruppi_attivi is None or set(gruppi)<=self.gruppi_attivi else True)
+        if self.diagnostica and self.gruppi_attivi is None:c.only_enforce_if([self.assunzioni[g] for g in gruppi])
         return c
 
     def aggiungi(self,g,pasto,r,unico):
         m=self.m;d=r.riga;ruoli=set(d.get('ruoli_coperti') or [])
         s=m.new_bool_var(f's_{g}_{pasto}_{d["id"]}')
-        massimo=R.PORZIONE_MAX
-        for i in r.ingredienti:
-            gr=self.catalogo.classificazione[i['food_id']]['gruppo']
-            if gr is None or gr=='olio' or i['grams']==0:continue
-            tetto=R.PASTA_RISO['primo_con_secondo' if unico is None else 'piatto_unico'] if gr=='pasta_riso' else R.TETTI[gr]
-            massimo=min(massimo,F(str(tetto))/F(str(i['grams'])))
-        hi=floor(massimo*R.FATTORE_SCALA)
-        q=m.new_int_var(0,R.DIAGNOSI_FATTORE_DOMINIO if self.diagnostica else max(0,hi),f'q_{g}_{pasto}_{d["id"]}')
+        chiave=(d['id'],unico is None)
+        if chiave not in self._limiti_cache:
+            massimo=R.PORZIONE_MAX
+            for i in r.ingredienti:
+                gr=self.catalogo.classificazione[i['food_id']]['gruppo']
+                if gr is None or gr=='olio' or i['grams']==0:continue
+                tetto=R.PASTA_RISO['primo_con_secondo' if unico is None else 'piatto_unico'] if gr=='pasta_riso' else R.TETTI[gr]
+                massimo=min(massimo,F(str(tetto))/F(str(i['grams'])))
+            self._limiti_cache[chiave]=floor(massimo*R.FATTORE_SCALA)
+        hi=self._limiti_cache[chiave]
+        q=m.new_int_var(0,R.DIAGNOSI_FATTORE_DOMINIO if self.diagnostica and (self.gruppi_attivi is None or 'porzioni' not in self.gruppi_attivi) else max(0,hi),f'q_{g}_{pasto}_{d["id"]}')
         self.regola("porzioni",q>=ceil(R.PORZIONE_MIN*R.FATTORE_SCALA)*s)
         self.regola("porzioni",q<=max(0,hi)*s)
+        if hi<ceil(R.PORZIONE_MIN*R.FATTORE_SCALA):self.regola('porzioni',s==0)
         if self.diagnostica:m.add(q<=R.DIAGNOSI_FATTORE_DOMINIO*s);m.add(q>=s)
+        # Inviluppo della stessa porzione condizionale: non aggiunge regole,
+        # ma rende visibile anche al rilassamento il tetto 100/110 del pasto.
+        nonhi=hi
+        if unico is not None:
+            for i in r.ingredienti:
+                if self.catalogo.classificazione[i['food_id']]['gruppo']=='pasta_riso' and i['grams']>0:
+                    nonhi=min(nonhi,floor(F(str(R.PASTA_RISO['primo_con_secondo']))*R.FATTORE_SCALA/F(str(i['grams']))))
+            if nonhi<hi and (d['meal_slot']=='primo' and 'proteina_principale' not in ruoli or d['meal_slot']=='contorno' and r.gruppo_contorno=='base'):
+                # Queste selezioni implicano già unico=false nei modelli.
+                self.conseguenza(['porzioni','modelli'],q<=nonhi*s)
+            if nonhi<hi:
+                z=m.new_bool_var(f'porzione_unico_{g}_{pasto}_{d["id"]}')
+                m.add(z<=s);m.add(z<=unico);m.add(z>=s+unico-1)
+                self.regola('porzioni',q<=nonhi*s+(hi-nonhi)*z)
         oli={};nut={k:[] for k in CAMPI};pane=[];olio=[]
-        nonolio=r.peso-sum((F(str(i['grams'])) for i in r.oli),F(0))
+        if d['id'] not in self._massa_cache:
+            nonolio=r.peso-sum((F(str(i['grams'])) for i in r.oli),F(0));den=lcm(nonolio.denominator,r.peso.denominator)
+            self._massa_cache[d['id']]=(nonolio,den,ceil(r.peso*R.PORZIONE_MIN*R.FATTORE_SCALA*den),floor(r.peso*R.PORZIONE_MAX*R.FATTORE_SCALA*den))
+        nonolio,den,peso_min,peso_max=self._massa_cache[d['id']]
         for i in r.ingredienti:
-            fid=i['food_id'];gr=self.catalogo.classificazione[fid]['gruppo'];grammi=F(str(i['grams']))
+            fid=i['food_id'];gr=self.catalogo.classificazione[fid]['gruppo'];gkey=(d['id'],fid,str(i['grams']))
+            if gkey not in self._grammi_cache:self._grammi_cache[gkey]=F(str(i['grams']))
+            grammi=self._grammi_cache[gkey]
             if gr=='olio':
                 o=m.new_int_var(0,max(0,ceil(grammi*(R.DIAGNOSI_FATTORE_DOMINIO/R.FATTORE_SCALA if self.diagnostica else R.PORZIONE_MAX)*R.SCALA_OLIO)),f'o_{g}_{pasto}_{d["id"]}_{fid}')
                 # mg olio <= grammi ricetta * fattore in millesimi, esattamente.
                 m.add(o*grammi.denominator<=grammi.numerator*q)
                 oli[fid]=o;olio.append((o,1))
                 self.regola('porzioni',o<=R.TETTI['olio']*R.SCALA_OLIO)
-                for k,c in CAMPI.items():nut[k].append((o,round(F(str(self.catalogo.foods[fid][c]))*R.SCALA_NUTRIENTI/(100*R.SCALA_OLIO))))
+                for k,c in CAMPI.items():
+                    if (fid,k) not in self._coefficienti_olio:self._coefficienti_olio[fid,k]=round(F(str(self.catalogo.foods[fid][c]))*R.SCALA_NUTRIENTI/(100*R.SCALA_OLIO))
+                    nut[k].append((o,self._coefficienti_olio[fid,k]))
             else:
                 if gr=='pane':pane.append((q,grammi))
                 if gr=='pasta_riso' and unico is not None:
                     self.regola('porzioni',grammi.numerator*q<=R.PASTA_RISO['primo_con_secondo']*R.FATTORE_SCALA*grammi.denominator).only_enforce_if(unico.Not())
         for k,campo in CAMPI.items():
-            base=r.nutrienti_base[k]-sum((F(str(i['grams']))*F(str(self.catalogo.foods[i['food_id']][campo]))/100 for i in r.oli),F(0))
-            nut[k].append((q,round(base*R.SCALA_NUTRIENTI/R.FATTORE_SCALA)))
+            if (d['id'],k) not in self._coefficienti_base:
+                base=r.nutrienti_base[k]-sum((F(str(i['grams']))*F(str(self.catalogo.foods[i['food_id']][campo]))/100 for i in r.oli),F(0))
+                self._coefficienti_base[d['id'],k]=round(base*R.SCALA_NUTRIENTI/R.FATTORE_SCALA)
+            nut[k].append((q,self._coefficienti_base[d['id'],k]))
         # Recinto sul peso reale, con l'olio ridotto incluso.
-        den=lcm(nonolio.denominator,r.peso.denominator)
         massa=int(nonolio*den)*q+sum(oli.values())*den
-        self.regola("porzioni",massa>=ceil(r.peso*R.PORZIONE_MIN*R.FATTORE_SCALA*den)*s)
-        self.regola("porzioni",massa<=floor(r.peso*R.PORZIONE_MAX*R.FATTORE_SCALA*den)*s)
+        self.regola("porzioni",massa>=peso_min*s)
+        self.regola("porzioni",massa<=peso_max*s)
         v=Voce(g,pasto,r,s,q,oli,nut,pane,olio);self.voci.append(v)
         self.objective.append(-self.rng.random()*R.PESO_CASUALE*s)
         return v
@@ -132,9 +165,9 @@ class Settimana:
                 if slot=='primo' and 'proteina_principale' in ruoli and 'base_amidacea' not in ruoli:continue
                 if slot=='contorno' and r.gruppo_contorno is None:continue
             elif slot!=tipo:continue
-            if not self.diagnostica and tipo=='colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):continue
-            if not self.diagnostica and tipo=='pranzo' and pranzo_fuori_il(self.profilo,g) and d.get('trasportabile') is not True:continue
-            if not self.diagnostica and (0 if r.pronto else d['prep_min'])>budget:continue
+            if (not self.diagnostica or self.gruppi_attivi is not None and 'pane' in self.gruppi_attivi) and tipo=='colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):continue
+            if (not self.diagnostica or self.gruppi_attivi is not None and 'trasportabili' in self.gruppi_attivi) and tipo=='pranzo' and pranzo_fuori_il(self.profilo,g) and d.get('trasportabile') is not True:continue
+            if (not self.diagnostica or self.gruppi_attivi is not None and 'tempo' in self.gruppi_attivi) and (0 if r.pronto else d['prep_min'])>budget:continue
             v=self.aggiungi(g,pasto,r,unico_reale);vv.append(v)
             if self.diagnostica:
                 if any(i['food_id'] in self.vietati for i in r.ingredienti):self.regola('scelte_utente',v.scelta==0)
@@ -217,16 +250,42 @@ class Settimana:
 
     def risolvi(self):
         from .suggerimento import prepara
-        suggerimento=prepara(self)
-        if suggerimento is not None:
-            for i,v in suggerimento.items():self.m.add_hint(self.m.get_int_var_from_proto_index(i),v)
+        from .certificato_energia import stima,certifica,affina,prepara as dati_limite
+        superiore=stima(self)
+        if superiore is not None:
+            superiore,_=affina(self,dati_limite(self),set(R.GRUPPI_CONFLITTO),(2000,200000,110000),0)
+        minimo=ceil((self.kcal*(1-R.TOLLERANZA_MEDIA)+R.MARGINE_KCAL)*R.GIORNI*1000)
+        parziale=False;proiezione=None;metodo='aritmetico'
+        if superiore is not None and minimo<=superiore<self.kcal*R.GIORNI*1000:
+            from .suggerimento_sat import prepara as globale
+            suggerimento,proiezione=globale(self,superiore);parziale=suggerimento is not None;metodo='proiezione_necessaria'
+            self.suggerimento_debug={};self.suggerimento_ammissibile=False
+        elif superiore is not None and superiore<minimo:
+            suggerimento=None;self.suggerimento_debug={};self.suggerimento_ammissibile=False
+        else:suggerimento=prepara(self)
+        if suggerimento is None and getattr(self,'richiedi_suggerimento_globale',False) and not (superiore is not None and superiore<minimo):
+            from .suggerimento_sat import prepara as globale
+            suggerimento,proiezione=globale(self,superiore);parziale=suggerimento is not None;metodo='proiezione_necessaria'
+            self.suggerimento_ammissibile=False
+        self.valori_suggerimento=suggerimento
+        if suggerimento is not None and not parziale:
+            ii=sorted(suggerimento);self.m.proto.solution_hint.vars.extend(ii);self.m.proto.solution_hint.values.extend([suggerimento[i] for i in ii])
+        self.certificato_energia=None
+        if superiore is not None and superiore<minimo or suggerimento is not None and not parziale and not getattr(self,'suggerimento_ammissibile',True):
+            self.certificato_energia=certifica(self)
+            if self.certificato_energia:self.conseguenza(self.certificato_energia['gruppi'],False)
         solver=cp_model.CpSolver();solver.parameters.num_search_workers=R.WORKERS
         solver.parameters.random_seed=self.seme%2147483648
         solver.parameters.max_deterministic_time=R.MAX_DETERMINISTIC_TIME
         solver.parameters.log_to_stdout=False
         solver.parameters.cp_model_probing_level=0
         solver.parameters.symmetry_level=0
-        if suggerimento is not None:
+        if parziale:
+            from .suggerimento_sat import imposta_strategia
+            imposta_strategia(self.m,suggerimento)
+            solver.parameters.cp_model_presolve=False;solver.parameters.search_branching=cp_model.FIXED_SEARCH
+            solver.parameters.linearization_level=0;solver.parameters.max_deterministic_time=3;solver.parameters.stop_after_first_solution=True
+        elif suggerimento is not None:
             solver.parameters.cp_model_presolve=False
             solver.parameters.search_branching=cp_model.HINT_SEARCH
             solver.parameters.linearization_level=0
@@ -238,7 +297,7 @@ class Settimana:
                 solver.parameters.max_deterministic_time=2
 
         status=solver.solve(self.m)
-        info={'status':solver.status_name(status),'deterministic_time':solver.deterministic_time,'modello':'settimanale_unico','variabili':len(self.m.proto.variables),'suggerimento_completo':suggerimento is not None,'suggerimento_ammissibile':getattr(self,'suggerimento_ammissibile',False),'suggerimento_debug':dict(self.suggerimento_debug)}
+        info={'metodo_suggerimento':metodo,'proiezione':proiezione,'certificato_energia':self.certificato_energia,'status':solver.status_name(status),'deterministic_time':solver.deterministic_time,'modello':'settimanale_unico','variabili':len(self.m.proto.variables),'suggerimento_completo':suggerimento is not None and not parziale,'suggerimento_ammissibile':getattr(self,'suggerimento_ammissibile',False),'suggerimento_debug':dict(self.suggerimento_debug)}
         if status==cp_model.MODEL_INVALID:raise ValueError('CP-SAT MODEL_INVALID: '+solver.solution_info())
         if status==cp_model.INFEASIBLE:
             from .conflitti import spiega

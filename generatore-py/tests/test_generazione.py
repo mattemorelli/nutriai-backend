@@ -43,7 +43,7 @@ def controlla(p):
                 actual = sum(i["grammi"] * i["nutrienti_100g"]["kcal"] / 100 for i in d["ingredienti"])
                 assert actual == pytest.approx(d["totali"]["kcal"], abs=1e-8)
     media = sum(g["totali"]["kcal"] for g in p["giorni"]) / 7
-    assert 1425 <= media <= 1575
+    assert 1455 <= media <= 1545
 
 
 def test_f3_riproducibilita_e_formato_reale():

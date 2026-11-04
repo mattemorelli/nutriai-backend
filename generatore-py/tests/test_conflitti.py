@@ -21,19 +21,21 @@ def casi():
 @pytest.fixture(scope='module')
 def catalogo():return Catalogo(json.loads((ROOT/'banco/catalogo/2026-11-03-2F.json').read_text()))
 
+def leggi(v):return [v[i] for i in range(len(v))]
+
 def verifica_testimone(w,s,attivi):
     # Controllo indipendente dell'intero assegnamento, non soltanto dello stato.
     valori=list(s.response_proto.solution)
     assert len(valori)==len(w.m.proto.variables)
     def lit(i):return bool(valori[i]) if i>=0 else not valori[-i-1]
-    def expr(e):return sum(valori[v]*c for v,c in zip(e.vars,e.coeffs))+e.offset
+    def expr(e):return sum(valori[v]*c for v,c in zip(leggi(e.vars),leggi(e.coeffs)))+e.offset
     def in_dom(x,d):return any(d[i]<=x<=d[i+1] for i in range(0,len(d),2))
-    for x,v in zip(valori,w.m.proto.variables):assert in_dom(x,list(v.domain))
+    for x,v in zip(valori,w.m.proto.variables):assert in_dom(x,leggi(v.domain))
     for c in w.m.proto.constraints:
-        if not all(lit(i) for i in c.enforcement_literal):continue
-        if c.has_linear():assert in_dom(sum(valori[i]*a for i,a in zip(c.linear.vars,c.linear.coeffs)),list(c.linear.domain))
-        elif c.has_lin_max():assert expr(c.lin_max.target)==max(expr(e) for e in c.lin_max.exprs)
-        elif c.has_bool_or():assert any(lit(i) for i in c.bool_or.literals)
+        if not all(lit(i) for i in leggi(c.enforcement_literal)):continue
+        if c.has_linear():assert in_dom(sum(valori[i]*a for i,a in zip(leggi(c.linear.vars),leggi(c.linear.coeffs))),leggi(c.linear.domain))
+        elif c.has_lin_max():assert expr(c.lin_max.target)==max(expr(e) for e in leggi(c.lin_max.exprs))
+        elif c.has_bool_or():assert any(lit(i) for i in leggi(c.bool_or.literals))
         else:pytest.fail('Tipo di vincolo non controllato nel testimone: '+str(c))
     # Anche i nutrienti delle controprove vengono ricalcolati dalla fotografia.
     totals={g:{k:F(0) for k in CAMPI} for g in range(1,8)};freq=Counter();seen=set();righe=[];pasti={};porzioni=[]
@@ -49,11 +51,14 @@ def verifica_testimone(w,s,attivi):
         righe.append({'giorno':v.giorno,'pasto':v.pasto,'dish_id':d['id'],'fattore':str(f),'oli':{k:str(x) for k,x in oli.items()}})
     # La composizione effettiva resta significativa anche con modelli spento.
     from quadrio_gen.metadati import modello
-    usi=Counter();snack=Counter()
+    usi=Counter();snack=Counter();varieta=Counter();giornalieri=Counter()
     for (g,p),vv in sorted(pasti.items()):
         mt=modello([{'slot':v.ricetta.riga['meal_slot'],'ruoli_coperti':v.ricetta.riga.get('ruoli_coperti') or []} for v in vv]) if p in ('pranzo','cena') else p
         for v in vv:
             d=v.ricetta.riga
+            if d['id'] not in R.PANE_SEMPLICE_ESCLUSO:
+                giornalieri[g,d['id']]+=1
+                if g in w.cucina or v.ricetta.pronto:varieta[d['id']]+=1
             if 'scelte_utente' in attivi:assert not any(i['food_id'] in w.vietati for i in v.ricetta.ingredienti)
             if 'solo_italia' in attivi:assert 'it' in (d.get('mercati') or []) and (d['paese']=='italia' or d['paese'] in R.GENERICI and d['profilo']=='neutro')
             if 'ripetizioni' in attivi:
@@ -67,6 +72,8 @@ def verifica_testimone(w,s,attivi):
                     gr=w.catalogo.classificazione[i['food_id']]['gruppo'];q=F(valori[v.oli[i['food_id']].index],R.SCALA_OLIO) if gr=='olio' else F(str(i['grams']))*F(valori[v.fattore.index],R.FATTORE_SCALA);mass+=q
                     if gr is not None:assert q<=(R.PASTA_RISO['piatto_unico' if mt=='piatto_unico' else 'primo_con_secondo'] if gr=='pasta_riso' else R.TETTI[gr])
                 assert v.ricetta.peso/2<=mass<=2*v.ricetta.peso
+    if 'varieta_settimanale' in attivi:assert all(n<=R.VARIETA_SETTIMANALE for n in varieta.values())
+    if 'varieta_giornaliera' in attivi:assert all(n<=R.VARIETA_GIORNALIERA for n in giornalieri.values())
     if 'calorie' in attivi:
         assert all(w.kcal*(1-R.TOLLERANZA_GIORNO)<=t['kcal']<=w.kcal*(1+R.TOLLERANZA_GIORNO) for t in totals.values())
         assert w.kcal*(1-R.TOLLERANZA_MEDIA)<=sum(t['kcal'] for t in totals.values())/7<=w.kcal*(1+R.TOLLERANZA_MEDIA)

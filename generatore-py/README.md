@@ -1,4 +1,4 @@
-# Generatore Python — blocco 4
+# Generatore Python — blocco 3b, varietà del menu
 
 Il servizio richiede Python 3.14: OR-Tools 9.15.6755 dispone della wheel macOS arm64 cp314 usata dal .venv; il Python 3.15 del Mac resta al suo posto. Versioni fissate in requirements.txt. Brief in brief/blocco-3.md e brief/blocco-3-quote.md; decisioni precedenti in brief/blocco-2.md e decisioni-blocco-2.md.
 
@@ -31,3 +31,18 @@ Il nucleo sufficiente restituito da CP-SAT viene ridotto per inclusione: i grupp
 Il motivo v1 ha codice vincoli_in_conflitto, gruppi, minimo_dimostrato e spiegazione, con frasi italiane da regole.py. Nessuna modifica al formato congelato del banco. I limiti massimi vengono separati dai minimi per ogni quota. La struttura obbligatoria dei pasti resta sempre attiva. Nelle sole controprove senza il gruppo porzioni il fattore ha dominio tecnico fino a 100, mentre nei piani restano 0,5–2 e tutti i tetti approvati. Le accelerazioni diagnostiche sono conseguenze dei coefficienti e della disponibilità, guardate dalle assumptions da cui dipendono.
 
 I sei casi I3 sono temporanei nei test; profili.json resta invariato. Il calendario opzionale pranzo_fuori_giorni consente il caso temporaneo di sette pranzi fuori; senza questo campo il booleano conserva i soli feriali. I piani ordinari devono restare entro 10 s, le risposte impossibili con spiegazione entro 30 s nelle verifiche del brief.
+
+
+## Varietà del menu — blocco 3b
+
+Fonte: brief/blocco-3b.md e decisione di progetto del 3 novembre 2026. Ogni piatto compare al massimo due volte per preparazione nella settimana e una volta nel giorno. Gli avanzi non contano come preparazioni, ma contano nel giorno. Restano i limiti precedenti per le portate principali. Sono esclusi soltanto i cinque dish_id di pane semplice esplicitati in regole.py. La media calorica è entro il 3%, il giorno entro il 10%. Preferenze e pesi del blocco 3 restano invariati.
+
+Il suggerimento aritmetico mira al 100% e pianifica anche le quote dei pasti avanzati. Per i cataloghi con poco margine energetico, una proiezione necessaria della stessa settimana suggerisce soltanto le scelte: conserva tutti i candidati ammessi, usa un seme tecnico fisso 0 e un budget deterministico 4. Il modello integrale conserva il seme richiesto, tutte le quantità e le scelte libere e l'obiettivo originale. Nessuna soluzione della proiezione è restituita come piano: deve passare il CP-SAT integrale e il ricontrollo sui grammi reali. Se una maggiorazione matematica dimostra che il 100% non è raggiungibile, massimizzare l'energia avvicina a quel target; non viene imposto un target inferiore.
+
+Le maggiorazioni energetiche sono intere e arrotondate soltanto verso l'alto: non sono i nutrienti del piano. Un certificato aritmetico può aggiungere al CP-SAT solo una conseguenza necessaria, guardata da tutte le sue premesse. UNKNOWN conserva sempre il suo significato di ricerca non conclusa. Nessuna soglia nutrizionale viene aggiunta o cambiata da questi calcoli.
+
+Nelle controprove si possono propagare gli zeri già imposti dai gruppi attivi: non si esclude una ricetta ammissibile. Il completamento aritmetico delle quantità è un suggerimento, mai un vincolo. Ogni testimone SAT viene confermato sul modello integrale originale, con tutte le scelte e quantità libere. Una proiezione INFEASIBLE fornisce una conseguenza dimostrata, riconfermata sul modello integrale. I soli interruttori dei gruppi sono impostati come richiesto dalla controprova.
+
+Ogni controprova ha budget deterministico 1 per il modello integrale e, quando necessario, 2 per la ricerca automatica della proiezione più 4 per quella lineare. L'ordine dei due tentativi dipende dal tipo di gruppo rilassato; i budget sono gli stessi. Le quote si controllano prima per ridurre il nucleo. Il limite di tempo complessivo della risposta impossibile resta 30 secondi; i piani restano entro 10 secondi.
+
+ModelloCP registra soltanto gli indici dei vincoli booleani per leggerli più velocemente; un test confronta il proto con la classe OR-Tools originale, identico vincolo per vincolo. I vettori nativi vengono letti per indice per evitare il costo dell'eccezione di fine sequenza. I risultati e le prove definitive di J1–J5 sono nel resoconto del blocco 3b.

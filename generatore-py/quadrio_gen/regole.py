@@ -1,4 +1,4 @@
-"""Regole congelate del blocco 2: fonti esplicite; nessun import del giudice."""
+"""Regole e fonti offline del generatore; nessun import del giudice."""
 from fractions import Fraction as F
 
 GIORNI=7  # brief/blocco-2.md, 1.A.
@@ -8,7 +8,7 @@ SCALA_OLIO=1000  # olio in milligrammi: precisione tecnica 0,001 g.
 PORZIONE_MIN=F(1,2)  # minimo 0,5 provvisorio: manca la fonte; brief 2.3.
 PORZIONE_MAX=F(2)  # provvisorio blocchi 1-2, brief 2.3.
 TOLLERANZA_GIORNO=F(1,10)  # soglie.json, criteri.calorie.valore.
-TOLLERANZA_MEDIA=F(1,20)  # stessa fonte.
+TOLLERANZA_MEDIA=F(3,100)  # decisione di progetto, 3 novembre 2026; brief/blocco-3b.md.
 PROTEINE_KG=F(9,10)  # soglie.json, criteri.proteine_minime.valore.
 BMI_CORREZIONE=30  # stessa fonte.
 BMI_RIFERIMENTO=25  # stessa fonte.
@@ -58,10 +58,9 @@ HINT_TENTATIVI_SETTIMANA=3
 HINT_TENTATIVI_GIORNO=900
 HINT_ADATTAMENTI=5
 HINT_TARGET_ALTO_DA=2000
-HINT_FRAZIONE_TARGET_ALTO=0.97
+HINT_FRAZIONE_TARGET_ALTO=1.0
 HINT_TOLLERANZA_TARGET=0.01
-HINT_TOLLERANZA_TARGET_ALTO=0.06  # solo suggerimento adattivo; calorie rigide immutate.
-HINT_POTENZA_PESO_ENERGIA=6
+HINT_POTENZA_PESO_ENERGIA=12
 HINT_STIMA_KCAL_OLIO=140
 HINT_MARGINE_SATURI=0.0001  # punto iniziale interno al limite medio; non aggiunto al modello.
 
@@ -90,7 +89,7 @@ INGREDIENTE_FOOD_ESCLUSI=['169230', '170075', '170917', '170923', '170929', '171
 # Soltanto suggerimento: nei profili molto calorici si lascia spazio ai due
 # pasti completi nel weekend; CP-SAT mantiene tutte le scelte per tutti i giorni.
 HINT_TARGET_MOLTO_ALTO_DA=3400
-HINT_FRAZIONE_TARGET_MOLTO_ALTO=0.96
+HINT_FRAZIONE_TARGET_MOLTO_ALTO=1.0
 
 HINT_POTENZA_MOLTO_ALTO=30  # solo suggerimento: colazioni/spuntini più densi nei fabbisogni alti.
 
@@ -116,7 +115,7 @@ FRASI_CONFLITTO={
  'pane':'Il pane è escluso a colazione e non può superare 150 grammi al giorno.',
  'sale':'Il sale deve restare entro 6 grammi al giorno e 5 grammi di media.',
  'saturi':'I grassi saturi devono restare entro il 12% dell’energia del giorno e il 10% della settimana.',
- 'calorie':'Il piano deve coprire {kcal} kcal: entro il 10% ogni giorno e il 5% di media.',
+ 'calorie':'Il piano deve coprire {kcal} kcal: entro il 10% ogni giorno e il 3% di media.',
  'proteine_minime':'Il peso e l’altezza del profilo richiedono almeno {proteine} grammi di proteine ogni giorno.',
  'tempo':'Il pranzo feriale ha al massimo 40 minuti; la cena ha {cena_min} minuti, con l’estensione prevista nel weekend.',
  'trasportabili':'I pranzi feriali portati fuori devono usare solo piatti trasportabili.',
@@ -132,3 +131,14 @@ FRASI_CONFLITTO={
 
 NOMI_CATEGORIE={'carne_rossa':'carne rossa','carne_bianca':'carne bianca','pesce':'pesce','uova':'uova','legumi':'legumi','formaggi':'formaggi','frutta_guscio':'frutta a guscio','glutine':'glutine','lattosio':'lattosio','crostacei':'crostacei','molluschi':'molluschi'}
 NOMI_GIORNI=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica']
+
+# Varietà del menu: decisione di progetto, 3 novembre 2026.
+VARIETA_SETTIMANALE=2
+VARIETA_GIORNALIERA=1
+PANE_SEMPLICE_ESCLUSO=['310c3710-c4ed-44eb-930d-e9de7413d218', '3831a467-9568-4f68-9a3d-0dd610a80ab3', '40cc7014-35fb-4703-8e72-dd0a67d7488e', '950107bb-00a2-4b6b-9983-b01e4f8c779e', 'bbbbbbbb-0000-0000-0000-000000000001']
+GRUPPI_CONFLITTO+=['varieta_settimanale','varieta_giornaliera']
+FRASI_CONFLITTO.update({'varieta_settimanale':'Ogni piatto può essere preparato al massimo due volte nella settimana, salvo i pani semplici dichiarati; gli avanzi non contano come preparazione.','varieta_giornaliera':'Lo stesso piatto può comparire una sola volta nel giorno, salvo i pani semplici dichiarati.'})
+
+DIAGNOSI_BUDGET_PROIEZIONE=4.0  # sola ricerca di controprove; limite complessivo resta 30 s.
+
+DIAGNOSI_BUDGET_PROIEZIONE_AUTO=2.0  # primo tentativo, identico per ogni controprova.

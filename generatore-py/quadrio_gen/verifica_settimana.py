@@ -49,3 +49,6 @@ def verifica(catalogo,out,scelte,profilo):
     limiti,_,_,_=assetto(profilo)
     for gr,(lo,hi) in limiti.items():
         if freq[gr]<lo or hi is not None and freq[gr]>hi:raise ValueError('Ricontrollo esatto: quote '+gr)
+
+    from .varieta import verifica as verifica_varieta
+    verifica_varieta(out)
