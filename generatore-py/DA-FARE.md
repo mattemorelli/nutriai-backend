@@ -42,3 +42,8 @@ Nuovi problemi misurati nella PARTE 0 (dettagli in fase-A/catalogo.md e spazio.m
 - Provenienza pepe_nero_it: source dichiara FDC 171331, che in SR Legacy è poultry seasoning; il pepe nero è 170931. Non trasferire nutrienti dall’ID sbagliato.
 - Salvia/maggiorana: stato fresco dichiarato e macro vicini alle spezie secche; verificare prima di arricchire i micronutrienti.
 - Audit ricette: 431 piatti con almeno un conteggio IT/EN fuori 5–8; 131 con conteggi IT/EN diversi; sospetti semantici separati dai difetti certi in fase-A/catalogo-difetti.json.
+
+
+## Blocco A-B — STOP PARTE 1.1: copertura micronutrienti, 5 novembre 2026
+
+Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86,98%), ferro184 (85,58%), zinco172 (80,00%), folatiDFE157 (73,02%). Verifica indipendente: 700 valori confrontati con gli originali USDA/CREA, sei zeri effettivamente nelle fonti. Elenchi esatti e motivi in fase-A/micronutrienti-mancanti.md; dati non ancora scritti in fase-A/micronutrienti-staging.json. Occorre completare gli abbinamenti e le fonti dei campi mancanti; non usare NULL come zero e non abbassare la soglia. Nessuna migrazione, nessuna 2G. Parti1.2–4 non avviate dopo lo stop.

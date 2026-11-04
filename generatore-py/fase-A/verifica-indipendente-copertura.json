@@ -1,0 +1,36 @@
+{
+  "metodo": "Conteggio indipendente Node.js;per ogni valore obbligatorio confronto diretto con JSON ufficiale USDA/CREA,senza importare il programma di staging.",
+  "valori_verificati": 700,
+  "zeri_presenti_nelle_fonti": 6,
+  "righe": [
+    {
+      "campo": "calcium_mg_100g",
+      "presenti": 187,
+      "mancanti": 28,
+      "denominatore": 215,
+      "soglia_90_percento_raggiunta": false
+    },
+    {
+      "campo": "iron_mg_100g",
+      "presenti": 184,
+      "mancanti": 31,
+      "denominatore": 215,
+      "soglia_90_percento_raggiunta": false
+    },
+    {
+      "campo": "zinc_mg_100g",
+      "presenti": 172,
+      "mancanti": 43,
+      "denominatore": 215,
+      "soglia_90_percento_raggiunta": false
+    },
+    {
+      "campo": "folate_ug_dfe_100g",
+      "presenti": 157,
+      "mancanti": 58,
+      "denominatore": 215,
+      "soglia_90_percento_raggiunta": false
+    }
+  ],
+  "database_modificato": false
+}

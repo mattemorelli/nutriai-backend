@@ -1,0 +1,3602 @@
+[
+  {
+    "id": "202020",
+    "name": "\"|Caramelle tipo \"\"mou\"\"|\""
+  },
+  {
+    "id": "120010",
+    "name": "Acciuga o alice"
+  },
+  {
+    "id": "120020",
+    "name": "Acciuga o alice, sott'olio"
+  },
+  {
+    "id": "120030",
+    "name": "Acciuga o alice, sotto sale"
+  },
+  {
+    "id": "005000",
+    "name": "Aglio"
+  },
+  {
+    "id": "005004",
+    "name": "Aglio Bianco Piacentino"
+  },
+  {
+    "id": "005001",
+    "name": "Aglio Rosso di Castelliri"
+  },
+  {
+    "id": "005002",
+    "name": "Aglio Rosso di Procerno"
+  },
+  {
+    "id": "005003",
+    "name": "Aglio Rosso di Sulmona"
+  },
+  {
+    "id": "104033",
+    "name": "Agnello, coscio, cotto, al forno"
+  },
+  {
+    "id": "104030",
+    "name": "Agnello, coscio, crudo"
+  },
+  {
+    "id": "104043",
+    "name": "Agnello, costoletta, cotto, al forno"
+  },
+  {
+    "id": "104040",
+    "name": "Agnello, costoletta, crudo"
+  },
+  {
+    "id": "104029",
+    "name": "Agnello, cotto, al forno"
+  },
+  {
+    "id": "104020",
+    "name": "Agnello, crudo"
+  },
+  {
+    "id": "005025",
+    "name": "Agretti, cotti, bolliti"
+  },
+  {
+    "id": "005010",
+    "name": "Agretti, crudi"
+  },
+  {
+    "id": "007010",
+    "name": "Albicocche, disidratate"
+  },
+  {
+    "id": "007000",
+    "name": "Albicocche, fresche"
+  },
+  {
+    "id": "007020",
+    "name": "Albicocche, sciroppate"
+  },
+  {
+    "id": "007030",
+    "name": "Albicocche, secche"
+  },
+  {
+    "id": "PC0029",
+    "name": "Alici al forno"
+  },
+  {
+    "id": "PC0036",
+    "name": "Alici marinate"
+  },
+  {
+    "id": "007700",
+    "name": "Amarene, fresche"
+  },
+  {
+    "id": "008610",
+    "name": "Anacardi"
+  },
+  {
+    "id": "007460",
+    "name": "Ananas, fresco"
+  },
+  {
+    "id": "007470",
+    "name": "Ananas, sciroppato"
+  },
+  {
+    "id": "106010",
+    "name": "Anatra domestica, crudo"
+  },
+  {
+    "id": "120250",
+    "name": "Anguilla d'allevamento, filetti"
+  },
+  {
+    "id": "120230",
+    "name": "Anguilla di fiume"
+  },
+  {
+    "id": "120240",
+    "name": "Anguilla di mare"
+  },
+  {
+    "id": "120210",
+    "name": "Anguilla, affumicata"
+  },
+  {
+    "id": "120220",
+    "name": "Anguilla, marinata"
+  },
+  {
+    "id": "115010",
+    "name": "Animelle di bovini"
+  },
+  {
+    "id": "115019",
+    "name": "Animelle di bovini, cotte"
+  },
+  {
+    "id": "007480",
+    "name": "Anona, fresca"
+  },
+  {
+    "id": "008500",
+    "name": "Arachidi, tostate"
+  },
+  {
+    "id": "128050",
+    "name": "Aragosta"
+  },
+  {
+    "id": "128055",
+    "name": "Aragosta, bollita"
+  },
+  {
+    "id": "008011",
+    "name": "Arance bionde succo, fresco"
+  },
+  {
+    "id": "008001",
+    "name": "Arance bionde, fresche"
+  },
+  {
+    "id": "008005",
+    "name": "Arance Moro, fresche"
+  },
+  {
+    "id": "008012",
+    "name": "Arance rosse succo, fresco"
+  },
+  {
+    "id": "008004",
+    "name": "Arance rosse, fresche"
+  },
+  {
+    "id": "008006",
+    "name": "Arance Sanguinello, fresche"
+  },
+  {
+    "id": "008010",
+    "name": "Arance succo, fresco"
+  },
+  {
+    "id": "008007",
+    "name": "Arance Tarocco, fresche"
+  },
+  {
+    "id": "008002",
+    "name": "Arance Valencia, fresche"
+  },
+  {
+    "id": "008003",
+    "name": "Arance Washington Navel, fresche"
+  },
+  {
+    "id": "008000",
+    "name": "Arance, fresche"
+  },
+  {
+    "id": "401010",
+    "name": "Aranciata"
+  },
+  {
+    "id": "120300",
+    "name": "Aringa"
+  },
+  {
+    "id": "120310",
+    "name": "Aringa, affumicata"
+  },
+  {
+    "id": "120320",
+    "name": "Aringa, marinata"
+  },
+  {
+    "id": "120330",
+    "name": "Aringa, sotto sale"
+  },
+  {
+    "id": "005030",
+    "name": "Asparagi di bosco, crudi"
+  },
+  {
+    "id": "005045",
+    "name": "Asparagi di campo, cotti, bolliti"
+  },
+  {
+    "id": "005040",
+    "name": "Asparagi di campo, crudi"
+  },
+  {
+    "id": "005050",
+    "name": "Asparagi di serra, crudi"
+  },
+  {
+    "id": "007490",
+    "name": "Avocado, fresco"
+  },
+  {
+    "id": "207010",
+    "name": "Baba' al rhum"
+  },
+  {
+    "id": "007500",
+    "name": "Babaco, fresco"
+  },
+  {
+    "id": "PC0004",
+    "name": "Baccalà alla vicentina"
+  },
+  {
+    "id": "007510",
+    "name": "Banane, fresche"
+  },
+  {
+    "id": "005065",
+    "name": "Barbabietole rosse, cotte, bollite"
+  },
+  {
+    "id": "005060",
+    "name": "Barbabietole rosse, crude"
+  },
+  {
+    "id": "214000",
+    "name": "Barretta al cocco ricoperta di cioccolato, industriale"
+  },
+  {
+    "id": "006800",
+    "name": "Basilico, fresco"
+  },
+  {
+    "id": "003000",
+    "name": "Bastoncini di crusca di frumento"
+  },
+  {
+    "id": "PC0044",
+    "name": "Besciamella"
+  },
+  {
+    "id": "403010",
+    "name": "Bevanda alcolica, Aperitivo a base di vino"
+  },
+  {
+    "id": "404010",
+    "name": "Bevanda alcolica, Birra chiara"
+  },
+  {
+    "id": "408010",
+    "name": "Bevanda alcolica, Brandy"
+  },
+  {
+    "id": "408100",
+    "name": "Bevanda alcolica, Grappa"
+  },
+  {
+    "id": "407010",
+    "name": "Bevanda alcolica, Liquori da dessert"
+  },
+  {
+    "id": "407510",
+    "name": "Bevanda alcolica, Marsala all'uovo"
+  },
+  {
+    "id": "406010",
+    "name": "Bevanda alcolica, Marsala tipico"
+  },
+  {
+    "id": "409000",
+    "name": "Bevanda alcolica, Spumante"
+  },
+  {
+    "id": "406500",
+    "name": "Bevanda alcolica, Vermouth dolce"
+  },
+  {
+    "id": "406510",
+    "name": "Bevanda alcolica, Vermouth secco"
+  },
+  {
+    "id": "405010",
+    "name": "Bevanda alcolica, Vino da pasto bianco"
+  },
+  {
+    "id": "405020",
+    "name": "Bevanda alcolica, Vino da pasto rosso"
+  },
+  {
+    "id": "408900",
+    "name": "Bevanda alcolica, Whisky"
+  },
+  {
+    "id": "401100",
+    "name": "Bevanda tipo cola"
+  },
+  {
+    "id": "005084",
+    "name": "Bieta, cotta, al microonde"
+  },
+  {
+    "id": "005085",
+    "name": "Bieta, cotta, bollita"
+  },
+  {
+    "id": "005080",
+    "name": "Bieta, cruda"
+  },
+  {
+    "id": "000960",
+    "name": "Biscotti, alla soia"
+  },
+  {
+    "id": "000900",
+    "name": "Biscotti, frollini"
+  },
+  {
+    "id": "000910",
+    "name": "Biscotti, integrali"
+  },
+  {
+    "id": "000970",
+    "name": "Biscotti, integrali, con soia"
+  },
+  {
+    "id": "000950",
+    "name": "Biscotti, secchi"
+  },
+  {
+    "id": "000990",
+    "name": "Biscotti, wafers"
+  },
+  {
+    "id": "120400",
+    "name": "Boga"
+  },
+  {
+    "id": "120590",
+    "name": "Bottarga, cefalo muggine"
+  },
+  {
+    "id": "101230",
+    "name": "Bovino adulto o vitellone, copertina di sotto, copertina di spalla, sottospalla e collo, crudo"
+  },
+  {
+    "id": "101150",
+    "name": "Bovino adulto o vitellone, costata, crudo"
+  },
+  {
+    "id": "101160",
+    "name": "Bovino adulto o vitellone, fesa, crudo"
+  },
+  {
+    "id": "101170",
+    "name": "Bovino adulto o vitellone, filetto, crudo"
+  },
+  {
+    "id": "101240",
+    "name": "Bovino adulto o vitellone, geretto anteriore e posteriore, crudo"
+  },
+  {
+    "id": "101180",
+    "name": "Bovino adulto o vitellone, girello, crudo"
+  },
+  {
+    "id": "101190",
+    "name": "Bovino adulto o vitellone, lombata, crudo"
+  },
+  {
+    "id": "101200",
+    "name": "Bovino adulto o vitellone, noce, crudo"
+  },
+  {
+    "id": "101250",
+    "name": "Bovino adulto o vitellone, pancia, biancostato e punta di petto, crudo"
+  },
+  {
+    "id": "101210",
+    "name": "Bovino adulto o vitellone, scamone, crudo"
+  },
+  {
+    "id": "101220",
+    "name": "Bovino adulto o vitellone, sottofesa, crudo"
+  },
+  {
+    "id": "101260",
+    "name": "Bovino adulto o vitellone, spalla, muscolo, girello e fesone, crudo"
+  },
+  {
+    "id": "101120",
+    "name": "Bovino adulto o vitellone, tagli anteriori, crudo"
+  },
+  {
+    "id": "101130",
+    "name": "Bovino adulto o vitellone, tagli posteriori, crudo"
+  },
+  {
+    "id": "PC0003",
+    "name": "Brasato al Barolo"
+  },
+  {
+    "id": "110020",
+    "name": "Bresaola della Valtellina IGP"
+  },
+  {
+    "id": "160410",
+    "name": "Brie"
+  },
+  {
+    "id": "005095",
+    "name": "Broccoletti di rapa, cotti, bolliti"
+  },
+  {
+    "id": "005090",
+    "name": "Broccoletti di rapa, crudi"
+  },
+  {
+    "id": "005105",
+    "name": "Broccolo a testa, cotto, bollito"
+  },
+  {
+    "id": "005110",
+    "name": "Broccolo a testa, crudo"
+  },
+  {
+    "id": "102000",
+    "name": "Bufalo, solo tessuto muscolare, crudo"
+  },
+  {
+    "id": "160420",
+    "name": "Burrini"
+  },
+  {
+    "id": "190010",
+    "name": "Burro"
+  },
+  {
+    "id": "009010",
+    "name": "Burro d'arachidi"
+  },
+  {
+    "id": "160430",
+    "name": "Butirro calabro"
+  },
+  {
+    "id": "508010",
+    "name": "Cacao amaro, in polvere"
+  },
+  {
+    "id": "160800",
+    "name": "Caciocavallo"
+  },
+  {
+    "id": "160810",
+    "name": "Cacioricotta di capra"
+  },
+  {
+    "id": "160820",
+    "name": "Caciotta mista"
+  },
+  {
+    "id": "160830",
+    "name": "Caciotta romana di pecora"
+  },
+  {
+    "id": "160840",
+    "name": "Caciotta toscana"
+  },
+  {
+    "id": "160860",
+    "name": "Caciottina fresca"
+  },
+  {
+    "id": "166010",
+    "name": "Caciottina mista"
+  },
+  {
+    "id": "160850",
+    "name": "Caciottina vaccina"
+  },
+  {
+    "id": "508200",
+    "name": "Caffe' tostato"
+  },
+  {
+    "id": "127100",
+    "name": "Calamaro"
+  },
+  {
+    "id": "127110",
+    "name": "Calamaro surgelato"
+  },
+  {
+    "id": "160870",
+    "name": "Camembert"
+  },
+  {
+    "id": "204010",
+    "name": "Canditi"
+  },
+  {
+    "id": "207020",
+    "name": "Cannoli alla crema, industriale"
+  },
+  {
+    "id": "PC0002",
+    "name": "Cannoli siciliani"
+  },
+  {
+    "id": "120290",
+    "name": "Capitone"
+  },
+  {
+    "id": "110100",
+    "name": "Capocollo"
+  },
+  {
+    "id": "110110",
+    "name": "Capocollo di Calabria"
+  },
+  {
+    "id": "104250",
+    "name": "Capra, solo tessuto muscolare, crudo"
+  },
+  {
+    "id": "104300",
+    "name": "Capretto, crudo"
+  },
+  {
+    "id": "202010",
+    "name": "Caramelle dure"
+  },
+  {
+    "id": "PC0040",
+    "name": "Carciofi alla romana"
+  },
+  {
+    "id": "005124",
+    "name": "Carciofi, cotti, al microonde"
+  },
+  {
+    "id": "005125",
+    "name": "Carciofi, cotti, bolliti"
+  },
+  {
+    "id": "005120",
+    "name": "Carciofi, crudi"
+  },
+  {
+    "id": "005130",
+    "name": "Carciofi, surgelati"
+  },
+  {
+    "id": "005131",
+    "name": "Carciofo Romanesco IGP"
+  },
+  {
+    "id": "005136",
+    "name": "Carciofo, Spinoso sardo"
+  },
+  {
+    "id": "005132",
+    "name": "Carciofo, verde, precoce"
+  },
+  {
+    "id": "005134",
+    "name": "Carciofo, violetto, precoce"
+  },
+  {
+    "id": "005195",
+    "name": "Cardi, cotti, bolliti"
+  },
+  {
+    "id": "005140",
+    "name": "Cardi, crudi"
+  },
+  {
+    "id": "113010",
+    "name": "Carne bovina in gelatina, in scatola"
+  },
+  {
+    "id": "113020",
+    "name": "Carne bovina pressata, in scatola"
+  },
+  {
+    "id": "005154",
+    "name": "Carote, cotte, al microonde"
+  },
+  {
+    "id": "005155",
+    "name": "Carote, cotte, bollite"
+  },
+  {
+    "id": "005150",
+    "name": "Carote, crude"
+  },
+  {
+    "id": "120500",
+    "name": "Carpa"
+  },
+  {
+    "id": "008510",
+    "name": "Carrube"
+  },
+  {
+    "id": "PC0005",
+    "name": "Castagnaccio"
+  },
+  {
+    "id": "008520",
+    "name": "Castagne"
+  },
+  {
+    "id": "008521",
+    "name": "Castagne, arrostite"
+  },
+  {
+    "id": "008525",
+    "name": "Castagne, bollite"
+  },
+  {
+    "id": "008530",
+    "name": "Castagne, secche"
+  },
+  {
+    "id": "103020",
+    "name": "Cavallo, solo tessuto muscolare, crudo"
+  },
+  {
+    "id": "103010",
+    "name": "Cavallo, tessuto muscolare e grasso, crudo"
+  },
+  {
+    "id": "123390",
+    "name": "Caviale, storione"
+  },
+  {
+    "id": "005164",
+    "name": "Cavolfiore, cotto, al microonde"
+  },
+  {
+    "id": "005165",
+    "name": "Cavolfiore, cotto, bollito"
+  },
+  {
+    "id": "005160",
+    "name": "Cavolfiore, crudo"
+  },
+  {
+    "id": "005175",
+    "name": "Cavoli di Bruxelles, cotti, bolliti"
+  },
+  {
+    "id": "005170",
+    "name": "Cavoli di Bruxelles, crudi"
+  },
+  {
+    "id": "005185",
+    "name": "Cavolo broccolo verde ramoso, cotto, bollito"
+  },
+  {
+    "id": "005180",
+    "name": "Cavolo broccolo verde ramoso, crudo"
+  },
+  {
+    "id": "005190",
+    "name": "Cavolo cappuccio, rosso, crudo"
+  },
+  {
+    "id": "005205",
+    "name": "Cavolo cappuccio, verde, cotto, bollito"
+  },
+  {
+    "id": "005200",
+    "name": "Cavolo cappuccio, verde, crudo"
+  },
+  {
+    "id": "005215",
+    "name": "Cavolo verza, cotto, bollito"
+  },
+  {
+    "id": "005210",
+    "name": "Cavolo verza, cruda"
+  },
+  {
+    "id": "004010",
+    "name": "Ceci, in scatola, scolati"
+  },
+  {
+    "id": "004000",
+    "name": "Ceci, secchi"
+  },
+  {
+    "id": "004005",
+    "name": "Ceci, secchi, cotti, bolliti"
+  },
+  {
+    "id": "120510",
+    "name": "Cefalo muggine"
+  },
+  {
+    "id": "120610",
+    "name": "Cernia surgelata"
+  },
+  {
+    "id": "115110",
+    "name": "Cervello di bovini"
+  },
+  {
+    "id": "108010",
+    "name": "Cervo, solo tessuto muscolare, crudo"
+  },
+  {
+    "id": "005220",
+    "name": "Cetrioli, freschi"
+  },
+  {
+    "id": "160880",
+    "name": "Cheddar"
+  },
+  {
+    "id": "119020",
+    "name": "Cheese burger, fast food"
+  },
+  {
+    "id": "119040",
+    "name": "Chicken Nuggets, fast food"
+  },
+  {
+    "id": "110130",
+    "name": "Ciccioli"
+  },
+  {
+    "id": "005230",
+    "name": "Cicoria, da taglio, coltivata, cruda"
+  },
+  {
+    "id": "005245",
+    "name": "Cicoria, di campo, cotta, bollita"
+  },
+  {
+    "id": "005240",
+    "name": "Cicoria, di campo, cruda"
+  },
+  {
+    "id": "005250",
+    "name": "Cicoria, witloof o indivia belga, cruda"
+  },
+  {
+    "id": "007720",
+    "name": "Ciliege, candite"
+  },
+  {
+    "id": "007710",
+    "name": "Ciliege, fresche"
+  },
+  {
+    "id": "203010",
+    "name": "Cioccolato, al latte"
+  },
+  {
+    "id": "203030",
+    "name": "Cioccolato, al latte con nocciole"
+  },
+  {
+    "id": "203020",
+    "name": "Cioccolato, fondente"
+  },
+  {
+    "id": "005305",
+    "name": "Cipolle, cotte, bollite"
+  },
+  {
+    "id": "005300",
+    "name": "Cipolle, crude"
+  },
+  {
+    "id": "005315",
+    "name": "Cipolline, cotte, bollite"
+  },
+  {
+    "id": "005310",
+    "name": "Cipolline, crude"
+  },
+  {
+    "id": "008020",
+    "name": "Clementine, fresche"
+  },
+  {
+    "id": "007530",
+    "name": "Cocco, essiccato"
+  },
+  {
+    "id": "007520",
+    "name": "Cocco, fresco"
+  },
+  {
+    "id": "008940",
+    "name": "Cocktail di frutta sciroppata"
+  },
+  {
+    "id": "007040",
+    "name": "Cocomero, fresco"
+  },
+  {
+    "id": "107010",
+    "name": "Coniglio intero, crudo"
+  },
+  {
+    "id": "107030",
+    "name": "Coniglio, coscio, crudo"
+  },
+  {
+    "id": "107020",
+    "name": "Coniglio, intero surgelato, crudo"
+  },
+  {
+    "id": "107019",
+    "name": "Coniglio, intero, cotto"
+  },
+  {
+    "id": "110150",
+    "name": "Coppa"
+  },
+  {
+    "id": "115120",
+    "name": "Coratella di agnello"
+  },
+  {
+    "id": "115130",
+    "name": "Coratella di vitello"
+  },
+  {
+    "id": "120710",
+    "name": "Coregone"
+  },
+  {
+    "id": "003020",
+    "name": "Corn flakes"
+  },
+  {
+    "id": "002500",
+    "name": "Cornetti"
+  },
+  {
+    "id": "120810",
+    "name": "Corvina"
+  },
+  {
+    "id": "110195",
+    "name": "Cotechino Modena IGP, cotto"
+  },
+  {
+    "id": "110190",
+    "name": "Cotechino, confezionato precotto"
+  },
+  {
+    "id": "000046",
+    "name": "Couscous, cotto"
+  },
+  {
+    "id": "000045",
+    "name": "Couscous, crudo"
+  },
+  {
+    "id": "127120",
+    "name": "Cozza o mitilo"
+  },
+  {
+    "id": "001000",
+    "name": "Crackers, al formaggio"
+  },
+  {
+    "id": "001010",
+    "name": "Crackers, alla soia"
+  },
+  {
+    "id": "001030",
+    "name": "Crackers, integrali"
+  },
+  {
+    "id": "001020",
+    "name": "Crackers, salati"
+  },
+  {
+    "id": "140100",
+    "name": "Crema di latte, 12% di lipidi"
+  },
+  {
+    "id": "203500",
+    "name": "Crema di nocciole e cacao"
+  },
+  {
+    "id": "160890",
+    "name": "Crescenza"
+  },
+  {
+    "id": "002510",
+    "name": "Croissants"
+  },
+  {
+    "id": "208500",
+    "name": "Crostata, con crema al cacao, industriale"
+  },
+  {
+    "id": "208520",
+    "name": "Crostata, con marmellata di albicocche, industriale"
+  },
+  {
+    "id": "208510",
+    "name": "Crostata, con marmellata, industriale"
+  },
+  {
+    "id": "000150",
+    "name": "Crusca di frumento"
+  },
+  {
+    "id": "115210",
+    "name": "Cuore di bovini"
+  },
+  {
+    "id": "115219",
+    "name": "Cuore di bovini, cotto"
+  },
+  {
+    "id": "115220",
+    "name": "Cuore di equini"
+  },
+  {
+    "id": "115230",
+    "name": "Cuore di ovini"
+  },
+  {
+    "id": "115240",
+    "name": "Cuore di pollo"
+  },
+  {
+    "id": "115249",
+    "name": "Cuore di pollo, cotto"
+  },
+  {
+    "id": "115250",
+    "name": "Cuore di suino"
+  },
+  {
+    "id": "115260",
+    "name": "Cuore di tacchino"
+  },
+  {
+    "id": "115269",
+    "name": "Cuore di tacchino, cotto"
+  },
+  {
+    "id": "503010",
+    "name": "Dadi da brodo"
+  },
+  {
+    "id": "108100",
+    "name": "Daino, solo tessuto muscolare, crudo"
+  },
+  {
+    "id": "007630",
+    "name": "Datteri, secchi"
+  },
+  {
+    "id": "120910",
+    "name": "Dentice"
+  },
+  {
+    "id": "120920",
+    "name": "Dentice, surgelato"
+  },
+  {
+    "id": "161200",
+    "name": "Dolce verde"
+  },
+  {
+    "id": "161600",
+    "name": "Edam"
+  },
+  {
+    "id": "161610",
+    "name": "Emmenthal"
+  },
+  {
+    "id": "108510",
+    "name": "Fagiano, crudo"
+  },
+  {
+    "id": "004100",
+    "name": "Fagioli"
+  },
+  {
+    "id": "004220",
+    "name": "Fagioli dall'occhio, secchi"
+  },
+  {
+    "id": "004110",
+    "name": "Fagioli, Borlotti, freschi"
+  },
+  {
+    "id": "004115",
+    "name": "Fagioli, Borlotti, freschi, cotti, bolliti"
+  },
+  {
+    "id": "004130",
+    "name": "Fagioli, Borlotti, in scatola, scolati"
+  },
+  {
+    "id": "004120",
+    "name": "Fagioli, Borlotti, secchi"
+  },
+  {
+    "id": "004125",
+    "name": "Fagioli, Borlotti, secchi, cotti, bolliti"
+  },
+  {
+    "id": "004210",
+    "name": "Fagioli, Cannellini in scatola, scolati"
+  },
+  {
+    "id": "004200",
+    "name": "Fagioli, Cannellini, secchi"
+  },
+  {
+    "id": "004205",
+    "name": "Fagioli, Cannellini, secchi, cotti, bolliti"
+  },
+  {
+    "id": "004105",
+    "name": "Fagioli, cotti, bolliti"
+  },
+  {
+    "id": "004305",
+    "name": "Fagiolini a corallo, cotti, bolliti"
+  },
+  {
+    "id": "004310",
+    "name": "Fagiolini, freschi"
+  },
+  {
+    "id": "004325",
+    "name": "Fagiolini, surgelati, cotti, bolliti"
+  },
+  {
+    "id": "PE0004",
+    "name": "Falafel"
+  },
+  {
+    "id": "106020",
+    "name": "Faraona, coscio, con pelle, crudo"
+  },
+  {
+    "id": "106032",
+    "name": "Faraona, coscio, senza pelle, cotto, allo spiedo"
+  },
+  {
+    "id": "106030",
+    "name": "Faraona, coscio, senza pelle, crudo"
+  },
+  {
+    "id": "106052",
+    "name": "Faraona, petto, senza pelle, cotto, allo spiedo"
+  },
+  {
+    "id": "106050",
+    "name": "Faraona, petto, senza pelle, crudo"
+  },
+  {
+    "id": "000200",
+    "name": "Farina d'avena"
+  },
+  {
+    "id": "000210",
+    "name": "Farina d'orzo"
+  },
+  {
+    "id": "504010",
+    "name": "Farina di castagne"
+  },
+  {
+    "id": "000250",
+    "name": "Farina di frumento, duro"
+  },
+  {
+    "id": "000240",
+    "name": "Farina di frumento, integrale"
+  },
+  {
+    "id": "000230",
+    "name": "Farina di frumento, tipo 0"
+  },
+  {
+    "id": "000220",
+    "name": "Farina di frumento, tipo 00"
+  },
+  {
+    "id": "000260",
+    "name": "Farina di mais"
+  },
+  {
+    "id": "000320",
+    "name": "Farina di manioca"
+  },
+  {
+    "id": "000270",
+    "name": "Farina di riso"
+  },
+  {
+    "id": "000280",
+    "name": "Farina di segale"
+  },
+  {
+    "id": "000290",
+    "name": "Farina di soia"
+  },
+  {
+    "id": "000025",
+    "name": "Farro perlato, cotto, bollito"
+  },
+  {
+    "id": "000020",
+    "name": "Farro perlato, crudo"
+  },
+  {
+    "id": "004400",
+    "name": "Fave, fresche"
+  },
+  {
+    "id": "004406",
+    "name": "Fave, fresche, cotte, in padella"
+  },
+  {
+    "id": "004410",
+    "name": "Fave, secche"
+  },
+  {
+    "id": "004425",
+    "name": "Fave, secche, sgusciate, cotte, bollite"
+  },
+  {
+    "id": "004420",
+    "name": "Fave, secche, sgusciate, crude"
+  },
+  {
+    "id": "504100",
+    "name": "Fecola di patate"
+  },
+  {
+    "id": "115320",
+    "name": "Fegato di bovini"
+  },
+  {
+    "id": "115329",
+    "name": "Fegato di bovini, cotto"
+  },
+  {
+    "id": "115340",
+    "name": "Fegato di equini"
+  },
+  {
+    "id": "115350",
+    "name": "Fegato di ovini"
+  },
+  {
+    "id": "115360",
+    "name": "Fegato di pollo"
+  },
+  {
+    "id": "115369",
+    "name": "Fegato di pollo, cotto"
+  },
+  {
+    "id": "115370",
+    "name": "Fegato di suini"
+  },
+  {
+    "id": "115379",
+    "name": "Fegato di suini, cotto"
+  },
+  {
+    "id": "115380",
+    "name": "Fegato di tacchino"
+  },
+  {
+    "id": "115389",
+    "name": "Fegato di tacchino, cotto"
+  },
+  {
+    "id": "007550",
+    "name": "Feijoa, fresca"
+  },
+  {
+    "id": "162000",
+    "name": "Feta"
+  },
+  {
+    "id": "001500",
+    "name": "Fette biscottate"
+  },
+  {
+    "id": "001510",
+    "name": "Fette biscottate, integrali"
+  },
+  {
+    "id": "007080",
+    "name": "Fichi d'india, freschi"
+  },
+  {
+    "id": "007060",
+    "name": "Fichi, canditi"
+  },
+  {
+    "id": "007050",
+    "name": "Fichi, freschi"
+  },
+  {
+    "id": "007053",
+    "name": "Fichi, seccati al forno e mandorlati"
+  },
+  {
+    "id": "007070",
+    "name": "Fichi, secchi"
+  },
+  {
+    "id": "005324",
+    "name": "Finocchi, cotti, al microonde"
+  },
+  {
+    "id": "005325",
+    "name": "Finocchi, cotti, bolliti"
+  },
+  {
+    "id": "005320",
+    "name": "Finocchi, crudi"
+  },
+  {
+    "id": "003030",
+    "name": "Fiocchi d'avena"
+  },
+  {
+    "id": "170010",
+    "name": "Fiocchi di formaggio magro"
+  },
+  {
+    "id": "162010",
+    "name": "Fior di latte"
+  },
+  {
+    "id": "005330",
+    "name": "Fiori di zucca, freschi"
+  },
+  {
+    "id": "005340",
+    "name": "Foglie di rapa, crude"
+  },
+  {
+    "id": "162020",
+    "name": "Fontina"
+  },
+  {
+    "id": "162030",
+    "name": "Formaggino"
+  },
+  {
+    "id": "162040",
+    "name": "Formaggino con ridotto contenuto di grasso"
+  },
+  {
+    "id": "162050",
+    "name": "Formaggio cremoso spalmabile"
+  },
+  {
+    "id": "170510",
+    "name": "Formaggio cremoso spalmabile, light"
+  },
+  {
+    "id": "160400",
+    "name": "Formaggio molle da tavola"
+  },
+  {
+    "id": "007730",
+    "name": "Fragole, fresche"
+  },
+  {
+    "id": "PC0011",
+    "name": "Frittata"
+  },
+  {
+    "id": "PC0032",
+    "name": "Frittata prosciutto cotto e formaggio"
+  },
+  {
+    "id": "000030",
+    "name": "Frumento duro"
+  },
+  {
+    "id": "000040",
+    "name": "Frumento tenero"
+  },
+  {
+    "id": "PE0014",
+    "name": "Frutta mista caramellata"
+  },
+  {
+    "id": "006016",
+    "name": "Funghi coltivati, pleurotes, cotti, in padella"
+  },
+  {
+    "id": "006010",
+    "name": "Funghi coltivati, pleurotes, crudi"
+  },
+  {
+    "id": "006006",
+    "name": "Funghi coltivati, prataioli, cotti, in padella"
+  },
+  {
+    "id": "006000",
+    "name": "Funghi coltivati, prataioli, crudi"
+  },
+  {
+    "id": "006020",
+    "name": "Funghi ovuli, crudi"
+  },
+  {
+    "id": "006030",
+    "name": "Funghi porcini, crudi"
+  },
+  {
+    "id": "106100",
+    "name": "Gallina, crudo"
+  },
+  {
+    "id": "PE0013",
+    "name": "Gamberetti con funghi e bambù"
+  },
+  {
+    "id": "128100",
+    "name": "Gamberi"
+  },
+  {
+    "id": "128110",
+    "name": "Gamberi sgusciati, surgelati"
+  },
+  {
+    "id": "PC0043",
+    "name": "Gateau"
+  },
+  {
+    "id": "206260",
+    "name": "Gelato confezionato, biscotto con crema, zabaione e cioccolato"
+  },
+  {
+    "id": "206010",
+    "name": "Gelato confezionato, cacao, in vaschetta"
+  },
+  {
+    "id": "206020",
+    "name": "Gelato confezionato, caffè, in vaschetta"
+  },
+  {
+    "id": "206270",
+    "name": "Gelato confezionato, cono con panna e cioccolato"
+  },
+  {
+    "id": "206280",
+    "name": "Gelato confezionato, cono con panna, scaglie di cioccolato e noccioline"
+  },
+  {
+    "id": "206040",
+    "name": "Gelato confezionato, fior di latte, in vaschetta"
+  },
+  {
+    "id": "206050",
+    "name": "Gelato confezionato, fior di latte, ricoperto di sorbetto alla fragola"
+  },
+  {
+    "id": "206710",
+    "name": "Gelato confezionato, ghiacciolo all'arancio"
+  },
+  {
+    "id": "206060",
+    "name": "Gelato confezionato, nocciola, in vaschetta"
+  },
+  {
+    "id": "206080",
+    "name": "Gelato confezionato, panna ricoperta di cioccolato fondente"
+  },
+  {
+    "id": "206070",
+    "name": "Gelato confezionato, panna, in vaschetta"
+  },
+  {
+    "id": "206800",
+    "name": "Gelato confezionato, sorbetto al limone, in vaschetta"
+  },
+  {
+    "id": "206090",
+    "name": "Gelato confezionato, stracciatella, in vaschetta"
+  },
+  {
+    "id": "206100",
+    "name": "Gelato confezionato, vaniglia, in vaschetta"
+  },
+  {
+    "id": "PE0015",
+    "name": "Gelato misto fritto"
+  },
+  {
+    "id": "000330",
+    "name": "Germe di frumento"
+  },
+  {
+    "id": "005350",
+    "name": "Germogli di soia"
+  },
+  {
+    "id": "PC0024",
+    "name": "Gnocchi al pesto alla genovese"
+  },
+  {
+    "id": "PC0023",
+    "name": "Gnocchi al ragù alla bolognese"
+  },
+  {
+    "id": "PC0022",
+    "name": "Gnocchi al sugo di pomodoro"
+  },
+  {
+    "id": "006591",
+    "name": "Gnocchi di patate, cotti"
+  },
+  {
+    "id": "006590",
+    "name": "Gnocchi di patate, crudi"
+  },
+  {
+    "id": "202500",
+    "name": "Gomme da masticare, lastrine e confetti"
+  },
+  {
+    "id": "162400",
+    "name": "Gorgonzola"
+  },
+  {
+    "id": "162410",
+    "name": "Grana Padano, DOP"
+  },
+  {
+    "id": "128200",
+    "name": "Granchio, in scatola"
+  },
+  {
+    "id": "000050",
+    "name": "Grano saraceno"
+  },
+  {
+    "id": "002000",
+    "name": "Grissini"
+  },
+  {
+    "id": "162420",
+    "name": "Groviera"
+  },
+  {
+    "id": "007560",
+    "name": "Guava, fresca"
+  },
+  {
+    "id": "121010",
+    "name": "Halibut"
+  },
+  {
+    "id": "119050",
+    "name": "Hamburger piccolo, solo carne, fast food"
+  },
+  {
+    "id": "119030",
+    "name": "Hamburger, fast food"
+  },
+  {
+    "id": "PE0016",
+    "name": "Hummus"
+  },
+  {
+    "id": "005400",
+    "name": "Indivia, fresca"
+  },
+  {
+    "id": "PE0006",
+    "name": "Involtini Primavera"
+  },
+  {
+    "id": "163200",
+    "name": "Italico"
+  },
+  {
+    "id": "PE0003",
+    "name": "Kebab solo carne"
+  },
+  {
+    "id": "502260",
+    "name": "Ketchup, salsa"
+  },
+  {
+    "id": "007570",
+    "name": "Kiwi, freschi"
+  },
+  {
+    "id": "007740",
+    "name": "Lamponi, freschi"
+  },
+  {
+    "id": "191010",
+    "name": "Lardo"
+  },
+  {
+    "id": "PC0048",
+    "name": "Lasagna"
+  },
+  {
+    "id": "121100",
+    "name": "Lattarini"
+  },
+  {
+    "id": "132010",
+    "name": "Latte di bufala"
+  },
+  {
+    "id": "130010",
+    "name": "Latte di capra"
+  },
+  {
+    "id": "131010",
+    "name": "Latte di pecora"
+  },
+  {
+    "id": "135510",
+    "name": "Latte di vacca, condensato, zuccherato"
+  },
+  {
+    "id": "135520",
+    "name": "Latte di vacca, evaporato, non zuccherato"
+  },
+  {
+    "id": "135610",
+    "name": "Latte di vacca, in polvere, intero"
+  },
+  {
+    "id": "135620",
+    "name": "Latte di vacca, in polvere, parzialmente scremato"
+  },
+  {
+    "id": "135630",
+    "name": "Latte di vacca, in polvere, scremato"
+  },
+  {
+    "id": "135010",
+    "name": "Latte di vacca, pastorizzato, intero"
+  },
+  {
+    "id": "135020",
+    "name": "Latte di vacca, pastorizzato, parzialmente scremato"
+  },
+  {
+    "id": "135030",
+    "name": "Latte di vacca, pastorizzato, scremato"
+  },
+  {
+    "id": "135810",
+    "name": "Latte di vacca, UHT, intero"
+  },
+  {
+    "id": "135820",
+    "name": "Latte di vacca, UHT, parzialmente scremato"
+  },
+  {
+    "id": "164400",
+    "name": "Latteria"
+  },
+  {
+    "id": "005420",
+    "name": "Lattuga, a cappuccio, fresca"
+  },
+  {
+    "id": "005430",
+    "name": "Lattuga, da taglio, fresca"
+  },
+  {
+    "id": "005410",
+    "name": "Lattuga, fresca"
+  },
+  {
+    "id": "005436",
+    "name": "Lattughino IV gamma, fresco"
+  },
+  {
+    "id": "005435",
+    "name": "Lattughino, fresco"
+  },
+  {
+    "id": "202030",
+    "name": "Lenti colorate ripiene di cioccolato"
+  },
+  {
+    "id": "004510",
+    "name": "Lenticchie, in scatola, scolate"
+  },
+  {
+    "id": "004500",
+    "name": "Lenticchie, secche"
+  },
+  {
+    "id": "004505",
+    "name": "Lenticchie, secche, cotte, bollite"
+  },
+  {
+    "id": "503100",
+    "name": "Lievito di birra, compresso"
+  },
+  {
+    "id": "008030",
+    "name": "Limoni, freschi"
+  },
+  {
+    "id": "008040",
+    "name": "Limoni, succo"
+  },
+  {
+    "id": "115400",
+    "name": "Lingua di bovini"
+  },
+  {
+    "id": "115409",
+    "name": "Lingua di bovini, cotta, fritta"
+  },
+  {
+    "id": "007580",
+    "name": "Litchi, freschi"
+  },
+  {
+    "id": "007090",
+    "name": "Loti o kaki, freschi"
+  },
+  {
+    "id": "121200",
+    "name": "Luccio"
+  },
+  {
+    "id": "109010",
+    "name": "Lumaca, cruda"
+  },
+  {
+    "id": "004600",
+    "name": "Lupini, ammollati"
+  },
+  {
+    "id": "008620",
+    "name": "Macadamia"
+  },
+  {
+    "id": "PE0012",
+    "name": "Maiale in agrodolce"
+  },
+  {
+    "id": "105236",
+    "name": "Maiale, bistecca, cotto, in padella"
+  },
+  {
+    "id": "105230",
+    "name": "Maiale, bistecca, crudo"
+  },
+  {
+    "id": "105200",
+    "name": "Maiale, coscio, crudo"
+  },
+  {
+    "id": "105210",
+    "name": "Maiale, lombo, crudo"
+  },
+  {
+    "id": "105600",
+    "name": "Maiale, pesante, coscio, crudo"
+  },
+  {
+    "id": "105700",
+    "name": "Maiale, pesante, lombo, crudo"
+  },
+  {
+    "id": "105800",
+    "name": "Maiale, pesante, spalla, crudo"
+  },
+  {
+    "id": "105220",
+    "name": "Maiale, spalla, crudo"
+  },
+  {
+    "id": "PC0049",
+    "name": "Maionese, artigianale"
+  },
+  {
+    "id": "502760",
+    "name": "Maionese, industriale"
+  },
+  {
+    "id": "000060",
+    "name": "Mais"
+  },
+  {
+    "id": "000300",
+    "name": "Mais, amido"
+  },
+  {
+    "id": "000070",
+    "name": "Mais, dolce, in scatola, sgocciolato"
+  },
+  {
+    "id": "008050",
+    "name": "Mandaranci, freschi"
+  },
+  {
+    "id": "008060",
+    "name": "Mandarini, freschi"
+  },
+  {
+    "id": "008540",
+    "name": "Mandorle dolci, secche"
+  },
+  {
+    "id": "007590",
+    "name": "Mango, fresco"
+  },
+  {
+    "id": "009100",
+    "name": "Margarina, 100% vegetale"
+  },
+  {
+    "id": "009110",
+    "name": "Margarina, 2/3 di grassi animali, 1/3 di grassi vegetali"
+  },
+  {
+    "id": "204500",
+    "name": "Marmellata"
+  },
+  {
+    "id": "164800",
+    "name": "Mascarpone"
+  },
+  {
+    "id": "007100",
+    "name": "Melagrane, fresche"
+  },
+  {
+    "id": "005507",
+    "name": "Melanzane, cotte, al microonde"
+  },
+  {
+    "id": "005506",
+    "name": "Melanzane, cotte, in padella"
+  },
+  {
+    "id": "005500",
+    "name": "Melanzane, crude"
+  },
+  {
+    "id": "007220",
+    "name": "Mele cotogne, fresche"
+  },
+  {
+    "id": "007190",
+    "name": "Mele, disidratate"
+  },
+  {
+    "id": "007130",
+    "name": "Mele, fresche, annurche"
+  },
+  {
+    "id": "007120",
+    "name": "Mele, fresche, con buccia"
+  },
+  {
+    "id": "007140",
+    "name": "Mele, fresche, deliziose"
+  },
+  {
+    "id": "007150",
+    "name": "Mele, fresche, golden"
+  },
+  {
+    "id": "007160",
+    "name": "Mele, fresche, granny smith"
+  },
+  {
+    "id": "007170",
+    "name": "Mele, fresche, imperatore"
+  },
+  {
+    "id": "007180",
+    "name": "Mele, fresche, renette"
+  },
+  {
+    "id": "007110",
+    "name": "Mele, fresche, senza buccia"
+  },
+  {
+    "id": "007230",
+    "name": "Melone, d'estate, fresco"
+  },
+  {
+    "id": "007240",
+    "name": "Melone, d'inverno, fresco"
+  },
+  {
+    "id": "121310",
+    "name": "Melù o pesce molo"
+  },
+  {
+    "id": "121330",
+    "name": "Melù o pesce molo, stoccafisso, ammollato"
+  },
+  {
+    "id": "121320",
+    "name": "Melù o pesce molo, stoccafisso, secco"
+  },
+  {
+    "id": "006810",
+    "name": "Menta, fresca"
+  },
+  {
+    "id": "210030",
+    "name": "Merendine, con marmellata, industriale"
+  },
+  {
+    "id": "210040",
+    "name": "Merendine, farcite con cacao, industriale"
+  },
+  {
+    "id": "210060",
+    "name": "Merendine, tipo brioche, industriale"
+  },
+  {
+    "id": "210050",
+    "name": "Merendine, tipo pan di Spagna, industriale"
+  },
+  {
+    "id": "210070",
+    "name": "Merendine, tipo pasta frolla, industriale"
+  },
+  {
+    "id": "PC0015",
+    "name": "Merluzzo in umido"
+  },
+  {
+    "id": "121410",
+    "name": "Merluzzo o nasello"
+  },
+  {
+    "id": "121450",
+    "name": "Merluzzo o nasello, baccalà, ammollato"
+  },
+  {
+    "id": "121440",
+    "name": "Merluzzo o nasello, baccalà, secco"
+  },
+  {
+    "id": "121490",
+    "name": "Merluzzo o nasello, bastoncini di pesce, surgelati"
+  },
+  {
+    "id": "121420",
+    "name": "Merluzzo o nasello, surgelato"
+  },
+  {
+    "id": "121424",
+    "name": "Merluzzo o nasello, surgelato, cotto, al microonde"
+  },
+  {
+    "id": "121423",
+    "name": "Merluzzo o nasello, surgelato, cotto, in forno"
+  },
+  {
+    "id": "121430",
+    "name": "Merluzzo o nasello, surgelato, filetti"
+  },
+  {
+    "id": "210010",
+    "name": "Miele"
+  },
+  {
+    "id": "000080",
+    "name": "Miglio"
+  },
+  {
+    "id": "000081",
+    "name": "Miglio, decorticato"
+  },
+  {
+    "id": "115500",
+    "name": "Milza di bovini"
+  },
+  {
+    "id": "900010",
+    "name": "Minestre in scatola, crema di asparagi"
+  },
+  {
+    "id": "900110",
+    "name": "Minestre in scatola, crema di cipolle"
+  },
+  {
+    "id": "900210",
+    "name": "Minestre in scatola, crema di funghi"
+  },
+  {
+    "id": "900310",
+    "name": "Minestre in scatola, crema di pollo"
+  },
+  {
+    "id": "900410",
+    "name": "Minestre in scatola, crema di pomodori"
+  },
+  {
+    "id": "905100",
+    "name": "Minestrone liofilizzato"
+  },
+  {
+    "id": "905010",
+    "name": "Minestrone, cotto"
+  },
+  {
+    "id": "007760",
+    "name": "Mirtilli, freschi"
+  },
+  {
+    "id": "007750",
+    "name": "Mora di rovo"
+  },
+  {
+    "id": "121500",
+    "name": "Mormora"
+  },
+  {
+    "id": "110200",
+    "name": "Mortadella Bologna IGP"
+  },
+  {
+    "id": "110210",
+    "name": "Mortadella di bovini e suini"
+  },
+  {
+    "id": "164810",
+    "name": "Mozzarella di bufala"
+  },
+  {
+    "id": "164811",
+    "name": "Mozzarella di bufala campana DOP"
+  },
+  {
+    "id": "164820",
+    "name": "Mozzarella di vacca"
+  },
+  {
+    "id": "003040",
+    "name": "Muesli"
+  },
+  {
+    "id": "PE0002",
+    "name": "Nachos"
+  },
+  {
+    "id": "007250",
+    "name": "Nespole, fresche"
+  },
+  {
+    "id": "008550",
+    "name": "Nocciole, secche"
+  },
+  {
+    "id": "008560",
+    "name": "Noci"
+  },
+  {
+    "id": "008580",
+    "name": "Noci pecan"
+  },
+  {
+    "id": "008570",
+    "name": "Noci, secche"
+  },
+  {
+    "id": "PE0007",
+    "name": "Nuvole di gamberi"
+  },
+  {
+    "id": "106150",
+    "name": "Oca, crudo"
+  },
+  {
+    "id": "121600",
+    "name": "Occhiata"
+  },
+  {
+    "id": "009799",
+    "name": "Oli vegetali"
+  },
+  {
+    "id": "009610",
+    "name": "Olio di arachide"
+  },
+  {
+    "id": "009620",
+    "name": "Olio di cocco"
+  },
+  {
+    "id": "009630",
+    "name": "Olio di colza"
+  },
+  {
+    "id": "194000",
+    "name": "Olio di fegato di merluzzo"
+  },
+  {
+    "id": "009640",
+    "name": "Olio di germe di grano"
+  },
+  {
+    "id": "009650",
+    "name": "Olio di girasole"
+  },
+  {
+    "id": "009660",
+    "name": "Olio di mais"
+  },
+  {
+    "id": "009670",
+    "name": "Olio di mandorle dolci"
+  },
+  {
+    "id": "009200",
+    "name": "Olio di oliva"
+  },
+  {
+    "id": "009210",
+    "name": "Olio di oliva extra vergine"
+  },
+  {
+    "id": "009680",
+    "name": "Olio di palma"
+  },
+  {
+    "id": "009690",
+    "name": "Olio di sesamo"
+  },
+  {
+    "id": "009700",
+    "name": "Olio di soia"
+  },
+  {
+    "id": "009710",
+    "name": "Olio di vinacciolo"
+  },
+  {
+    "id": "008850",
+    "name": "Oliva Giarraffa"
+  },
+  {
+    "id": "008840",
+    "name": "Oliva Nocellara del Belice"
+  },
+  {
+    "id": "008800",
+    "name": "Olive da tavola conservate"
+  },
+  {
+    "id": "008810",
+    "name": "Olive, nere"
+  },
+  {
+    "id": "008820",
+    "name": "Olive, verdi"
+  },
+  {
+    "id": "008830",
+    "name": "Olive, verdi, in salamoia"
+  },
+  {
+    "id": "121730",
+    "name": "Orata d'allevamento, filetti"
+  },
+  {
+    "id": "121720",
+    "name": "Orata, filetti"
+  },
+  {
+    "id": "121710",
+    "name": "Orata, surgelata"
+  },
+  {
+    "id": "000090",
+    "name": "Orzo perlato"
+  },
+  {
+    "id": "000095",
+    "name": "Orzo perlato, cotto, bollito"
+  },
+  {
+    "id": "127130",
+    "name": "Ostrica"
+  },
+  {
+    "id": "121800",
+    "name": "Pagello"
+  },
+  {
+    "id": "121900",
+    "name": "Pagello bocca d'oro"
+  },
+  {
+    "id": "122000",
+    "name": "Palombo"
+  },
+  {
+    "id": "PC0045",
+    "name": "Pan di Spagna"
+  },
+  {
+    "id": "110320",
+    "name": "Pancetta arrotolata"
+  },
+  {
+    "id": "110300",
+    "name": "Pancetta magretta"
+  },
+  {
+    "id": "110310",
+    "name": "Pancetta tesa"
+  },
+  {
+    "id": "000500",
+    "name": "Pane al malto"
+  },
+  {
+    "id": "000600",
+    "name": "Pane azzimo"
+  },
+  {
+    "id": "000530",
+    "name": "Pane bianco"
+  },
+  {
+    "id": "000510",
+    "name": "Pane di segale"
+  },
+  {
+    "id": "000550",
+    "name": "Pane di tipo integrale"
+  },
+  {
+    "id": "000540",
+    "name": "Pane di tipo semintegrale"
+  },
+  {
+    "id": "000560",
+    "name": "Pane formato rosetta"
+  },
+  {
+    "id": "216000",
+    "name": "Panettone"
+  },
+  {
+    "id": "000570",
+    "name": "Pangrattato"
+  },
+  {
+    "id": "000580",
+    "name": "Panini al latte"
+  },
+  {
+    "id": "000590",
+    "name": "Panini all'olio"
+  },
+  {
+    "id": "119070",
+    "name": "Panino con hamburger piccolo, fast food"
+  },
+  {
+    "id": "119060",
+    "name": "Panino, fast food"
+  },
+  {
+    "id": "140400",
+    "name": "Panna da cucina, sterilizzata, 23% di lipidi"
+  },
+  {
+    "id": "140300",
+    "name": "Panna da montare, 35% di lipidi"
+  },
+  {
+    "id": "007600",
+    "name": "Papaia, fresca"
+  },
+  {
+    "id": "507100",
+    "name": "Pappa reale"
+  },
+  {
+    "id": "PC0042",
+    "name": "Parmigiana di melanzane"
+  },
+  {
+    "id": "166000",
+    "name": "Parmigiano Reggiano DOP"
+  },
+  {
+    "id": "007610",
+    "name": "Passiflora, fresca"
+  },
+  {
+    "id": "PC0035",
+    "name": "Pasta aglio, olio e peperoncino"
+  },
+  {
+    "id": "PC0018",
+    "name": "Pasta al pesto alla genovese"
+  },
+  {
+    "id": "PC0017",
+    "name": "Pasta al ragù alla bolognese"
+  },
+  {
+    "id": "PC0016",
+    "name": "Pasta al sugo di pomodoro"
+  },
+  {
+    "id": "000870",
+    "name": "Pasta all'uovo, secca"
+  },
+  {
+    "id": "000871",
+    "name": "Pasta all'uovo, secca, cotta, bollita"
+  },
+  {
+    "id": "PC0039",
+    "name": "Pasta alla amatriciana"
+  },
+  {
+    "id": "PC0037",
+    "name": "Pasta alla carbonara"
+  },
+  {
+    "id": "PC0038",
+    "name": "Pasta alle vongole"
+  },
+  {
+    "id": "PC0034",
+    "name": "Pasta burro e parmigiano"
+  },
+  {
+    "id": "PC0033",
+    "name": "Pasta cacio e pepe"
+  },
+  {
+    "id": "217000",
+    "name": "Pasta di mandorle"
+  },
+  {
+    "id": "000800",
+    "name": "Pasta di semola"
+  },
+  {
+    "id": "000805",
+    "name": "Pasta di semola, cotta, bollita"
+  },
+  {
+    "id": "000850",
+    "name": "Pasta di semola, integrale"
+  },
+  {
+    "id": "000855",
+    "name": "Pasta di semola, integrale, cotta, bollita"
+  },
+  {
+    "id": "PC0010",
+    "name": "Pasta e fagioli"
+  },
+  {
+    "id": "PC0050",
+    "name": "Pasta integrale al sugo di pomodoro"
+  },
+  {
+    "id": "PC0046",
+    "name": "Pastiera"
+  },
+  {
+    "id": "006584",
+    "name": "Patate novelle, cotte, al microonde"
+  },
+  {
+    "id": "006585",
+    "name": "Patate novelle, cotte, bollite"
+  },
+  {
+    "id": "006580",
+    "name": "Patate novelle, crude"
+  },
+  {
+    "id": "006505",
+    "name": "Patate, con buccia, cotte, bollite"
+  },
+  {
+    "id": "006514",
+    "name": "Patate, cotte, al microonde"
+  },
+  {
+    "id": "006511",
+    "name": "Patate, cotte, arrosto"
+  },
+  {
+    "id": "006500",
+    "name": "Patate, crude"
+  },
+  {
+    "id": "006517",
+    "name": "Patate, fritte"
+  },
+  {
+    "id": "006515",
+    "name": "Patate, senza buccia, cotte, bollite"
+  },
+  {
+    "id": "006570",
+    "name": "Patatine, fritte, confezionate in busta"
+  },
+  {
+    "id": "119080",
+    "name": "Patatine, fritte, fast food"
+  },
+  {
+    "id": "114010",
+    "name": "Patè di coniglio"
+  },
+  {
+    "id": "114020",
+    "name": "Patè di fegato"
+  },
+  {
+    "id": "114030",
+    "name": "Patè di pollo"
+  },
+  {
+    "id": "114040",
+    "name": "Patè di prosciutto"
+  },
+  {
+    "id": "104610",
+    "name": "Pecora, solo tessuto muscolare, crudo"
+  },
+  {
+    "id": "166050",
+    "name": "Pecorino"
+  },
+  {
+    "id": "166060",
+    "name": "Pecorino romano"
+  },
+  {
+    "id": "166070",
+    "name": "Pecorino siciliano"
+  },
+  {
+    "id": "006820",
+    "name": "Pepe nero"
+  },
+  {
+    "id": "006830",
+    "name": "Peperoncini piccanti, freschi"
+  },
+  {
+    "id": "005606",
+    "name": "Peperoni, cotti, in padella"
+  },
+  {
+    "id": "005600",
+    "name": "Peperoni, crudi"
+  },
+  {
+    "id": "005624",
+    "name": "Peperoni, gialli, cotti, al microonde"
+  },
+  {
+    "id": "005620",
+    "name": "Peperoni, gialli, crudi"
+  },
+  {
+    "id": "005610",
+    "name": "Peperoni, rossi e gialli, crudi"
+  },
+  {
+    "id": "005634",
+    "name": "Peperoni, rossi, cotti, al microonde"
+  },
+  {
+    "id": "005630",
+    "name": "Peperoni, rossi, crudi"
+  },
+  {
+    "id": "005640",
+    "name": "Peperoni, verdi, crudi"
+  },
+  {
+    "id": "007270",
+    "name": "Pere, candite"
+  },
+  {
+    "id": "007261",
+    "name": "Pere, fresche, Abate Fetel"
+  },
+  {
+    "id": "007262",
+    "name": "Pere, fresche, Coscia"
+  },
+  {
+    "id": "007263",
+    "name": "Pere, fresche, Kaiser"
+  },
+  {
+    "id": "007264",
+    "name": "Pere, fresche, Max-Red Barlett"
+  },
+  {
+    "id": "007260",
+    "name": "Pere, fresche, senza buccia"
+  },
+  {
+    "id": "007265",
+    "name": "Pere, fresche, William"
+  },
+  {
+    "id": "122100",
+    "name": "Pesce gatto"
+  },
+  {
+    "id": "007300",
+    "name": "Pesche, disidratate"
+  },
+  {
+    "id": "007290",
+    "name": "Pesche, fresche, con buccia"
+  },
+  {
+    "id": "007280",
+    "name": "Pesche, fresche, senza buccia"
+  },
+  {
+    "id": "007310",
+    "name": "Pesche, sciroppate"
+  },
+  {
+    "id": "007320",
+    "name": "Pesche, secche"
+  },
+  {
+    "id": "007330",
+    "name": "Peschenoci, fresche"
+  },
+  {
+    "id": "PC0008",
+    "name": "Pesto alla genovese"
+  },
+  {
+    "id": "108520",
+    "name": "Piccione giovane, crudo"
+  },
+  {
+    "id": "008590",
+    "name": "Pinoli"
+  },
+  {
+    "id": "004700",
+    "name": "Piselli, freschi"
+  },
+  {
+    "id": "004706",
+    "name": "Piselli, freschi, cotti, in padella"
+  },
+  {
+    "id": "004720",
+    "name": "Piselli, in scatola, scolati"
+  },
+  {
+    "id": "004710",
+    "name": "Piselli, secchi"
+  },
+  {
+    "id": "004730",
+    "name": "Piselli, surgelati"
+  },
+  {
+    "id": "008600",
+    "name": "Pistacchi"
+  },
+  {
+    "id": "008605",
+    "name": "Pistacchio di Bronte DOP"
+  },
+  {
+    "id": "000700",
+    "name": "Pizza bianca"
+  },
+  {
+    "id": "000710",
+    "name": "Pizza con pomodoro"
+  },
+  {
+    "id": "000720",
+    "name": "Pizza con pomodoro e mozzarella"
+  },
+  {
+    "id": "PC0001",
+    "name": "Pizza Napoletana Margherita STG"
+  },
+  {
+    "id": "PC0028",
+    "name": "Polenta al ragù alla bolognese"
+  },
+  {
+    "id": "PC0027",
+    "name": "Polenta al sugo di pomodoro"
+  },
+  {
+    "id": "000076",
+    "name": "Polenta, cotta"
+  },
+  {
+    "id": "000075",
+    "name": "Polenta, cruda"
+  },
+  {
+    "id": "PE0010",
+    "name": "Pollo all'ananas"
+  },
+  {
+    "id": "PE0011",
+    "name": "Pollo alle mandorle"
+  },
+  {
+    "id": "106273",
+    "name": "Pollo, ala, con pelle, cotta, al forno"
+  },
+  {
+    "id": "106270",
+    "name": "Pollo, ala, con pelle, crudo"
+  },
+  {
+    "id": "106403",
+    "name": "Pollo, fuso, con pelle, cotto, al forno"
+  },
+  {
+    "id": "106400",
+    "name": "Pollo, fuso, con pelle, crudo"
+  },
+  {
+    "id": "106413",
+    "name": "Pollo, fuso, senza pelle, cotto, al forno"
+  },
+  {
+    "id": "106410",
+    "name": "Pollo, fuso, senza pelle, crudo"
+  },
+  {
+    "id": "106203",
+    "name": "Pollo, intero, con pelle, cotto, al forno"
+  },
+  {
+    "id": "106251",
+    "name": "Pollo, intero, con pelle, cotto, arrosto"
+  },
+  {
+    "id": "106200",
+    "name": "Pollo, intero, con pelle, crudo"
+  },
+  {
+    "id": "106213",
+    "name": "Pollo, intero, senza pelle, cotto, al forno"
+  },
+  {
+    "id": "106261",
+    "name": "Pollo, intero, senza pelle, cotto, arrosto"
+  },
+  {
+    "id": "106210",
+    "name": "Pollo, intero, senza pelle, crudo"
+  },
+  {
+    "id": "106506",
+    "name": "Pollo, petto, cotto, in padella"
+  },
+  {
+    "id": "106500",
+    "name": "Pollo, petto, crudo"
+  },
+  {
+    "id": "106603",
+    "name": "Pollo, sovracoscia, con pelle, cotto, al forno"
+  },
+  {
+    "id": "106600",
+    "name": "Pollo, sovracoscia, con pelle, crudo"
+  },
+  {
+    "id": "106613",
+    "name": "Pollo, sovracoscia, senza pelle, cotto, al forno"
+  },
+  {
+    "id": "106610",
+    "name": "Pollo, sovracoscia, senza pelle, crudo"
+  },
+  {
+    "id": "115600",
+    "name": "Polmone di bovini"
+  },
+  {
+    "id": "127150",
+    "name": "Polpo"
+  },
+  {
+    "id": "PC0041",
+    "name": "Pomodori al riso"
+  },
+  {
+    "id": "006660",
+    "name": "Pomodori, conserva"
+  },
+  {
+    "id": "006600",
+    "name": "Pomodori, da insalata, freschi"
+  },
+  {
+    "id": "006610",
+    "name": "Pomodori, maturi, freschi"
+  },
+  {
+    "id": "006640",
+    "name": "Pomodori, Nerina, rossi, freschi"
+  },
+  {
+    "id": "006630",
+    "name": "Pomodori, Nerina, verdi, freschi"
+  },
+  {
+    "id": "006670",
+    "name": "Pomodori, passata"
+  },
+  {
+    "id": "006680",
+    "name": "Pomodori, pelati in scatola"
+  },
+  {
+    "id": "006620",
+    "name": "Pomodori, San Marzano, freschi"
+  },
+  {
+    "id": "006690",
+    "name": "Pomodori, succo"
+  },
+  {
+    "id": "006650",
+    "name": "Pomodorini ciliegino, freschi"
+  },
+  {
+    "id": "008070",
+    "name": "Pompelmo, fresco"
+  },
+  {
+    "id": "501200",
+    "name": "Pop corn"
+  },
+  {
+    "id": "005655",
+    "name": "Porri, cotti, bolliti"
+  },
+  {
+    "id": "005650",
+    "name": "Porri, crudi"
+  },
+  {
+    "id": "006840",
+    "name": "Prezzemolo, fresco"
+  },
+  {
+    "id": "110400",
+    "name": "Prosciutto cotto"
+  },
+  {
+    "id": "110410",
+    "name": "Prosciutto cotto, alta qualità"
+  },
+  {
+    "id": "110411",
+    "name": "Prosciutto cotto, alta qualità, sgrassato"
+  },
+  {
+    "id": "110420",
+    "name": "Prosciutto cotto, scelto"
+  },
+  {
+    "id": "110421",
+    "name": "Prosciutto cotto, scelto, sgrassato"
+  },
+  {
+    "id": "110401",
+    "name": "Prosciutto cotto, sgrassato"
+  },
+  {
+    "id": "110500",
+    "name": "Prosciutto crudo di Modena DOP"
+  },
+  {
+    "id": "110501",
+    "name": "Prosciutto crudo di Modena DOP, sgrassato"
+  },
+  {
+    "id": "110505",
+    "name": "Prosciutto crudo di montagna"
+  },
+  {
+    "id": "110511",
+    "name": "Prosciutto crudo di Parma DOP, sgrassato"
+  },
+  {
+    "id": "110515",
+    "name": "Prosciutto crudo di Pietraroja"
+  },
+  {
+    "id": "110520",
+    "name": "Prosciutto crudo di San Daniele DOP"
+  },
+  {
+    "id": "110521",
+    "name": "Prosciutto crudo di San Daniele DOP, sgrassato"
+  },
+  {
+    "id": "110510",
+    "name": "Prosciutto crudo DOP, di Parma"
+  },
+  {
+    "id": "110525",
+    "name": "Prosciutto crudo, disossato"
+  },
+  {
+    "id": "110526",
+    "name": "Prosciutto crudo, disossato, sgrassato"
+  },
+  {
+    "id": "110530",
+    "name": "Prosciutto crudo, gambuccio"
+  },
+  {
+    "id": "110535",
+    "name": "Prosciutto crudo, Nazionale"
+  },
+  {
+    "id": "110536",
+    "name": "Prosciutto crudo, Nazionale, sgrassato"
+  },
+  {
+    "id": "166100",
+    "name": "Provolone"
+  },
+  {
+    "id": "007340",
+    "name": "Prugne, fresche"
+  },
+  {
+    "id": "007350",
+    "name": "Prugne, gialle"
+  },
+  {
+    "id": "007360",
+    "name": "Prugne, rosse"
+  },
+  {
+    "id": "007370",
+    "name": "Prugne, secche"
+  },
+  {
+    "id": "108530",
+    "name": "Quaglia, crudo"
+  },
+  {
+    "id": "000097",
+    "name": "Quinoa, cotta, bollita"
+  },
+  {
+    "id": "000096",
+    "name": "Quinoa, cruda"
+  },
+  {
+    "id": "005441",
+    "name": "Radicchio rosso di Treviso IGP, precoce"
+  },
+  {
+    "id": "005442",
+    "name": "Radicchio rosso di Treviso IGP, tardivo"
+  },
+  {
+    "id": "005443",
+    "name": "Radicchio variegato di Castelfranco IGP"
+  },
+  {
+    "id": "005440",
+    "name": "Radicchio, rosso, fresco"
+  },
+  {
+    "id": "005450",
+    "name": "Radicchio, verde, fresco"
+  },
+  {
+    "id": "PC0007",
+    "name": "Ragù alla bolognese"
+  },
+  {
+    "id": "109510",
+    "name": "Rana, crudo"
+  },
+  {
+    "id": "005665",
+    "name": "Rape, cotte, bollite"
+  },
+  {
+    "id": "005660",
+    "name": "Rape, crude"
+  },
+  {
+    "id": "005670",
+    "name": "Ravanelli, freschi"
+  },
+  {
+    "id": "PC0025",
+    "name": "Ravioli al burro e salvia"
+  },
+  {
+    "id": "PC0026",
+    "name": "Ravioli al sugo di pomodoro"
+  },
+  {
+    "id": "PE0008",
+    "name": "Ravioli al vapore"
+  },
+  {
+    "id": "000876",
+    "name": "Ravioli, cotti"
+  },
+  {
+    "id": "000875",
+    "name": "Ravioli, crudi, freschi"
+  },
+  {
+    "id": "122200",
+    "name": "Razza"
+  },
+  {
+    "id": "115710",
+    "name": "Rene di bovini"
+  },
+  {
+    "id": "007770",
+    "name": "Ribes, freschi"
+  },
+  {
+    "id": "166800",
+    "name": "Ricotta di bufala"
+  },
+  {
+    "id": "166810",
+    "name": "Ricotta di pecora"
+  },
+  {
+    "id": "166820",
+    "name": "Ricotta di vacca"
+  },
+  {
+    "id": "PC0020",
+    "name": "Riso al ragù alla bolognese"
+  },
+  {
+    "id": "PC0019",
+    "name": "Riso al sugo di pomodoro"
+  },
+  {
+    "id": "000135",
+    "name": "Riso Basmati, cotto, bollito"
+  },
+  {
+    "id": "000130",
+    "name": "Riso Basmati, crudo"
+  },
+  {
+    "id": "PC0021",
+    "name": "Riso burro e Parmigiano reggiano"
+  },
+  {
+    "id": "PE0001",
+    "name": "Riso Cantonese"
+  },
+  {
+    "id": "000145",
+    "name": "Riso Venere, cotto, bollito"
+  },
+  {
+    "id": "000140",
+    "name": "Riso Venere, crudo"
+  },
+  {
+    "id": "000100",
+    "name": "Riso, brillato"
+  },
+  {
+    "id": "000105",
+    "name": "Riso, brillato, cotto, bollito"
+  },
+  {
+    "id": "000110",
+    "name": "Riso, integrale"
+  },
+  {
+    "id": "000115",
+    "name": "Riso, integrale, cotto, bollito"
+  },
+  {
+    "id": "000120",
+    "name": "Riso, parboiled"
+  },
+  {
+    "id": "000125",
+    "name": "Riso, parboiled, cotto, bollito"
+  },
+  {
+    "id": "003050",
+    "name": "Riso, soffiato, da prima colazione"
+  },
+  {
+    "id": "PC0009",
+    "name": "Risotto alla parmigiana"
+  },
+  {
+    "id": "166850",
+    "name": "Robiola"
+  },
+  {
+    "id": "122300",
+    "name": "Rombo"
+  },
+  {
+    "id": "006850",
+    "name": "Rosmarino, fresco"
+  },
+  {
+    "id": "005460",
+    "name": "Rucola o Ruchetta, fresca"
+  },
+  {
+    "id": "110600",
+    "name": "Salame Brianza"
+  },
+  {
+    "id": "110620",
+    "name": "Salame Fabriano"
+  },
+  {
+    "id": "110630",
+    "name": "Salame Felino"
+  },
+  {
+    "id": "110640",
+    "name": "Salame Milano"
+  },
+  {
+    "id": "110650",
+    "name": "Salame Napoli"
+  },
+  {
+    "id": "110660",
+    "name": "Salame nostrano"
+  },
+  {
+    "id": "110670",
+    "name": "Salame ungherese"
+  },
+  {
+    "id": "110610",
+    "name": "Salami italiani alla cacciatora DOP"
+  },
+  {
+    "id": "122400",
+    "name": "Salmone"
+  },
+  {
+    "id": "122410",
+    "name": "Salmone, affumicato"
+  },
+  {
+    "id": "122430",
+    "name": "Salmone, in salamoia"
+  },
+  {
+    "id": "122500",
+    "name": "Salpa"
+  },
+  {
+    "id": "110730",
+    "name": "Salsiccia di Calabria"
+  },
+  {
+    "id": "110700",
+    "name": "Salsiccia di fegato"
+  },
+  {
+    "id": "110710",
+    "name": "Salsiccia di suino, fresca"
+  },
+  {
+    "id": "110716",
+    "name": "Salsiccia di suino, fresca, cotta, in padella"
+  },
+  {
+    "id": "110720",
+    "name": "Salsiccia di suino, secca"
+  },
+  {
+    "id": "006860",
+    "name": "Salvia, fresco"
+  },
+  {
+    "id": "122600",
+    "name": "Sarago"
+  },
+  {
+    "id": "122700",
+    "name": "Sarda"
+  },
+  {
+    "id": "122800",
+    "name": "Sardine"
+  },
+  {
+    "id": "122806",
+    "name": "Sardine, fritte"
+  },
+  {
+    "id": "PE0005",
+    "name": "Sarmale"
+  },
+  {
+    "id": "215000",
+    "name": "Savoiardi, industriali"
+  },
+  {
+    "id": "PC0013",
+    "name": "Scaloppina di tacchino al limone"
+  },
+  {
+    "id": "167200",
+    "name": "Scamorza"
+  },
+  {
+    "id": "005465",
+    "name": "Scarola"
+  },
+  {
+    "id": "005466",
+    "name": "Scarola IV gamma, fresca"
+  },
+  {
+    "id": "122900",
+    "name": "Scorfano"
+  },
+  {
+    "id": "005690",
+    "name": "Sedano rapa, crudo"
+  },
+  {
+    "id": "005684",
+    "name": "Sedano, cotto, al microonde"
+  },
+  {
+    "id": "005680",
+    "name": "Sedano, crudo"
+  },
+  {
+    "id": "192010",
+    "name": "Sego di bue"
+  },
+  {
+    "id": "000310",
+    "name": "Semola"
+  },
+  {
+    "id": "127160",
+    "name": "Seppia"
+  },
+  {
+    "id": "123000",
+    "name": "Sgombro o maccarello"
+  },
+  {
+    "id": "123010",
+    "name": "Sgombro o maccarello, in salamoia"
+  },
+  {
+    "id": "123100",
+    "name": "Sogliola"
+  },
+  {
+    "id": "PC0031",
+    "name": "Sogliola al vino bianco"
+  },
+  {
+    "id": "123110",
+    "name": "Sogliola, surgelata"
+  },
+  {
+    "id": "509010",
+    "name": "Soia, bevanda"
+  },
+  {
+    "id": "004910",
+    "name": "Soia, isolato proteico"
+  },
+  {
+    "id": "509020",
+    "name": "Soia, salsa"
+  },
+  {
+    "id": "004900",
+    "name": "Soia, secca"
+  },
+  {
+    "id": "509030",
+    "name": "Soia, yogurt"
+  },
+  {
+    "id": "110740",
+    "name": "Soppressata di Calabria"
+  },
+  {
+    "id": "PE0009",
+    "name": "Spaghetti fritti"
+  },
+  {
+    "id": "110800",
+    "name": "Speck dell'Alto Adige IGP"
+  },
+  {
+    "id": "PC0012",
+    "name": "Spezzatino di vitellone al vino rosso"
+  },
+  {
+    "id": "123200",
+    "name": "Spigola"
+  },
+  {
+    "id": "PC0030",
+    "name": "Spigola al cartoccio"
+  },
+  {
+    "id": "123220",
+    "name": "Spigola d'allevamento, filetti"
+  },
+  {
+    "id": "005704",
+    "name": "Spinaci, cotti, al microonde"
+  },
+  {
+    "id": "005705",
+    "name": "Spinaci, cotti, bolliti"
+  },
+  {
+    "id": "005700",
+    "name": "Spinaci, crudi"
+  },
+  {
+    "id": "005710",
+    "name": "Spinaci, surgelati"
+  },
+  {
+    "id": "123300",
+    "name": "Storione"
+  },
+  {
+    "id": "167250",
+    "name": "Stracchino"
+  },
+  {
+    "id": "193010",
+    "name": "Strutto o sugna"
+  },
+  {
+    "id": "108901",
+    "name": "Struzzo, solo tessuto muscolare, cotto, al forno"
+  },
+  {
+    "id": "108900",
+    "name": "Struzzo, solo tessuto muscolare, crudo"
+  },
+  {
+    "id": "008930",
+    "name": "Succo di frutta"
+  },
+  {
+    "id": "PC0006",
+    "name": "Sugo di pomodoro"
+  },
+  {
+    "id": "124100",
+    "name": "Suro o sugarello"
+  },
+  {
+    "id": "PE0017",
+    "name": "Tabulè"
+  },
+  {
+    "id": "106700",
+    "name": "Tacchino intero, con pelle, crudo"
+  },
+  {
+    "id": "106719",
+    "name": "Tacchino intero, senza pelle, cotto, al forno"
+  },
+  {
+    "id": "106710",
+    "name": "Tacchino intero, senza pelle, crudo"
+  },
+  {
+    "id": "106800",
+    "name": "Tacchino, coscio, con pelle, crudo"
+  },
+  {
+    "id": "106856",
+    "name": "Tacchino, fesa, cotta, al forno"
+  },
+  {
+    "id": "106850",
+    "name": "Tacchino, fesa, crudo"
+  },
+  {
+    "id": "106903",
+    "name": "Tacchino, fuso, con pelle, cotto, al forno"
+  },
+  {
+    "id": "106900",
+    "name": "Tacchino, fuso, con pelle, crudo"
+  },
+  {
+    "id": "106913",
+    "name": "Tacchino, fuso, senza pelle, cotto, al forno"
+  },
+  {
+    "id": "106910",
+    "name": "Tacchino, fuso, senza pelle, crudo"
+  },
+  {
+    "id": "106963",
+    "name": "Tacchino, sovracoscia, senza pelle, cotto, al forno"
+  },
+  {
+    "id": "106960",
+    "name": "Tacchino, sovracoscia, senza pelle, crudo"
+  },
+  {
+    "id": "167600",
+    "name": "Taleggio"
+  },
+  {
+    "id": "005470",
+    "name": "Tarassaco o dente di leone, fresco"
+  },
+  {
+    "id": "006200",
+    "name": "Tartufo, nero"
+  },
+  {
+    "id": "508100",
+    "name": "Tè, foglie"
+  },
+  {
+    "id": "123400",
+    "name": "Tinca"
+  },
+  {
+    "id": "123500",
+    "name": "Tonno"
+  },
+  {
+    "id": "123550",
+    "name": "Tonno in salamoia, sgocciolato"
+  },
+  {
+    "id": "123610",
+    "name": "Tonno sott'olio, sgocciolato"
+  },
+  {
+    "id": "006596",
+    "name": "Topinambur, cotto, bollito"
+  },
+  {
+    "id": "202800",
+    "name": "Torrone alla mandorla"
+  },
+  {
+    "id": "PC0047",
+    "name": "Torta di mele"
+  },
+  {
+    "id": "209010",
+    "name": "Torta margherita"
+  },
+  {
+    "id": "000880",
+    "name": "Tortellini, freschi"
+  },
+  {
+    "id": "000885",
+    "name": "Tortellini, freschi, cotti"
+  },
+  {
+    "id": "000890",
+    "name": "Tortellini, secchi"
+  },
+  {
+    "id": "123900",
+    "name": "Triglia"
+  },
+  {
+    "id": "115800",
+    "name": "Trippa di bovini"
+  },
+  {
+    "id": "124000",
+    "name": "Trota"
+  },
+  {
+    "id": "PC0014",
+    "name": "Trota al forno"
+  },
+  {
+    "id": "124050",
+    "name": "Trota iridea d'allevamento, filetti"
+  },
+  {
+    "id": "124010",
+    "name": "Trota surgelata"
+  },
+  {
+    "id": "124013",
+    "name": "Trota surgelata, cotta, al microonde"
+  },
+  {
+    "id": "124014",
+    "name": "Trota surgelata, cotta, in forno"
+  },
+  {
+    "id": "180010",
+    "name": "Uova di anatra, intero"
+  },
+  {
+    "id": "182010",
+    "name": "Uova di gallina, albume"
+  },
+  {
+    "id": "181100",
+    "name": "Uova di gallina, intero"
+  },
+  {
+    "id": "181500",
+    "name": "Uova di gallina, intero, congelato"
+  },
+  {
+    "id": "181117",
+    "name": "Uova di gallina, intero, cotto, a frittata o strapazzato"
+  },
+  {
+    "id": "181105",
+    "name": "Uova di gallina, intero, cotto, alla coque o sodo"
+  },
+  {
+    "id": "181600",
+    "name": "Uova di gallina, intero, in polvere"
+  },
+  {
+    "id": "183010",
+    "name": "Uova di gallina, tuorlo"
+  },
+  {
+    "id": "183800",
+    "name": "Uova di gallina, tuorlo, congelato"
+  },
+  {
+    "id": "183015",
+    "name": "Uova di gallina, tuorlo, cotto, in camicia"
+  },
+  {
+    "id": "183900",
+    "name": "Uova di gallina, tuorlo, in polvere"
+  },
+  {
+    "id": "185010",
+    "name": "Uova di oca, intero"
+  },
+  {
+    "id": "189010",
+    "name": "Uova di tacchina, intero"
+  },
+  {
+    "id": "007390",
+    "name": "Uva, bianca, fresca"
+  },
+  {
+    "id": "007380",
+    "name": "Uva, fresca"
+  },
+  {
+    "id": "007400",
+    "name": "Uva, nera, fresca"
+  },
+  {
+    "id": "007410",
+    "name": "Uva, secca"
+  },
+  {
+    "id": "007420",
+    "name": "Uva, succo, in cartone"
+  },
+  {
+    "id": "006990",
+    "name": "Vegetali misti, surgelati"
+  },
+  {
+    "id": "101521",
+    "name": "Vitello, filetto, cotto in padella"
+  },
+  {
+    "id": "101520",
+    "name": "Vitello, filetto, crudo"
+  },
+  {
+    "id": "127170",
+    "name": "Vongola"
+  },
+  {
+    "id": "214500",
+    "name": "Wafer ricoperto di cioccolato"
+  },
+  {
+    "id": "110906",
+    "name": "Wurstel di puro suino, cotto"
+  },
+  {
+    "id": "110900",
+    "name": "Wurstel di puro suino, crudo"
+  },
+  {
+    "id": "158000",
+    "name": "Yogurt caprino"
+  },
+  {
+    "id": "150500",
+    "name": "Yogurt da latte intero, alla frutta"
+  },
+  {
+    "id": "151000",
+    "name": "Yogurt da latte, parzialmente scremato"
+  },
+  {
+    "id": "152000",
+    "name": "Yogurt da latte, scremato"
+  },
+  {
+    "id": "150030",
+    "name": "Yogurt greco, 0% lipidi"
+  },
+  {
+    "id": "150035",
+    "name": "Yogurt greco, 0% lipidi, aromatizzato"
+  },
+  {
+    "id": "150020",
+    "name": "Yogurt greco, da latte intero"
+  },
+  {
+    "id": "150025",
+    "name": "Yogurt greco, da latte magro, alla frutta"
+  },
+  {
+    "id": "150015",
+    "name": "Yogurt, 0% lipidi"
+  },
+  {
+    "id": "150010",
+    "name": "Yogurt, da latte intero"
+  },
+  {
+    "id": "110950",
+    "name": "Zampone confezionato, precotto"
+  },
+  {
+    "id": "110955",
+    "name": "Zampone Modena IGP, cotto"
+  },
+  {
+    "id": "005720",
+    "name": "Zucca gialla, fresca"
+  },
+  {
+    "id": "201500",
+    "name": "Zucchero, saccarosio"
+  },
+  {
+    "id": "005741",
+    "name": "Zucchine chiare, cotte, al vapore"
+  },
+  {
+    "id": "005742",
+    "name": "Zucchine chiare, cotte, in padella grigliate"
+  },
+  {
+    "id": "PC0051",
+    "name": "Zucchine grigliate"
+  },
+  {
+    "id": "005740",
+    "name": "Zucchine, chiare"
+  },
+  {
+    "id": "005744",
+    "name": "Zucchine, chiare, cotte, al microonde"
+  },
+  {
+    "id": "005735",
+    "name": "Zucchine, cotte, bollite"
+  },
+  {
+    "id": "005730",
+    "name": "Zucchine, crude"
+  },
+  {
+    "id": "005754",
+    "name": "Zucchine, scure, cotte, al microonde"
+  },
+  {
+    "id": "005751",
+    "name": "Zucchine, scure, cotte, al vapore"
+  },
+  {
+    "id": "005752",
+    "name": "Zucchine, scure, cotte, in padella grigliate"
+  },
+  {
+    "id": "005750",
+    "name": "Zucchine, scure, crude"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "usda_archivio": {
+    "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+    "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+    "release": "2018-04"
+  },
+  "crea_endpoint": "https://www.alimentinutrizione.it/index.php?option=com_ajax&plugin=Alidata&method=Alidata&format=json",
+  "crea_metodo": "POST di sola consultazione, parametro nut=codice nel nome del file; risposta JSON originale conservata.",
+  "file": {
+    "crea-nutriente-235.json": {
+      "byte": 45456,
+      "sha256": "53759a12992f8d26c2acc417ba8291bcbb7d2718cddbf27c3b16a19316e164b0"
+    },
+    "crea-nutriente-415.json": {
+      "byte": 175,
+      "sha256": "5c9ccaff50c27135a6e654045345e13ae1102b3e25bf8625f4e4b5104b704216"
+    },
+    "crea-nutriente-340.json": {
+      "byte": 12753,
+      "sha256": "7a40d5037b8a7180252db622e16fce90c4a2148afa1a92a9877a96b63f9912f9"
+    },
+    "crea-nutriente-225.json": {
+      "byte": 86419,
+      "sha256": "d17697336838d053c01e180523b150ec63238dc6009b6c2751bc5b5ec36d8331"
+    },
+    "crea-nutriente-320.json": {
+      "byte": 4444,
+      "sha256": "30c411771344cb163eb15fcb7a3f00a2e142c53513f627db7fd0afa0caae40cc"
+    },
+    "crea-nutriente-250.json": {
+      "byte": 59,
+      "sha256": "99795d739451561215df0aefbbd303a8a153ccc84a45f2fde1bb464a3b11f1a9"
+    },
+    "crea-nutriente-210.json": {
+      "byte": 86315,
+      "sha256": "187ab0bbe97a6c89daa7d9aa3ae64e53ebeed172a9fc26cf2a22215324c14885"
+    },
+    "crea-indice-alimenti.json": {
+      "byte": 60464,
+      "sha256": "bdbf7456c984bda2a2d21b6100687740b283c32db6d5bbbd2ec9c6cb6533d675"
+    },
+    "usda-sr-legacy-schede-usate.json": {
+      "byte": 1449861,
+      "sha256": "6ae20bf69b4a6bc06853460aeefe2720ae1d85b6bfdd819ea5649bf9d10f911a"
+    }
+  }
+}
