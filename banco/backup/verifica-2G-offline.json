@@ -1,0 +1,17 @@
+{
+  "base_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "backup_sha256": "bf1d4b2af99b808ec9622cbdbac6fecc36047940c6d02ec1a4c0e76080dc4240",
+  "nuova_sha256": "7ba148722646a918a3bd7423fbab417394f02eda1aa2ab8fd72fa3bd7ee34e69",
+  "verifica_riga_per_riga_campi_preesistenti": true,
+  "database_modificato": false,
+  "tabelle": {
+    "foods": 580,
+    "dishes": 2181,
+    "categorie": 17,
+    "alias_categoria": 95,
+    "dish_ingredients": 8906,
+    "tag_nutrizionali": 88,
+    "categorie_alimenti": 440,
+    "quadrio_internal.catalogo_versione": 1
+  }
+}

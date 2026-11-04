@@ -1,0 +1,63 @@
+{
+  "calcium_mg_100g": {
+    "grammi_totali": 134706,
+    "grammi_noti": 134676,
+    "percentuale_grammi": 99.97772927709234,
+    "alimenti_noti": 214,
+    "alimenti_totali": 215,
+    "alimenti_obbligatori": 129,
+    "obbligatori_mancanti": [],
+    "stato": "obbligatorio",
+    "grammi_mancanti_per_alimento": {
+      "vino_bianco_it": 30
+    }
+  },
+  "iron_mg_100g": {
+    "grammi_totali": 134706,
+    "grammi_noti": 134676,
+    "percentuale_grammi": 99.97772927709234,
+    "alimenti_noti": 214,
+    "alimenti_totali": 215,
+    "alimenti_obbligatori": 129,
+    "obbligatori_mancanti": [],
+    "stato": "obbligatorio",
+    "grammi_mancanti_per_alimento": {
+      "vino_bianco_it": 30
+    }
+  },
+  "zinc_mg_100g": {
+    "grammi_totali": 134706,
+    "grammi_noti": 134676,
+    "percentuale_grammi": 99.97772927709234,
+    "alimenti_noti": 214,
+    "alimenti_totali": 215,
+    "alimenti_obbligatori": 129,
+    "obbligatori_mancanti": [],
+    "stato": "obbligatorio",
+    "grammi_mancanti_per_alimento": {
+      "vino_bianco_it": 30
+    }
+  },
+  "folate_ug_dfe_100g": {
+    "grammi_totali": 134706,
+    "grammi_noti": 134067,
+    "percentuale_grammi": 99.52563360206672,
+    "alimenti_noti": 208,
+    "alimenti_totali": 215,
+    "alimenti_obbligatori": 129,
+    "obbligatori_mancanti": [
+      "cornflakes_it",
+      "fiocchi_mais_sg_it"
+    ],
+    "stato": "solo_misurato_con_avviso",
+    "grammi_mancanti_per_alimento": {
+      "aceto_vino_it": 77,
+      "aceto_balsamico_it": 10,
+      "cornflakes_it": 290,
+      "cioccolato_fondente_it": 190,
+      "vino_bianco_it": 30,
+      "fiocchi_mais_sg_it": 30,
+      "172240": 12
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "valori_obbligatori_confrontati_con_fonti": 850,
+  "grammi_totali_ricontati": 134706,
+  "grammi_noti": {
+    "calcium_mg_100g": 134676,
+    "iron_mg_100g": 134676,
+    "zinc_mg_100g": 134676,
+    "folate_ug_dfe_100g": 134067
+  },
+  "tutti_i_campi_preesistenti_invariati": true,
+  "database_modificato": false
+}

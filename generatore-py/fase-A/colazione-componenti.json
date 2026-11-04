@@ -1,0 +1,720 @@
+[
+  {
+    "food_id": "167557",
+    "nome": "Gallette di riso sesamo",
+    "gruppo": "fette_biscottate",
+    "allergeni": [
+      "pane"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "167755",
+    "nome": "Lampone",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "167762",
+    "nome": "Fragola",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "167787",
+    "nome": "Succo melagrana",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "167793",
+    "nome": "Mela Fuji",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "169092",
+    "nome": "Melone cantalupo",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "169097",
+    "nome": "Arance",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "169868",
+    "nome": "Latte scremato",
+    "gruppo": "latte",
+    "allergeni": [
+      "latticini",
+      "lattosio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano"
+    ]
+  },
+  {
+    "food_id": "169928",
+    "nome": "Pesche gialle",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "169949",
+    "nome": "Susine",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "171284",
+    "nome": "Yogurt bianco",
+    "gruppo": "yogurt",
+    "allergeni": [
+      "latticini",
+      "lattosio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano"
+    ]
+  },
+  {
+    "food_id": "171304",
+    "nome": "Yogurt greco",
+    "gruppo": "yogurt",
+    "allergeni": [
+      "latticini",
+      "lattosio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano"
+    ]
+  },
+  {
+    "food_id": "171719",
+    "nome": "Ciliegie dolci",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "173177",
+    "nome": "Proteine del siero di latte",
+    "gruppo": "latte",
+    "allergeni": [
+      "latticini",
+      "lattosio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano"
+    ]
+  },
+  {
+    "food_id": "173469",
+    "nome": "Aceto di mele",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "albicocche_it",
+    "nome": "Albicocche",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "ananas_it",
+    "nome": "Ananas",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "anguria_it",
+    "nome": "Anguria",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "arancia_it",
+    "nome": "Arancia",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "avena_it",
+    "nome": "Fiocchi di avena",
+    "gruppo": "cereali_colazione",
+    "allergeni": [
+      "glutine"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "banana_it",
+    "nome": "Banana",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "biscotti_secchi_it",
+    "nome": "Biscotti secchi",
+    "gruppo": "biscotti_secchi",
+    "allergeni": [
+      "glutine"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "cachi_it",
+    "nome": "Cachi",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "ciliegie_it",
+    "nome": "Ciliegie",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "clementine_it",
+    "nome": "Clementine",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "cornflakes_it",
+    "nome": "Cornflakes",
+    "gruppo": "cereali_colazione",
+    "allergeni": [
+      "glutine"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "crema_riso_it",
+    "nome": "Crema di riso, in polvere",
+    "gruppo": "cereali_colazione",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "fette_biscottate_it",
+    "nome": "Fette biscottate",
+    "gruppo": "fette_biscottate",
+    "allergeni": [
+      "glutine"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "fichi_it",
+    "nome": "Fichi freschi",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "fiocchi_mais_sg_it",
+    "nome": "Fiocchi di mais senza glutine",
+    "gruppo": "cereali_colazione",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "fragole_it",
+    "nome": "Fragole",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "friselle_it",
+    "nome": "Friselle",
+    "gruppo": "fette_biscottate",
+    "allergeni": [
+      "glutine"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "frutti_bosco_it",
+    "nome": "Frutti di bosco",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "gallette_riso_it",
+    "nome": "Gallette di riso",
+    "gruppo": "fette_biscottate",
+    "allergeni": [
+      "pane"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "guava_it",
+    "nome": "Guava",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "kiwi_it",
+    "nome": "Kiwi",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "lamponi_it",
+    "nome": "Lamponi",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "latte_capra_it",
+    "nome": "Latte di capra",
+    "gruppo": "latte",
+    "allergeni": [
+      "latticini",
+      "lattosio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano"
+    ]
+  },
+  {
+    "food_id": "latte_mandorla_it",
+    "nome": "Latte di mandorla",
+    "gruppo": "latte",
+    "allergeni": [
+      "frutta_guscio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "latte_ps_it",
+    "nome": "Latte parzialmente scremato",
+    "gruppo": "latte",
+    "allergeni": [
+      "latticini",
+      "lattosio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano"
+    ]
+  },
+  {
+    "food_id": "latte_soia_it",
+    "nome": "Latte di soia non zuccherato",
+    "gruppo": "latte",
+    "allergeni": [
+      "soia"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "mango_it",
+    "nome": "Mango",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "mela_it",
+    "nome": "Mela",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "melagrana_it",
+    "nome": "Melograno",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "melone_it",
+    "nome": "Melone",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "mirtilli_it",
+    "nome": "Mirtilli",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "more_it",
+    "nome": "More",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "papaya_it",
+    "nome": "Papaya",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "pera_it",
+    "nome": "Pera",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "pesche_it",
+    "nome": "Pesche",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "pompelmo_it",
+    "nome": "Pompelmo",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "prugne_it",
+    "nome": "Prugna",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "succo_arancia_it",
+    "nome": "Succo di arancia",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "succo_mela_it",
+    "nome": "Succo di mela",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "uva_it",
+    "nome": "Uva",
+    "gruppo": "frutta_fresca",
+    "allergeni": [],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  },
+  {
+    "food_id": "yogurt_magro_it",
+    "nome": "Yogurt magro",
+    "gruppo": "yogurt",
+    "allergeni": [
+      "latticini",
+      "lattosio"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano"
+    ]
+  },
+  {
+    "food_id": "yogurt_soia_it",
+    "nome": "Yogurt di soia",
+    "gruppo": "yogurt",
+    "allergeni": [
+      "soia"
+    ],
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ]
+  }
+]

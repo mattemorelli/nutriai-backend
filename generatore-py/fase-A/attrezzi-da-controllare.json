@@ -1,0 +1,871 @@
+[
+  {
+    "dish_id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+    "nome": "Polenta",
+    "attrezzi": [
+      "microonde"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "1927a7c6-1b30-4d74-bde0-cd29d2800d50",
+    "nome": "Sgombro in agrodolce",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "22222222-0001-0002-0001-000000000002",
+    "nome": "Merluzzo con due contorni",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "2738af3f-62ed-46fa-930f-885b985d2a0c",
+    "nome": "Uova in purgatorio",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "2aaba05e-e850-41f3-a9ab-c1c2fb959ad4",
+    "nome": "Spinaci al limone",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "32835875-5e29-4af0-a225-955bbb142e0c",
+    "nome": "Carciofi in padella",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+    "nome": "Pane integrale",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "45754750-9c4f-4d16-a590-460258cbb5a5",
+    "nome": "Insalata di lenticchie con sedano e carote",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "5a7b2d90-c4b0-4c1e-85e1-8676c9412e37",
+    "nome": "Insalata di ceci e verdure",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "5fc9770b-ffc8-4ce7-b162-afbac08ead7e",
+    "nome": "Fagiolini all'agro",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "6532246c-6d12-45d7-921c-60be6975a4a8",
+    "nome": "Coniglio alle erbe",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "77777777-0001-0002-0001-000000000002",
+    "nome": "Salmone con cavolfiore",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "7accdf5b-94f6-4a02-aa00-479e294d0704",
+    "nome": "Seppie in umido",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "7ff5dc67-c16d-4fb4-abab-97038fd1cf89",
+    "nome": "Frittata di zucchine",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa",
+    "nome": "Lupini con finocchi, arancia e aceto",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a1900001-0000-0000-0000-000000000003",
+    "nome": "Pasta con vongole",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a1900001-0000-0000-0000-000000000004",
+    "nome": "Risotto ai frutti di mare",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a1900001-0000-0000-0000-000000000006",
+    "nome": "Pasta con seppie",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a25f97bf-7c9c-4d07-8330-ef0226cac052",
+    "nome": "Sformato di zucca",
+    "attrezzi": [
+      "forno",
+      "frullatore"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a2900001-0000-0000-0000-000000000004",
+    "nome": "Polpo con patate",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a2900001-0000-0000-0000-000000000013",
+    "nome": "Trota con finocchi",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3485427-647e-46dc-97b4-2e0df4960bf1",
+    "nome": "Frittata ai funghi",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000001",
+    "nome": "Cavoletti saltati",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000002",
+    "nome": "Porri stufati",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000003",
+    "nome": "Sedano e carote",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000004",
+    "nome": "Finocchi al forno",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000005",
+    "nome": "Rucola e pomodorini",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000006",
+    "nome": "Radicchio grigliato",
+    "attrezzi": [
+      "piastra"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000007",
+    "nome": "Cetrioli in insalata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000008",
+    "nome": "Insalata di finocchi e arance",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000009",
+    "nome": "Zucchine e menta",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000011",
+    "nome": "Cavolo e mele",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000012",
+    "nome": "Peperoni e cipolle",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a3900001-0000-0000-0000-000000000013",
+    "nome": "Broccoli e mandorle",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a5900001-0000-0000-0000-000000000008",
+    "nome": "Savoiardi con caffè",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a6900001-0000-0000-0000-000000000004",
+    "nome": "Macedonia con uva e ananas",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a6900001-0000-0000-0000-000000000005",
+    "nome": "Ciliegie al forno",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a6900001-0000-0000-0000-000000000007",
+    "nome": "Coppa gelato con frutta",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a6900001-0000-0000-0000-000000000008",
+    "nome": "Cachi con mascarpone",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "a6900001-0000-0000-0000-000000000013",
+    "nome": "Gelato alla fragola",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b1a00001-0000-0000-0000-000000000009",
+    "nome": "Couscous con ceci",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b1a00001-0000-0000-0000-000000000013",
+    "nome": "Pasta integrale con tonno e olive",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b2a00001-0000-0000-0000-000000000004",
+    "nome": "Acciughe marinate",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000001",
+    "nome": "Cavolo verza saltato",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000002",
+    "nome": "Barbabietole in insalata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000003",
+    "nome": "Rape saltate",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000004",
+    "nome": "Scarola ripassata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000005",
+    "nome": "Bieta saltata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000006",
+    "nome": "Zucca al forno con rosmarino",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000007",
+    "nome": "Insalata di barbabietole e rucola",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000008",
+    "nome": "Verdure miste al vapore",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000009",
+    "nome": "Insalata di scarola e finocchi",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000010",
+    "nome": "Bieta e patate",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000011",
+    "nome": "Cavolo verza e carote",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b3a00001-0000-0000-0000-000000000012",
+    "nome": "Rape e finocchi",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b4a00001-0000-0000-0000-000000000009",
+    "nome": "Latte con savoiardi e albicocche",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b6a00001-0000-0000-0000-000000000001",
+    "nome": "Composta di prugne",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b6a00001-0000-0000-0000-000000000002",
+    "nome": "Pesche con zucchero",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "b6a00001-0000-0000-0000-000000000005",
+    "nome": "Macedonia con pesche e albicocche",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c0000001-0000-0000-0000-000000000002",
+    "nome": "Fette biscottate con marmellata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c1000001-0000-0000-0000-000000000011",
+    "nome": "Pasta con scampi",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c1000001-0000-0000-0000-000000000019",
+    "nome": "Couscous con cicoria",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000041",
+    "nome": "Vitello magro con crescione e maggiorana",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000042",
+    "nome": "Platessa con crescione e maggiorana",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000049",
+    "nome": "Platessa con porro e timo",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000051",
+    "nome": "Vitello magro con rape rosse e maggiorana",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000052",
+    "nome": "Petto di anatra con cavolini di Bruxelles e rosmarino",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000054",
+    "nome": "Capesante con cavolini di Bruxelles e salvia",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000055",
+    "nome": "Vitello magro con indivia e timo",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000058",
+    "nome": "Merluzzo con indivia e timo",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000061",
+    "nome": "Platessa con rape rosse e rosmarino",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000065",
+    "nome": "Vitello magro con crescione e rosmarino",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c2000001-0000-0000-0000-000000000068",
+    "nome": "Quaglia con scarola e maggiorana",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000001",
+    "nome": "Cavolo rapa saltato",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000002",
+    "nome": "Crescione in insalata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000003",
+    "nome": "Valeriana con noci",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000004",
+    "nome": "Indivia ripassata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000005",
+    "nome": "Cicoria ripassata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000006",
+    "nome": "Taccole saltate",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000007",
+    "nome": "Pastinaca al forno",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000008",
+    "nome": "Topinambur saltato",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000009",
+    "nome": "Ravanelli in insalata",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000010",
+    "nome": "Scalogno stufato",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000011",
+    "nome": "Funghi porcini trifolati",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000012",
+    "nome": "Funghi champignon trifolati",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c3000001-0000-0000-0000-000000000015",
+    "nome": "Melagrana e finocchi",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000001",
+    "nome": "Anguria fresca",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000002",
+    "nome": "Melone fresco",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000003",
+    "nome": "Lamponi freschi",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000004",
+    "nome": "Mirtilli freschi",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000005",
+    "nome": "More fresche",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000006",
+    "nome": "Pistacchi",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000007",
+    "nome": "Anacardi",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000008",
+    "nome": "Nocciole",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000009",
+    "nome": "Datteri",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000010",
+    "nome": "Fichi secchi",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000011",
+    "nome": "Albicocche secche e mandorle",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000012",
+    "nome": "Uvetta e noci",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000013",
+    "nome": "Cocco fresco",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000014",
+    "nome": "Clementine",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c5000001-0000-0000-0000-000000000015",
+    "nome": "Melagrana",
+    "attrezzi": [],
+    "freddo": true,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c6000001-0000-0000-0000-000000000003",
+    "nome": "Coppa di mirtilli e yogurt",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c6000001-0000-0000-0000-000000000004",
+    "nome": "Datteri ripieni di mascarpone",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c6000001-0000-0000-0000-000000000006",
+    "nome": "Composta di more",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c6000001-0000-0000-0000-000000000007",
+    "nome": "Yogurt con fichi secchi",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c6000001-0000-0000-0000-000000000010",
+    "nome": "Macedonia con melagrana",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "c6000001-0000-0000-0000-000000000015",
+    "nome": "Composta di prugne e cannella",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "d3000001-0000-0000-0000-000000000047",
+    "nome": "Pasta integrale con tacchino macinato e broccoli",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "d3000001-0000-0000-0000-000000000050",
+    "nome": "Pasta integrale con pollo e zucchine",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "d3000001-0000-0000-0000-000000000056",
+    "nome": "Pasta integrale con pollo e pomodoro",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "d3000001-0000-0000-0000-000000000071",
+    "nome": "Pasta integrale con salmone e cavolo",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "d3000001-0000-0000-0000-000000000072",
+    "nome": "Pasta integrale con petto di tacchino e broccoli",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "e47bf4f2-ef8d-41f2-b22f-85096a8ad5ed",
+    "nome": "Pomodori al forno",
+    "attrezzi": [
+      "forno"
+    ],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "e63b3c63-6e30-483b-b1c4-52a0c26bd687",
+    "nome": "Cannellini all'aceto rosso con cipolla e pomodorini",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "eb83768a-b432-4e0b-a924-cb68c857d1ac",
+    "nome": "Caponata leggera",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "eef92929-8545-46bb-8525-6b4d1fe05850",
+    "nome": "Fagioli rossi al rosmarino",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "f2000001-0000-0000-0000-000000000003",
+    "nome": "Tonno con fagioli",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  },
+  {
+    "dish_id": "f27a67f4-1547-4455-8e6d-07b33f2ed596",
+    "nome": "Pollo al limone e spinaci",
+    "attrezzi": [],
+    "freddo": false,
+    "motivo": "Nessun attrezzo esplicito oppure alternative nei passi;fornelli/pentole impliciti."
+  }
+]

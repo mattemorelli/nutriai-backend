@@ -47,3 +47,8 @@ Nuovi problemi misurati nella PARTE 0 (dettagli in fase-A/catalogo.md e spazio.m
 ## Blocco A-B — STOP PARTE 1.1: copertura micronutrienti, 5 novembre 2026
 
 Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86,98%), ferro184 (85,58%), zinco172 (80,00%), folatiDFE157 (73,02%). Verifica indipendente: 700 valori confrontati con gli originali USDA/CREA, sei zeri effettivamente nelle fonti. Elenchi esatti e motivi in fase-A/micronutrienti-mancanti.md; dati non ancora scritti in fase-A/micronutrienti-staging.json. Occorre completare gli abbinamenti e le fonti dei campi mancanti; non usare NULL come zero e non abbassare la soglia. Nessuna migrazione, nessuna 2G. Parti1.2–4 non avviate dopo lo stop.
+
+
+## Modalità notte — 5 novembre 2026
+- Backend: limitare numero di sessioni, duplicati e carico globale di allenamento. Il massimoUI22804kcal deriva da8sport distinti contemporaneamente al massimo; la duplicazione non limitata nell'API rende il massimo illimitato. Non attribuire il massimoUI finito ai duplicati: sono due problemi separati. Per il bloccoA-B massimo5000kcal autorizzato.
+- STOP1.1 precedente superato dal criterio ponderato e dalle stime autorizzate in chat. Nessun DB modificato: 2G/2H solo offline.
