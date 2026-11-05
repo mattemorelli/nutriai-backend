@@ -1,0 +1,903 @@
+{
+  "ok": true,
+  "connessioni_database": 0,
+  "piatti_nuovi": 20,
+  "piatti_corretti": 0,
+  "piatti_scartati": 0,
+  "tabelle_estranee_identiche": true,
+  "ricette_estranee_identiche": true,
+  "copertura": {
+    "calcium_mg_100g": {
+      "grammi_totali": 141851,
+      "grammi_noti": 141821,
+      "percentuale_grammi": 99.97885104793058,
+      "alimenti_noti": 214,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [],
+      "stato": "obbligatorio",
+      "grammi_mancanti_per_alimento": {
+        "vino_bianco_it": 30
+      }
+    },
+    "iron_mg_100g": {
+      "grammi_totali": 141851,
+      "grammi_noti": 141821,
+      "percentuale_grammi": 99.97885104793058,
+      "alimenti_noti": 214,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [],
+      "stato": "obbligatorio",
+      "grammi_mancanti_per_alimento": {
+        "vino_bianco_it": 30
+      }
+    },
+    "zinc_mg_100g": {
+      "grammi_totali": 141851,
+      "grammi_noti": 141821,
+      "percentuale_grammi": 99.97885104793058,
+      "alimenti_noti": 214,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [],
+      "stato": "obbligatorio",
+      "grammi_mancanti_per_alimento": {
+        "vino_bianco_it": 30
+      }
+    },
+    "folate_ug_dfe_100g": {
+      "grammi_totali": 141851,
+      "grammi_noti": 141212,
+      "percentuale_grammi": 99.54952732092124,
+      "alimenti_noti": 208,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [
+        "cornflakes_it",
+        "fiocchi_mais_sg_it"
+      ],
+      "stato": "solo_misurato_con_avviso",
+      "grammi_mancanti_per_alimento": {
+        "172240": 12,
+        "aceto_balsamico_it": 10,
+        "aceto_vino_it": 77,
+        "cioccolato_fondente_it": 190,
+        "cornflakes_it": 290,
+        "fiocchi_mais_sg_it": 30,
+        "vino_bianco_it": 30
+      }
+    }
+  },
+  "validazioni": [
+    {
+      "file": "generatore-py/catalogo-nuovo/lotto-01.json",
+      "ok": true,
+      "risultati": [
+        {
+          "id": "e0f92d55-1242-5f4a-a086-ddb085650e81",
+          "name": "Cannellini con pomodorini e cipolla",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.31,
+                "sale": 0.43
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "e0f92d55-1242-5f4a-a086-ddb085650e81",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "07d79ebf-e90c-556c-8ff6-3e2839fff7dd",
+          "name": "Borlotti con sedano e carota",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.32,
+                "sale": 0.76
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "07d79ebf-e90c-556c-8ff6-3e2839fff7dd",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "03c98967-79eb-5c75-b686-dcf32772733d",
+          "name": "Lenticchie con finocchi e limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.33,
+                "sale": 0.63
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "03c98967-79eb-5c75-b686-dcf32772733d",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "b6fb688e-1bd0-5679-b7a3-f81518b2ea05",
+          "name": "Ceci con rucola e carota",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 7.8,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 1.73
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "b6fb688e-1bd0-5679-b7a3-f81518b2ea05",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "9c337cb4-b869-5428-b6b0-0e37d50581ff",
+          "name": "Cannellini con radicchio e cipollotto",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.31,
+                "sale": 0.45
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "9c337cb4-b869-5428-b6b0-0e37d50581ff",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
+          "name": "Borlotti con finocchi e arancia",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.29,
+                "sale": 0.49
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura",
+              "frutta"
+            ]
+          }
+        },
+        {
+          "id": "2a4cfa17-e918-5a8b-82e0-f16c53971081",
+          "name": "Lenticchie con pomodori e cetrioli",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 0.49
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "2a4cfa17-e918-5a8b-82e0-f16c53971081",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "1dbe9517-95de-562e-ae71-e535232e6609",
+          "name": "Ceci con peperoni e cipolla",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 8.3,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 1.56
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "1dbe9517-95de-562e-ae71-e535232e6609",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "d2a82b52-0fc6-5677-a327-d975d476ec41",
+          "name": "Cannellini con sedano e carota",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.3,
+                "sale": 0.72
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "d2a82b52-0fc6-5677-a327-d975d476ec41",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "2581df2c-ab43-5500-93e1-1a962458d058",
+          "name": "Lenticchie con rucola e pomodorini",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 0.51
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "2581df2c-ab43-5500-93e1-1a962458d058",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "2676ab65-e230-5829-a926-6b5ab9cf5545",
+          "name": "Cannellini con spinaci al limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 0.89
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "2676ab65-e230-5829-a926-6b5ab9cf5545",
+            "ruolo_primario": "verdura",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "25090ed6-64bc-5835-b8ec-4bb6ac3a28f7",
+          "name": "Borlotti con bietole al limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 1
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "25090ed6-64bc-5835-b8ec-4bb6ac3a28f7",
+            "ruolo_primario": "verdura",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "8c20c785-e710-5d92-b5bf-784b23a1f7ec",
+          "name": "Ceci con zucchine al limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 7.9,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.39,
+                "sale": 1.69
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "8c20c785-e710-5d92-b5bf-784b23a1f7ec",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "e9706ae9-28b8-5dbe-9fa6-d6a3ac61830f",
+          "name": "Lenticchie con carote al rosmarino",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.32,
+                "sale": 0.8
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "e9706ae9-28b8-5dbe-9fa6-d6a3ac61830f",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "7ad22269-5009-54f1-8c67-fc390161da07",
+          "name": "Cannellini con passata e basilico",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.31,
+                "sale": 0.43
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "7ad22269-5009-54f1-8c67-fc390161da07",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "condimento"
+            ]
+          }
+        },
+        {
+          "id": "d72178e0-a482-57ce-88b5-edf623c8ab57",
+          "name": "Borlotti con verza e pomodorini",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.31,
+                "sale": 0.48
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "d72178e0-a482-57ce-88b5-edf623c8ab57",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "53931b19-74ef-5559-b39f-02b6af4c7421",
+          "name": "Ceci con finocchi e pomodorini",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 8,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 1.67
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "53931b19-74ef-5559-b39f-02b6af4c7421",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "3a48e2a3-5fd5-565c-a356-efefd91adda1",
+          "name": "Lenticchie con bietole al limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 9.8,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.34,
+                "sale": 1.07
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "3a48e2a3-5fd5-565c-a356-efefd91adda1",
+            "ruolo_primario": "verdura",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "c3651460-72ee-514a-88b9-42231a834d98",
+          "name": "Cannellini con zucchine e pomodorini",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.33,
+                "sale": 0.45
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "c3651460-72ee-514a-88b9-42231a834d98",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "7f1b5bda-3d18-52de-85f8-2956ac4084f9",
+          "name": "Borlotti con radicchio e cipolla",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.33,
+                "sale": 0.47
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "7f1b5bda-3d18-52de-85f8-2956ac4084f9",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        }
+      ],
+      "cook": {
+        "ok": true,
+        "risultati": [
+          {
+            "id": "e0f92d55-1242-5f4a-a086-ddb085650e81",
+            "name": "Cannellini con pomodorini e cipolla",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "07d79ebf-e90c-556c-8ff6-3e2839fff7dd",
+            "name": "Borlotti con sedano e carota",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "03c98967-79eb-5c75-b686-dcf32772733d",
+            "name": "Lenticchie con finocchi e limone",
+            "nPassaggi": 5,
+            "sommaMin": 6,
+            "prep_min": 6,
+            "errori": []
+          },
+          {
+            "id": "b6fb688e-1bd0-5679-b7a3-f81518b2ea05",
+            "name": "Ceci con rucola e carota",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "9c337cb4-b869-5428-b6b0-0e37d50581ff",
+            "name": "Cannellini con radicchio e cipollotto",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
+            "name": "Borlotti con finocchi e arancia",
+            "nPassaggi": 7,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "2a4cfa17-e918-5a8b-82e0-f16c53971081",
+            "name": "Lenticchie con pomodori e cetrioli",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "1dbe9517-95de-562e-ae71-e535232e6609",
+            "name": "Ceci con peperoni e cipolla",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "d2a82b52-0fc6-5677-a327-d975d476ec41",
+            "name": "Cannellini con sedano e carota",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "2581df2c-ab43-5500-93e1-1a962458d058",
+            "name": "Lenticchie con rucola e pomodorini",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "2676ab65-e230-5829-a926-6b5ab9cf5545",
+            "name": "Cannellini con spinaci al limone",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "25090ed6-64bc-5835-b8ec-4bb6ac3a28f7",
+            "name": "Borlotti con bietole al limone",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "8c20c785-e710-5d92-b5bf-784b23a1f7ec",
+            "name": "Ceci con zucchine al limone",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "e9706ae9-28b8-5dbe-9fa6-d6a3ac61830f",
+            "name": "Lenticchie con carote al rosmarino",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "7ad22269-5009-54f1-8c67-fc390161da07",
+            "name": "Cannellini con passata e basilico",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "d72178e0-a482-57ce-88b5-edf623c8ab57",
+            "name": "Borlotti con verza e pomodorini",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "53931b19-74ef-5559-b39f-02b6af4c7421",
+            "name": "Ceci con finocchi e pomodorini",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "3a48e2a3-5fd5-565c-a356-efefd91adda1",
+            "name": "Lenticchie con bietole al limone",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "c3651460-72ee-514a-88b9-42231a834d98",
+            "name": "Cannellini con zucchine e pomodorini",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "7f1b5bda-3d18-52de-85f8-2956ac4084f9",
+            "name": "Borlotti con radicchio e cipolla",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          }
+        ],
+        "query_in_memoria": 3,
+        "connessioni_database": 0,
+        "sha256_validatore": "07ba0c480915348241715636101c0b4f9ece279eca2d31c018ed12fe80f00571",
+        "log": [
+          "==============================================================================",
+          "VALIDAZIONE lotto.json — 20 ricette",
+          "==============================================================================",
+          "OK   Cannellini con pomodorini e cipolla (6 passaggi, 8min vs prep 8min)",
+          "OK   Borlotti con sedano e carota (6 passaggi, 8min vs prep 8min)",
+          "OK   Lenticchie con finocchi e limone (5 passaggi, 6min vs prep 6min)",
+          "OK   Ceci con rucola e carota (6 passaggi, 8min vs prep 8min)",
+          "OK   Cannellini con radicchio e cipollotto (6 passaggi, 8min vs prep 8min)",
+          "OK   Borlotti con finocchi e arancia (7 passaggi, 8min vs prep 8min)",
+          "OK   Lenticchie con pomodori e cetrioli (6 passaggi, 8min vs prep 8min)",
+          "OK   Ceci con peperoni e cipolla (6 passaggi, 8min vs prep 8min)",
+          "OK   Cannellini con sedano e carota (6 passaggi, 8min vs prep 8min)",
+          "OK   Lenticchie con rucola e pomodorini (6 passaggi, 8min vs prep 8min)",
+          "OK   Cannellini con spinaci al limone (7 passaggi, 10min vs prep 10min)",
+          "OK   Borlotti con bietole al limone (7 passaggi, 10min vs prep 10min)",
+          "OK   Ceci con zucchine al limone (7 passaggi, 10min vs prep 10min)",
+          "OK   Lenticchie con carote al rosmarino (7 passaggi, 10min vs prep 10min)",
+          "OK   Cannellini con passata e basilico (7 passaggi, 10min vs prep 10min)",
+          "OK   Borlotti con verza e pomodorini (7 passaggi, 10min vs prep 10min)",
+          "OK   Ceci con finocchi e pomodorini (7 passaggi, 10min vs prep 10min)",
+          "OK   Lenticchie con bietole al limone (7 passaggi, 10min vs prep 10min)",
+          "OK   Cannellini con zucchine e pomodorini (7 passaggi, 10min vs prep 10min)",
+          "OK   Borlotti con radicchio e cipolla (7 passaggi, 10min vs prep 10min)",
+          "\n------------------------------------------------------------------------------",
+          "Passate: 20/20",
+          "TUTTE LE RICETTE PASSANO IL CONTROLLO AUTOMATICO."
+        ]
+      },
+      "connessioni_database": 0,
+      "limite": "Controlli sintattici e numerici;realismo culinario,completezza delle istruzioni e plausibilità dei tempi richiedono anche la revisione esplicita dell’autore."
+    }
+  ],
+  "fotografia": "banco/catalogo/2026-11-06-2H.json",
+  "fotografia_sha256": "d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766",
+  "base_sha256": "a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e",
+  "backup_precedente": null
+}

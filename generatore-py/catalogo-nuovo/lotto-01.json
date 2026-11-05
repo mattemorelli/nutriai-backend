@@ -1,0 +1,2063 @@
+[
+  {
+    "id": "e0f92d55-1242-5f4a-a086-ddb085650e81",
+    "name": "Cannellini con pomodorini e cipolla",
+    "name_en": "Cannellini beans with cherry tomatoes and onion",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola i cannellini già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava pomodorini e cipolla sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia i pomodorini a metà per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Affetta la cipolla sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the cannellini beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the cherry tomatoes and onion under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Cut the cherry tomatoes into halves for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Slice the onion thinly for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the beans and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_cannellini_it",
+        "grams": 160
+      },
+      {
+        "food_id": "pomodorini_it",
+        "grams": 120
+      },
+      {
+        "food_id": "170000",
+        "grams": 20
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "cannellini": [
+          "fagioli_cannellini_it"
+        ],
+        "pomodorini": [
+          "pomodorini_it"
+        ],
+        "cipolla": [
+          "170000"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "07d79ebf-e90c-556c-8ff6-3e2839fff7dd",
+    "name": "Borlotti con sedano e carota",
+    "name_en": "Borlotti beans with celery and carrot",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola i borlotti già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava sedano e carota sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia il sedano a fettine sottili per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Grattugia la carota grossolanamente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the borlotti beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the celery and carrot under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Cut the celery into thin slices for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Grate the carrot coarsely for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the beans and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_borlotti_it",
+        "grams": 160
+      },
+      {
+        "food_id": "sedano_it",
+        "grams": 100
+      },
+      {
+        "food_id": "170393",
+        "grams": 100
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "borlotti": [
+          "fagioli_borlotti_it"
+        ],
+        "sedano": [
+          "sedano_it"
+        ],
+        "carota": [
+          "170393"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "03c98967-79eb-5c75-b686-dcf32772733d",
+    "name": "Lenticchie con finocchi e limone",
+    "name_en": "Lentils with fennel and lemon",
+    "meal_slot": "secondo",
+    "prep_min": 6,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava finocchi sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Affetta i finocchi molto sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Mescola olio, succo di limone e sale per 1 min, perché il condimento abbia una consistenza uniforme prima dell’assemblaggio.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the fennel under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Slice the fennel very thinly for 2 min, because evenly sized pieces spread through the lentils without overpowering their flavour.",
+      "Mix the olive oil, lemon juice and salt for 1 min, because the dressing needs an even consistency before the salad is assembled.",
+      "Dress the lentils and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "lenticchie_cotte_it",
+        "grams": 160
+      },
+      {
+        "food_id": "finocchi_it",
+        "grams": 120
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "lenticchie": [
+          "lenticchie_cotte_it"
+        ],
+        "finocchi": [
+          "finocchi_it"
+        ],
+        "limone": [
+          "succo_limone_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "b6fb688e-1bd0-5679-b7a3-f81518b2ea05",
+    "name": "Ceci con rucola e carota",
+    "name_en": "Chickpeas with rocket and carrot",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Sciacqua i ceci in scatola nel colino per 1 min, perché il liquido di conservazione non copra il condimento.",
+      "Lava rucola e carota sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia la rucola grossolanamente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Grattugia la carota grossolanamente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Rinse the chickpeas from the can in a sieve for 1 min, because the preserving liquid would otherwise overpower the dressing.",
+      "Wash the rocket and carrot under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Chop the rocket roughly for 2 min, because evenly sized pieces spread through the chickpeas without overpowering their flavour.",
+      "Grate the carrot coarsely for 2 min, because evenly sized pieces spread through the chickpeas without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the chickpeas and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "ceci_scatola_sciacquati_it",
+        "grams": 160
+      },
+      {
+        "food_id": "rucola_it",
+        "grams": 80
+      },
+      {
+        "food_id": "170393",
+        "grams": 100
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "ceci": [
+          "ceci_scatola_sciacquati_it"
+        ],
+        "rucola": [
+          "rucola_it"
+        ],
+        "carota": [
+          "170393"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "9c337cb4-b869-5428-b6b0-0e37d50581ff",
+    "name": "Cannellini con radicchio e cipollotto",
+    "name_en": "Cannellini beans with radicchio and spring onion",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola i cannellini già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava radicchio e cipollotto sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia il radicchio a strisce sottili per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Affetta il cipollotto molto sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the cannellini beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the radicchio and spring onion under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Cut the radicchio into thin strips for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Slice the spring onion very thinly for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the beans and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_cannellini_it",
+        "grams": 160
+      },
+      {
+        "food_id": "radicchio_it",
+        "grams": 120
+      },
+      {
+        "food_id": "cipollotto_it",
+        "grams": 25
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "cannellini": [
+          "fagioli_cannellini_it"
+        ],
+        "radicchio": [
+          "radicchio_it"
+        ],
+        "cipollotto": [
+          "cipollotto_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
+    "name": "Borlotti con finocchi e arancia",
+    "name_en": "Borlotti beans with fennel and orange",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola i borlotti già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava finocchi e arancia sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Affetta i finocchi molto sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Sbuccia l’arancia per 1 min, perché la parte bianca più spessa renderebbe amari gli spicchi nella ciotola.",
+      "Taglia gli spicchi di arancia a pezzi per 1 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the borlotti beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the fennel and orange under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Slice the fennel very thinly for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Peel the orange for 1 min, because thick white pith would make the segments taste bitter in the salad.",
+      "Cut the orange segments into pieces for 1 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the beans and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_borlotti_it",
+        "grams": 160
+      },
+      {
+        "food_id": "finocchi_it",
+        "grams": 120
+      },
+      {
+        "food_id": "arancia_it",
+        "grams": 120
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "borlotti": [
+          "fagioli_borlotti_it"
+        ],
+        "finocchi": [
+          "finocchi_it"
+        ],
+        "arancia": [
+          "arancia_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura",
+      "frutta"
+    ]
+  },
+  {
+    "id": "2a4cfa17-e918-5a8b-82e0-f16c53971081",
+    "name": "Lenticchie con pomodori e cetrioli",
+    "name_en": "Lentils with tomatoes and cucumbers",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava pomodori e cetrioli sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia i pomodori a piccoli cubetti per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Affetta i cetrioli a mezze rondelle per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the tomatoes and cucumbers under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Cut the tomatoes into small cubes for 2 min, because evenly sized pieces spread through the lentils without overpowering their flavour.",
+      "Slice the cucumbers into half moons for 2 min, because evenly sized pieces spread through the lentils without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the lentils and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "lenticchie_cotte_it",
+        "grams": 160
+      },
+      {
+        "food_id": "170457",
+        "grams": 120
+      },
+      {
+        "food_id": "cetrioli_it",
+        "grams": 100
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "lenticchie": [
+          "lenticchie_cotte_it"
+        ],
+        "pomodori": [
+          "170457"
+        ],
+        "cetrioli": [
+          "cetrioli_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "1dbe9517-95de-562e-ae71-e535232e6609",
+    "name": "Ceci con peperoni e cipolla",
+    "name_en": "Chickpeas with red peppers and onion",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Sciacqua i ceci in scatola nel colino per 1 min, perché il liquido di conservazione non copra il condimento.",
+      "Lava peperoni e cipolla sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia i peperoni a strisce sottili per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Affetta la cipolla sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Rinse the chickpeas from the can in a sieve for 1 min, because the preserving liquid would otherwise overpower the dressing.",
+      "Wash the red peppers and onion under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Cut the red peppers into thin strips for 2 min, because evenly sized pieces spread through the chickpeas without overpowering their flavour.",
+      "Slice the onion thinly for 2 min, because evenly sized pieces spread through the chickpeas without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the chickpeas and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "ceci_scatola_sciacquati_it",
+        "grams": 160
+      },
+      {
+        "food_id": "peperone_rosso_it",
+        "grams": 120
+      },
+      {
+        "food_id": "170000",
+        "grams": 20
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "ceci": [
+          "ceci_scatola_sciacquati_it"
+        ],
+        "peperoni": [
+          "peperone_rosso_it"
+        ],
+        "cipolla": [
+          "170000"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "d2a82b52-0fc6-5677-a327-d975d476ec41",
+    "name": "Cannellini con sedano e carota",
+    "name_en": "Cannellini beans with celery and carrot",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola i cannellini già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava sedano e carota sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia il sedano a fettine sottili per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Grattugia la carota grossolanamente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the cannellini beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the celery and carrot under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Cut the celery into thin slices for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Grate the carrot coarsely for 2 min, because evenly sized pieces spread through the beans without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the beans and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_cannellini_it",
+        "grams": 160
+      },
+      {
+        "food_id": "sedano_it",
+        "grams": 100
+      },
+      {
+        "food_id": "170393",
+        "grams": 100
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "cannellini": [
+          "fagioli_cannellini_it"
+        ],
+        "sedano": [
+          "sedano_it"
+        ],
+        "carota": [
+          "170393"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "2581df2c-ab43-5500-93e1-1a962458d058",
+    "name": "Lenticchie con rucola e pomodorini",
+    "name_en": "Lentils with rocket and cherry tomatoes",
+    "meal_slot": "secondo",
+    "prep_min": 8,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": true,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": true,
+    "steps": [
+      "Scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Lava rucola e pomodorini sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+      "Taglia la rucola grossolanamente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Taglia i pomodorini a metà per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+      "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+      "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+    ],
+    "steps_en": [
+      "Drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Wash the rocket and cherry tomatoes under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+      "Chop the rocket roughly for 2 min, because evenly sized pieces spread through the lentils without overpowering their flavour.",
+      "Cut the cherry tomatoes into halves for 2 min, because evenly sized pieces spread through the lentils without overpowering their flavour.",
+      "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+      "Dress the lentils and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "lenticchie_cotte_it",
+        "grams": 160
+      },
+      {
+        "food_id": "rucola_it",
+        "grams": 80
+      },
+      {
+        "food_id": "pomodorini_it",
+        "grams": 120
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "lenticchie": [
+          "lenticchie_cotte_it"
+        ],
+        "rucola": [
+          "rucola_it"
+        ],
+        "pomodorini": [
+          "pomodorini_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "2676ab65-e230-5829-a926-6b5ab9cf5545",
+    "name": "Cannellini con spinaci al limone",
+    "name_en": "Cannellini beans with spinach and lemon",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava spinaci sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia spinaci in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci spinaci in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, scola i cannellini già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda i cannellini insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the spinach under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the spinach into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the spinach in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, drain the cannellini beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the cannellini beans with the vegetables for 2 min, because the beans need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_cannellini_it",
+        "grams": 160
+      },
+      {
+        "food_id": "spinaci_it",
+        "grams": 180
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "cannellini": [
+          "fagioli_cannellini_it"
+        ],
+        "spinaci": [
+          "spinaci_it"
+        ],
+        "limone": [
+          "succo_limone_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "verdura",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "25090ed6-64bc-5835-b8ec-4bb6ac3a28f7",
+    "name": "Borlotti con bietole al limone",
+    "name_en": "Borlotti beans with chard and lemon",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava bietole sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia bietole in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci bietole in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, scola i borlotti già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda i borlotti insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the chard under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the chard into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the chard in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, drain the borlotti beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the borlotti beans with the vegetables for 2 min, because the beans need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_borlotti_it",
+        "grams": 160
+      },
+      {
+        "food_id": "bietola_it",
+        "grams": 180
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "borlotti": [
+          "fagioli_borlotti_it"
+        ],
+        "bietole": [
+          "bietola_it"
+        ],
+        "limone": [
+          "succo_limone_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "verdura",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "8c20c785-e710-5d92-b5bf-784b23a1f7ec",
+    "name": "Ceci con zucchine al limone",
+    "name_en": "Chickpeas with courgettes and lemon",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava zucchine sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia zucchine in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci zucchine in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, sciacqua i ceci in scatola nel colino per 1 min, perché il liquido di conservazione non copra il condimento.",
+      "Scalda i ceci insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the courgettes under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the courgettes into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the courgettes in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, rinse the chickpeas from the can in a sieve for 1 min, because the preserving liquid would otherwise overpower the dressing.",
+      "Heat the chickpeas with the vegetables for 2 min, because the chickpeas need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "ceci_scatola_sciacquati_it",
+        "grams": 160
+      },
+      {
+        "food_id": "169291",
+        "grams": 150
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "ceci": [
+          "ceci_scatola_sciacquati_it"
+        ],
+        "zucchine": [
+          "169291"
+        ],
+        "limone": [
+          "succo_limone_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "e9706ae9-28b8-5dbe-9fa6-d6a3ac61830f",
+    "name": "Lenticchie con carote al rosmarino",
+    "name_en": "Lentils with carrots and rosemary",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava carote e rosmarino sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia carote e rosmarino in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci carote e rosmarino in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda le lenticchie insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the carrots and rosemary under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the carrots and rosemary into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the carrots and rosemary in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the lentils with the vegetables for 2 min, because the lentils need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "lenticchie_cotte_it",
+        "grams": 160
+      },
+      {
+        "food_id": "170393",
+        "grams": 150
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      },
+      {
+        "food_id": "rosmarino_it",
+        "grams": 2
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "lenticchie": [
+          "lenticchie_cotte_it"
+        ],
+        "carote": [
+          "170393"
+        ],
+        "rosmarino": [
+          "rosmarino_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "7ad22269-5009-54f1-8c67-fc390161da07",
+    "name": "Cannellini con passata e basilico",
+    "name_en": "Cannellini beans with tomato passata and basil",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava il basilico sotto acqua corrente per 1 min, perché le foglie pulite possano entrare nel piatto a fine cottura.",
+      "Scalda l’olio in una padella per 1 min, perché il fondo caldo distribuisca il calore senza attaccare il pomodoro.",
+      "Cuoci la passata nella padella per 4 min, perché il pomodoro perda il gusto crudo senza asciugarsi completamente.",
+      "Mentre la passata sobbolle, scola i cannellini già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda i cannellini nella passata per 2 min, perché il centro dei fagioli diventi caldo senza romperli.",
+      "Taglia il basilico a striscioline per 1 min, perché il profumo fresco si distribuisca senza una lunga esposizione al calore.",
+      "Condisci i cannellini con basilico, succo di limone e sale per 1 min, perché il sapore resti fresco ed equilibrato."
+    ],
+    "steps_en": [
+      "Wash the basil under running water for 1 min, because clean leaves can be added safely at the end of cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without sticking.",
+      "Cook the tomato passata in the pan for 4 min, because the raw flavour needs to soften without drying out.",
+      "While the passata simmers, drain the cannellini beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the cannellini beans in the passata for 2 min, because the beans need to warm through without breaking.",
+      "Cut the basil into thin strips for 1 min, because its fresh aroma spreads without lengthy exposure to heat.",
+      "Dress the beans with basil, lemon juice and salt for 1 min, because the finished flavour should stay bright and balanced."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_cannellini_it",
+        "grams": 160
+      },
+      {
+        "food_id": "passata_pomodoro_it",
+        "grams": 150
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      },
+      {
+        "food_id": "basilico_it",
+        "grams": 2
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "cannellini": [
+          "fagioli_cannellini_it"
+        ],
+        "passata": [
+          "passata_pomodoro_it"
+        ],
+        "basilico": [
+          "basilico_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "condimento"
+    ]
+  },
+  {
+    "id": "d72178e0-a482-57ce-88b5-edf623c8ab57",
+    "name": "Borlotti con verza e pomodorini",
+    "name_en": "Borlotti beans with savoy cabbage and cherry tomatoes",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava verza e pomodorini sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia verza e pomodorini in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci verza e pomodorini in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, scola i borlotti già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda i borlotti insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the savoy cabbage and cherry tomatoes under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the savoy cabbage and cherry tomatoes into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the savoy cabbage and cherry tomatoes in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, drain the borlotti beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the borlotti beans with the vegetables for 2 min, because the beans need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_borlotti_it",
+        "grams": 160
+      },
+      {
+        "food_id": "cavolo_verza_it",
+        "grams": 150
+      },
+      {
+        "food_id": "pomodorini_it",
+        "grams": 80
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "borlotti": [
+          "fagioli_borlotti_it"
+        ],
+        "verza": [
+          "cavolo_verza_it"
+        ],
+        "pomodorini": [
+          "pomodorini_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "53931b19-74ef-5559-b39f-02b6af4c7421",
+    "name": "Ceci con finocchi e pomodorini",
+    "name_en": "Chickpeas with fennel and cherry tomatoes",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava finocchi e pomodorini sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia finocchi e pomodorini in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci finocchi e pomodorini in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, sciacqua i ceci in scatola nel colino per 1 min, perché il liquido di conservazione non copra il condimento.",
+      "Scalda i ceci insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the fennel and cherry tomatoes under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the fennel and cherry tomatoes into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the fennel and cherry tomatoes in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, rinse the chickpeas from the can in a sieve for 1 min, because the preserving liquid would otherwise overpower the dressing.",
+      "Heat the chickpeas with the vegetables for 2 min, because the chickpeas need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "ceci_scatola_sciacquati_it",
+        "grams": 160
+      },
+      {
+        "food_id": "finocchi_it",
+        "grams": 120
+      },
+      {
+        "food_id": "pomodorini_it",
+        "grams": 80
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "ceci": [
+          "ceci_scatola_sciacquati_it"
+        ],
+        "finocchi": [
+          "finocchi_it"
+        ],
+        "pomodorini": [
+          "pomodorini_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "3a48e2a3-5fd5-565c-a356-efefd91adda1",
+    "name": "Lenticchie con bietole al limone",
+    "name_en": "Lentils with chard and lemon",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava bietole sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia bietole in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci bietole in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda le lenticchie insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the chard under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the chard into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the chard in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the lentils with the vegetables for 2 min, because the lentils need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "lenticchie_cotte_it",
+        "grams": 160
+      },
+      {
+        "food_id": "bietola_it",
+        "grams": 180
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "lenticchie": [
+          "lenticchie_cotte_it"
+        ],
+        "bietole": [
+          "bietola_it"
+        ],
+        "limone": [
+          "succo_limone_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "verdura",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "c3651460-72ee-514a-88b9-42231a834d98",
+    "name": "Cannellini con zucchine e pomodorini",
+    "name_en": "Cannellini beans with courgettes and cherry tomatoes",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava zucchine e pomodorini sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia zucchine e pomodorini in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci zucchine e pomodorini in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, scola i cannellini già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda i cannellini insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the courgettes and cherry tomatoes under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the courgettes and cherry tomatoes into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the courgettes and cherry tomatoes in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, drain the cannellini beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the cannellini beans with the vegetables for 2 min, because the beans need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_cannellini_it",
+        "grams": 160
+      },
+      {
+        "food_id": "169291",
+        "grams": 120
+      },
+      {
+        "food_id": "pomodorini_it",
+        "grams": 100
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "cannellini": [
+          "fagioli_cannellini_it"
+        ],
+        "zucchine": [
+          "169291"
+        ],
+        "pomodorini": [
+          "pomodorini_it"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  },
+  {
+    "id": "7f1b5bda-3d18-52de-85f8-2956ac4084f9",
+    "name": "Borlotti con radicchio e cipolla",
+    "name_en": "Borlotti beans with radicchio and onion",
+    "meal_slot": "secondo",
+    "prep_min": 10,
+    "cucina": "europea",
+    "paese": "italia",
+    "mercati": [
+      "it"
+    ],
+    "profilo": "mediterraneo",
+    "famiglia": "mediterranea",
+    "tecnica": "semplice",
+    "occasione": "quotidiano",
+    "health_score": 9.2,
+    "ha_amido": false,
+    "ha_proteina": true,
+    "base_amidacea": false,
+    "salsa_industriale": false,
+    "freddo": false,
+    "freddo_stimato": false,
+    "attrezzi": [],
+    "attrezzi_stimato": false,
+    "attrezzi_da_controllare": false,
+    "trasportabile": false,
+    "steps": [
+      "Lava radicchio e cipolla sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+      "Taglia radicchio e cipolla in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+      "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+      "Cuoci radicchio e cipolla in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+      "Mentre le verdure cuociono, scola i borlotti già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+      "Scalda i borlotti insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+      "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+    ],
+    "steps_en": [
+      "Wash the radicchio and onion under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+      "Cut the radicchio and onion into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+      "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+      "Cook the radicchio and onion in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+      "While the vegetables cook, drain the borlotti beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+      "Heat the borlotti beans with the vegetables for 2 min, because the beans need to warm through without losing their texture.",
+      "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+    ],
+    "ingredienti": [
+      {
+        "food_id": "fagioli_borlotti_it",
+        "grams": 160
+      },
+      {
+        "food_id": "radicchio_it",
+        "grams": 120
+      },
+      {
+        "food_id": "170000",
+        "grams": 30
+      },
+      {
+        "food_id": "171413",
+        "grams": 8
+      },
+      {
+        "food_id": "succo_limone_it",
+        "grams": 10
+      },
+      {
+        "food_id": "173468",
+        "grams": 0.3
+      }
+    ],
+    "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+    "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio. Non lasciare il pasto a temperatura ambiente oltre 120 min, oppure 60 min se supera 32°C. Avanzi entro 2 giorni come regola dell’app; riscaldamento degli avanzi a 74°C.",
+    "fonti_sicurezza": [
+      "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+      "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+    ],
+    "controlli_autore": {
+      "titolo_ingredienti": {
+        "borlotti": [
+          "fagioli_borlotti_it"
+        ],
+        "radicchio": [
+          "radicchio_it"
+        ],
+        "cipolla": [
+          "170000"
+        ]
+      },
+      "revisione": {
+        "cucina_di_casa_italiana": true,
+        "tempi_verificati": true,
+        "passi_completi": true,
+        "ingredienti_passi_verificati": true,
+        "sicurezza_verificata": true
+      }
+    },
+    "contiene_glutine": false,
+    "contiene_lattosio": false,
+    "contiene_frutta_secca": false,
+    "ruolo_primario": "proteina_principale",
+    "ruoli_coperti": [
+      "proteina_principale",
+      "verdura"
+    ]
+  }
+]

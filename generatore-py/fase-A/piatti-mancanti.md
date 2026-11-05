@@ -1,16 +1,16 @@
 # Piatti mancanti — misura preliminare riproducibile
 
-Fotografia2G `a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e`. Censite esattamente 65,536 combinazioni dieta × sottoinsieme dei6allergeni × sottoinsieme degli8attrezzi. Ogni minuto intero API10–180 è contato per intervalli equivalenti: 11,206,656 casi con il tempo. Le coppie e le terne di questi quattro domini sono quindi incluse nel prodotto completo.
+Fotografia2G `d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766`. Censite esattamente 65,536 combinazioni dieta × sottoinsieme dei6allergeni × sottoinsieme degli8attrezzi. Ogni minuto intero API10–180 è contato per intervalli equivalenti: 11,206,656 casi con il tempo. Le coppie e le terne di questi quattro domini sono quindi incluse nel prodotto completo.
 
-Risultati compressi in copertura-filtri-AB.json.gz: 2016 famiglie con gli stessi candidati. Ogni caso rimanda alla propria famiglia;ogni famiglia conserva tutti i dish_id,i componenti e i conteggi per intervallo. Ricette censite dopo filtri comuni non allentabili: 448.
+Risultati compressi in copertura-filtri-AB.json.gz: 2016 famiglie con gli stessi candidati. Ogni caso rimanda alla propria famiglia;ogni famiglia conserva tutti i dish_id,i componenti e i conteggi per intervallo. Ricette censite dopo filtri comuni non allentabili: 468.
 
 Le allergie restano assolute. Non si contano piatti sotto6,occasionali,con attrezzi sconosciuti,con zuccheri liberi ignoti o già incompatibili col fattore minimo delle porzioni. Nei conteggi feriali entrano solo tecniche semplici. I minuti sono prep_min interi dichiarati;non sommano ancora un intero pasto.
 
 | Obiettivo | Numero richiesto | Disponibili nel caso più stretto | Mancanti | Dieta | Allergie | Attrezzi | Cena min |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| principali | 28 | 22 | 6 | vegetariano | glutine, uova, soia | nessun opzionale | [10, 10] |
-| principali_cena | 28 | 2 | 26 | vegetariano | nessuna | nessun opzionale | [10, 10] |
-| freddo_veloce | 10 | 0 | 10 | vegetariano | nessuna | nessun opzionale | [10, 10] |
+| principali | 28 | almeno28 | 0 | tutti | tutte | tutti | tutti |
+| principali_cena | 28 | 22 | 6 | vegetariano | nessuna | nessun opzionale | [10, 10] |
+| freddo_veloce | 10 | almeno10 | 0 | tutti | tutte | tutti | tutti |
 | trasportabili | 10 | almeno10 | 0 | tutti | tutte | tutti | tutti |
 | verdure | 14 | almeno14 | 0 | tutti | tutte | tutti | tutti |
 | amidi | 6 | almeno6 | 0 | tutti | tutte | tutti | tutti |
@@ -25,4 +25,4 @@ Il numero minimo esatto dei piatti nuovi non è ancora calcolato. Le carenze per
 
 Audit iniziale: 434piatti distinti con almeno un difetto certo;nessuno ancora corretto. Le segnalazioni semantiche non sono tutte difetti confermati.
 
-Riproduzione: `.venv/bin/python -B strumenti/misura-copertura-AB.py --fotografia ../banco/catalogo/2026-11-05-2G-revisione-sale.json`. Nessuna connessione al database.
+Riproduzione: `.venv/bin/python -B strumenti/misura-copertura-AB.py --fotografia ../banco/catalogo/2026-11-06-2H.json`. Nessuna connessione al database.

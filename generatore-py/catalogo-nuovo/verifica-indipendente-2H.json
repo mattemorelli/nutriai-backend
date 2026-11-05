@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "errori": [],
+  "connessioni_database": 0,
+  "piatti_nuovi": 20,
+  "piatti_corretti": 0,
+  "copertura": {
+    "calcium_mg_100g": {
+      "grammi_totali": 141851.0,
+      "grammi_noti": 141821.0,
+      "percentuale_grammi": 99.97885104793058,
+      "alimenti_noti": 214,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [],
+      "stato": "obbligatorio",
+      "grammi_mancanti_per_alimento": {
+        "vino_bianco_it": 30.0
+      }
+    },
+    "iron_mg_100g": {
+      "grammi_totali": 141851.0,
+      "grammi_noti": 141821.0,
+      "percentuale_grammi": 99.97885104793058,
+      "alimenti_noti": 214,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [],
+      "stato": "obbligatorio",
+      "grammi_mancanti_per_alimento": {
+        "vino_bianco_it": 30.0
+      }
+    },
+    "zinc_mg_100g": {
+      "grammi_totali": 141851.0,
+      "grammi_noti": 141821.0,
+      "percentuale_grammi": 99.97885104793058,
+      "alimenti_noti": 214,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [],
+      "stato": "obbligatorio",
+      "grammi_mancanti_per_alimento": {
+        "vino_bianco_it": 30.0
+      }
+    },
+    "folate_ug_dfe_100g": {
+      "grammi_totali": 141851.0,
+      "grammi_noti": 141212.0,
+      "percentuale_grammi": 99.54952732092124,
+      "alimenti_noti": 208,
+      "alimenti_totali": 215,
+      "alimenti_obbligatori": 128,
+      "obbligatori_mancanti": [
+        "cornflakes_it",
+        "fiocchi_mais_sg_it"
+      ],
+      "stato": "solo_misurato_con_avviso",
+      "grammi_mancanti_per_alimento": {
+        "172240": 12.0,
+        "aceto_balsamico_it": 10.0,
+        "aceto_vino_it": 77.0,
+        "cioccolato_fondente_it": 190.0,
+        "cornflakes_it": 290.0,
+        "fiocchi_mais_sg_it": 30.0,
+        "vino_bianco_it": 30.0
+      }
+    }
+  },
+  "metodo": "Ricostruzione indipendente da2G+lotti;confronto tutte le righe;copertura con Decimal.",
+  "fotografia_sha256": "d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766",
+  "base_sha256": "a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e"
+}
