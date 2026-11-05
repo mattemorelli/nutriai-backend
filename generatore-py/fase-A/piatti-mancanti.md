@@ -25,4 +25,4 @@ Il numero minimo esatto dei piatti nuovi non è ancora calcolato. Le carenze per
 
 Audit iniziale: 434piatti distinti con almeno un difetto certo;nessuno ancora corretto. Le segnalazioni semantiche non sono tutte difetti confermati.
 
-Riproduzione: `.venv/bin/python -B strumenti/misura-copertura-AB.py --fotografia ../banco/catalogo/2026-11-05-2G.json`. Nessuna connessione al database.
+Riproduzione: `.venv/bin/python -B strumenti/misura-copertura-AB.py --fotografia ../banco/catalogo/2026-11-05-2G-revisione-sale.json`. Nessuna connessione al database.

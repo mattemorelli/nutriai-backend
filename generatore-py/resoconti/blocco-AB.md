@@ -1,44 +1,49 @@
-# Blocco A-B — PARTE1 offline conclusa
+# Blocco A-B — stato verificabile del 5 novembre 2026
 
-Decisioni notturne5novembre2026 applicate. Database non contattato né modificato. Fotografia banco/catalogo/2026-11-05-2G.json costruita offline con backup locale e verifica indipendente riga per riga dei campi preesistenti.
+Il blocco non è ancora concluso. Il riferimento corrente è la fotografia offline `banco/catalogo/2026-11-05-2G-revisione-sale.json`, SHA-256 `a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e`. Il nuovo banco completo è in corso. Database, app, server.js e genera.js non sono stati modificati.
 
-| Nutriente | Copertura grammi | Alimenti con dati | Obbligatori mancanti | Trattamento |
-| --- | --- | --- | --- | --- |
-| calcium_mg_100g | 99.97773% | 214/215 | [] | obbligatorio |
-| iron_mg_100g | 99.97773% | 214/215 | [] | obbligatorio |
-| zinc_mg_100g | 99.97773% | 214/215 | [] | obbligatorio |
-| folate_ug_dfe_100g | 99.52563% | 208/215 | ['cornflakes_it', 'fiocchi_mais_sg_it'] | solo_misurato_con_avviso |
+| Condizione | Stato | Prova e limite |
+| --- | --- | --- |
+| K1 — inventario | VERO | PARTE 0 già committata in aad21ed; inventario, spazio, catalogo e fonti in fase-A. Non rifatta. |
+| K2 — dati | VERO nella modalità offline autorizzata | Fotografia 2G originale conservata, backup e verifica indipendente; revisione del sale verificata separatamente. Calcio, ferro e zinco noti sul 99,97773% dei grammi e su tutti gli alimenti obbligatori. Folati 99,52563%, ma due obbligatori senza dato: solo misurati con avviso, come autorizzato. Nessuna connessione DB. |
+| K3 — banco a livelli | VERO | Soglie v4, 52 estremi, 36 profili originali intatti. Criteri congelati prima del generatore; hash R1 ricontrollati e invariati. |
+| K4 — zero fallimenti | FALSO | Il banco sui dati rivisti non è ancora concluso. I risultati sui dati precedenti non certificano il sale corretto. |
+| K5 — varietà e tempi | FALSO | Test funzionale tra settimane P04: 14 principali nuovi su 14. Il controllo indipendente di tutti i semi sul banco storico1649 trova P20 sotto50%; da verificare nuovamente sulla revisione. Tempi e riproducibilità dell'intero banco corrente da consolidare. |
+| K6 — minimo esatto e verifica | FALSO | Censiti i filtri finiti, ma mancano tutte le altre coppie, quote su due settimane, AR nei casi più stretti, minimo globale e banco con catalogo fittizio. |
 
-Attrezzi e freddo stimati per tutti i piatti;57 componenti colazione;118 casi italiani di attrezzi da verificare. Alimenti nuovi:0. Piatti nuovi:0. Gli ingredienti delle ricette e i valori nutrizionali preesistenti restano invariati. Zuccheri dei prodotti composti da forno stimati al limite prudente;NULL se il dato totale non esiste. Stime vegetali non arricchite.
+## Dati e salute
 
-Prove: fase-A/verifica-indipendente-2G-notte.json, banco/backup/verifica-2G-offline.json, fase-A/copertura-micronutrienti-notte.json e micronutrienti-staging-notte.json. Fonti e motivazioni conservate per campo.
+La PARTE 1 ha aggiunto micronutrienti e provenienze, zuccheri liberi, attrezzi, freddo e componenti della colazione su una copia offline. Le alternative vegetali sono non arricchite. I valori ignoti restano NULL; i totali dei micronutrienti sono minimi noti, con la quota di grammi non verificabili. Folati, B12, iodio, vitamina D ed EPA+DHA producono gli avvisi previsti. Nessun altro nutriente è stato declassato sulla base di un timeout.
 
-Da eseguire: PARTI2,3,4 e continuazione notturna. Il blocco completo non è ancora concluso.
+Un controllo successivo ha trovato errori nei dati preesistenti del sale. La revisione corregge sei valori da sodio USDA ×2,5, il riferimento del pepe e i tre succhi che erano componenti di frutta fresca. I componenti ammessi diventano54. Il sale dei lupini in salamoia non è quantificato dalla fonte disponibile: NULL e sospensione esplicita delle ricette, senza inventare una riduzione da risciacquo. Il loader conserva l'elenco delle ricette escluse. La vecchia fotografia rimane identica.
 
+Fonti: [OMS Healthy diet,26gennaio2026](https://www.who.int/news-room/fact-sheets/detail/healthy-diet), USDA SR Legacy2018-04 con codice per alimento, [CREA004600](https://www.alimentinutrizione.it/tabelle-nutrizionali/004600). La scheda CREA non pubblica sodio per i lupini ammollati. I dettagli e i controlli numerici sono in fase-A/audit-sale-fonti-AB.json, revisione-sale-AB.json, fonti-sale-USDA-AB.json e verifica-indipendente-revisione-sale.json. L'audit automatico del sale ha confrontato45alimenti con un codice esplicito: non è una verifica completa di tutti i macro del catalogo.
 
-## PARTE2 — banco a livelli e profili estremi
+## Generatore e banco
 
-Versione4 delle soglie,giudice indipendente criteri-ab.js,52profili estremi senza cambiare i36 originali. Le9proveA-B dedicate passano;runner esteso a --file-profili. FontiOMS,CREA,EFSA eSINU controllate;le ipotesi e le decisioni interne sono distinte dalle fonti sanitarie. Proteine≥65anni:1,1g/kg secondoSINU aggiornato,registrato nelle decisioni.
+Il servizio Python applica i limiti giornalieri, il calendario, gli attrezzi, la colazione componibile e il modello freddo_veloce. Una ricerca UNKNOWN resta inconclusa e viene bocciata; non autorizza concessioni. La scala degli allentamenti conserva l'ordine approvato e richiede nuclei minimi ricontrollati. Per E29 è stata dimostrata sul catalogo precedente l'incompatibilità minima fra avanzi e ripetizioni; i tre replay separati passano. Anche questa prova deve essere ricontrollata sulla revisione.
 
-Archivio2026-11-04-1744 rivalutato sulla2G SENZA rigenerare:108FALLISCE,0errori di esecuzione. Le nuove violazioni sono in fase-A/rivalutazione-archivio-AB.md eJSON,criterio per criterio. Sono soprattutto attrezzi,tecnica feriale e metadati nutrizionali assenti,oltre ai limiti nutrizionali nuovi. Non sono risultati del nuovo generatore,che non è ancora implementato.
+| Archivio | Perimetro | Risultato storico | Significato |
+| --- | --- | --- | --- |
+| 0140 /0203 | 36profili+52estremi ×3semi,vecchia2G | 29/36 e43/52;0errori | Primo banco completo;28ricerche inconcluse. |
+| 1328 | 20profili di regressione ×3 | 13/20;0errori | Tutti gli8ordinari selezionati passano;E29poi ricontrollato separatamente. |
+| 1604 | 36ordinari ×3,vecchia2G | 33/36;0errori | Tre ricerche scadute,poi corrette. |
+| 1645 | P05,P15,P35 ×3 | 3/3;0errori | Punto iniziale energetico ripristinato. |
+| 1649 | 36ordinari ×3,vecchia2G | 36/36;0errori | P95=14,05s,max18,64s;varietà35/36,P20sotto50%. |
+| Banco corrente | 36ordinari+52estremi ×3,sale rivisto | In corso | Solo questo riferimento può sostenere la prossima certificazione. |
 
-Le59prove storiche passavano prima della revisione;ora34passano e25falliscono per fixture/soglie precedenti. Non sono state indebolite o riscritte per forzare il risultato. La loro migrazione resta nelDA-FARE. I criteriA-B sono congelati in banco/congelamento-AB.json prima dellaPARTE3. Il verificatore delle prove CP-SAT atteso dal giudice dovrà essere implementato nellaPARTE3:finché manca,nessuna concessione o impossibilità viene promossa.
+Le tabelle criterio per criterio restano negli archivi banco/risultati. Non sono stati sovrascritti gli esiti negativi. Il riesame del banco1649con il sale rivisto trova47giorni con totale noto≥5g e54giorni non verificabili per i lupini: il36/36storico non è una certificazione sanitaria della revisione. I casi sono elencati in resoconti/riesame-sale-banchi-2G.json.
 
+## Copertura e piano di scrittura
 
-## PARTE3 — implementazione e prima prova
+Sulla revisione:65.536combinazioni dieta/allergeni/attrezzi,con tutti i minuti10–180,pari a11.206.656casi;2016famiglie e917.504relazioni di monotonia verificate.448ricette superano i filtri comuni. Le carenze peggiori sono6principali complessivi,26principali entro10min,10freddi veloci e2colazioni. Non vanno sommate: un piatto può coprire più carenze. Non è ancora il minimo globale.
 
-ServizioPythonA-B separato dal percorso storico2F:vincoli giornalieri,attrezzi,tecnica,occasioni,micronutrienti,colazione componibile e freddo_veloce. Scala ordinata con impossibilità e nucleo minimo;replayPython per il banco. Nessuna chiamata al giudice da parte del generatore. Classificazione separata identificata conSHA256della2G;foto storica e percorso storico conservati.
+Piatti nuovi accettati0;scartati0;ricette corrette0. Nell'audit originale434ricette hanno almeno un difetto certo. Preparati e provati validatore dei lotti, costruttore2Hcon backup e verifica indipendente:13test passano. Nessuna2Hancora creata e nessun lotto effettivo inserito.
 
-Prima prova di sviluppoP04,seme101:PASSA nel giudiceA-B,0violazioni,19705,9ms. Questa è una sola prova,non la certificazioneK4/K5.8testPython(core+A-B)passano;9testbancoA-Bpassano. Leesecuzioni definitive36+52×3e la varietà non sono ancora concluse.
+## Verifiche e lavoro restante
 
-Banco rappresentativo2026-11-05-0105 su commit9ba174c:4profili×seme101. P04 eP08 PASSA,0violazioni;P20 eP07 FALLISCE perché UNKNOWN entro il budget,senza nucleo di impossibilità. Tempi:19633,6;17721,2;20190,1;20200,7ms rispettivamente. Nel riepilogo generale2PASSA risultano parziali perché mancano altri32profili e altri semi. Non èK4superato. Dati di classificazione necessari ora inclusi nel commit9204591. Le esecuzioni definitive devono riferirsi al nuovo commit completo.
+28testPython mirati di dati e regole passano, più2test della misura indipendente della varietà.9test del giudiceA-B e2dei profili casuali erano già passati. La suite storica completaPython ha avuto53passati e2fallimenti di durata;entrambi passati nella ripetizione isolata. Nel bancoJavaScript storico34/59passano,25fixture precedenti da migrare: non sono nascosti e i criteri non sono stati indeboliti.
 
-La prova allargata sul commit2ebaf9f è stata interrotta per correggere il suggerimento:checkpoint0117,13/108generazioni,5PASSA,8FALLISCE,0errori;nessun risultato conclusivo perK4. Le ricerche fallite eranoUNKNOWN. Il primo tentativo0115era stato interrotto per incompatibilità del nome esito,poi corretta mantenendo il formato v1.
+Restano da chiudere K4,K5,K6. Poi: lotti reali e correzioni fino alla copertura, banco2H e settimane leggibili, funzioniPython di blocco/sostituzione/storico/riuso, prova del contratto di calibrazione sui dati aggiornati, banco1000più coppie e semplificazione verificata. I1000profili casuali sono salvati,ma il banco grande non è stato eseguito. La documentazione di calibrazione esiste e il passaggio2250kcal contro vecchio profilo2400ha passato la prova funzionale sulla vecchia fotografia.
 
-PARTE4 avviata:censimento riproducibile di65536combinazioni dieta/allergeni/attrezzi e tutti i minuti10–180(11206656casi equivalenti),2016famiglie.917504relazioni di monotonia verificate. Mancano fino a26principali entro10min e10freddi veloci nei filtri più stretti;questo non è ancora il numero minimo esatto di nuove ricette. piatti-mancanti.md documenta il perimetro e le verifiche mancanti.
-
-## Banco completo 2G, commit0cc1ac1
-
-Eseguite tutte le264generazioni:36profili e52estremi,semi101/202/303. Nessun errore di esecuzione. Nei36profili:29passano tutti i semi,7falliscono(99singole generazioniPASSA,9FALLISCE). Negli estremi:43passano,9falliscono(137PASSA,19FALLISCE). Tutti i28fallimenti sono ricerche non concluse o prove minime non concluse:nessuna impossibilità promossa senza prova. Risultati completi in banco/risultati/2026-11-05-0140 e2026-11-05-0203.
-
-P95:20187,4ms nei36profili e20179,7ms negli estremi;il limite20s non è ancora superato. Varietà sotto50%in almeno una coppia di semi:P21,E10,E15,E24. Le misure dettagliate sono in resoconti/misure-banco-2G.json. K4eK5restanoFALSO.
+DA-FARE.md e decisioni-notte.md conservano problemi, opzioni e scelte. La relazione di chiusura della notte deve includere integralmente queste decisioni e il punto esatto di ripresa.
