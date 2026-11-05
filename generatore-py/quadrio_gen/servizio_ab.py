@@ -42,7 +42,7 @@ def esegui(request,cat):
     break
    if status in (cp_model.FEASIBLE,cp_model.OPTIMAL):
     from .formato import piano
-    out=piano(cat,days,seed,target,False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo}],p,p['kcal'])
+    out=piano(cat,days,seed,target,False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None)}],p,p['kcal'])
     out=metadati_nutrizionali(out,cat,p);out['concessioni']=[{'regola':k,'frase':s}for k,s in RELAX[:step]];out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
     return out
    if status!=cp_model.INFEASIBLE:return vuoto(request,solver.status_name(status)if solver else'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Il risolutore non ha concluso la ricerca.')
