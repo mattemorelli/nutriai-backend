@@ -87,10 +87,7 @@ class Sessione:
                             prior=before.get((d['giorno'],mm['id'],x['dish_id']))
                             if prior is not None and any(abs(i['grammi']-j['grammi'])>1e-8 for i,j in zip(prior['ingredienti'],x['ingredienti'])):
                                 changes.append({'giorno':d['giorno'],'pasto':mm['id'],'dish_id':x['dish_id'],'porzione_prima_g':prior['porzione_g'],'porzione_dopo_g':x['porzione_g']})
-                out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
-        out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
-        out['diagnostica']['ricette_escluse_dati_non_verificabili']=cat.ricette_non_verificabili
-        token=registra(w,solver,out);out['sessione_sostituzioni']=token
+                token=registra(w,solver,out);out['sessione_sostituzioni']=token
                 suggestions.append({'piatto':newdish,'piano':out,'riequilibri':changes,'sessione_sostituzioni':token})
                 if newdish.get('componenti_colazione'):
                     ids=set(newdish['componenti_colazione']);m.add(sum(v.scelta for v in pool if v.ricetta.riga.get('_ab_componente')in ids)<=len(ids)-1)
