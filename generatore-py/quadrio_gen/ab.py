@@ -53,7 +53,7 @@ def prepara_catalogo(cat):
 
 class ModelloAB(Settimana):
  def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0):
-  self.step=step;self.componenti=[];self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
+  self.step=step;self.componenti=[];self.colazione_catalogo={};self.limite_colazioni=R.VARIETA_SETTIMANALE;self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
   self.ricette_componenti={};self.termini_ab={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
   super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica)
   self.aggiungi_ab()
@@ -66,7 +66,7 @@ class ModelloAB(Settimana):
    if pasto=='spuntino_2'and R.SPUNTINI_MAX==3:super().pasto(g,'spuntino_3')
    return
   if g==1:self.ammessi=list(self.ammessi)
-  m=self.m;vv=[];normal=m.new_bool_var(f'colazione_catalogo_{g}');vietati=self.vietati
+  m=self.m;vv=[];normal=m.new_bool_var(f'colazione_catalogo_{g}');self.colazione_catalogo[g]=normal;vietati=self.vietati
   for r in self.ammessi:
    if r.riga['meal_slot']!='colazione'or r.riga.get('_ab_componente'):continue
    if any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane'for i in r.ingredienti):continue
@@ -107,6 +107,8 @@ class ModelloAB(Settimana):
   return terms
 
  def aggiungi_ab(self):
+  from .varieta_colazioni import aggiungi as varieta_colazioni
+  varieta_colazioni(self)
   S=R.SCALA_NUTRIENTI;p=self.profilo;opts=set(p.get('attrezzi',[]));ar=target_micro(p);pri=target_micro(p,True);week={k:[]for k in MICRO};processati=[]
   for (g,pasto),vv in self.pasti.items():
    nonpane=[];minutes=[];processed=[];main=pasto in ('pranzo','cena')
@@ -175,7 +177,11 @@ class ModelloAB(Settimana):
     from .suggerimento import prepara
     hint=prepara(self,rapido=True)
     if hint:
-     for i,value in hint.items():self.m.add_hint(self.m.get_int_var_from_proto_index(i),value)
+     # Il vecchio suggerimento non conosce i nuovi ausiliari e le tre scelte
+     # della colazione. Suggerire0 per quelle variabili creava conflitti.
+     keep={var.index for v in self.voci if v.pasto!='colazione'for var in [v.scelta,v.fattore,*v.oli.values()]}
+     for i,value in hint.items():
+      if i in keep:self.m.add_hint(self.m.get_int_var_from_proto_index(i),value)
      solver.parameters.repair_hint=True;solver.parameters.hint_conflict_limit=10000
    except (KeyError,ValueError,IndexError):self.m.clear_hints()
    solver.parameters.max_time_in_seconds=max(.01,deadline-time.monotonic())

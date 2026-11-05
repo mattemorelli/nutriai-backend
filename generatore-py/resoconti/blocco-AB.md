@@ -32,3 +32,7 @@ ServizioPythonA-B separato dal percorso storico2F:vincoli giornalieri,attrezzi,t
 Prima prova di sviluppoP04,seme101:PASSA nel giudiceA-B,0violazioni,19705,9ms. Questa è una sola prova,non la certificazioneK4/K5.8testPython(core+A-B)passano;9testbancoA-Bpassano. Leesecuzioni definitive36+52×3e la varietà non sono ancora concluse.
 
 Banco rappresentativo2026-11-05-0105 su commit9ba174c:4profili×seme101. P04 eP08 PASSA,0violazioni;P20 eP07 FALLISCE perché UNKNOWN entro il budget,senza nucleo di impossibilità. Tempi:19633,6;17721,2;20190,1;20200,7ms rispettivamente. Nel riepilogo generale2PASSA risultano parziali perché mancano altri32profili e altri semi. Non èK4superato. Dati di classificazione necessari ora inclusi nel commit9204591. Le esecuzioni definitive devono riferirsi al nuovo commit completo.
+
+La prova allargata sul commit2ebaf9f è stata interrotta per correggere il suggerimento:checkpoint0117,13/108generazioni,5PASSA,8FALLISCE,0errori;nessun risultato conclusivo perK4. Le ricerche fallite eranoUNKNOWN. Il primo tentativo0115era stato interrotto per incompatibilità del nome esito,poi corretta mantenendo il formato v1.
+
+PARTE4 avviata:censimento riproducibile di65536combinazioni dieta/allergeni/attrezzi e tutti i minuti10–180(11206656casi equivalenti),2016famiglie.917504relazioni di monotonia verificate. Mancano fino a26principali entro10min e10freddi veloci nei filtri più stretti;questo non è ancora il numero minimo esatto di nuove ricette. piatti-mancanti.md documenta il perimetro e le verifiche mancanti.
