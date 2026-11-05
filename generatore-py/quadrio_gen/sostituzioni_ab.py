@@ -14,7 +14,7 @@ from .storico_ab import riepilogo
 
 
 def firma(plan):
-    rows=[(d['giorno'],m['id'],[(x['dish_id'],[(i['food_id'],i['grammi'])for i in x['ingredienti']])for x in m['piatti']])for d in plan['giorni']for m in d['pasti']]
+    rows=[(d['giorno'],m['id'],[(x['dish_id'],[(i['food_id'],str(F(str(i['grammi']))))for i in x['ingredienti']])for x in m['piatti']])for d in plan['giorni']for m in d['pasti']]
     return hashlib.sha256(json.dumps(rows,separators=(',',':'),sort_keys=True).encode()).hexdigest()
 
 
@@ -27,6 +27,7 @@ class Sessione:
         start=time.monotonic();deadline=start+budget
         if isinstance(budget,bool)or not isinstance(budget,(int,float))or not 0<budget<=1.85:raise ValueError('Budget sostituzione fuori limite')
         if firma(plan)!=self.firma:raise ValueError('Piano diverso dalla sessione preparata')
+        plan=self.base # Quantità confermate e metadati della sessione,non quelli ricevuti.
         if not isinstance(cell,dict)or set(cell)!={'giorno','pasto','posizione'}:raise ValueError('Casella non valida')
         day,meal,pos=cell['giorno'],cell['pasto'],cell['posizione']
         if isinstance(day,bool)or not isinstance(day,int)or day not in range(1,8)or isinstance(pos,bool)or not isinstance(pos,int)or pos<0:raise ValueError('Casella non valida')

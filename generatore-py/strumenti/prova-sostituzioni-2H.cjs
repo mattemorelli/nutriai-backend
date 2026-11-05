@@ -25,7 +25,7 @@ async function main(){
   const cells=[{giorno:1,pasto:'pranzo',posizione:0},{giorno:1,pasto:'colazione',posizione:0},{giorno:2,pasto:'colazione',posizione:0},{giorno:3,pasto:'spuntino_1',posizione:0}];
   for(const [index,cell]of cells.entries()){
    const result=await send({operazione:'sostituisci',sessione_sostituzioni:base.sessione_sostituzioni,piano:base,casella:cell});
-   const answer=result.risposta;if(answer.esito!=='alternative'||answer.proposte.length!==3)throw Error('Non sono confermate tre alternative: '+JSON.stringify(cell));
+   const answer=result.risposta;if(answer.esito!=='alternative'||answer.proposte.length!==3)throw Error('Non sono confermate tre alternative: '+JSON.stringify({cell,esito:answer.esito,n:answer.proposte?.length,messaggio:answer.messaggio,stati:answer.stati_ricerca}));
    if(result.tempo_parete_ms>2000||answer.tempo_ms>2000)throw Error('Sostituzione oltre2s');
    const assessments=[];
    for(const p of answer.proposte){

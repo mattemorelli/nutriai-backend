@@ -41,3 +41,10 @@ def test_cache_limitata_token_opachi_e_scadenza_esplicita():
 def test_budget_non_puo_superare_la_riserva_per_due_secondi():
     w,s,p=fixture()
     with pytest.raises(ValueError,match='Budget'):Sessione(w,s,p).sostituisci(p,{'giorno':1,'pasto':'pranzo','posizione':0},budget=3)
+
+
+def test_firma_resiste_al_passaggio_JSON_che_converte_100_float_in_100_intero():
+    w,s,p=fixture();other=copy.deepcopy(p)
+    other['giorni'][0]['pasti'][0]['piatti'][0]['ingredienti'][0]['grammi']=100.0
+    assert firma(p)==firma(other)
+    assert Sessione(w,s,p).sostituisci(other,{'giorno':1,'pasto':'pranzo','posizione':0})['esito']=='casella_bloccata'
