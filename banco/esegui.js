@@ -46,7 +46,7 @@ function markdown(r){
   }
   out.push('','## Misure senza bocciatura','');
   for(const g of r.generazioni){const a=g.valutazione.registrati;
-    out.push(`- ${g.profilo}/${g.seme}: ingredienti non classificati ${a.ingredienti_non_classificati?.length??'N/V'}, non graditi ${a.non_graditi?.length??'N/V'}, generici ${a.generici?.length??'N/V'}, giorni sotto fibra ${a.fibra?.filter(x=>x.valore<x.minimo).length??'N/V'}. Attrezzi dichiarati, controllo disattivato.`);
+    out.push(`- ${g.profilo}/${g.seme}: ingredienti non classificati ${a.ingredienti_non_classificati?.length??'N/V'}, non graditi ${a.non_graditi?.length??'N/V'}, generici ${a.generici?.length??'N/V'}, giorni sotto fibra ${a.fibra?.filter(x=>x.valore<x.minimo).length??'N/V'}. ${r.soglie.versione>=4?'Attrezzi verificati dalla fotografia.':'Attrezzi dichiarati, controllo disattivato.'}`);
   }
   out.push('','Il JSON conserva tutti i grammi senza arrotondamento, nutrienti, valori/limiti, ingredienti non classificati, generici, concessioni e log. Le cifre delle tabelle sono solo arrotondate per lettura.','','## Convenzioni e limiti','',...r.note.map(n=>'- '+n),'');
   return out.join('\n');
@@ -58,6 +58,8 @@ async function main(args=process.argv.slice(2)){
   const d=dataIt();let dir=path.join(__dirname,'risultati',`${d.giorno}-${d.ora}`),i=1;while(fs.existsSync(dir))dir=path.join(__dirname,'risultati',`${d.giorno}-${d.ora}-${++i}`);
   fs.mkdirSync(dir,{recursive:true});
   const r={versione:1,data:new Date().toISOString(),adattatore:o.adattatore,codice_commit:execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),catalogo:{file:path.relative(ROOT,o.catalogo),sha256:sha(fs.readFileSync(o.catalogo)),conteggi:Object.fromEntries(Object.entries(foto.tabelle).map(([n,t])=>[n,t.conteggio]))},soglie,soglie_sha256:sha(fs.readFileSync(path.join(__dirname,'soglie.json'))),semi:o.semi,profili:[],generazioni:[],note:[...Object.values(soglie.interpretazioni).filter(x=>typeof x==='string'),'A-B: sesso/età servono ai riferimenti dei micronutrienti;target proteico da fabbisogno.js;calendario e attrezzi verificati dalla fotografia.','A-B: attrezzi attivi;nessun attrezzo opzionale significa fornelli/pentole impliciti.','Modello null indica struttura non riconosciuta e boccia il criterio modelli. I modelli sono ricostruiti, non dedotti dal solo elenco delle trasformazioni.','I profili fuori dalla selezione restano non eseguiti e non sono contati come passati o falliti.']};
+  const checkpoint=(completo=false)=>{const f=path.join(dir,'checkpoint.json'),tmp=f+'.tmp';fs.writeFileSync(tmp,JSON.stringify({...r,checkpoint:{completo,aggiornato:new Date().toISOString(),previste:o.profili.length*o.semi.length}},null,2)+'\n');fs.renameSync(tmp,f);};
+  checkpoint();
   for(const id of o.profili){
     const p=profili.find(x=>x.id===id);console.log(`Profilo ${id}: avvio (${o.semi.length} semi)`);
     for(const seme of o.semi){
@@ -65,12 +67,13 @@ async function main(args=process.argv.slice(2)){
       const g={profilo:id,seme};
       try{g.piano=await adattatore.genera({profilo:p,seme,fotografia:o.catalogo});g.valutazione=await valuta(g.piano,p,foto);}
       catch(e){g.errore=e.stack||e.message;g.valutazione={esito:'FALLISCE',criteri:Object.fromEntries(RIGIDI.map(k=>[k,'NON VALUTABILE'])),violazioni:[],registrati:{errore:g.errore}};}
-      r.generazioni.push(g);console.log(`  ${id}/${seme}: ${g.valutazione.esito}, ${g.valutazione.violazioni.length} violazioni${g.errore?'; ERRORE: '+g.errore.split('\n')[0]:''}`);
+      r.generazioni.push(g);checkpoint();console.log(`  ${id}/${seme}: ${g.valutazione.esito}, ${g.valutazione.violazioni.length} violazioni${g.errore?'; ERRORE: '+g.errore.split('\n')[0]:''}`);
     }
-    const esito=esitoProfilo(r.generazioni.filter(g=>g.profilo===id),o.semi);r.profili.push({...p,esito});console.log(`Profilo ${id}: ${esito}`);
+    const esito=esitoProfilo(r.generazioni.filter(g=>g.profilo===id),o.semi);r.profili.push({...p,esito});checkpoint();console.log(`Profilo ${id}: ${esito}`);
   }
   r.riepilogo={eseguiti:r.profili.length,non_eseguiti:profili.length-r.profili.length,passano:r.profili.filter(p=>p.esito==='PASSA').length,impossibili_dichiarati:r.profili.filter(p=>p.esito==='IMPOSSIBILE DICHIARATO').length,falliscono:r.profili.filter(p=>p.esito==='FALLISCE').length,parziali:r.profili.filter(p=>p.esito==='PARZIALE').length};
   scriviJson(path.join(dir,'risultati.json'),r);fs.writeFileSync(path.join(dir,'riassunto.md'),markdown(r),{flag:'wx'});
+  checkpoint(true);
   console.log('Risultati: '+dir);console.log(r.riepilogo);
   if(r.riepilogo.falliscono)process.exitCode=1;
   return {dir,risultati:r};
