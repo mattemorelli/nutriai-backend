@@ -17,3 +17,15 @@ test('un lotto non valido non produce una fotografia accettata',async()=>{
 test('backup verificato prima di sostituire un file e scrittura atomica',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nutriai-2H-test-'));try{const dest=path.join(dir,'2H.json');fs.writeFileSync(dest,'vecchia');const b=backup(dest,path.join(dir,'backup'));atomico(dest,Buffer.from('nuova'));assert.equal(fs.readFileSync(b,'utf8'),'vecchia');assert.equal(fs.readFileSync(dest,'utf8'),'nuova');assert.equal(fs.readdirSync(dir).filter(x=>x.includes('.tmp')).length,0);}finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+test('verifica Python indipendente accetta la copia e boccia grammi alterati',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nutriai-2H-indipendente-'));
+ try{
+  const d=fixture(foto,ROOT),batch=Buffer.from(JSON.stringify([d],null,2)+'\n'),name='generatore-py/catalogo-nuovo/lotto-01.json',hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+  const r=await assembla({base:foto,baseBytes:raw,lotti:[{nome:name,contenuto:[d],sha256:hash(batch),correzioni:false}],classes:cl,root:ROOT});
+  const dest=path.join(dir,'2H.json'),classFile=path.join(dir,'classificazione.json'),base=path.join(dir,'2G.json'),out=path.join(dir,'esito.json');fs.writeFileSync(base,raw);fs.writeFileSync(path.join(dir,'lotto-01.json'),batch);
+  function save(){const b=Buffer.from(JSON.stringify(r.fotografia,null,2)+'\n');fs.writeFileSync(dest,b);fs.writeFileSync(classFile,JSON.stringify({fotografia_sha256:hash(b),alimenti:cl}));}
+  function verify(){return require('node:child_process').spawnSync(path.join(ROOT,'generatore-py/.venv/bin/python'),['-B',path.join(ROOT,'generatore-py/strumenti/verifica-2H-offline.py'),'--base',base,'--fotografia',dest,'--lotti-dir',dir,'--classificazione',classFile,'--output',out],{encoding:'utf8',env:{PATH:process.env.PATH,TZ:'Europe/Rome'}});}
+  save();let v=verify();assert.equal(v.status,0,v.stdout+v.stderr);assert.equal(JSON.parse(fs.readFileSync(out)).ok,true);
+  r.fotografia.tabelle.dish_ingredients.righe.find(i=>i.dish_id===d.id).grams+=1;save();v=verify();assert.equal(v.status,1,v.stdout+v.stderr);assert.ok(JSON.parse(fs.readFileSync(out)).errori.includes('Ingredienti diversi dagli overlay dichiarati'));
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});

@@ -24,3 +24,7 @@ Ripresa operativa attuale:ridurre i timeout senza cambiare i criteri;completare 
 Regressione1328:60esecuzioni,13/20profili passano tutti i semi,7falliscono,0errori. Tutti gli8profili ordinari selezionati passano. E29 è ricontrollato separatamente senza rigenerare:tre prove minime accettate in7,47–7,58s;il precedente archivio mantiene i timeout. Restano E01,E05,E06,E23,E51,E52 da risolvere.
 
 Varietà corretta nei tre casi residui:nel banco1600 tutti e9i piani passano,diversità minima P21=64,3%,E10=50%,E24=50%. Da rifare il banco completo sul codice aggiornato.23test mirati Python passano. La ripetizione isolata dei due test storici falliti per tempo è passata;non equivale a una nuova esecuzione completa della suite storica.
+
+Banco1604 completo sul codice1a7bdb2:33/36profili passano,3falliscono(P05/101,P15/202,P35/202,UNKNOWN),0errori. P95=18,44s,massimo19,79s. Nei33profili riusciti la varietà tra i tre semi è≥50%. ProvaP04 tra settimane:14principali nuovi su14,0ripetuti,tutti i criteri passano. Calibrazione:richiesta2250con vecchio profilo2400,media ottenuta2220,02kcal,criteri passati. Esiti completi conservati.
+
+Preparazione lotti:validatore,backup e costruttore2Hofflinesu file più verifica indipendentePython;12test passano. Nessun piatto effettivo ancora aggiunto,nessuna2Hcreata. La preparazione non concludeFASE2.
