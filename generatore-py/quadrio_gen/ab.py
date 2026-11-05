@@ -227,6 +227,9 @@ class ModelloAB(Settimana):
       from .punto_verificato_ab import verifica as verifica_punto
       checked,trace=verifica_punto(self,{i:value for i,value in hint.items()if i in keep},deadline)
       self.proiezione_ab['verifica_punto']=trace
+     if checked is None:
+      from .ripara_punto_ab import cerca as ripara_punto
+      checked,self.riparazione_ab=ripara_punto(self,{i:value for i,value in hint.items()if i in keep},deadline)
    except (KeyError,ValueError,IndexError):self.m.clear_hints()
    solver.parameters.max_time_in_seconds=max(.01,deadline-time.monotonic())
    solver.parameters.stop_after_first_solution=True
