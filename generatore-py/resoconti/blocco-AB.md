@@ -36,3 +36,9 @@ Banco rappresentativo2026-11-05-0105 su commit9ba174c:4profili×seme101. P04 eP0
 La prova allargata sul commit2ebaf9f è stata interrotta per correggere il suggerimento:checkpoint0117,13/108generazioni,5PASSA,8FALLISCE,0errori;nessun risultato conclusivo perK4. Le ricerche fallite eranoUNKNOWN. Il primo tentativo0115era stato interrotto per incompatibilità del nome esito,poi corretta mantenendo il formato v1.
 
 PARTE4 avviata:censimento riproducibile di65536combinazioni dieta/allergeni/attrezzi e tutti i minuti10–180(11206656casi equivalenti),2016famiglie.917504relazioni di monotonia verificate. Mancano fino a26principali entro10min e10freddi veloci nei filtri più stretti;questo non è ancora il numero minimo esatto di nuove ricette. piatti-mancanti.md documenta il perimetro e le verifiche mancanti.
+
+## Banco completo 2G, commit0cc1ac1
+
+Eseguite tutte le264generazioni:36profili e52estremi,semi101/202/303. Nessun errore di esecuzione. Nei36profili:29passano tutti i semi,7falliscono(99singole generazioniPASSA,9FALLISCE). Negli estremi:43passano,9falliscono(137PASSA,19FALLISCE). Tutti i28fallimenti sono ricerche non concluse o prove minime non concluse:nessuna impossibilità promossa senza prova. Risultati completi in banco/risultati/2026-11-05-0140 e2026-11-05-0203.
+
+P95:20187,4ms nei36profili e20179,7ms negli estremi;il limite20s non è ancora superato. Varietà sotto50%in almeno una coppia di semi:P21,E10,E15,E24. Le misure dettagliate sono in resoconti/misure-banco-2G.json. K4eK5restanoFALSO.

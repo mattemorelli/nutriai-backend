@@ -1,14 +1,20 @@
-# Notte — avanzamento
+# Notte — avanzamento del5novembre2026
 
-5novembre2026. Database mai scritto;server.js,genera.js eapp invariati.
+Il lavoro prosegue. Database mai contattato né scritto in questa modalità;server.js,genera.js eapp invariati. Caffeinate attivo per il lavoro in corso.
 
-- PARTE0 già completata,non rifatta.
-- PARTE1 offline completata e committata84c7756:2G locale,99,97%grammi calcio/ferro/zinco,99,53%folati;folati solo misurati per2alimenti obbligatori senza valore.57componenti colazione,attrezzi/freddo stimati.0piatti nuovi,0correzioni ricette.
-- PARTE2 implementata:nuovo giudice e52profili estremi.9testA-B verdi.108piani storici rivalutati senza rigenerazioni:tuttiFALLISCE alle nuove regole;0errori.25test storici non ancora migrati.
-- PARTI3–4 e continuazioneFASI2–5 non ancora eseguite. Non esistono risultati verdi del nuovo generatore né un minimo esatto di piatti nuovi.
+- PARTE0già completata,non rifatta.
+- PARTE1offline completata:2G,backup e verifica indipendente;calcio/ferro/zinco coperti sul99,98%dei grammi;folati sul99,53%ma solo misurati per due alimenti obbligatori ancora senza dato.
+- PARTE2completata:giudice a livelli,52estremi,criteri congelati.
+- PARTE3implementata e banco completo264esecuzioni registrato:29/36profili e43/52estremi passano tutti i semi;0errori;28singole ricerche ancora inconcluse. K4FALSO.
+- Varietà:P21,E10,E15,E24sotto50%in almeno una coppia di semi. P95circa20,19s,da correggere. K5FALSO.
+- PARTE4avviata:65536combinazioni dei filtri finiti e11206656casi con tutti i minuti10–180;2016famiglie e917504relazioni di monotonia verificate. Il minimo esatto dei nuovi piatti e la verifica con catalogo fittizio non sono ancora completati. K6FALSO.
+- FASE2preparata soltanto nell'adattatore Cook offline:2test passano usando il validatore originale e0connessioni. Piatti nuovi0,scartati0,correzioni ricette0;2Hnon ancora costruita.
+- FASE3su2Hnon eseguita.
+- FASE4:documentato il passaggio del fabbisogno aggiornato;blocchi,sostituzioni,storico,riuso e prova di calibrazione ancora da completare.
+- FASE5:1000profili casuali riproducibili preparati,seme20261105,data fissa;2test di rappresentabilità e riproducibilità passano. Banco1000e coppie esaustive ancora da eseguire.
 
-Decisioni:vedi decisioni-notte.md,con registrazione di copertura,stime,offline,proteine≥65anni,porzioni/quote interne e attrezzi impliciti.
+Prove mirate:12testPython,9testgiudiceA-B,2testCookoffline,2testprofili casuali passano. I25test storici non ancora migrati restano segnalati;non sono stati nascosti.
 
-Ripresa esatta:implementare il servizio PythonA-B sulla2G,il verificatore verifica-prove-AB.py richiamato dal giudice,allentamenti con prove,modelli colazione/freddo,nuovi vincoli e metadati. Non modificare il banco congelato per far passare il generatore. Poi eseguire banco sui36+52profili e tre semi,misurare mancanti,procedere con2H/lotti e funzioni app soloPython.
+Decisioni registrate integralmente in decisioni-notte.md;nel resoconto di chiusura saranno riportate anche qui.
 
-Caffeinate attivo per il lavoro in corso;PID conservato in work/caffeinate-notte.json della chat. Chiuderlo alla fine.
+Ripresa operativa attuale:ridurre i timeout senza cambiare i criteri;completare le prove minime per i casi strutturali(E29)e per gli estremi;poi correggere varietà,finirePARTE4e procedere con i lotti offline2H. Le richieste di sviluppo e i dati intermedi restano nello spazio work/della chat.
