@@ -1,14 +1,14 @@
 # Piatti mancanti — misura preliminare riproducibile
 
-Fotografia2G `7ba148722646a918a3bd7423fbab417394f02eda1aa2ab8fd72fa3bd7ee34e69`. Censite esattamente 65,536 combinazioni dieta × sottoinsieme dei6allergeni × sottoinsieme degli8attrezzi. Ogni minuto intero API10–180 è contato per intervalli equivalenti: 11,206,656 casi con il tempo. Le coppie e le terne di questi quattro domini sono quindi incluse nel prodotto completo.
+Fotografia2G `a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e`. Censite esattamente 65,536 combinazioni dieta × sottoinsieme dei6allergeni × sottoinsieme degli8attrezzi. Ogni minuto intero API10–180 è contato per intervalli equivalenti: 11,206,656 casi con il tempo. Le coppie e le terne di questi quattro domini sono quindi incluse nel prodotto completo.
 
-Risultati compressi in copertura-filtri-AB.json.gz: 2016 famiglie con gli stessi candidati. Ogni caso rimanda alla propria famiglia;ogni famiglia conserva tutti i dish_id,i componenti e i conteggi per intervallo. Ricette censite dopo filtri comuni non allentabili: 450.
+Risultati compressi in copertura-filtri-AB.json.gz: 2016 famiglie con gli stessi candidati. Ogni caso rimanda alla propria famiglia;ogni famiglia conserva tutti i dish_id,i componenti e i conteggi per intervallo. Ricette censite dopo filtri comuni non allentabili: 448.
 
 Le allergie restano assolute. Non si contano piatti sotto6,occasionali,con attrezzi sconosciuti,con zuccheri liberi ignoti o già incompatibili col fattore minimo delle porzioni. Nei conteggi feriali entrano solo tecniche semplici. I minuti sono prep_min interi dichiarati;non sommano ancora un intero pasto.
 
 | Obiettivo | Numero richiesto | Disponibili nel caso più stretto | Mancanti | Dieta | Allergie | Attrezzi | Cena min |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
-| principali | 28 | 24 | 4 | vegetariano | glutine, uova, soia | nessun opzionale | [10, 10] |
+| principali | 28 | 22 | 6 | vegetariano | glutine, uova, soia | nessun opzionale | [10, 10] |
 | principali_cena | 28 | 2 | 26 | vegetariano | nessuna | nessun opzionale | [10, 10] |
 | freddo_veloce | 10 | 0 | 10 | vegetariano | nessuna | nessun opzionale | [10, 10] |
 | trasportabili | 10 | almeno10 | 0 | tutti | tutte | tutti | tutti |

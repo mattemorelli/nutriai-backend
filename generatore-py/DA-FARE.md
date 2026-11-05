@@ -63,3 +63,7 @@ Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86
 - Varietà sotto50%nel primo banco completo:P21,E10,E15,E24. Verificare dopo il nuovo suggerimento;non cambiare soglie o profili.
 
 - SuitePython completa dopo le correzioni:53PASSA/2FALLISCE(solo durata nei test storici2FdiP34eP07,44,4/49,0s contro30). Sono in ripetizione senza altre generazioni concorrenti;non alzare la soglia per farli passare. I22testA-B/nuove regole passano.
+
+- Revisione prudente sale:2G-revisione-sale a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e. Sei conversioni sodio→sale corrette,fonte pepe corretta,tre succhi tolti dai componenti di frutta. Lupini in salamoia sospesi:saleNULLfinché non c’è una scheda ufficiale coerente. Nessuna scritturaDB.
+- L’audit sale copre45alimenti con codiceUSDAesplicito;restano altri alimenti con fonti generiche/etichette da controllare. Non presumere che l’intero archivio macro sia stato verificato.
+- Prototipo per nuclei numerici5000:proiezione necessaria step0INFEASIBLE,step7non dimostrato impossibile;E23step7FEASIBLE. Il nucleo sufficiente di7gruppi non è dimostrato minimo(due controproveUNKNOWN). Non autorizza concessioni. Esperimenti nello spaziowork della chat,non nel servizio.

@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "errori": [],
+  "verifica_indipendente": true,
+  "fonte_sodio": "USDA SR Legacy2018-04,archivio completo originale",
+  "fotografia_sha256": "a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e",
+  "originale_2G_identica": true,
+  "database_contattato": false,
+  "modifiche_verificate": 11,
+  "r1_immutata": true
+}

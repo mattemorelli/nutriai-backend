@@ -1,0 +1,70 @@
+{
+  "fonte": "USDA SR Legacy2018-04",
+  "archivio_sha256": "d3551cf8fdd116fd7c529b78205b456a7b34a163a6534e6bcf22f5d79ce22fd5",
+  "schede": {
+    "170848": {
+      "description": "Cheese, parmesan, hard",
+      "sodio": {
+        "amount": 1180.0,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    },
+    "173468": {
+      "description": "Salt, table",
+      "sodio": {
+        "amount": 38800.0,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    },
+    "173801": {
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water",
+      "sodio": {
+        "amount": 212,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    },
+    "175243": {
+      "description": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+      "sodio": {
+        "amount": 208,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    },
+    "169704": {
+      "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "sodio": {
+        "amount": 4.0,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    },
+    "167749": {
+      "description": "Lemon peel, raw",
+      "sodio": {
+        "amount": 6.0,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    },
+    "172424": {
+      "description": "Lupins, mature seeds, cooked, boiled, without salt",
+      "sodio": {
+        "amount": 4.0,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    },
+    "170931": {
+      "description": "Spices, pepper, black",
+      "sodio": {
+        "amount": 20.0,
+        "name": "Sodium, Na",
+        "unit": "mg"
+      }
+    }
+  }
+}

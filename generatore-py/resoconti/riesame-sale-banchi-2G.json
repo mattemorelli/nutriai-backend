@@ -1,0 +1,1379 @@
+[
+  {
+    "banco": "2026-11-05-1604",
+    "giorni_sale_noto_almeno5g": [
+      {
+        "profilo": "P05",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.6228194
+      },
+      {
+        "profilo": "P06",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.636140500000001
+      },
+      {
+        "profilo": "P06",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.63654249
+      },
+      {
+        "profilo": "P06",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.28736475
+      },
+      {
+        "profilo": "P07",
+        "seme": 101,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.2441042499999995
+      },
+      {
+        "profilo": "P07",
+        "seme": 101,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.621403530000002
+      },
+      {
+        "profilo": "P07",
+        "seme": 202,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.622799600000002
+      },
+      {
+        "profilo": "P07",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.001466500000002
+      },
+      {
+        "profilo": "P08",
+        "seme": 101,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.757057580000002
+      },
+      {
+        "profilo": "P09",
+        "seme": 101,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.63697095
+      },
+      {
+        "profilo": "P09",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 6.274186050000002
+      },
+      {
+        "profilo": "P09",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 6.27476575
+      },
+      {
+        "profilo": "P10",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.0459777500000005
+      },
+      {
+        "profilo": "P10",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.211158
+      },
+      {
+        "profilo": "P11",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.213587490000002
+      },
+      {
+        "profilo": "P11",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.581144000000002
+      },
+      {
+        "profilo": "P11",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.20601809
+      },
+      {
+        "profilo": "P13",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.622808000000002
+      },
+      {
+        "profilo": "P13",
+        "seme": 202,
+        "giorno": 7,
+        "sale_minimo_noto_g": 5.637549600000001
+      },
+      {
+        "profilo": "P13",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.2825973500000005
+      },
+      {
+        "profilo": "P18",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.0001665200000005
+      },
+      {
+        "profilo": "P20",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.47602675
+      },
+      {
+        "profilo": "P20",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.432299499999999
+      },
+      {
+        "profilo": "P20",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.637478359999999
+      },
+      {
+        "profilo": "P20",
+        "seme": 202,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.00086735
+      },
+      {
+        "profilo": "P21",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.638567280000001
+      },
+      {
+        "profilo": "P21",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.63656695
+      },
+      {
+        "profilo": "P21",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.9337195
+      },
+      {
+        "profilo": "P25",
+        "seme": 101,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.329758999999999
+      },
+      {
+        "profilo": "P25",
+        "seme": 202,
+        "giorno": 7,
+        "sale_minimo_noto_g": 5.3095441
+      },
+      {
+        "profilo": "P25",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.537446990000001
+      },
+      {
+        "profilo": "P33",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.000151120000001
+      },
+      {
+        "profilo": "P33",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.2178155
+      },
+      {
+        "profilo": "P33",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.610180750000001
+      },
+      {
+        "profilo": "P34",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.62279759
+      },
+      {
+        "profilo": "P34",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.63805769
+      },
+      {
+        "profilo": "P34",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.269644049999999
+      },
+      {
+        "profilo": "P34",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.636682840000001
+      },
+      {
+        "profilo": "P34",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.527072669999999
+      },
+      {
+        "profilo": "P35",
+        "seme": 101,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.636739740000003
+      }
+    ],
+    "giorni_sale_non_verificabile": [
+      {
+        "profilo": "P01",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 2.747851629999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P03",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 0.65126076,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P03",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.16266098,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P03",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.20055878,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P04",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 1.0268805200000002,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P04",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.7248336000000006,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P04",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.112661750000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P05",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.7548359300000005,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P06",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 4.902310049999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P07",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 3.7815747499999994,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P08",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 1.91652084,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P09",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.367651850000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P10",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 2.6063250000000004,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P11",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 1.61439185,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P12",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 1.47311548,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P12",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 2.199486,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P13",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 2.5910519499999998,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P14",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 1.2400189000000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P14",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.05181585,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P15",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 2.1441500000000007,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P16",
+        "seme": 101,
+        "giorno": 7,
+        "sale_minimo_noto_g": 2.648004189999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P16",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.8317960500000003,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P17",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 1.44692773,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P17",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.0673400000000002,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P19",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 2.3435602,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P21",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 3.2597609800000007,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P22",
+        "seme": 202,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.6657734200000003,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P22",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 0.8953982900000002,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P24",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 3.79239868,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P26",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 1.17396148,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P26",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 3.5454200900000004,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P27",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 2.72673099,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P28",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 1.4748806,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P30",
+        "seme": 202,
+        "giorno": 7,
+        "sale_minimo_noto_g": 0.92498222,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P30",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 1.5476665099999998,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P33",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.610180750000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P34",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 3.8333351300000005,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P34",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 3.173264250000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P35",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 4.744555750000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      }
+    ],
+    "riesame_solo_sale": true,
+    "nuova_generazione": false
+  },
+  {
+    "banco": "2026-11-05-1649",
+    "giorni_sale_noto_almeno5g": [
+      {
+        "profilo": "P05",
+        "seme": 101,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.636780230000001
+      },
+      {
+        "profilo": "P06",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.3219126
+      },
+      {
+        "profilo": "P06",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.622476750000001
+      },
+      {
+        "profilo": "P06",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.627913290000001
+      },
+      {
+        "profilo": "P06",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 5.616635250000001
+      },
+      {
+        "profilo": "P07",
+        "seme": 101,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.622766449999999
+      },
+      {
+        "profilo": "P07",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.00026131
+      },
+      {
+        "profilo": "P07",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.62276922
+      },
+      {
+        "profilo": "P07",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 5.638802100000002
+      },
+      {
+        "profilo": "P08",
+        "seme": 101,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.757057580000002
+      },
+      {
+        "profilo": "P09",
+        "seme": 101,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.63642525
+      },
+      {
+        "profilo": "P09",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.261193200000001
+      },
+      {
+        "profilo": "P09",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 6.09375675
+      },
+      {
+        "profilo": "P10",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.0459777500000005
+      },
+      {
+        "profilo": "P10",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.211158
+      },
+      {
+        "profilo": "P11",
+        "seme": 101,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.449906649999998
+      },
+      {
+        "profilo": "P11",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.62252334
+      },
+      {
+        "profilo": "P11",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.03288842
+      },
+      {
+        "profilo": "P11",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.003332500000001
+      },
+      {
+        "profilo": "P13",
+        "seme": 101,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.34034583
+      },
+      {
+        "profilo": "P13",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.00108156
+      },
+      {
+        "profilo": "P13",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.00089191
+      },
+      {
+        "profilo": "P13",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.622842250000001
+      },
+      {
+        "profilo": "P15",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.20375255
+      },
+      {
+        "profilo": "P18",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.0001665200000005
+      },
+      {
+        "profilo": "P20",
+        "seme": 101,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.3894156749999995
+      },
+      {
+        "profilo": "P20",
+        "seme": 101,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.4847816
+      },
+      {
+        "profilo": "P20",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.555979129999999
+      },
+      {
+        "profilo": "P20",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.000220060000001
+      },
+      {
+        "profilo": "P20",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.621503799999998
+      },
+      {
+        "profilo": "P21",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.638567280000001
+      },
+      {
+        "profilo": "P21",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.63656695
+      },
+      {
+        "profilo": "P21",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.9337195
+      },
+      {
+        "profilo": "P25",
+        "seme": 202,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.637918299999998
+      },
+      {
+        "profilo": "P25",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.277252300000001
+      },
+      {
+        "profilo": "P33",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.27365665
+      },
+      {
+        "profilo": "P33",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.638088340000001
+      },
+      {
+        "profilo": "P33",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.621915600000001
+      },
+      {
+        "profilo": "P34",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.286624500000001
+      },
+      {
+        "profilo": "P34",
+        "seme": 101,
+        "giorno": 6,
+        "sale_minimo_noto_g": 6.251708900000001
+      },
+      {
+        "profilo": "P34",
+        "seme": 202,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.61394725
+      },
+      {
+        "profilo": "P34",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 5.547893940000002
+      },
+      {
+        "profilo": "P34",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.372362250000001
+      },
+      {
+        "profilo": "P35",
+        "seme": 202,
+        "giorno": 1,
+        "sale_minimo_noto_g": 5.00098396
+      },
+      {
+        "profilo": "P35",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 5.034754450000001
+      },
+      {
+        "profilo": "P35",
+        "seme": 202,
+        "giorno": 7,
+        "sale_minimo_noto_g": 5.00125
+      },
+      {
+        "profilo": "P35",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 6.260347150000002
+      }
+    ],
+    "giorni_sale_non_verificabile": [
+      {
+        "profilo": "P01",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 2.747851629999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P03",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 0.65126076,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P03",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.16266098,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P03",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.20055878,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P04",
+        "seme": 101,
+        "giorno": 4,
+        "sale_minimo_noto_g": 1.0268805200000002,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P04",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.7248336000000006,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P04",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.112661750000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P05",
+        "seme": 202,
+        "giorno": 5,
+        "sale_minimo_noto_g": 4.990840830000002,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P05",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 1.88222583,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P06",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 3.19606569,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P06",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 4.695911080000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P06",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 4.990836979999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P07",
+        "seme": 101,
+        "giorno": 7,
+        "sale_minimo_noto_g": 3.5632775000000003,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P08",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 1.91652084,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P09",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 2.9573123999999993,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P10",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 2.6063250000000004,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P11",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 2.5975062500000003,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P11",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 5.03288842,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P12",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 1.47311548,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P12",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 2.199486,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P13",
+        "seme": 101,
+        "giorno": 5,
+        "sale_minimo_noto_g": 5.34034583,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P13",
+        "seme": 202,
+        "giorno": 7,
+        "sale_minimo_noto_g": 3.28333415,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P13",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 3.5658278799999996,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P14",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 1.2400189000000001,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P14",
+        "seme": 303,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.05181585,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P15",
+        "seme": 101,
+        "giorno": 2,
+        "sale_minimo_noto_g": 2.6094707300000004,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P15",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.4125552499999998,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P15",
+        "seme": 303,
+        "giorno": 4,
+        "sale_minimo_noto_g": 0.9776853799999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P16",
+        "seme": 101,
+        "giorno": 7,
+        "sale_minimo_noto_g": 2.648004189999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P16",
+        "seme": 303,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.8317960500000003,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P17",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 1.44692773,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P17",
+        "seme": 202,
+        "giorno": 6,
+        "sale_minimo_noto_g": 1.0673400000000002,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P19",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 2.3435602,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P20",
+        "seme": 101,
+        "giorno": 5,
+        "sale_minimo_noto_g": 3.11936283,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P20",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 5.555979129999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P20",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 2.8515254599999995,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P21",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 3.2597609800000007,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P22",
+        "seme": 202,
+        "giorno": 5,
+        "sale_minimo_noto_g": 2.6657734200000003,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P22",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 0.8953982900000002,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P24",
+        "seme": 303,
+        "giorno": 2,
+        "sale_minimo_noto_g": 3.79239868,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P25",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 4.242768279999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P26",
+        "seme": 303,
+        "giorno": 1,
+        "sale_minimo_noto_g": 1.17396148,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P26",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 3.5454200900000004,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P27",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 2.72673099,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P28",
+        "seme": 202,
+        "giorno": 2,
+        "sale_minimo_noto_g": 1.4748806,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P30",
+        "seme": 202,
+        "giorno": 7,
+        "sale_minimo_noto_g": 0.92498222,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P30",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 1.5476665099999998,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P33",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 2.748275,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P33",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 2.9382500000000005,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P34",
+        "seme": 202,
+        "giorno": 4,
+        "sale_minimo_noto_g": 3.74577922,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P34",
+        "seme": 303,
+        "giorno": 3,
+        "sale_minimo_noto_g": 4.622821699999999,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P35",
+        "seme": 101,
+        "giorno": 1,
+        "sale_minimo_noto_g": 3.2027598299999998,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P35",
+        "seme": 202,
+        "giorno": 3,
+        "sale_minimo_noto_g": 4.38270658,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      },
+      {
+        "profilo": "P35",
+        "seme": 303,
+        "giorno": 7,
+        "sale_minimo_noto_g": 3.1366605499999993,
+        "alimenti_non_verificabili": [
+          "lupini_pronti_it"
+        ]
+      }
+    ],
+    "riesame_solo_sale": true,
+    "nuova_generazione": false
+  }
+]

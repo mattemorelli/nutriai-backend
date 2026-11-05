@@ -28,3 +28,9 @@ Varietà corretta nei tre casi residui:nel banco1600 tutti e9i piani passano,div
 Banco1604 completo sul codice1a7bdb2:33/36profili passano,3falliscono(P05/101,P15/202,P35/202,UNKNOWN),0errori. P95=18,44s,massimo19,79s. Nei33profili riusciti la varietà tra i tre semi è≥50%. ProvaP04 tra settimane:14principali nuovi su14,0ripetuti,tutti i criteri passano. Calibrazione:richiesta2250con vecchio profilo2400,media ottenuta2220,02kcal,criteri passati. Esiti completi conservati.
 
 Preparazione lotti:validatore,backup e costruttore2Hofflinesu file più verifica indipendentePython;12test passano. Nessun piatto effettivo ancora aggiunto,nessuna2Hcreata. La preparazione non concludeFASE2.
+
+## Revisione dei dati del sale
+
+Il banco1649ha concluso36/36profili ordinari con tutti i semi e0errori,sulla vecchia2G. Non lo considero una certificazione sanitaria della revisione:il riesame con i valori corretti trova47giorni con sale noto≥5g e54giorni con sale non verificabile dei lupini.
+
+Nuova fotografia2G-revisione-sale,hasha1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e:sei valori del sale ricalcolati da fontiUSDA,un riferimento del pepe corretto,tre succhi esclusi dai componenti di frutta fresca,sale dei lupini in salamoiaNULLcon sospensione esplicita delle ricette.2Goriginale eR1immutati. Verifica indipendente positiva,28testPython mirati e13test della filiera offline passano. Il banco definitivo deve ripartire da questa revisione.

@@ -38,6 +38,7 @@ async function valida({fotografia,lotto,root=ROOT,correzioni=false}){
   if(!Number.isFinite(d.health_score)||d.health_score<6||d.health_score>10)add('Voto salute non valido');
   if(!Array.isArray(d.ingredienti)||!d.ingredienti.length){add('Ingredienti assenti');results.push({id:d.id,errori:err});continue;}
   const seen=new Set();let ingredientsOK=true;
+  for(const[flag,category]of Object.entries({contiene_glutine:'glutine',contiene_lattosio:'lattosio',contiene_frutta_secca:'frutta_guscio'})){const actual=d.ingredienti.some(i=>tab.categorie_alimenti.righe.some(c=>c.food_id===i.food_id&&c.categoria===category));if(d[flag]!==actual)add('Flag allergene incoerente:'+flag);}
   for(const i of d.ingredienti){
    if(!foods.has(i.food_id)||seen.has(i.food_id)||!Number.isFinite(i.grams)||i.grams<=0){add('Ingrediente sconosciuto,duplicato o grammi non validi:'+i.food_id);ingredientsOK=false;continue;}seen.add(i.food_id);
    const f=foods.get(i.food_id);for(const k of ['kcal_100g','protein_100g','carb_100g','sugar_100g','fat_100g','sat_fat_100g','fibre_100g','salt_100g','calcium_mg_100g','iron_mg_100g','zinc_mg_100g','free_sugar_g_100g'])if(!Number.isFinite(f[k])||f[k]<0)add('Dato non verificabile:'+i.food_id+'/'+k);

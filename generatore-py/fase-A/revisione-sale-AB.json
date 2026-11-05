@@ -1,0 +1,155 @@
+{
+  "origine_sha256": "7ba148722646a918a3bd7423fbab417394f02eda1aa2ab8fd72fa3bd7ee34e69",
+  "fotografia": "banco/catalogo/2026-11-05-2G-revisione-sale.json",
+  "fotografia_sha256": "a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e",
+  "modifiche": [
+    {
+      "food_id": "170848",
+      "campo": "salt_100g",
+      "prima": 2.938,
+      "dopo": 2.95,
+      "provenienza": {
+        "fonte": "USDA SR Legacy2018-04",
+        "codice_origine": "170848",
+        "alimento_origine": "Cheese, parmesan, hard",
+        "nutriente_origine": "1093",
+        "unita_origine": "mg Na/100g",
+        "valore_sodio_mg_100g": 1180.0,
+        "conversione": "sale(g)=sodio(mg)*2.5/1000",
+        "url": "https://fdc.nal.usda.gov/food-details/170848/nutrients",
+        "stimato": true,
+        "motivazione": "ParmigianoReggiano stimato da parmesan hard,stessa famiglia commerciale e stagionatura."
+      }
+    },
+    {
+      "food_id": "173468",
+      "campo": "salt_100g",
+      "prima": 96.895,
+      "dopo": 97.0,
+      "provenienza": {
+        "fonte": "USDA SR Legacy2018-04",
+        "codice_origine": "173468",
+        "alimento_origine": "Salt, table",
+        "nutriente_origine": "1093",
+        "unita_origine": "mg Na/100g",
+        "valore_sodio_mg_100g": 38800.0,
+        "conversione": "sale(g)=sodio(mg)*2.5/1000",
+        "url": "https://fdc.nal.usda.gov/food-details/173468/nutrients",
+        "stimato": false,
+        "motivazione": "Alimento e stato coincidono con la scheda dichiarata;ricalcolato il sale dal sodio ufficiale."
+      }
+    },
+    {
+      "food_id": "ceci_scatola_sciacquati_it",
+      "campo": "salt_100g",
+      "prima": 0.211,
+      "dopo": 0.53,
+      "provenienza": {
+        "fonte": "USDA SR Legacy2018-04",
+        "codice_origine": "173801",
+        "alimento_origine": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water",
+        "nutriente_origine": "1093",
+        "unita_origine": "mg Na/100g",
+        "valore_sodio_mg_100g": 212,
+        "conversione": "sale(g)=sodio(mg)*2.5/1000",
+        "url": "https://fdc.nal.usda.gov/food-details/173801/nutrients",
+        "stimato": false,
+        "motivazione": "Alimento e stato coincidono con la scheda dichiarata;ricalcolato il sale dal sodio ufficiale."
+      }
+    },
+    {
+      "food_id": "fagioli_rossi_scatola_sciacquati_it",
+      "campo": "salt_100g",
+      "prima": 0.208,
+      "dopo": 0.52,
+      "provenienza": {
+        "fonte": "USDA SR Legacy2018-04",
+        "codice_origine": "175243",
+        "alimento_origine": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+        "nutriente_origine": "1093",
+        "unita_origine": "mg Na/100g",
+        "valore_sodio_mg_100g": 208,
+        "conversione": "sale(g)=sodio(mg)*2.5/1000",
+        "url": "https://fdc.nal.usda.gov/food-details/175243/nutrients",
+        "stimato": false,
+        "motivazione": "Alimento e stato coincidono con la scheda dichiarata;ricalcolato il sale dal sodio ufficiale."
+      }
+    },
+    {
+      "food_id": "riso_integrale_cotto_it",
+      "campo": "salt_100g",
+      "prima": 0.002,
+      "dopo": 0.01,
+      "provenienza": {
+        "fonte": "USDA SR Legacy2018-04",
+        "codice_origine": "169704",
+        "alimento_origine": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+        "nutriente_origine": "1093",
+        "unita_origine": "mg Na/100g",
+        "valore_sodio_mg_100g": 4.0,
+        "conversione": "sale(g)=sodio(mg)*2.5/1000",
+        "url": "https://fdc.nal.usda.gov/food-details/169704/nutrients",
+        "stimato": false,
+        "motivazione": "Alimento e stato coincidono con la scheda dichiarata;ricalcolato il sale dal sodio ufficiale."
+      }
+    },
+    {
+      "food_id": "scorza_limone_it",
+      "campo": "salt_100g",
+      "prima": 0.005,
+      "dopo": 0.015,
+      "provenienza": {
+        "fonte": "USDA SR Legacy2018-04",
+        "codice_origine": "167749",
+        "alimento_origine": "Lemon peel, raw",
+        "nutriente_origine": "1093",
+        "unita_origine": "mg Na/100g",
+        "valore_sodio_mg_100g": 6.0,
+        "conversione": "sale(g)=sodio(mg)*2.5/1000",
+        "url": "https://fdc.nal.usda.gov/food-details/167749/nutrients",
+        "stimato": false,
+        "motivazione": "Alimento e stato coincidono con la scheda dichiarata;ricalcolato il sale dal sodio ufficiale."
+      }
+    },
+    {
+      "food_id": "lupini_pronti_it",
+      "campo": "salt_100g",
+      "prima": 0.004,
+      "dopo": null,
+      "provenienza": {
+        "fonte": "Confronto identità prodotto:USDA172424senza sale contro catalogo in salamoia;CREA004600non pubblica sodio",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/004600",
+        "motivazione": "Non si può attribuire il sodio dei lupini bolliti senza sale al prodotto in salamoia;nessun valore inventato."
+      }
+    },
+    {
+      "food_id": "pepe_nero_it",
+      "campo": "source",
+      "prima": "USDA FDC 171331",
+      "dopo": "USDA FDC 170931",
+      "motivazione": "Correzione del solo riferimento:171331è poultry seasoning,170931pepe nero;macro già coincidenti col pepe nero."
+    },
+    {
+      "food_id": "167787",
+      "campo": "componente_colazione",
+      "prima": true,
+      "dopo": false,
+      "motivazione": "Il componente richiesto è frutta fresca,non succo;scelta prudente,nessun divieto generale sui succhi."
+    },
+    {
+      "food_id": "succo_arancia_it",
+      "campo": "componente_colazione",
+      "prima": true,
+      "dopo": false,
+      "motivazione": "Il componente richiesto è frutta fresca,non succo;scelta prudente,nessun divieto generale sui succhi."
+    },
+    {
+      "food_id": "succo_mela_it",
+      "campo": "componente_colazione",
+      "prima": true,
+      "dopo": false,
+      "motivazione": "Il componente richiesto è frutta fresca,non succo;scelta prudente,nessun divieto generale sui succhi."
+    }
+  ],
+  "database_modificato": false
+}

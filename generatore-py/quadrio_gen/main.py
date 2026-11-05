@@ -43,6 +43,7 @@ def esegui(richiesta):
     if catalogo.fotografia.get('origine_offline'):
         from .servizio_ab import esegui as esegui_ab
         out=esegui_ab(richiesta,catalogo,inizio=time.monotonic()-(time.perf_counter()-inizio))
+        out.setdefault('diagnostica',{})['ricette_escluse_dati_non_verificabili']=catalogo.ricette_non_verificabili
         out['tempo_ms']=(time.perf_counter()-inizio)*1000
         return out
     giorni, esaurita, motivo, diagnostica = genera(catalogo, richiesta["kcal"], seme, richiesta["profilo"], richiesta["protein_g_min"])

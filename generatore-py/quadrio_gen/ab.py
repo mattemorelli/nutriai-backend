@@ -14,6 +14,7 @@ from ortools.sat.python import cp_model
 from . import regole as R
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
+from .alimenti_ab import succo,frutta_verdura
 from .metadati import minuti_pasto
 
 MICRO={'calcium_mg_100g':'calcio','iron_mg_100g':'ferro','zinc_mg_100g':'zinco','folate_ug_dfe_100g':'folati'}
@@ -44,7 +45,7 @@ def verifica_profilo(p):
  if not 10<=p['cena_min']<=180:raise ValueError('Tempo cena non valido')
 
 def prepara_catalogo(cat):
- out=copy.copy(cat);out.ricette=[]
+ out=copy.copy(cat);out.ricette=[];out.foods={fid:dict(f,componente_colazione=False)if f.get('componente_colazione')and succo(f)else f for fid,f in cat.foods.items()}
  for r in cat.ricette:
   d=dict(r.riga);d['_ab_pronto_originale']=r.pronto
   out.ricette.append(replace(r,riga=d,pronto=r.pronto or d.get('freddo')is True))
@@ -101,7 +102,7 @@ class ModelloAB(Settimana):
    S=R.SCALA_NUTRIENTI;base=0;oil=Counter()
    for i in v.ricetta.ingredienti:
     f=self.catalogo.foods[i['food_id']]
-    value=(100 if self.catalogo.classificazione[f['id']]['gruppo']in('verdura','frutta_fresca')else 0)if field=='frutta_verdura_g'else f.get(field)
+    value=(100 if frutta_verdura(f,self.catalogo.classificazione[f['id']]['gruppo'])else 0)if field=='frutta_verdura_g'else f.get(field)
     if value is None:continue # Minimo noto,mai un valore inventato perNULL.
     if i['food_id']in v.oli:oil[i['food_id']]+=round(F(str(value))*S/(100*R.SCALA_OLIO))
     else:base+=round(F(str(i['grams']))*F(str(value))*S/(100*R.FATTORE_SCALA))

@@ -26,6 +26,13 @@ class Catalogo:
     def __init__(self,fotografia,classificazione=None):
         self.fotografia=fotografia;tab=fotografia['tabelle']
         self.foods={f['id']:f for f in tab['foods']['righe']}
+        self.ricette_non_verificabili=[];esclusi_dati=set()
+        for fid,f in self.foods.items():
+            if f.get('escluso_dati_non_verificabili')is not True:continue
+            reasons=f.get('macro_non_verificabili')
+            missing={field for field in CAMPI.values()if f.get(field)is None}
+            if not isinstance(reasons,dict)or not reasons or set(reasons)!=missing or not missing or any(not isinstance(v,dict)or not v.get('motivazione')for v in reasons.values()):raise ValueError('Esclusione dati non giustificata:'+fid)
+            esclusi_dati.add(fid)
         self.classificazione=classificazione if classificazione is not None else json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())['alimenti']
         self.categorie={}
         for c in tab['categorie_alimenti']['righe']:self.categorie.setdefault(c['food_id'],[]).append(c['categoria'])
@@ -37,6 +44,10 @@ class Catalogo:
             if d['meal_slot'] not in {'colazione','primo','secondo','contorno','spuntino'}:continue
             righe=ingredienti.get(d['id'])
             if not righe:raise ValueError('Ricetta senza ingredienti: '+d['id'])
+            bad={i['food_id']for i in righe}&esclusi_dati
+            if bad:
+                self.ricette_non_verificabili.append({'dish_id':d['id'],'nome':d['name'],'alimenti':{fid:self.foods[fid]['macro_non_verificabili']for fid in sorted(bad)}})
+                continue
             peso=Fraction(0);nut={k:Fraction(0) for k in CAMPI};oli=[]
             for i in righe:
                 g=numero(i['grams'],i['food_id']+'.grams');f=self.foods[i['food_id']]

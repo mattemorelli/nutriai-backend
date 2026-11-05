@@ -1,0 +1,168 @@
+{
+  "alimenti": [
+    {
+      "food_id": "167708",
+      "nome": "Succo pomodoro e verdure",
+      "componente_colazione": false,
+      "classificazione": {
+        "gruppo": "verdura",
+        "gruppo_regex": null
+      }
+    },
+    {
+      "food_id": "167787",
+      "nome": "Succo melagrana",
+      "componente_colazione": true,
+      "classificazione": {
+        "gruppo": "frutta_fresca",
+        "gruppo_regex": null
+      }
+    },
+    {
+      "food_id": "succo_arancia_it",
+      "nome": "Succo di arancia",
+      "componente_colazione": true,
+      "classificazione": {
+        "gruppo": "frutta_fresca",
+        "gruppo_regex": null
+      }
+    },
+    {
+      "food_id": "succo_mela_it",
+      "nome": "Succo di mela",
+      "componente_colazione": true,
+      "classificazione": {
+        "gruppo": "frutta_fresca",
+        "gruppo_regex": null
+      }
+    }
+  ],
+  "archivi": [
+    {
+      "archivio": "2026-11-05-1604",
+      "presenze_succhi": [
+        {
+          "profilo": "P14",
+          "seme": 303,
+          "giorno": 5,
+          "pasto": "colazione",
+          "food_id": "succo_arancia_it",
+          "grammi": 225
+        },
+        {
+          "profilo": "P14",
+          "seme": 303,
+          "giorno": 7,
+          "pasto": "colazione",
+          "food_id": "succo_arancia_it",
+          "grammi": 225
+        },
+        {
+          "profilo": "P16",
+          "seme": 202,
+          "giorno": 7,
+          "pasto": "colazione",
+          "food_id": "167787",
+          "grammi": 118.5
+        },
+        {
+          "profilo": "P17",
+          "seme": 303,
+          "giorno": 6,
+          "pasto": "colazione",
+          "food_id": "succo_arancia_it",
+          "grammi": 225
+        },
+        {
+          "profilo": "P19",
+          "seme": 101,
+          "giorno": 2,
+          "pasto": "colazione",
+          "food_id": "167787",
+          "grammi": 75
+        },
+        {
+          "profilo": "P21",
+          "seme": 303,
+          "giorno": 3,
+          "pasto": "colazione",
+          "food_id": "167787",
+          "grammi": 75
+        },
+        {
+          "profilo": "P28",
+          "seme": 101,
+          "giorno": 5,
+          "pasto": "colazione",
+          "food_id": "succo_mela_it",
+          "grammi": 225
+        },
+        {
+          "profilo": "P28",
+          "seme": 202,
+          "giorno": 7,
+          "pasto": "colazione",
+          "food_id": "succo_mela_it",
+          "grammi": 225
+        },
+        {
+          "profilo": "P29",
+          "seme": 101,
+          "giorno": 7,
+          "pasto": "colazione",
+          "food_id": "succo_mela_it",
+          "grammi": 225
+        },
+        {
+          "profilo": "P29",
+          "seme": 202,
+          "giorno": 7,
+          "pasto": "colazione",
+          "food_id": "succo_mela_it",
+          "grammi": 209.1
+        },
+        {
+          "profilo": "P30",
+          "seme": 101,
+          "giorno": 7,
+          "pasto": "colazione",
+          "food_id": "succo_mela_it",
+          "grammi": 215.25
+        },
+        {
+          "profilo": "P30",
+          "seme": 202,
+          "giorno": 1,
+          "pasto": "colazione",
+          "food_id": "succo_mela_it",
+          "grammi": 225
+        },
+        {
+          "profilo": "P30",
+          "seme": 202,
+          "giorno": 2,
+          "pasto": "colazione",
+          "food_id": "succo_mela_it",
+          "grammi": 225
+        }
+      ],
+      "giorni_sotto400_senza_succhi": []
+    },
+    {
+      "archivio": "2026-11-05-1645",
+      "presenze_succhi": [
+        {
+          "profilo": "P05",
+          "seme": 303,
+          "giorno": 5,
+          "pasto": "colazione",
+          "food_id": "167787",
+          "grammi": 225
+        }
+      ],
+      "giorni_sotto400_senza_succhi": []
+    }
+  ],
+  "fonte": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+  "interpretazione": "Il brief richiede frutta fresca nella composizione e frutta/verdura nel minimo400g;prudenzialmente i succhi non danno credito a queste due voci. OMS considera liberi gli zuccheri dei succhi;non si attribuisce alla fonte un divieto totale di succhi."
+}

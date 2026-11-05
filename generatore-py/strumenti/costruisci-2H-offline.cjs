@@ -27,7 +27,7 @@ function overlay(foto,lotto,correzioni){
  }
  return out;
 }
-async function assembla({base,baseBytes,lotti,classes,root=ROOT}){
+async function assembla({base,baseBytes,lotti,classes,root=ROOT,baseNome='banco/catalogo/2026-11-05-2G.json'}){
  let foto=structuredClone(base);const sources=[],validations=[];let nuovi=0,corretti=0;
  for(const input of lotti){
   const{nome,contenuto,correzioni}=input;if(!Array.isArray(contenuto)||!contenuto.length)throw Error('Lotto vuoto:'+nome);
@@ -43,18 +43,18 @@ async function assembla({base,baseBytes,lotti,classes,root=ROOT}){
  if(JSON.stringify(untouched(base))!==JSON.stringify(untouched(foto)))throw Error('Ricette estranee modificate');
  const coverage=copertura(foto,classes);
  for(const field of FIELDS)if(base.origine_offline.copertura_micronutrienti[field].stato==='obbligatorio'&&coverage[field].stato!=='obbligatorio')throw Error('Copertura obbligatoria degradata:'+field);
- foto.etichetta='2H';foto.origine_offline={...foto.origine_offline,base:'banco/catalogo/2026-11-05-2G.json',sha256:sha(baseBytes||bytes(base)),database_modificato:false,decisione:'Continuazione notturna:solo file,overlay2G+lotti+correzioni;nessuna connessione al database.',lotti:sources,copertura_micronutrienti:coverage};
+ foto.etichetta='2H';foto.origine_offline={...foto.origine_offline,base:baseNome,sha256:sha(baseBytes||bytes(base)),database_modificato:false,decisione:'Continuazione notturna:solo file,overlay2G+lotti+correzioni;nessuna connessione al database.',lotti:sources,copertura_micronutrienti:coverage};
  return{fotografia:foto,verifica:{ok:true,connessioni_database:0,piatti_nuovi:nuovi,piatti_corretti:corretti,piatti_scartati:0,tabelle_estranee_identiche:true,ricette_estranee_identiche:true,copertura:coverage,validazioni:validations}};
 }
 function atomico(file,data){fs.mkdirSync(path.dirname(file),{recursive:true});const tmp=file+'.tmp-'+process.pid;fs.writeFileSync(tmp,data,{flag:'wx'});try{fs.renameSync(tmp,file);}finally{if(fs.existsSync(tmp))fs.unlinkSync(tmp);}}
 function backup(file,dir){if(!fs.existsSync(file))return null;const data=fs.readFileSync(file),dest=path.join(dir,'2H-offline-'+sha(data)+'.json');fs.mkdirSync(dir,{recursive:true});if(fs.existsSync(dest)){if(sha(fs.readFileSync(dest))!==sha(data))throw Error('Backup esistente corrotto');}else fs.writeFileSync(dest,data,{flag:'wx'});return dest;}
 async function main(){
- const dir=path.join(ROOT,'generatore-py/catalogo-nuovo'),baseFile=path.join(ROOT,'banco/catalogo/2026-11-05-2G.json'),dest=path.join(ROOT,'banco/catalogo/2026-11-06-2H.json'),raw=fs.readFileSync(baseFile),base=JSON.parse(raw);
+ const dir=path.join(ROOT,'generatore-py/catalogo-nuovo'),baseFile=path.join(ROOT,fs.existsSync(path.join(ROOT,'banco/catalogo/2026-11-05-2G-revisione-sale.json'))?'banco/catalogo/2026-11-05-2G-revisione-sale.json':'banco/catalogo/2026-11-05-2G.json'),dest=path.join(ROOT,'banco/catalogo/2026-11-06-2H.json'),raw=fs.readFileSync(baseFile),base=JSON.parse(raw);
  const names=fs.readdirSync(dir).filter(n=>/^(lotto|correzioni)-\d{2}\.json$/.test(n)).sort((a,b)=>{const n=x=>Number(x.match(/\d+/)[0]);return n(a)-n(b)||a.localeCompare(b);});
  if(!names.length)throw Error('Nessun lotto accettato:non creo una2Hidentica alla2G');
  const classFile=path.join(ROOT,'generatore-py/dati/classificazione-'+sha(raw)+'.json'),cl=JSON.parse(fs.readFileSync(classFile));if(cl.fotografia_sha256!==sha(raw))throw Error('Classificazione non corrispondente alla2G');
  const lotti=names.map(nome=>{const raw=fs.readFileSync(path.join(dir,nome));return{nome:'generatore-py/catalogo-nuovo/'+nome,contenuto:JSON.parse(raw),sha256:sha(raw),correzioni:nome.startsWith('correzioni-')};});
- const result=await assembla({base,baseBytes:raw,lotti,classes:cl.alimenti});
+ const result=await assembla({base,baseBytes:raw,lotti,classes:cl.alimenti,baseNome:path.relative(ROOT,baseFile)});
  if(sha(fs.readFileSync(baseFile))!==sha(raw))throw Error('La2Gè cambiata durante la costruzione');
  const data=bytes(result.fotografia),hash=sha(data),classification={...cl,fotografia_sha256:hash,origine_classificazione:'Alimenti identici alla2G;nessun alimento nuovo.'};
  const previous=backup(dest,path.join(ROOT,'banco/backup'));atomico(path.join(ROOT,'generatore-py/dati/classificazione-'+hash+'.json'),bytes(classification));atomico(dest,data);
