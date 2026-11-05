@@ -14,8 +14,8 @@ function ruoli(d,foods,root=ROOT){
  const ii=d.ingredienti.map(i=>({...i,proteina:foods.get(i.food_id).protein_100g*i.grams/100}));
  return classificaPiatti([d],{[d.id]:ii},mappaDaAlimenti([...foods.values()]));
 }
-const VERBI_IT=/\b(scola|sciacqua|lava|taglia|affetta|asciuga|emulsiona|mescola|condisci|scalda|aggiungi|versa|cuoci|spegni|servi|copri|trita|unisci|disponi|grattugia|schiaccia|sbuccia|pela|tosta|salta|appassisci|rosola|distribuisci)\b/gi;
-const VERBI_EN=/\b(drain|rinse|wash|cut|dice|slice|dry|whisk|mix|dress|heat|add|pour|cook|serve|cover|chop|combine|arrange|grate|mash|peel|toast|saute|wilt|brown|scatter|spread)\b/gi;
+const VERBI_IT=/\b(scola|sciacqua|lava|taglia|affetta|asciuga|emulsiona|mescola|condisci|scalda|aggiungi|versa|cuoci|spegni|servi|copri|trita|unisci|disponi|grattugia|schiaccia|sbuccia|pela|rimuovi|tosta|salta|appassisci|rosola|distribuisci)\b/gi;
+const VERBI_EN=/\b(drain|rinse|wash|cut|dice|slice|dry|whisk|mix|dress|heat|add|pour|cook|serve|cover|chop|combine|arrange|grate|mash|peel|remove|toast|saute|wilt|brown|scatter|spread)\b/gi;
 async function valida({fotografia,lotto,root=ROOT,correzioni=false}){
  const errors=[],results=[],tab=fotografia.tabelle,foods=new Map(tab.foods.righe.map(f=>[f.id,f])),old=new Map(tab.dishes.righe.map(d=>[d.id,d]));
  if(!Array.isArray(lotto)||!lotto.length||lotto.length>20)throw Error('Lotto:richiesti da1a20piatti');

@@ -1,7 +1,7 @@
 {
   "versione": 1,
   "fotografia": "banco/catalogo/2026-11-06-2H.json",
-  "fotografia_sha256": "d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766",
+  "fotografia_sha256": "03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6",
   "domini": {
     "diete": [
       "onnivoro",
@@ -42,7 +42,7 @@
   "combinazioni_opzioni": 65536,
   "combinazioni_con_minuto_API": 11206656,
   "famiglie_distinte": 2016,
-  "piatti_censiti": 468,
+  "piatti_censiti": 476,
   "obiettivi": {
     "principali": 28,
     "principali_cena": 28,
@@ -58,18 +58,7 @@
       "mancano": 0
     },
     "principali_cena": {
-      "mancano": 6,
-      "caso": [
-        2,
-        0,
-        0
-      ],
-      "cena_min": [
-        10,
-        10
-      ],
-      "famiglia": 1536,
-      "disponibili": 22
+      "mancano": 0
     },
     "freddo_veloce": {
       "mancano": 0
@@ -84,18 +73,7 @@
       "mancano": 0
     },
     "colazioni": {
-      "mancano": 2,
-      "caso": [
-        0,
-        39,
-        0
-      ],
-      "cena_min": [
-        10,
-        10
-      ],
-      "famiglia": 472,
-      "disponibili": 6
+      "mancano": 0
     },
     "spuntini": {
       "mancano": 0
@@ -109,5 +87,5 @@
     "minimo_esatto_nuovi_piatti": false,
     "verifica_catalogo_fittizio": false
   },
-  "sha256_dati_copertura": "6e45bcfd5a3db37b80800653933d3ee78c15505927966174d58bac72ce84c845"
+  "sha256_dati_copertura": "0c067afdd5726d720a5833bce6adff87ebfb27f0bfa1e8df4e4e6c7cbe7b6ff8"
 }

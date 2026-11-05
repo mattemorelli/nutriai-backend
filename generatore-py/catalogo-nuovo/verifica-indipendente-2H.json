@@ -2,16 +2,16 @@
   "ok": true,
   "errori": [],
   "connessioni_database": 0,
-  "piatti_nuovi": 20,
+  "piatti_nuovi": 28,
   "piatti_corretti": 0,
   "copertura": {
     "calcium_mg_100g": {
-      "grammi_totali": 141851.0,
-      "grammi_noti": 141821.0,
-      "percentuale_grammi": 99.97885104793058,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 144365.8,
+      "percentuale_grammi": 99.9792237724366,
       "alimenti_noti": 214,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [],
       "stato": "obbligatorio",
       "grammi_mancanti_per_alimento": {
@@ -19,12 +19,12 @@
       }
     },
     "iron_mg_100g": {
-      "grammi_totali": 141851.0,
-      "grammi_noti": 141821.0,
-      "percentuale_grammi": 99.97885104793058,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 144365.8,
+      "percentuale_grammi": 99.9792237724366,
       "alimenti_noti": 214,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [],
       "stato": "obbligatorio",
       "grammi_mancanti_per_alimento": {
@@ -32,12 +32,12 @@
       }
     },
     "zinc_mg_100g": {
-      "grammi_totali": 141851.0,
-      "grammi_noti": 141821.0,
-      "percentuale_grammi": 99.97885104793058,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 144365.8,
+      "percentuale_grammi": 99.9792237724366,
       "alimenti_noti": 214,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [],
       "stato": "obbligatorio",
       "grammi_mancanti_per_alimento": {
@@ -45,12 +45,12 @@
       }
     },
     "folate_ug_dfe_100g": {
-      "grammi_totali": 141851.0,
-      "grammi_noti": 141212.0,
-      "percentuale_grammi": 99.54952732092124,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 143756.8,
+      "percentuale_grammi": 99.55746635289947,
       "alimenti_noti": 208,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [
         "cornflakes_it",
         "fiocchi_mais_sg_it"
@@ -68,6 +68,6 @@
     }
   },
   "metodo": "Ricostruzione indipendente da2G+lotti;confronto tutte le righe;copertura con Decimal.",
-  "fotografia_sha256": "d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766",
+  "fotografia_sha256": "03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6",
   "base_sha256": "a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e"
 }

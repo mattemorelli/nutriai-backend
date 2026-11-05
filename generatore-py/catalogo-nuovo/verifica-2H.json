@@ -1,19 +1,19 @@
 {
   "ok": true,
   "connessioni_database": 0,
-  "piatti_nuovi": 20,
+  "piatti_nuovi": 28,
   "piatti_corretti": 0,
   "piatti_scartati": 0,
   "tabelle_estranee_identiche": true,
   "ricette_estranee_identiche": true,
   "copertura": {
     "calcium_mg_100g": {
-      "grammi_totali": 141851,
-      "grammi_noti": 141821,
-      "percentuale_grammi": 99.97885104793058,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 144365.8,
+      "percentuale_grammi": 99.97922377243658,
       "alimenti_noti": 214,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [],
       "stato": "obbligatorio",
       "grammi_mancanti_per_alimento": {
@@ -21,12 +21,12 @@
       }
     },
     "iron_mg_100g": {
-      "grammi_totali": 141851,
-      "grammi_noti": 141821,
-      "percentuale_grammi": 99.97885104793058,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 144365.8,
+      "percentuale_grammi": 99.97922377243658,
       "alimenti_noti": 214,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [],
       "stato": "obbligatorio",
       "grammi_mancanti_per_alimento": {
@@ -34,12 +34,12 @@
       }
     },
     "zinc_mg_100g": {
-      "grammi_totali": 141851,
-      "grammi_noti": 141821,
-      "percentuale_grammi": 99.97885104793058,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 144365.8,
+      "percentuale_grammi": 99.97922377243658,
       "alimenti_noti": 214,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [],
       "stato": "obbligatorio",
       "grammi_mancanti_per_alimento": {
@@ -47,12 +47,12 @@
       }
     },
     "folate_ug_dfe_100g": {
-      "grammi_totali": 141851,
-      "grammi_noti": 141212,
-      "percentuale_grammi": 99.54952732092124,
+      "grammi_totali": 144395.8,
+      "grammi_noti": 143756.8,
+      "percentuale_grammi": 99.55746635289945,
       "alimenti_noti": 208,
       "alimenti_totali": 215,
-      "alimenti_obbligatori": 128,
+      "alimenti_obbligatori": 127,
       "obbligatori_mancanti": [
         "cornflakes_it",
         "fiocchi_mais_sg_it"
@@ -894,10 +894,352 @@
       },
       "connessioni_database": 0,
       "limite": "Controlli sintattici e numerici;realismo culinario,completezza delle istruzioni e plausibilità dei tempi richiedono anche la revisione esplicita dell’autore."
+    },
+    {
+      "file": "generatore-py/catalogo-nuovo/lotto-02.json",
+      "ok": true,
+      "risultati": [
+        {
+          "id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "name": "Lenticchie con radicchio e cipollotto",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.33,
+                "sale": 0.52
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "277cb04a-db25-54e4-aa65-14c177edb782",
+          "name": "Ceci con bietole al limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 6.6,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.36,
+                "sale": 2.14
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "277cb04a-db25-54e4-aa65-14c177edb782",
+            "ruolo_primario": "verdura",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+          "name": "Borlotti con zucchine al limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.37,
+                "sale": 0.49
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+          "name": "Cannellini con finocchi al limone",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.31,
+                "sale": 0.55
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "name": "Ceci con sedano e pomodorini",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 7.8,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.35,
+                "sale": 1.72
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "name": "Lenticchie con peperoni e carota",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.3,
+                "sale": 0.65
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+            "ruolo_primario": "proteina_principale",
+            "ruoli_coperti": [
+              "proteina_principale",
+              "verdura"
+            ]
+          }
+        },
+        {
+          "id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+          "name": "Gallette di riso con mela, uvetta e lino",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.15,
+                "sale": 0.03
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+            "ruolo_primario": "frutta",
+            "ruoli_coperti": [
+              "frutta"
+            ]
+          }
+        },
+        {
+          "id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+          "name": "Gallette di riso con pera, uvetta e lino",
+          "errori": [],
+          "voto_calcolato": {
+            "voto": 10,
+            "critiche": [],
+            "dettaglio": {
+              "voci": {
+                "sat": 10,
+                "sale": 10,
+                "processata": 10,
+                "salse": 10
+              },
+              "bonus": 1,
+              "volteIlLimite": {
+                "sat": 0.14,
+                "sale": 0.02
+              },
+              "gProcessataPer100kcal": 0
+            }
+          },
+          "ruoli_calcolati": {
+            "id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+            "ruolo_primario": "frutta",
+            "ruoli_coperti": [
+              "frutta"
+            ]
+          }
+        }
+      ],
+      "cook": {
+        "ok": true,
+        "risultati": [
+          {
+            "id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+            "name": "Lenticchie con radicchio e cipollotto",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "277cb04a-db25-54e4-aa65-14c177edb782",
+            "name": "Ceci con bietole al limone",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+            "name": "Borlotti con zucchine al limone",
+            "nPassaggi": 7,
+            "sommaMin": 10,
+            "prep_min": 10,
+            "errori": []
+          },
+          {
+            "id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+            "name": "Cannellini con finocchi al limone",
+            "nPassaggi": 5,
+            "sommaMin": 6,
+            "prep_min": 6,
+            "errori": []
+          },
+          {
+            "id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+            "name": "Ceci con sedano e pomodorini",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+            "name": "Lenticchie con peperoni e carota",
+            "nPassaggi": 6,
+            "sommaMin": 8,
+            "prep_min": 8,
+            "errori": []
+          },
+          {
+            "id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+            "name": "Gallette di riso con mela, uvetta e lino",
+            "nPassaggi": 7,
+            "sommaMin": 7,
+            "prep_min": 7,
+            "errori": []
+          },
+          {
+            "id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+            "name": "Gallette di riso con pera, uvetta e lino",
+            "nPassaggi": 7,
+            "sommaMin": 7,
+            "prep_min": 7,
+            "errori": []
+          }
+        ],
+        "query_in_memoria": 3,
+        "connessioni_database": 0,
+        "sha256_validatore": "07ba0c480915348241715636101c0b4f9ece279eca2d31c018ed12fe80f00571",
+        "log": [
+          "==============================================================================",
+          "VALIDAZIONE lotto.json — 8 ricette",
+          "==============================================================================",
+          "OK   Lenticchie con radicchio e cipollotto (7 passaggi, 10min vs prep 10min)",
+          "OK   Ceci con bietole al limone (7 passaggi, 10min vs prep 10min)",
+          "OK   Borlotti con zucchine al limone (7 passaggi, 10min vs prep 10min)",
+          "OK   Cannellini con finocchi al limone (5 passaggi, 6min vs prep 6min)",
+          "OK   Ceci con sedano e pomodorini (6 passaggi, 8min vs prep 8min)",
+          "OK   Lenticchie con peperoni e carota (6 passaggi, 8min vs prep 8min)",
+          "OK   Gallette di riso con mela, uvetta e lino (7 passaggi, 7min vs prep 7min)",
+          "OK   Gallette di riso con pera, uvetta e lino (7 passaggi, 7min vs prep 7min)",
+          "\n------------------------------------------------------------------------------",
+          "Passate: 8/8",
+          "TUTTE LE RICETTE PASSANO IL CONTROLLO AUTOMATICO."
+        ]
+      },
+      "connessioni_database": 0,
+      "limite": "Controlli sintattici e numerici;realismo culinario,completezza delle istruzioni e plausibilità dei tempi richiedono anche la revisione esplicita dell’autore."
     }
   ],
   "fotografia": "banco/catalogo/2026-11-06-2H.json",
-  "fotografia_sha256": "d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766",
+  "fotografia_sha256": "03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6",
   "base_sha256": "a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e",
-  "backup_precedente": null
+  "backup_precedente": "banco/backup/2H-offline-d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766.json"
 }

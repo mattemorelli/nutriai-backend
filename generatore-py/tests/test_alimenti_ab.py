@@ -26,3 +26,14 @@ def test_coefficiente_fv_da_grammi_di_frutta_intera_non_succo():
  assert ModelloAB.quantita(w,v,'frutta_verdura_g')==[]
  w.catalogo.foods['x']['name_it']='Mela';w._ab_coefficients={}
  tt=ModelloAB.quantita(w,v,'frutta_verdura_g');assert len(tt)==1 and tt[0][0].index==f.index and tt[0][1]>0
+
+def test_categoria_legumi_della_farina_di_ceci_protegge_vincoli_assoluti():
+ from pathlib import Path
+ import json,hashlib,copy
+ from quadrio_gen.catalogo import carica
+ root=Path(__file__).resolve().parents[2];file=root/'banco/catalogo/2026-11-05-2G-revisione-sale.json';cat=carica(file,hashlib.sha256(file.read_bytes()).hexdigest());cat.categorie={k:list(v)for k,v in cat.categorie.items()};cat.categorie['farina_ceci_it']=[x for x in cat.categorie.get('farina_ceci_it',[])if x!='legumi'];before=copy.deepcopy(cat.fotografia);out=prepara_catalogo(cat)
+ for tipo in ['allergia','intolleranza','non_gradito']:
+  p={'dieta':'onnivoro','vincoli':[{'tipo':tipo,'categoria':'legumi','severita':'assoluto'}]}
+  assert 'farina_ceci_it'in out.vietati(p)
+ assert 'farina_ceci_it'not in out.vietati({'dieta':'onnivoro','vincoli':[{'tipo':'non_gradito','categoria':'legumi','severita':'preferibile'}]})
+ assert cat.categorie['farina_ceci_it']==[]and cat.fotografia==before

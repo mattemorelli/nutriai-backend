@@ -1,20 +1,20 @@
 # Piatti mancanti — misura preliminare riproducibile
 
-Fotografia2G `d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766`. Censite esattamente 65,536 combinazioni dieta × sottoinsieme dei6allergeni × sottoinsieme degli8attrezzi. Ogni minuto intero API10–180 è contato per intervalli equivalenti: 11,206,656 casi con il tempo. Le coppie e le terne di questi quattro domini sono quindi incluse nel prodotto completo.
+Fotografia2G `03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6`. Censite esattamente 65,536 combinazioni dieta × sottoinsieme dei6allergeni × sottoinsieme degli8attrezzi. Ogni minuto intero API10–180 è contato per intervalli equivalenti: 11,206,656 casi con il tempo. Le coppie e le terne di questi quattro domini sono quindi incluse nel prodotto completo.
 
-Risultati compressi in copertura-filtri-AB.json.gz: 2016 famiglie con gli stessi candidati. Ogni caso rimanda alla propria famiglia;ogni famiglia conserva tutti i dish_id,i componenti e i conteggi per intervallo. Ricette censite dopo filtri comuni non allentabili: 468.
+Risultati compressi in copertura-filtri-AB.json.gz: 2016 famiglie con gli stessi candidati. Ogni caso rimanda alla propria famiglia;ogni famiglia conserva tutti i dish_id,i componenti e i conteggi per intervallo. Ricette censite dopo filtri comuni non allentabili: 476.
 
 Le allergie restano assolute. Non si contano piatti sotto6,occasionali,con attrezzi sconosciuti,con zuccheri liberi ignoti o già incompatibili col fattore minimo delle porzioni. Nei conteggi feriali entrano solo tecniche semplici. I minuti sono prep_min interi dichiarati;non sommano ancora un intero pasto.
 
 | Obiettivo | Numero richiesto | Disponibili nel caso più stretto | Mancanti | Dieta | Allergie | Attrezzi | Cena min |
 | --- | ---: | ---: | ---: | --- | --- | --- | --- |
 | principali | 28 | almeno28 | 0 | tutti | tutte | tutti | tutti |
-| principali_cena | 28 | 22 | 6 | vegetariano | nessuna | nessun opzionale | [10, 10] |
+| principali_cena | 28 | almeno28 | 0 | tutti | tutte | tutti | tutti |
 | freddo_veloce | 10 | almeno10 | 0 | tutti | tutte | tutti | tutti |
 | trasportabili | 10 | almeno10 | 0 | tutti | tutte | tutti | tutti |
 | verdure | 14 | almeno14 | 0 | tutti | tutte | tutti | tutti |
 | amidi | 6 | almeno6 | 0 | tutti | tutte | tutti | tutti |
-| colazioni | 8 | 6 | 2 | onnivoro | glutine, lattosio, frutta_guscio, soia | nessun opzionale | [10, 10] |
+| colazioni | 8 | almeno8 | 0 | tutti | tutte | tutti | tutti |
 | spuntini | 8 | almeno8 | 0 | tutti | tutte | tutti | tutti |
 
 ## Limite della misura

@@ -20,7 +20,7 @@ from .metadati import minuti_pasto
 MICRO={'calcium_mg_100g':'calcio','iron_mg_100g':'ferro','zinc_mg_100g':'zinco','folate_ug_dfe_100g':'folati'}
 AI={'vitamin_b12_ug_100g':4,'iodine_ug_100g':150,'vitamin_d_ug_100g':15,'epa_dha_mg_100g':250}
 RELAX=[('calorie_media','La media calorica può discostarsi fino al 5%.'),('varieta_settimanale','Un piatto può essere preparato fino a tre volte.'),('spuntini','Sopra 2800 kcal sono ammessi fino a tre spuntini.'),('amido_unico','Il pane può accompagnare un primo o un piatto unico.'),('olio_minimo','Il minimo di olio per ricetta scende a 3 g.'),('modelli','Sono ammessi fino a tre pasti completi.'),('ingrediente_giornaliero','Un ingrediente può comparire fino a tre portate al giorno.')]
-EXTRA=['attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
+EXTRA=['sicurezza_lino','attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
 
 def target_micro(p,pri=False):
  female=p['sesso']=='F';young=p['eta']<25;veg=p['dieta']in ('vegano','vegetariano')
@@ -49,6 +49,9 @@ def prepara_catalogo(cat):
  for r in cat.ricette:
   d=dict(r.riga);d['_ab_pronto_originale']=r.pronto
   out.ricette.append(replace(r,riga=d,pronto=r.pronto or d.get('freddo')is True))
+ out.categorie={fid:list(cc)for fid,cc in getattr(cat,'categorie',{}).items()}
+ if 'farina_ceci_it'in out.foods and 'ceci'in(out.foods['farina_ceci_it'].get('name_it')or'').casefold():
+  out.categorie['farina_ceci_it']=list(dict.fromkeys(out.categorie.get('farina_ceci_it',[])+['legumi'])) # Identità dell'alimento,R10;non derivata dal ruolo.
  out.ammesse=lambda p:[r for r in Catalogo.ammesse(out,p)if isinstance(r.riga.get('health_score'),(int,float))and r.riga['health_score']>=6 and r.riga.get('occasione')!='occasionale']
  return out
 
@@ -113,6 +116,8 @@ class ModelloAB(Settimana):
   return ([(v.fattore,base)]if base else[])+[(v.oli[fid],c)for fid,c in oil.items()if c]
 
  def aggiungi_ab(self):
+  from .sicurezza_alimenti_ab import aggiungi as sicurezza_alimenti
+  sicurezza_alimenti(self)
   from .disponibilita_ab import aggiungi as disponibilita
   self.capacita_pronti_ab=disponibilita(self)
   from .varieta_colazioni import aggiungi as varieta_colazioni
@@ -181,6 +186,7 @@ class ModelloAB(Settimana):
   self.m.clear_hints() # Un nuovo taglio non deve duplicare gli indici del punto precedente.
   remaining=deadline-time.monotonic()
   if remaining<=.05:return None,cp_model.UNKNOWN,None
+  checked=None
   solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=self.seme%2147483648
   solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
   if not self.diagnostica and not(self.capacita_pronti_ab or{}).get('contraddizione'):
@@ -191,6 +197,8 @@ class ModelloAB(Settimana):
     if deadline-time.monotonic()<3:return None
     from .rilassamento_conflitti import modello as proiezione
     pm,idx=proiezione(self)
+    from .colazioni_proiezione_ab import aggiungi as colazioni_proiezione
+    colazioni_proiezione(self,pm,idx)
     from .preferenze_hint_ab import applica as preferenze_hint
     if (len(self.m.proto.variables)<=20000 and self.profilo['kcal']<=2800)or self.profilo.get('principali_recenti'):preferenze_hint(self,pm,idx)
     ps=cp_model.CpSolver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
@@ -215,10 +223,15 @@ class ModelloAB(Settimana):
      for i,value in hint.items():
       if i in keep:self.m.add_hint(self.m.get_int_var_from_proto_index(i),value)
      solver.parameters.repair_hint=False;solver.parameters.hint_conflict_limit=10000
+     if origine=='proiezione':
+      from .punto_verificato_ab import verifica as verifica_punto
+      checked,trace=verifica_punto(self,{i:value for i,value in hint.items()if i in keep},deadline)
+      self.proiezione_ab['verifica_punto']=trace
    except (KeyError,ValueError,IndexError):self.m.clear_hints()
    solver.parameters.max_time_in_seconds=max(.01,deadline-time.monotonic())
    solver.parameters.stop_after_first_solution=True
-  status=solver.solve(self.m)
+  if checked is None:status=solver.solve(self.m)
+  else:solver,status=checked
   if status==cp_model.MODEL_INVALID:raise ValueError('ModelloA-B non valido:'+solver.solution_info())
   if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return None,status,solver
   days=[[]for _ in range(7)]
@@ -228,7 +241,7 @@ class ModelloAB(Settimana):
 
 def frase(group,p):
  if group.startswith('micronutriente_'):return 'Il minimo settimanale del nutriente '+MICRO[group[len('micronutriente_'):]]+' è incompatibile con le altre regole indicate.'
- names={'attrezzi':'Gli attrezzi richiesti devono essere posseduti.','voto_salute':'Tutti i piatti devono avere un voto salute di almeno6.','piatti_occasionali':'I piatti occasionali non entrano nella rotazione.','tecnica_feriali':'Nei feriali è richiesta una tecnica semplice.','fibra':'Ogni giorno servono almeno25g di fibra.','frutta_verdura':'Ogni giorno servono almeno400g di frutta e verdura,patate escluse.','zuccheri_liberi':'Gli zuccheri liberi devono restare sotto il10% dell’energia ogni giorno.','carni_trasformate':'È ammesso al massimo un pasto settimanale con carni trasformate.'}
+ names={'sicurezza_lino':'I semi di lino restano entro15g complessivi al giorno,scelta prudente basata sulla raccomandazioneBfR15–20g.','attrezzi':'Gli attrezzi richiesti devono essere posseduti.','voto_salute':'Tutti i piatti devono avere un voto salute di almeno6.','piatti_occasionali':'I piatti occasionali non entrano nella rotazione.','tecnica_feriali':'Nei feriali è richiesta una tecnica semplice.','fibra':'Ogni giorno servono almeno25g di fibra.','frutta_verdura':'Ogni giorno servono almeno400g di frutta e verdura,patate escluse.','zuccheri_liberi':'Gli zuccheri liberi devono restare sotto il10% dell’energia ogni giorno.','carni_trasformate':'È ammesso al massimo un pasto settimanale con carni trasformate.'}
  return names.get(group,'La regola «'+group.replace('_',' ')+'» è incompatibile con le altre regole indicate.')
 
 def minimo(cat,p,seme,target,step,deadline):
@@ -270,7 +283,8 @@ def metadati_nutrizionali(out,cat,p):
      for field in fields:
       if f.get(field)is None:unknown[field]+=i['grammi']
       else:total[field]+=i['grammi']*f[field]/100
-   if meal['tipo']in ('pranzo','cena')and allcold and minutes<=10:meal['modello']='freddo_veloce'
+   has_starch=any('base_amidacea'in d.get('ruoli_coperti',[])for d in meal['piatti'])
+   if meal['tipo']in ('pranzo','cena')and allcold and minutes<=10 and has_starch:meal['modello']='freddo_veloce'
  out['micronutrienti']=[{'campo':f,'media_minima_nota':total[f]/7,'percentuale_grammi_non_verificabili':100*unknown[f]/mass}for f in fields];out['avvisi']=[]
  coverage=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
  for f in fields:

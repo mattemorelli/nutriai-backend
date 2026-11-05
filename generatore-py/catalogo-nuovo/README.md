@@ -1,6 +1,6 @@
 # Lotti offline — preparazione
 
-È presente il primo lotto di20ricette validate,con fotografia2Hdi prova e verifica indipendente. Correzioni alle ricette esistenti ancora0. Nessuna scrittura nel database. Il blocco A-B deve ancora superare K4/K5/K6.
+È presente il due lotti con28ricette validate,con fotografia2Hdi prova e verifica indipendente. Correzioni alle ricette esistenti ancora0. Nessuna scrittura nel database. Il blocco A-B deve ancora superare K4/K5/K6.
 
 Il validatore `strumenti/valida-lotto-offline.cjs` legge una fotografia e un array di1–20ricette con `ingredienti:[{food_id,grams}]`. Ogni ricetta comprende i normali campi del catalogo più `controlli_autore`:mappa esplicita `titolo_ingredienti` e revisione di cucina italiana,tempi,completezza dei passi,ingredienti nei passi e sicurezza. Non basta un esito automatico per dichiarare plausibile una ricetta.
 
@@ -15,3 +15,5 @@ Costruzione: `node generatore-py/strumenti/costruisci-2H-offline.cjs`. Senza lot
 Verifica indipendente: `.venv/bin/python -B strumenti/verifica-2H-offline.py --base ../banco/catalogo/2026-11-05-2G.json --fotografia ../banco/catalogo/2026-11-06-2H.json --lotti-dir catalogo-nuovo --classificazione dati/classificazione-SHA256.json --output catalogo-nuovo/verifica-indipendente-2H.json`.
 
 Il primo lotto è una preparazione della verifica di copertura4.4;non certifica il minimo globale né la chiusura A-B. Il banco nutrizionale2Hdovrà essere eseguito dopo il completamento dei lotti.
+
+Secondo lotto8/8validato. Il censimento aggiornato dei quattro domini finiti non ha carenze numeriche;non sostituisce le prove nutrizionali della settimana né il minimo globale. La2Hcorrente ha SHA03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6.

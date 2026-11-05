@@ -47537,8 +47537,8 @@
         "tecnica",
         "trasportabile"
       ],
-      "conteggio": 2201,
-      "chiavi_distinte": 2201,
+      "conteggio": 2209,
+      "chiavi_distinte": 2209,
       "righe": [
         {
           "id": "001fbf7e-0fb3-464e-ae9a-cc6ebedff881",
@@ -53066,6 +53066,63 @@
           "attrezzi_da_controllare": false
         },
         {
+          "id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "name": "Lenticchie con peperoni e carota",
+          "name_en": "Lentils with red peppers and carrot",
+          "meal_slot": "secondo",
+          "prep_min": 8,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 9.2,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": true,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": true,
+          "steps": [
+            "Scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+            "Lava peperoni e carota sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+            "Taglia i peperoni a strisce sottili per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+            "Grattugia la carota grossolanamente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+            "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+            "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+          ],
+          "steps_en": [
+            "Drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+            "Wash the red peppers and carrot under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+            "Cut the red peppers into thin strips for 2 min, because evenly sized pieces spread through the pulses without overpowering their flavour.",
+            "Grate the carrot coarsely for 2 min, because evenly sized pieces spread through the pulses without overpowering their flavour.",
+            "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+            "Dress the pulses and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+          ],
+          "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+          "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio; non lasciare il pasto a temperatura ambiente oltre120min,oltre60min se supera32°C. Avanzi entro2giorni come regola dell’app;riscaldamento degli avanzi a74°C.",
+          "fonti_sicurezza": [
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+            "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "proteina_principale",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ]
+        },
+        {
           "id": "1701f535-9e7e-4263-820e-c9c63f547f7c",
           "name": "Farinata di ceci",
           "paese": "italia",
@@ -54951,6 +55008,65 @@
           "attrezzi_da_controllare": false
         },
         {
+          "id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "name": "Lenticchie con radicchio e cipollotto",
+          "name_en": "Lentils with radicchio and spring onion",
+          "meal_slot": "secondo",
+          "prep_min": 10,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 9.2,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": false,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": false,
+          "steps": [
+            "Lava radicchio e cipollotto sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+            "Taglia radicchio e cipollotto in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+            "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+            "Cuoci radicchio e cipollotto in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+            "Mentre le verdure cuociono, scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+            "Scalda le lenticchie insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+            "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+          ],
+          "steps_en": [
+            "Wash the radicchio and spring onion under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+            "Cut the radicchio and spring onion into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+            "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+            "Cook the radicchio and spring onion in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+            "While the vegetables cook, drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+            "Heat the lentils with the vegetables for 2 min, because the pulses need to warm through without losing their texture.",
+            "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+          ],
+          "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+          "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio; non lasciare il pasto a temperatura ambiente oltre120min,oltre60min se supera32°C. Avanzi entro2giorni come regola dell’app;riscaldamento degli avanzi a74°C.",
+          "fonti_sicurezza": [
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+            "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "proteina_principale",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ]
+        },
+        {
           "id": "22222222-0001-0001-0001-000000000001",
           "name": "Riso con verdure",
           "paese": "italia",
@@ -56726,6 +56842,65 @@
           "attrezzi_da_controllare": true
         },
         {
+          "id": "277cb04a-db25-54e4-aa65-14c177edb782",
+          "name": "Ceci con bietole al limone",
+          "name_en": "Chickpeas with chard and lemon",
+          "meal_slot": "secondo",
+          "prep_min": 10,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 9.2,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": false,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": false,
+          "steps": [
+            "Lava bietole sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+            "Taglia bietole in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+            "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+            "Cuoci bietole in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+            "Mentre le verdure cuociono, sciacqua i ceci in scatola nel colino per 1 min, perché il liquido di conservazione non copra il condimento.",
+            "Scalda i ceci insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+            "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+          ],
+          "steps_en": [
+            "Wash the chard under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+            "Cut the chard into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+            "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+            "Cook the chard in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+            "While the vegetables cook, rinse the chickpeas from the can in a sieve for 1 min, because the preserving liquid would otherwise overpower the dressing.",
+            "Heat the chickpeas with the vegetables for 2 min, because the pulses need to warm through without losing their texture.",
+            "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+          ],
+          "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+          "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio; non lasciare il pasto a temperatura ambiente oltre120min,oltre60min se supera32°C. Avanzi entro2giorni come regola dell’app;riscaldamento degli avanzi a74°C.",
+          "fonti_sicurezza": [
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+            "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "verdura",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ]
+        },
+        {
           "id": "278008c6-9dd4-47a7-bc86-a009d1d888cd",
           "name": "Salmone e barbabietola",
           "paese": "stati_uniti",
@@ -57340,6 +57515,63 @@
           "freddo": false,
           "freddo_stimato": true,
           "attrezzi_da_controllare": false
+        },
+        {
+          "id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "name": "Ceci con sedano e pomodorini",
+          "name_en": "Chickpeas with celery and cherry tomatoes",
+          "meal_slot": "secondo",
+          "prep_min": 8,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 9.2,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": true,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": true,
+          "steps": [
+            "Sciacqua i ceci in scatola nel colino per 1 min, perché il liquido di conservazione non copra il condimento.",
+            "Lava sedano e pomodorini sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+            "Taglia il sedano a fettine sottili per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+            "Taglia i pomodorini a metà per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+            "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+            "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+          ],
+          "steps_en": [
+            "Rinse the chickpeas from the can in a sieve for 1 min, because the preserving liquid would otherwise overpower the dressing.",
+            "Wash the celery and cherry tomatoes under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+            "Cut the celery into thin slices for 2 min, because evenly sized pieces spread through the pulses without overpowering their flavour.",
+            "Cut the cherry tomatoes into halves for 2 min, because evenly sized pieces spread through the pulses without overpowering their flavour.",
+            "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+            "Dress the pulses and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+          ],
+          "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+          "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio; non lasciare il pasto a temperatura ambiente oltre120min,oltre60min se supera32°C. Avanzi entro2giorni come regola dell’app;riscaldamento degli avanzi a74°C.",
+          "fonti_sicurezza": [
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+            "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "proteina_principale",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ]
         },
         {
           "id": "2a4cfa17-e918-5a8b-82e0-f16c53971081",
@@ -61433,6 +61665,61 @@
           "freddo": false,
           "freddo_stimato": true,
           "attrezzi_da_controllare": false
+        },
+        {
+          "id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+          "name": "Cannellini con finocchi al limone",
+          "name_en": "Cannellini beans with fennel and lemon",
+          "meal_slot": "secondo",
+          "prep_min": 6,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 9.2,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": true,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": true,
+          "steps": [
+            "Scola i cannellini già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+            "Lava finocchi sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
+            "Affetta i finocchi molto sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
+            "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
+            "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+          ],
+          "steps_en": [
+            "Drain the cannellini beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+            "Wash the fennel under running water for 1 min, because clean surfaces make the ingredients ready to eat raw.",
+            "Slice the fennel very thinly for 2 min, because evenly sized pieces spread through the pulses without overpowering their flavour.",
+            "Whisk the olive oil, lemon juice and salt for 1 min, because an even dressing coats the ingredients without pooling.",
+            "Dress the pulses and prepared ingredients with the mixture for 1 min, because every portion needs the same balance of flavours."
+          ],
+          "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+          "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio; non lasciare il pasto a temperatura ambiente oltre120min,oltre60min se supera32°C. Avanzi entro2giorni come regola dell’app;riscaldamento degli avanzi a74°C.",
+          "fonti_sicurezza": [
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+            "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "proteina_principale",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ]
         },
         {
           "id": "3d053b08-9dee-4388-bd7b-9f132d3b688f",
@@ -77018,6 +77305,64 @@
           "attrezzi_da_controllare": false
         },
         {
+          "id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+          "name": "Gallette di riso con mela, uvetta e lino",
+          "name_en": "Rice cakes with apple, raisins and flaxseed",
+          "meal_slot": "colazione",
+          "prep_min": 7,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 8.5,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": true,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": true,
+          "steps": [
+            "Lava la mela sotto acqua corrente per 1 min, perché la buccia pulita possa restare nella colazione.",
+            "Rimuovi il torsolo della mela per 1 min, perché la parte dura e i semi non entrino nella preparazione.",
+            "Affetta la mela sottilmente per 1 min, perché fettine regolari siano comode da mangiare insieme alle gallette.",
+            "Mescola la mela con l’uvetta in una ciotola per 1 min, perché la dolcezza si distribuisca senza zucchero aggiunto.",
+            "Distribuisci la marmellata sulle gallette per 1 min, perché uno strato sottile dia sapore senza bagnare troppo la base.",
+            "Distribuisci i semi di lino macinati sulla frutta per 1 min, perché una piccola quantità si ripartisca in modo uniforme.",
+            "Disponi le gallette accanto alla frutta per 1 min, perché restino croccanti fino al momento di mangiarle."
+          ],
+          "steps_en": [
+            "Wash the apple under running water for 1 min, because a clean peel can stay in the breakfast.",
+            "Remove the apple core for 1 min, because the tough centre and seeds should stay out of the bowl.",
+            "Slice the apple thinly for 1 min, because evenly sized slices are easy to eat alongside the rice cakes.",
+            "Mix the apple with the raisins in a bowl for 1 min, because the sweetness should spread without added sugar.",
+            "Spread the jam over the rice cakes for 1 min, because a thin layer adds flavour without soaking the base.",
+            "Scatter the ground flaxseed over the fruit for 1 min, because a small amount should spread evenly through the bowl.",
+            "Arrange the rice cakes beside the fruit for 1 min, because they should stay crisp until they are eaten."
+          ],
+          "note_ingredienti": "Pesi edibili. Semi di lino già macinati,idonei al consumo a crudo secondo l’etichetta:10g nella ricetta;il generatore limita il totale giornaliero a15g. Frutta e gallette restano separate fino al consumo.",
+          "note_conservazione": "Conserva la frutta preparata a 4°C o meno;per il trasporto usa una borsa termica con ghiaccio. Le gallette vanno in un contenitore asciutto separato.",
+          "fonti_sicurezza": [
+            "https://www.bfr.bund.de/en/notification/hydrocyanic-acid-and-cadmium-in-linseeds/",
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "frutta",
+          "ruoli_coperti": [
+            "frutta"
+          ]
+        },
+        {
           "id": "793a0dc7-71c7-4fcd-884d-4544a41058c9",
           "name": "Anginares me lemoni",
           "paese": "grecia",
@@ -79528,6 +79873,64 @@
           "freddo": true,
           "freddo_stimato": true,
           "attrezzi_da_controllare": false
+        },
+        {
+          "id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+          "name": "Gallette di riso con pera, uvetta e lino",
+          "name_en": "Rice cakes with pear, raisins and flaxseed",
+          "meal_slot": "colazione",
+          "prep_min": 7,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 8.5,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": true,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": true,
+          "steps": [
+            "Lava la pera sotto acqua corrente per 1 min, perché la buccia pulita possa restare nella colazione.",
+            "Rimuovi il torsolo della pera per 1 min, perché la parte dura e i semi non entrino nella preparazione.",
+            "Affetta la pera sottilmente per 1 min, perché fettine regolari siano comode da mangiare insieme alle gallette.",
+            "Mescola la pera con l’uvetta in una ciotola per 1 min, perché la dolcezza si distribuisca senza zucchero aggiunto.",
+            "Distribuisci la marmellata sulle gallette per 1 min, perché uno strato sottile dia sapore senza bagnare troppo la base.",
+            "Distribuisci i semi di lino macinati sulla frutta per 1 min, perché una piccola quantità si ripartisca in modo uniforme.",
+            "Disponi le gallette accanto alla frutta per 1 min, perché restino croccanti fino al momento di mangiarle."
+          ],
+          "steps_en": [
+            "Wash the pear under running water for 1 min, because a clean peel can stay in the breakfast.",
+            "Remove the pear core for 1 min, because the tough centre and seeds should stay out of the bowl.",
+            "Slice the pear thinly for 1 min, because evenly sized slices are easy to eat alongside the rice cakes.",
+            "Mix the pear with the raisins in a bowl for 1 min, because the sweetness should spread without added sugar.",
+            "Spread the jam over the rice cakes for 1 min, because a thin layer adds flavour without soaking the base.",
+            "Scatter the ground flaxseed over the fruit for 1 min, because a small amount should spread evenly through the bowl.",
+            "Arrange the rice cakes beside the fruit for 1 min, because they should stay crisp until they are eaten."
+          ],
+          "note_ingredienti": "Pesi edibili. Semi di lino già macinati,idonei al consumo a crudo secondo l’etichetta:10g nella ricetta;il generatore limita il totale giornaliero a15g. Frutta e gallette restano separate fino al consumo.",
+          "note_conservazione": "Conserva la frutta preparata a 4°C o meno;per il trasporto usa una borsa termica con ghiaccio. Le gallette vanno in un contenitore asciutto separato.",
+          "fonti_sicurezza": [
+            "https://www.bfr.bund.de/en/notification/hydrocyanic-acid-and-cadmium-in-linseeds/",
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "frutta",
+          "ruoli_coperti": [
+            "frutta"
+          ]
         },
         {
           "id": "85d8bd1e-ee13-43b5-8363-1eadf8a4595d",
@@ -143662,6 +144065,65 @@
           "attrezzi_da_controllare": false
         },
         {
+          "id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+          "name": "Borlotti con zucchine al limone",
+          "name_en": "Borlotti beans with courgettes and lemon",
+          "meal_slot": "secondo",
+          "prep_min": 10,
+          "cucina": "europea",
+          "paese": "italia",
+          "mercati": [
+            "it"
+          ],
+          "profilo": "mediterraneo",
+          "famiglia": "mediterranea",
+          "tecnica": "semplice",
+          "occasione": "quotidiano",
+          "health_score": 9.2,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "base_amidacea": false,
+          "salsa_industriale": false,
+          "freddo": false,
+          "freddo_stimato": false,
+          "attrezzi": [],
+          "attrezzi_stimato": false,
+          "attrezzi_da_controllare": false,
+          "trasportabile": false,
+          "steps": [
+            "Lava zucchine sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
+            "Taglia zucchine in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
+            "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
+            "Cuoci zucchine in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
+            "Mentre le verdure cuociono, scola i borlotti già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
+            "Scalda i borlotti insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
+            "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+          ],
+          "steps_en": [
+            "Wash the courgettes under running water for 1 min, because clean ingredients are ready for the short cooking time.",
+            "Cut the courgettes into very thin pieces for 2 min, because a small thickness allows quick and even cooking.",
+            "Heat the olive oil in a frying pan for 1 min, because a warm base distributes heat without scorching the vegetables.",
+            "Cook the courgettes in the pan for 3 min, because thin pieces should become tender while keeping a pleasant texture.",
+            "While the vegetables cook, drain the borlotti beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
+            "Heat the borlotti beans with the vegetables for 2 min, because the pulses need to warm through without losing their texture.",
+            "Dress the dish with lemon juice and salt for 1 min, because acidity and seasoning need to spread evenly throughout it."
+          ],
+          "note_ingredienti": "Pesi edibili. Legumi già cotti e pronti al consumo; non partire dai legumi secchi. Cannellini, borlotti e lenticchie senza sale aggiunto; ceci scolati e sciacquati come indicato. Il tempo comprende l’assemblaggio o il riscaldamento, non una cottura dei legumi da secchi.",
+          "note_conservazione": "Per il trasporto freddo, conserva a 4°C o meno e usa una borsa termica con ghiaccio; non lasciare il pasto a temperatura ambiente oltre120min,oltre60min se supera32°C. Avanzi entro2giorni come regola dell’app;riscaldamento degli avanzi a74°C.",
+          "fonti_sicurezza": [
+            "https://ask.fsis.usda.gov/article/What-is-the-Danger-Zone",
+            "https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely"
+          ],
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "contiene_frutta_secca": false,
+          "ruolo_primario": "proteina_principale",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ]
+        },
+        {
           "id": "da3f5291-e079-4f61-b60b-4efed0099657",
           "name": "Porridge con manzana y nueces",
           "paese": "spagna",
@@ -155998,8 +156460,8 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 9021,
-      "chiavi_distinte": 9021,
+      "conteggio": 9064,
+      "chiavi_distinte": 9064,
       "righe": [
         {
           "grams": 180,
@@ -158382,6 +158844,36 @@
           "food_id": "peperone_giallo_it"
         },
         {
+          "dish_id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "food_id": "170393",
+          "grams": 100
+        },
+        {
+          "dish_id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "food_id": "173468",
+          "grams": 0.3
+        },
+        {
+          "dish_id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "food_id": "peperone_rosso_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+          "food_id": "succo_limone_it",
+          "grams": 10
+        },
+        {
           "grams": 11,
           "dish_id": "1701f535-9e7e-4263-820e-c9c63f547f7c",
           "food_id": "171413"
@@ -159327,6 +159819,36 @@
           "food_id": "spinaci_it"
         },
         {
+          "dish_id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "food_id": "173468",
+          "grams": 0.3
+        },
+        {
+          "dish_id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "food_id": "cipollotto_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "food_id": "radicchio_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+          "food_id": "succo_limone_it",
+          "grams": 10
+        },
+        {
           "grams": 120,
           "dish_id": "22222222-0001-0001-0001-000000000001",
           "food_id": "168877"
@@ -160127,6 +160649,31 @@
           "food_id": "uovo_grande_it"
         },
         {
+          "dish_id": "277cb04a-db25-54e4-aa65-14c177edb782",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "277cb04a-db25-54e4-aa65-14c177edb782",
+          "food_id": "173468",
+          "grams": 0.3
+        },
+        {
+          "dish_id": "277cb04a-db25-54e4-aa65-14c177edb782",
+          "food_id": "bietola_it",
+          "grams": 180
+        },
+        {
+          "dish_id": "277cb04a-db25-54e4-aa65-14c177edb782",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "277cb04a-db25-54e4-aa65-14c177edb782",
+          "food_id": "succo_limone_it",
+          "grams": 10
+        },
+        {
           "grams": 5,
           "dish_id": "278008c6-9dd4-47a7-bc86-a009d1d888cd",
           "food_id": "169230"
@@ -160445,6 +160992,36 @@
           "grams": 200,
           "dish_id": "29cf160e-2517-4300-850b-d3fb9cee3872",
           "food_id": "kale_it"
+        },
+        {
+          "dish_id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "food_id": "173468",
+          "grams": 0.3
+        },
+        {
+          "dish_id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "food_id": "pomodorini_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "food_id": "sedano_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+          "food_id": "succo_limone_it",
+          "grams": 10
         },
         {
           "dish_id": "2a4cfa17-e918-5a8b-82e0-f16c53971081",
@@ -162180,6 +162757,31 @@
           "grams": 160,
           "dish_id": "3cd21c4e-760a-423d-b81d-1fd9704bbec5",
           "food_id": "sardine_it"
+        },
+        {
+          "dish_id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+          "food_id": "173468",
+          "grams": 0.3
+        },
+        {
+          "dish_id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+          "food_id": "finocchi_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+          "food_id": "succo_limone_it",
+          "grams": 10
         },
         {
           "grams": 40,
@@ -169537,6 +170139,31 @@
           "food_id": "peperone_giallo_it"
         },
         {
+          "dish_id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+          "food_id": "gallette_riso_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+          "food_id": "mela_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+          "food_id": "semi_lino_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
           "grams": 280,
           "dish_id": "793a0dc7-71c7-4fcd-884d-4544a41058c9",
           "food_id": "169205"
@@ -170855,6 +171482,31 @@
           "grams": 180,
           "dish_id": "85897950-7c04-47ad-af44-6882839c1b4e",
           "food_id": "yogurt_magro_it"
+        },
+        {
+          "dish_id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+          "food_id": "gallette_riso_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+          "food_id": "pera_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+          "food_id": "semi_lino_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+          "food_id": "uvetta_it",
+          "grams": 20
         },
         {
           "grams": 12,
@@ -196077,6 +196729,31 @@
           "food_id": "aneto_it"
         },
         {
+          "dish_id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+          "food_id": "169291",
+          "grams": 150
+        },
+        {
+          "dish_id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+          "food_id": "173468",
+          "grams": 0.3
+        },
+        {
+          "dish_id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+          "food_id": "succo_limone_it",
+          "grams": 10
+        },
+        {
           "grams": 70,
           "dish_id": "da3f5291-e079-4f61-b60b-4efed0099657",
           "food_id": "avena_it"
@@ -203287,12 +203964,12 @@
     "decisione": "Continuazione notturna:solo file,overlay2G+lotti+correzioni;nessuna connessione al database.",
     "copertura_micronutrienti": {
       "calcium_mg_100g": {
-        "grammi_totali": 141851,
-        "grammi_noti": 141821,
-        "percentuale_grammi": 99.97885104793058,
+        "grammi_totali": 144395.8,
+        "grammi_noti": 144365.8,
+        "percentuale_grammi": 99.97922377243658,
         "alimenti_noti": 214,
         "alimenti_totali": 215,
-        "alimenti_obbligatori": 128,
+        "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [],
         "stato": "obbligatorio",
         "grammi_mancanti_per_alimento": {
@@ -203300,12 +203977,12 @@
         }
       },
       "iron_mg_100g": {
-        "grammi_totali": 141851,
-        "grammi_noti": 141821,
-        "percentuale_grammi": 99.97885104793058,
+        "grammi_totali": 144395.8,
+        "grammi_noti": 144365.8,
+        "percentuale_grammi": 99.97922377243658,
         "alimenti_noti": 214,
         "alimenti_totali": 215,
-        "alimenti_obbligatori": 128,
+        "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [],
         "stato": "obbligatorio",
         "grammi_mancanti_per_alimento": {
@@ -203313,12 +203990,12 @@
         }
       },
       "zinc_mg_100g": {
-        "grammi_totali": 141851,
-        "grammi_noti": 141821,
-        "percentuale_grammi": 99.97885104793058,
+        "grammi_totali": 144395.8,
+        "grammi_noti": 144365.8,
+        "percentuale_grammi": 99.97922377243658,
         "alimenti_noti": 214,
         "alimenti_totali": 215,
-        "alimenti_obbligatori": 128,
+        "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [],
         "stato": "obbligatorio",
         "grammi_mancanti_per_alimento": {
@@ -203326,12 +204003,12 @@
         }
       },
       "folate_ug_dfe_100g": {
-        "grammi_totali": 141851,
-        "grammi_noti": 141212,
-        "percentuale_grammi": 99.54952732092124,
+        "grammi_totali": 144395.8,
+        "grammi_noti": 143756.8,
+        "percentuale_grammi": 99.55746635289945,
         "alimenti_noti": 208,
         "alimenti_totali": 215,
-        "alimenti_obbligatori": 128,
+        "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [
           "cornflakes_it",
           "fiocchi_mais_sg_it"
@@ -203503,6 +204180,12 @@
         "file": "generatore-py/catalogo-nuovo/lotto-01.json",
         "sha256": "f0426b81075a8ce6c1cadf5b5b8ffb1a5a4bbd799a6298e53118b587e44b8168",
         "piatti": 20,
+        "correzioni": false
+      },
+      {
+        "file": "generatore-py/catalogo-nuovo/lotto-02.json",
+        "sha256": "e70dcb7ef4c31313c7aef96cb14f4cff9a03e4156f15d411712701c35627eafa",
+        "piatti": 8,
         "correzioni": false
       }
     ]
