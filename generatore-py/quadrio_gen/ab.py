@@ -191,7 +191,8 @@ class ModelloAB(Settimana):
   remaining=deadline-time.monotonic()
   if remaining<=.05:return None,cp_model.UNKNOWN,None
   checked=None
-  solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=self.seme%2147483648
+  solver=cp_model.CpSolver();solver.parameters.num_workers=R.WORKERS_RICERCA_PRINCIPALE;solver.parameters.random_seed=self.seme%2147483648
+  solver.parameters.interleave_search=True;solver.parameters.share_binary_clauses=False  # deterministico indipendentemente da num_workers, sat_parameters.proto; disattiva la condivisione clausole non necessaria con la ricerca interallacciata e non garantita deterministica dallo stesso commento.
   solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
   if not self.diagnostica and not(self.capacita_pronti_ab or{}).get('contraddizione'):
    # Il punto iniziale è solo un suggerimento,mai una prova di impossibilità.

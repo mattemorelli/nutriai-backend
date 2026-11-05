@@ -41,6 +41,7 @@ ANCORA_G=10  # genera.js:473, proteina effettiva della ricetta base.
 ANCORA_FRAZIONE=F(1,4)  # stessa fonte.
 REGEX_PESO=40  # genera.js:453, solo ripiego gruppo proteico.
 WORKERS=1  # brief, tecnologia e riproducibilità.
+WORKERS_RICERCA_PRINCIPALE=10  # decisione notte 6 nov 2026: tutti i core della macchina (sysctl hw.physicalcpu=10); fisso, non os.cpu_count(), per tenere la prova di riproducibilità a parità di worker. Solo per risolvi_ab (unica ricerca che tocca il muro dei 20s); le altre ricerche (conflitti, proiezione, modello legacy) restano a WORKERS=1, FIXED/HINT/LP_SEARCH già deterministiche e già rapide: cambiarle senza misura violerebbe "semplificare non complicare".
 MAX_DETERMINISTIC_TIME=3.0  # budget tecnico per UNICA risoluzione settimanale.
 MAX_DETERMINISTIC_TIME_CON_SUGGERIMENTO=0.1  # budget tecnico della stessa risoluzione settimanale con suggerimento completo.
 PESO_CASUALE=0.001  # piccolo peso casuale richiesto dal brief.
