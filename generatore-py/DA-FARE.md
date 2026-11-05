@@ -61,3 +61,5 @@ Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86
 - Corretto nel Python l'inviluppo olio:al passo5usava ancora5g invece dei3g autorizzati. Tetti15/37g invariati.
 - E29 ora ha prova minima discreta Avanzi+Ripetizioni e replay indipendente positivo;rifare il banco sul nuovo commit. Nessun declassamento dei micronutrienti giustificato dai soli timeout.
 - Varietà sotto50%nel primo banco completo:P21,E10,E15,E24. Verificare dopo il nuovo suggerimento;non cambiare soglie o profili.
+
+- SuitePython completa dopo le correzioni:53PASSA/2FALLISCE(solo durata nei test storici2FdiP34eP07,44,4/49,0s contro30). Sono in ripetizione senza altre generazioni concorrenti;non alzare la soglia per farli passare. I22testA-B/nuove regole passano.

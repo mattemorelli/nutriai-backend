@@ -1,0 +1,606 @@
+[
+  {
+    "id": "P05",
+    "descrizione": "M, 25 anni, 80 kg, 2800 kcal; onnivoro; cena 40 min",
+    "sesso": "M",
+    "eta": 25,
+    "altezza_cm": 182,
+    "peso_kg": 80,
+    "kcal": 2800,
+    "forza_min_settimana": 120,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ]
+  },
+  {
+    "id": "P11",
+    "descrizione": "M, 30 anni, 80 kg, 2900 kcal; pescetariano; cena 40 min",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 181,
+    "peso_kg": 80,
+    "kcal": 2900,
+    "forza_min_settimana": 0,
+    "dieta": "pescetariano",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ]
+  },
+  {
+    "id": "P21",
+    "descrizione": "M, 34 anni, 74 kg, 2600 kcal; vegetariano; cena 40 min; glutine allergia assoluto",
+    "sesso": "M",
+    "eta": 34,
+    "altezza_cm": 178,
+    "peso_kg": 74,
+    "kcal": 2600,
+    "forza_min_settimana": 0,
+    "dieta": "vegetariano",
+    "vincoli": [
+      {
+        "categoria": "glutine",
+        "tipo": "allergia",
+        "severita": "assoluto"
+      }
+    ],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ]
+  },
+  {
+    "id": "P23",
+    "descrizione": "F, 31 anni, 60 kg, 1800 kcal; onnivoro; cena 15 min",
+    "sesso": "F",
+    "eta": 31,
+    "altezza_cm": 165,
+    "peso_kg": 60,
+    "kcal": 1800,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 15,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ]
+  },
+  {
+    "id": "P24",
+    "descrizione": "M, 33 anni, 76 kg, 2400 kcal; onnivoro; cena 15 min; senza forno",
+    "sesso": "M",
+    "eta": 33,
+    "altezza_cm": 179,
+    "peso_kg": 76,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 15,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura"
+    ]
+  },
+  {
+    "id": "P33",
+    "descrizione": "M, 48 anni, 110 kg, 2600 kcal; onnivoro; cena 40 min",
+    "sesso": "M",
+    "eta": 48,
+    "altezza_cm": 175,
+    "peso_kg": 110,
+    "kcal": 2600,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ]
+  },
+  {
+    "id": "P34",
+    "descrizione": "M, 29 anni, 90 kg, 3500 kcal; pescetariano; cena 40 min",
+    "sesso": "M",
+    "eta": 29,
+    "altezza_cm": 185,
+    "peso_kg": 90,
+    "kcal": 3500,
+    "forza_min_settimana": 120,
+    "dieta": "pescetariano",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ]
+  },
+  {
+    "id": "P35",
+    "descrizione": "M, 31 anni, 80 kg, 2900 kcal; onnivoro; cena 25 min; pranzo fuori nei feriali",
+    "sesso": "M",
+    "eta": 31,
+    "altezza_cm": 181,
+    "peso_kg": 80,
+    "kcal": 2900,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 25,
+    "pranzo_fuori": true,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ]
+  },
+  {
+    "id": "E01",
+    "descrizione": "Estremo energetico autorizzato 1200",
+    "sesso": "M",
+    "eta": 18,
+    "altezza_cm": 178,
+    "peso_kg": 40,
+    "kcal": 1200,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Estremo energetico autorizzato 1200"
+  },
+  {
+    "id": "E04",
+    "descrizione": "Estremo energetico autorizzato 2800",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2800,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Estremo energetico autorizzato 2800"
+  },
+  {
+    "id": "E05",
+    "descrizione": "Estremo energetico autorizzato 4000",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 4000,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Estremo energetico autorizzato 4000"
+  },
+  {
+    "id": "E06",
+    "descrizione": "Estremo energetico autorizzato 5000",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 5000,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Estremo energetico autorizzato 5000"
+  },
+  {
+    "id": "E10",
+    "descrizione": "Copertura dieta vegano",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "vegano",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Copertura dieta vegano"
+  },
+  {
+    "id": "E15",
+    "descrizione": "Allergia singola molluschi",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "molluschi"
+      }
+    ],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Allergia singola molluschi"
+  },
+  {
+    "id": "E22",
+    "descrizione": "Combinazione stretta frutta_guscio,soia",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "frutta_guscio"
+      },
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "soia"
+      }
+    ],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Combinazione stretta frutta_guscio,soia"
+  },
+  {
+    "id": "E23",
+    "descrizione": "Combinazione stretta glutine,lattosio,frutta_guscio,crostacei,molluschi,uova,soia",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "vegano",
+    "vincoli": [
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "glutine"
+      },
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "lattosio"
+      },
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "frutta_guscio"
+      },
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "crostacei"
+      },
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "molluschi"
+      },
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "uova"
+      },
+      {
+        "tipo": "allergia",
+        "severita": "assoluto",
+        "categoria": "soia"
+      }
+    ],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Combinazione stretta glutine,lattosio,frutta_guscio,crostacei,molluschi,uova,soia"
+  },
+  {
+    "id": "E24",
+    "descrizione": "Tempo cena 10",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 10,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Tempo cena 10"
+  },
+  {
+    "id": "E29",
+    "descrizione": "Pranzo fuori e minimo1giorno cucina",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 10,
+    "pranzo_fuori": true,
+    "giorni_cucina": [
+      1
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Pranzo fuori e minimo1giorno cucina"
+  },
+  {
+    "id": "E51",
+    "descrizione": "Estremo antropometrico minimo",
+    "sesso": "F",
+    "eta": 100,
+    "altezza_cm": 140,
+    "peso_kg": 40,
+    "kcal": 1200,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Estremo antropometrico minimo"
+  },
+  {
+    "id": "E52",
+    "descrizione": "Estremo antropometrico massimo entro5000kcal",
+    "sesso": "M",
+    "eta": 18,
+    "altezza_cm": 210,
+    "peso_kg": 220,
+    "kcal": 5000,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "motivazione": "Estremo antropometrico massimo entro5000kcal"
+  }
+]
