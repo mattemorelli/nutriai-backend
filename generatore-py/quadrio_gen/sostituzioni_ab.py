@@ -1,0 +1,173 @@
+"""Tre sostituzioni nella sessione della settimana già generata."""
+import copy
+import hashlib
+import json
+import time
+from fractions import Fraction as F
+from ortools.sat.python import cp_model
+from . import regole as R
+from .ab import contesto,metadati_nutrizionali
+from .formato import piano as formato
+from .servizio_ab import duplicati_colazioni
+from .blocchi_ab import riordina,verifica_piano
+from .storico_ab import riepilogo
+
+
+def firma(plan):
+    rows=[(d['giorno'],m['id'],[(x['dish_id'],[(i['food_id'],i['grammi'])for i in x['ingredienti']])for x in m['piatti']])for d in plan['giorni']for m in d['pasti']]
+    return hashlib.sha256(json.dumps(rows,separators=(',',':'),sort_keys=True).encode()).hexdigest()
+
+
+class Sessione:
+    def __init__(self,w,solver,base):
+        self.w=w;self.base=copy.deepcopy(base);self.firma=firma(base)
+        self.valori={x.index:solver.value(x)for v in w.voci for x in [v.scelta,v.fattore,*v.oli.values()]}
+
+    def sostituisci(self,plan,cell,budget=1.85):
+        start=time.monotonic();deadline=start+budget
+        if isinstance(budget,bool)or not isinstance(budget,(int,float))or not 0<budget<=1.85:raise ValueError('Budget sostituzione fuori limite')
+        if firma(plan)!=self.firma:raise ValueError('Piano diverso dalla sessione preparata')
+        if not isinstance(cell,dict)or set(cell)!={'giorno','pasto','posizione'}:raise ValueError('Casella non valida')
+        day,meal,pos=cell['giorno'],cell['pasto'],cell['posizione']
+        if isinstance(day,bool)or not isinstance(day,int)or day not in range(1,8)or isinstance(pos,bool)or not isinstance(pos,int)or pos<0:raise ValueError('Casella non valida')
+        srcday=next((d for d in plan['giorni']if d['giorno']==day),None)
+        if srcday is None:raise ValueError('Giorno assente dal piano')
+        srcmeal=next((m for m in srcday['pasti']if m['id']==meal),None)
+        if srcmeal is None or pos>=len(srcmeal['piatti']):raise ValueError('Casella assente dal piano')
+        old=srcmeal['piatti'][pos];w=self.w;composed=old.get('componenti_colazione')
+        target=[v for v in w.pasti[day,meal]if v.ricetta.riga['id']==old['dish_id']]
+        if not composed and len(target)!=1:raise ValueError('Piatto della sessione non riconosciuto')
+        if any(r['giorno']==day and r['pasto']==meal and r['posizione']==pos for r in w.blocchi_applicati):
+            return {'esito':'casella_bloccata','proposte':[],'tempo_ms':(time.monotonic()-start)*1000,'completo':False}
+        others={x['dish_id']for i,x in enumerate(srcmeal['piatti'])if i!=pos}
+        breakfast=meal=='colazione'
+        if breakfast:pool=[v for v in w.pasti[day,meal]if v.ricetta.riga['id']not in others]
+        else:pool=[v for v in w.pasti[day,meal]if v.ricetta.riga['meal_slot']==old['slot']and v.ricetta.riga['id']not in others and (old['slot']!='contorno'or v.ricetta.gruppo_contorno==target[0].ricetta.gruppo_contorno or v.ricetta.gruppo_contorno in ('base','pane')and target[0].ricetta.gruppo_contorno in ('base','pane'))]
+        free={v.scelta.index for v in pool};m=w.m.clone();m.clear_hints();m.clear_objective()
+        for v in w.voci:
+            if v.scelta.index in free:continue
+            variables=[v.scelta]if v.giorno==day and self.valori[v.scelta.index]else[v.scelta,v.fattore,*v.oli.values()]
+            for x in variables:m.add(m.get_int_var_from_proto_index(x.index)==self.valori[x.index])
+        if composed:
+            original=[v.scelta for v in pool if v.ricetta.riga.get('_ab_componente')in composed];m.add(sum(original)<=len(composed)-1)
+        else:
+            m.add(target[0].scelta==0)
+            if not breakfast:m.add(sum(v.scelta for v in pool)==1)
+        suggestions=[];statuses=[];component_ids=['componente:'+fid for fid,f in w.catalogo.foods.items()if f.get('componente_colazione')]
+        with contesto(w.profilo,w.step,component_ids):
+            while len(suggestions)<3 and deadline-time.monotonic()>.16:
+                solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=w.seme%2147483648
+                solver.parameters.max_time_in_seconds=max(.01,(deadline-time.monotonic()-.12)/(3-len(suggestions)));solver.parameters.repair_hint=False
+                solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0;solver.parameters.stop_after_first_solution=True
+                status=solver.solve(m);statuses.append(solver.status_name(status))
+                if status not in(cp_model.FEASIBLE,cp_model.OPTIMAL):break
+                days=[[]for _ in range(7)]
+                for v in w.voci:
+                    if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
+                view=copy.copy(w);view.m=m
+                if duplicati_colazioni(view,days):continue
+                out=formato(w.catalogo,days,w.seme,self.base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal'])
+                out=metadati_nutrizionali(out,w.catalogo,w.profilo);out=riordina(out,w.blocchi_applicati)
+                out['concessioni']=copy.deepcopy(self.base['concessioni']);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
+                out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi);out['inizio_settimana']=self.base['inizio_settimana']
+                out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
+                out['diagnostica']['ricette_escluse_dati_non_verificabili']=w.catalogo.ricette_non_verificabili
+                replacement=next(mm for d in out['giorni']if d['giorno']==day for mm in d['pasti']if mm['id']==meal)
+                new=[d for d in replacement['piatti']if d['dish_id']not in others]
+                if len(new)!=1:raise AssertionError('Sostituzione non limitata a un piatto')
+                newdish=new[0];order=[newdish['dish_id']if i==pos else d['dish_id']for i,d in enumerate(srcmeal['piatti'])];byid={d['dish_id']:d for d in replacement['piatti']}
+                if set(order)!=set(byid)or len(order)!=len(byid):raise AssertionError('Altre portate del pasto cambiate')
+                replacement['piatti']=[byid[rid]for rid in order];verifica_piano(out,w.profilo.get('bloccati',[]))
+                out['tempo_ms']=(time.monotonic()-start)*1000
+                changes=[]
+                before={ (d['giorno'],mm['id'],x['dish_id']):x for d in plan['giorni']for mm in d['pasti']for x in mm['piatti'] }
+                for d in out['giorni']:
+                    for mm in d['pasti']:
+                        for x in mm['piatti']:
+                            prior=before.get((d['giorno'],mm['id'],x['dish_id']))
+                            if prior is not None and any(abs(i['grammi']-j['grammi'])>1e-8 for i,j in zip(prior['ingredienti'],x['ingredienti'])):
+                                changes.append({'giorno':d['giorno'],'pasto':mm['id'],'dish_id':x['dish_id'],'porzione_prima_g':prior['porzione_g'],'porzione_dopo_g':x['porzione_g']})
+                out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
+        out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
+        out['diagnostica']['ricette_escluse_dati_non_verificabili']=cat.ricette_non_verificabili
+        token=registra(w,solver,out);out['sessione_sostituzioni']=token
+                suggestions.append({'piatto':newdish,'piano':out,'riequilibri':changes,'sessione_sostituzioni':token})
+                if newdish.get('componenti_colazione'):
+                    ids=set(newdish['componenti_colazione']);m.add(sum(v.scelta for v in pool if v.ricetta.riga.get('_ab_componente')in ids)<=len(ids)-1)
+                else:
+                    for v in pool:
+                        if v.ricetta.riga['id']==newdish['dish_id']:m.add(v.scelta==0)
+        return {'esito':'alternative','proposte':suggestions,'completo':len(suggestions)==3,'tempo_ms':(time.monotonic()-start)*1000,'stati_ricerca':statuses,'altre_ricette_fisse':True,'riequilibrio_solo_giorno':day}
+
+
+# Cache soltanto in memoria: fino a otto settimane/proposte recenti. I modelli
+# delle proposte condividono la stessa fotografia, senza copie sul disco.
+from collections import OrderedDict
+import secrets
+_SESSIONI=OrderedDict()
+
+
+def registra(w,solver,plan):
+    token=secrets.token_urlsafe(24)
+    _SESSIONI[token]=Sessione(w,solver,plan)
+    while len(_SESSIONI)>8:_SESSIONI.popitem(last=False)
+    return token
+
+
+def esegui_richiesta(request):
+    start=time.monotonic();token=request.get('sessione_sostituzioni')
+    if not isinstance(token,str)or token not in _SESSIONI:
+        return {'esito':'sessione_scaduta','proposte':[],'completo':False,'tempo_ms':(time.monotonic()-start)*1000,
+                'messaggio':'Prepara nuovamente questo piano prima di chiedere le alternative.'}
+    session=_SESSIONI[token];_SESSIONI.move_to_end(token)
+    result=session.sostituisci(request['piano'],request['casella'])
+    result['tempo_ms']=(time.monotonic()-start)*1000
+    return result
+
+
+def prepara_da_piano(request):
+    """Verifica una settimana salvata al livello originale, senza rigenerarla.
+
+    I vincoli temporanei su tutti i grammi sono solo nella copia di verifica;
+    la sessione conserva il modello libero, con gli eventuali blocchi reali.
+    Non accetta nuovi allentamenti o prove scritte nel piano dal chiamante.
+    """
+    from .ab import ModelloAB,prepara_catalogo,verifica_profilo
+    from .catalogo import carica
+    from .blocchi_ab import aggiungi as applica_blocchi
+    start=time.monotonic();base=request['piano'];p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal']
+    for field in('bloccati','storico_esiti'):
+        if field in request:p[field]=copy.deepcopy(request[field])
+    verifica_profilo(p)
+    if base.get('esito')!='piano'or not isinstance(base.get('giorni'),list)or {d.get('giorno')for d in base['giorni']}!=set(range(1,8))or len(base['giorni'])!=7:
+        raise ValueError('La preparazione richiede una settimana completa')
+    seed=base.get('seme')
+    if isinstance(seed,bool)or not isinstance(seed,int)or not 0<=seed<=0xffffffff:raise ValueError('Seme del piano non valido')
+    p['inizio_settimana']=base['inizio_settimana']
+    cat=prepara_catalogo(carica(request['fotografia'],request['fotografia_sha256']))
+    ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
+    with contesto(p,0,ids):
+        w=ModelloAB(cat,p,seed,request['protein_g_min'],False,0)
+        view=copy.copy(w);view.m=w.m.clone();view.m.clear_hints();view.m.clear_objective()
+        full=[{'giorno':d['giorno'],'pasti':d['pasti']}for d in base['giorni']]
+        view.profilo={**p,'bloccati':full};applica_blocchi(view)
+        solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=seed%2147483648
+        solver.parameters.max_time_in_seconds=1.5;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0;solver.parameters.repair_hint=False
+        status=solver.solve(view.m)
+        if status not in(cp_model.FEASIBLE,cp_model.OPTIMAL):
+            return {'esito':'piano_non_preparabile','stato_ricerca':solver.status_name(status),'tempo_ms':(time.monotonic()-start)*1000,
+                    'messaggio':'Queste quantità non sono state confermate con il profilo e le regole originali attuali. Nessuna prova di impossibilità della persona.'}
+        days=[[]for _ in range(7)]
+        for v in w.voci:
+            if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
+        if duplicati_colazioni(view,days):
+            return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Le ripetizioni della colazione non rispettano la regola originale.'}
+        out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal']);out=metadati_nutrizionali(out,cat,p)
+        out=riordina(out,view.blocchi_applicati);verifica_piano(out,full)
+        out['concessioni']=[];out['gradino']={'id':'AB_0','soglia_salute':6};out['diagnostica']['prove_allentamenti']=[]
+        out['diagnostica']['preparato_da_piano']=True;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
+        out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
+        out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
+        out['diagnostica']['ricette_escluse_dati_non_verificabili']=cat.ricette_non_verificabili
+        token=registra(w,solver,out);out['sessione_sostituzioni']=token
+        return {'esito':'piano_preparato','piano':out,'sessione_sostituzioni':token,'tempo_ms':(time.monotonic()-start)*1000}
