@@ -54,3 +54,6 @@ Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86
 - STOP1.1 precedente superato dal criterio ponderato e dalle stime autorizzate in chat. Nessun DB modificato: 2G/2H solo offline.
 
 - Test storici del banco:59PASSA prima della revisione;dopo A-B34PASSA/25FALLISCE perché fixture/snapshot impongono regole precedenti e mancano i nuovi dati. Migrare a scenariA-B mantenendo i controlli sostanziali;non ridurre i nuovi criteri per farli passare.9testA-B dedicati già passano.
+
+- Banco A-B completo in corso sul commit0cc1ac1:prima di cambiare ancora il risolutore conservare tutti i risultati e i tempi. P05/101ha già restituitoUNKNOWN;non è un'impossibilità dimostrata. Verificare il confine tecnico2800kcal del punto iniziale senza cambiare la regola del terzo spuntino,che resta soltanto sopra2800.
+- FASE4e:contratto in integrazione/calibrazione.md;registrare la prova kcal richiesta2250contro vecchio profilo2400 prima di dichiarare l'integrazione verificata. Nessun collegamento alla produzione.
