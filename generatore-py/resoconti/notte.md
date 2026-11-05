@@ -38,3 +38,13 @@ Nuova fotografia2G-revisione-sale,hasha1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80
 Il banco sui dati del sale rivisti è completo:1717ordinari34/36con2ricercheUNKNOWN,0errori;1735estremi35/52PASSA,1impossibile dimostrato(E29),16FALLISCE,con2abortC++. P95ordinari15,41s,max19,77s;estremi19,77s,max24,55s(sui154piani restituiti). La regressione2103disattiva repair_hint:0abortsu6prove,restano ricerche inconcluse. Le soglie non sono cambiate.
 
 Preparato il primo lotto reale di20ricette (10fredde,10calde),0scarti,0correzioni di ricette esistenti. Tutte20passano Cook,ruoli,voto econtrolli automatici;nessun alimento nuovo.2Hdi prova SHA d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766,verifica indipendente positiva. Rimangono carenze di6principali rapidi e2colazioni nel censimento dei filtri;non è il minimo globale.
+
+## Ripresa 6 novembre 2026 — Claude Code dopo Codex
+
+Ultimo commit letto come punto di partenza: be09ad2 (fase 4d, riuso protetto). Decisioni fino a FASE4d in decisioni-notte.md fino alla riga "pezzi e famiglia", tutte lette.
+
+PASSO0 fatto: volume dati (/System/Volumes/Data) al 100%, circa 1,1-1,2 GB liberi secondo df sia prima sia dopo (la riduzione misurata a livello di file non si riflette in df; nessuna snapshot locale tmutil trovata, causa non accertata, non ho forzato nulla). Compressi gzip-9 i risultati.json di 32 esecuzioni standard del banco (tenute intatte le ultime 3 più le 4 cartelle di rivalutazione, un tipo a parte ciascuna): banco/risultati 916M→502M, verifica integrità con gunzip -t e cmp prima di ogni rm, zero errori. Rimosse 347 cartelle __pycache__/.pytest_cache rigenerabili. Cartelle Codex in ~/Documents/Codex: solo 10MB reali (resto sono file iCloud non scaricati, progetto video "Quadrio" estraneo a nutriai), lasciate intatte perché non pertinenti e di impatto nullo.
+
+Stato ereditato confermato dai file del banco: 2H attuale, banco standard 2203 = 20/36 PASSA, 16 FALLISCE tutti per UNKNOWN a ~19,76s (nessuna impossibilità dimostrata); banco estremi 2223 = 42/52 PASSA, 10 FALLISCE stesso motivo, E29 FALLISCE a 15s (già impossibile dichiarato altrove con prova minima separata, qui il banco completo non lo riconferma come tale). K4 e K5 restano FALSE. 12 file ricette-cook*.json non tracciati in root lasciati fuori da git come da regola.
+
+Prossimo passo: PASSO2, verificare su documentazione ufficiale OR-Tools 9.15 se num_workers>1 con interleave_search dà risultati deterministici a parità di seme, poi misurare il banco standard 2H.
