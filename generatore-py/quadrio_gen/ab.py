@@ -108,7 +108,10 @@ class ModelloAB(Settimana):
 
  def aggiungi_ab(self):
   from .varieta_colazioni import aggiungi as varieta_colazioni
-  varieta_colazioni(self)
+  # Due rappresentazioni equivalenti:codici nei modelli piccoli,tagli validi
+  # dopo la soluzione nei modelli grandi. Nessun candidato è escluso.
+  self.varieta_colazioni_metodo='codice'if len(self.m.proto.variables)<=20000 else'tagli_validi'
+  if self.varieta_colazioni_metodo=='codice':varieta_colazioni(self)
   S=R.SCALA_NUTRIENTI;p=self.profilo;opts=set(p.get('attrezzi',[]));ar=target_micro(p);pri=target_micro(p,True);week={k:[]for k in MICRO};processati=[]
   for (g,pasto),vv in self.pasti.items():
    nonpane=[];minutes=[];processed=[];main=pasto in ('pranzo','cena')
