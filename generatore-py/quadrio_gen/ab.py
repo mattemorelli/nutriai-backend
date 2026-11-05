@@ -125,6 +125,8 @@ class ModelloAB(Settimana):
   # dopo la soluzione nei modelli grandi. Nessun candidato è escluso.
   self.varieta_colazioni_metodo='codice'if self.diagnostica or len(self.m.proto.variables)<=20000 or self.profilo['kcal']>=2500 else'tagli_validi'
   if self.varieta_colazioni_metodo=='codice':varieta_colazioni(self)
+  from .blocchi_ab import aggiungi as blocchi_utente
+  blocchi_utente(self)
   from .storico_ab import aggiungi as preferenze_storico
   preferenze_storico(self)
   S=R.SCALA_NUTRIENTI;p=self.profilo;opts=set(p.get('attrezzi',[]));ar=target_micro(p);pri=target_micro(p,True);week={k:[]for k in MICRO};processati=[]
@@ -219,9 +221,11 @@ class ModelloAB(Settimana):
       hint=suggerisci_proiezione()
       if hint is not None:origine='proiezione'
     if hint:
+     hint.update(self.hint_blocchi)
      # Gli ausiliari nuovi restano liberi. Il vecchio suggerimento tratta
      # la colazione come una scelta sola;la proiezione conosce i componenti.
      keep={var.index for v in self.voci if origine!='aritmetico'or v.pasto!='colazione'for var in ([v.scelta]if origine=='proiezione'else[v.scelta,v.fattore,*v.oli.values()])}
+     keep.update(self.hint_blocchi)
      for i,value in hint.items():
       if i in keep:self.m.add_hint(self.m.get_int_var_from_proto_index(i),value)
      solver.parameters.repair_hint=False;solver.parameters.hint_conflict_limit=10000

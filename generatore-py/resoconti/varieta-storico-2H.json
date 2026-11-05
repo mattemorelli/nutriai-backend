@@ -1,0 +1,93 @@
+{
+  "metodo": "Insiemi di dish_id principali proteici;minimo delle due percentuali direzionali. Conta il cambio delle ricette,non solo della posizione.",
+  "soglia": 0.5,
+  "profili": [
+    {
+      "profilo": "APP04-storico",
+      "semi_completi": true,
+      "piani_validi": true,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [
+        {
+          "semi": [
+            101,
+            202
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 1,
+          "diversi_A": 0.9285714285714286,
+          "diversi_B": 0.9285714285714286,
+          "minimo_direzioni": 0.9285714285714286,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 1,
+            "diversi_A": 0.9285714285714286,
+            "diversi_B": 0.9285714285714286,
+            "minimo_direzioni": 0.9285714285714286,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            101,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 3,
+          "diversi_A": 0.7857142857142857,
+          "diversi_B": 0.7857142857142857,
+          "minimo_direzioni": 0.7857142857142857,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 3,
+            "diversi_A": 0.7857142857142857,
+            "diversi_B": 0.7857142857142857,
+            "minimo_direzioni": 0.7857142857142857,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            202,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 6,
+          "diversi_A": 0.5714285714285714,
+          "diversi_B": 0.5714285714285714,
+          "minimo_direzioni": 0.5714285714285714,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 6,
+            "diversi_A": 0.5714285714285714,
+            "diversi_B": 0.5714285714285714,
+            "minimo_direzioni": 0.5714285714285714,
+            "passa": true
+          }
+        }
+      ],
+      "esito": "PASSA"
+    }
+  ],
+  "passano": 1,
+  "falliscono_varieta": 0,
+  "non_verificabili": 0,
+  "impossibili_dimostrati": 0,
+  "tempi": {
+    "campioni": 3,
+    "p95_ms": 7542.080540908501,
+    "massimo_ms": 7542.080540908501
+  },
+  "banco_parziale": false,
+  "banco": "banco/risultati/2026-11-05-2202/risultati.json",
+  "banco_sha256": "8265b42a6b40f1368123663f94b758c526d875b7eb63e8e5d5fef5b195f9b074"
+}

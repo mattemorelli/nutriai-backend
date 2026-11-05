@@ -1,0 +1,48 @@
+{
+  "banco": "banco/risultati/2026-11-05-2202/risultati.json",
+  "sha256_banco": "8265b42a6b40f1368123663f94b758c526d875b7eb63e8e5d5fef5b195f9b074",
+  "codice_commit": "3922c667dfd1cecd91bf6edfb357ea107c15225f",
+  "fotografia": {
+    "file": "banco/catalogo/2026-11-06-2H.json",
+    "sha256": "03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6",
+    "conteggi": {
+      "foods": 580,
+      "dishes": 2209,
+      "categorie": 17,
+      "alias_categoria": 95,
+      "dish_ingredients": 9064,
+      "tag_nutrizionali": 88,
+      "categorie_alimenti": 440,
+      "quadrio_internal.catalogo_versione": 1
+    }
+  },
+  "tutti_criteri_passano": true,
+  "errore_esecuzione": 0,
+  "baseline": "banco/risultati/2026-11-05-2155/risultati.json, P04/101",
+  "casi": [
+    {
+      "seme": 101,
+      "esito": "PASSA",
+      "tempo_s": 6.464367042062804,
+      "principali_precedenti_saltati": 14,
+      "saltati_ancora_presenti": 0,
+      "storico_non_riconosciuti": []
+    },
+    {
+      "seme": 202,
+      "esito": "PASSA",
+      "tempo_s": 6.585595707874745,
+      "principali_precedenti_saltati": 14,
+      "saltati_ancora_presenti": 0,
+      "storico_non_riconosciuti": []
+    },
+    {
+      "seme": 303,
+      "esito": "PASSA",
+      "tempo_s": 7.5420805409085006,
+      "principali_precedenti_saltati": 14,
+      "saltati_ancora_presenti": 0,
+      "storico_non_riconosciuti": []
+    }
+  ]
+}
