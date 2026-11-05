@@ -1,0 +1,88 @@
+{
+  "codice_commit": "f9b3ab503cef1622b9f2f1a495a2e55f466c3873",
+  "fotografia_sha256": "03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6",
+  "archivio": "prova-sostituzioni-2H.json.gz",
+  "sha256_archivio": "0e14f0fa3ce516ad0c63d96f5a8484e5984e16ef97f815b95911d20aaddb049b",
+  "casi": [
+    {
+      "nome": "generazione_con_sessione",
+      "esito": "piano",
+      "tempo_parete_ms": 6836.894332999999,
+      "tempo_servizio_ms": 6817.001458955929,
+      "proposte": 0,
+      "tutte_approvate": true
+    },
+    {
+      "nome": "sostituzione_0",
+      "esito": "alternative",
+      "tempo_parete_ms": 323.0588340000004,
+      "tempo_servizio_ms": 312.35625012777746,
+      "proposte": 3,
+      "tutte_approvate": true
+    },
+    {
+      "nome": "seconda_sostituzione_sul_piano_scelto",
+      "esito": "alternative",
+      "tempo_parete_ms": 370.5505000000003,
+      "tempo_servizio_ms": 359.2273329850286,
+      "proposte": 3,
+      "tutte_approvate": true
+    },
+    {
+      "nome": "preparazione_da_piano_0",
+      "esito": "piano_preparato",
+      "tempo_parete_ms": 3458.730834,
+      "tempo_servizio_ms": 3454.547333996743,
+      "proposte": 0,
+      "tutte_approvate": null
+    },
+    {
+      "nome": "sostituzione_1",
+      "esito": "alternative",
+      "tempo_parete_ms": 329.8912500000006,
+      "tempo_servizio_ms": 319.4478750228882,
+      "proposte": 3,
+      "tutte_approvate": true
+    },
+    {
+      "nome": "preparazione_da_piano_1",
+      "esito": "piano_preparato",
+      "tempo_parete_ms": 3430.9940829999996,
+      "tempo_servizio_ms": 3427.1822499576956,
+      "proposte": 0,
+      "tutte_approvate": null
+    },
+    {
+      "nome": "sostituzione_2",
+      "esito": "alternative",
+      "tempo_parete_ms": 340.2443750000002,
+      "tempo_servizio_ms": 329.9779579974711,
+      "proposte": 3,
+      "tutte_approvate": true
+    },
+    {
+      "nome": "preparazione_da_piano_2",
+      "esito": "piano_preparato",
+      "tempo_parete_ms": 3435.050958,
+      "tempo_servizio_ms": 3430.865833070129,
+      "proposte": 0,
+      "tutte_approvate": null
+    },
+    {
+      "nome": "sostituzione_3",
+      "esito": "alternative",
+      "tempo_parete_ms": 315.6414580000019,
+      "tempo_servizio_ms": 305.0739581231028,
+      "proposte": 3,
+      "tutte_approvate": true
+    },
+    {
+      "nome": "sessione_assente",
+      "esito": "sessione_scaduta",
+      "tempo_parete_ms": 1.0736670000005688,
+      "tempo_servizio_ms": 0.580082880333066,
+      "proposte": 0,
+      "tutte_approvate": null
+    }
+  ]
+}

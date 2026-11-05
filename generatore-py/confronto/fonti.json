@@ -1,0 +1,95 @@
+{
+  "fotografia_sha256": "03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6",
+  "casi": [
+    {
+      "profilo": "P04",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 6.2647839998826385,
+      "archivio": "banco/risultati/2026-11-05-2203/risultati.json",
+      "codice_commit": "3922c667dfd1cecd91bf6edfb357ea107c15225f",
+      "archivio_sha256": "459b206f649bafa8da7e1f6145d73acbcfa55a2b27e4e9331b49886328dc1567"
+    },
+    {
+      "profilo": "P08",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "FALLISCE",
+      "tempo_s": 2.967037082882598,
+      "archivio": "banco/risultati/2026-11-05-2203/risultati.json",
+      "codice_commit": "3922c667dfd1cecd91bf6edfb357ea107c15225f",
+      "archivio_sha256": "459b206f649bafa8da7e1f6145d73acbcfa55a2b27e4e9331b49886328dc1567"
+    },
+    {
+      "profilo": "P20",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 3.6257837919984013,
+      "archivio": "banco/risultati/2026-11-05-2203/risultati.json",
+      "codice_commit": "3922c667dfd1cecd91bf6edfb357ea107c15225f",
+      "archivio_sha256": "459b206f649bafa8da7e1f6145d73acbcfa55a2b27e4e9331b49886328dc1567"
+    },
+    {
+      "profilo": "P07",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 4.717099834000692,
+      "archivio": "banco/risultati/2026-11-05-2203/risultati.json",
+      "codice_commit": "3922c667dfd1cecd91bf6edfb357ea107c15225f",
+      "archivio_sha256": "459b206f649bafa8da7e1f6145d73acbcfa55a2b27e4e9331b49886328dc1567"
+    },
+    {
+      "profilo": "P18",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 5.316612208960578,
+      "archivio": "banco/risultati/2026-11-05-2203/risultati.json",
+      "codice_commit": "3922c667dfd1cecd91bf6edfb357ea107c15225f",
+      "archivio_sha256": "459b206f649bafa8da7e1f6145d73acbcfa55a2b27e4e9331b49886328dc1567"
+    },
+    {
+      "profilo": "E03",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 6.783225541934371,
+      "archivio": "banco/risultati/2026-11-05-2223/risultati.json",
+      "codice_commit": "8012893a25f1572624ec8c450b185e0f0e6bee5f",
+      "archivio_sha256": "7044a6d9fd0546da411730b3fd8a17e879f6fc4a7d2bdf16dc88508656638d6d"
+    },
+    {
+      "profilo": "E08",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 5.853797458810732,
+      "archivio": "banco/risultati/2026-11-05-2223/risultati.json",
+      "codice_commit": "8012893a25f1572624ec8c450b185e0f0e6bee5f",
+      "archivio_sha256": "7044a6d9fd0546da411730b3fd8a17e879f6fc4a7d2bdf16dc88508656638d6d"
+    },
+    {
+      "profilo": "E12",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 7.206641291966662,
+      "archivio": "banco/risultati/2026-11-05-2223/risultati.json",
+      "codice_commit": "8012893a25f1572624ec8c450b185e0f0e6bee5f",
+      "archivio_sha256": "7044a6d9fd0546da411730b3fd8a17e879f6fc4a7d2bdf16dc88508656638d6d"
+    },
+    {
+      "profilo": "E20",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "FALLISCE",
+      "tempo_s": 3.673784250160679,
+      "archivio": "banco/risultati/2026-11-05-2223/risultati.json",
+      "codice_commit": "8012893a25f1572624ec8c450b185e0f0e6bee5f",
+      "archivio_sha256": "7044a6d9fd0546da411730b3fd8a17e879f6fc4a7d2bdf16dc88508656638d6d"
+    },
+    {
+      "profilo": "E25",
+      "esito_101": "PASSA",
+      "esito_tre_semi": "PASSA",
+      "tempo_s": 5.3220353331416845,
+      "archivio": "banco/risultati/2026-11-05-2223/risultati.json",
+      "codice_commit": "8012893a25f1572624ec8c450b185e0f0e6bee5f",
+      "archivio_sha256": "7044a6d9fd0546da411730b3fd8a17e879f6fc4a7d2bdf16dc88508656638d6d"
+    }
+  ]
+}

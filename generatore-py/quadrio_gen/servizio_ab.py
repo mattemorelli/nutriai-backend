@@ -27,6 +27,7 @@ def duplicati_colazioni(w,scelte):
 
 def esegui(request,cat,inizio=None):
  if 'prepara_sostituzioni'in request and not isinstance(request['prepara_sostituzioni'],bool):raise ValueError('prepara_sostituzioni deve essere un booleano')
+ if 'riuso_ingredienti'in request and not isinstance(request['riuso_ingredienti'],bool):raise ValueError('riuso_ingredienti deve essere un booleano')
  start=time.monotonic()if inizio is None else inizio;deadline=start+24.5;p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal'];verifica_profilo(p)
  if 'bloccati'in request:p['bloccati']=copy.deepcopy(request['bloccati'])
  from .blocchi_ab import normalizza as normalizza_blocchi
@@ -58,6 +59,10 @@ def esegui(request,cat,inizio=None):
     from .storico_ab import riepilogo as riepilogo_storico
     out['diagnostica']['storico_esiti']=riepilogo_storico(out,w.storico_pesi);out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
     out['concessioni']=[{'regola':k,'frase':s}for k,s in RELAX[:step]];out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
+    if request.get('riuso_ingredienti',False):
+     from .riuso_ab import ottimizza as riuso_ingredienti
+     out,solver=riuso_ingredienti(w,solver,out,min(deadline-2,start+19.75))
+     out['tempo_ms']=(time.monotonic()-start)*1000
     if request.get('prepara_sostituzioni',False):
      from .sostituzioni_ab import registra as prepara_sessione
      out['sessione_sostituzioni']=prepara_sessione(w,solver,out)
