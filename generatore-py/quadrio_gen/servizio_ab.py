@@ -25,8 +25,8 @@ def duplicati_colazioni(w,scelte):
   w.regola('varieta_settimanale',sum(zs)<=R.VARIETA_SETTIMANALE)
  return bool(violations)
 
-def esegui(request,cat):
- start=time.monotonic();deadline=start+24.5;p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal'];verifica_profilo(p)
+def esegui(request,cat,inizio=None):
+ start=time.monotonic()if inizio is None else inizio;deadline=start+24.5;p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal'];verifica_profilo(p)
  if 'inizio_settimana'not in p:
   today=datetime.datetime.now(ZoneInfo('Europe/Rome')).date();p['inizio_settimana']=(today-datetime.timedelta(days=today.weekday())).isoformat()
  cat=prepara_catalogo(cat);component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')];proofs=[];seed=request['seme'];target=request['protein_g_min']
@@ -35,10 +35,10 @@ def esegui(request,cat):
   with contesto(p,step,component_ids):
    w=ModelloAB(cat,p,seed,target,False,step)
    while True:
-    days,status,solver=w.risolvi_ab(min(deadline-2,start+20))
+    days,status,solver=w.risolvi_ab(min(deadline-2,start+19.75))
     if days is not None and duplicati_colazioni(w,days):
      w.hint_correzione_colazioni={var.index:solver.value(var)for v in w.voci for var in[v.scelta,v.fattore,*v.oli.values()]}
-     if time.monotonic()>=min(deadline-2,start+20):return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Varietà della colazione non conclusa nel budget.')
+     if time.monotonic()>=min(deadline-2,start+19.75):return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Varietà della colazione non conclusa nel budget.')
      continue
     break
    if status in (cp_model.FEASIBLE,cp_model.OPTIMAL):
@@ -49,6 +49,9 @@ def esegui(request,cat):
    if status!=cp_model.INFEASIBLE:return vuoto(request,solver.status_name(status)if solver else'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Il risolutore non ha concluso la ricerca.')
    proof=minimo(cat,p,seed,target,step,deadline);proofs.append(proof)
    if proof['status']!='INFEASIBLE'or not proof['minimo_dimostrato']:return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'L’impossibilità non ha un nucleo minimo dimostrato entro il budget.')
+   if step==0 and proof.get('persistente_fino_al_passo')==7:
+    proofs=[{**proof,'passo':i}for i in range(8)]
+    return vuoto(request,'INFEASIBLE',proofs,7,(time.monotonic()-start)*1000,'')
    if step==7:return vuoto(request,'INFEASIBLE',proofs,step,(time.monotonic()-start)*1000,'')
  raise AssertionError('Percorso non raggiungibile')
 
@@ -57,6 +60,9 @@ def verifica_prove(piano,profilo,foto):
  from .catalogo import Catalogo
  classificazione=json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())['alimenti'];cat=prepara_catalogo(Catalogo(foto,classificazione));component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
  target=piano['protein_g_min'];proofs=piano['diagnostica']['prove_allentamenti'];p=copy.deepcopy(profilo);verifica_profilo(p)
+ from .prove_boolean_ab import verifica_persistente
+ persistent=verifica_persistente(cat,p,piano['seme'],target,proofs,ModelloAB,contesto,component_ids)
+ if persistent is not None:return persistent
  for expected,pr in enumerate(proofs):
   step=pr.get('passo');core=set(pr.get('nucleo',[]))
   if step!=expected or not pr.get('minimo_dimostrato'):return {'ok':False,'motivo':'Passo o minimo non valido'}

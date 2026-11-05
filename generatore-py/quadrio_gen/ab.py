@@ -18,7 +18,7 @@ from .metadati import minuti_pasto
 
 MICRO={'calcium_mg_100g':'calcio','iron_mg_100g':'ferro','zinc_mg_100g':'zinco','folate_ug_dfe_100g':'folati'}
 AI={'vitamin_b12_ug_100g':4,'iodine_ug_100g':150,'vitamin_d_ug_100g':15,'epa_dha_mg_100g':250}
-RELAX=[('calorie_media','La media calorica può discostarsi fino al5%.'),('varieta_settimanale','Un piatto può essere preparato fino a tre volte.'),('spuntini','Sopra2800kcal sono ammessi fino a tre spuntini.'),('amido_unico','Il pane può accompagnare un primo o un piatto unico.'),('olio_minimo','Il minimo di olio per ricetta scende a3g.'),('modelli','Sono ammessi fino a tre pasti completi.'),('ingrediente_giornaliero','Un ingrediente può comparire fino a tre portate al giorno.')]
+RELAX=[('calorie_media','La media calorica può discostarsi fino al 5%.'),('varieta_settimanale','Un piatto può essere preparato fino a tre volte.'),('spuntini','Sopra 2800 kcal sono ammessi fino a tre spuntini.'),('amido_unico','Il pane può accompagnare un primo o un piatto unico.'),('olio_minimo','Il minimo di olio per ricetta scende a 3 g.'),('modelli','Sono ammessi fino a tre pasti completi.'),('ingrediente_giornaliero','Un ingrediente può comparire fino a tre portate al giorno.')]
 EXTRA=['attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
 
 def target_micro(p,pri=False):
@@ -54,7 +54,7 @@ def prepara_catalogo(cat):
 class ModelloAB(Settimana):
  def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0):
   self.step=step;self.componenti=[];self.colazione_catalogo={};self.limite_colazioni=R.VARIETA_SETTIMANALE;self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
-  self.ricette_componenti={};self.termini_ab={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
+  self.ricette_componenti={};self.termini_ab={};self._ab_coefficients={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
   super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica)
   self.aggiungi_ab()
   if not diagnostica:
@@ -96,21 +96,28 @@ class ModelloAB(Settimana):
   self.regola('olio',lin([t for v in vv for t in v.olio])<=R.OLIO_PASTO*R.SCALA_OLIO)
 
  def quantita(self,v,field):
-  S=R.SCALA_NUTRIENTI;terms=[]
-  for i in v.ricetta.ingredienti:
-   f=self.catalogo.foods[i['food_id']]
-   if field=='frutta_verdura_g':value=100 if self.catalogo.classificazione[f['id']]['gruppo']in ('verdura','frutta_fresca')else 0
-   else:value=f.get(field)
-   if value is None:continue # Solo somme minime note;massimi ignoti vietati separatamente.
-   if i['food_id']in v.oli:terms.append((v.oli[i['food_id']],round(F(str(value))*S/(100*R.SCALA_OLIO))))
-   else:terms.append((v.fattore,round(F(str(i['grams']))*F(str(value))*S/(100*R.FATTORE_SCALA))))
-  return terms
+  key=(v.ricetta.riga['id'],field)
+  if key not in self._ab_coefficients:
+   S=R.SCALA_NUTRIENTI;base=0;oil=Counter()
+   for i in v.ricetta.ingredienti:
+    f=self.catalogo.foods[i['food_id']]
+    value=(100 if self.catalogo.classificazione[f['id']]['gruppo']in('verdura','frutta_fresca')else 0)if field=='frutta_verdura_g'else f.get(field)
+    if value is None:continue # Minimo noto,mai un valore inventato perNULL.
+    if i['food_id']in v.oli:oil[i['food_id']]+=round(F(str(value))*S/(100*R.SCALA_OLIO))
+    else:base+=round(F(str(i['grams']))*F(str(value))*S/(100*R.FATTORE_SCALA))
+   self._ab_coefficients[key]=(base,dict(oil))
+  base,oil=self._ab_coefficients[key]
+  # Si sommano gli stessi coefficienti già arrotondati per ingrediente.
+  # Solo i numeri sono riusati:le variabili restano quelle del giorno/pasto.
+  return ([(v.fattore,base)]if base else[])+[(v.oli[fid],c)for fid,c in oil.items()if c]
 
  def aggiungi_ab(self):
+  from .disponibilita_ab import aggiungi as disponibilita
+  self.capacita_pronti_ab=disponibilita(self)
   from .varieta_colazioni import aggiungi as varieta_colazioni
   # Due rappresentazioni equivalenti:codici nei modelli piccoli,tagli validi
   # dopo la soluzione nei modelli grandi. Nessun candidato è escluso.
-  self.varieta_colazioni_metodo='codice'if len(self.m.proto.variables)<=20000 or self.profilo['kcal']>2800 else'tagli_validi'
+  self.varieta_colazioni_metodo='codice'if self.diagnostica or len(self.m.proto.variables)<=20000 or self.profilo['kcal']>=2500 else'tagli_validi'
   if self.varieta_colazioni_metodo=='codice':varieta_colazioni(self)
   S=R.SCALA_NUTRIENTI;p=self.profilo;opts=set(p.get('attrezzi',[]));ar=target_micro(p);pri=target_micro(p,True);week={k:[]for k in MICRO};processati=[]
   for (g,pasto),vv in self.pasti.items():
@@ -175,21 +182,28 @@ class ModelloAB(Settimana):
   if remaining<=.05:return None,cp_model.UNKNOWN,None
   solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=self.seme%2147483648
   solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
-  if not self.diagnostica:
+  if not self.diagnostica and not(self.capacita_pronti_ab or{}).get('contraddizione'):
    # Il punto iniziale è solo un suggerimento,mai una prova di impossibilità.
    hint=getattr(self,'hint_correzione_colazioni',None);origine='riparazione'if hint is not None else'aritmetico'
    if not hasattr(self,'proiezione_ab'):self.proiezione_ab=None
-   if hint is None and len(self.m.proto.variables)>20000 and self.profilo['kcal']>2800 and deadline-time.monotonic()>5:
+   def suggerisci_proiezione():
+    if deadline-time.monotonic()<3:return None
     from .rilassamento_conflitti import modello as proiezione
     pm,idx=proiezione(self);ps=cp_model.CpSolver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
     ps.parameters.max_time_in_seconds=min(3,max(.01,deadline-time.monotonic()-2));ps.parameters.max_deterministic_time=2;ps.parameters.cp_model_probing_level=0;ps.parameters.symmetry_level=0
     pst=ps.solve(pm);self.proiezione_ab={'status':ps.status_name(pst),'tempo_deterministico':round(ps.deterministic_time,3),'variabili':len(pm.proto.variables)}
-    if pst in (cp_model.FEASIBLE,cp_model.OPTIMAL):
-     hint={v.scelta.index:ps.value(idx[v.scelta.index])for v in self.voci};origine='proiezione'
+    if pst in (cp_model.FEASIBLE,cp_model.OPTIMAL):return {v.scelta.index:ps.value(idx[v.scelta.index])for v in self.voci}
+    return None # Non autorizza concessioni o impossibilità.
+   if hint is None and len(self.m.proto.variables)>20000 and self.profilo['kcal']>=2500 and deadline-time.monotonic()>5:
+    hint=suggerisci_proiezione()
+    if hint is not None:origine='proiezione'
    try:
     if hint is None:
-     from .suggerimento import prepara
-     hint=prepara(self,rapido=True)
+     from .punto_iniziale_ab import prepara
+     hint=prepara(self)
+     if hint is None:
+      hint=suggerisci_proiezione()
+      if hint is not None:origine='proiezione'
     if hint:
      # Gli ausiliari nuovi restano liberi. Il vecchio suggerimento tratta
      # la colazione come una scelta sola;la proiezione conosce i componenti.
@@ -214,7 +228,11 @@ def frase(group,p):
  return names.get(group,'La regola «'+group.replace('_',' ')+'» è incompatibile con le altre regole indicate.')
 
 def minimo(cat,p,seme,target,step,deadline):
- d=ModelloAB(cat,p,seme,target,True,step);ids={v.index:k for k,v in d.assunzioni.items()};checks=[]
+ d=ModelloAB(cat,p,seme,target,True,step)
+ from .prove_boolean_ab import certifica
+ discrete=certifica(d,seme,step,deadline)
+ if discrete is not None:return discrete
+ ids={v.index:k for k,v in d.assunzioni.items()};checks=[]
  def check(groups):
   remaining=deadline-time.monotonic()
   if remaining<=.05:return cp_model.UNKNOWN,None

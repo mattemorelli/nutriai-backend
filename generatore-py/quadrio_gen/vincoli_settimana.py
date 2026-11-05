@@ -40,18 +40,8 @@ def aggiungi(w):
             presenti={i['food_id'] for i in r.ingredienti if i['food_id'] not in esclusi and classi[i['food_id']]['gruppo'] not in R.INGREDIENTE_GRUPPI_ESCLUSI}
             for food in presenti:ingredienti[g,food].append(v.scelta)
             if r.oli and (w.gruppi_attivi is None or 'olio_minimo' in w.gruppi_attivi):
-                proporzionale=sum((F(str(i['grams'])) for i in r.oli),F(0))
-                den=proporzionale.denominator
-                # Unità = milligrammi * denominatore. Minimo esatto anche
-                # quando l'olio proporzionale alla porzione è inferiore a 5 g.
-                minimo=m.new_int_var(0,R.OLIO_MINIMO_G*R.SCALA_OLIO*den,f'olio_minimo_{g}_{p}_{fid}')
-                m.add_min_equality(minimo,[R.OLIO_MINIMO_G*R.SCALA_OLIO*den*v.scelta,proporzionale.numerator*v.fattore])
-                w.regola('olio_minimo',sum(v.oli.values())*den>=minimo)
-                # Inviluppo inferiore ridondante della funzione concava min.
-                if not w.diagnostica:
-                    dominio=v.fattore.proto.domain;hi=dominio[len(dominio)-1];lo=500
-                    flo=min(5000*den,proporzionale.numerator*lo);fhi=min(5000*den,proporzionale.numerator*hi)
-                    if hi>lo:m.add(sum(v.oli.values())*den*(hi-lo)>=flo*(hi-lo)*v.scelta+(fhi-flo)*(v.fattore-lo*v.scelta))
+                from .olio_minimo import aggiungi as minimo_olio
+                minimo_olio(w,v,g,p,fid)
         if main:
             w.regola('amido_unico',sum(amidacei)<=R.AMIDO_PORTATE_MAX)
             for gruppo in R.QUOTE:

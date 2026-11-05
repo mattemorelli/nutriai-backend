@@ -57,3 +57,7 @@ Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86
 
 - Banco A-B completo in corso sul commit0cc1ac1:prima di cambiare ancora il risolutore conservare tutti i risultati e i tempi. P05/101ha già restituitoUNKNOWN;non è un'impossibilità dimostrata. Verificare il confine tecnico2800kcal del punto iniziale senza cambiare la regola del terzo spuntino,che resta soltanto sopra2800.
 - FASE4e:contratto in integrazione/calibrazione.md;registrare la prova kcal richiesta2250contro vecchio profilo2400 prima di dichiarare l'integrazione verificata. Nessun collegamento alla produzione.
+
+- Corretto nel Python l'inviluppo olio:al passo5usava ancora5g invece dei3g autorizzati. Tetti15/37g invariati.
+- E29 ora ha prova minima discreta Avanzi+Ripetizioni e replay indipendente positivo;rifare il banco sul nuovo commit. Nessun declassamento dei micronutrienti giustificato dai soli timeout.
+- Varietà sotto50%nel primo banco completo:P21,E10,E15,E24. Verificare dopo il nuovo suggerimento;non cambiare soglie o profili.
