@@ -8,8 +8,8 @@ from .ab import ModelloAB,RELAX,contesto,metadati_nutrizionali,minimo,prepara_ca
 from . import regole as R
 
 def vuoto(request,status,proofs,step,ms,reason):
- proven=status=='INFEASIBLE'and proofs and proofs[-1].get('minimo_dimostrato')and step==7
- return {'versione_formato':1,'esito':'impossibile','ricerca_esaurita':bool(proven),'motivo':{'codice':'vincoli_in_conflitto'if proven else'ricerca_non_conclusa','status':status,'minimo_dimostrato':bool(proven),'gruppi':proofs[-1].get('nucleo',[])if proven else[],'spiegazione':proofs[-1].get('spiegazione',[])if proven else[reason+' Non è una prova di impossibilità.']},'gradino':None,'concessioni':[{'regola':k,'frase':s}for k,s in RELAX[:step]],'tempo_ms':ms,'seme':request['seme'],'protein_g_min':request['protein_g_min'],'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT','prove_allentamenti':proofs},'avvisi':[],'micronutrienti':[]}
+ proven=status=='INFEASIBLE'and step==7 and len(proofs)==8 and all(pr.get('passo')==i and pr.get('status')=='INFEASIBLE'and pr.get('minimo_dimostrato')for i,pr in enumerate(proofs))
+ return {'versione_formato':1,'esito':'impossibile'if proven else'ricerca_inconclusa','ricerca_esaurita':bool(proven),'motivo':{'codice':'vincoli_in_conflitto'if proven else'ricerca_non_conclusa','status':status,'minimo_dimostrato':bool(proven),'gruppi':proofs[-1].get('nucleo',[])if proven else[],'spiegazione':proofs[-1].get('spiegazione',[])if proven else[reason+' Non è una prova di impossibilità.']},'gradino':None,'concessioni':[{'regola':k,'frase':s}for k,s in RELAX[:step]],'tempo_ms':ms,'seme':request['seme'],'protein_g_min':request['protein_g_min'],'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT','prove_allentamenti':proofs},'avvisi':[],'micronutrienti':[]}
 
 def duplicati_colazioni(w,scelte):
  used=defaultdict(list)

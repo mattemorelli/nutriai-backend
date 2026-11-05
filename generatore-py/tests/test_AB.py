@@ -44,3 +44,17 @@ def test_catalogo_freddo_non_muta_la_fotografia_o_la_lista_originale():
  cat=piccolo();count=len(cat.ricette);before=copy.deepcopy(cat.fotografia)
  with contesto(P,0):ModelloAB(cat,P,202,80,True,0)
  assert len(cat.ricette)==count and cat.fotografia==before
+
+
+def test_ricerca_inconclusa_non_si_presenta_come_impossibile():
+ from quadrio_gen.servizio_ab import vuoto
+ request={'seme':101,'protein_g_min':80}
+ out=vuoto(request,'UNKNOWN',[],0,20000,'Ricerca inconclusa.')
+ assert out['esito']=='ricerca_inconclusa' and out['ricerca_esaurita'] is False
+ assert out['motivo']['minimo_dimostrato'] is False
+ assert out['concessioni']==[]
+ proofs=[{'passo':i,'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':['test'],'spiegazione':['test']}for i in range(8)]
+ assert vuoto(request,'INFEASIBLE',proofs,7,24000,'')['esito']=='impossibile'
+ assert vuoto(request,'INFEASIBLE',proofs[-1:],7,24000,'')['esito']=='ricerca_inconclusa'
+ proofs[0]['minimo_dimostrato']=False
+ assert vuoto(request,'INFEASIBLE',proofs,7,24000,'')['esito']=='ricerca_inconclusa'

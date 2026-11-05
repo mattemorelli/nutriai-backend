@@ -159,7 +159,7 @@ class ModelloAB(Settimana):
      if gr in ('pasta_riso','pane','farine_cereali','cereali_colazione','fette_biscottate','biscotti_secchi'):
       portion=50 if gr=='pane'else 30 if gr in ('cereali_colazione','fette_biscottate','biscotti_secchi')else 240 if f.get('stato')=='cotto'else 80
       g=F(str(i['grams']))/portion;grams+=g
-      if re.search(r'integral|avena|whole|farro|orzo|saraceno',name,re.I):integral+=g
+      if re.search(r'integral|avena|whole|farro|orzo|saraceno',name,re.I)and not re.search(r'perlat',name,re.I):integral+=g
      if f['id']in season and self.mese not in season[f['id']]:self.preferenze_ab.append((100*float(i['grams'])/1000)*v.fattore)
     # Penalità sulla quota non integrale:non impone eliminazioni di cereali.
     if grams:self.preferenze_ab.append(float((grams-2*integral)*F(300,1000))*v.fattore)

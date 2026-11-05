@@ -57,3 +57,5 @@ Le fotografie con origine_offline passano da quadrio_gen.servizio_ab e quadrio_g
 Le stime micronutrienti eNULLvengono dalla fotografia;nel piano si riportano minimi noti e percentuale di grammi ignoti. UNKNOWN non viene presentato come impossibilità dimostrata:ricerca_esaurita=false e il banco non promuove il risultato.
 
 La colazione componibile usa ingredienti noti,scelte separate e porzioni reali;il formato unisce latte/yogurt,base efrutta in una colazione con componenti_colazione. Gli attrezzi sono gli opzionali dellaUI;fornelli/pentole restano impliciti.
+
+Per A-B un timeout o una prova incompleta restituisce esito=ricerca_inconclusa,ricerca_esaurita=false. Solo otto passi consecutivi con prove INFEASIBLE e nuclei minimi autorizzano esito=impossibile. Il banco resta congelato e non considera una ricerca inconclusa un successo.
