@@ -1,0 +1,500 @@
+{
+  "metodo": "Insiemi di dish_id principali proteici;minimo delle due percentuali direzionali. Conta il cambio delle ricette,non solo della posizione.",
+  "soglia": 0.5,
+  "profili": [
+    {
+      "profilo": "P04",
+      "semi_completi": true,
+      "piani_validi": true,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [
+        {
+          "semi": [
+            101,
+            202
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 3,
+          "diversi_A": 0.7857142857142857,
+          "diversi_B": 0.7857142857142857,
+          "minimo_direzioni": 0.7857142857142857,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 3,
+            "diversi_A": 0.7857142857142857,
+            "diversi_B": 0.7857142857142857,
+            "minimo_direzioni": 0.7857142857142857,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            101,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 6,
+          "diversi_A": 0.5714285714285714,
+          "diversi_B": 0.5714285714285714,
+          "minimo_direzioni": 0.5714285714285714,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 6,
+            "diversi_A": 0.5714285714285714,
+            "diversi_B": 0.5714285714285714,
+            "minimo_direzioni": 0.5714285714285714,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            202,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 2,
+          "diversi_A": 0.8571428571428571,
+          "diversi_B": 0.8571428571428571,
+          "minimo_direzioni": 0.8571428571428571,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 2,
+            "diversi_A": 0.8571428571428571,
+            "diversi_B": 0.8571428571428571,
+            "minimo_direzioni": 0.8571428571428571,
+            "passa": true
+          }
+        }
+      ],
+      "esito": "PASSA"
+    },
+    {
+      "profilo": "P08",
+      "semi_completi": true,
+      "piani_validi": false,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [],
+      "esito": "NON_VERIFICABILE"
+    },
+    {
+      "profilo": "P20",
+      "semi_completi": true,
+      "piani_validi": true,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [
+        {
+          "semi": [
+            101,
+            202
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 7,
+          "diversi_A": 0.5,
+          "diversi_B": 0.5,
+          "minimo_direzioni": 0.5,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 16,
+            "principali_B": 16,
+            "in_comune": 7,
+            "diversi_A": 0.5625,
+            "diversi_B": 0.5625,
+            "minimo_direzioni": 0.5625,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            101,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 4,
+          "diversi_A": 0.7142857142857143,
+          "diversi_B": 0.7142857142857143,
+          "minimo_direzioni": 0.7142857142857143,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 16,
+            "principali_B": 16,
+            "in_comune": 5,
+            "diversi_A": 0.6875,
+            "diversi_B": 0.6875,
+            "minimo_direzioni": 0.6875,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            202,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 7,
+          "diversi_A": 0.5,
+          "diversi_B": 0.5,
+          "minimo_direzioni": 0.5,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 16,
+            "principali_B": 16,
+            "in_comune": 7,
+            "diversi_A": 0.5625,
+            "diversi_B": 0.5625,
+            "minimo_direzioni": 0.5625,
+            "passa": true
+          }
+        }
+      ],
+      "esito": "PASSA"
+    },
+    {
+      "profilo": "P07",
+      "semi_completi": true,
+      "piani_validi": true,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [
+        {
+          "semi": [
+            101,
+            202
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 4,
+          "diversi_A": 0.7142857142857143,
+          "diversi_B": 0.7142857142857143,
+          "minimo_direzioni": 0.7142857142857143,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 16,
+            "principali_B": 16,
+            "in_comune": 4,
+            "diversi_A": 0.75,
+            "diversi_B": 0.75,
+            "minimo_direzioni": 0.75,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            101,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 5,
+          "diversi_A": 0.6428571428571429,
+          "diversi_B": 0.6428571428571429,
+          "minimo_direzioni": 0.6428571428571429,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 16,
+            "principali_B": 16,
+            "in_comune": 6,
+            "diversi_A": 0.625,
+            "diversi_B": 0.625,
+            "minimo_direzioni": 0.625,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            202,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 4,
+          "diversi_A": 0.7142857142857143,
+          "diversi_B": 0.7142857142857143,
+          "minimo_direzioni": 0.7142857142857143,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 16,
+            "principali_B": 16,
+            "in_comune": 4,
+            "diversi_A": 0.75,
+            "diversi_B": 0.75,
+            "minimo_direzioni": 0.75,
+            "passa": true
+          }
+        }
+      ],
+      "esito": "PASSA"
+    },
+    {
+      "profilo": "P18",
+      "semi_completi": true,
+      "piani_validi": true,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [
+        {
+          "semi": [
+            101,
+            202
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 5,
+          "diversi_A": 0.6428571428571429,
+          "diversi_B": 0.6428571428571429,
+          "minimo_direzioni": 0.6428571428571429,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 5,
+            "diversi_A": 0.6428571428571429,
+            "diversi_B": 0.6428571428571429,
+            "minimo_direzioni": 0.6428571428571429,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            101,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 2,
+          "diversi_A": 0.8571428571428571,
+          "diversi_B": 0.8571428571428571,
+          "minimo_direzioni": 0.8571428571428571,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 2,
+            "diversi_A": 0.8571428571428571,
+            "diversi_B": 0.8571428571428571,
+            "minimo_direzioni": 0.8571428571428571,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            202,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 3,
+          "diversi_A": 0.7857142857142857,
+          "diversi_B": 0.7857142857142857,
+          "minimo_direzioni": 0.7857142857142857,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 3,
+            "diversi_A": 0.7857142857142857,
+            "diversi_B": 0.7857142857142857,
+            "minimo_direzioni": 0.7857142857142857,
+            "passa": true
+          }
+        }
+      ],
+      "esito": "PASSA"
+    },
+    {
+      "profilo": "E02",
+      "semi_completi": true,
+      "piani_validi": false,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [],
+      "esito": "NON_VERIFICABILE"
+    },
+    {
+      "profilo": "E08",
+      "semi_completi": true,
+      "piani_validi": true,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [
+        {
+          "semi": [
+            101,
+            202
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 4,
+          "diversi_A": 0.7142857142857143,
+          "diversi_B": 0.7142857142857143,
+          "minimo_direzioni": 0.7142857142857143,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 4,
+            "diversi_A": 0.7142857142857143,
+            "diversi_B": 0.7142857142857143,
+            "minimo_direzioni": 0.7142857142857143,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            101,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 4,
+          "diversi_A": 0.7142857142857143,
+          "diversi_B": 0.7142857142857143,
+          "minimo_direzioni": 0.7142857142857143,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 4,
+            "diversi_A": 0.7142857142857143,
+            "diversi_B": 0.7142857142857143,
+            "minimo_direzioni": 0.7142857142857143,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            202,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 2,
+          "diversi_A": 0.8571428571428571,
+          "diversi_B": 0.8571428571428571,
+          "minimo_direzioni": 0.8571428571428571,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 2,
+            "diversi_A": 0.8571428571428571,
+            "diversi_B": 0.8571428571428571,
+            "minimo_direzioni": 0.8571428571428571,
+            "passa": true
+          }
+        }
+      ],
+      "esito": "PASSA"
+    },
+    {
+      "profilo": "E20",
+      "semi_completi": true,
+      "piani_validi": false,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [],
+      "esito": "NON_VERIFICABILE"
+    },
+    {
+      "profilo": "E25",
+      "semi_completi": true,
+      "piani_validi": true,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [
+        {
+          "semi": [
+            101,
+            202
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 1,
+          "diversi_A": 0.9285714285714286,
+          "diversi_B": 0.9285714285714286,
+          "minimo_direzioni": 0.9285714285714286,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 1,
+            "diversi_A": 0.9285714285714286,
+            "diversi_B": 0.9285714285714286,
+            "minimo_direzioni": 0.9285714285714286,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            101,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 5,
+          "diversi_A": 0.6428571428571429,
+          "diversi_B": 0.6428571428571429,
+          "minimo_direzioni": 0.6428571428571429,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 5,
+            "diversi_A": 0.6428571428571429,
+            "diversi_B": 0.6428571428571429,
+            "minimo_direzioni": 0.6428571428571429,
+            "passa": true
+          }
+        },
+        {
+          "semi": [
+            202,
+            303
+          ],
+          "principali_A": 14,
+          "principali_B": 14,
+          "in_comune": 3,
+          "diversi_A": 0.7857142857142857,
+          "diversi_B": 0.7857142857142857,
+          "minimo_direzioni": 0.7857142857142857,
+          "passa": true,
+          "tutti_primi_secondi": {
+            "principali_A": 14,
+            "principali_B": 14,
+            "in_comune": 3,
+            "diversi_A": 0.7857142857142857,
+            "diversi_B": 0.7857142857142857,
+            "minimo_direzioni": 0.7857142857142857,
+            "passa": true
+          }
+        }
+      ],
+      "esito": "PASSA"
+    },
+    {
+      "profilo": "E29",
+      "semi_completi": true,
+      "piani_validi": false,
+      "impossibile_dimostrato_tutti_semi": false,
+      "coppie": [],
+      "esito": "NON_VERIFICABILE"
+    }
+  ],
+  "passano": 6,
+  "falliscono_varieta": 0,
+  "non_verificabili": 4,
+  "impossibili_dimostrati": 0,
+  "tempi": {
+    "campioni": 30,
+    "p95_ms": 19760.031665908173,
+    "massimo_ms": 19760.07870794274
+  },
+  "banco_parziale": false,
+  "banco": "banco/risultati/2026-11-05-2155/risultati.json",
+  "banco_sha256": "daf73be8b31f350a8d5c8f804e1be024bf084e4435bee6a0c5039c0d026dd7e3"
+}

@@ -27,6 +27,9 @@ def duplicati_colazioni(w,scelte):
 
 def esegui(request,cat,inizio=None):
  start=time.monotonic()if inizio is None else inizio;deadline=start+24.5;p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal'];verifica_profilo(p)
+ if 'storico_esiti'in request:p['storico_esiti']=copy.deepcopy(request['storico_esiti'])
+ from .storico_ab import pesi as pesi_storico
+ pesi_storico(p.get('storico_esiti',[]))
  if 'inizio_settimana'not in p:
   today=datetime.datetime.now(ZoneInfo('Europe/Rome')).date();p['inizio_settimana']=(today-datetime.timedelta(days=today.weekday())).isoformat()
  cat=prepara_catalogo(cat);component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')];proofs=[];seed=request['seme'];target=request['protein_g_min']
@@ -44,7 +47,10 @@ def esegui(request,cat,inizio=None):
    if status in (cp_model.FEASIBLE,cp_model.OPTIMAL):
     from .formato import piano
     out=piano(cat,days,seed,target,False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'])
-    out=metadati_nutrizionali(out,cat,p);out['concessioni']=[{'regola':k,'frase':s}for k,s in RELAX[:step]];out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
+    out=metadati_nutrizionali(out,cat,p)
+    from .storico_ab import riepilogo as riepilogo_storico
+    out['diagnostica']['storico_esiti']=riepilogo_storico(out,w.storico_pesi);out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
+    out['concessioni']=[{'regola':k,'frase':s}for k,s in RELAX[:step]];out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
     return out
    if status!=cp_model.INFEASIBLE:return vuoto(request,solver.status_name(status)if solver else'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Il risolutore non ha concluso la ricerca.')
    proof=minimo(cat,p,seed,target,step,deadline);proofs.append(proof)

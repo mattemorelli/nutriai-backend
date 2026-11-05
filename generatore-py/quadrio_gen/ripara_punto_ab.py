@@ -17,9 +17,11 @@ def cerca(w, hint, deadline, budget=4):
     if any(isinstance(value, bool) or value not in (0, 1) for value in values.values()):
         return None, {'status': 'SUGGERIMENTO_NON_VALIDO'}
     clone = w.m.clone()
-    clone.minimize(cp_model.LinearExpr.weighted_sum(
+    distanza = cp_model.LinearExpr.weighted_sum(
         [clone.get_bool_var_from_proto_index(i) for i in values],
-        [1 if value == 0 else -1 for value in values.values()]))
+        [1 if value == 0 else -1 for value in values.values()])
+    storico = sum(c * clone.get_bool_var_from_proto_index(x.index) for x,c in getattr(w,'storico_termini',[]))
+    clone.minimize(distanza + storico)
     remaining = deadline - time.monotonic()
     if remaining < .05:
         return None, {'status': 'NON_TENTATO'}

@@ -74,6 +74,7 @@ def prepara(w,rapido=False):
         e=cache[v.scelta.index][0]*cache[v.scelta.index][1]['kcal']
         score=e-2*(0 if v.ricetta.pronto else v.ricetta.riga['prep_min'])-(200 if attivo('modelli') else 600)*int(prop(v)[3])
         if prop(v)[6]:score-=10000
+        score+=max(0,getattr(w,'storico_pesi_hint',{}).get(rid,0))
         punteggi_gruppi.setdefault(gr,{})[rid]=score
     dp={0:(0,{})}
     for gr,rr in punteggi_gruppi.items():

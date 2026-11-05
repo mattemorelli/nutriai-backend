@@ -4,7 +4,7 @@ from dataclasses import replace
 from .metadati import minuti_pasto
 
 def vista_compatibile(w):
- out=copy.copy(w);out.principali_recenti_hint=set(w.profilo.get('principali_recenti',[]));out.pasti={};out.voci=[];owned=set(w.profilo.get('attrezzi',[]));all_cook=w.cucina==set(range(1,8))
+ out=copy.copy(w);out.principali_recenti_hint=set(w.profilo.get('principali_recenti',[]))|{rid for rid,score in getattr(w,'storico_pesi',{}).items()if score<0};out.storico_pesi_hint=getattr(w,'storico_pesi',{});out.pasti={};out.voci=[];owned=set(w.profilo.get('attrezzi',[]));all_cook=w.cucina==set(range(1,8))
  for (g,pasto),rows in w.pasti.items():
   kept=[];kind='spuntino'if pasto.startswith('spuntino')else pasto
   budget=w.profilo.get('tempi_pasti',{}).get(str(g),{}).get(kind,minuti_pasto(kind,g,w.profilo))

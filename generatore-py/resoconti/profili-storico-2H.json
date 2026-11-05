@@ -1,0 +1,87 @@
+[
+  {
+    "id": "APP04-storico",
+    "descrizione": "P04 con tutti i principali della settimana precedente segnati saltati",
+    "sesso": "M",
+    "eta": 30,
+    "altezza_cm": 178,
+    "peso_kg": 75,
+    "kcal": 2400,
+    "forza_min_settimana": 0,
+    "dieta": "onnivoro",
+    "vincoli": [],
+    "cena_min": 40,
+    "pranzo_fuori": false,
+    "giorni_cucina": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "attrezzi": [
+      "piano cottura",
+      "forno"
+    ],
+    "storico_esiti": [
+      {
+        "dish_id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "3cd21c4e-760a-423d-b81d-1fd9704bbec5",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "5a7b2d90-c4b0-4c1e-85e1-8676c9412e37",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "7ff5dc67-c16d-4fb4-abab-97038fd1cf89",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "a84fc16e-cfe9-42b7-9758-433bc86b8945",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "b2a00001-0000-0000-0000-000000000015",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "c0013da8-5988-4dbf-9b3b-e6be89ffe149",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "c1000001-0000-0000-0000-000000000004",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "c860e56f-6d76-4154-b1bd-bcd399ae30f4",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "d2a82b52-0fc6-5677-a327-d975d476ec41",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "d72178e0-a482-57ce-88b5-edf623c8ab57",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "e0f92d55-1242-5f4a-a086-ddb085650e81",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "e61a45ed-8bab-4bfb-a367-c6fe0f635e8d",
+        "esito": "saltato"
+      },
+      {
+        "dish_id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
+        "esito": "saltato"
+      }
+    ]
+  }
+]

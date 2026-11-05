@@ -1,0 +1,95 @@
+{
+  "versione": 1,
+  "minimo_condizionato": 28,
+  "limite_inferiore": 28,
+  "testimone_superiore": 28,
+  "sha256_fotografia_base": "a1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e",
+  "sha256_fotografia_con_lotti": "03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6",
+  "sha256_censimento_base": "6af7a32a1dcfda9dc97c86b34b0cf449163ad8e89159285194e5d478b5125ac3",
+  "sha256_censimento_con_lotti": "73157996ae4cec8c0dc4fcf079c8b098ddd9b7db5afcbb8b2c9e55fbeba90895",
+  "commit_censimento_base": "5a926b8",
+  "domini": {
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ],
+    "allergie": [
+      "glutine",
+      "lattosio",
+      "frutta_guscio",
+      "crostacei",
+      "uova",
+      "soia"
+    ],
+    "attrezzi": [
+      "forno",
+      "frullatore",
+      "mixer",
+      "piastra",
+      "microonde",
+      "friggitrice",
+      "vaporiera",
+      "pressione"
+    ],
+    "cena_API": {
+      "min": 10,
+      "max": 180,
+      "passo": 1
+    },
+    "cena_UI": [
+      20,
+      35,
+      60
+    ]
+  },
+  "casi_limite": {
+    "principali_cena": {
+      "mancano": 26,
+      "caso": [
+        2,
+        0,
+        0
+      ],
+      "cena_min": [
+        10,
+        10
+      ],
+      "famiglia": 1536,
+      "disponibili": 2
+    },
+    "colazioni": {
+      "mancano": 2,
+      "caso": [
+        0,
+        39,
+        0
+      ],
+      "cena_min": [
+        10,
+        10
+      ],
+      "famiglia": 472,
+      "disponibili": 6
+    }
+  },
+  "ipotesi": [
+    "Alimenti e componenti della colazione invariati.",
+    "Ricette esistenti invariate.",
+    "Ogni ricetta nuova ha un solo meal_slot.",
+    "Sono considerati soltanto gli otto conteggi dei quattro domini finiti."
+  ],
+  "prova": [
+    "Il caso vegetariani, nessun allergene, nessun attrezzo opzionale, cena10min dispone di2principali contro28richiesti: almeno26nuove ricette principali.",
+    "Il caso onnivori, maschera allergie39, nessun opzionale dispone di6colazioni contro8richieste: almeno2nuove colazioni, con componenti invariati.",
+    "I due insiemi di ricette sono disgiunti per meal_slot, quindi servono almeno28aggiunte.",
+    "I28piatti validati producono una fotografia con zero deficit in tutte le famiglie e tutti gli intervalli del censimento: limite superiore28."
+  ],
+  "minimo_globale_K6": false,
+  "esclusioni": [
+    "Categorie e alimenti esclusi tramiteAPI, intolleranze distinte e altre coppie della0.2.",
+    "Calendari, quote su due settimane e AR su settimane reali.",
+    "Aggiunta di alimenti o modifica dei componenti e delle ricette esistenti."
+  ]
+}
