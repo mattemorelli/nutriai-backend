@@ -58,4 +58,4 @@ Le stime micronutrienti eNULLvengono dalla fotografia;nel piano si riportano min
 
 La colazione componibile usa ingredienti noti,scelte separate e porzioni reali;il formato unisce latte/yogurt,base efrutta in una colazione con componenti_colazione. Gli attrezzi sono gli opzionali dellaUI;fornelli/pentole restano impliciti.
 
-Per A-B un timeout o una prova incompleta restituisce esito=ricerca_inconclusa,ricerca_esaurita=false. Solo otto passi consecutivi con prove INFEASIBLE e nuclei minimi autorizzano esito=impossibile. Il banco resta congelato e non considera una ricerca inconclusa un successo.
+Per A-B un timeout o una prova incompleta restituisce stato_ricerca=ricerca_inconclusa,ricerca_esaurita=false. Il protocollo v1 congelato ammette solo piano/impossibile e conserva il contenitore negativo esito=impossibile;questo non dimostra impossibilità. Solo otto passi consecutivi con prove INFEASIBLE e nuclei minimi autorizzano stato_ricerca=impossibilita_dimostrata. Il banco resta congelato e boccia ogni ricerca inconclusa.
