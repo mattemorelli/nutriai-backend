@@ -74,6 +74,8 @@ def carica(percorso,sha256):
     if not isinstance(sha256,str) or len(sha256)!=64:raise ValueError('SHA-256 obbligatorio')
     raw=Path(percorso).read_bytes()
     if hashlib.sha256(raw).hexdigest()!=sha256:raise ValueError('SHA-256 della fotografia non corrispondente')
-    dati=json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())
+    file_classificazione=Path(__file__).parents[1]/'dati'/('classificazione-'+sha256+'.json')
+    if not file_classificazione.exists():file_classificazione=Path(__file__).parents[1]/'dati/classificazione.json'
+    dati=json.loads(file_classificazione.read_text())
     if dati['fotografia_sha256']!=sha256:raise ValueError('Classificazione di una fotografia diversa')
     return Catalogo(json.loads(raw),dati['alimenti'])

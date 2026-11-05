@@ -1,0 +1,69 @@
+"""Orchestrazione A-B offline:generazione,allentamenti,prove e metadati."""
+import copy,datetime,hashlib,json,time
+from collections import Counter,defaultdict
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from ortools.sat.python import cp_model
+from .ab import ModelloAB,RELAX,contesto,metadati_nutrizionali,minimo,prepara_catalogo,verifica_profilo
+from . import regole as R
+
+def vuoto(request,status,proofs,step,ms,reason):
+ proven=status=='INFEASIBLE'and proofs and proofs[-1].get('minimo_dimostrato')and step==7
+ return {'versione_formato':1,'esito':'impossibile','ricerca_esaurita':bool(proven),'motivo':{'codice':'vincoli_in_conflitto'if proven else'ricerca_non_conclusa','status':status,'minimo_dimostrato':bool(proven),'gruppi':proofs[-1].get('nucleo',[])if proven else[],'spiegazione':proofs[-1].get('spiegazione',[])if proven else[reason+' Non è una prova di impossibilità.']},'gradino':None,'concessioni':[{'regola':k,'frase':s}for k,s in RELAX[:step]],'tempo_ms':ms,'seme':request['seme'],'protein_g_min':request['protein_g_min'],'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT','prove_allentamenti':proofs},'avvisi':[],'micronutrienti':[]}
+
+def duplicati_colazioni(w,scelte):
+ used=defaultdict(list)
+ for g,rows in enumerate(scelte,1):
+  ids=tuple(sorted(r.riga['id']for meal,r,q,o,a in rows if r.riga.get('_ab_componente')))
+  if ids:used[ids].append(g)
+ violations=[(ids,days)for ids,days in used.items()if len(days)>R.VARIETA_SETTIMANALE]
+ for ids,days in violations:
+  zs=[]
+  for g in days:
+   ss=[v.scelta for v in w.componenti if v.giorno==g and v.ricetta.riga['id']in ids]
+   z=w.m.new_bool_var('combo_'+str(g)+'_'+hashlib.sha256('|'.join(ids).encode()).hexdigest()[:10]);w.m.add_min_equality(z,ss);zs.append(z)
+  w.regola('varieta_settimanale',sum(zs)<=R.VARIETA_SETTIMANALE)
+ return bool(violations)
+
+def esegui(request,cat):
+ start=time.monotonic();deadline=start+24.5;p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal'];verifica_profilo(p)
+ if 'inizio_settimana'not in p:
+  today=datetime.datetime.now(ZoneInfo('Europe/Rome')).date();p['inizio_settimana']=(today-datetime.timedelta(days=today.weekday())).isoformat()
+ cat=prepara_catalogo(cat);component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')];proofs=[];seed=request['seme'];target=request['protein_g_min']
+ for step in range(8):
+  if time.monotonic()>=deadline:return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Tempo di ricerca esaurito.')
+  with contesto(p,step,component_ids):
+   w=ModelloAB(cat,p,seed,target,False,step)
+   while True:
+    days,status,solver=w.risolvi_ab(min(deadline-2,start+20))
+    if days is not None and duplicati_colazioni(w,days):
+     if time.monotonic()>=min(deadline-2,start+20):return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Varietà della colazione non conclusa nel budget.')
+     continue
+    break
+   if status in (cp_model.FEASIBLE,cp_model.OPTIMAL):
+    from .formato import piano
+    out=piano(cat,days,seed,target,False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':solver.deterministic_time}],p,p['kcal'])
+    out=metadati_nutrizionali(out,cat,p);out['concessioni']=[{'regola':k,'frase':s}for k,s in RELAX[:step]];out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
+    return out
+   if status!=cp_model.INFEASIBLE:return vuoto(request,solver.status_name(status)if solver else'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Il risolutore non ha concluso la ricerca.')
+   proof=minimo(cat,p,seed,target,step,deadline);proofs.append(proof)
+   if proof['status']!='INFEASIBLE'or not proof['minimo_dimostrato']:return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'L’impossibilità non ha un nucleo minimo dimostrato entro il budget.')
+   if step==7:return vuoto(request,'INFEASIBLE',proofs,step,(time.monotonic()-start)*1000,'')
+ raise AssertionError('Percorso non raggiungibile')
+
+def verifica_prove(piano,profilo,foto):
+ """Replay:conferma nucleo e necessità di ogni suo gruppo,non il testo."""
+ from .catalogo import Catalogo
+ classificazione=json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())['alimenti'];cat=prepara_catalogo(Catalogo(foto,classificazione));component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
+ target=piano['protein_g_min'];proofs=piano['diagnostica']['prove_allentamenti'];p=copy.deepcopy(profilo);verifica_profilo(p)
+ for expected,pr in enumerate(proofs):
+  step=pr.get('passo');core=set(pr.get('nucleo',[]))
+  if step!=expected or not pr.get('minimo_dimostrato'):return {'ok':False,'motivo':'Passo o minimo non valido'}
+  with contesto(p,step,component_ids):
+   w=ModelloAB(cat,p,piano['seme'],target,True,step)
+   if not core<=set(w.assunzioni):return {'ok':False,'motivo':'Gruppo di nucleo sconosciuto'}
+   for removed in [None,*sorted(core)]:
+    active=core-({removed}if removed else set());w.m.clear_assumptions();w.m.add_assumptions([v if k in active else v.Not()for k,v in w.assunzioni.items()]);s=cp_model.CpSolver();s.parameters.num_search_workers=1;s.parameters.random_seed=piano['seme']%2147483648;s.parameters.max_time_in_seconds=3
+    status=s.solve(w.m)
+    if removed is None and status!=cp_model.INFEASIBLE or removed is not None and status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return {'ok':False,'motivo':'Nucleo o necessità non confermati nel replay'}
+ return {'ok':True,'prove_ricontrollate':len(proofs)}

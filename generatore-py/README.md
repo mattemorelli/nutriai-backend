@@ -48,3 +48,12 @@ Ogni controprova ha budget deterministico 1 per il modello integrale e, quando n
 ModelloCP registra soltanto gli indici dei vincoli booleani per leggerli più velocemente; un test confronta il proto con la classe OR-Tools originale, identico vincolo per vincolo. I vettori nativi vengono letti per indice per evitare il costo dell'eccezione di fine sequenza. I risultati e le prove definitive di J1–J5 sono nel resoconto del blocco 3b.
 
 Le sole durate deterministiche nella diagnostica sono esposte al millesimo: i contatori di OR-Tools possono variare di circa 1e-7 fra processi distinti. I budget usano i valori nativi; tempo_ms rimane quello misurato. Grammi e nutrienti conservano il ricontrollo con frazioni esatte. Un test ripete anche il conflitto P07 e il piano P25 in due processi e confronta tutti i campi, escluso soltanto tempo_ms.
+
+
+## ServizioA-B offline
+
+Le fotografie con origine_offline passano da quadrio_gen.servizio_ab e quadrio_gen.ab;il percorso2Fstorico resta separato. Classificazione perSHA256della fotografia in dati/classificazione-SHA.json. Nessun accesso al banco durante la generazione;il replay delle prove è un programma distinto richiamato dal giudice.
+
+Le stime micronutrienti eNULLvengono dalla fotografia;nel piano si riportano minimi noti e percentuale di grammi ignoti. UNKNOWN non viene presentato come impossibilità dimostrata:ricerca_esaurita=false e il banco non promuove il risultato.
+
+La colazione componibile usa ingredienti noti,scelte separate e porzioni reali;il formato unisce latte/yogurt,base efrutta in una colazione con componenti_colazione. Gli attrezzi sono gli opzionali dellaUI;fornelli/pentole restano impliciti.

@@ -1,0 +1,103 @@
+{
+  "esito": "PASSA",
+  "criteri": {
+    "scelte_utente": "PASSA",
+    "calorie": "PASSA",
+    "proteine_minime": "PASSA",
+    "porzioni": "PASSA",
+    "olio": "PASSA",
+    "pane": "PASSA",
+    "sale": "PASSA",
+    "saturi": "PASSA",
+    "tempo": "PASSA",
+    "ripetizioni": "PASSA",
+    "solo_italia": "PASSA",
+    "quote": "PASSA",
+    "spuntini": "PASSA",
+    "modelli": "PASSA",
+    "fibra": "PASSA",
+    "attrezzi": "PASSA",
+    "amido_unico": "PASSA",
+    "olio_minimo": "PASSA",
+    "ingrediente_giornaliero": "PASSA",
+    "varieta_settimanale": "PASSA",
+    "varieta_giornaliera": "PASSA",
+    "calorie_media": "PASSA",
+    "frutta_verdura": "PASSA",
+    "zuccheri_liberi": "PASSA",
+    "carni_trasformate": "PASSA",
+    "voto_salute": "PASSA",
+    "piatti_occasionali": "PASSA",
+    "tecnica_feriali": "PASSA",
+    "pane_colazione": "PASSA",
+    "trasportabili": "PASSA",
+    "avanzi_giorni_senza_cucina": "PASSA",
+    "micronutrienti": "PASSA",
+    "trasparenza_nutrizionale": "PASSA",
+    "concessioni": "PASSA"
+  },
+  "violazioni": [],
+  "registrati": {
+    "micronutrienti": [
+      {
+        "campo": "calcium_mg_100g",
+        "media_minima_nota": 949.9973242857143,
+        "percentuale_grammi_non_verificabili": 9.104618200609506,
+        "stato": "obbligatorio"
+      },
+      {
+        "campo": "iron_mg_100g",
+        "media_minima_nota": 19.15307637142857,
+        "percentuale_grammi_non_verificabili": 9.104618200609506,
+        "stato": "obbligatorio"
+      },
+      {
+        "campo": "zinc_mg_100g",
+        "media_minima_nota": 11.954939385714285,
+        "percentuale_grammi_non_verificabili": 9.104618200609506,
+        "stato": "obbligatorio"
+      },
+      {
+        "campo": "folate_ug_dfe_100g",
+        "media_minima_nota": 604.5366242857143,
+        "percentuale_grammi_non_verificabili": 11.36072144958567,
+        "stato": "solo_misurato_con_avviso"
+      },
+      {
+        "campo": "vitamin_b12_ug_100g",
+        "media_minima_nota": 7.1433604285714285,
+        "percentuale_grammi_non_verificabili": 12.049037468711939,
+        "stato": "solo_misurato_con_avviso"
+      },
+      {
+        "campo": "iodine_ug_100g",
+        "media_minima_nota": 0,
+        "percentuale_grammi_non_verificabili": 100,
+        "stato": "solo_misurato_con_avviso"
+      },
+      {
+        "campo": "vitamin_d_ug_100g",
+        "media_minima_nota": 8.704178571428573,
+        "percentuale_grammi_non_verificabili": 13.441730214077424,
+        "stato": "solo_misurato_con_avviso"
+      },
+      {
+        "campo": "epa_dha_mg_100g",
+        "media_minima_nota": 631.8465857142858,
+        "percentuale_grammi_non_verificabili": 30.970595729648085,
+        "stato": "solo_misurato_con_avviso"
+      }
+    ],
+    "avvisi_attesi": [
+      "calcium_mg_100g",
+      "iron_mg_100g",
+      "zinc_mg_100g",
+      "folate_ug_dfe_100g",
+      "vitamin_b12_ug_100g",
+      "iodine_ug_100g",
+      "vitamin_d_ug_100g",
+      "epa_dha_mg_100g"
+    ],
+    "non_graditi": []
+  }
+}

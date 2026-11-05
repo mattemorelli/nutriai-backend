@@ -1,0 +1,238 @@
+"""Regole A-B del risolutore, indipendenti dal codice del banco.
+
+La fotografia e la classificazione offline sono gli unici dati esterni.
+UNKNOWN non autorizza allentamenti e non dimostra un'impossibilità.
+"""
+import copy,datetime,hashlib,json,random,re,time
+from collections import Counter,defaultdict
+from contextlib import contextmanager
+from dataclasses import replace
+from fractions import Fraction as F
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from ortools.sat.python import cp_model
+from . import regole as R
+from .catalogo import Catalogo,Ricetta,CAMPI
+from .modello import Settimana,lin
+from .metadati import minuti_pasto
+
+MICRO={'calcium_mg_100g':'calcio','iron_mg_100g':'ferro','zinc_mg_100g':'zinco','folate_ug_dfe_100g':'folati'}
+AI={'vitamin_b12_ug_100g':4,'iodine_ug_100g':150,'vitamin_d_ug_100g':15,'epa_dha_mg_100g':250}
+RELAX=[('calorie_media','La media calorica può discostarsi fino al5%.'),('varieta_settimanale','Un piatto può essere preparato fino a tre volte.'),('spuntini','Sopra2800kcal sono ammessi fino a tre spuntini.'),('amido_unico','Il pane può accompagnare un primo o un piatto unico.'),('olio_minimo','Il minimo di olio per ricetta scende a3g.'),('modelli','Sono ammessi fino a tre pasti completi.'),('ingrediente_giornaliero','Un ingrediente può comparire fino a tre portate al giorno.')]
+EXTRA=['attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
+
+def target_micro(p,pri=False):
+ female=p['sesso']=='F';young=p['eta']<25;veg=p['dieta']in ('vegano','vegetariano')
+ if pri:return dict(zip(MICRO,[1000 if young else 950,16 if female and p['eta']<50 else 11,(11 if veg else 9.3)if female else(14 if veg else 11.7),330]))
+ return dict(zip(MICRO,[860 if young else 750,7 if female and p['eta']<50 else 6,(8.9 if veg else 7.6)if female else(11 if veg else 9.3),250]))
+
+@contextmanager
+def contesto(p,step,component_ids=()):
+ changes={'SALE_GIORNO':5,'SALE_MEDIA':5,'SATURI_GIORNO':F(1,10),'SATURI_MEDIA':F(1,10),'PANE_GIORNO':125 if p['kcal']<1750 else 175 if p['kcal']<=2250 else 225,'TOLLERANZA_MEDIA':F(5 if step>=1 else 3,100),'VARIETA_SETTIMANALE':3 if step>=2 else 2,'SPUNTINI_MAX':3 if step>=3 and p['kcal']>2800 else 2,'AMIDO_PORTATE_MAX':2 if step>=4 else 1,'OLIO_MINIMO_G':3 if step>=5 else 5,'COMPLETI_MAX':3 if step>=6 else 2,'INGREDIENTE_PORTATE_MAX':3 if step>=7 else 2,'PROTEINE_KG':F(11 if p['eta']>=65 else 9,10),'FOOD_DIETA':{},'PANE_SEMPLICE_ESCLUSO':list(R.PANE_SEMPLICE_ESCLUSO)+list(component_ids),'GRUPPI_CONFLITTO':list(dict.fromkeys(R.GRUPPI_CONFLITTO+EXTRA))}
+ old={k:getattr(R,k)for k in changes}
+ for k,v in changes.items():setattr(R,k,v)
+ try:yield
+ finally:
+  for k,v in old.items():setattr(R,k,v)
+
+def verifica_profilo(p):
+ for k in ['peso_kg','altezza_cm','kcal','cena_min','eta']:
+  if isinstance(p.get(k),bool)or not isinstance(p.get(k),(int,float))or p[k]<=0:raise ValueError('Profilo non valido:'+k)
+ if p.get('sesso')not in ('M','F')or p.get('dieta')not in ('onnivoro','pescetariano','vegetariano','vegano'):raise ValueError('Sesso o dieta non validi')
+ if not 18<=p['eta']<=100 or not 40<=p['peso_kg']<=220 or not 140<=p['altezza_cm']<=210 or not 1200<=p['kcal']<=5000:raise ValueError('Profilo fuori dal perimetro A-B autorizzato')
+ if not isinstance(p.get('giorni_cucina'),list)or any(g not in range(1,8)for g in p['giorni_cucina']):raise ValueError('Giorni cucina non validi')
+ if not 10<=p['cena_min']<=180:raise ValueError('Tempo cena non valido')
+
+def prepara_catalogo(cat):
+ out=copy.copy(cat);out.ricette=[]
+ for r in cat.ricette:
+  d=dict(r.riga);d['_ab_pronto_originale']=r.pronto
+  out.ricette.append(replace(r,riga=d,pronto=r.pronto or d.get('freddo')is True))
+ out.ammesse=lambda p:[r for r in Catalogo.ammesse(out,p)if isinstance(r.riga.get('health_score'),(int,float))and r.riga['health_score']>=6 and r.riga.get('occasione')!='occasionale']
+ return out
+
+class ModelloAB(Settimana):
+ def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0):
+  self.step=step;self.componenti=[];self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
+  self.ricette_componenti={};self.termini_ab={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
+  super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica)
+  self.aggiungi_ab()
+  if not diagnostica:
+   self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
+
+ def pasto(self,g,pasto):
+  if pasto!='colazione':
+   super().pasto(g,pasto)
+   if pasto=='spuntino_2'and R.SPUNTINI_MAX==3:super().pasto(g,'spuntino_3')
+   return
+  if g==1:self.ammessi=list(self.ammessi)
+  m=self.m;vv=[];normal=m.new_bool_var(f'colazione_catalogo_{g}');vietati=self.vietati
+  for r in self.ammessi:
+   if r.riga['meal_slot']!='colazione'or r.riga.get('_ab_componente'):continue
+   if any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane'for i in r.ingredienti):continue
+   v=self.aggiungi(g,pasto,r,None);vv.append(v)
+   if self.diagnostica:
+    if any(i['food_id']in vietati for i in r.ingredienti):self.regola('scelte_utente',v.scelta==0)
+    if not ('it'in(r.riga.get('mercati')or[])and(r.riga['paese']=='italia'or r.riga['paese']in R.GENERICI and r.riga['profilo']=='neutro')):self.regola('solo_italia',v.scelta==0)
+  m.add(sum(v.scelta for v in vv)==normal)
+  choices={'latte':[],'base':[],'frutta':[]}
+  for fid,f in self.catalogo.foods.items():
+   if not f.get('componente_colazione'):continue
+   gr=self.catalogo.classificazione[fid]['gruppo'];kind='latte'if gr in ('latte','yogurt')else'base'if gr in ('cereali_colazione','fette_biscottate','biscotti_secchi')else'frutta'if gr=='frutta_fresca'else None
+   if kind is None or not self.diagnostica and fid in vietati:continue
+   if not all(isinstance(f.get(c),(int,float))for c in CAMPI.values()):continue
+   rid='componente:'+fid
+   if rid not in self.ricette_componenti:
+    mass=F(125 if kind=='latte'else 30 if kind=='base'else 150);ns={k:mass*F(str(f[c]))/100 for k,c in CAMPI.items()}
+    d={'id':rid,'name':f.get('name_it')or f['name'],'meal_slot':'colazione','prep_min':0,'paese':'italia','profilo':'neutro','mercati':['it'],'attrezzi':[],'freddo':True,'tecnica':'semplice','occasione':'quotidiano','health_score':8.5,'trasportabile':True,'ruoli_coperti':['latticino'if kind=='latte'else'base_amidacea'if kind=='base'else'frutta'],'_ab_componente':fid,'_ab_pronto_originale':True}
+    self.ricette_componenti[rid]=Ricetta(d,({'food_id':fid,'grams':float(mass)},),mass,ns['kcal']/mass,True,None,None,ns,())
+    self.ammessi.append(self.ricette_componenti[rid])
+   self.gruppi_quote[rid]=None
+   v=self.aggiungi(g,pasto,self.ricette_componenti[rid],None);vv.append(v);choices[kind].append(v.scelta);self.componenti.append(v)
+   if self.diagnostica and fid in vietati:self.regola('scelte_utente',v.scelta==0)
+  for xs in choices.values():m.add(sum(xs)==1-normal)
+  self.pasti[g,pasto]=vv
+  self.regola('tempo',sum(v.ricetta.riga['prep_min']*v.scelta for v in vv)<=15)
+  self.regola('olio',lin([t for v in vv for t in v.olio])<=R.OLIO_PASTO*R.SCALA_OLIO)
+
+ def quantita(self,v,field):
+  S=R.SCALA_NUTRIENTI;terms=[]
+  for i in v.ricetta.ingredienti:
+   f=self.catalogo.foods[i['food_id']]
+   if field=='frutta_verdura_g':value=100 if self.catalogo.classificazione[f['id']]['gruppo']in ('verdura','frutta_fresca')else 0
+   else:value=f.get(field)
+   if value is None:continue # Solo somme minime note;massimi ignoti vietati separatamente.
+   if i['food_id']in v.oli:terms.append((v.oli[i['food_id']],round(F(str(value))*S/(100*R.SCALA_OLIO))))
+   else:terms.append((v.fattore,round(F(str(i['grams']))*F(str(value))*S/(100*R.FATTORE_SCALA))))
+  return terms
+
+ def aggiungi_ab(self):
+  S=R.SCALA_NUTRIENTI;p=self.profilo;opts=set(p.get('attrezzi',[]));ar=target_micro(p);pri=target_micro(p,True);week={k:[]for k in MICRO};processati=[]
+  for (g,pasto),vv in self.pasti.items():
+   nonpane=[];minutes=[];processed=[];main=pasto in ('pranzo','cena')
+   for v in vv:
+    d=v.ricetta.riga
+    if not isinstance(d.get('health_score'),(int,float))or d['health_score']<6:self.regola('voto_salute',v.scelta==0)
+    if d.get('occasione')=='occasionale':self.regola('piatti_occasionali',v.scelta==0)
+    if g<=5 and d.get('tecnica','semplice')!='semplice':self.regola('tecnica_feriali',v.scelta==0)
+    if not isinstance(d.get('attrezzi'),list)or not set(d['attrezzi'])<=opts:self.regola('attrezzi',v.scelta==0)
+    if any(self.catalogo.foods[i['food_id']].get('free_sugar_g_100g')is None for i in v.ricetta.ingredienti):self.regola('zuccheri_liberi',v.scelta==0)
+    mins=0 if d.get('_ab_pronto_originale')or g not in self.cucina and not v.ricetta.pronto else d['prep_min'];minutes.append(mins*v.scelta)
+    if main:
+     grs={self.catalogo.classificazione[i['food_id']]['gruppo']for i in v.ricetta.ingredienti}
+     if 'base_amidacea'in(d.get('ruoli_coperti')or[])and'pane'not in grs:nonpane.append(v.scelta)
+     if any('carne_processata'in self.catalogo.categorie.get(i['food_id'],[])for i in v.ricetta.ingredienti):processed.append(v.scelta)
+    recent=set(p.get('principali_recenti',[]))
+    if d['id']in recent and d['meal_slot']in ('primo','secondo'):self.preferenze_ab.append(1e10*v.scelta)
+   kind='spuntino'if pasto.startswith('spuntino')else pasto
+   budget=p.get('tempi_pasti',{}).get(str(g),{}).get(kind,minuti_pasto(kind,g,p))
+   self.regola('tempo',sum(minutes)<=budget)
+   if main and self.step>=4:self.regola('amido_unico',sum(nonpane)<=1)
+   if processed:
+    used=self.m.new_bool_var(f'carni_trasformate_{g}_{pasto}');self.m.add_max_equality(used,processed);processati.append(used)
+  self.regola('carni_trasformate',sum(processati)<=1)
+  for g in range(1,8):
+   vs=[v for v in self.voci if v.giorno==g];kcal=lin([t for v in vs for t in v.nutrienti['kcal']]);fibra=lin([t for v in vs for t in v.nutrienti['fibra_g']])
+   self.regola('fibra',fibra>=round((25+float(R.MARGINE_G))*S))
+   self.regola('frutta_verdura',lin([t for v in vs for t in self.quantita(v,'frutta_verdura_g')])>=round((400+float(R.MARGINE_G))*S))
+   self.regola('zuccheri_liberi',40*lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')])<=kcal-round(.05*S))
+   for field in MICRO:week[field]+=[t for v in vs for t in self.quantita(v,field)]
+   if p.get('numero_spuntini')is not None:self.regola('scelte_utente',sum(v.scelta for v in vs if v.pasto.startswith('spuntino'))==p['numero_spuntini'])
+  for field,tt in week.items():
+   if self.copertura.get(field,{}).get('stato')=='obbligatorio':self.regola('micronutriente_'+field,lin(tt)>=round((ar[field]*7+.01)*S))
+   if not self.diagnostica:
+    bound=max(round(pri[field]*7*S),sum(abs(c)*list(v.proto.domain)[-1]for v,c in tt))
+    deficit=self.m.new_int_var(0,bound,'deficit_'+field);self.m.add(deficit>=round(pri[field]*7*S)-lin(tt));self.preferenze_ab.append((1e7/S)*deficit)
+  if not self.diagnostica:
+   for field,goal in AI.items():
+    tt=[t for v in self.voci for t in self.quantita(v,field)];d=self.m.new_int_var(0,round(goal*7*S),'AI_'+field)
+    self.m.add(d>=round(goal*7*S)-lin(tt));self.preferenze_ab.append((2e6/S)*d)
+   for g in range(1,8):
+    vs=[v for v in self.voci if v.giorno==g];sugar=lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')]);energy=lin([t for v in vs for t in v.nutrienti['kcal']])
+    bound=max(1,sum(abs(c)*list(q.proto.domain)[-1]for v in vs for q,c in self.quantita(v,'free_sugar_g_100g'))*80)
+    d=self.m.new_int_var(0,bound,'zuccheri5_'+str(g));self.m.add(d>=80*sugar-energy);self.preferenze_ab.append((1e5/S)*d)
+   stagione_path=Path(__file__).parents[1]/'dati/stagionalita-AB.json';season=json.loads(stagione_path.read_text())if stagione_path.exists()else{}
+   for v in self.voci:
+    grams=0;integral=0
+    for i in v.ricetta.ingredienti:
+     f=self.catalogo.foods[i['food_id']];gr=self.catalogo.classificazione[f['id']]['gruppo'];name=f.get('name_it')or f['name']
+     if gr in ('pasta_riso','pane','farine_cereali','cereali_colazione','fette_biscottate','biscotti_secchi'):
+      portion=50 if gr=='pane'else 30 if gr in ('cereali_colazione','fette_biscottate','biscotti_secchi')else 240 if f.get('stato')=='cotto'else 80
+      g=F(str(i['grams']))/portion;grams+=g
+      if re.search(r'integral|avena|whole|farro|orzo|saraceno',name,re.I):integral+=g
+     if f['id']in season and self.mese not in season[f['id']]:self.preferenze_ab.append((100*float(i['grams'])/1000)*v.fattore)
+    # Penalità sulla quota non integrale:non impone eliminazioni di cereali.
+    if grams:self.preferenze_ab.append(float((grams-2*integral)*F(300,1000))*v.fattore)
+
+ def risolvi_ab(self,deadline):
+  remaining=deadline-time.monotonic()
+  if remaining<=.05:return None,cp_model.UNKNOWN,None
+  solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=self.seme%2147483648
+  solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
+  if not self.diagnostica:
+   # Un suggerimento può fallire;non determina mai l'impossibilità.
+   try:
+    from .suggerimento import prepara
+    hint=prepara(self,rapido=True)
+    if hint:
+     for i,value in hint.items():self.m.add_hint(self.m.get_int_var_from_proto_index(i),value)
+     solver.parameters.repair_hint=True;solver.parameters.hint_conflict_limit=10000
+   except (KeyError,ValueError,IndexError):self.m.clear_hints()
+   solver.parameters.max_time_in_seconds=max(.01,deadline-time.monotonic())
+   solver.parameters.stop_after_first_solution=True
+  status=solver.solve(self.m)
+  if status==cp_model.MODEL_INVALID:raise ValueError('ModelloA-B non valido:'+solver.solution_info())
+  if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return None,status,solver
+  days=[[]for _ in range(7)]
+  for v in self.voci:
+   if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in self.cucina and not v.ricetta.pronto))
+  return days,status,solver
+
+def frase(group,p):
+ if group.startswith('micronutriente_'):return 'Il minimo settimanale del nutriente '+MICRO[group[len('micronutriente_'):]]+' è incompatibile con le altre regole indicate.'
+ names={'attrezzi':'Gli attrezzi richiesti devono essere posseduti.','voto_salute':'Tutti i piatti devono avere un voto salute di almeno6.','piatti_occasionali':'I piatti occasionali non entrano nella rotazione.','tecnica_feriali':'Nei feriali è richiesta una tecnica semplice.','fibra':'Ogni giorno servono almeno25g di fibra.','frutta_verdura':'Ogni giorno servono almeno400g di frutta e verdura,patate escluse.','zuccheri_liberi':'Gli zuccheri liberi devono restare sotto il10% dell’energia ogni giorno.','carni_trasformate':'È ammesso al massimo un pasto settimanale con carni trasformate.'}
+ return names.get(group,'La regola «'+group.replace('_',' ')+'» è incompatibile con le altre regole indicate.')
+
+def minimo(cat,p,seme,target,step,deadline):
+ d=ModelloAB(cat,p,seme,target,True,step);ids={v.index:k for k,v in d.assunzioni.items()};checks=[]
+ def check(groups):
+  remaining=deadline-time.monotonic()
+  if remaining<=.05:return cp_model.UNKNOWN,None
+  d.m.clear_assumptions();d.m.add_assumptions([v if g in groups else v.Not()for g,v in d.assunzioni.items()]);s=cp_model.CpSolver();s.parameters.num_search_workers=1;s.parameters.random_seed=seme%2147483648;s.parameters.max_time_in_seconds=min(1.5,remaining);s.parameters.cp_model_probing_level=0;s.parameters.symmetry_level=0
+  st=s.solve(d.m);return st,s
+ st,s=check(set(d.assunzioni))
+ if st!=cp_model.INFEASIBLE:return {'status':s.status_name(st)if s else'UNKNOWN','minimo_dimostrato':False,'nucleo':[],'passo':step}
+ core=[ids[i]for i in s.sufficient_assumptions_for_infeasibility()];undecided=[]
+ for group in list(core):
+  status,solver=check(set(core)-{group});checks.append({'tolto':group,'status':solver.status_name(status)if solver else'UNKNOWN'})
+  if status==cp_model.INFEASIBLE:core.remove(group)
+  elif status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):undecided.append(group)
+ return {'status':'INFEASIBLE','minimo_dimostrato':not undecided,'nucleo':core,'passo':step,'controprove':checks,'spiegazione':[frase(g,p)for g in core]}
+
+def metadati_nutrizionali(out,cat,p):
+ total=Counter();unknown=Counter();mass=0;fields=[*MICRO,*AI]
+ for day in out['giorni']:
+  for meal in day['pasti']:
+   components=[d for d in meal['piatti']if d['dish_id'].startswith('componente:')]
+   if components:
+    ingredients=[i for d in components for i in d['ingredienti']];rid='colazione_composta:'+hashlib.sha256('|'.join(sorted(i['food_id']for i in ingredients)).encode()).hexdigest()[:20]
+    merged={'dish_id':rid,'nome':'Colazione componibile','slot':'colazione','porzione_g':sum(i['grammi']for i in ingredients),'minuti':0,'componente_pronto':True,'avanzo':False,'paese':'italia','profilo':'neutro','generico':False,'ruoli_coperti':['latticino','base_amidacea','frutta'],'gruppo_proteico':None,'componenti_colazione':[i['food_id']for i in ingredients],'ingredienti':ingredients,'totali':{k:sum(d['totali'][k]for d in components)for k in CAMPI}}
+    meal['piatti']=[merged]
+   allcold=True;minutes=0
+   for dish in meal['piatti']:
+    src=next((r.riga for r in cat.ricette if r.riga['id']==dish['dish_id']),None)
+    if src:
+     dish['minuti']=0 if dish['avanzo']or src.get('_ab_pronto_originale')else src['prep_min'];allcold=allcold and bool(src.get('freddo'));minutes+=dish['minuti']
+    for i in dish['ingredienti']:
+     mass+=i['grammi'];f=cat.foods[i['food_id']]
+     for field in fields:
+      if f.get(field)is None:unknown[field]+=i['grammi']
+      else:total[field]+=i['grammi']*f[field]/100
+   if meal['tipo']in ('pranzo','cena')and allcold and minutes<=10:meal['modello']='freddo_veloce'
+ out['micronutrienti']=[{'campo':f,'media_minima_nota':total[f]/7,'percentuale_grammi_non_verificabili':100*unknown[f]/mass}for f in fields];out['avvisi']=[]
+ coverage=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
+ for f in fields:
+  if unknown[f]>0 or f in MICRO and coverage.get(f,{}).get('stato')!='obbligatorio'or f in AI and total[f]/7<AI[f]:
+   out['avvisi'].append({'campo':f,'frase':('Dato non verificabile per una parte degli ingredienti;il totale noto è un minimo prudente.'if unknown[f]else'Obiettivo nutrizionale non raggiunto o solo misurato.')+(' La vitaminaD dipende anche dalla sintesi cutanea.'if f=='vitamin_d_ug_100g'else' Lo iodio dipende anche dal sale iodato.'if f=='iodine_ug_100g'else'')})
+ if p['dieta']=='vegano':out['avvisi']+=['scegli bevande arricchite in calcio','Per la vitaminaB12 serve un percorso di integrazione B12 appropriato.']
+ return out

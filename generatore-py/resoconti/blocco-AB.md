@@ -23,3 +23,10 @@ Versione4 delle soglie,giudice indipendente criteri-ab.js,52profili estremi senz
 Archivio2026-11-04-1744 rivalutato sulla2G SENZA rigenerare:108FALLISCE,0errori di esecuzione. Le nuove violazioni sono in fase-A/rivalutazione-archivio-AB.md eJSON,criterio per criterio. Sono soprattutto attrezzi,tecnica feriale e metadati nutrizionali assenti,oltre ai limiti nutrizionali nuovi. Non sono risultati del nuovo generatore,che non è ancora implementato.
 
 Le59prove storiche passavano prima della revisione;ora34passano e25falliscono per fixture/soglie precedenti. Non sono state indebolite o riscritte per forzare il risultato. La loro migrazione resta nelDA-FARE. I criteriA-B sono congelati in banco/congelamento-AB.json prima dellaPARTE3. Il verificatore delle prove CP-SAT atteso dal giudice dovrà essere implementato nellaPARTE3:finché manca,nessuna concessione o impossibilità viene promossa.
+
+
+## PARTE3 — implementazione e prima prova
+
+ServizioPythonA-B separato dal percorso storico2F:vincoli giornalieri,attrezzi,tecnica,occasioni,micronutrienti,colazione componibile e freddo_veloce. Scala ordinata con impossibilità e nucleo minimo;replayPython per il banco. Nessuna chiamata al giudice da parte del generatore. Classificazione separata identificata conSHA256della2G;foto storica e percorso storico conservati.
+
+Prima prova di sviluppoP04,seme101:PASSA nel giudiceA-B,0violazioni,19705,9ms. Questa è una sola prova,non la certificazioneK4/K5.8testPython(core+A-B)passano;9testbancoA-Bpassano. Leesecuzioni definitive36+52×3e la varietà non sono ancora concluse.
