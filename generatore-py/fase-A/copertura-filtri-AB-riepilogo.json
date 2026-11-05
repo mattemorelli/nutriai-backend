@@ -1,0 +1,135 @@
+{
+  "versione": 1,
+  "fotografia": "banco/catalogo/2026-11-05-2G.json",
+  "fotografia_sha256": "7ba148722646a918a3bd7423fbab417394f02eda1aa2ab8fd72fa3bd7ee34e69",
+  "domini": {
+    "diete": [
+      "onnivoro",
+      "pescetariano",
+      "vegetariano",
+      "vegano"
+    ],
+    "allergie": [
+      "glutine",
+      "lattosio",
+      "frutta_guscio",
+      "crostacei",
+      "uova",
+      "soia"
+    ],
+    "attrezzi": [
+      "forno",
+      "frullatore",
+      "mixer",
+      "piastra",
+      "microonde",
+      "friggitrice",
+      "vaporiera",
+      "pressione"
+    ],
+    "cena_API": {
+      "min": 10,
+      "max": 180,
+      "passo": 1
+    },
+    "cena_UI": [
+      20,
+      35,
+      60
+    ]
+  },
+  "codifica_caso": "[indice_dieta,maschera_allergie,maschera_attrezzi,id_famiglia]",
+  "combinazioni_opzioni": 65536,
+  "combinazioni_con_minuto_API": 11206656,
+  "famiglie_distinte": 2016,
+  "piatti_censiti": 450,
+  "obiettivi": {
+    "principali": 28,
+    "principali_cena": 28,
+    "freddo_veloce": 10,
+    "trasportabili": 10,
+    "verdure": 14,
+    "amidi": 6,
+    "colazioni": 8,
+    "spuntini": 8
+  },
+  "peggiori_carenze": {
+    "principali": {
+      "mancano": 4,
+      "caso": [
+        2,
+        49,
+        0
+      ],
+      "cena_min": [
+        10,
+        10
+      ],
+      "famiglia": 1840,
+      "disponibili": 24
+    },
+    "principali_cena": {
+      "mancano": 26,
+      "caso": [
+        2,
+        0,
+        0
+      ],
+      "cena_min": [
+        10,
+        10
+      ],
+      "famiglia": 1536,
+      "disponibili": 2
+    },
+    "freddo_veloce": {
+      "mancano": 10,
+      "caso": [
+        2,
+        0,
+        0
+      ],
+      "cena_min": [
+        10,
+        10
+      ],
+      "famiglia": 1536,
+      "disponibili": 0
+    },
+    "trasportabili": {
+      "mancano": 0
+    },
+    "verdure": {
+      "mancano": 0
+    },
+    "amidi": {
+      "mancano": 0
+    },
+    "colazioni": {
+      "mancano": 2,
+      "caso": [
+        0,
+        39,
+        0
+      ],
+      "cena_min": [
+        10,
+        10
+      ],
+      "famiglia": 472,
+      "disponibili": 6
+    },
+    "spuntini": {
+      "mancano": 0
+    }
+  },
+  "certificazione": {
+    "filtri_finiti_censiti": true,
+    "tutte_variabili_parte_0_2": false,
+    "quote_su_due_settimane_verificate": false,
+    "AR_con_piani_reali": false,
+    "minimo_esatto_nuovi_piatti": false,
+    "verifica_catalogo_fittizio": false
+  },
+  "sha256_dati_copertura": "8e5f3f244dabfff95eae4969cb115103616e062a1ee95ac8ebc294c66b8b51a3"
+}
