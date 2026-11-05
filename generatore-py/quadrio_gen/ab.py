@@ -214,7 +214,7 @@ class ModelloAB(Settimana):
      keep={var.index for v in self.voci if origine!='aritmetico'or v.pasto!='colazione'for var in ([v.scelta]if origine=='proiezione'else[v.scelta,v.fattore,*v.oli.values()])}
      for i,value in hint.items():
       if i in keep:self.m.add_hint(self.m.get_int_var_from_proto_index(i),value)
-     solver.parameters.repair_hint=True;solver.parameters.hint_conflict_limit=10000
+     solver.parameters.repair_hint=False;solver.parameters.hint_conflict_limit=10000
    except (KeyError,ValueError,IndexError):self.m.clear_hints()
    solver.parameters.max_time_in_seconds=max(.01,deadline-time.monotonic())
    solver.parameters.stop_after_first_solution=True

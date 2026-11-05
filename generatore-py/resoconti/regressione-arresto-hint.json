@@ -1,0 +1,12 @@
+{
+  "banco": "2026-11-05-2103",
+  "codice_ab_sha256": "83a40886b004f7301a2720149afec4602c61cfabaa60a4a8d34ca424d1fda88a",
+  "variazione_sul_commit_archivio": "solver.parameters.repair_hint=True diventaFalse;nessun criterio modificato",
+  "esiti": {
+    "errori": 0,
+    "passano": 2,
+    "falliscono": 4
+  },
+  "fonte_primaria": "https://groups.google.com/g/or-tools-discuss/c/AWIci28ChPM/m/L37GydgJAAAJ",
+  "limite": "L’arresto non si ripete nelle6prove;restano ricerche inconcluse,non promosse a impossibili."
+}

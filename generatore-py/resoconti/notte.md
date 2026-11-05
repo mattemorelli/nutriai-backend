@@ -34,3 +34,7 @@ Preparazione lotti:validatore,backup e costruttore2Hofflinesu file più verifica
 Il banco1649ha concluso36/36profili ordinari con tutti i semi e0errori,sulla vecchia2G. Non lo considero una certificazione sanitaria della revisione:il riesame con i valori corretti trova47giorni con sale noto≥5g e54giorni con sale non verificabile dei lupini.
 
 Nuova fotografia2G-revisione-sale,hasha1d9f45b15afe4bb6f344449b5e34f52ef98ac1b80c84659ef0e0ddc1676649e:sei valori del sale ricalcolati da fontiUSDA,un riferimento del pepe corretto,tre succhi esclusi dai componenti di frutta fresca,sale dei lupini in salamoiaNULLcon sospensione esplicita delle ricette.2Goriginale eR1immutati. Verifica indipendente positiva,28testPython mirati e13test della filiera offline passano. Il banco definitivo deve ripartire da questa revisione.
+
+Il banco sui dati del sale rivisti è completo:1717ordinari34/36con2ricercheUNKNOWN,0errori;1735estremi35/52PASSA,1impossibile dimostrato(E29),16FALLISCE,con2abortC++. P95ordinari15,41s,max19,77s;estremi19,77s,max24,55s(sui154piani restituiti). La regressione2103disattiva repair_hint:0abortsu6prove,restano ricerche inconcluse. Le soglie non sono cambiate.
+
+Preparato il primo lotto reale di20ricette (10fredde,10calde),0scarti,0correzioni di ricette esistenti. Tutte20passano Cook,ruoli,voto econtrolli automatici;nessun alimento nuovo.2Hdi prova SHA d856c58196513c63632aa24d8046327d2132e34a142e7eed41684ba69d894766,verifica indipendente positiva. Rimangono carenze di6principali rapidi e2colazioni nel censimento dei filtri;non è il minimo globale.

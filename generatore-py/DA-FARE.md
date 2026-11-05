@@ -70,3 +70,5 @@ Soglia approvata 90% invariata. Sui 215 alimenti del perimetro IT: calcio187 (86
 
 - Misura indipendente della varietà:nel banco1649P20resta sotto50%(min21,43%). Non basta che il banco nutrizionale sia36/36;rifare la misura sui dati del sale rivisti prima di certificareK5.
 - Opzione3spuntini a≤2800kcal:conflitto fra richiesta esplicitaL1e tettoL3che non autorizza quel terzo spuntino. Mai restituire2spuntini fingendo di rispettare la richiesta;spiegare l’incompatibilità e verificare il nucleo,senza alterare il giudiceR1. La copertura di questa opzione resta da risolvere nel banco1000/coppie.
+
+- Banco2G-rivista1735:due abortC++inE32/101edE34/101,Check failed heuristics.fixed_search nel percorso MinimizeL1DistanceWithHint. Soluzione prudente:disattivare repair_hint(istruzione del manutentoreOR-Tools,https://groups.google.com/g/or-tools-discuss/c/AWIci28ChPM/m/L37GydgJAAAJ),conservando il normale punto iniziale e tutti i vincoli. Regressione dedicata da registrare.
