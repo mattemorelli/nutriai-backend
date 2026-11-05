@@ -170,14 +170,16 @@ class ModelloAB(Settimana):
     if grams:self.preferenze_ab.append(float((grams-2*integral)*F(300,1000))*v.fattore)
 
  def risolvi_ab(self,deadline):
+  self.m.clear_hints() # Un nuovo taglio non deve duplicare gli indici del punto precedente.
   remaining=deadline-time.monotonic()
   if remaining<=.05:return None,cp_model.UNKNOWN,None
   solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=self.seme%2147483648
   solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
   if not self.diagnostica:
    # Il punto iniziale è solo un suggerimento,mai una prova di impossibilità.
-   hint=None;origine='aritmetico';self.proiezione_ab=None
-   if len(self.m.proto.variables)>20000 and self.profilo['kcal']>2800 and deadline-time.monotonic()>5:
+   hint=getattr(self,'hint_correzione_colazioni',None);origine='riparazione'if hint is not None else'aritmetico'
+   if not hasattr(self,'proiezione_ab'):self.proiezione_ab=None
+   if hint is None and len(self.m.proto.variables)>20000 and self.profilo['kcal']>2800 and deadline-time.monotonic()>5:
     from .rilassamento_conflitti import modello as proiezione
     pm,idx=proiezione(self);ps=cp_model.CpSolver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
     ps.parameters.max_time_in_seconds=min(3,max(.01,deadline-time.monotonic()-2));ps.parameters.max_deterministic_time=2;ps.parameters.cp_model_probing_level=0;ps.parameters.symmetry_level=0
@@ -191,7 +193,7 @@ class ModelloAB(Settimana):
     if hint:
      # Gli ausiliari nuovi restano liberi. Il vecchio suggerimento tratta
      # la colazione come una scelta sola;la proiezione conosce i componenti.
-     keep={var.index for v in self.voci if origine=='proiezione'or v.pasto!='colazione'for var in ([v.scelta]if origine=='proiezione'else[v.scelta,v.fattore,*v.oli.values()])}
+     keep={var.index for v in self.voci if origine!='aritmetico'or v.pasto!='colazione'for var in ([v.scelta]if origine=='proiezione'else[v.scelta,v.fattore,*v.oli.values()])}
      for i,value in hint.items():
       if i in keep:self.m.add_hint(self.m.get_int_var_from_proto_index(i),value)
      solver.parameters.repair_hint=True;solver.parameters.hint_conflict_limit=10000

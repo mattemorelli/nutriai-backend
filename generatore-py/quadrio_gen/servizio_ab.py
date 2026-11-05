@@ -37,6 +37,7 @@ def esegui(request,cat):
    while True:
     days,status,solver=w.risolvi_ab(min(deadline-2,start+20))
     if days is not None and duplicati_colazioni(w,days):
+     w.hint_correzione_colazioni={var.index:solver.value(var)for v in w.voci for var in[v.scelta,v.fattore,*v.oli.values()]}
      if time.monotonic()>=min(deadline-2,start+20):return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Varietà della colazione non conclusa nel budget.')
      continue
     break

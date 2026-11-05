@@ -58,3 +58,13 @@ def test_ricerca_inconclusa_non_si_presenta_come_impossibile():
  assert vuoto(request,'INFEASIBLE',proofs[-1:],7,24000,'')['stato_ricerca']=='ricerca_inconclusa'
  proofs[0]['minimo_dimostrato']=False
  assert vuoto(request,'INFEASIBLE',proofs,7,24000,'')['stato_ricerca']=='ricerca_inconclusa'
+
+
+def test_nuova_ricerca_non_duplica_gli_indici_dei_suggerimenti():
+ from types import SimpleNamespace
+ import time
+ m=cp_model.CpModel();x=m.new_bool_var('x');m.add(x==1);m.add_hint(x,0);m.add_hint(x,0)
+ w=SimpleNamespace(m=m,seme=101,diagnostica=True,voci=[])
+ days,status,solver=ModelloAB.risolvi_ab(w,time.monotonic()+2)
+ assert status==cp_model.OPTIMAL and days==[[]for _ in range(7)]
+ assert solver.value(x)==1
