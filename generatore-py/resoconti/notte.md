@@ -18,3 +18,9 @@ Prove mirate:12testPython,9testgiudiceA-B,2testCookoffline,2testprofili casuali 
 Decisioni registrate integralmente in decisioni-notte.md;nel resoconto di chiusura saranno riportate anche qui.
 
 Ripresa operativa attuale:ridurre i timeout senza cambiare i criteri;completare le prove minime per i casi strutturali(E29)e per gli estremi;poi correggere varietà,finirePARTE4e procedere con i lotti offline2H. Le richieste di sviluppo e i dati intermedi restano nello spazio work/della chat.
+
+## Aggiornamento dopo la continuazione
+
+Regressione1328:60esecuzioni,13/20profili passano tutti i semi,7falliscono,0errori. Tutti gli8profili ordinari selezionati passano. E29 è ricontrollato separatamente senza rigenerare:tre prove minime accettate in7,47–7,58s;il precedente archivio mantiene i timeout. Restano E01,E05,E06,E23,E51,E52 da risolvere.
+
+Varietà corretta nei tre casi residui:nel banco1600 tutti e9i piani passano,diversità minima P21=64,3%,E10=50%,E24=50%. Da rifare il banco completo sul codice aggiornato.23test mirati Python passano. La ripetizione isolata dei due test storici falliti per tempo è passata;non equivale a una nuova esecuzione completa della suite storica.

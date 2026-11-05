@@ -1,0 +1,61 @@
+# Banco di prova — 05/11/26, 16:00 (Europe/Rome)
+
+3 profili su 20 passano, 0 impossibili dichiarati, 0 falliscono.
+3 profili eseguiti; 17 non eseguiti; 0 con soli semi parziali.
+9 generazioni. Adattatore: python. Catalogo SHA-256: 7ba148722646a918a3bd7423fbab417394f02eda1aa2ab8fd72fa3bd7ee34e69.
+
+PASSA richiede tutti i semi 101, 202, 303. Un profilo è impossibile dichiarato se almeno un seme esaurisce davvero la ricerca e nessun seme fallisce.
+
+| Profilo | Esito | scelte_utente | calorie | proteine_minime | porzioni | olio | pane | sale | saturi | tempo | ripetizioni | solo_italia | quote | spuntini | modelli | fibra | attrezzi | amido_unico | olio_minimo | ingrediente_giornaliero | varieta_settimanale | varieta_giornaliera | calorie_media | frutta_verdura | zuccheri_liberi | carni_trasformate | voto_salute | piatti_occasionali | tecnica_feriali | pane_colazione | trasportabili | avanzi_giorni_senza_cucina | micronutrienti | trasparenza_nutrizionale | concessioni |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P21 | PASSA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| E10 | PASSA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| E24 | PASSA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+## Esiti per seme
+
+| Profilo | Seme | Esito | Gradino | ms | Violazioni |
+|---|---|---|---|---:|---:|
+| P21 | 101 | PASSA | AB_0 | 5402.4 | 0 |
+| P21 | 202 | PASSA | AB_0 | 6877.6 | 0 |
+| P21 | 303 | PASSA | AB_0 | 5440.3 | 0 |
+| E10 | 101 | PASSA | AB_0 | 5616.0 | 0 |
+| E10 | 202 | PASSA | AB_0 | 5867.5 | 0 |
+| E10 | 303 | PASSA | AB_0 | 5912.1 | 0 |
+| E24 | 101 | PASSA | AB_0 | 7213.9 | 0 |
+| E24 | 202 | PASSA | AB_0 | 7713.6 | 0 |
+| E24 | 303 | PASSA | AB_0 | 7667.1 | 0 |
+
+## Violazioni
+
+| Profilo | Seme | Giorno | Pasto | Criterio | Valore | Limite | Dettaglio |
+|---|---|---|---|---|---|---|---|
+
+## Misure senza bocciatura
+
+- P21/101: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- P21/202: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- P21/303: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- E10/101: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- E10/202: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- E10/303: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- E24/101: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- E24/202: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+- E24/303: ingredienti non classificati N/V, non graditi 0, generici N/V, giorni sotto fibra N/V. Attrezzi verificati dalla fotografia.
+
+Il JSON conserva tutti i grammi senza arrotondamento, nutrienti, valori/limiti, ingredienti non classificati, generici, concessioni e log. Le cifre delle tabelle sono solo arrotondate per lettura.
+
+## Convenzioni e limiti
+
+- Tetto per ingrediente di ogni portata. Pasta/riso: 110g nel piatto unico, 100g negli altri modelli. Nessuna esenzione per condimenti classificati.
+- 9 * somma saturi_g / somma kcal: percentuale energetica della settimana, non media aritmetica delle percentuali giornaliere.
+- Paesi generici elencati in genera.js:36, ammessi soltanto con dishes.profilo=neutro. Altri paesi non ammessi.
+- Decisione di progetto, 2 novembre 2026, PARTE 2C: una portata principale con proteina e base amidacea; verdura nella stessa portata o in un contorno facoltativo. I contorni etichettati proteici non convalidano il modello. Altre strutture invariate.
+- Vero soltanto se i tentativi finali risultano tutti esauriti realmente o impossibili per aritmetica; un limite di passi non prova impossibilita.
+- Tre giorni non specificati: scelti lunedi, mercoledi, venerdi (1,3,5).
+- decisione di progetto, 2 novembre 2026: otto assegnazioni per food_id in banco/catalogo.js; categorie allergeniche e classificatore originale invariati. Nessun tetto applicato ai gruppi ancora in proposta.
+- decisione di progetto, 2 novembre 2026, PARTE 2D: nuovi gruppi e gallette al sesamo in banco/catalogo.js. Compresi i sinonimi espliciti del catalogo (datteri Medjool, olive verdi, farine di mais bianca/riso glutinoso, zuccheri semolato/a velo/di canna); nessuna estensione a farine non elencate.
+- A-B: sesso/età servono ai riferimenti dei micronutrienti;target proteico da fabbisogno.js;calendario e attrezzi verificati dalla fotografia.
+- A-B: attrezzi attivi;nessun attrezzo opzionale significa fornelli/pentole impliciti.
+- Modello null indica struttura non riconosciuta e boccia il criterio modelli. I modelli sono ricostruiti, non dedotti dal solo elenco delle trasformazioni.
+- I profili fuori dalla selezione restano non eseguiti e non sono contati come passati o falliti.

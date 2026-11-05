@@ -189,12 +189,15 @@ class ModelloAB(Settimana):
    def suggerisci_proiezione():
     if deadline-time.monotonic()<3:return None
     from .rilassamento_conflitti import modello as proiezione
-    pm,idx=proiezione(self);ps=cp_model.CpSolver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
+    pm,idx=proiezione(self)
+    from .preferenze_hint_ab import applica as preferenze_hint
+    preferenze_hint(self,pm,idx)
+    ps=cp_model.CpSolver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
     ps.parameters.max_time_in_seconds=min(3,max(.01,deadline-time.monotonic()-2));ps.parameters.max_deterministic_time=2;ps.parameters.cp_model_probing_level=0;ps.parameters.symmetry_level=0
     pst=ps.solve(pm);self.proiezione_ab={'status':ps.status_name(pst),'tempo_deterministico':round(ps.deterministic_time,3),'variabili':len(pm.proto.variables)}
     if pst in (cp_model.FEASIBLE,cp_model.OPTIMAL):return {v.scelta.index:ps.value(idx[v.scelta.index])for v in self.voci}
     return None # Non autorizza concessioni o impossibilità.
-   if hint is None and len(self.m.proto.variables)>20000 and self.profilo['kcal']>=2500 and deadline-time.monotonic()>5:
+   if hint is None and (len(self.m.proto.variables)<=20000 or self.profilo['kcal']>=2500) and deadline-time.monotonic()>5:
     hint=suggerisci_proiezione()
     if hint is not None:origine='proiezione'
    try:
