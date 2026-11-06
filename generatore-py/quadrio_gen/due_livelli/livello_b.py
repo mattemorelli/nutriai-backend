@@ -218,12 +218,12 @@ class LivelloB:
             s_kcal_max = self._scarto(f'kcal_max_{g}', float(self.kcal))
             s_prot = self._scarto(f'proteine_{g}', float(self.protein_target) + 1000)
             s_sale = self._scarto(f'sale_{g}', float(R.SALE_GIORNO))
-            s_sat = self._scarto(f'saturi_{g}', 10000)
             s.Add(kcal + s_kcal_min >= float(self.kcal * (1 - R.TOLLERANZA_GIORNO) + MARGINE_KCAL_B))
             s.Add(kcal <= float(self.kcal * (1 + R.TOLLERANZA_GIORNO) - MARGINE_KCAL_B) + s_kcal_max)
             s.Add(prot + s_prot >= float(self.protein_target + MARGINE_G_B))
             s.Add(sale <= float(R.SALE_GIORNO - MARGINE_G_B) + s_sale)
-            s.Add(9 * sat <= float(R.SATURI_GIORNO) * kcal - MARGINE_SATURI_B + s_sat)
+            # Nessun tetto giornaliero sui saturi (BLOCCO R3: solo media
+            # settimanale, sotto); `sat` entra comunque in sat_sett.
             if not self.diagnostica:
                 dev = s.NumVar(0, float(self.kcal), f'devkcal_{g}')
                 s.Add(dev >= kcal - float(self.kcal)); s.Add(dev >= float(self.kcal) - kcal)

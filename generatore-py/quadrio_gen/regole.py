@@ -17,8 +17,17 @@ OLIO_GIORNO=37  # soglie.json, criteri.olio.valore.giorno_g.
 PANE_GIORNO=150  # soglie.json, criteri.pane.valore.giorno_g.
 SALE_GIORNO=6  # soglie.json, criteri.sale.valore.giorno_g.
 SALE_MEDIA=5  # soglie.json, criteri.sale.valore.media_g.
-SATURI_GIORNO=F(12,100)  # soglie.json, criteri.saturi.valore.giorno_frazione_energia.
-SATURI_MEDIA=F(1,10)  # stessa fonte, media_frazione_energia.
+# Regola decisa (BLOCCO R3, 6 novembre 2026): saturi sotto il 10%
+# dell'energia, calcolati sulla MEDIA SETTIMANALE. Numero copiato a mano da
+# banco/soglie.json (criteri.saturi.valore.giorno_frazione_energia=0,1;
+# il campo settimanale separato è stato tolto lì, commit 0dddf97, 5
+# novembre 2026 - vedi decisioni-notte.md per chi/quando/perché), NON
+# letto in diretta: una lettura live di soglie.json da qui romperebbe la
+# garanzia testata "il generatore non legge mai i file del giudice"
+# (test_generazione.py::test_f5_assenza_letture_giudice_e_rete_bloccata) -
+# conflitto trovato e scritto in decisioni-notte.md, non risolto da solo.
+SATURI_MEDIA=F(1,10)
+SATURI_GIORNO=SATURI_MEDIA  # nessun tetto giornaliero separato nella regola decisa; stesso valore solo perché modello.py (motore vecchio, non toccato in BLOCCO R3) legge ancora questa costante per il suo controllo di giorno - non e' un tetto nuovo, e' lo stesso numero della media, corretto rispetto al 12% di prima.
 COMPLETI_MAX=2  # soglie.json, criteri.modelli.valore.completo_settimana_max.
 SPUNTINI_MAX=2  # soglie.json, criteri.spuntini.valore.
 PRANZO_FERIALE=40  # soglie.json, criteri.tempo.valore.

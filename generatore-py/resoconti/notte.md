@@ -433,3 +433,47 @@ osservati, quindi solo un'indicazione, non una misura):
    queste.
 
 FINE BLOCCO R2.
+
+## BLOCCO R3 — convergenza del motore a due livelli (6 novembre 2026, in chat)
+
+### PARTE1 — allineamento dei saturi
+
+**Punto 1 fatto, con una deviazione dichiarata (punto 1 della tabella
+decisioni-notte.md).** La regola implementata: saturi sotto il 10%
+dell'energia, calcolata sulla media settimanale, nessun tetto giornaliero
+separato per il motore nuovo. Ma NON letta in diretta da soglie.json:
+esiste già `test_generazione.py::test_f5_assenza_letture_giudice_e_rete_bloccata`,
+che vieta esplicitamente (audit hook, fallimento garantito) qualunque
+lettura di soglie.json/criteri.js dal generatore. Rotto quel test non
+l'ho deciso da solo: il numero (0,1) è copiato a mano in regole.py con un
+commento che cita la fonte esatta, non letto dal file. Scritto in
+decisioni-notte.md, in attesa di decisione.
+
+regole.py: `SATURI_MEDIA=F(1,10)` (copiato da soglie.json, non letto),
+`SATURI_GIORNO=SATURI_MEDIA` (stesso valore, solo perché modello.py -
+motore vecchio, non toccato - legge ancora questa costante per il suo
+controllo di giorno; non è un tetto nuovo). Livello A (`_condizioni_necessarie`)
+e Livello B (`_nutrizione`) del motore nuovo: rimosso il vincolo
+giornaliero sui saturi, resta solo quello settimanale. Test permanente dei
+7 piani veri: ancora verde dopo la modifica (0 violazioni, verificato).
+Tutta la suite (129 test) passa dopo la modifica di regole.py (condiviso
+col motore vecchio).
+
+**Punto 2 fatto.** `git log --follow -p` su banco/soglie.json: il cambio
+(tolto il campo settimanale, giorno da 0,12 a 0,1) è nel commit 0dddf97,
+mattemorelli, 5 novembre 2026 01:48, "Blocco A-B parte 2: banco a livelli e
+profili estremi". La data "26 gennaio 2026" che non tornava è la data del
+documento OMS citato come fonte del numero, non la data della modifica (che
+è di ieri notte). Dettaglio in decisioni-notte.md.
+
+**Punto 3 fatto.** Rigenerati P23 e P32 col motore corretto (piani diversi
+da ieri: la rimozione del vincolo giornaliero sui saturi e la correzione
+dell'olio cambiano la ricerca) e rigiudicati con banco/criteri.js vero:
+**"saturi" non compare più tra le bocciature di nessuno dei due.** P23 ora
+fallisce fibra, attrezzi, zuccheri_liberi, trasparenza_nutrizionale (fibra
+è nuova rispetto a ieri, zuccheri_liberi/attrezzi/trasparenza_nutrizionale
+confermate); P32 fallisce attrezzi, zuccheri_liberi, piatti_occasionali,
+tecnica_feriali, trasparenza_nutrizionale (tecnica_feriali nuova). Tutte e
+sole regole AB non collegate - nessuna regola di base coinvolta. La
+bocciatura sui saturi era reale e ora è risolta, nei limiti della
+deviazione dichiarata sopra.

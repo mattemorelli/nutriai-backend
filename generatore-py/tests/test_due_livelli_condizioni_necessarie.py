@@ -95,8 +95,8 @@ def test_nessuna_condizione_necessaria_esclude_un_piano_vero():
                 problemi.append((pid, gi, None, None, "proteine_giorno_esclude", prot_hi_g, float(target)))
             if sale_lo_g > floor(R.SALE_GIORNO):
                 problemi.append((pid, gi, None, None, "sale_giorno_esclude", sale_lo_g, None))
-            if 9 * R.SATURI_GIORNO.denominator * sat_lo_g > R.SATURI_GIORNO.numerator * kcal_hi_g:
-                problemi.append((pid, gi, None, None, "saturi_giorno_esclude", sat_lo_g, kcal_hi_g))
+            # Nessun tetto giornaliero sui saturi (BLOCCO R3): la regola
+            # decisa è solo sulla media settimanale, controllata sotto.
             if pane_lo_g > R.PANE_GIORNO:
                 problemi.append((pid, gi, None, None, "pane_giorno_esclude", pane_lo_g, None))
             kcal_hi_sett += kcal_hi_g; kcal_lo_sett += kcal_lo_g; sale_lo_sett += sale_lo_g; sat_lo_sett += sat_lo_g

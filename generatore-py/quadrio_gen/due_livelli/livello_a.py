@@ -361,7 +361,8 @@ class LivelloA:
             m.add(lin(kcal_lo) <= floor(self.kcal * (1 + R.TOLLERANZA_GIORNO)))
             m.add(lin(prot_hi) >= ceil(self.protein_target))
             m.add(lin(sale_lo) <= floor(R.SALE_GIORNO))
-            m.add(9 * R.SATURI_GIORNO.denominator * lin(sat_lo) <= R.SATURI_GIORNO.numerator * lin(kcal_hi))
+            # Nessun tetto giornaliero sui saturi: la regola decisa (BLOCCO
+            # R3, 6 novembre 2026) è solo sulla media settimanale, sotto.
             m.add(lin(pane_lo) <= R.PANE_GIORNO)
             m.add(lin(olio_min_giorno) <= R.OLIO_GIORNO)
             kcal_hi_sett.extend(kcal_hi); kcal_lo_sett.extend(kcal_lo); sale_lo_sett.extend(sale_lo); sat_lo_sett.extend(sat_lo)
