@@ -51,13 +51,34 @@ def _fattori(catalogo, r):
             continue
         tetto = R.PASTA_RISO['piatto_unico'] if gr == 'pasta_riso' else R.TETTI[gr]
         massimo = min(massimo, F(str(tetto)) / F(str(i['grams'])))
-    oli_g = sum((F(str(i['grams'])) for i in r.oli), F(0))
-    if oli_g > 0:
-        # Il tetto dell'olio per pasto/giorno vale per QUESTO solo piatto,
-        # a prescindere dagli altri nello stesso pasto: un necessario, mai
-        # più stretto del vero (altri piatti possono solo restringere di più).
-        massimo = min(massimo, F(R.OLIO_PASTO) / oli_g, F(R.OLIO_GIORNO) / oli_g)
+    # Nessun legame fra olio e fattore massimo: l'olio può scendere sotto la
+    # proporzione (nutrienti.py), quindi un fattore alto non implica affatto
+    # un olio alto. BLOCCO R2 PARTE2: la versione precedente presumeva lo
+    # scalasse col fattore (falso) ed escludeva piani veri - vedi notte.md,
+    # 53 violazioni su 7 piani veri del motore vecchio. Il vincolo sull'olio
+    # per pasto/giorno è altrove, su un olio_minimo_raggiungibile() che non
+    # tocca il fattore.
     return min(R.PORZIONE_MIN, massimo), massimo
+
+
+def olio_minimo_raggiungibile(catalogo, r, lo):
+    """Il minimo di olio che QUALUNQUE fattore ammesso [lo,hi] di questo
+    piatto può garantire, applicando esattamente la regola esistente
+    (olio_minimo.py/criteri.js: minimo(fattore) = min(OLIO_MINIMO_G,
+    proporzionale*fattore) - l'olio può solo scendere dalla proporzione).
+
+    minimo(fattore) è non decrescente in fattore (min di una costante e di
+    una lineare crescente), quindi il valore più basso possibile su tutto
+    l'intervallo è a fattore=lo: un piatto scelto con QUALUNQUE fattore
+    reale fornirà sempre ALMENO questo tanto di olio. Regola generale
+    (decisioni-notte.md, 6 novembre): ogni condizione necessaria del
+    Livello A va ricavata dai limiti che il Livello B può davvero
+    raggiungere su tutto l'intervallo, mai da un valore proporzionale.
+    """
+    proporzionale = sum((F(str(i['grams'])) for i in r.oli), F(0))
+    if proporzionale == 0:
+        return F(0)
+    return min(F(R.OLIO_MINIMO_G), proporzionale * lo)
 
 
 def _nutrienti_oli(catalogo, r):
@@ -96,6 +117,7 @@ class LivelloA:
         self.sgraditi = sgraditi(catalogo, profilo)
         self._cache_fattori = {}
         self._cache_nut = {}
+        self._cache_olio_min = {}
         self.completi = []
         self.frequenze = {}
         import random
@@ -119,6 +141,13 @@ class LivelloA:
         if rid not in self._cache_fattori:
             self._cache_fattori[rid] = _fattori(self.catalogo, r)
         return self._cache_fattori[rid]
+
+    def _olio_min(self, r):
+        rid = r.riga['id']
+        if rid not in self._cache_olio_min:
+            lo, _ = self._info(r)
+            self._cache_olio_min[rid] = floor(olio_minimo_raggiungibile(self.catalogo, r, lo))
+        return self._cache_olio_min[rid]
 
     def _nut_bounds(self, r):
         rid = r.riga['id']
@@ -180,6 +209,10 @@ class LivelloA:
                 continue
             vv.append(self._aggiungi(g, pasto, r))
         self.pasti[g, pasto] = vv
+        # Olio minimo raggiungibile per pasto: ricavato dai limiti veri del
+        # Livello B (olio_minimo_raggiungibile), non dal fattore massimo -
+        # vedi nota in _fattori() e decisioni-notte.md, 6 novembre.
+        m.add(lin([(v.scelta, self._olio_min(v.ricetta)) for v in vv]) <= R.OLIO_PASTO)
         if not main:
             if tipo == 'colazione':
                 m.add(sum(v.scelta for v in vv) == 1)
@@ -323,12 +356,14 @@ class LivelloA:
             sale_lo = [(v.scelta, v.nut_lo['sale_g']) for v in vs]
             sat_lo = [(v.scelta, v.nut_lo['saturi_g']) for v in vs]
             pane_lo = [(v.scelta, floor(v.pane_lo)) for v in vs]
+            olio_min_giorno = [(v.scelta, self._olio_min(v.ricetta)) for v in vs]
             m.add(lin(kcal_hi) >= ceil(self.kcal * (1 - R.TOLLERANZA_GIORNO)))
             m.add(lin(kcal_lo) <= floor(self.kcal * (1 + R.TOLLERANZA_GIORNO)))
             m.add(lin(prot_hi) >= ceil(self.protein_target))
             m.add(lin(sale_lo) <= floor(R.SALE_GIORNO))
             m.add(9 * R.SATURI_GIORNO.denominator * lin(sat_lo) <= R.SATURI_GIORNO.numerator * lin(kcal_hi))
             m.add(lin(pane_lo) <= R.PANE_GIORNO)
+            m.add(lin(olio_min_giorno) <= R.OLIO_GIORNO)
             kcal_hi_sett.extend(kcal_hi); kcal_lo_sett.extend(kcal_lo); sale_lo_sett.extend(sale_lo); sat_lo_sett.extend(sat_lo)
         m.add(lin(kcal_hi_sett) >= ceil(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI))
         m.add(lin(kcal_lo_sett) <= floor(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI))
