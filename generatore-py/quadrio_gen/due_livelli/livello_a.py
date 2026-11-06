@@ -1,0 +1,381 @@
+"""BLOCCO R, Livello A: scelta dei piatti, SOLE variabili booleane.
+
+Nessuna variabile di quantità (fattore, olio): tutto ciò che dipende dai
+grammi resta nel Livello B (due_livelli/livello_b.py). Le regole booleane
+sono la stessa logica di modello.py/vincoli_settimana.py/varieta.py, riscritta
+senza le variabili di porzione. Le condizioni necessarie sui nutrienti sono
+nuove (brief blocco-R.md): derivate dai limiti di porzione di ogni piatto,
+arrotondate in modo da restare necessarie, mai più strette del vero (i
+"massimi possibili" per eccesso, i "minimi possibili" per difetto).
+
+Non ancora portato in questo modulo (dichiarato, non simulato): il livello
+diagnostico/allentamento (conflitti.py), i tagli validi del Livello B->A
+(ciclo.py), e il livello AB con le sue ~15 regole aggiuntive (ab.py).
+"""
+from collections import defaultdict
+from dataclasses import dataclass
+from fractions import Fraction as F
+from math import ceil, floor
+from ortools.sat.python import cp_model
+from .. import regole as R
+from ..quote import gruppo as gruppo_proteico_quota, assetto, sgraditi
+from ..metadati import minuti_pasto, pranzo_fuori_il
+from ..modello import proteine_minime, lin
+
+
+@dataclass
+class VoceA:
+    giorno: int
+    pasto: str
+    ricetta: object
+    scelta: object
+    lo: F  # fattore minimo ammesso dai tetti (porzione minima, mai sotto 0)
+    hi: F  # fattore massimo ammesso dai tetti per ingrediente e dalla porzione massima
+    nut_hi: dict  # per k in CAMPI: nutriente massimo possibile (oli compresi), arrotondato per eccesso
+    nut_lo: dict  # per k in CAMPI: nutriente minimo possibile (oli esclusi), arrotondato per difetto
+    pane_lo: F  # grammi minimi di pane nella ricetta (per difetto)
+
+
+def _fattori(catalogo, r):
+    """(lo,hi) del fattore di porzione ammesso, indipendentemente dal modello del pasto.
+
+    Per pasta_riso usa sempre il tetto più largo (piatto_unico): è l'unica
+    scelta sicura quando non sappiamo ancora se il pasto sarà "unico" oppure
+    no (quella decisione è booleana e vive in questo stesso livello, ma è
+    presa insieme alle altre scelte del pasto, non prima).
+    """
+    massimo = R.PORZIONE_MAX
+    for i in r.ingredienti:
+        gr = catalogo.classificazione[i['food_id']]['gruppo']
+        if gr is None or gr == 'olio' or i['grams'] == 0:
+            continue
+        tetto = R.PASTA_RISO['piatto_unico'] if gr == 'pasta_riso' else R.TETTI[gr]
+        massimo = min(massimo, F(str(tetto)) / F(str(i['grams'])))
+    return min(R.PORZIONE_MIN, massimo), massimo
+
+
+def _nutrienti_oli(catalogo, r):
+    from ..catalogo import CAMPI
+    tot = {k: F(0) for k in CAMPI}
+    for i in r.oli:
+        f = catalogo.foods[i['food_id']]
+        for k, campo in CAMPI.items():
+            tot[k] += F(str(i['grams'])) * F(str(f[campo])) / 100
+    return tot
+
+
+def _pane_grammi(catalogo, r):
+    return sum((F(str(i['grams'])) for i in r.ingredienti if catalogo.classificazione[i['food_id']]['gruppo'] == 'pane'), F(0))
+
+
+class LivelloA:
+    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None):
+        from ..catalogo import CAMPI
+        self.CAMPI = CAMPI
+        self.catalogo = catalogo
+        self.profilo = profilo
+        self.kcal = F(str(kcal))
+        self.seme = seme
+        self.protein_target = F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
+        self.m = cp_model.CpModel()
+        self.voci = []
+        self.pasti = {}
+        self.modelli = {}
+        self.objective = []
+        self.cucina = set(profilo['giorni_cucina'])
+        self.ammessi = catalogo.ammesse(profilo)
+        self.vietati = catalogo.vietati(profilo)
+        self.gruppi_quote = {r.riga['id']: gruppo_proteico_quota(r, catalogo) for r in self.ammessi}
+        self.quote_limiti, self.quote_consigliate, _, self.gruppi_non_graditi = assetto({**profilo, 'kcal': kcal})
+        self.sgraditi = sgraditi(catalogo, profilo)
+        self._cache_fattori = {}
+        self._cache_nut = {}
+        self.completi = []
+        self.frequenze = {}
+        import random
+        self.rng = random.Random(seme)
+        for g in range(1, R.GIORNI + 1):
+            self._pasto(g, 'colazione')
+            self._pasto(g, 'pranzo')
+            self._pasto(g, 'cena')
+            self._pasto(g, 'spuntino_1')
+            self._pasto(g, 'spuntino_2')
+        self.m.add(sum(self.completi) <= R.COMPLETI_MAX)
+        self._avanzi()
+        self._vincoli_settimana()
+        self._varieta()
+        self._condizioni_necessarie()
+        self._obiettivo()
+        self.m.minimize(sum(self.objective))
+
+    def _info(self, r):
+        rid = r.riga['id']
+        if rid not in self._cache_fattori:
+            self._cache_fattori[rid] = _fattori(self.catalogo, r)
+        return self._cache_fattori[rid]
+
+    def _nut_bounds(self, r):
+        rid = r.riga['id']
+        if rid in self._cache_nut:
+            return self._cache_nut[rid]
+        lo, hi = self._info(r)
+        oli = _nutrienti_oli(self.catalogo, r)
+        nut_hi = {k: ceil(r.nutrienti_base[k] * hi) for k in self.CAMPI}
+        nut_lo = {k: floor((r.nutrienti_base[k] - oli[k]) * lo) for k in self.CAMPI}
+        pane_lo = floor(_pane_grammi(self.catalogo, r) * lo)
+        self._cache_nut[rid] = (nut_hi, nut_lo, pane_lo)
+        return self._cache_nut[rid]
+
+    def _aggiungi(self, g, pasto, r):
+        m = self.m
+        lo, hi = self._info(r)
+        s = m.new_bool_var(f's_{g}_{pasto}_{r.riga["id"]}')
+        if hi < R.PORZIONE_MIN:
+            m.add(s == 0)
+        nut_hi, nut_lo, pane_lo = self._nut_bounds(r)
+        v = VoceA(g, pasto, r, s, lo, hi, nut_hi, nut_lo, pane_lo)
+        self.voci.append(v)
+        self.objective.append(-self.rng.random() * R.PESO_CASUALE * s)
+        return v
+
+    def _pasto(self, g, pasto):
+        m = self.m
+        tipo = 'spuntino' if pasto.startswith('spuntino') else pasto
+        main = tipo in ('pranzo', 'cena')
+        u = m.new_bool_var(f'unico_{g}_{pasto}') if main else None
+        c = m.new_bool_var(f'completo_{g}_{pasto}') if main else None
+        ss = m.new_bool_var(f'secondo_contorno_{g}_{pasto}') if main else None
+        if main:
+            m.add(u + c + ss == 1)
+            self.completi.append(c)
+            self.modelli[g, pasto] = {'unico': u, 'completo': c, 'secondo_contorno': ss}
+        budget = minuti_pasto(tipo, g, self.profilo)
+        vv = []
+        for r in self.ammessi:
+            d = r.riga
+            slot = d['meal_slot']
+            ruoli = set(d.get('ruoli_coperti') or [])
+            if main:
+                if slot not in ('primo', 'secondo', 'contorno'):
+                    continue
+                if slot == 'secondo' and 'proteina_principale' not in ruoli:
+                    continue
+                if slot == 'primo' and 'proteina_principale' in ruoli and 'base_amidacea' not in ruoli:
+                    continue
+                if slot == 'contorno' and r.gruppo_contorno is None:
+                    continue
+            elif slot != tipo:
+                continue
+            if tipo == 'colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo'] == 'pane' and i['grams'] > 0 for i in r.ingredienti):
+                continue
+            if tipo == 'pranzo' and pranzo_fuori_il(self.profilo, g) and d.get('trasportabile') is not True:
+                continue
+            if (0 if r.pronto else d['prep_min']) > budget:
+                continue
+            vv.append(self._aggiungi(g, pasto, r))
+        self.pasti[g, pasto] = vv
+        if not main:
+            if tipo == 'colazione':
+                m.add(sum(v.scelta for v in vv) == 1)
+            else:
+                m.add(sum(v.scelta for v in vv) <= 1)
+        else:
+            primi = [v for v in vv if v.ricetta.riga['meal_slot'] == 'primo']
+            secondi = [v for v in vv if v.ricetta.riga['meal_slot'] == 'secondo']
+            primi_prot = [v for v in primi if 'proteina_principale' in (v.ricetta.riga.get('ruoli_coperti') or [])]
+            primi_non = [v for v in primi if 'proteina_principale' not in (v.ricetta.riga.get('ruoli_coperti') or [])]
+            m.add(sum(v.scelta for v in primi_non) <= 1)
+            m.add(sum(v.scelta for v in primi_non) == c)
+            m.add(sum(v.scelta for v in primi_prot) <= u)
+            m.add(sum(v.scelta for v in secondi) + sum(v.scelta for v in primi_prot) == 1)
+            prote_amido = [v for v in primi_prot + secondi if 'base_amidacea' in (v.ricetta.riga.get('ruoli_coperti') or [])]
+            m.add(sum(v.scelta for v in prote_amido) >= u)
+            m.add(sum(v.scelta for v in prote_amido) <= u + c)
+            for categoria in ('verdura', 'base', 'pane'):
+                sc = [v.scelta for v in vv if v.ricetta.riga['meal_slot'] == 'contorno' and v.ricetta.gruppo_contorno == categoria]
+                m.add(sum(sc) <= 1)
+                if categoria == 'base':
+                    m.add(sum(sc) <= ss)
+            m.add(sum(v.scelta for v in vv if 'verdura' in (v.ricetta.riga.get('ruoli_coperti') or [])) >= 1)
+            m.add(sum(v.scelta for v in vv if 'base_amidacea' in (v.ricetta.riga.get('ruoli_coperti') or [])) >= c)
+        m.add(sum((0 if v.ricetta.pronto else v.ricetta.riga['prep_min']) * v.scelta for v in vv) <= budget)
+
+    def _avanzi(self):
+        m = self.m
+        preparazioni = {}
+        for v in self.voci:
+            if v.giorno in self.cucina:
+                preparazioni.setdefault((v.giorno, v.ricetta.riga['id']), []).append(v.scelta)
+        for v in self.voci:
+            if v.giorno in self.cucina or v.ricetta.pronto:
+                continue
+            prima = [s for g in range(max(1, v.giorno - R.AVANZO_GIORNI), v.giorno) if g in self.cucina for s in preparazioni.get((g, v.ricetta.riga['id']), [])]
+            m.add(v.scelta <= sum(prima))
+
+    def _vincoli_settimana(self):
+        m = self.m
+        classi = self.catalogo.classificazione
+        principali = defaultdict(list)
+        spuntini = defaultdict(list)
+        contati = {}
+        ingredienti = defaultdict(list)
+        esclusi = set(R.INGREDIENTE_FOOD_ESCLUSI)
+        for (g, p), vv in self.pasti.items():
+            main = p in ('pranzo', 'cena')
+            amidacei = []
+            u = self.modelli[g, p]['unico'] if main else None
+            for v in vv:
+                r = v.ricetta
+                d = r.riga
+                fid = d['id']
+                gr = {classi[i['food_id']]['gruppo'] for i in r.ingredienti}
+                avanzo = g not in self.cucina and not r.pronto
+                if p.startswith('spuntino'):
+                    spuntini[fid].append(v.scelta)
+                principale = d['meal_slot'] in ('primo', 'secondo')
+                conta = None
+                if principale:
+                    conta = v.scelta
+                elif main:
+                    conta = m.new_bool_var(f'principale_{g}_{p}_{fid}')
+                    m.add(conta <= v.scelta); m.add(conta <= u); m.add(conta >= v.scelta + u - 1)
+                if conta is not None:
+                    contati[v.scelta.index] = conta
+                    if not avanzo:
+                        principali[fid].append(conta)
+                if main:
+                    amido = 'base_amidacea' in (d.get('ruoli_coperti') or []) or bool(gr.intersection(R.GRUPPI_PANE))
+                    if amido:
+                        amidacei.append(v.scelta)
+                        if p == 'cena' and (d['meal_slot'] == 'contorno' or gr.intersection(R.GRUPPI_PANE)):
+                            if not gr.intersection(R.GRUPPI_PANE + R.GRUPPI_PATATE) or gr.intersection(R.ALTRI_GRUPPI_AMIDACEI):
+                                m.add(v.scelta == 0)
+                presenti = {i['food_id'] for i in r.ingredienti if i['food_id'] not in esclusi and classi[i['food_id']]['gruppo'] not in R.INGREDIENTE_GRUPPI_ESCLUSI}
+                for food in presenti:
+                    ingredienti[g, food].append(v.scelta)
+            if main:
+                m.add(sum(amidacei) <= R.AMIDO_PORTATE_MAX)
+                for gr_nome in R.QUOTE:
+                    scelte = [v.scelta for v in vv if v.ricetta.riga['meal_slot'] in ('primo', 'secondo') and 'proteina_principale' in (v.ricetta.riga.get('ruoli_coperti') or []) and self.gruppi_quote[v.ricetta.riga['id']] == gr_nome]
+                    usa = m.new_bool_var(f'quota_{g}_{p}_{gr_nome}')
+                    if scelte:
+                        m.add(usa == sum(scelte))
+                    else:
+                        m.add(usa == 0)
+                    self.frequenze.setdefault(gr_nome, []).append(usa)
+        for ss in principali.values():
+            m.add(sum(ss) <= R.RIPETIZIONI_PRINCIPALI)
+        for ss in spuntini.values():
+            m.add(sum(ss) <= R.RIPETIZIONI_SPUNTINI)
+        for ss in ingredienti.values():
+            m.add(sum(ss) <= R.INGREDIENTE_PORTATE_MAX)
+        precedenti = defaultdict(list)
+        for z in self.voci:
+            if z.scelta.index in contati and (z.giorno in self.cucina or z.ricetta.pronto):
+                precedenti[z.ricetta.riga['id']].append(z)
+        for v in self.voci:
+            if v.giorno in self.cucina or v.ricetta.pronto or v.scelta.index not in contati:
+                continue
+            prima = [contati[z.scelta.index] for z in precedenti[v.ricetta.riga['id']] if z.giorno < v.giorno]
+            m.add(contati[v.scelta.index] <= sum(prima))
+        for gr_nome, (lo, hi) in self.quote_limiti.items():
+            m.add(sum(self.frequenze[gr_nome]) >= lo)
+            if hi is not None:
+                m.add(sum(self.frequenze[gr_nome]) <= hi)
+
+    def _varieta(self):
+        m = self.m
+        settimana = defaultdict(list)
+        giorni = defaultdict(list)
+        esclusi = set(R.PANE_SEMPLICE_ESCLUSO)
+        for v in self.voci:
+            rid = v.ricetta.riga['id']
+            if rid in esclusi:
+                continue
+            giorni[v.giorno, rid].append(v.scelta)
+            if v.giorno in self.cucina or v.ricetta.pronto:
+                settimana[rid].append(v.scelta)
+        for vv in settimana.values():
+            m.add(sum(vv) <= R.VARIETA_SETTIMANALE)
+        for vv in giorni.values():
+            m.add(sum(vv) <= R.VARIETA_GIORNALIERA)
+
+    def _condizioni_necessarie(self):
+        """Nuove in questo livello (brief blocco-R.md): vincoli lineari sui
+        nutrienti ricavati dai limiti di porzione, mai più stretti del vero.
+        """
+        # Unità reali (kcal, g): i coefficienti nut_hi/nut_lo/pane_lo sono già
+        # arrotondati per eccesso/difetto in grammi reali, nessuna scala
+        # tecnica serve qui (non c'è una variabile di quantità da scalare).
+        m = self.m
+        kcal_hi_sett, kcal_lo_sett, sale_lo_sett, sat_lo_sett = [], [], [], []
+        for g in range(1, R.GIORNI + 1):
+            vs = [v for v in self.voci if v.giorno == g]
+            kcal_hi = [(v.scelta, v.nut_hi['kcal']) for v in vs]
+            kcal_lo = [(v.scelta, v.nut_lo['kcal']) for v in vs]
+            prot_hi = [(v.scelta, v.nut_hi['proteine_g']) for v in vs]
+            sale_lo = [(v.scelta, v.nut_lo['sale_g']) for v in vs]
+            sat_lo = [(v.scelta, v.nut_lo['saturi_g']) for v in vs]
+            pane_lo = [(v.scelta, floor(v.pane_lo)) for v in vs]
+            m.add(lin(kcal_hi) >= ceil(self.kcal * (1 - R.TOLLERANZA_GIORNO)))
+            m.add(lin(kcal_lo) <= floor(self.kcal * (1 + R.TOLLERANZA_GIORNO)))
+            m.add(lin(prot_hi) >= ceil(self.protein_target))
+            m.add(lin(sale_lo) <= floor(R.SALE_GIORNO))
+            m.add(9 * R.SATURI_GIORNO.denominator * lin(sat_lo) <= R.SATURI_GIORNO.numerator * lin(kcal_hi))
+            m.add(lin(pane_lo) <= R.PANE_GIORNO)
+            kcal_hi_sett.extend(kcal_hi); kcal_lo_sett.extend(kcal_lo); sale_lo_sett.extend(sale_lo); sat_lo_sett.extend(sat_lo)
+        m.add(lin(kcal_hi_sett) >= ceil(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI))
+        m.add(lin(kcal_lo_sett) <= floor(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI))
+        m.add(lin(sale_lo_sett) <= floor(R.SALE_MEDIA * R.GIORNI))
+        m.add(9 * R.SATURI_MEDIA.denominator * lin(sat_lo_sett) <= R.SATURI_MEDIA.numerator * lin(kcal_hi_sett))
+
+    def _obiettivo(self):
+        """Preferenze booleane del blocco 3 (obiettivo.py): non graditi, voto
+        salute, quote consigliate, alternanza dei modelli. L'obiettivo
+        proteico/fibra, continuo, resta nel Livello B.
+        """
+        P = R.PESI_PREFERENZE
+        for v in self.voci:
+            if any(i['food_id'] in self.sgraditi for i in v.ricetta.ingredienti) or self.gruppi_quote[v.ricetta.riga['id']] in self.gruppi_non_graditi:
+                self.objective.append(P['non_graditi'] * v.scelta)
+            self.objective.append(-P['salute'] * float(v.ricetta.riga['health_score']) * v.scelta)
+        for gr_nome, cons in self.quote_consigliate.items():
+            d = self.m.new_int_var(0, 28 + round(2 * cons), f'quota_obiettivo_{gr_nome}')
+            self.m.add_abs_equality(d, 2 * sum(self.frequenze[gr_nome]) - round(2 * cons))
+            self.objective.append((P['quote'] / 2) * d)
+        for c in self.completi:
+            self.objective.append(P['modelli'] * c)
+        for g in range(2, R.GIORNI + 1):
+            for p in ('pranzo', 'cena'):
+                for kind in ('unico', 'completo', 'secondo_contorno'):
+                    z = self.m.new_bool_var(f'rip_modello_{g}_{p}_{kind}')
+                    a = self.modelli[g - 1, p][kind]
+                    b = self.modelli[g, p][kind]
+                    self.m.add_min_equality(z, [a, b])
+                    self.objective.append(P['modelli'] * z)
+
+    def aggiungi_taglio(self, scelte_vietate):
+        """Un taglio valido: esclude la combinazione esatta di scelte (vere)
+        passata come lista di variabili booleane scelte=1 nella soluzione da
+        escludere. Mai più stretto del vero: esclude solo quella combinazione
+        precisa, non un sovrainsieme di piani diversi.
+        """
+        self.m.add(sum(scelte_vietate) <= len(scelte_vietate) - 1)
+
+    def risolvi(self, deadline_s=20.0):
+        solver = cp_model.CpSolver()
+        solver.parameters.num_search_workers = R.WORKERS_RICERCA_PRINCIPALE
+        solver.parameters.random_seed = self.seme % 2147483648
+        solver.parameters.interleave_search = True
+        solver.parameters.share_binary_clauses = False
+        solver.parameters.max_time_in_seconds = deadline_s
+        solver.parameters.log_to_stdout = False
+        status = solver.solve(self.m)
+        if status == cp_model.MODEL_INVALID:
+            raise ValueError('Livello A MODEL_INVALID: ' + solver.solution_info())
+        if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL, cp_model.INFEASIBLE):
+            return None, status, solver
+        if status == cp_model.INFEASIBLE:
+            return None, status, solver
+        scelti = [v for v in self.voci if solver.boolean_value(v.scelta)]
+        return scelti, status, solver
