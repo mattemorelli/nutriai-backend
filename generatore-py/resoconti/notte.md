@@ -203,3 +203,68 @@ alla versione del primo incremento di BLOCCO R, PRIMA di questa aggiunta)
 
 PARTE3 (adattatore al banco) non iniziata: farla ora userebbe una
 condizione nota invalida, rendendo i numeri R1/R2/R3 non attendibili.
+
+## BLOCCO R2 — ripresa dopo decisione di Matteo sulla condizione dell'olio
+
+### PARTE2 corretta (punti 1-3 del nuovo brief)
+
+olio_minimo_raggiungibile(r,lo) sostituisce il legame (sbagliato) fra olio
+e fattore massimo in _fattori(): il minimo di olio che QUALUNQUE fattore
+ammesso garantisce, preso al punto più basso dell'intervallo (lo), dove
+min(OLIO_MINIMO_G,proporzionale*fattore) è più piccolo essendo non
+decrescente in fattore. Vincoli separati per pasto (<=15g) e per giorno
+(<=37g), nessun legame col fattore massimo del piatto. Regola generale
+scritta in decisioni-notte.md (6 novembre): ogni condizione necessaria del
+Livello A dai limiti VERI raggiungibili dal Livello B, mai da un valore
+proporzionale.
+
+Test permanente aggiunto (test_due_livelli_condizioni_necessarie.py): 7
+piani veri del motore vecchio (8 profili meno P07, impossibile anche lì),
+tutti riverificati col verificatore esatto prima di essere usati. **0
+violazioni su 49 giorni.** Fa parte della suite, gira a ogni esecuzione dei
+test.
+
+### PARTE1 rifatta (punto 4): 8 profili con la condizione corretta
+
+| Profilo | Esito | Tentativi | Tagli | Tempo | Nuclei (dimensione) |
+|---|---|---|---|---|---|
+| P01 | piano | 1 | 0 | 2,9s | — |
+| P02 | piano | 2 | 1 | 5,3s | [1] |
+| P03 | ricerca_inconclusa | 35 | 35 | 60s | 2,2,2,2,2,1,3,2,1,1,2,1,2,1,2,1,2,2,2,2,2,2,2,2,2,1,2,1,2,2,2,2,2,2,2 |
+| P04 | ricerca_inconclusa | 37 | 37 | 60s | per lo più 1-2, due 3 |
+| P05 | ricerca_inconclusa | 22 | 22 | 60s | per lo più 1, alcuni 2-3 |
+| P06 | ricerca_inconclusa | 14 | 14 | 60s | per lo più 1-2, tre 3 |
+| P07 | ricerca_inconclusa | 14 | 14 | 60s | per lo più 1-2 |
+| P08 | piano | 18 | 17 | 11,6s | per lo più 1-2, un 3 |
+
+3/8 convergono (P01, P02, P08) contro 4/8 di ieri (con la condizione
+INVALIDA): è il prezzo corretto della correzione, non una regressione -
+ieri la condizione sbagliata "aiutava" a caso tagliando anche combinazioni
+vere. P08 oggi impiega 17 tagli (ieri 1 solo): la condizione invalida gli
+evitava per sbaglio quasi tutta la ricerca.
+
+**Diagnosi breve per i 5 che non convergono (P03-P07), tutti con lo stesso
+schema:**
+- Tutti i tagli sono SEMPRE a livello di giorno, mai di settimana: il
+  fallback "tutti i giorni fattibili singolarmente" non si è mai attivato
+  nei tentativi osservati.
+- La causa più frequente in assoluto, su tutti i 5 profili, è la coppia
+  kcal_min_G + proteine_G (quasi sempre insieme, quasi sempre lo stesso
+  giorno G): il giorno 1 domina ovunque eccetto P05 (giorno 2 più
+  frequente). Il Livello A propone ripetutamente combinazioni per quel
+  giorno che, ai grammi, non arrivano al minimo di calorie o proteine.
+- La seconda causa più frequente è olio_pasto_1_cena (presente in 4/5
+  profili, fino a 14 occorrenze su 35 tagli per P03): la cena del giorno 1
+  contiene spesso un piatto il cui olio (ora correttamente NON legato al
+  fattore) comunque non basta a stare sotto i 15g/pasto insieme ad altri
+  piatti oleosi dello stesso pasto.
+- Il tempo va quasi tutto nelle ri-risoluzioni del Livello A (CP-SAT): la
+  ricerca del nucleo e la diagnosi sono rapide (millisecondi, misurato nel
+  blocco precedente), il numero di tentativi osservato (14-37 in 60s)
+  corrisponde a ~1,5-4s per tentativo, compatibile coi soli tempi di
+  risoluzione del Livello A già misurati.
+- Non corretto nulla su questi, come richiesto: nessuna condizione nuova,
+  nessun parametro cambiato per renderli più veloci.
+
+Commit del codice e del test: prima di questa misura. Nessun codice
+toccato per ottenere questi numeri (solo esecuzione e osservazione).
