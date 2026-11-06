@@ -51,6 +51,12 @@ def _fattori(catalogo, r):
             continue
         tetto = R.PASTA_RISO['piatto_unico'] if gr == 'pasta_riso' else R.TETTI[gr]
         massimo = min(massimo, F(str(tetto)) / F(str(i['grams'])))
+    oli_g = sum((F(str(i['grams'])) for i in r.oli), F(0))
+    if oli_g > 0:
+        # Il tetto dell'olio per pasto/giorno vale per QUESTO solo piatto,
+        # a prescindere dagli altri nello stesso pasto: un necessario, mai
+        # più stretto del vero (altri piatti possono solo restringere di più).
+        massimo = min(massimo, F(R.OLIO_PASTO) / oli_g, F(R.OLIO_GIORNO) / oli_g)
     return min(R.PORZIONE_MIN, massimo), massimo
 
 
