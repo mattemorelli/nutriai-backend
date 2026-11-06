@@ -268,3 +268,168 @@ schema:**
 
 Commit del codice e del test: prima di questa misura. Nessun codice
 toccato per ottenere questi numeri (solo esecuzione e osservazione).
+
+### PARTE3 — adattatore al banco congelato, primo collegamento
+
+Nuovo `generatore-py/quadrio_gen/due_livelli/main.py` (stesso protocollo
+JSON stdin/stdout di quadrio_gen/main.py, stessa rete disattivata,
+deadline 25s per il ciclo A→B come indicato in chat) e nuovo
+`banco/adattatori/due_livelli.js` (stesso schema di python.js, spawna
+`-m quadrio_gen.due_livelli.main`). Nessun file del banco toccato.
+
+Mappatura degli esiti del ciclo nel formato v1, per distinguere "non
+concluso" da "impossibile dimostrato" come richiesto (punto 5): 'piano'
+passa tale e quale (già formato.piano); 'impossibile_dimostrato' ->
+esito=impossibile, ricerca_esaurita=true; 'ricerca_inconclusa' ->
+esito=impossibile, ricerca_esaurita=false. Il giudice (criteri-ab.js:27,
+"Impossibilità senza tutti i sette allentamenti e nucleo minimo") tratta
+comunque ricerca_esaurita=false come FALLISCE: non esiste una categoria
+"non concluso" lato giudice, solo lato nostro resoconto.
+
+**Corsa unica**: 36 profili standard, seme 101 (un solo seme: la
+metodologia a 3 semi richiederebbe ~3x il tempo, stessa decisione già
+presa per il banco dei 1000 profili), catalogo 2026-11-03-2F, deadline 25s.
+
+| Esito (nostro) | Profili |
+|---|---|
+| piano (il ciclo converge) | 2 (P23, P32) |
+| ricerca_inconclusa (non concluso) | 34 |
+| impossibile_dimostrato | 0 |
+| errori di esecuzione | 0 |
+
+Tempo: media 24,07s, p95 25,17s, massimo 25,18s (quasi tutti i profili
+usano l'intero budget di 25s senza convergere). **Il limite 15-25s del
+brief non è rispettato nella sostanza**: il tempo non è "la settimana si
+risolve in questo tempo", è "il budget finisce prima di convergere" per
+34/36 profili.
+
+**Giudizio del banco sui 2 piani veri** (P23, P32) - nessuno promosso,
+entrambi bocciati:
+
+| Profilo | Regole AB non ancora collegate (attese) | Regola NON-AB (inattesa) |
+|---|---|---|
+| P23 | attrezzi (56), zuccheri_liberi (155), trasparenza_nutrizionale (17) | saturi (1) |
+| P32 | attrezzi (37), zuccheri_liberi (120), frutta_verdura (3), piatti_occasionali (1), trasparenza_nutrizionale (17) | saturi (1) |
+
+Le bocciature AB sono quelle attese e dichiarate (livello AB non
+collegato): attrezzi (nessun filtro sugli attrezzi posseduti), zuccheri_liberi
+(nessun tetto né filtro sui dati mancanti), frutta_verdura/piatti_occasionali
+(stesso motivo), trasparenza_nutrizionale (richiede il campo
+`piano.micronutrienti`, prodotto solo dal post-processing di
+ab.py:metadati_nutrizionali, non ancora portato).
+
+**La bocciatura su "saturi" NON è attesa — fermato, scritto qui, non
+corretto:**
+
+Entrambi i piani veri falliscono "saturi" per un MARGINE PICCOLO (P23:
+189,9 contro limite 176,6; P32: 186,6 contro 157,2), con il messaggio
+esatto "Saturi sopra10% energia" di `criteri-ab.js:133` (per giorno, soglia
+**10%** hardcoded lì). Controllato `banco/soglie.json`: `criteri.saturi.valore`
+oggi è `{"giorno_frazione_energia": 0.1}` — **10%, non 12%** — e il campo
+`media_frazione_energia` (settimana) non esiste più. `regole.py` invece ha
+`SATURI_GIORNO=F(12,100)` (12%) con il commento "soglie.json,
+criteri.saturi.valore.giorno_frazione_energia" e `SATURI_MEDIA=F(1,10)`
+(10%, ancora usata benché il campo sorgente sia stato tolto da soglie.json).
+`git log -p` su soglie.json confirma: il valore giornaliero è stato
+cambiato da 0,12 a 0,1 (fonte citata: OMS Healthy diet, 26 gennaio 2026) e
+il campo settimanale è stato rimosso, probabilmente quando è stato deciso
+di tenere solo il limite giornaliero più stringente. **regole.py non è
+stato aggiornato.** Questo vale per ENTRAMBI i motori (quello vecchio usa
+lo stesso regole.py, non solo il nuovo Livello A/B): non è un difetto
+introdotto da BLOCCO R/R2, ma una regola del generatore disallineata dal
+giudice congelato, scoperta solo ora perché è la prima volta che un piano
+di questo motore arriva davvero al giudice. Come da regola del brief: non
+corretto da solo, resta scritto qui in attesa di decisione su regole.py
+(e sulla eventuale conseguenza per il motore vecchio, mai misurata finora
+perché modello.py non era mai stato confrontato così da vicino con questa
+soglia specifica).
+
+## FINE BLOCCO R2
+
+### Risultati per profilo (riepilogo)
+
+8 profili di prova (PARTE1/PARTE2, target proteico di comodo
+proteine_minime()): P01, P02, P08 convergono (2,9-11,6s); P03-P07 non
+concludono in 60s, causa dominante kcal/proteine del primo giorno più olio
+di cena, tutta a livello di giorno (mai di settimana). 36 profili del
+banco (PARTE3, target proteico vero da datiProfilo - più severo, es. P01
+66g invece dei 49,5g usati in PARTE1/2): 2 convergono (P23, P32) in
+5,6-7,4s, 34 non concludono in 25s. 0 impossibile_dimostrato ovunque. 0
+errori di esecuzione in tutta la sessione.
+
+### Chiuso in questo blocco
+
+- Taglio a nucleo minimo (Benders) con localizzazione al giorno, e diagnosi
+  dei vincoli coinvolti al posto del certificato di Farkas (verificato che
+  pywraplp/GLOP non lo espone). Due difetti del filtro trovati e corretti
+  nello stesso incremento (nucleo banale di dimensione 1; CP-SAT senza
+  stop_after_first_solution).
+- Condizione sull'olio per pasto/giorno corretta secondo la regola generale
+  decisa da Matteo (ricavata dai limiti veri raggiungibili, non da un
+  valore proporzionale). Test permanente che verifica tutte le condizioni
+  del Livello A contro piani veri: 0 violazioni.
+- Adattatore al banco congelato collegato e fatto girare una volta su tutti
+  i 36 profili standard. Nessun file del banco toccato.
+
+### Resta aperto
+
+- **Convergenza**: solo 2/36 sul banco vero (target proteico reale, più
+  severo di quello usato nelle prove PARTE1/2). La causa resta quella
+  diagnosticata: il Livello A propone ripetutamente combinazioni di un
+  giorno (di solito il primo) che ai grammi non arrivano al minimo di
+  calorie/proteine o eccedono l'olio di un pasto, e ogni taglio ne esclude
+  solo una alla volta. Non tentata in questo blocco: condizioni necessarie
+  più ricche (es. un bound congiunto calorie+proteine, non ai due separati)
+  o un ordine di ricerca del Livello A che eviti scelte scarse.
+- **La soglia saturi disallineata** (regole.py 12%/10%-settimana contro
+  soglie.json 10%/senza settimana) - fermata e scritta, non corretta.
+  Riguarda anche il motore vecchio, va verificata e decisa da Matteo prima
+  di qualunque altro confronto col giudice.
+- **Il livello AB non è collegato**: sui 2 piani veri osservati, le
+  bocciature AB (attrezzi, zuccheri_liberi, frutta_verdura,
+  piatti_occasionali, trasparenza_nutrizionale) sono tutte attese; nessuna
+  misura ancora su un campione più ampio perché solo 2 profili hanno
+  prodotto un piano.
+- R1 (zero FALLISCE sui semi 101/202/303), R2 (99% con piano o impossibile
+  dimostrato su 1000 profili), R4 (varietà, riproducibilità) non misurabili
+  finché la convergenza resta così bassa.
+- R5 (rimozione del motore vecchio): non in discussione, condizionato a
+  R1-R4.
+- Funzioni ancora da riportare sul motore nuovo (blocchi, sostituzione,
+  storico_esiti, principali_recenti, riuso): non toccate.
+
+### Proposta per il blocco successivo
+
+Prima la convergenza, poi le regole AB: un motore che non produce un piano
+non può nemmeno arrivare a essere bocciato per le regole AB, quindi
+collegarle ora non sposterebbe i numeri di R1/R2. Ordine di ingresso delle
+regole AB, quando sarà il momento, per costo crescente (misurato sui 2 casi
+osservati, quindi solo un'indicazione, non una misura):
+
+1. **Filtri di ammissione booleani** (attrezzi, voto_salute, piatti_occasionali,
+   tecnica_feriali, sicurezza_lino): stesso meccanismo già in Livello A per
+   trasportabile/pane_colazione/tempo, nessuna macchina nuova. attrezzi da
+   solo spiega la maggioranza delle bocciature osservate (93 su 2 profili).
+2. **zuccheri_liberi**: filtro di disponibilità dati (come già per gli
+   altri campi) più un vincolo di aggregato giornaliero, stessa forma di
+   sale/saturi già in Livello A/B. Seconda causa più frequente osservata
+   (275 su 2 profili).
+3. **fibra, frutta_verdura**: minimi di aggregato giornaliero, stessa forma
+   di calorie/proteine già in Livello A/B.
+4. **carni_trasformate**: booleano settimanale, stesso meccanismo di
+   ripetizioni/quote già in Livello A.
+5. **trasparenza_nutrizionale**: non è una regola nutrizionale a sé, è la
+   dichiarazione del campo `piano.micronutrienti` (ab.py:
+   metadati_nutrizionali) - va con il punto 6, non prima.
+6. **micronutrienti** (AR/PRI calcio/ferro/zinco/folati): stessa forma di
+   calorie/proteine, ripetuta su più campi; più lavoro ma nessuna idea
+   nuova.
+7. **Colazione componibile**: l'unico pezzo strutturalmente nuovo (tre
+   scelte separate latte/base/frutta invece di una ricetta sola) - a parte,
+   dopo tutto il resto, perché tocca la struttura del Livello A, non solo
+   le sue condizioni.
+8. **Funzioni** (blocchi, sostituzione, storico_esiti, principali_recenti,
+   riuso): dopo le regole rigide, perché R1-R4 dipendono da quelle, non da
+   queste.
+
+FINE BLOCCO R2.
