@@ -34,6 +34,23 @@ class VoceA:
     nut_hi: dict  # per k in CAMPI: nutriente massimo possibile (oli compresi), arrotondato per eccesso
     nut_lo: dict  # per k in CAMPI: nutriente minimo possibile (oli esclusi), arrotondato per difetto
     pane_lo: F  # grammi minimi di pane nella ricetta (per difetto)
+    olio_livelli: object = None  # BLOCCO R3 PARTE3: None, oppure (ridotto,normale,extra) con extra=BoolVar o None se un solo livello
+    step: object = None  # BLOCCO R3 PARTE4: IntVar del fattore a passi grossi, o None se non "informato"
+
+
+def _livelli_olio(catalogo, r):
+    """(ridotto,normale) in grammi INTERI, variante "olio a livelli fissi"
+    (BLOCCO R3 PARTE3): normale = olio della ricetta a fattore 1 (fisso, non
+    scala con la porzione); ridotto = la stessa regola olio_minimo esistente
+    ma presa a fattore 1 (coerente con "normale" fisso allo stesso fattore).
+    Se normale<=OLIO_MINIMO_G i due livelli coincidono: un solo livello.
+    """
+    proporzionale = sum((F(str(i['grams'])) for i in r.oli), F(0))
+    if proporzionale == 0:
+        return None
+    normale = floor(proporzionale)
+    ridotto = floor(min(F(R.OLIO_MINIMO_G), proporzionale))
+    return ridotto, normale
 
 
 def _fattori(catalogo, r):
@@ -95,14 +112,19 @@ def _pane_grammi(catalogo, r):
     return sum((F(str(i['grams'])) for i in r.ingredienti if catalogo.classificazione[i['food_id']]['gruppo'] == 'pane'), F(0))
 
 
+PASSO_INFORMATO = F(1, 4)  # BLOCCO R3 PARTE4: passo del fattore a grana grossa nel Livello A, 0,25.
+
+
 class LivelloA:
-    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None):
+    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False):
         from ..catalogo import CAMPI
         self.CAMPI = CAMPI
         self.catalogo = catalogo
         self.profilo = profilo
         self.kcal = F(str(kcal))
         self.seme = seme
+        self.olio_a_livelli = olio_a_livelli
+        self.informato = informato
         self.protein_target = F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
         self.m = cp_model.CpModel()
         self.voci = []
@@ -117,6 +139,7 @@ class LivelloA:
         self.sgraditi = sgraditi(catalogo, profilo)
         self._cache_fattori = {}
         self._cache_nut = {}
+        self._cache_nut_discreto = {}
         self._cache_olio_min = {}
         self.completi = []
         self.frequenze = {}
@@ -161,6 +184,30 @@ class LivelloA:
         self._cache_nut[rid] = (nut_hi, nut_lo, pane_lo)
         return self._cache_nut[rid]
 
+    def _nut_discreto(self, r):
+        """BLOCCO R3 PARTE4: coefficienti del fattore a passi grossi (scelta,
+        step) per ogni campo, nei due proxy (hi: sovrastima con olio incluso,
+        per i vincoli di minimo; lo: sottostima senza olio, per i vincoli di
+        massimo) più l'errore di arrotondamento al passo da sommare come
+        margine - sempre arrotondato per eccesso, qualunque sia il proxy,
+        perché un margine deve essere sempre grande abbastanza, mai piccolo.
+        """
+        rid = r.riga['id']
+        if rid in self._cache_nut_discreto:
+            return self._cache_nut_discreto[rid]
+        lo, _ = self._info(r)
+        oli = _nutrienti_oli(self.catalogo, r)
+        out = {}
+        for k in self.CAMPI:
+            base_hi = r.nutrienti_base[k]
+            base_lo = r.nutrienti_base[k] - oli[k]
+            out[k] = {
+                'hi_costante': ceil(base_hi * lo), 'hi_passo': ceil(base_hi * PASSO_INFORMATO), 'hi_errore': ceil(base_hi * PASSO_INFORMATO / 2),
+                'lo_costante': floor(base_lo * lo), 'lo_passo': floor(base_lo * PASSO_INFORMATO), 'lo_errore': ceil(base_lo * PASSO_INFORMATO / 2),
+            }
+        self._cache_nut_discreto[rid] = out
+        return out
+
     def _aggiungi(self, g, pasto, r):
         m = self.m
         lo, hi = self._info(r)
@@ -168,10 +215,37 @@ class LivelloA:
         if hi < R.PORZIONE_MIN:
             m.add(s == 0)
         nut_hi, nut_lo, pane_lo = self._nut_bounds(r)
-        v = VoceA(g, pasto, r, s, lo, hi, nut_hi, nut_lo, pane_lo)
+        olio_livelli = None
+        if self.olio_a_livelli:
+            livelli = _livelli_olio(self.catalogo, r)
+            if livelli is not None:
+                ridotto, normale = livelli
+                if ridotto == normale:
+                    olio_livelli = (ridotto, normale, None)
+                else:
+                    extra = m.new_bool_var(f'olio_normale_{g}_{pasto}_{r.riga["id"]}')
+                    m.add(extra <= s)
+                    olio_livelli = (ridotto, normale, extra)
+        step = None
+        if self.informato:
+            k_max = int((hi - lo) / PASSO_INFORMATO)  # troncato: lo+k_max*passo<=hi sempre.
+            step = m.new_int_var(0, max(0, k_max), f'step_{g}_{pasto}_{r.riga["id"]}')
+            m.add(step <= k_max * s)
+        v = VoceA(g, pasto, r, s, lo, hi, nut_hi, nut_lo, pane_lo, olio_livelli, step)
         self.voci.append(v)
         self.objective.append(-self.rng.random() * R.PESO_CASUALE * s)
         return v
+
+    def _olio_termine(self, v):
+        """Contributo d'olio di una voce alla somma di un pasto/giorno:
+        esatto con la variante a livelli, necessario (_olio_min) altrimenti.
+        """
+        if self.olio_a_livelli:
+            if v.olio_livelli is None:
+                return []
+            ridotto, normale, extra = v.olio_livelli
+            return [(v.scelta, ridotto)] + ([(extra, normale - ridotto)] if extra is not None else [])
+        return [(v.scelta, self._olio_min(v.ricetta))]
 
     def _pasto(self, g, pasto):
         m = self.m
@@ -209,10 +283,10 @@ class LivelloA:
                 continue
             vv.append(self._aggiungi(g, pasto, r))
         self.pasti[g, pasto] = vv
-        # Olio minimo raggiungibile per pasto: ricavato dai limiti veri del
-        # Livello B (olio_minimo_raggiungibile), non dal fattore massimo -
-        # vedi nota in _fattori() e decisioni-notte.md, 6 novembre.
-        m.add(lin([(v.scelta, self._olio_min(v.ricetta)) for v in vv]) <= R.OLIO_PASTO)
+        # Olio per pasto: esatto con la variante a livelli fissi (PARTE3),
+        # altrimenti il minimo raggiungibile dai limiti veri del Livello B
+        # (olio_minimo_raggiungibile) - vedi nota in _fattori().
+        m.add(lin([t for v in vv for t in self._olio_termine(v)]) <= R.OLIO_PASTO)
         if not main:
             if tipo == 'colazione':
                 m.add(sum(v.scelta for v in vv) == 1)
@@ -339,24 +413,40 @@ class LivelloA:
         for vv in giorni.values():
             m.add(sum(vv) <= R.VARIETA_GIORNALIERA)
 
-    def _condizioni_necessarie(self):
-        """Nuove in questo livello (brief blocco-R.md): vincoli lineari sui
-        nutrienti ricavati dai limiti di porzione, mai più stretti del vero.
+    def _termini(self, v, k, proxy):
+        """(costante,passo) per il campo k di una voce, proxy 'hi' (con
+        errore d'arrotondamento incluso, sovrastima - per i vincoli di
+        minimo) o 'lo' (errore sottratto, sottostima - per i vincoli di
+        massimo). Senza "informato": il vecchio (lo,hi) piatto, nessun passo.
         """
-        # Unità reali (kcal, g): i coefficienti nut_hi/nut_lo/pane_lo sono già
-        # arrotondati per eccesso/difetto in grammi reali, nessuna scala
-        # tecnica serve qui (non c'è una variabile di quantità da scalare).
+        if not self.informato:
+            valore = v.nut_hi[k] if proxy == 'hi' else v.nut_lo[k]
+            return [(v.scelta, valore)]
+        d = self._nut_discreto(v.ricetta)[k]
+        if proxy == 'hi':
+            return [(v.scelta, d['hi_costante'] + d['hi_errore']), (v.step, d['hi_passo'])]
+        return [(v.scelta, d['lo_costante'] - d['lo_errore']), (v.step, d['lo_passo'])]
+
+    def _condizioni_necessarie(self):
+        """Vincoli lineari sui nutrienti, mai più stretti del vero (brief
+        blocco-R.md). "Informato" (BLOCCO R3 PARTE4): il fattore di ogni
+        piatto scelto è una variabile intera a passi di PASSO_INFORMATO
+        dentro [lo,hi], non i due estremi piatti; ogni limite è allargato
+        dell'errore massimo che l'arrotondamento al passo può introdurre,
+        così resta una condizione necessaria valida per il fattore
+        continuo vero del Livello B (dimostrazione in decisioni-notte.md).
+        """
         m = self.m
         kcal_hi_sett, kcal_lo_sett, sale_lo_sett, sat_lo_sett = [], [], [], []
         for g in range(1, R.GIORNI + 1):
             vs = [v for v in self.voci if v.giorno == g]
-            kcal_hi = [(v.scelta, v.nut_hi['kcal']) for v in vs]
-            kcal_lo = [(v.scelta, v.nut_lo['kcal']) for v in vs]
-            prot_hi = [(v.scelta, v.nut_hi['proteine_g']) for v in vs]
-            sale_lo = [(v.scelta, v.nut_lo['sale_g']) for v in vs]
-            sat_lo = [(v.scelta, v.nut_lo['saturi_g']) for v in vs]
+            kcal_hi = [t for v in vs for t in self._termini(v, 'kcal', 'hi')]
+            kcal_lo = [t for v in vs for t in self._termini(v, 'kcal', 'lo')]
+            prot_hi = [t for v in vs for t in self._termini(v, 'proteine_g', 'hi')]
+            sale_lo = [t for v in vs for t in self._termini(v, 'sale_g', 'lo')]
+            sat_lo = [t for v in vs for t in self._termini(v, 'saturi_g', 'lo')]
             pane_lo = [(v.scelta, floor(v.pane_lo)) for v in vs]
-            olio_min_giorno = [(v.scelta, self._olio_min(v.ricetta)) for v in vs]
+            olio_min_giorno = [t for v in vs for t in self._olio_termine(v)]
             m.add(lin(kcal_hi) >= ceil(self.kcal * (1 - R.TOLLERANZA_GIORNO)))
             m.add(lin(kcal_lo) <= floor(self.kcal * (1 + R.TOLLERANZA_GIORNO)))
             m.add(lin(prot_hi) >= ceil(self.protein_target))
@@ -369,7 +459,8 @@ class LivelloA:
         m.add(lin(kcal_hi_sett) >= ceil(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI))
         m.add(lin(kcal_lo_sett) <= floor(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI))
         m.add(lin(sale_lo_sett) <= floor(R.SALE_MEDIA * R.GIORNI))
-        m.add(9 * R.SATURI_MEDIA.denominator * lin(sat_lo_sett) <= R.SATURI_MEDIA.numerator * lin(kcal_hi_sett))
+        num, den = R.SATURI_MEDIA.numerator, R.SATURI_MEDIA.denominator
+        m.add(9 * den * lin(sat_lo_sett) <= num * lin(kcal_hi_sett))
 
     def _obiettivo(self):
         """Preferenze booleane del blocco 3 (obiettivo.py): non graditi, voto

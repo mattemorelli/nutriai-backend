@@ -44,27 +44,40 @@ from .livello_b import LivelloB, nucleo_minimo, vincoli_del_nucleo
 MASSIMO_TENTATIVI = 200
 
 
-def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log):
+def _olio_fisso_risolto(scelti, solver):
+    """BLOCCO R3 PARTE3: {(g,pasto,rid):(valore,e_normale)} per le voci la
+    cui scelta del Livello A include un livello d'olio fisso."""
+    out = {}
+    for v in scelti:
+        if v.olio_livelli is None:
+            continue
+        ridotto, normale, extra = v.olio_livelli
+        e_normale = extra is None or bool(solver.boolean_value(extra))
+        out[v.giorno, v.pasto, v.ricetta.riga['id']] = (normale if e_normale else ridotto, e_normale)
+    return out
+
+
+def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso):
     for g in range(1, R.GIORNI + 1):
         voci_g = [v for v in scelti if v.giorno == g]
         if not voci_g:
             continue
-        _, status = LivelloB(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, giorni=[g]).risolvi()
+        _, status = LivelloB(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, giorni=[g], olio_fisso=olio_fisso).risolvi()
         if status not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
-            nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, [g])
-            vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, [g])
+            nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, [g], olio_fisso)
+            vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, [g], olio_fisso)
             log.append({'livello': 'giorno', 'giorno': g, 'nucleo_dimensione': len(nucleo), 'vincoli': vincoli})
             a.aggiungi_taglio([v.scelta for v in nucleo])
             return
-    nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, None)
-    vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, None)
+    nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, None, olio_fisso)
+    vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, None, olio_fisso)
     log.append({'livello': 'settimana', 'giorno': None, 'nucleo_dimensione': len(nucleo), 'vincoli': vincoli})
     a.aggiungi_taglio([v.scelta for v in nucleo])
 
 
-def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0):
+def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False):
     inizio = time.monotonic()
-    a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min)
+    a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato)
     tentativi = 0
     tagli = 0
     log = []
@@ -79,10 +92,11 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0):
             return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
         tentativi += 1
         unico_per_pasto = {(g, p): bool(solver.boolean_value(m['unico'])) for (g, p), m in a.modelli.items()}
-        b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto)
+        olio_fisso = _olio_fisso_risolto(scelti, solver) if olio_a_livelli else None
+        b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, olio_fisso=olio_fisso)
         out, bstatus = b.risolvi()
         if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
-            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log)
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso)
             tagli += 1
             continue
         try:
@@ -95,7 +109,7 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0):
             # impossibile (nucleo sulla selezione intera, nessun margine
             # extra ancora dichiarato dal brief).
             log.append({'livello': 'arrotondamento', 'giorno': None, 'errore': str(e)})
-            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log)
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso)
             tagli += 1
             continue
         risultato['tentativi'] = tentativi

@@ -15,11 +15,12 @@ scrivere il caso in notte.md, come da regola del brief del 6 novembre 2026
 """
 import hashlib
 import json
+from fractions import Fraction as F
 from math import ceil, floor
 from pathlib import Path
 import pytest
 from quadrio_gen.catalogo import carica, CAMPI
-from quadrio_gen.due_livelli.livello_a import _fattori, _nutrienti_oli, _pane_grammi, olio_minimo_raggiungibile
+from quadrio_gen.due_livelli.livello_a import _fattori, _nutrienti_oli, _pane_grammi, olio_minimo_raggiungibile, PASSO_INFORMATO
 from quadrio_gen.modello import genera as genera_vecchio, proteine_minime
 from quadrio_gen.formato import piano as formato_piano
 from quadrio_gen import regole as R
@@ -110,3 +111,63 @@ def test_nessuna_condizione_necessaria_esclude_un_piano_vero():
             problemi.append((pid, None, None, None, "saturi_settimana_esclude", sat_lo_sett, kcal_hi_sett))
     assert profili_verificati >= 5, "troppi pochi piani veri per una prova significativa"
     assert problemi == [], f"{len(problemi)} violazioni su {profili_verificati} piani veri: {problemi[:10]}"
+
+
+def _discreto(cat, r, fattore_vero):
+    """Coefficienti (BLOCCO R3 PARTE4) nei due proxy, al passo intero più
+    vicino al fattore VERO del piano (quello che il Livello A, cercando sul
+    reticolo, potrebbe scegliere per rappresentare questo stesso piatto)."""
+    lo, hi = _fattori(cat, r)
+    oli = _nutrienti_oli(cat, r)
+    k_max = int((hi - lo) / PASSO_INFORMATO)
+    k = min(max(0, round(float((fattore_vero - lo) / PASSO_INFORMATO))), k_max)
+    fattore_discreto = lo + k * PASSO_INFORMATO
+    out = {}
+    for campo in CAMPI:
+        base_hi = r.nutrienti_base[campo]
+        base_lo = r.nutrienti_base[campo] - oli[campo]
+        hi_val = ceil(base_hi * lo) + k * ceil(base_hi * PASSO_INFORMATO) + ceil(base_hi * PASSO_INFORMATO / 2)
+        lo_val = floor(base_lo * lo) + k * floor(base_lo * PASSO_INFORMATO) - ceil(base_lo * PASSO_INFORMATO / 2)
+        out[campo] = (hi_val, lo_val)
+    return out, fattore_discreto
+
+
+def test_nessuna_condizione_informata_esclude_un_piano_vero():
+    """BLOCCO R3 PARTE4 punto 8: stessa verifica di sopra, ma per i vincoli
+    "informati" (fattore a passi grossi + errore d'arrotondamento). Deve
+    dare 0 violazioni; se non dà 0, fermarsi e scrivere il caso, non
+    aggiustare questo test né le formule per farlo passare a forza."""
+    cat = _catalogo()
+    problemi = []
+    profili_verificati = 0
+    for pid, profilo, giorni in _piani_veri(cat):
+        profili_verificati += 1
+        target = proteine_minime(profilo)
+        kcal_hi_sett = kcal_lo_sett = sale_lo_sett = sat_lo_sett = 0
+        for gi, giorno in enumerate(giorni, 1):
+            kcal_hi_g = kcal_lo_g = prot_hi_g = sale_lo_g = sat_lo_g = 0
+            for pasto, r, fattore, oli, avanzo in giorno:
+                vals, _ = _discreto(cat, r, fattore)
+                kcal_hi_g += vals['kcal'][0]; kcal_lo_g += vals['kcal'][1]
+                prot_hi_g += vals['proteine_g'][0]
+                sale_lo_g += vals['sale_g'][1]
+                sat_lo_g += vals['saturi_g'][1]
+            if kcal_hi_g < ceil(float(profilo["kcal"]) * (1 - R.TOLLERANZA_GIORNO)):
+                problemi.append((pid, gi, "kcal_floor_giorno_informato_esclude", kcal_hi_g))
+            if kcal_lo_g > floor(float(profilo["kcal"]) * (1 + R.TOLLERANZA_GIORNO)):
+                problemi.append((pid, gi, "kcal_ceiling_giorno_informato_esclude", kcal_lo_g))
+            if prot_hi_g < ceil(float(target)):
+                problemi.append((pid, gi, "proteine_giorno_informato_esclude", prot_hi_g, float(target)))
+            if sale_lo_g > floor(R.SALE_GIORNO):
+                problemi.append((pid, gi, "sale_giorno_informato_esclude", sale_lo_g))
+            kcal_hi_sett += kcal_hi_g; kcal_lo_sett += kcal_lo_g; sale_lo_sett += sale_lo_g; sat_lo_sett += sat_lo_g
+        if kcal_hi_sett < ceil(float(profilo["kcal"]) * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI):
+            problemi.append((pid, None, "kcal_floor_settimana_informato_esclude", kcal_hi_sett))
+        if kcal_lo_sett > floor(float(profilo["kcal"]) * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI):
+            problemi.append((pid, None, "kcal_ceiling_settimana_informato_esclude", kcal_lo_sett))
+        if sale_lo_sett > floor(R.SALE_MEDIA * R.GIORNI):
+            problemi.append((pid, None, "sale_settimana_informato_esclude", sale_lo_sett))
+        if 9 * R.SATURI_MEDIA.denominator * sat_lo_sett > R.SATURI_MEDIA.numerator * kcal_hi_sett:
+            problemi.append((pid, None, "saturi_settimana_informato_esclude", sat_lo_sett, kcal_hi_sett))
+    assert profili_verificati >= 5
+    assert problemi == [], f"{len(problemi)} violazioni (informato) su {profili_verificati} piani veri: {problemi[:10]}"

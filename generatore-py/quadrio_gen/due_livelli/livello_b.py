@@ -71,7 +71,7 @@ class VoceB:
 
 
 class LivelloB:
-    def __init__(self, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, giorni=None, diagnostica=False):
+    def __init__(self, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, giorni=None, diagnostica=False, olio_fisso=None):
         """giorni=None: settimana intera (giorni 1-7, vincoli di settimana
         compresi). Una lista esplicita (es. [3]) limita i vincoli a SOLI quei
         giorni e NON aggiunge i vincoli di settimana: serve a verificare la
@@ -100,6 +100,7 @@ class LivelloB:
         self.giorni = giorni if giorni is not None else list(range(1, R.GIORNI + 1))
         self.settimana_intera = giorni is None
         self.diagnostica = diagnostica
+        self.olio_fisso = olio_fisso  # BLOCCO R3 PARTE3: {(g,pasto,rid):(valore,e_normale)} o None
         self.vincoli_diagnostica = []  # (nome, slack_var) quando diagnostica=True
         self.solver = pywraplp.Solver.CreateSolver('GLOP')
         self.voci = []
@@ -129,29 +130,69 @@ class LivelloB:
         unico = unico_per_pasto.get((v.giorno, v.pasto)) if main else None
         lo, hi = _tetto_fattore(self.catalogo, r, unico)
         s = self.solver
+        chiave = (v.giorno, v.pasto, r.riga['id'])
+        fisso = self.olio_fisso.get(chiave) if self.olio_fisso is not None and r.oli else None
+        if fisso is not None:
+            valore, e_normale = fisso
+            if e_normale:
+                # "normale" è fisso al fattore 1 (non scala con la porzione,
+                # BLOCCO R3 PARTE3): sotto fattore 1 supererebbe la vera
+                # proporzione al fattore scelto (nutrienti.py, l'olio può
+                # solo scendere) - si restringe qui, non con un trucco.
+                lo = max(lo, F(1))
+            # Il recinto porzione (0,5-2x il peso della ricetta) con un olio
+            # FISSO (non proporzionale) impone un intervallo di fattore
+            # diverso da quello "a olio libero" di _tetto_fattore: massa =
+            # nonolio*fattore + valore (costante); 0,5*peso<=massa<=2*peso
+            # si risolve per fattore. Senza questo, un fattore basso con
+            # l'olio fissato al livello "normale" (più oli di quanto la
+            # proporzione a quel fattore richieda) può restare SOPRA il
+            # tetto, o uno fissato a "ridotto" può scendere SOTTO il minimo
+            # (misurato: P01 con la variante, "Ricontrollo esatto: recinto
+            # porzione").
+            oli_base = sum((F(str(i['grams'])) for i in r.oli), F(0))
+            nonolio = r.peso - oli_base
+            lo_massa = (R.PORZIONE_MIN * r.peso - valore) / nonolio
+            hi_massa = (R.PORZIONE_MAX * r.peso - valore) / nonolio
+            lo = max(lo, lo_massa)
+            hi = min(hi, hi_massa)
+            if lo > hi:
+                # Intervallo vuoto: questo piatto, con questo livello
+                # d'olio fisso, non ha NESSUN fattore valido per il recinto
+                # porzione. Infattibilità pulita (non bound invertiti su
+                # NumVar, che GLOP tratta come ABNORMAL, non INFEASIBLE).
+                s.Add(s.NumVar(1, 1, f'impossibile_{v.giorno}_{v.pasto}_{r.riga["id"]}') == 0)
+                lo, hi = R.PORZIONE_MIN, R.PORZIONE_MAX
         fattore = s.NumVar(float(lo), float(hi), f'f_{v.giorno}_{v.pasto}_{r.riga["id"]}')
         oli = {}
-        soglia = None
-        proporzionale = sum((F(str(i['grams'])) for i in r.oli), F(0))
-        if proporzionale > 0:
-            soglia = F(R.OLIO_MINIMO_G) / proporzionale  # fattore* : sopra, l'olio può scendere.
-        for i in r.oli:
-            fid = i['food_id']
-            tetto_g = min(float(R.TETTI['olio']), float(F(str(i['grams'])) * hi))
-            o = s.NumVar(0, max(0.0, tetto_g), f'o_{v.giorno}_{v.pasto}_{r.riga["id"]}_{fid}')
-            s.Add(o <= float(F(str(i['grams']))) * fattore)
-            oli[fid] = o
-        if soglia is not None:
-            if lo >= soglia:
-                # Tutto l'intervallo [lo,hi] sta sopra la soglia: il minimo
-                # aggregato è la costante OLIO_MINIMO_G.
-                s.Add(s.Sum(oli.values()) >= float(R.OLIO_MINIMO_G))
-            else:
-                # Sotto soglia per tutto o parte dell'intervallo: fissato alla
-                # proporzione (nessuna riduzione). Nel caso misto rinuncia a
-                # un po' di libertà, ma resta sempre corretto verso il giudice.
-                for i in r.oli:
-                    s.Add(oli[i['food_id']] == float(F(str(i['grams']))) * fattore)
+        if fisso is not None:
+            valore, _ = fisso
+            proporzionale_base = sum((F(str(i['grams'])) for i in r.oli), F(0))
+            for i in r.oli:
+                quota = valore * F(str(i['grams'])) / proporzionale_base if proporzionale_base > 0 else F(0)
+                oli[i['food_id']] = float(quota)  # costante Python, non una Variable.
+        elif r.oli:
+            soglia = None
+            proporzionale = sum((F(str(i['grams'])) for i in r.oli), F(0))
+            if proporzionale > 0:
+                soglia = F(R.OLIO_MINIMO_G) / proporzionale  # fattore* : sopra, l'olio può scendere.
+            for i in r.oli:
+                fid = i['food_id']
+                tetto_g = min(float(R.TETTI['olio']), float(F(str(i['grams'])) * hi))
+                o = s.NumVar(0, max(0.0, tetto_g), f'o_{v.giorno}_{v.pasto}_{r.riga["id"]}_{fid}')
+                s.Add(o <= float(F(str(i['grams']))) * fattore)
+                oli[fid] = o
+            if soglia is not None:
+                if lo >= soglia:
+                    # Tutto l'intervallo [lo,hi] sta sopra la soglia: il minimo
+                    # aggregato è la costante OLIO_MINIMO_G.
+                    s.Add(s.Sum(oli.values()) >= float(R.OLIO_MINIMO_G))
+                else:
+                    # Sotto soglia per tutto o parte dell'intervallo: fissato alla
+                    # proporzione (nessuna riduzione). Nel caso misto rinuncia a
+                    # un po' di libertà, ma resta sempre corretto verso il giudice.
+                    for i in r.oli:
+                        s.Add(oli[i['food_id']] == float(F(str(i['grams']))) * fattore)
         avanzo = v.giorno not in self.cucina and not r.pronto
         self.voci.append(VoceB(v.giorno, v.pasto, r, avanzo, fattore, oli, lo, hi))
 
@@ -263,7 +304,8 @@ class LivelloB:
             grammi_oli = {i['food_id']: F(str(i['grams'])) for i in v.ricetta.oli}
             oli = {}
             for fid, o in v.oli.items():
-                val = F(round(o.solution_value() * R.SCALA_OLIO), R.SCALA_OLIO)
+                grezzo = o.solution_value() if hasattr(o, 'solution_value') else o  # fisso (PARTE3): già un numero.
+                val = F(round(grezzo * R.SCALA_OLIO), R.SCALA_OLIO)
                 # Mai sopra la proporzione al fattore arrotondato: l'olio può
                 # solo scendere (nutrienti.py), e i due arrotondamenti sono
                 # indipendenti.
@@ -272,15 +314,15 @@ class LivelloB:
         return out
 
 
-def _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni):
+def _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None):
     if not voci:
         return set()
-    b = LivelloB(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni=giorni, diagnostica=True)
+    b = LivelloB(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni=giorni, diagnostica=True, olio_fisso=olio_fisso)
     b.risolvi()
     return {nome for nome, _ in b.vincoli_coinvolti()}
 
 
-def nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni):
+def nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None):
     """Filtro per rimozione (deletion filter), con un accorgimento contro un
     difetto noto di questo filtro: con vincoli sia di minimo (calorie,
     proteine) sia di massimo (sale, saturi) insieme, togliere piatti a caso
@@ -301,20 +343,20 @@ def nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto,
     punto 1. Assume che `voci` sia già impossibile (chiamare solo dopo un
     risolvi() fallito).
     """
-    cause_originali = _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni)
+    cause_originali = _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso)
     nucleo = list(voci)
     for v in list(nucleo):
         prova = [x for x in nucleo if x is not v]
         if not prova:
             continue
-        cause_prova = _vincoli(catalogo, profilo, kcal, protein_g_min, prova, unico_per_pasto, giorni)
+        cause_prova = _vincoli(catalogo, profilo, kcal, protein_g_min, prova, unico_per_pasto, giorni, olio_fisso)
         if cause_originali & cause_prova:
             nucleo = prova
     return nucleo
 
 
-def vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni):
+def vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni, olio_fisso=None):
     """I vincoli di aggregato coinvolti nel nucleo minimo (diagnostica)."""
-    b = LivelloB(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni=giorni, diagnostica=True)
+    b = LivelloB(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni=giorni, diagnostica=True, olio_fisso=olio_fisso)
     b.risolvi()
     return b.vincoli_coinvolti()
