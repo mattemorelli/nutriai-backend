@@ -477,3 +477,128 @@ tecnica_feriali, trasparenza_nutrizionale (tecnica_feriali nuova). Tutte e
 sole regole AB non collegate - nessuna regola di base coinvolta. La
 bocciatura sui saturi era reale e ora è risolta, nei limiti della
 deviazione dichiarata sopra.
+
+### PARTE2 — misura di riferimento ("attuale")
+
+Banco standard, 36 profili, seme 101, 25s/profilo, codice dopo PARTE1
+(commit 23d3e1c). Risultati in banco/risultati/2026-11-06-2223.
+
+**4/36 concludono** (producono un piano, poi bocciato dal giudice: nessuno
+promosso, atteso con un solo seme), **32/36 non conclusi**, 0 impossibile
+dimostrato, 0 errori. Tempo medio 23,2s, massimo 25,23s, 15,17 tentativi
+A→B in media. Netto miglioramento rispetto alla corsa di ieri sera
+(2/36, prima della correzione dei saturi): rimuovere il tetto giornaliero
+sbagliato ha liberato margine reale, non solo tolto un errore.
+
+### PARTE3 — variante "olio a livelli fissi", problema di prestazioni trovato
+
+Implementata come descritto (punto 5): due livelli fissi scelti nel
+Livello A con una variabile booleana, costante nel Livello B, tetti esatti.
+
+**Trovato un problema reale durante la prima misura, non un difetto di
+correttezza ma di tempo**: la prima corsa dei 36 profili con questa
+variante si è bloccata oltre 23 minuti su un singolo profilo, molto oltre
+il budget di 25s dichiarato internamente dal ciclo. Causa: la ricerca del
+nucleo minimo (filtro per rimozione) per questa variante, quando non si
+localizza al giorno, opera sulla settimana intera (fino a ~60-70 piatti) e
+ogni rimozione di prova ricostruisce un LivelloB con la logica dei livelli
+fissi (incluso il caso limite "nessun fattore valido per questo livello",
+gestito con un vincolo contraddittorio apposta) - più lento della
+variante di base, e **non misurato da nessun controllo interno al ciclo**
+(il controllo del tempo in genera() avviene una volta per iterazione, non
+dentro la ricerca del nucleo). Non corretto in ciclo.py: per completare la
+misura richiesta, ho imposto dall'esterno un limite di tempo per processo
+(35s, in un sottoprocesso separato per profilo) solo nello script di
+misura, non nel codice di produzione. Scritto in decisioni-notte.md: va
+deciso se e come limitare il tempo della ricerca del nucleo stessa, non
+solo del ciclo nel suo complesso.
+
+### PARTE4 — Livello A informato
+
+Implementato come descritto (punto 7): passo 0,25 (PASSO_INFORMATO in
+livello_a.py), variabile intera `step` per piatto scelto, vincoli di
+giorno/settimana ricostruiti sul fattore discreto con l'errore
+d'arrotondamento al passo allargato su ogni limite (dimostrazione della
+direzione sicura nel docstring di `_termini`, in livello_a.py).
+
+**Punto 8 fatto: test permanente a 0 violazioni** su 7 piani veri, al passo
+più vicino al fattore vero di ciascun piatto (test_nessuna_condizione_informata_esclude_un_piano_vero,
+in test_due_livelli_condizioni_necessarie.py). Nessun caso da fermare.
+
+### CONSEGNA — tabella finale (36 profili x 4 colonne, seme 101, 25s/profilo)
+
+| Profilo | attuale | olio a livelli | A informato | entrambe |
+|---|---|---|---|---|
+| P01 | bocciato(attrezzi,zuccheri_liberi,...) | non concluso | non concluso | bocciato(attrezzi,zuccheri_liberi,...) |
+| P02 | bocciato(attrezzi,frutta_verdura,...) | bocciato(attrezzi,zuccheri_liberi,...) | bocciato(attrezzi,zuccheri_liberi,...) | non concluso |
+| P03-P07 | non concluso | non concluso | non concluso | non concluso |
+| P08 | non concluso | bocciato(attrezzi,zuccheri_liberi,...) | non concluso | bocciato(attrezzi,zuccheri_liberi,...) |
+| P09 | non concluso | non concluso | non concluso | non concluso |
+| P10 | non concluso | non concluso | non concluso | bocciato(attrezzi,zuccheri_liberi,...) |
+| P11-P18 | non concluso | non concluso | non concluso | non concluso |
+| P19 | non concluso | non concluso | bocciato(attrezzi,zuccheri_liberi,...) | non concluso |
+| P20-P22 | non concluso | non concluso | non concluso | non concluso |
+| P23 | bocciato(fibra,attrezzi,...) | non concluso | bocciato(attrezzi,zuccheri_liberi,...) | bocciato(attrezzi,zuccheri_liberi,...) |
+| P24-P31 | non concluso | non concluso | non concluso | non concluso |
+| P32 | bocciato(attrezzi,zuccheri_liberi,...) | bocciato(attrezzi,zuccheri_liberi,...) | non concluso | bocciato(attrezzi,zuccheri_liberi,...) |
+| P33-P36 | non concluso | non concluso | non concluso | non concluso |
+
+Tabella completa riga per riga (36 profili) in
+generatore-py/resoconti/blocco-R3-tabella.json; nessun profilo promosso in
+nessuna colonna (un solo seme, atteso), nessun impossibile dimostrato in
+nessuna colonna.
+
+| Totale | attuale | olio a livelli | A informato | entrambe |
+|---|---|---|---|---|
+| Concludono | 4/36 | 3/36 | 3/36 | **5/36** |
+| Tempo medio | 23,2s | 23,6s | 23,7s | 23,1s |
+| Tempo massimo | 25,23s | 25,58s | 25,72s | 25,73s |
+| Tentativi medi A→B | 15,17 | 15,94 | **2,17** | **2,06** |
+
+**Nessuna variante raggiunge l'obiettivo** (tutti e 36 entro 25s, zero non
+conclusi). La combinazione delle due varianti converge di più (5 contro 4
+dell'attuale) con un decimo dei tentativi medi: il Livello A informato
+riduce drasticamente quanti tentativi A→B servono (ogni tentativo è più
+caro ma molto più spesso quello giusto), ma non basta a cambiare l'ordine
+di grandezza del problema.
+
+**Diagnosi dei non conclusi** (controllo mirato su P03, P07, P15 con
+entrambe le varianti, log conservato):
+- La causa non è cambiata rispetto a BLOCCO R2: kcal_min/proteine dello
+  stesso giorno (di solito un giorno singolo, non la settimana) restano la
+  causa più frequente nei nuclei trovati, quando se ne trova uno.
+- **Il collo di bottiglia si è spostato da "troppi tentativi" a "tentativi
+  troppo cari"**: con "informato" i tentativi medi scendono a ~2 (da
+  ~15), ma P07 non ne completa NEMMENO UNO in 25s - il primo solve del
+  Livello A, con le variabili intere aggiuntive del passo, non torna da
+  solo entro il budget. Non è la ricerca del taglio a essere lenta qui, è
+  la singola risoluzione CP-SAT del Livello A, resa più grande dal passo
+  grosso.
+- Nessun profilo osservato ha un nucleo di settimana (sempre di giorno):
+  il problema resta concentrato su singoli giorni difficili, non su un
+  equilibrio settimanale.
+
+**Proposta (non implementata, in attesa di decisione):**
+1. Il collo di bottiglia reale non è il taglio (nucleo minimo: già
+   rapido, millisecondi) né la diagnosi: è la risoluzione del Livello A
+   stesso, che richiede ripetutamente 15-25s anche per un solo tentativo.
+   Prima di provare altre condizioni necessarie, misurerei DOVE va il
+   tempo dentro il solve di CP-SAT (presolve, ricerca, propagazione) con
+   le statistiche del solver (`solver.response_stats()`), cosa non fatto
+   in questo blocco.
+2. Se il tempo è nella ricerca (non nel presolve), i parametri del solver
+   usati oggi (stop_after_first_solution, interleave_search) sono già gli
+   stessi del motore vecchio ottimizzato ieri notte (PASSO2); un passo
+   successivo naturale sarebbe un punto iniziale/suggerimento per il
+   Livello A stesso (come punto_iniziale_ab.py/suggerimento_sat.py fanno
+   per il motore vecchio), mai tentato qui.
+3. Il tempo bloccato nella ricerca del nucleo per "olio a livelli" (PARTE3)
+   va limitato esplicitamente, non lasciato implicito nel ciclo esterno:
+   altrimenti qualunque misura futura su quella variante rischia lo stesso
+   blocco trovato oggi.
+4. Vale la pena provare un passo più grosso di 0,25 (es. 0,5) per
+   "informato": meno variabili intere, condizione meno informata ma un
+   solve più rapido - non misurato, è un compromesso diverso, non
+   necessariamente migliore.
+
+FINE BLOCCO R3.
