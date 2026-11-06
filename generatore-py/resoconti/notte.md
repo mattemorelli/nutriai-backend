@@ -100,3 +100,106 @@ Brief completo in generatore-py/brief/blocco-R.md. Letti integralmente prima di 
 - Il motore vecchio resta al suo posto: R5 (rimozione) è esplicitamente condizionato a R1-R4, nessuno dei quali è ancora misurato formalmente.
 
 FINE BLOCCO R (per questo incremento; il brief resta aperto, vedi "non fatto" sopra).
+
+## BLOCCO R2 — convergenza e primo collegamento al banco (6 novembre 2026, in chat)
+
+Brief in chat. Commit 64f9542 (PARTE1: nucleo minimo + diagnosi). PARTE3
+(adattatore al banco) NON iniziata: fermato dopo la PARTE2 per un difetto
+reale trovato in una condizione necessaria, come da regola del brief
+("se una condizione esclude anche un solo piano valido, fermati e scrivi il
+caso senza correggerla da solo").
+
+### PARTE1 — tagli a nucleo minimo (fatto, con due difetti trovati e corretti)
+
+Implementato in livello_b.py (nucleo_minimo, filtro per rimozione) e
+ciclo.py (localizzazione al giorno, poi alla settimana). Due difetti
+misurati e corretti nello stesso incremento:
+1. Il filtro per rimozione ingenuo trova quasi sempre un nucleo banale di
+   dimensione 1 (un piatto solo non basta mai a una giornata): con vincoli
+   di minimo E di massimo insieme, rimuovere piatti scivola sempre sotto i
+   minimi. Corretto richiedendo che la rimozione lasci scoperta almeno una
+   delle cause ORIGINALI diagnosticate (non una qualunque).
+2. Il Livello A non aveva stop_after_first_solution: spendeva l'intero
+   budget a provare l'ottimalità anche con una buona soluzione già trovata
+   in pochi secondi (un profilo restava FEASIBLE 59s su 60). Aggiunto, come
+   in ab.py/risolvi_ab.
+
+Punto 3 (certificato di Farkas): verificato che pywraplp/GLOP non lo espone
+a questo livello di API (nessun metodo raggio/infeasibility su
+Variable/Constraint). Sostituito con una diagnosi per scarti (un vincolo di
+aggregato alla volta relassato con uno scarto >=0, minimizzato in somma): i
+vincoli con scarto positivo sono quelli coinvolti, registrati nel log di
+ogni taglio.
+
+Misura su 8 profili (P01-P08/101, catalogo 2026-11-03-2F, deadline 60s):
+P01 (1 tentativo, 0 tagli, 2,5s), P02 (1, 0, 2,6s), P03 (9, 8, 18,5s), P08
+(2, 1, 2,3s) convergono. P04, P05, P06 non convergono in 60s (rispettivamente
+13/5/3 tagli, sempre su "giorno 1" per P07 — vedi sotto — con la stessa
+causa ricorrente: olio di un pasto che limita le calorie raggiungibili,
+molte combinazioni distinte da escludere una alla volta). Una prova più
+lunga (deadline 600s/profilo) su P04-P07 è rimasta bloccata oltre 23 minuti
+sul solo P04 senza stampare un risultato: non root-causata, interrotta
+(uccisa) senza indagare oltre — probabile degrado del presolve CP-SAT con
+molti vincoli di taglio accumulati, o interazione con il difetto della
+PARTE2 sotto. Segnalato, non misurato a fondo: fuori perimetro per oggi.
+
+Incrocio utile: il motore VECCHIO, su P07, dichiara l'INFEASIBLE con nucleo
+minimo e prova completa (minimo_dimostrato:true) sulle stesse regole di
+base (calorie, porzioni, olio, tempo, ripetizioni, spuntini, modelli,
+amido_unico, varieta_settimanale) — coerente con la difficoltà osservata
+sul Livello A/B per lo stesso profilo.
+
+### PARTE2 — verifica di validità: UN DIFETTO REALE TROVATO, NON CORRETTO
+
+Fermato qui, come richiesto esplicitamente dal brief.
+
+**Il caso.** La condizione sull'olio per pasto/giorno aggiunta nel primo
+incremento di BLOCCO R (ieri notte, commit 46bc9e5, poi confermata in
+64f9542) è INVALIDA: esclude piani veri, già verificati dal verificatore
+esatto esistente (formato.piano, non toccato).
+
+**Come l'ho trovato.** Presi 8 piani dal motore VECCHIO (modello.py,
+stesso seme 101, stessi profili P01-P08), verificati uno per uno con
+formato.piano prima di usarli (7/8 passano: P01-P06 e P08; P07 è
+INFEASIBLE anche sul motore vecchio, escluso dal confronto). Su questi 7
+piani veri ho controllato, piatto per piatto, se il fattore usato dal
+motore vecchio sta dentro l'intervallo [lo,hi] che il mio _fattori()
+calcola per lo stesso piatto. 53 violazioni su 49 giorni controllati, TUTTE
+e sole sulla condizione dell'olio (zero violazioni di qualunque altra
+condizione — calorie, proteine, sale, saturi, pane, giorno e settimana —
+su nessuno dei 7 piani).
+
+**Causa precisa.** `_fattori()` calcola: `massimo = min(massimo,
+OLIO_PASTO/olio_a_fattore_1, OLIO_GIORNO/olio_a_fattore_1)`. Questo
+presume che l'olio della ricetta scali proporzionalmente al fattore — ma
+non è vero: l'olio può scendere SOTTO la proporzione (nutrienti.py,
+"solo l'olio può scendere", e olio_minimo.py lo tratta esplicitamente
+come una quantità indipendente, con un proprio minimo). Esempio concreto
+verificato: "Broccoli e mandorle" (a3900001-…013, olio 10g a fattore 1),
+nel piano vero del motore vecchio per P06 usa fattore=2 (quindi
+10g*2=20g proporzionali) con l'olio REALMENTE servito ridotto a 5g — ben
+sotto sia la proporzione sia il tetto 15g/pasto. Il mio _fattori() calcola
+invece hi=min(2, 15/10)=1,5, cioè vieta proprio quel fattore=2 che il
+motore vecchio usa correttamente. La condizione confonde "l'olio
+proporzionale di QUESTA ricetta" con "l'olio che DEVE essere servito": il
+tetto per pasto/giorno riguarda il secondo (una variabile libera, già
+vincolata a parte nel Livello B), non il primo.
+
+**Impatto.** Non solo una perdita di prestazioni (una condizione troppo
+stretta che taglia soluzioni valide, rendendo la ricerca più lenta e
+probabilmente spiegando parte della lentezza misurata su P04-P07 sopra):
+è un rischio di scorrettezza. Una condizione NECESSARIA che esclude un
+piano vero può far dichiarare il Livello A INFEASIBLE (quindi
+"impossibile_dimostrato" nel ciclo) per una settimana che è davvero
+fattibile — l'esatto errore che R1 vieta ("impossibili solo dimostrati").
+Non ho controllato se questo è già successo in uno dei tentativi di
+P04-P07 sopra; è plausibile.
+
+**Non corretto.** Come richiesto: il caso è scritto qui, il codice di
+_fattori() in livello_a.py non è stato toccato. In attesa di decisione: la
+correzione più ovvia (rimuovere il limite sull'olio da _fattori(), tornando
+alla versione del primo incremento di BLOCCO R, PRIMA di questa aggiunta)
+è una possibilità, non l'unica, e la scelta spetta a Matteo.
+
+PARTE3 (adattatore al banco) non iniziata: farla ora userebbe una
+condizione nota invalida, rendendo i numeri R1/R2/R3 non attendibili.
