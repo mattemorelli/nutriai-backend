@@ -71,7 +71,7 @@ class VoceB:
 
 
 class LivelloB:
-    def __init__(self, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, giorni=None):
+    def __init__(self, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, giorni=None, diagnostica=False):
         """giorni=None: settimana intera (giorni 1-7, vincoli di settimana
         compresi). Una lista esplicita (es. [3]) limita i vincoli a SOLI quei
         giorni e NON aggiunge i vincoli di settimana: serve a verificare la
@@ -79,6 +79,18 @@ class LivelloB:
         localizzare un taglio del ciclo invece di escludere l'intera
         settimana (brief blocco-R.md, "se il vincolo che fallisce è solo
         giornaliero, escludi la combinazione di piatti di quel giorno").
+
+        diagnostica=True: non impossibile/fattibile, ma QUALI vincoli sono
+        coinvolti (BLOCCO R2, PARTE1 punto 3). pywraplp/GLOP non espone un
+        certificato di Farkas a questo livello di API (verificato: nessun
+        metodo raggio/infeasibility sulle Variable/Constraint, solo
+        DualValue che vale per un LP risolto, non per uno impossibile) —
+        quindi i vincoli di aggregato (nutrienti, olio) diventano "<= limite
+        + scarto" con uno scarto >=0 per vincolo, da minimizzare in somma:
+        gli scarti positivi alla soluzione sono i vincoli coinvolti. I
+        vincoli per-piatto (massa, tetti, olio_minimo) restano rigidi: sono
+        sempre soddisfacibili da soli per costruzione del Livello A, non
+        sono mai la causa di un'infattibilità di giorno/settimana.
         """
         self.catalogo = catalogo
         self.profilo = profilo
@@ -87,6 +99,8 @@ class LivelloB:
         self.cucina = set(profilo['giorni_cucina'])
         self.giorni = giorni if giorni is not None else list(range(1, R.GIORNI + 1))
         self.settimana_intera = giorni is None
+        self.diagnostica = diagnostica
+        self.vincoli_diagnostica = []  # (nome, slack_var) quando diagnostica=True
         self.solver = pywraplp.Solver.CreateSolver('GLOP')
         self.voci = []
         self.obiettivo_termini = []
@@ -95,7 +109,19 @@ class LivelloB:
         self._massa()
         self._olio_tetti()
         self._nutrizione()
-        self.solver.Minimize(self.solver.Sum(self.obiettivo_termini))
+        if diagnostica:
+            self.solver.Minimize(self.solver.Sum(s for _, s in self.vincoli_diagnostica))
+        else:
+            self.solver.Minimize(self.solver.Sum(self.obiettivo_termini))
+
+    def _scarto(self, nome, limite_hi=None):
+        """Variabile di scarto >=0 per il vincolo `nome`, solo in diagnostica
+        (altrimenti 0 fisso: il vincolo resta rigido)."""
+        if not self.diagnostica:
+            return self.solver.NumVar(0, 0, 'zero_' + nome)
+        s = self.solver.NumVar(0, limite_hi if limite_hi is not None else self.solver.infinity(), 'scarto_' + nome)
+        self.vincoli_diagnostica.append((nome, s))
+        return s
 
     def _aggiungi(self, v, unico_per_pasto):
         r = v.ricetta
@@ -146,14 +172,17 @@ class LivelloB:
             for pasto in ('colazione', 'pranzo', 'cena', 'spuntino_1', 'spuntino_2'):
                 tot_pasto = [o for v in self.voci if v.giorno == g and v.pasto == pasto for o in v.oli.values()]
                 if tot_pasto:
-                    s.Add(s.Sum(tot_pasto) <= R.OLIO_PASTO)
+                    scarto = self._scarto(f'olio_pasto_{g}_{pasto}', R.OLIO_PASTO)
+                    s.Add(s.Sum(tot_pasto) <= R.OLIO_PASTO + scarto)
                 tot_giorno += tot_pasto
             if tot_giorno:
-                s.Add(s.Sum(tot_giorno) <= R.OLIO_GIORNO)
+                scarto = self._scarto(f'olio_giorno_{g}', R.OLIO_GIORNO)
+                s.Add(s.Sum(tot_giorno) <= R.OLIO_GIORNO + scarto)
             pane = [(v, i) for v in self.voci if v.giorno == g for i in v.ricetta.ingredienti if self.catalogo.classificazione[i['food_id']]['gruppo'] == 'pane']
             if pane:
                 expr = s.Sum(float(F(str(i['grams']))) * v.fattore for v, i in pane)
-                s.Add(expr <= float(R.PANE_GIORNO - MARGINE_PANE_B))
+                scarto = self._scarto(f'pane_{g}', float(R.PANE_GIORNO))
+                s.Add(expr <= float(R.PANE_GIORNO - MARGINE_PANE_B) + scarto)
 
     def _nutrienti_giorno(self, g):
         kcal, prot, sale, sat = [], [], [], []
@@ -185,28 +214,45 @@ class LivelloB:
         for g in self.giorni:
             kcal, prot, sale, sat = self._nutrienti_giorno(g)
             kcal_sett.append(kcal); sale_sett.append(sale); sat_sett.append(sat)
-            s.Add(kcal >= float(self.kcal * (1 - R.TOLLERANZA_GIORNO) + MARGINE_KCAL_B))
-            s.Add(kcal <= float(self.kcal * (1 + R.TOLLERANZA_GIORNO) - MARGINE_KCAL_B))
-            s.Add(prot >= float(self.protein_target + MARGINE_G_B))
-            s.Add(sale <= float(R.SALE_GIORNO - MARGINE_G_B))
-            s.Add(9 * sat <= float(R.SATURI_GIORNO) * kcal - MARGINE_SATURI_B)
-            dev = s.NumVar(0, float(self.kcal), f'devkcal_{g}')
-            s.Add(dev >= kcal - float(self.kcal)); s.Add(dev >= float(self.kcal) - kcal)
-            self.obiettivo_termini.append(dev)
-            devp = s.NumVar(0, 10000, f'devprot_{g}')
-            s.Add(devp >= prot - float(self.protein_target)); s.Add(devp >= float(self.protein_target) - prot)
-            self.obiettivo_termini.append(1000 * devp)
+            s_kcal_min = self._scarto(f'kcal_min_{g}', float(self.kcal))
+            s_kcal_max = self._scarto(f'kcal_max_{g}', float(self.kcal))
+            s_prot = self._scarto(f'proteine_{g}', float(self.protein_target) + 1000)
+            s_sale = self._scarto(f'sale_{g}', float(R.SALE_GIORNO))
+            s_sat = self._scarto(f'saturi_{g}', 10000)
+            s.Add(kcal + s_kcal_min >= float(self.kcal * (1 - R.TOLLERANZA_GIORNO) + MARGINE_KCAL_B))
+            s.Add(kcal <= float(self.kcal * (1 + R.TOLLERANZA_GIORNO) - MARGINE_KCAL_B) + s_kcal_max)
+            s.Add(prot + s_prot >= float(self.protein_target + MARGINE_G_B))
+            s.Add(sale <= float(R.SALE_GIORNO - MARGINE_G_B) + s_sale)
+            s.Add(9 * sat <= float(R.SATURI_GIORNO) * kcal - MARGINE_SATURI_B + s_sat)
+            if not self.diagnostica:
+                dev = s.NumVar(0, float(self.kcal), f'devkcal_{g}')
+                s.Add(dev >= kcal - float(self.kcal)); s.Add(dev >= float(self.kcal) - kcal)
+                self.obiettivo_termini.append(dev)
+                devp = s.NumVar(0, 10000, f'devprot_{g}')
+                s.Add(devp >= prot - float(self.protein_target)); s.Add(devp >= float(self.protein_target) - prot)
+                self.obiettivo_termini.append(1000 * devp)
         if self.settimana_intera:
-            s.Add(s.Sum(kcal_sett) >= float(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI + MARGINE_KCAL_B * R.GIORNI))
-            s.Add(s.Sum(kcal_sett) <= float(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI - MARGINE_KCAL_B * R.GIORNI))
-            s.Add(s.Sum(sale_sett) <= float(R.SALE_MEDIA * R.GIORNI - MARGINE_G_B * R.GIORNI))
-            s.Add(9 * s.Sum(sat_sett) <= float(R.SATURI_MEDIA) * s.Sum(kcal_sett) - MARGINE_SATURI_B * R.GIORNI)
+            s_kcal_min_w = self._scarto('kcal_min_settimana', float(self.kcal) * R.GIORNI)
+            s_kcal_max_w = self._scarto('kcal_max_settimana', float(self.kcal) * R.GIORNI)
+            s_sale_w = self._scarto('sale_settimana', float(R.SALE_MEDIA) * R.GIORNI)
+            s_sat_w = self._scarto('saturi_settimana', 10000 * R.GIORNI)
+            s.Add(s.Sum(kcal_sett) + s_kcal_min_w >= float(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI + MARGINE_KCAL_B * R.GIORNI))
+            s.Add(s.Sum(kcal_sett) <= float(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI - MARGINE_KCAL_B * R.GIORNI) + s_kcal_max_w)
+            s.Add(s.Sum(sale_sett) <= float(R.SALE_MEDIA * R.GIORNI - MARGINE_G_B * R.GIORNI) + s_sale_w)
+            s.Add(9 * s.Sum(sat_sett) <= float(R.SATURI_MEDIA) * s.Sum(kcal_sett) - MARGINE_SATURI_B * R.GIORNI + s_sat_w)
 
     def risolvi(self):
         status = self.solver.Solve()
         if status != pywraplp.Solver.OPTIMAL and status != pywraplp.Solver.FEASIBLE:
             return None, status
         return self._estrai(), status
+
+    def vincoli_coinvolti(self, tolleranza=1e-4):
+        """Solo con diagnostica=True, dopo risolvi(): i nomi dei vincoli di
+        aggregato con scarto positivo alla soluzione (BLOCCO R2, PARTE1
+        punto 3), più grande per primo."""
+        coinvolti = [(nome, s.solution_value()) for nome, s in self.vincoli_diagnostica if s.solution_value() > tolleranza]
+        return sorted(coinvolti, key=lambda x: -x[1])
 
     def _estrai(self):
         passi = R.FATTORE_SCALA
@@ -224,3 +270,51 @@ class LivelloB:
                 oli[fid] = max(F(0), min(val, grammi_oli[fid] * fattore))
             out[v.giorno - 1].append((v.pasto, v.ricetta, fattore, oli, v.avanzo))
         return out
+
+
+def _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni):
+    if not voci:
+        return set()
+    b = LivelloB(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni=giorni, diagnostica=True)
+    b.risolvi()
+    return {nome for nome, _ in b.vincoli_coinvolti()}
+
+
+def nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni):
+    """Filtro per rimozione (deletion filter), con un accorgimento contro un
+    difetto noto di questo filtro: con vincoli sia di minimo (calorie,
+    proteine) sia di massimo (sale, saturi) insieme, togliere piatti a caso
+    fa scendere SEMPRE sotto i minimi alla fine (un piatto solo non basta
+    mai per una giornata) — un nucleo "minimo" ma banale, che non è la vera
+    causa dell'infattibilità originale e porterebbe a tagliare un piatto a
+    caso senza motivo reale. Misurato: su P05 il filtro ingenuo trovava
+    sempre nuclei di dimensione 1 con causa kcal_min/proteine, qualunque
+    fosse il piatto di partenza — un artefatto della rimozione, non la
+    causa vera.
+
+    Correzione: si diagnostica la causa ORIGINALE una sola volta (i vincoli
+    con scarto positivo sul nucleo di partenza); un piatto si considera "non
+    necessario" (si toglie per davvero) solo se, togliendolo, ALMENO UNA
+    delle cause originali resta scoperta. Se togliendolo la causa originale
+    si risolve ma ne appare una diversa (la deriva misurata sopra), il
+    piatto si considera necessario e resta nel nucleo. BLOCCO R2, PARTE1
+    punto 1. Assume che `voci` sia già impossibile (chiamare solo dopo un
+    risolvi() fallito).
+    """
+    cause_originali = _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni)
+    nucleo = list(voci)
+    for v in list(nucleo):
+        prova = [x for x in nucleo if x is not v]
+        if not prova:
+            continue
+        cause_prova = _vincoli(catalogo, profilo, kcal, protein_g_min, prova, unico_per_pasto, giorni)
+        if cause_originali & cause_prova:
+            nucleo = prova
+    return nucleo
+
+
+def vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni):
+    """I vincoli di aggregato coinvolti nel nucleo minimo (diagnostica)."""
+    b = LivelloB(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni=giorni, diagnostica=True)
+    b.risolvi()
+    return b.vincoli_coinvolti()

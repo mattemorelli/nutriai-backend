@@ -1,81 +1,105 @@
-"""BLOCCO R: ciclo Livello A -> Livello B, con tagli validi.
+"""BLOCCO R / R2: ciclo Livello A -> Livello B, con tagli di Benders a nucleo minimo.
 
-Se il Livello B è impossibile per la selezione corrente, il ciclo aggiunge
-al Livello A un taglio valido che esclude esattamente quella combinazione
-(la settimana intera: è il taglio valido più semplice descritto dal brief;
-la localizzazione al singolo giorno è un affinamento non ancora fatto in
-questo primo incremento) e ripete. Se il Livello A diventa INFEASIBLE dopo
-soli tagli validi e condizioni necessarie, è un'impossibilità dimostrata
-della settimana reale (vedi commento in testa a questo modulo nel brief):
-ogni combinazione davvero fattibile sarebbe sopravvissuta ai tagli, quindi
-nessuna sopravvive davvero. Tempo finito senza piano: "ricerca inconclusa",
-mai "impossibile" (nessuna prova in quel caso).
+Se il Livello B è impossibile per la selezione corrente, il ciclo non
+esclude più la combinazione intera (BLOCCO R, primo incremento): cerca il
+nucleo minimo d'infattibilità con un filtro per rimozione (un piatto alla
+volta: se togliendolo l'LP resta impossibile non serviva, se lo rende
+fattibile era necessario) e aggiunge al Livello A il taglio "non scegliere
+insieme tutti i piatti di questo nucleo" — un taglio combinatorio di
+Benders, molto più generale dell'esclusione di una singola combinazione:
+esclude ogni settimana che contenga quello stesso nucleo, non solo quella
+appena tentata (BLOCCO R2, PARTE1 punto 1).
 
-Non ancora fatto (dichiarato, non simulato): localizzare il taglio al
-giorno responsabile invece che alla settimana intera; la scala di
-allentamento del Livello 3 quando l'impossibilità è dimostrata; il livello
-AB (ab.py) con le sue regole aggiuntive.
+Localizzazione (punto 2): il nucleo si cerca prima giorno per giorno (un
+LivelloB limitato a quel solo giorno, senza vincoli di settimana); se un
+giorno preso da solo è già impossibile, il nucleo (e il taglio) riguardano
+SOLO quel giorno. Se tutti i giorni sono fattibili singolarmente ma la
+settimana intera no, il nucleo si cerca sulla settimana intera: può
+contenere piatti di più giorni, ed è dichiarato come "di settimana" nel log.
+
+Diagnosi (punto 3): pywraplp/GLOP non espone un certificato di Farkas a
+questo livello di API (verificato: nessun metodo raggio/infeasibility,
+vedi livello_b.py); al suo posto, sul nucleo minimo trovato si risolve una
+versione con uno scarto per ogni vincolo di aggregato e si minimizza la
+somma degli scarti — i vincoli con scarto positivo sono quelli coinvolti,
+registrati nel log.
+
+Se il Livello A diventa INFEASIBLE dopo soli tagli validi e condizioni
+necessarie, è un'impossibilità dimostrata della settimana reale: ogni
+combinazione davvero fattibile sarebbe sopravvissuta a tutti i tagli
+(ciascuno valido per costruzione), quindi nessuna sopravvive davvero.
+Tempo finito senza piano: "ricerca inconclusa", mai "impossibile".
+
+Non ancora fatto (dichiarato, non simulato): la scala di allentamento del
+Livello 3 quando l'impossibilità è dimostrata; il livello AB (ab.py) con le
+sue regole aggiuntive; le funzioni blocchi/sostituzione/storico/riuso.
 """
 import time
 from ortools.sat.python import cp_model
 from ortools.linear_solver import pywraplp
 from .. import regole as R
 from .livello_a import LivelloA
-from .livello_b import LivelloB
-from ..formato import piano as formato_piano
+from .livello_b import LivelloB, nucleo_minimo, vincoli_del_nucleo
 
 MASSIMO_TENTATIVI = 200
 
 
-def _taglio_localizzato(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto):
-    """Il Livello B sulla settimana intera è impossibile: prova a localizzare
-    il taglio a un solo giorno (brief: "se il vincolo che fallisce è solo
-    giornaliero, escludi la combinazione di piatti di quel giorno"),
-    verificando ogni giorno in isolamento. Se tutti i giorni sono fattibili
-    singolarmente, il problema è di settimana: esclude la settimana intera.
-    """
+def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log):
     for g in range(1, R.GIORNI + 1):
         voci_g = [v for v in scelti if v.giorno == g]
         if not voci_g:
             continue
-        bg = LivelloB(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, giorni=[g])
-        _, status = bg.risolvi()
+        _, status = LivelloB(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, giorni=[g]).risolvi()
         if status not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
-            a.aggiungi_taglio([v.scelta for v in voci_g])
+            nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, [g])
+            vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, [g])
+            log.append({'livello': 'giorno', 'giorno': g, 'nucleo_dimensione': len(nucleo), 'vincoli': vincoli})
+            a.aggiungi_taglio([v.scelta for v in nucleo])
             return
-    a.aggiungi_taglio([v.scelta for v in scelti])
+    nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, None)
+    vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, None)
+    log.append({'livello': 'settimana', 'giorno': None, 'nucleo_dimensione': len(nucleo), 'vincoli': vincoli})
+    a.aggiungi_taglio([v.scelta for v in nucleo])
 
 
 def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0):
     inizio = time.monotonic()
     a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min)
     tentativi = 0
+    tagli = 0
+    log = []
     while True:
         rimanente = deadline_s - (time.monotonic() - inizio)
         if rimanente <= 0.05 or tentativi >= MASSIMO_TENTATIVI:
-            return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tempo_s': time.monotonic() - inizio}
+            return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
         scelti, status, solver = a.risolvi(deadline_s=rimanente)
         if status == cp_model.INFEASIBLE:
-            return {'esito': 'impossibile_dimostrato', 'tentativi': tentativi, 'tempo_s': time.monotonic() - inizio}
+            return {'esito': 'impossibile_dimostrato', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
         if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
-            return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tempo_s': time.monotonic() - inizio}
+            return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
         tentativi += 1
         unico_per_pasto = {(g, p): bool(solver.boolean_value(m['unico'])) for (g, p), m in a.modelli.items()}
         b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto)
         out, bstatus = b.risolvi()
         if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
-            _taglio_localizzato(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto)
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log)
+            tagli += 1
             continue
         try:
+            from ..formato import piano as formato_piano
             risultato = formato_piano(catalogo, out, seme, protein_g_min, False, None, None, profilo, kcal)
-        except ValueError:
+        except ValueError as e:
             # L'arrotondamento ha rotto un vincolo: la stessa selezione non è
             # stata dimostrata impossibile, solo questo tentativo di grammi.
-            # Per questo primo incremento la trattiamo come il Livello B
-            # impossibile (taglio ed ennesimo tentativo), senza ancora i
-            # margini più stretti dichiarati dal brief.
-            _taglio_localizzato(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto)
+            # Per questo incremento la trattiamo come il Livello B
+            # impossibile (nucleo sulla selezione intera, nessun margine
+            # extra ancora dichiarato dal brief).
+            log.append({'livello': 'arrotondamento', 'giorno': None, 'errore': str(e)})
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log)
+            tagli += 1
             continue
         risultato['tentativi'] = tentativi
+        risultato['tagli'] = tagli
         risultato['tempo_s'] = time.monotonic() - inizio
+        risultato['log'] = log
         return risultato

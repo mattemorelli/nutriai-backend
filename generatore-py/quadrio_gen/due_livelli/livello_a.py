@@ -376,6 +376,13 @@ class LivelloA:
         solver.parameters.share_binary_clauses = False
         solver.parameters.max_time_in_seconds = deadline_s
         solver.parameters.log_to_stdout = False
+        # Come ab.py (risolvi_ab): la prima soluzione ammissibile basta, le
+        # preferenze dell'obiettivo sono priorità morbide da guidare la
+        # ricerca, non un optimum da dimostrare. Senza questo, il solver
+        # spende l'intero budget a provare l'ottimalità anche quando una
+        # buona soluzione è già trovata in pochi secondi (misurato: BLOCCO
+        # R2, PARTE1 — un profilo che restava FEASIBLE per 59s su 60).
+        solver.parameters.stop_after_first_solution = True
         status = solver.solve(self.m)
         if status == cp_model.MODEL_INVALID:
             raise ValueError('Livello A MODEL_INVALID: ' + solver.solution_info())
