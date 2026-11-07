@@ -1763,3 +1763,26 @@ R5/R6): tutte restano parametri sperimentali accanto al motore di
 sempre. Si decide in chat.
 
 FINE BLOCCO R7.
+
+## BLOCCO R8 — controllo di validità su Livello B e tagli (7 novembre 2026, in chat)
+
+Base: "entrambe" + suggerimento (variante c). Nessuna nuova variante
+del motore - solo verifica di quello che c'è, sui7piani veri
+(P01,P02,P03,P04,P05,P06,P08 - P07 non entra, il motore vecchio non
+produce un piano per quel profilo, come già noto dai blocchi precedenti).
+
+### PUNTO1 — esito base(c) sui7piani veri, a25s e a300s
+
+| id | 25s | 300s |
+|---|---|---|
+| P01 | **piano** 8,9s | piano 8,8s (identico) |
+| P02 | inconclusa | inconclusa (63tagli,299,2s) |
+| P03 | inconclusa | **piano** a300s (6tentativi,5tagli,40,4s) |
+| P04 | inconclusa | inconclusa (42tagli,300,0s) |
+| P05 | inconclusa | inconclusa (51tagli,299,6s) |
+| P06 | inconclusa | inconclusa (46tagli,300,1s) |
+| P08 | **piano** 4,7s | piano 4,7s (identico) |
+
+**3/7 concludono** (P01,P08 banali;P03 solo con più tempo),**4/7
+no nemmeno a300s** (P02,P04,P05,P06) - stessa firma già vista nei
+blocchi precedenti sugli stessi profili.
