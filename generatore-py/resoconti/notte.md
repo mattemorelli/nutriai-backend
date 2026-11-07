@@ -664,3 +664,49 @@ di fermarsi alla prima soluzione) non ha nulla da tagliare - il tempo
 dopo la prima soluzione è già zero. Misurata comunque sotto, come
 richiesto, ma il risultato atteso è "nessun cambiamento o leggero
 peggioramento", non un miglioramento.
+
+### PARTE4 — correzioni misurate da sole (36 profili, seme 101, base "entrambe")
+
+Macchina di misura: 10 processori fisici (= logici, sysctl hw.physicalcpu
+= hw.logicalcpu = 10; verosimilmente senza hyperthreading).
+
+| Variante | Concludono | Tempo medio | Massimo | Tentativi medi |
+|---|---|---|---|---|
+| base ("entrambe", 10 worker, prima soluzione) | 5/36 | 22,08s | 25,09s | 2,28 |
+| (a) tolleranza 10% sull'ottimo | 2/36 | 24,46s | 25,1s | 1,25 |
+| (b1) 1 worker | 5/36 | 23,62s | 25,04s | 1,06 |
+| (b4) 4 worker | 4/36 | 22,86s | 25,06s | 2,17 |
+| (b8) 8 worker | 5/36 | 22,8s | 25,09s | 2,31 |
+| (c) suggerimento dal tentativo precedente | **8/36** | 22,26s | 25,07s | 3,36 |
+
+Dati completi per profilo: blocco-R4-parte4-{a,b1,b4,b8,c}.json.
+
+**(a) tolleranza sull'ottimo (proposta: 10% relativo, relative_gap_limit=0,1)
+— peggiora, come previsto da PARTE3**: 2/36 invece di 5/36. Motivo
+coerente con la misura di PARTE3: il tempo dopo la prima soluzione era
+già zero (stop_after_first_solution funziona), quindi sostituirlo con una
+tolleranza non taglia nulla da guadagnare - toglie solo la garanzia di
+fermarsi all'istante, e il solver a volte continua a cercare (anche solo
+per calcolare/confermare il bound) invece di fermarsi. **Cosa si perderebbe
+in qualità se si usasse comunque**: niente di dimostrabile qui - con la
+tolleranza il solver non ha mai iterato oltre la prima soluzione nei casi
+osservati (stesso schema di PARTE3), quindi la "qualità guadagnata" è
+teorica, il costo in tempo è reale e misurato.
+
+**(b) worker: nessun numero batte il default (10, già usato dalla base).**
+1 worker pareggia la base in conteggio (5/36) ma su un insieme DIVERSO di
+profili (P19 invece di P23) con meno tentativi medi (1,06 contro 2,28) -
+segnale che la ricerca a un solo thread, deterministica senza
+interleaving, esplora in un ordine diverso, non necessariamente peggiore
+caso per caso, ma non chiaramente meglio nel complesso. 4 worker è
+strettamente peggiore (4/36). 8 worker pareggia la base. **Il numero già
+in uso (10, tutti i core della macchina) resta la scelta migliore misurata
+in questo blocco**, non un parametro da cambiare.
+
+**(c) suggerimento dal tentativo precedente — la sola correzione che
+migliora davvero: 8/36, con un sovrainsieme ESATTO dei 5 piani della base
+più 3 nuovi (P18, P19, P30), zero regressioni.** Tentativi medi quasi
+raddoppiati (3,36 contro 2,28): il suggerimento non rende più veloce un
+singolo tentativo quanto permette di PROVARNE DI PIÙ nello stesso tempo,
+perché ogni nuovo tentativo riparte vicino al precedente invece che da
+zero.
