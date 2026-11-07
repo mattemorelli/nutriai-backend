@@ -852,3 +852,163 @@ solo la conseguenza di una sessione lunga e intensa. Scritto in
 decisioni-notte.md.
 
 FINE BLOCCO R4.
+
+## BLOCCO R5 — settimana divisa in scheletro + giornate (7 novembre 2026, in chat)
+
+Base di lavoro: "entrambe" + suggerimento dal tentativo precedente
+(variante c di BLOCCO R4).
+
+### PARTE0 — i 3 test lenti, a macchina ferma
+
+Confermata l'ipotesi di BLOCCO R4: a macchina ferma (nessun altro processo
+python/node mio in corso), i 3 test di test_proiezione.py (P07/P34,
+motore vecchio) **passano tutti e 4** (compreso quello parametrizzato due
+volte), ben sotto i 30s. Non era la correzione dei saturi di PARTE1, era
+davvero lo stato della macchina dopo ore di CP-SAT in parallelo. Nessuna
+correzione necessaria.
+
+### PARTE1 — progetto (scritto prima del codice)
+
+**Vincoli che legano giorni diversi, nel Livello A di oggi** (letti da
+livello_a.py/vincoli_settimana.py, non dal brief a memoria):
+
+1. `completi_max`: somma dei booleani `completo_g` su tutta la settimana
+   <=2.
+2. `ripetizioni` principali: per ogni food_id usato come principale (non
+   avanzo), somma delle occorrenze su tutta la settimana <=1
+   (RIPETIZIONI_PRINCIPALI).
+3. `ripetizioni` spuntini: per ogni food_id, somma delle occorrenze come
+   spuntino su tutta la settimana <=3.
+4. `ripetizioni` via "contati/precedenti": l'uso di una principale in un
+   giorno SENZA cucina (o come contorno-contato-principale sotto
+   "unico") richiede che la STESSA ricetta sia stata preparata in un
+   giorno precedente QUALSIASI della stessa settimana (catena cumulativa,
+   non solo gli ultimi 2 giorni - copre il caso "contorno diventa
+   principale sotto piatto unico", distinto dal punto 5).
+5. `avanzi_giorni_senza_cucina`: un piatto scelto in un giorno senza
+   cucina (e non pronto) richiede che sia stato preparato in uno dei 2
+   giorni PRECEDENTI con cucina (finestra scorrevole di 2 giorni, non
+   tutta la settimana).
+6. `quota_min`/`quota_max`: per ogni gruppo proteico, somma delle
+   occorrenze (una per pasto principale dello stesso gruppo) su tutta la
+   settimana dentro [minimo,massimo].
+7. `varieta_settimanale`: per ogni dish_id (escluse le ricette pronte "pane
+   semplice" dichiarate), occorrenze su tutta la settimana (solo giorni
+   con cucina o ricette pronte) <=2.
+8. Condizioni necessarie di settimana (calorie media ±3%, sale media
+   <=5g×7, saturi ratio <=10% sulla media settimanale): somme dei
+   contributi massimi/minimi possibili di OGNI piatto scelto nella
+   settimana, confrontate con la soglia settimanale.
+
+**Non legano giorni diversi** (restano dentro un solo giorno, nessuna
+divisione necessaria): modello del pasto (unico/completo/secondo_contorno),
+condizioni necessarie di GIORNO (calorie ±10%, proteine minime, sale
+<=6g, pane <=150g, olio per pasto/giorno), amido_unico, tempo,
+trasportabili, ingrediente_giornaliero (la chiave include già il giorno),
+varieta_giornaliera (idem).
+
+**Cosa decide lo scheletro.** Non un modello CP-SAT con proprie variabili
+di scelta: le scelte restano ai 7 Livelli A-giorno. Lo scheletro è un
+COORDINATORE che riceve, da ogni Livello A-giorno già risolto, un
+"candidato" - l'insieme dei piatti scelti per quel giorno PIÙ i metadati
+che servono solo ai vincoli 1-8 sopra:
+- quale food_id è stato usato come principale (non avanzo) e quale come
+  avanzo, con il giorno di preparazione se diverso da oggi;
+- quali food_id come spuntino;
+- quali dish_id (per la varietà) e se avanzo o no;
+- a quale gruppo proteico appartiene ogni principale, per le quote;
+- il bit completo_g;
+- i contributi di quel giorno a calorie_hi/calorie_lo/sale_lo/saturi_lo
+  (le STESSE formule già usate oggi per le condizioni necessarie,
+  valutate sui soli piatti di quel giorno - nessuna formula nuova).
+
+Il coordinatore VERIFICA i vincoli 1-8 su questi 7 candidati (aritmetica
+diretta sui metadati, non un solve); se tutti passano, i piatti scelti
+(l'unione dei 7 giorni) vanno al Livello B come oggi, senza modifiche.
+
+**Budget giornalieri come variabili, non numeri fissi (vincolo 8).** Un
+errore da evitare: dare a ogni giorno la STESSA soglia ±3% del target
+settimanale INDIPENDENTEMENTE applicata giorno per giorno perderebbe
+piani veri dove un giorno compensa l'altro (un giorno più leggero, uno
+più pesante, media comunque dentro il 3%). La divisione corretta: ogni
+Livello A-giorno applica SOLO il proprio vincolo di GIORNO (calorie
+±10%, quello che già esiste, indipendente dalla settimana); il vincolo 8
+(media settimanale) si verifica SOLO al coordinatore, sommando i
+contributi REALI di ciascun candidato - non un budget prefissato uguale
+per tutti, il "budget" di ogni giorno è semplicemente quello che il suo
+candidato finisce per usare, verificato dopo, non imposto prima.
+
+**Sequenza, non piena indipendenza (vincoli 4 e 5).** Le ripetizioni e gli
+avanzi legano un giorno a quelli PRECEDENTI (non simmetricamente a tutta
+la settimana vista insieme): il Livello A-giorno per il giorno g riceve,
+come INPUT dal coordinatore (non come propria decisione):
+- l'insieme dei food_id già usati come principale (non avanzo) nei
+  giorni 1..g-1 (vietati come NUOVA principale, RIPETIZIONI_PRINCIPALI=1);
+- per ogni food_id, se è stato preparato (principale, giorno con cucina)
+  nel giorno g-1 o g-2 specificamente (disponibile come avanzo oggi);
+- quante volte ogni food_id è già stato usato come spuntino nei giorni
+  1..g-1 (vietato se già a 3);
+- quante volte ogni dish_id è già stato usato (cucina/pronto) nei giorni
+  1..g-1 (vietato se già a 2, varietà settimanale).
+I giorni si risolvono in ORDINE (1,2,...,7): il giorno g non può essere
+risolto prima che 1..g-1 lo siano, perché i suoi vincoli dipendono dal
+loro esito. Non è una perdita di generalità (ogni combinazione valida ha
+comunque UN ordine temporale reale), ma limita il parallelismo fra
+giorni - dichiarato, non un difetto nascosto.
+
+**Cosa riceve e restituisce il Livello A-giorno.**
+Riceve: g, kcal, profilo, seme, protein_g_min (come oggi); i 4 insiemi
+di restrizioni da 1..g-1 sopra; eventuali tagli già accumulati per QUESTO
+giorno da tentativi precedenti (stesso meccanismo di aggiungi_taglio di
+oggi, ristretto a un giorno).
+Restituisce: il candidato (piatti scelti di quel giorno) e i suoi
+metadati per il coordinatore, oppure "nessun candidato" (CP-SAT
+INFEASIBLE/UNKNOWN per quel giorno con quelle restrizioni).
+
+**Tagli: due livelli, non uno.**
+- Se il Livello B fallisce sui grammi (come oggi) e il nucleo minimo si
+  localizza a un giorno g, il taglio va SUL Livello A-giorno di g (non
+  più sul Livello A unico): si esclude quel nucleo, si ririsolve SOLO il
+  giorno g (i giorni ≠g restano fermi al loro candidato), si riverifica
+  il coordinatore (aritmetica, istantaneo) e si riprova il Livello B.
+- Se il COORDINATORE stesso rifiuta la combinazione (es. due giorni
+  hanno scelto la stessa principale), il "nucleo" è la coppia/i giorni in
+  conflitto: il taglio va sul giorno PIÙ RECENTE in conflitto (quello che
+  ha causato la violazione guardando ai giorni precedenti già fissati),
+  si ririsolve solo quello, si riverifica.
+- Se un nucleo di Livello B risulta "di settimana" (più giorni insieme,
+  raro: mai osservato in BLOCCO R3/R4), si tagliano tutti i giorni
+  coinvolti e si ririsolvono in ordine da quello più vecchio in poi (i
+  successivi dipendono dal suo nuovo esito).
+
+**Sicurezza (punto 6 del brief): "impossibile dimostrato" resta raro e
+prudente.** Un giorno che non trova candidato nel tempo rimasto è
+"non concluso", mai "impossibile": un fallimento del Livello A-giorno
+CON restrizioni da giorni precedenti non prova che la settimana sia
+impossibile, prova solo che QUESTA sequenza di scelte precedenti non
+lascia spazio - serve tagliare i giorni precedenti, non dichiarare nulla.
+L'unica prova di impossibilità che implemento: se il Livello A-giorno di
+g, risolto SENZA nessuna restrizione da altri giorni (il caso più
+permissivo possibile), è INFEASIBLE da CP-SAT - allora nessuna sequenza
+di giorni precedenti può aiutare, è un'impossibilità vera. Più debole
+della prova esauriente di oggi (che richiede di esaurire tutti i tagli
+possibili sull'intera settimana), ma sempre e solo una prova vera, mai un
+prodotto del tempo scaduto.
+
+### Punto 3 — esattezza, vincolo per vincolo
+
+| Vincolo | Esatto? | Perché |
+|---|---|---|
+| 1. completi_max | Sì | Somma di un bit per candidato, nota dopo ogni giorno risolto |
+| 2. ripetizioni principali | Sì | Somma di un conteggio per food_id per candidato; sequenziale (vietato se già usato prima) |
+| 3. ripetizioni spuntini | Sì | Stessa forma del punto2, soglia3 |
+| 4. ripetizioni via contati/precedenti | Sì | Stessa forma, catena cumulativa invece di somma pura |
+| 5. avanzi (finestra2giorni) | Sì | Stessa forma, finestra invece di somma cumulativa |
+| 6. quote proteiche | Sì | Somma di un conteggio per gruppo per candidato |
+| 7. varietà settimanale | Sì | Somma di un conteggio per dish_id per candidato |
+| 8. calorie media/sale media/saturi media | Sì | Somma dei contributi (stesse formule di oggi) per candidato - nessuna perdita, è la stessa condizione necessaria già provata, solo valutata su 7 numeri invece che su tutti i piatti insieme |
+
+**Nessun vincolo settimanale risulta non divisibile in modo esatto.**
+Tutti si riducono alla stessa forma: una proprietà nota e fissa di ogni
+candidato giorno, combinata per somma o per catena cumulativa attraverso
+i 7 giorni. Procedo con l'implementazione (PARTE2).
