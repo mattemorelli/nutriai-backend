@@ -710,3 +710,145 @@ raddoppiati (3,36 contro 2,28): il suggerimento non rende più veloce un
 singolo tentativo quanto permette di PROVARNE DI PIÙ nello stesso tempo,
 perché ogni nuovo tentativo riparte vicino al precedente invece che da
 zero.
+
+**(d) combinazione: suggerimento + 1 worker — peggiora rispetto a (c) da
+sola (4/36 contro 8/36), stesso insieme di (b1) meno P19.** Il
+suggerimento aiuta MENO con un solo thread che con tutti e 10: la ricerca
+a un worker non sfrutta il punto di partenza altrettanto bene (o
+l'interleave_search a 10 worker, da solo, già dava un contributo che un
+singolo worker non replica). Non è una combinazione che funziona; (c) da
+sola resta la scelta migliore misurata in questo blocco.
+
+### CONSEGNA — tabella finale (36 profili x 7 colonne)
+
+Dati completi: generatore-py/resoconti/blocco-R4-tabella-completa.json.
+P=piano, I=impossibile dimostrato, -=non concluso.
+
+| Profilo | base | (a) | (b1) | (b4) | (b8) | (c) | (d) |
+|---|---|---|---|---|---|---|---|
+| P01 | P | P | P | - | - | P | P |
+| P02 | - | - | - | - | - | - | - |
+| P03-P07 | - | - | - | - | - | - | - |
+| P08 | P | - | P | P | P | P | P |
+| P09 | - | - | - | - | - | - | - |
+| P10 | P | - | P | P | P | P | P |
+| P11-P13 | - | - | - | - | - | - | - |
+| P14 | - | - | - | P | P | - | - |
+| P15-P17 | - | - | - | - | - | - | - |
+| P18 | - | - | - | - | - | P | - |
+| P19 | - | - | P | - | - | P | - |
+| P20-P22 | - | - | - | - | - | - | - |
+| P23 | P | - | - | P | P | P | - |
+| P24-P29 | - | - | - | - | - | - | - |
+| P30 | - | - | - | - | - | P | - |
+| P31 | - | - | - | - | - | - | - |
+| P32 | P | P | P | - | - | P | P |
+| P33-P35 | - | - | - | - | - | - | - |
+| P36 | - | - | - | - | P | - | - |
+
+| Totale | base | (a) | (b1) | (b4) | (b8) | (c) | (d) |
+|---|---|---|---|---|---|---|---|
+| Concludono | 5/36 | 2/36 | 5/36 | 4/36 | 5/36 | **8/36** | 4/36 |
+| Tempo medio | 22,08s | 24,46s | 23,62s | 22,86s | 22,8s | 22,26s | 22,3s |
+| Tempo massimo | 25,09s | 25,1s | 25,04s | 25,06s | 25,09s | 25,07s | 25,02s |
+| Tentativi medi A→B | 2,28 | 1,25 | 1,06 | 2,17 | 2,31 | **3,36** | 0,78 |
+
+**Nessuna impossibile_dimostrato in nessuna colonna, nessun errore, nessun
+profilo oltre 26s** (massimo osservato 25,1s): il requisito di PARTE1 è
+rispettato ovunque. **L'obiettivo (36/36) non è raggiunto da nessuna
+variante**; la migliore è (c), 8/36.
+
+### Confronto a poche kcal: "entrambe" contro "A informato senza olio a livelli"
+
+| Profilo | kcal | entrambe (base) | informato senza olio a livelli |
+|---|---|---|---|
+| P01 | 1500 | piano | non concluso |
+| P32 | 1600 | piano | non concluso |
+| P02 | 1800 | non concluso | **piano** |
+| P19 | 1800 | non concluso | non concluso |
+| P23 | 1800 | piano | piano |
+| P08 | 2000 | piano | non concluso |
+| P10 | 2000 | piano | non concluso |
+| P12 | 2000 | non concluso | non concluso |
+| P14 | 2000 | non concluso | non concluso |
+| P31 | 2000 | non concluso | non concluso |
+
+**Sì, c'è un profilo concreto perso dai livelli fissi dell'olio: P02**
+(1800kcal) converge SENZA olio a livelli e non converge CON. Ma non è una
+perdita netta sull'insieme a poche kcal: "entrambe" converge su 5/10,
+"informato senza olio a livelli" solo su 2/10 - i livelli fissi aiutano
+più di quanto costino, anche qui, ma il caso P02 mostra che il costo non è
+zero.
+
+### Diagnosi finale e proposta (non implementata)
+
+**Il problema è l'intera settimana risolta in un colpo solo.** PARTE3 lo
+mostra numericamente: un solo modello CP-SAT con ~15.000 variabili e
+~18.000 vincoli per TUTTI e 7 i giorni insieme, risolto da zero a ogni
+tentativo (anche con il suggerimento, che aiuta ma non cambia la
+dimensione del problema). Nessuna correzione di questo blocco cambia
+quella dimensione: (a) e (b) non la toccano, (c) la rende solo più
+riusabile tentativo su tentativo.
+
+**Come separerei lo scheletro della settimana dalle singole giornate**
+(descritto, non costruito):
+
+1. **Scheletro della settimana** = solo i vincoli che accoppiano i
+   giorni fra loro: varietà_settimanale, ripetizioni/avanzi (una
+   principale non si ripete, salvo avanzo preparato nei 2 giorni prima),
+   quote proteiche settimanali, completi_max, calorie/sale/saturi in
+   media settimanale. Tutto il resto (modello del pasto, voto salute,
+   tempo, trasportabili, amido_unico del singolo pasto, olio per
+   pasto/giorno, condizioni necessarie di giorno) non accoppia i giorni:
+   può essere deciso un giorno alla volta.
+2. **Un Livello A-giorno, per ciascuno dei 7 giorni separatamente**: un
+   CP-SAT piccolo (una frazione del modello attuale, solo i vincoli di
+   quel giorno) che non trova UNA soluzione ma un piccolo INSIEME di
+   candidati validi per quel giorno (es. le prime N soluzioni diverse
+   entro un budget breve, o N soluzioni ottenute con semi diversi) - sette
+   problemi piccoli e rapidi invece di uno grande e lento, parallelizzabili
+   fra loro.
+3. **Un Livello A-settimana ("scheletro")**: un modello CP-SAT nuovo e
+   molto più piccolo, con UNA variabile booleana per ogni (giorno,
+   candidato) - al massimo 7×N variabili, non 15.000 - che impone solo i
+   vincoli di accoppiamento del punto 1 sopra i candidati generati, e
+   scegli un candidato per giorno. Analogo, un livello più in alto, alla
+   stessa idea già provata e funzionante fra Livello A e Livello B
+   (decisioni "a grana grossa" seguite da una coordinazione più piccola).
+4. **Ciclo**: se lo scheletro non trova una combinazione valida con i
+   candidati attuali (es. nessuna combinazione rispetta varietà
+   settimanale), si torna al punto 2 per i giorni coinvolti con un
+   taglio/richiesta di candidati diversi - lo stesso schema a nucleo
+   minimo già costruito fra Livello A e Livello B in BLOCCO R2/R3, non una
+   tecnica nuova da inventare.
+
+Non implementato: è un cambiamento di architettura dentro il Livello A
+stesso (un terzo livello), non un parametro - la scelta se percorrerlo
+spetta a Matteo, come per tutte le varianti di questo blocco.
+
+### Nota a margine: 3 test del motore vecchio sopra la soglia di tempo
+
+Prima di committare, fatta girare tutta la suite (132 test): 3 falliscono,
+tutti e soli per un margine di TEMPO (30s), non di correttezza -
+l'impossibilità viene comunque dimostrata correttamente in tutti e tre i
+casi (`minimo_dimostrato is True`), solo 3-5s più lentamente del limite
+del test (test_proiezione.py, profili P07/P34, motore vecchio, mai
+toccato in questo blocco). Riproducibile (33,8-35,1s su più esecuzioni
+separate).
+
+**Controllato se è colpa della correzione dei saturi di PARTE1**: NO.
+Ripristinato localmente SATURI_GIORNO al vecchio 0,12 (senza salvarlo) e
+rieseguito P07 da solo: ancora 32,7s, non torna sotto 30s. La correzione
+di PARTE1 non è la causa.
+
+**Non corretto, fermato qui**: la causa più probabile è lo stato della
+macchina dopo ore di CP-SAT in parallelo per le misure di questo stesso
+blocco (decine di sottoprocessi, possibile rallentamento termico/di
+carico, non verificabile da dentro questa sessione) - il tempo reale di
+CP-SAT non è deterministico quanto il suo risultato. Non è stato
+toccato né il test (soglia 30s) né regole.py per questo motivo: va
+riprovato a macchina ferma prima di concludere se è un problema vero o
+solo la conseguenza di una sessione lunga e intensa. Scritto in
+decisioni-notte.md.
+
+FINE BLOCCO R4.

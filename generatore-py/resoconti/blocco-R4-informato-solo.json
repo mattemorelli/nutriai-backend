@@ -1,0 +1,276 @@
+[
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 0,
+  "tagli": 0,
+  "tempo_s": 5.637261750001926,
+  "id": "P01"
+ },
+ {
+  "versione_formato": 1,
+  "esito": "piano",
+  "ricerca_esaurita": false,
+  "motivo": null,
+  "gradino": {
+   "id": "nessun_allentamento",
+   "soglia_salute": null
+  },
+  "concessioni": [],
+  "tempo_ms": 0,
+  "seme": 101,
+  "protein_g_min": null,
+  "tentativi": 1,
+  "tagli": 0,
+  "tempo_s": 13.158085333998315,
+  "id": "P02"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 25.06128004099446,
+  "id": "P03"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 22.13405325000349,
+  "id": "P04"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 24.58104054100113,
+  "id": "P05"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 0,
+  "tagli": 0,
+  "tempo_s": 20.154663916000572,
+  "id": "P06"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 0,
+  "tagli": 0,
+  "tempo_s": 22.37340150000091,
+  "id": "P07"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 3,
+  "tagli": 3,
+  "tempo_s": 23.37857329200051,
+  "id": "P08"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 3,
+  "tagli": 3,
+  "tempo_s": 24.48564500000066,
+  "id": "P09"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 21.956416082997748,
+  "id": "P10"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 24.36214199999813,
+  "id": "P11"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 20.63135712499934,
+  "id": "P12"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 25.01322841700312,
+  "id": "P13"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 20.964663584003574,
+  "id": "P14"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 0,
+  "tagli": 0,
+  "tempo_s": 22.355608792000567,
+  "id": "P15"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 23.19069750000199,
+  "id": "P16"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 22.568349666995346,
+  "id": "P17"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 21.099365666996164,
+  "id": "P18"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 2,
+  "tagli": 2,
+  "tempo_s": 25.099158959004853,
+  "id": "P19"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 0,
+  "tagli": 0,
+  "tempo_s": 21.6196560410026,
+  "id": "P20"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 4,
+  "tagli": 4,
+  "tempo_s": 25.01978479200625,
+  "id": "P21"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 3,
+  "tagli": 3,
+  "tempo_s": 20.646222374998615,
+  "id": "P22"
+ },
+ {
+  "versione_formato": 1,
+  "esito": "piano",
+  "ricerca_esaurita": false,
+  "motivo": null,
+  "gradino": {
+   "id": "nessun_allentamento",
+   "soglia_salute": null
+  },
+  "concessioni": [],
+  "tempo_ms": 0,
+  "seme": 101,
+  "protein_g_min": null,
+  "tentativi": 1,
+  "tagli": 0,
+  "tempo_s": 10.01349266699981,
+  "id": "P23"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 2,
+  "tagli": 2,
+  "tempo_s": 25.143287124999915,
+  "id": "P24"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 0,
+  "tagli": 0,
+  "tempo_s": 9.40769666700362,
+  "id": "P25"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 6,
+  "tagli": 6,
+  "tempo_s": 25.01324508300604,
+  "id": "P26"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 20.230238042000565,
+  "id": "P27"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 25.077714082995954,
+  "id": "P28"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 20.507665707998967,
+  "id": "P29"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 25.03684879100183,
+  "id": "P30"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 19.822044375003316,
+  "id": "P31"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 22.49995512500027,
+  "id": "P32"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 23.57140008299757,
+  "id": "P33"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 0,
+  "tagli": 0,
+  "tempo_s": 23.871278041995538,
+  "id": "P34"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 1,
+  "tagli": 1,
+  "tempo_s": 24.64028870799666,
+  "id": "P35"
+ },
+ {
+  "esito": "ricerca_inconclusa",
+  "tentativi": 4,
+  "tagli": 4,
+  "tempo_s": 24.90155775000312,
+  "id": "P36"
+ }
+]
