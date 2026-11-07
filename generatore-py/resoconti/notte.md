@@ -1833,3 +1833,87 @@ era nel modo di fissare il test (un piatto alla volta), non nella
 variante olio a livelli stessa, che resta corretta quando il livello si
 sceglie insieme per pasto (esattamente come fa il Livello A quando è
 libero di scegliere).
+
+### PUNTO4 — validità dei tagli: **DIFETTO TROVATO, FERMATO QUI**
+
+**Metodo**: base(c) sui7piani veri a300s, `ciclo.nucleo_minimo` tracciato
+(ogni chiamata registra il nucleo esatto trovato) senza toccare il
+motore. Per ogni nucleo: controllato se le sue chiavi (giorno,pasto,
+ricetta_id) sono TUTTE nel piano vero di quel profilo (se sì, il taglio
+`sum(scelta)<=len-1` esclude il piano vero, che le ha tutte scelte=1).
+
+**Risultato: 196 tagli totali (P01:0,P02:63,P03:5,P04:41,P05:50,
+P06:42,P08:0), 3 INVALIDI** (P04,P05,P06 - uno ciascuno). Non0: **per
+la regola del brief, fermato qui, non proseguito a PUNTO5/6 fino a
+decisione di Matteo.**
+
+**Il taglio invalido (identico in tutti e3i casi)**: nucleo di
+dimensione**1**, giorno1, spuntino_2, piatto **"Uva e mandorle"**
+(pronto, uva+mandorle,165g). Causa diagnosticata: `kcal_min_1`,
+`proteine_1`.
+
+**Perché è un difetto e non un caso limite legittimo** (verificato
+direttamente, non supposto):
+- Il giorno1 COMPLETO del piano vero (tutti e8i piatti reali, incluso
+  "Uva e mandorle") passa il Livello B **OPTIMAL**, zero cause - il
+  piano vero non ha nessun problema di calorie/proteine quel giorno.
+- "Uva e mandorle" **da solo** (isolato) non raggiunge mai il minimo di
+  calorie/proteine di un giorno intero - ma questo è vero per
+  QUALUNQUE spuntino preso da solo, non una proprietà di questo piatto
+  specifico. Il nucleo non viene da questa verifica isolata: viene dal
+  filtro per rimozione (`nucleo_minimo`) applicato a un candidato
+  DIVERSO (peggiore) che il Livello A aveva proposto durante la
+  ricerca - un giorno1 sotto-calorico nel suo insieme.
+
+**La causa esatta, nel codice**: `nucleo_minimo` (livello_b.py,
+righe339-371) ha GIÀ un commento che descrive esattamente questo
+difetto come "noto" e dichiara di averlo corretto in BLOCCO R2 ("su
+P05 il filtro ingenuo trovava sempre nuclei di dimensione1 con causa
+kcal_min/proteine... un artefatto della rimozione, non la causa
+vera"). La correzione (`cause_originali & cause_prova`, tiene un
+piatto nel nucleo se togliendolo la causa ORIGINALE resta scoperta)
+protegge dal caso "la causa cambia" (deriva), **ma non da questo caso:
+per una causa di MINIMO (kcal_min, proteine), togliere QUALUNQUE
+piatto non risolve mai il minimo - lo aggrava sempre -, quindi
+`cause_originali & cause_prova` resta non vuoto per OGNI piatto, uno
+alla volta, e il filtro continua a togliere finché non ne resta
+UNO SOLO**, non perché quel piatto specifico sia la causa, ma perché
+il ciclo for si ferma solo quando `prova` diventa vuoto (riga366:
+`if not prova: continue` - l'ultimo piatto non viene mai testato per la
+rimozione, resta per costruzione del ciclo, non per merito). Il
+risultato è un "nucleo minimo" di dimensione1 arbitrario (dipende
+dall'ordine di iterazione di `list(voci)`, non da quale piatto sia
+realmente coinvolto) - e il taglio che ne segue (`scelta==0` per
+sempre, su quella voce) può colpire un piatto che non ha nessuna colpa,
+incluso - come qui - un piatto che fa parte del piano vero.
+
+**Proposta di correzione (non implementata)**: il filtro per rimozione
+è lo strumento giusto per cause di MASSIMO (sale, saturi, olio, pane -
+togliere un piatto le allevia sempre) ma strutturalmente SBAGLIATO per
+cause di MINIMO (calorie, proteine - togliere un piatto le aggrava
+sempre): per queste, "il sottoinsieme minimo che resta impossibile"
+degenera quasi sempre a1piatto qualunque, mai un'informazione vera.
+Due direzioni possibili, da decidere insieme a Matteo:
+1. **Non applicare il filtro per rimozione alle cause di minimo**:
+   quando `cause_originali` contiene solo cause di minimo (kcal_min,
+   proteine), tagliare l'INTERA combinazione originale (il candidato
+   proposto da Livello A quel turno), senza cercare un sotto-nucleo -
+   un taglio più largo ma sempre corretto (non esclude mai nulla che
+   non fosse già coinvolto), mai un piatto preso a caso.
+2. **Correggere il ciclo stesso**: quando `prova` è vuoto, la causa di
+   minimo è SEMPRE confermata dalla definizione stessa (nessun piatto
+   non può mai bastare) - va trattato come "causa non rimovibile",
+   fermando il filtro PRIMA di arrivare a quell'ultimo piatto, non
+   lasciandolo come residuo per costruzione del ciclo.
+
+**Portata**: osservato su3dei7piani veri (P04,P05,P06), sempre lo
+stesso piatto/slot in questa misura - ma il meccanismo è generale (si
+applica a QUALUNQUE causa di minimo isolata su un candidato
+sotto-dimensionato), non specifico a questo piatto o a questi profili.
+Non misurato quante volte sia accaduto nei blocchi precedenti (R2-R7):
+nessuno di quei blocchi aveva ancora controllato un taglio contro un
+piano vero.
+
+**FERMATO QUI per la regola del brief ("se non è0, fermati e scrivimi
+il primo taglio invalido"). PUNTO5/6 e CONSEGNA non ancora fatti -
+in attesa di decisione.**
