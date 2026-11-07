@@ -307,3 +307,90 @@ def genera_pasti(catalogo, profilo, kcal, tipo_casella, budget, olio_a_livelli=F
         vuoto = tipo_casella == 'spuntino'
         return _enumera_semplice(catalogo, profilo, ammessi, tipo_casella, budget, olio_a_livelli, limite, vuoto)
     return _enumera_principale(catalogo, profilo, ammessi, tipo_casella, budget, trasportabile_richiesto, olio_a_livelli, limite)
+
+
+# BLOCCO R7, riduzione4 ("ancora precomposta", decisa con Matteo dopo il
+# controllo sui giorni senza cucina - vedi notte.md): pranzo/cena
+# esplodono per via del PRODOTTO ancora×primi_non×verdura×base×pane, non
+# per l'ancora da sola (36 ancore "unico" + 165 ancore "secondo_contorno/
+# completo" su P01, ben dentro il limite). Si precompone SOLO l'ancora
+# (primo proteico o secondo, con le regole che riguardano SOLO l'ancora:
+# tempo, attrezzi, olio del proprio livello, esclusioni); i contorni
+# restano booleani separati nel Livello A (PARTE3), con la compatibilita'
+# ancora<->contorno espressa come TABELLA PER CATEGORIA (non per coppia
+# di piatti): vedi `CATEGORIA_ANCORA` sotto.
+
+@dataclass(frozen=True)
+class Ancora:
+    """Un'ancora valida: il primo proteico o il secondo che da solo
+    determina il modello del pasto (vedi CATEGORIA_ANCORA). Stesso
+    intervallo nutrizionale "su tutto il fattore ammesso" del Pasto."""
+    tipo: str  # 'pranzo'|'cena'
+    slot: str  # 'primo'|'secondo'
+    amido: bool  # True = ammette SOLO verdura come contorno (modello "unico"); False = ammette anche un amido accompagnatore
+    piatto: object  # Ricetta
+    olio_livello: tuple
+    nut_hi: dict
+    nut_lo: dict
+    pane_lo: F
+    tempo_min: int
+    dish_id: str
+    ingredienti: frozenset
+    verdura: bool
+
+
+# Tabella di compatibilita' per CATEGORIA (brief punto5): quali categorie
+# di contorno un'ancora ammette, secondo il proprio tratto `amido`. Non
+# una regola per coppia di piatti - la stessa riga vale per OGNI ancora
+# con lo stesso valore di `amido`.
+#   - amido=True (l'ancora e' già proteina_principale+base_amidacea,
+#     "piatto unico" per costruzione - metadati.py/modello()): un solo
+#     amido per pasto e' già usato dall'ancora stessa, quindi NESSUN
+#     accompagnamento amidaceo (ne' primo non-proteico, ne' contorno
+#     base, ne' contorno pane) - solo verdura.
+#   - amido=False (l'ancora e' un secondo non amidaceo): verdura SEMPRE
+#     ammessa; in piu' AL MASSIMO UNO fra {primo non proteico (->
+#     "completo"), contorno base, contorno pane} - stesso "un solo
+#     amido" (AMIDO_PORTATE_MAX), stessa esclusione cena su amidacei non
+#     pane/patate (_vietato_a_cena, applicata a monte sui candidati).
+CATEGORIA_ANCORA = {
+    True: {'verdura': True, 'primo_non_proteico': False, 'contorno_base': False, 'contorno_pane': False},
+    False: {'verdura': True, 'primo_non_proteico': True, 'contorno_base': True, 'contorno_pane': True},
+}
+
+
+def genera_ancore(catalogo, profilo, kcal, tipo, budget, olio_a_livelli=False, trasportabile_richiesto=False):
+    """Le ancore valide per (tipo, budget) - primi proteici e secondi
+    ammessi, ciascuno con la propria categoria (vedi CATEGORIA_ANCORA).
+    Un primo proteico SENZA base_amidacea non e' mai un'ancora valida:
+    non potrebbe soddisfare nessun modello (unico richiede l'amido
+    sull'ancora stessa; completo/secondo_contorno richiedono un
+    secondo, non un primo, come ancora) - scartato, non e' "zero
+    pasti/impossibile", e' semplicemente un piatto inutilizzabile come
+    ancora con le regole attuali (verificato: 2/27 primi_prot su P01)."""
+    ammessi = catalogo.ammesse(profilo)
+    candidati = _ammessi_per_casella(catalogo, profilo, ammessi, tipo, budget, trasportabile_richiesto)
+    primi_prot = [r for r in candidati if r.riga['meal_slot'] == 'primo' and 'proteina_principale' in (r.riga.get('ruoli_coperti') or [])]
+    secondi = [r for r in candidati if r.riga['meal_slot'] == 'secondo' and not _vietato_a_cena(catalogo, r, tipo)]
+    ancore = []
+    for r in primi_prot:
+        if not _e_amido(catalogo, r):
+            continue  # inutilizzabile come ancora, vedi docstring.
+        ancore.append(_ancora_da_ricetta(catalogo, tipo, 'primo', r, olio_a_livelli))
+    for r in secondi:
+        ancore.append(_ancora_da_ricetta(catalogo, tipo, 'secondo', r, olio_a_livelli))
+    return ancore
+
+
+def _ancora_da_ricetta(catalogo, tipo, slot, r, olio_a_livelli):
+    nut_hi, nut_lo, pane_lo = _nut_bounds_pasto(catalogo, r)
+    olio_livello = ()
+    if olio_a_livelli and r.oli:
+        livelli = _livelli_olio(catalogo, r)
+        if livelli is not None:
+            olio_livello = ((r.riga['id'], livelli[0], livelli[1]),)
+    return Ancora(
+        tipo=tipo, slot=slot, amido=_e_amido(catalogo, r), piatto=r, olio_livello=olio_livello,
+        nut_hi=nut_hi, nut_lo=nut_lo, pane_lo=pane_lo, tempo_min=0 if r.pronto else r.riga['prep_min'],
+        dish_id=r.riga['id'], ingredienti=frozenset(_ingredienti_contati(catalogo, [r])), verdura=_e_verdura(r),
+    )

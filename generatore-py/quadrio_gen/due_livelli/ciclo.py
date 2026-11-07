@@ -130,7 +130,7 @@ def _hint_fra_modelli(a_destinazione, a_origine, solver_origine):
 
 
 def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False,
-           num_workers=None, tolleranza_ottimo=None, instrumenta=False, usa_suggerimento=False):
+           num_workers=None, tolleranza_ottimo=None, instrumenta=False, usa_suggerimento=False, ancora_precomposta=False):
     """BLOCCO R4 PARTE1: una sola scadenza VERA (assoluta, time.monotonic()),
     non un budget proprio per ogni pezzo. Ogni solve del Livello A, ogni
     solve del Livello B e la ricerca del nucleo minimo ricevono il tempo
@@ -150,7 +150,7 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
     """
     inizio = time.monotonic()
     scadenza = inizio + deadline_s
-    a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato)
+    a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato, ancora_precomposta=ancora_precomposta)
     tentativi = 0
     tagli = 0
     log = []

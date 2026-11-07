@@ -116,7 +116,7 @@ PASSO_INFORMATO = F(1, 4)  # BLOCCO R3 PARTE4: passo del fattore a grana grossa 
 
 
 class LivelloA:
-    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False, giorni=None, restrizioni=None, elastica=False):
+    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False, giorni=None, restrizioni=None, elastica=False, ancora_precomposta=False):
         """BLOCCO R5: giorni=None costruisce la settimana intera (comportamento
         di sempre, invariato). Una lista esplicita di un solo giorno (es. [3])
         costruisce SOLO il Livello A-giorno per quel giorno: nessun vincolo
@@ -143,12 +143,31 @@ class LivelloA:
         RIGIDI (mai un vincolo diventa un + scarto): scelte dell'utente,
         struttura dei pasti, tetti di porzione, olio, pane, varietà e
         ripetizioni, tempo - invariati rispetto a elastica=False.
+
+        BLOCCO R7 (riduzione4, "ancora precomposta", vedi notte.md e
+        due_livelli/pasti.py): ancora_precomposta=True sostituisce, SOLO
+        per pranzo/cena, la vecchia struttura primi_prot/primi_non/
+        secondi/u/c/ss (_pasto()) con un'ANCORA (un primo proteico con
+        base_amidacea, o un secondo qualunque) scelta esattamente una
+        volta; i contorni (primo non proteico incluso) restano variabili
+        per-piatto come sempre. Tutto il resto (verdura>=1, un solo
+        amido, varietà/ripetizioni, avanzi, quote, olio, tempo, le
+        condizioni necessarie) non cambia: sono già generiche su
+        self.pasti[g,p] (ogni VoceA, ancora compresa, ci passa dentro
+        esattamente come oggi) - nessuna formula duplicata.
+
+        Aggiunge anche il filtro attrezzi (brief R7 punto1, mai presente
+        nel motore due_livelli - solo nel livello AB più vecchio, ab.py):
+        nessuna ricetta del catalogo ha 'attrezzi' popolato (verificato),
+        quindi "nessun requisito dichiarato" vale "sempre ammesso" (vedi
+        pasti.py per la stessa scelta, stessa motivazione).
         """
         if elastica and giorni is not None:
             raise ValueError('elastica=True richiede settimana_intera (giorni=None): scheletro+giornate resta parcheggiato, BLOCCO R6.')
         from ..catalogo import CAMPI
         self.CAMPI = CAMPI
         self.elastica = elastica
+        self.ancora_precomposta = ancora_precomposta
         self.scarti = {}
         self.catalogo = catalogo
         self.profilo = profilo
@@ -167,6 +186,10 @@ class LivelloA:
         self.objective = []
         self.cucina = set(profilo['giorni_cucina'])
         self.ammessi = catalogo.ammesse(profilo)
+        if ancora_precomposta:
+            attrezzi_posseduti = set(profilo.get('attrezzi', []))
+            self.ammessi = [r for r in self.ammessi
+                             if not isinstance(r.riga.get('attrezzi'), list) or set(r.riga['attrezzi']) <= attrezzi_posseduti]
         self.vietati = catalogo.vietati(profilo)
         self.gruppi_quote = {r.riga['id']: gruppo_proteico_quota(r, catalogo) for r in self.ammessi}
         self.quote_limiti, self.quote_consigliate, _, self.gruppi_non_graditi = assetto({**profilo, 'kcal': kcal})
@@ -339,11 +362,31 @@ class LivelloA:
             primi_non = [v for v in primi if 'proteina_principale' not in (v.ricetta.riga.get('ruoli_coperti') or [])]
             m.add(sum(v.scelta for v in primi_non) <= 1)
             m.add(sum(v.scelta for v in primi_non) == c)
-            m.add(sum(v.scelta for v in primi_prot) <= u)
-            m.add(sum(v.scelta for v in secondi) + sum(v.scelta for v in primi_prot) == 1)
-            prote_amido = [v for v in primi_prot + secondi if 'base_amidacea' in (v.ricetta.riga.get('ruoli_coperti') or [])]
-            m.add(sum(v.scelta for v in prote_amido) >= u)
-            m.add(sum(v.scelta for v in prote_amido) <= u + c)
+            if self.ancora_precomposta:
+                # BLOCCO R7: un'ancora (primo proteico CON base_amidacea,
+                # o un secondo qualunque) scelta esattamente una volta -
+                # sostituisce primi_prot<=u/secondi+primi_prot==1/
+                # prote_amido. Verdura>=1, amido<=1 (sotto e in
+                # _vincoli_settimana) restano generici su self.pasti[g,p]
+                # e valgono identici sull'ancora, nessuna duplicazione.
+                primi_prot_amido = [v for v in primi_prot if 'base_amidacea' in (v.ricetta.riga.get('ruoli_coperti') or [])]
+                secondi_amido = [v for v in secondi if 'base_amidacea' in (v.ricetta.riga.get('ruoli_coperti') or [])]
+                for v in primi_prot:
+                    if v not in primi_prot_amido:
+                        m.add(v.scelta == 0)  # inutilizzabile come ancora (vedi pasti.py, genera_ancore).
+                ancora = primi_prot_amido + secondi
+                m.add(sum(v.scelta for v in ancora) == 1)
+                # "u" (piatto unico) vale anche con un SECONDO amidaceo
+                # come ancora (metadati.py/modello(): un principale solo,
+                # proteina_principale+base_amidacea insieme, qualunque
+                # slot) - non solo un primo.
+                m.add(sum(v.scelta for v in primi_prot_amido) + sum(v.scelta for v in secondi_amido) == u)
+            else:
+                m.add(sum(v.scelta for v in primi_prot) <= u)
+                m.add(sum(v.scelta for v in secondi) + sum(v.scelta for v in primi_prot) == 1)
+                prote_amido = [v for v in primi_prot + secondi if 'base_amidacea' in (v.ricetta.riga.get('ruoli_coperti') or [])]
+                m.add(sum(v.scelta for v in prote_amido) >= u)
+                m.add(sum(v.scelta for v in prote_amido) <= u + c)
             for categoria in ('verdura', 'base', 'pane'):
                 sc = [v.scelta for v in vv if v.ricetta.riga['meal_slot'] == 'contorno' and v.ricetta.gruppo_contorno == categoria]
                 m.add(sum(sc) <= 1)

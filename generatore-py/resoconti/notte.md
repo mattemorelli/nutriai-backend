@@ -1615,3 +1615,51 @@ l'ancora); i contorni restano booleani separati nel Livello A, con la
 compatibilità ancora↔contorno espressa come TABELLA PER CATEGORIA
 (tipo di ancora×tipo di contorno ammesso), non una regola per coppia di
 piatti specifica.
+
+**`pasti.py`, `genera_ancore()` + `CATEGORIA_ANCORA`**: le ancore valide
+sono i primi proteici CON base_amidacea (gli altri2/27su P01 non sono
+mai utilizzabili come ancora con le regole attuali, scartati - non
+sono "zero pasti/impossibile", sono piatti strutturalmente inutilizzabili
+in questo ruolo) più TUTTI i secondi (190ancore su P01, ben dentro il
+limite - l'esplosione di PARTE1 era nel PRODOTTO ancora×contorni, non
+nell'ancora da sola). Tabella per categoria (non per coppia di piatti,
+come richiesto): un'ancora già amidacea (proteina_principale+
+base_amidacea insieme, "piatto unico" per costruzione - metadati.py)
+ammette SOLO verdura come contorno; un'ancora non amidacea ammette
+verdura SEMPRE più AL MASSIMO UNO fra {primo non proteico, contorno
+base, contorno pane}.
+
+**Livello A (`ancora_precomposta=True`)**: sostituisce, solo per
+pranzo/cena, il blocco primi_prot/primi_non/secondi/u/c/ss di `_pasto()`
+con `sum(ancora)==1` + `u:=sum(ancora amidacee)`. Tutto il resto
+(verdura>=1, un solo amido per pasto, varietà/ripetizioni, avanzi,
+quote, olio, tempo, condizioni necessarie) **non cambia**: sono già
+generici su `self.pasti[g,p]` (ogni VoceA, ancora compresa, vi passa
+dentro come sempre) - nessuna formula duplicata, solo il blocco di
+bookkeeping strutturale è stato sostituito. Aggiunto anche il filtro
+attrezzi (stessa interpretazione di PARTE1: nessun requisito dichiarato
+= sempre ammesso).
+
+**Bug trovato dal primo smoke test, corretto prima di misurare**: P01
+(banale in base(c)) falliva SEMPRE con `ancora_precomposta=True`
+("Ricontrollo esatto: proteine/sale/saturi", ogni tentativo, nucleo
+quasi tutta la settimana) - causa: `u` (piatto unico, letto dal
+Livello B per i tetti di porzione pasta_riso) contava solo i primi
+proteici amidacei, NON i secondi amidacei (7/176su P01) che per
+`metadati.modello()` sono ANCH'ESSI "piatto unico" validi (un principale
+solo, proteina_principale+base_amidacea insieme, qualunque slot - non
+solo un primo). Corretto: `u := sum(primi_prot amidacei) +
+sum(secondi amidacei)`. Dopo la correzione: P01 **piano** (4tentativi,
+3tagli,21,9s - non0tagli come in base(c), ma dentro la variabilità
+normale già osservata per altri profili in base(c) stessa, es. P18/P19).
+
+**Test permanente nuovo (brief punto7, `test_due_livelli_pasti.py`)**:
+per ognuno dei7piani veri, ogni pasto di colazione/spuntino compare
+nell'elenco di `genera_pasti()`; per pranzo/cena, l'ancora (primo con
+entrambi i ruoli, o secondo) compare in `genera_ancore()` e ogni
+accompagnamento è ammesso da `CATEGORIA_ANCORA` - **0mancanti su
+8profili verificati**. Test permanente esistente (condizioni_necessarie,
+scheletro, scheletro_ciclo, elastica): **7/7 passano**, nessuna
+regressione sul comportamento di sempre (`ancora_precomposta=False` di
+default, invariato - verificato: stesso numero di variabili/vincoli a
+meno di28, il minimo che il bookkeeping sostituito comporta).
