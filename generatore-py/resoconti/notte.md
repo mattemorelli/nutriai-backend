@@ -1698,3 +1698,68 @@ rumore già documentato).
 
 **Sotto30/36: per decisione presa in anticipo, NON si propone un'altra
 variante del motore.** Diagnosi dei profili che restano bloccati, sotto.
+
+**I6profili di BLOCCO R6 PARTE1 (P02,P05,P09,P20,P24,P28 - rimasti
+senza piano a300s in base(c)), con ancora precomposta, a25s e a300s:**
+
+| id | 25s | 300s |
+|---|---|---|
+| P02 | **piano** t=2,12,2s | **piano** t=2,12,3s (identico - non serviva più tempo) |
+| P05 | inconclusa t=3 | inconclusa t=57,57tagli,299,6s |
+| P09 | inconclusa t=5 | inconclusa t=68,68tagli,300,0s |
+| P20 | inconclusa t=3 | inconclusa t=56,56tagli,299,5s |
+| P24 | inconclusa t=4 | inconclusa t=56,56tagli,299,5s |
+| P28 | inconclusa t=3 | inconclusa t=41,41tagli,300,0s |
+
+**Più tempo non aiuta nemmeno con l'ancora precomposta**: P02 (già
+sbloccato da questa variante a25s) resta uguale a300s - non era un
+problema di tempo. Gli altri5 restano inconclusi anche a12× il tempo
+normale, con decine di tagli (41-68) - la stessa firma già vista in
+BLOCCO R6 PARTE1 per base(c) sugli stessi identici profili.
+
+**Nessun `impossibile_dimostrato` in tutta PARTE4** (36+36+12corse,
+zero): CP-SAT non prova mai l'impossibilità per questi casi, né con
+base(c) né con l'ancora - solo "non concluso". L'unico
+`impossibile_dimostrato` di questo blocco resta quello di PARTE1 (pranzo/
+cena "senza cucina", causa già scritta: zero primi/secondi pronto nel
+catalogo).
+
+**Diagnosi dei29profili bloccati in ENTRAMBE le varianti**: nessuna
+dimensione singola li distingue dagli altri7che convergono. Coprono
+TUTTO l'intervallo di kcal (1800-3500), tutte le diete (onnivoro,
+vegetariano, pescetariano), profili CON e SENZA allergie/intolleranze/
+non graditi, cena_min sia generoso (40-60min) che stretto (15-25min).
+Solo1dei29(P29) ha giorni senza cucina - non è la causa prevalente,
+confermando il controllo decisivo già fatto prima di PARTE3. Nessun
+pattern chiaro emerge nemmeno incrociando queste dimensioni a coppie.
+Consistente con BLOCCO R6: il limite non è una regola isolata né il
+catalogo su una dimensione specifica, è il motore/la ricerca su un
+problema combinatoriamente duro - l'ancora precomposta semplifica la
+STRUTTURA delle regole ma non riduce la DIMENSIONE del modello (stesse
+variabili, vedi sopra), quindi non cambia la difficoltà di fondo.
+
+### CONSEGNA
+
+**Risultato netto: 6/36 concludono con l'ancora precomposta, contro
+5/36 di base(c) misurata fresca sulla stessa macchina nello stesso
+momento.** Una differenza di+1, dentro il rumore già documentato in
+BLOCCO R5/R6 (base(c), stessa configurazione, è oscillata fra5e7/36
+secondo il carico macchina in corse diverse) - **questo risultato non
+dimostra che l'ancora precomposta aiuti**. Sotto la soglia di30/36
+decisa in anticipo: niente banco a3semi, nessuna nuova variante
+proposta, come da brief.
+
+**Per ogni impossibile dimostrato, il piatto che manca**: in questo
+blocco l'unico caso è di PARTE1 (non di PARTE4) - pranzo/cena "senza
+cucina" (senza avanzo), per TUTTI i36profili: manca un primo o un
+secondo "pronto" (senza cottura) nel catalogo italiano - zero esistono
+oggi. Nessun `impossibile_dimostrato` è comparso nella misura di PARTE4
+(36+36+12corse): il motore non prova mai l'impossibilità per i profili
+che restano bloccati, solo "non concluso" anche a300s.
+
+**Non adottata nessuna variante come definitiva** (ancora precomposta,
+né le precedenti scheletro+giornate e obiettivi elastici di BLOCCO
+R5/R6): tutte restano parametri sperimentali accanto al motore di
+sempre. Si decide in chat.
+
+FINE BLOCCO R7.
