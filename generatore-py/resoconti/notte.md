@@ -1347,3 +1347,120 @@ rifatto girare: **0 violazioni su7 piani veri**. Risuite esistenti
 (condizioni_necessarie, scheletro, scheletro_ciclo): **6/6 passano**,
 nessuna regressione sul comportamento di sempre (elastica=False di
 default, invariato).
+
+**Smoke test su P01 (primo disegno, un'unica somma pesata)**: NON
+converge, né a25s (4tentativi,3tagli) né a60s (10tentativi,9tagli) -
+P01 è TRIVIALE in base(c) (0,7-9s,0tagli). Causa isolata: scartare le
+preferenze (per risolvere il MODEL_INVALID sopra) ha un costo reale, non
+solo un rischio teorico - senza non_graditi/salute a guidarla, la
+ricerca elastica trova scarto=0 su combinazioni "di margine" che il
+Livello B rifiuta più spesso (nucleo su giorno6, dimensione1, kcal_min/
+proteine, ripetuto). Riportato in chat; Matteo ha chiesto una
+ricostruzione a DUE fasi separate, non un'unica somma, invece di
+scegliere fra le opzioni proposte.
+
+**Secondo disegno (due fasi per tentativo, non più una somma)**: fase1
+(`a1`, elastica=True) minimizza SOLO la somma degli scarti, pesi
+d'ordine1 (ELASTICA_SCALA=1, non più1e9: senza le preferenze nello
+stesso obiettivo non c'è più nulla da dominare), suggerimento dal
+proprio tentativo precedente. Se fase1 trova scarto totale=0: fase2
+(`a2`, elastica=False, le preferenze di sempre, intatte) riparte dalla
+stessa zona (`_hint_fra_modelli`, suggerimento tradotto per chiave
+giorno/pasto/ricetta fra le due istanze - oggetti diversi anche per la
+stessa selezione) e cerca una scelta concreta - **garantita FEASIBLE
+per costruzione**: la stessa condizione necessaria che a fase1 richiede
+scarto=0 vale identica sui vincoli rigidi di fase2 (è la stessa
+aritmetica, è esattamente ciò che il test permanente del punto8 prova).
+Se il Livello B rifiuta la scelta di fase2, lo stesso nucleo si taglia
+su ENTRAMBI i modelli (`_taglia_su_chiavi`, `_nucleo_da_tagliare`
+estratto da `_taglio_a_nucleo_minimo` per restituire il nucleo invece
+di applicarlo subito a un solo modello).
+
+**Bug trovato nella verifica, corretto subito**: il primo smoke test col
+nuovo disegno si fermava con un errore Python (RuntimeError) sul SECONDO
+tentativo di P01 - il controllo "fase2 deve sempre riuscire" trattava
+UNKNOWN (tempo scaduto su QUESTO tentativo - fase1 di un giro successivo
+può consumare gran parte del budget residuo) come se fosse
+un'incoerenza vera fra i due modelli. Non lo è: solo INFEASIBLE
+proverebbe un'incoerenza (CP-SAT non lo dichiara mai per sola scadenza -
+regola già nota, vedi BLOCCO R4). Corretto distinguendo i due casi:
+INFEASIBLE resta un errore da fermare e scrivere, UNKNOWN è "non
+concluso" come ogni altra scadenza.
+
+**Smoke test, disegno corretto**: P01 **ancora `ricerca_inconclusa`**
+a25s (1tentativo,1taglio, tutto il tempo usato) - matematicamente
+solido ora (nessun crash, fase2 garantita fattibile quando richiamata),
+ma ogni ciclo fase1+fase2 costa ~12-13s (fase1 ~7-8s per ottimizzare
+fino a scarto=0, fase2 ~4-5s) contro il sub-secondo tipico di base(c)
+per tentativo - **in25s ci stanno solo~2cicli completi**, troppo pochi
+per un profilo che base(c) risolve all'istante. P05 e P09 (due dei
+profili che NON convergono mai in base(c), nemmeno a300s - PARTE1):
+`ricerca_inconclusa` anche con la variante elastica (2e3tentativi),
+stesso esito di base(c) - né meglio né peggio su questi.
+
+**Deciso con Matteo: FERMARSI qui** (regola del brief, punto5: "se su
+P01 la variante non converge almeno quanto la base(c), fermati"). La
+variante elastica, nel disegno a due fasi, è: **uguale a base(c) sui
+casi già duri** (P05, P09 - nessun vantaggio, nessun danno) e **peggiore
+di base(c) sul caso banale** (P01 - un costo fisso per ciclo, ~12-13s,
+che base(c) non ha mai bisogno di pagare). Non misurata sui36profili
+per questo motivo - non avrebbe aggiunto informazione: il costo-per-
+ciclo è già la spiegazione, non serve vederla ripetuta36volte. Codice
+mantenuto come parametro (`ciclo.genera_elastico`, non adottato,
+non sostituisce `genera()`), test permanente e suite esistenti intatti.
+
+### CONSEGNA
+
+**Il limite non è lo stesso per tutti i profili - è il motore per
+alcuni, regole+catalogo insieme per altri. Non un singolo "è questo".**
+
+**Gruppo1 - P02, P14, P29: il motore (velocità/ricerca), non una
+regola specifica.** PARTE1: P14 e P29 concludono a300s (131s e171s),
+molto sotto il tetto - più tempo basta, davvero. PARTE2: P02 si sblocca
+con**6gruppi diversi** tolti uno alla volta (saturi, tetti_porzione,
+olio, quote_proteiche, varieta_ripetizioni, modelli_pasto) - non è
+bloccato da UNA regola, è al margine su più fronti insieme: allentare
+QUALUNQUE delle tante basta a farlo passare. Stesso per P14 (4gruppi) e
+P29 (1gruppo, modelli_pasto). Questo è il profilo di un caso "quasi
+ammissibile" dove la ricerca non trova in tempo la combinazione giusta,
+non di una regola realmente incompatibile col catalogo.
+
+**Gruppo2 - P05, P09, P20, P28: non una regola isolata, non le5regole
+nutrizionali insieme, probabilmente le regole RIGIDE non toccate qui +
+il catalogo, o il motore su un problema più duro.** PARTE1: nessuno dei
+4 conclude nemmeno a300s (12× il tempo normale) - aspettare non basta.
+PARTE2: NESSUN gruppo tolto da solo li sblocca (12varianti provate a
+testa). PARTE3: anche rilassando **tutte e5** le regole
+nutrizionali/quote CONTEMPORANEAMENTE (non una alla volta, tutte
+insieme, nell'obiettivo elastico), lo scarto arriva a0 (quindi quelle
+5regole INSIEME non sono la causa - un selezione che le soddisfa tutte
+esiste ed è stata trovata) ma il piano non si conclude comunque in25s:
+il collo di bottiglia per questi4 non è nell'aritmetica dei nutrienti/
+quote, è altrove - nelle regole rimaste rigide anche in PARTE3 (struttura
+dei pasti, tetti di porzione, olio, pane, varietà/ripetizioni, tempo,
+le scelte dell'utente) insieme al catalogo, o nella velocità del motore
+su un problema combinatoriamente più difficile indipendentemente dalle
+soglie numeriche. Non distinguibile con le misure fatte in questo
+blocco: servirebbe lo stesso esperimento di PARTE2 anche sui6gruppi
+rigidi rimasti (non fatto - fuori dal perimetro di PARTE3, che il brief
+riserva solo a nutrienti/quote).
+
+**Dove NON proporre di allentare, ma dire cosa manca (CONSEGNA,
+istruzione esplicita)**: `modelli_pasto` resta il singolo gruppo più
+efficace (3/8). Il meccanismo: COMPLETI_MAX limita a2i pasti "completo"
+a settimana; se rilassarlo aiuta, l'ipotesi (dal meccanismo del
+vincolo, non da un conteggio diretto - vedi PARTE2) è che manchino
+piatti "unico" (un unico secondo/primo con tutto incluso, niente
+"completo") sufficientemente sostanziosi da centrare kcal/proteine di
+questi profili senza bisogno di un terzo pasto completo nella settimana.
+Stessa cautela per `saturi` e `varieta_ripetizioni`: ipotesi che manchi
+VARIETÀ sufficiente nel catalogo per restare sotto quei tetti
+settimanali senza ripetere piatti - non misurata con un conteggio
+diretto dei piatti per modello/categoria in questo blocco.
+
+**Non adottata nessuna variante come definitiva** (scheletro+giornate,
+"obiettivi elastici"): entrambe restano parametri sperimentali accanto
+al motore di sempre (`ciclo.genera`/`ciclo.genera_elastico`/
+`due_livelli.scheletro.genera`). Si decide in chat.
+
+FINE BLOCCO R6.
