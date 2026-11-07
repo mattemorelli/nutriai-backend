@@ -116,7 +116,7 @@ PASSO_INFORMATO = F(1, 4)  # BLOCCO R3 PARTE4: passo del fattore a grana grossa 
 
 
 class LivelloA:
-    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False, giorni=None, restrizioni=None):
+    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False, giorni=None, restrizioni=None, elastica=False):
         """BLOCCO R5: giorni=None costruisce la settimana intera (comportamento
         di sempre, invariato). Una lista esplicita di un solo giorno (es. [3])
         costruisce SOLO il Livello A-giorno per quel giorno: nessun vincolo
@@ -131,9 +131,25 @@ class LivelloA:
           quante volte già usato nei giorni precedenti.
           avanzo_disponibile: set(food_id) preparato nel giorno g-1 o g-2.
           completi_usati: int, quote_usate: {gruppo: int}.
+
+        BLOCCO R6 PARTE3: elastica=True (solo settimana_intera - lo
+        scheletro+giornate resta parcheggiato, non supportato qui) rende
+        ELASTICI solo gli obiettivi nutrizionali (calorie giorno/settimana,
+        proteine giorno, sale giorno/settimana, saturi settimana) e le
+        quote proteiche settimanali (min e max): ognuno riceve una
+        variabile di scarto >=0 (self.scarti[nome]) al posto del vincolo
+        rigido, e l'obiettivo minimizza la somma pesata (R.PESO_ELASTICO,
+        normalizzato sulla propria soglia - vedi regole.py). Rimangono
+        RIGIDI (mai un vincolo diventa un + scarto): scelte dell'utente,
+        struttura dei pasti, tetti di porzione, olio, pane, varietà e
+        ripetizioni, tempo - invariati rispetto a elastica=False.
         """
+        if elastica and giorni is not None:
+            raise ValueError('elastica=True richiede settimana_intera (giorni=None): scheletro+giornate resta parcheggiato, BLOCCO R6.')
         from ..catalogo import CAMPI
         self.CAMPI = CAMPI
+        self.elastica = elastica
+        self.scarti = {}
         self.catalogo = catalogo
         self.profilo = profilo
         self.kcal = F(str(kcal))
@@ -430,9 +446,11 @@ class LivelloA:
                 prima = [contati[z.scelta.index] for z in precedenti[v.ricetta.riga['id']] if z.giorno < v.giorno]
                 m.add(contati[v.scelta.index] <= sum(prima))
             for gr_nome, (lo, hi) in self.quote_limiti.items():
-                m.add(sum(self.frequenze[gr_nome]) >= lo)
+                s_lo = self._scarto(f'quota_min_{gr_nome}', 'quote_proteiche', max(1, lo))
+                m.add(sum(self.frequenze[gr_nome]) + s_lo >= lo)
                 if hi is not None:
-                    m.add(sum(self.frequenze[gr_nome]) <= hi)
+                    s_hi = self._scarto(f'quota_max_{gr_nome}', 'quote_proteiche', max(1, hi))
+                    m.add(sum(self.frequenze[gr_nome]) <= hi + s_hi)
         else:
             # BLOCCO R5: limiti RESIDUI rispetto a quanto già usato nei
             # giorni precedenti (già risolti, in ordine) - vedi notte.md,
@@ -502,6 +520,28 @@ class LivelloA:
             return [(v.scelta, d['hi_costante'] + d['hi_errore']), (v.step, d['hi_passo'])]
         return [(v.scelta, d['lo_costante'] - d['lo_errore']), (v.step, d['lo_passo'])]
 
+    def _scarto(self, nome, gruppo_peso, soglia):
+        """BLOCCO R6 PARTE3: variabile di scarto >=0 per il vincolo `nome`
+        (vedi __init__). Senza elastica: IntVar fissata a0, il vincolo resta
+        rigido (nessun cambiamento di comportamento rispetto a prima di
+        questo blocco). Con elastica: registrata in self.scarti (per
+        leggere dopo il solve quale regola ha lo scarto più grande) e
+        aggiunta all'obiettivo con R.PESO_ELASTICO[gruppo_peso], diviso per
+        `soglia` (lo stesso vincolo in unità diverse - grammi di sale,
+        kcal, conteggio di quota - pesa in proporzione a quanto vale
+        rispetto al proprio limite, non al valore assoluto)."""
+        if not self.elastica:
+            return self.m.new_int_var(0, 0, 'zero_' + nome)
+        v = self.m.new_int_var(0, 10 ** 7, 'scarto_' + nome)
+        self.scarti[nome] = v
+        # Coefficiente FLOAT, come il resto di self.objective (PESI_PREFERENZE
+        # e PESO_CASUALE sono già float): l'obiettivo è già "a virgola
+        # mobile" per via del termine casuale, lo stesso regime numerico
+        # vale qui, solo con un intervallo più ampio.
+        peso = R.PESO_ELASTICO[gruppo_peso] * R.ELASTICA_SCALA / float(soglia)
+        self.objective.append(peso * v)
+        return v
+
     def _condizioni_necessarie(self):
         """Vincoli lineari sui nutrienti, mai più stretti del vero (brief
         blocco-R.md). "Informato" (BLOCCO R3 PARTE4): il fattore di ogni
@@ -523,22 +563,32 @@ class LivelloA:
             sat_lo = [t for v in vs for t in self._termini(v, 'saturi_g', 'lo')]
             pane_lo = [(v.scelta, floor(v.pane_lo)) for v in vs]
             olio_min_giorno = [t for v in vs for t in self._olio_termine(v)]
-            m.add(lin(kcal_hi) >= ceil(self.kcal * (1 - R.TOLLERANZA_GIORNO)))
-            m.add(lin(kcal_lo) <= floor(self.kcal * (1 + R.TOLLERANZA_GIORNO)))
-            m.add(lin(prot_hi) >= ceil(self.protein_target))
-            m.add(lin(sale_lo) <= floor(R.SALE_GIORNO))
+            s_kcal_min_g = self._scarto(f'calorie_min_giorno_{g}', 'calorie', self.kcal)
+            s_kcal_max_g = self._scarto(f'calorie_max_giorno_{g}', 'calorie', self.kcal)
+            s_prot_g = self._scarto(f'proteine_giorno_{g}', 'proteine_minime', max(F(1), self.protein_target))
+            s_sale_g = self._scarto(f'sale_giorno_{g}', 'sale', R.SALE_GIORNO)
+            m.add(lin(kcal_hi) + s_kcal_min_g >= ceil(self.kcal * (1 - R.TOLLERANZA_GIORNO)))
+            m.add(lin(kcal_lo) <= floor(self.kcal * (1 + R.TOLLERANZA_GIORNO)) + s_kcal_max_g)
+            m.add(lin(prot_hi) + s_prot_g >= ceil(self.protein_target))
+            m.add(lin(sale_lo) <= floor(R.SALE_GIORNO) + s_sale_g)
             # Nessun tetto giornaliero sui saturi: la regola decisa (BLOCCO
             # R3, 6 novembre 2026) è solo sulla media settimanale, sotto.
+            # Pane e olio: RIGIDI anche con elastica=True (brief PARTE3,
+            # punto6 - restano fra i vincoli che l'utente/le fonti fissano).
             m.add(lin(pane_lo) <= R.PANE_GIORNO)
             m.add(lin(olio_min_giorno) <= R.OLIO_GIORNO)
             self._termini_giorno[g] = (kcal_hi, kcal_lo, sale_lo, sat_lo)
             kcal_hi_sett.extend(kcal_hi); kcal_lo_sett.extend(kcal_lo); sale_lo_sett.extend(sale_lo); sat_lo_sett.extend(sat_lo)
         if self.settimana_intera:
-            m.add(lin(kcal_hi_sett) >= ceil(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI))
-            m.add(lin(kcal_lo_sett) <= floor(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI))
-            m.add(lin(sale_lo_sett) <= floor(R.SALE_MEDIA * R.GIORNI))
+            s_kcal_min_w = self._scarto('calorie_min_settimana', 'calorie', self.kcal * R.GIORNI)
+            s_kcal_max_w = self._scarto('calorie_max_settimana', 'calorie', self.kcal * R.GIORNI)
+            s_sale_w = self._scarto('sale_settimana', 'sale', R.SALE_MEDIA * R.GIORNI)
             num, den = R.SATURI_MEDIA.numerator, R.SATURI_MEDIA.denominator
-            m.add(9 * den * lin(sat_lo_sett) <= num * lin(kcal_hi_sett))
+            s_sat_w = self._scarto('saturi_settimana', 'saturi', num * self.kcal * R.GIORNI / den)
+            m.add(lin(kcal_hi_sett) + s_kcal_min_w >= ceil(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI))
+            m.add(lin(kcal_lo_sett) <= floor(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI) + s_kcal_max_w)
+            m.add(lin(sale_lo_sett) <= floor(R.SALE_MEDIA * R.GIORNI) + s_sale_w)
+            m.add(9 * den * lin(sat_lo_sett) <= num * lin(kcal_hi_sett) + s_sat_w)
         # In modalità giorno: le 3 condizioni di media settimanale non si
         # verificano qui (richiedono tutti e 7 i giorni insieme) - restano
         # al coordinatore, sommando self._termini_giorno di ogni candidato
@@ -548,7 +598,23 @@ class LivelloA:
         """Preferenze booleane del blocco 3 (obiettivo.py): non graditi, voto
         salute, quote consigliate, alternanza dei modelli. L'obiettivo
         proteico/fibra, continuo, resta nel Livello B.
+
+        BLOCCO R6 PARTE3: con elastica=True, SALTATE - l'obiettivo diventa
+        SOLO la somma pesata degli scarti (brief, punto6: "l'obiettivo del
+        Livello A è minimizzare la somma pesata degli scarti", non quella
+        somma PIÙ queste preferenze). Non per pigrizia: il tentativo di farle
+        coesistere (preferenze a1e12 insieme a scarti pesati per dominarle)
+        ha prodotto coefficienti sopra 1e20, il tetto rigido di CP-SAT
+        (mip_max_valid_magnitude) - MODEL_INVALID su tutti i7 piani veri del
+        test permanente, scritto e trovato subito (vedi notte.md, BLOCCO R6
+        PARTE3). Scartare le preferenze invece di inseguire una scala che le
+        faccia coesistere è la scelta più semplice che risolve: una volta
+        raggiunto scarto=0 un piano è "promosso" comunque dal verificatore
+        esatto, quali piatti specifici lo compongano fra i tanti a scarto=0
+        non cambia l'esito - non serve un'ulteriore priorità qui.
         """
+        if self.elastica:
+            return
         P = R.PESI_PREFERENZE
         for v in self.voci:
             if any(i['food_id'] in self.sgraditi for i in v.ricetta.ingredienti) or self.gruppi_quote[v.ricetta.riga['id']] in self.gruppi_non_graditi:
@@ -573,6 +639,15 @@ class LivelloA:
                         b = self.modelli[g, p][kind]
                         self.m.add_min_equality(z, [a, b])
                         self.objective.append(P['modelli'] * z)
+
+    def scarti_valori(self, solver):
+        """BLOCCO R6 PARTE3: dopo risolvi() con elastica=True, {nome:valore}
+        per ogni scarto >0 (vincolo non soddisfatto rigidamente), più
+        grande per primo - per riportare "quale regola resta scoperta e di
+        quanto" (brief, PARTE3 punto7). Dizionario vuoto se non elastica o
+        se tutti gli scarti sono a0 (il piano è ammissibile anche rigido)."""
+        valori = {nome: solver.value(v) for nome, v in self.scarti.items()}
+        return dict(sorted(((n, v) for n, v in valori.items() if v > 0), key=lambda x: -x[1]))
 
     def imposta_suggerimento(self, solver):
         """BLOCCO R4 PARTE4 punto (c): punto di partenza per il prossimo
@@ -637,13 +712,23 @@ class LivelloA:
         """
         self.m.add(sum(scelte_vietate) <= len(scelte_vietate) - 1)
 
-    def risolvi(self, deadline_s=20.0, num_workers=None, tolleranza_ottimo=None, instrumenta=False):
+    def risolvi(self, deadline_s=20.0, num_workers=None, tolleranza_ottimo=None, instrumenta=False, ferma_su_scarto_zero=False):
         """BLOCCO R4 PARTE3/4: num_workers (None = R.WORKERS_RICERCA_PRINCIPALE,
         misura (b)); tolleranza_ottimo (None = stop_after_first_solution come
         oggi; altrimenti relative_gap_limit, misura (a)); instrumenta=True
         registra in self.soluzioni_informazioni = [(tempo_wall_s, tempo_deterministico_s, valore_obiettivo), ...]
         una riga per ogni soluzione trovata (callback), per rispondere a
         "quanto tempo va a trovare la prima soluzione contro a migliorarla".
+
+        BLOCCO R6 PARTE3: ferma_su_scarto_zero=True (solo con elastica=True)
+        ferma la ricerca appena una soluzione ha la somma degli scarti=0,
+        invece di continuare a provarne l'ottimalità (stessa ragione del
+        commento sopra su stop_after_first_solution, qui applicata a "la
+        prima soluzione rigidamente ammissibile basta" invece che "la
+        prima soluzione qualunque basta" - con tolleranza_ottimo=None la
+        ricerca si fermerebbe alla primissima soluzione, spesso con scarto
+        >0; senza fermata, proverebbe l'ottimo fino alla scadenza anche
+        dopo aver già trovato scarto=0).
         """
         solver = cp_model.CpSolver()
         solver.parameters.num_search_workers = num_workers if num_workers is not None else R.WORKERS_RICERCA_PRINCIPALE
@@ -663,8 +748,9 @@ class LivelloA:
         else:
             solver.parameters.relative_gap_limit = tolleranza_ottimo
         callback = None
-        if instrumenta:
+        if instrumenta or ferma_su_scarto_zero:
             import time as _time
+            scarti_vars = list(self.scarti.values())
 
             class _Callback(cp_model.CpSolverSolutionCallback):
                 def __init__(self):
@@ -673,7 +759,10 @@ class LivelloA:
                     self._t0 = _time.monotonic()
 
                 def on_solution_callback(self):
-                    self.righe.append((_time.monotonic() - self._t0, self.WallTime(), self.ObjectiveValue()))
+                    if instrumenta:
+                        self.righe.append((_time.monotonic() - self._t0, self.WallTime(), self.ObjectiveValue()))
+                    if ferma_su_scarto_zero and all(self.value(v) == 0 for v in scarti_vars):
+                        self.stop_search()
 
             callback = _Callback()
         status = solver.solve(self.m, callback) if callback is not None else solver.solve(self.m)

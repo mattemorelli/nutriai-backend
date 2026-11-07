@@ -1303,3 +1303,47 @@ tetti senza ripetere piatti" - stessa cautela, ipotesi dal meccanismo,
 non un conteggio diretto.
 
 Commit a fine PARTE2.
+
+### PARTE3 — variante "obiettivi elastici"
+
+**Disegno (livello_a.py, `elastica=True`, solo settimana_intera - lo
+scheletro+giornate resta parcheggiato)**: RIGIDI (invariati) scelte
+dell'utente, struttura dei pasti, tetti di porzione, olio, pane; ELASTICI
+(scarto>=0 nell'obiettivo invece di un vincolo rigido) calorie giorno e
+settimana, proteine giorno, sale giorno e settimana, saturi settimana,
+quote proteiche settimanali min e max - esattamente i5gruppi di PARTE2
+che riguardano nutrienti/quote, non gli altri6 (rigidi anche qui, per
+scelta del brief punto6). Ogni scarto pesato con R.PESO_ELASTICO diviso
+la propria soglia (regole.py): sale e saturi più pesanti (rischio
+cardiovascolare), poi proteine (soglia di sicurezza), poi calorie
+(bilancio energetico), poi le quote (più tollerabili). Suggerimento dal
+tentativo precedente mantenuto (`a.imposta_suggerimento`, stesso
+meccanismo di BLOCCO R4). Nuova funzione `ciclo.genera_elastico()`: un
+candidato con scarto totale>0 NON va al Livello B (la stessa condizione
+necessaria che lo ha reso scarto>0 a Livello A vale anche sui grammi
+veri, provarlo sarebbe inutile); un piano si promuove SOLO se il
+verificatore esatto lo passa con zero violazioni, invariato.
+
+**Bug trovato dal test permanente (punto8), corretto prima di misurare**:
+il primo tentativo faceva coesistere l'obiettivo degli scarti con le
+preferenze morbide esistenti (PESI_PREFERENZE, la più grande è
+non_graditi=1e12), scalando gli scarti abbastanza da dominarle (serviva
+un rapporto peso/soglia minimo, quello delle calorie settimanali su un
+profilo molto calorico, sopra1e15 - ma il rapporto massimo, una quota con
+soglia=1, sarebbe allora arrivato a~1,6e21) - CP-SAT rifiuta qualunque
+coefficiente d'obiettivo sopra1e20 (`mip_max_valid_magnitude`):
+MODEL_INVALID su **tutti e7** i piani veri del test permanente
+(`test_due_livelli_elastica.py`), primo colpo. Non un conflitto di
+disegno vero (il brief non chiede di mantenere le preferenze esistenti
+insieme agli scarti, dice solo "l'obiettivo del Livello A è minimizzare
+la somma pesata degli scarti") - **corretto facendo saltare le preferenze
+esistenti quando elastica=True** (`_obiettivo()` ritorna subito): una
+volta raggiunto scarto=0 un piano è comunque promosso solo dal
+verificatore esatto, quale piatto specifico fra i tanti a scarto=0 non
+cambia l'esito, non serve una priorità più fine qui. ELASTICA_SCALA
+riportato da1e20 (il tentativo di dominanza) a1e9 (basta a ordinare i5
+gruppi fra loro, nessun bisogno di dominare altro). Test permanente
+rifatto girare: **0 violazioni su7 piani veri**. Risuite esistenti
+(condizioni_necessarie, scheletro, scheletro_ciclo): **6/6 passano**,
+nessuna regressione sul comportamento di sempre (elastica=False di
+default, invariato).

@@ -175,3 +175,98 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
         if instrumenta:
             risultato.update(tempo_a=tempo_a, tempo_b=tempo_b, tempo_nucleo=tempo_nucleo, variabili=a.variabili, vincoli=a.vincoli, soluzioni_per_tentativo=soluzioni_per_tentativo)
         return risultato
+
+
+def genera_elastico(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False,
+                     num_workers=None, instrumenta=False):
+    """BLOCCO R6 PARTE3: variante "obiettivi elastici" (livello_a.py,
+    elastica=True - disegno completo in notte.md). Restano RIGIDI le
+    scelte dell'utente, la struttura dei pasti, i tetti di porzione,
+    l'olio e il pane; diventano elastici (una variabile di scarto>=0,
+    minimizzata nell'obiettivo con R.PESO_ELASTICO) solo gli obiettivi
+    nutrizionali e le quote settimanali - vedi livello_a.py/_scarto().
+
+    Un piano si promuove SOLO se formato.piano lo passa con zero
+    violazioni (brief punto7), esattamente come genera(): qui cambia solo
+    come il Livello A reagisce quando le uniche regole violate sono
+    quelle rese elastiche - invece di un taglio, minimizza lo scarto.
+
+    Se un tentativo chiude con scarto totale >0, NON si tenta il Livello
+    B su quella selezione: la stessa condizione necessaria che a Livello A
+    richiede scarto>0 vale anche sui grammi veri (sono condizioni NECES-
+    SARIE, mai più stringenti del vero - livello_a.py, _condizioni_
+    necessarie), quindi nessuna scelta di grammi reali potrebbe comunque
+    soddisfarla: tentare il Livello B sarebbe provatamente inutile. Dato
+    che la ricerca (tolleranza_ottimo=0.0, ferma_su_scarto_zero=True) usa
+    comunque tutto il tempo residuo prima di arrendersi con scarto>0, non
+    c'è comunque più tempo per un altro tentativo in quel caso.
+    """
+    inizio = time.monotonic()
+    scadenza = inizio + deadline_s
+    a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato, elastica=True)
+    tentativi = 0
+    tagli = 0
+    log = []
+    soluzioni_per_tentativo = []
+    migliore = None  # (scarto_totale, {nome:valore}) più basso visto finora, su tutti i tentativi.
+
+    def fine(esito):
+        out = {'esito': esito, 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+        if migliore is not None:
+            out['scarto_totale'] = migliore[0]
+            out['scarti'] = migliore[1]
+        if instrumenta:
+            out['soluzioni_per_tentativo'] = soluzioni_per_tentativo
+        return out
+
+    while True:
+        rimanente = _rimanente(scadenza)
+        if rimanente <= 0.05 or tentativi >= MASSIMO_TENTATIVI:
+            return fine('ricerca_inconclusa')
+        scelti, status, solver = a.risolvi(deadline_s=rimanente, num_workers=num_workers, tolleranza_ottimo=0.0,
+                                            instrumenta=True, ferma_su_scarto_zero=True)
+        if instrumenta:
+            soluzioni_per_tentativo.append(list(getattr(a, 'soluzioni_informazioni', [])))
+        if status == cp_model.INFEASIBLE:
+            return fine('impossibile_dimostrato')
+        if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+            return fine('ricerca_inconclusa')
+        tentativi += 1
+        scarti = a.scarti_valori(solver)
+        totale = sum(scarti.values())
+        if migliore is None or totale < migliore[0]:
+            migliore = (totale, scarti)
+        if totale > 0:
+            return fine('ricerca_inconclusa')
+        if _rimanente(scadenza) <= 0.02:
+            return fine('ricerca_inconclusa')
+        unico_per_pasto = {(g, p): bool(solver.boolean_value(m['unico'])) for (g, p), m in a.modelli.items()}
+        olio_fisso = _olio_fisso_risolto(scelti, solver) if olio_a_livelli else None
+        b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, olio_fisso=olio_fisso)
+        out, bstatus = b.risolvi(deadline_s=_rimanente(scadenza))
+        if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
+            if _rimanente(scadenza) <= 0.02:
+                return fine('ricerca_inconclusa')
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            a.imposta_suggerimento(solver)
+            tagli += 1
+            continue
+        try:
+            from ..formato import piano as formato_piano
+            risultato = formato_piano(catalogo, out, seme, protein_g_min, False, None, None, profilo, kcal)
+        except ValueError as e:
+            log.append({'livello': 'arrotondamento', 'giorno': None, 'errore': str(e)})
+            if _rimanente(scadenza) <= 0.02:
+                return fine('ricerca_inconclusa')
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            a.imposta_suggerimento(solver)
+            tagli += 1
+            continue
+        risultato['tentativi'] = tentativi
+        risultato['tagli'] = tagli
+        risultato['tempo_s'] = time.monotonic() - inizio
+        risultato['log'] = log
+        risultato['scarto_totale'] = 0
+        if instrumenta:
+            risultato['soluzioni_per_tentativo'] = soluzioni_per_tentativo
+        return risultato

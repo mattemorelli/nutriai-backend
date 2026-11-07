@@ -156,3 +156,26 @@ DIAGNOSI_BUDGET_PROIEZIONE_AUTO=2.0  # primo tentativo, identico per ogni contro
 # Solo presentazione al millesimo delle durate diagnostiche: OR-Tools può
 # variare i contatori di circa 1e-7 fra processi. Non cambia budget del solver, tempo_ms, grammi o nutrienti.
 DECIMALI_TEMPI_DIAGNOSTICI=3
+
+# BLOCCO R6 PARTE3: variante "obiettivi elastici" (livello_a.py, elastica=
+# True). Priorità fra scarti, decrescente - un numero più alto resiste di
+# più a essere sacrificato dalla ricerca: sale e saturi in testa (rischio
+# cardiovascolare, da sacrificare per ultimi), poi proteine (soglia di
+# sicurezza nutrizionale), poi calorie (bilancio energetico, un errore su
+# una settimana pesa meno di un eccesso cronico di sale/saturi), infine le
+# quote proteiche (varietà di gruppo, la più tollerabile da sacrificare).
+# Ogni peso è diviso per la propria soglia nell'obiettivo (ELASTICA_SCALA
+# sotto) così un grammo di sale e una kcal pesano in modo confrontabile -
+# non è il valore assoluto che conta, è PESO_ELASTICO/soglia.
+PESO_ELASTICO={'sale':100,'saturi':100,'proteine_minime':80,'calorie':50,'quote_proteiche':20}
+# Con elastica=True l'obiettivo è SOLO la somma pesata degli scarti
+# (_obiettivo() salta le preferenze PESI_PREFERENZE - vedi lì il perché:
+# un primo tentativo di farle coesistere con coefficienti che dominassero
+# anche PESI_PREFERENZE['non_graditi']=1e12 ha superato 1e20, il tetto
+# rigido di CP-SAT, MODEL_INVALID su tutti i 7 piani veri). Senza più
+# bisogno di dominare nulla, questa scala serve solo a mantenere l'ordine
+# relativo fra i gruppi elastici (PESO_ELASTICO diviso soglia) in numeri
+# comodi: 1e9 tiene anche il rapporto più piccolo osservato (calorie
+# settimanali su un profilo molto calorico, ~0,002) sopra il milione, e
+# il più grande (una quota con soglia=1) a ~2e10 - lontano dal tetto.
+ELASTICA_SCALA=10 ** 9
