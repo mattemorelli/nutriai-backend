@@ -158,6 +158,8 @@ def _vietato_a_cena(catalogo, r, tipo):
     biscotti)."""
     if tipo != 'cena':
         return False
+    if not _e_amido(catalogo, r):
+        return False  # BLOCCO R9: la regola originale (livello_a.py) si applica SOLO ai piatti amido - un bug di BLOCCO R7 ometteva questo controllo, vietando anche la verdura.
     gr = {catalogo.classificazione[i['food_id']]['gruppo'] for i in r.ingredienti}
     d = r.riga
     if not (d['meal_slot'] == 'contorno' or gr.intersection(R.GRUPPI_PANE)):

@@ -168,7 +168,8 @@ def _hint_fra_modelli(a_destinazione, a_origine, solver_origine):
 
 
 def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False,
-           num_workers=None, tolleranza_ottimo=None, instrumenta=False, usa_suggerimento=False, ancora_precomposta=False):
+           num_workers=None, tolleranza_ottimo=None, instrumenta=False, usa_suggerimento=False, ancora_precomposta=False,
+           usa_costruttore=False, budget_costruttore_s=2.5):
     """BLOCCO R4 PARTE1: una sola scadenza VERA (assoluta, time.monotonic()),
     non un budget proprio per ogni pezzo. Ogni solve del Livello A, ogni
     solve del Livello B e la ricerca del nucleo minimo ricevono il tempo
@@ -185,13 +186,48 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
     tentativi: i tagli aggiungono vincoli ma qui si registra la prima
     costruzione) e 'soluzioni_per_tentativo' (una lista di
     self.soluzioni_informazioni per tentativo, vedi risolvi() in livello_a.py).
-    """
+
+    BLOCCO R9 PARTE2 punto7: usa_costruttore=True chiama il costruttore
+    veloce (due_livelli/costruttore.py) PRIMA di tutto, dentro la stessa
+    scadenza unica (`budget_costruttore_s`, sottratto dal tempo
+    disponibile per il resto). Se la settimana migliore passa già il
+    verificatore esatto, è un piano - si ritorna subito, senza toccare
+    Livello A/B. Altrimenti il candidato diventa l'hint INIZIALE del
+    Livello A (costruttore.imposta_suggerimento) - "insieme" al
+    suggerimento (c), non "al posto": (c) prende il sopravvento dal
+    secondo tentativo in poi (hint dal solver vero, più informato),
+    il costruttore serve solo a non partire a freddo sul PRIMO tentativo
+    (motivazione in notte.md: il costruttore è un punto di partenza
+    ragionevole ma euristico, (c) affina da un tentativo CP-SAT reale,
+    i due non competono per lo stesso ruolo)."""
     inizio = time.monotonic()
     scadenza = inizio + deadline_s
+    tempo_costruttore = 0.0
+    risultato_costruttore = None
+    if usa_costruttore:
+        from . import costruttore
+        giorni_c, violazioni_c, tentativi_c, tempo_costruttore = costruttore.migliore_settimana(
+            catalogo, kcal, profilo, seme, protein_g_min, budget_s=min(budget_costruttore_s, max(0.1, deadline_s - 0.5)))
+        try:
+            from ..formato import piano as formato_piano
+            risultato_costruttore = formato_piano(catalogo, giorni_c, seme, protein_g_min, False, None, None, profilo, kcal)
+        except ValueError:
+            risultato_costruttore = None
+        if risultato_costruttore is not None:
+            risultato_costruttore['tentativi'] = 0
+            risultato_costruttore['tagli'] = 0
+            risultato_costruttore['tempo_s'] = time.monotonic() - inizio
+            risultato_costruttore['log'] = [{'livello': 'costruttore', 'esito': 'piano_diretto', 'tentativi_costruttore': tentativi_c}]
+            risultato_costruttore['costruttore_diretto'] = True
+            return risultato_costruttore
     a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato, ancora_precomposta=ancora_precomposta)
+    if usa_costruttore:
+        from . import costruttore
+        costruttore.imposta_suggerimento(a, giorni_c)
     tentativi = 0
     tagli = 0
-    log = []
+    log = [{'livello': 'costruttore', 'esito': 'hint', 'tentativi_costruttore': tentativi_c, 'tempo_costruttore_s': tempo_costruttore,
+            'violazioni_stimate': violazioni_c}] if usa_costruttore else []
     tempo_a = tempo_b = tempo_nucleo = 0.0
     soluzioni_per_tentativo = []
 

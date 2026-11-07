@@ -2039,3 +2039,73 @@ PUNTO4 è corretto. Regola scritta in `decisioni-notte.md` come
 permanente. Suite esistente: 8/8 passano, nessuna regressione.
 
 Commit a fine PARTE1.
+
+### PARTE2 — costruttore
+
+Nuovo modulo `due_livelli/costruttore.py`: compone la settimana giorno
+per giorno, casella per casella, in modo GOLOSO - a ogni casella il
+piatto e la porzione che avvicinano di più kcal e proteine del giorno
+RESIDUO all'obiettivo, senza mai superare i tetti. Riusa
+`due_livelli/pasti.py` (BLOCCO R7 - ancore + tabella di compatibilità)
+per la struttura del pasto, non una logica nuova. Contatori settimanali
+(ripetizioni, completi, quote, avanzi) con gli stessi nomi/soglie di
+regole.py.
+
+**Due bug trovati e corretti mentre si costruiva (non nuove decisioni
+di disegno, correzioni dirette)**:
+1. `pasti.py::_vietato_a_cena` (BLOCCO R7) mancava il controllo "solo
+   se il piatto è amido" prima di applicare l'esclusione cena-specifica
+   - escludeva per errore ANCHE la verdura (0 contorni verdura
+   disponibili a cena su P01, dovrebbero essere72). Confermato contro
+   la regola originale (`_vincoli_settimana`, livello_a.py): lì il
+   controllo sta DENTRO `if amido:`. Corretto aggiungendo lo stesso
+   controllo. Il test permanente di BLOCCO R7
+   (`test_due_livelli_pasti.py`) resta a0mancanti dopo la correzione -
+   il difetto non intaccava la selezione del Livello A reale (che non
+   passa da `_vietato_a_cena`), solo le misure PARTE1 di BLOCCO R7 e
+   questo nuovo costruttore.
+2. Prima versione: l'olio era accoppiato al fattore con lo stesso tetto
+   (`max(lo, min(cap_olio, hi))`) - il minimo di porzione (0,5)
+   sovrascriveva il tetto d'olio quando in conflitto, violandolo invece
+   di rispettarlo (misurato: OLIO_PASTO 19,75g invece di15g). Il motore
+   vero NON accoppia olio e fattore così: "l'olio può solo scendere
+   dalla proporzione" (nutrienti.py) - sono decisioni INDIPENDENTI.
+   Corretto: `_olio_effettivo()` riduce l'olio reale sotto il residuo
+   disponibile SENZA toccare il fattore.
+
+**Limite trovato, non risolto**: il costruttore sovrastima
+sistematicamente le kcal del giorno (+15-25% su P01, il profilo a kcal
+più basse del banco,1500) - provato non essere rumore casuale (più
+tentativi con semi diversi danno lo stesso scostamento). Causa
+probabile: con7-8 caselle/giorno e un minimo di porzione (0,5) che non
+si può scendere sotto, la SOMMA dei minimi possibili già supera il
+target su un profilo a kcal basse - un limite STRUTTURALE dell'euristica
+"ogni caselle riceve un piatto", non un parametro da ritoccare (ritoccata
+la riserva per i contorni da0,85a0,70senza alcun effetto misurabile,
+confermando che il collo di bottiglia è altrove). Non risolto in questo
+blocco - segnalato, non corretto da solo (nessuna decisione di design
+presa unilateralmente su come cambiarlo).
+
+**Punto7 - come si combina col suggerimento (c)**: "insieme", non "al
+posto". `ciclo.genera(usa_costruttore=True)`: il costruttore gira PRIMA
+di tutto (budget proprio, default2,5s, dentro la scadenza unica); se la
+sua settimana migliore passa già il verificatore esatto, si ritorna
+SUBITO come piano, senza toccare Livello A/B (risparmio massimo). Se
+no, diventa l'hint INIZIALE del Livello A
+(`costruttore.imposta_suggerimento` - stessa traduzione per chiave
+usata in BLOCCO R8 PUNTO5, non per identità di variabile, dato che il
+costruttore non condivide variabili col Livello A). Dal SECONDO
+tentativo in poi (dopo un taglio), il suggerimento (c) prende il
+sopravvento (hint dal solver vero, sempre più informato di un'euristica
+statica) - i due non competono per lo stesso ruolo: il costruttore
+evita di partire a freddo sul primo tentativo, (c) affina i tentativi
+successivi.
+
+**Smoke test onesto**: su P01 (banale in base(c), <9s,0tagli), l'hint
+del costruttore ha PEGGIORATO l'esito (18,75s,3tentativi,2tagli) - la
+stessa dinamica già vista in BLOCCO R8 PUNTO5 (un hint non perfettamente
+vicino al vero può sviare la ricerca verso un vicinato più difficile per
+il Livello B). Non è una sorpresa data la sovrastima di kcal sopra: un
+hint con violazioni stimate (kcal_max su tutti e7i giorni) non è un
+punto di partenza neutro. La misura vera (PARTE3, su36profili) dirà se
+l'effetto netto è positivo altrove, non solo su un profilo già banale.
