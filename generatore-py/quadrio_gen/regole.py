@@ -168,14 +168,17 @@ DECIMALI_TEMPI_DIAGNOSTICI=3
 # sotto) così un grammo di sale e una kcal pesano in modo confrontabile -
 # non è il valore assoluto che conta, è PESO_ELASTICO/soglia.
 PESO_ELASTICO={'sale':100,'saturi':100,'proteine_minime':80,'calorie':50,'quote_proteiche':20}
-# Con elastica=True l'obiettivo è SOLO la somma pesata degli scarti
-# (_obiettivo() salta le preferenze PESI_PREFERENZE - vedi lì il perché:
-# un primo tentativo di farle coesistere con coefficienti che dominassero
-# anche PESI_PREFERENZE['non_graditi']=1e12 ha superato 1e20, il tetto
-# rigido di CP-SAT, MODEL_INVALID su tutti i 7 piani veri). Senza più
-# bisogno di dominare nulla, questa scala serve solo a mantenere l'ordine
-# relativo fra i gruppi elastici (PESO_ELASTICO diviso soglia) in numeri
-# comodi: 1e9 tiene anche il rapporto più piccolo osservato (calorie
-# settimanali su un profilo molto calorico, ~0,002) sopra il milione, e
-# il più grande (una quota con soglia=1) a ~2e10 - lontano dal tetto.
-ELASTICA_SCALA=10 ** 9
+# BLOCCO R6 PARTE3, seconda versione (due fasi, non più un'unica somma -
+# vedi ciclo.genera_elastico): la fase1 (Livello A elastico) minimizza
+# SOLO la somma degli scarti, senza le preferenze esistenti (tolte da
+# _obiettivo() quando elastica=True - un primo tentativo di farle
+# coesistere nella STESSA somma, con coefficienti che dominassero anche
+# PESI_PREFERENZE['non_graditi']=1e12, aveva superato 1e20, il tetto
+# rigido di CP-SAT, MODEL_INVALID su tutti i 7 piani veri). La fase2
+# (Livello A rigido, preferenze di sempre, invariate) parte da dove la
+# fase1 è arrivata (_hint_fra_modelli) e trova la selezione concreta -
+# le due fasi non condividono mai lo stesso obiettivo, quindi questa
+# scala non deve più dominare nulla: resta solo per tenere l'ordine
+# relativo fra i gruppi elastici (PESO_ELASTICO diviso soglia) a pesi
+# dell'ordine di 1, come richiesto.
+ELASTICA_SCALA=1

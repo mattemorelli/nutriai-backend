@@ -62,9 +62,20 @@ def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, u
     time.monotonic()) prima di procedere - se è già passata, si ferma senza
     applicare un taglio (il ciclo tornerà "non concluso" al prossimo giro).
     """
+    nucleo = _nucleo_da_tagliare(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+    if nucleo is not None:
+        a.aggiungi_taglio([v.scelta for v in nucleo])
+
+
+def _nucleo_da_tagliare(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza):
+    """Come sopra, ma restituisce il nucleo (lista di VoceB) invece di
+    applicare subito il taglio - BLOCCO R6 PARTE3: genera_elastico() deve
+    applicare lo STESSO taglio a due modelli diversi (fase1 e fase2, voci
+    diverse sulla stessa identità pasto/ricetta), quindi serve il nucleo
+    prima di tradurlo sulle chiavi di ciascun modello."""
     for g in range(1, R.GIORNI + 1):
         if _rimanente(scadenza) <= 0.02:
-            return
+            return None
         voci_g = [v for v in scelti if v.giorno == g]
         if not voci_g:
             continue
@@ -73,14 +84,49 @@ def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, u
             nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, [g], olio_fisso, scadenza)
             vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, [g], olio_fisso, scadenza)
             log.append({'livello': 'giorno', 'giorno': g, 'nucleo_dimensione': len(nucleo), 'vincoli': vincoli})
-            a.aggiungi_taglio([v.scelta for v in nucleo])
-            return
+            return nucleo
     if _rimanente(scadenza) <= 0.02:
-        return
+        return None
     nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, None, olio_fisso, scadenza)
     vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, None, olio_fisso, scadenza)
     log.append({'livello': 'settimana', 'giorno': None, 'nucleo_dimensione': len(nucleo), 'vincoli': vincoli})
-    a.aggiungi_taglio([v.scelta for v in nucleo])
+    return nucleo
+
+
+def _taglia_su_chiavi(a, nucleo):
+    """Applica a `a` (un LivelloA qualunque) il taglio di un nucleo trovato
+    su UN ALTRO modello, traducendo per chiave (giorno,pasto,ricetta_id) -
+    le voci sono oggetti diversi fra due istanze di LivelloA anche se
+    rappresentano la stessa selezione (BLOCCO R6 PARTE3, due modelli
+    paralleli in genera_elastico: fase1 elastica e fase2 rigida)."""
+    indice = {(v.giorno, v.pasto, v.ricetta.riga['id']): v.scelta for v in a.voci}
+    variabili = [indice[k] for v in nucleo if (k := (v.giorno, v.pasto, v.ricetta.riga['id'])) in indice]
+    if variabili:
+        a.aggiungi_taglio(variabili)
+
+
+def _hint_fra_modelli(a_destinazione, a_origine, solver_origine):
+    """Suggerimento per `a_destinazione` a partire dalla soluzione di
+    `a_origine` (un modello DIVERSO, stessa settimana/profilo) - traduzione
+    per chiave, come _taglia_su_chiavi. BLOCCO R6 PARTE3: usato per passare
+    la zona trovata dalla fase1 (elastica) alla fase2 (rigida)."""
+    a_destinazione.m.clear_hints()
+    indice = {(v.giorno, v.pasto, v.ricetta.riga['id']): v for v in a_destinazione.voci}
+    for v1 in a_origine.voci:
+        v2 = indice.get((v1.giorno, v1.pasto, v1.ricetta.riga['id']))
+        if v2 is None:
+            continue
+        a_destinazione.m.add_hint(v2.scelta, int(solver_origine.boolean_value(v1.scelta)))
+        if v2.step is not None and v1.step is not None:
+            a_destinazione.m.add_hint(v2.step, solver_origine.value(v1.step))
+        if v2.olio_livelli is not None and v2.olio_livelli[2] is not None and v1.olio_livelli is not None and v1.olio_livelli[2] is not None:
+            a_destinazione.m.add_hint(v2.olio_livelli[2], int(solver_origine.boolean_value(v1.olio_livelli[2])))
+    for chiave, mm2 in a_destinazione.modelli.items():
+        mm1 = a_origine.modelli.get(chiave)
+        if mm1 is None:
+            continue
+        for k in ('unico', 'completo', 'secondo_contorno'):
+            a_destinazione.m.add_hint(mm2[k], int(solver_origine.boolean_value(mm1[k])))
 
 
 def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False,
@@ -179,31 +225,38 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
 
 def genera_elastico(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False,
                      num_workers=None, instrumenta=False):
-    """BLOCCO R6 PARTE3: variante "obiettivi elastici" (livello_a.py,
-    elastica=True - disegno completo in notte.md). Restano RIGIDI le
-    scelte dell'utente, la struttura dei pasti, i tetti di porzione,
-    l'olio e il pane; diventano elastici (una variabile di scarto>=0,
-    minimizzata nell'obiettivo con R.PESO_ELASTICO) solo gli obiettivi
-    nutrizionali e le quote settimanali - vedi livello_a.py/_scarto().
+    """BLOCCO R6 PARTE3: variante "obiettivi elastici", in DUE fasi per
+    ogni tentativo (non un'unica somma pesata - vedi notte.md per il
+    perché: farla coesistere con le preferenze esistenti in un'unica
+    somma ha superato 1e20, il tetto di CP-SAT, MODEL_INVALID).
+
+    Due modelli paralleli, STESSI tagli applicati a entrambi via
+    _taglia_su_chiavi (Livello A-fase1 elastica e Livello A-fase2 rigida
+    sono istanze diverse, le voci non sono gli stessi oggetti anche per
+    la stessa selezione):
+    - fase1 (`a1`, elastica=True): minimizza SOLO la somma degli scarti,
+      pesi d'ordine1 (R.PESO_ELASTICO/soglia, senza le preferenze
+      esistenti - vedi livello_a.py/_obiettivo). Suggerimento dal proprio
+      tentativo precedente (a1.imposta_suggerimento), come sempre.
+    - se fase1 trova scarto totale=0 (provato: la stessa condizione
+      necessaria che altrimenti richiederebbe scarto>0 vale anche sui
+      grammi veri - livello_a.py, _condizioni_necessarie - quindi un
+      Livello A rigido con le STESSE restrizioni è garantito FEASIBLE,
+      non serve riprovarlo "a rischio"): fase2 (`a2`, elastica=False,
+      le preferenze di sempre, non toccate) riparte dalla zona trovata
+      da fase1 (`_hint_fra_modelli`) e trova in fretta (stop_after_
+      first_solution, come base(c)) una selezione concreta.
+    - se fase1 chiude con scarto totale>0, "non concluso": nessun
+      Livello A rigido con queste restrizioni potrebbe fare meglio,
+      provarlo sarebbe inutile (stessa ragione di sopra, al contrario).
 
     Un piano si promuove SOLO se formato.piano lo passa con zero
-    violazioni (brief punto7), esattamente come genera(): qui cambia solo
-    come il Livello A reagisce quando le uniche regole violate sono
-    quelle rese elastiche - invece di un taglio, minimizza lo scarto.
-
-    Se un tentativo chiude con scarto totale >0, NON si tenta il Livello
-    B su quella selezione: la stessa condizione necessaria che a Livello A
-    richiede scarto>0 vale anche sui grammi veri (sono condizioni NECES-
-    SARIE, mai più stringenti del vero - livello_a.py, _condizioni_
-    necessarie), quindi nessuna scelta di grammi reali potrebbe comunque
-    soddisfarla: tentare il Livello B sarebbe provatamente inutile. Dato
-    che la ricerca (tolleranza_ottimo=0.0, ferma_su_scarto_zero=True) usa
-    comunque tutto il tempo residuo prima di arrendersi con scarto>0, non
-    c'è comunque più tempo per un altro tentativo in quel caso.
+    violazioni (brief punto7), esattamente come genera().
     """
     inizio = time.monotonic()
     scadenza = inizio + deadline_s
-    a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato, elastica=True)
+    a1 = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato, elastica=True)
+    a2 = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli, informato=informato, elastica=False)
     tentativi = 0
     tagli = 0
     log = []
@@ -223,16 +276,16 @@ def genera_elastico(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_
         rimanente = _rimanente(scadenza)
         if rimanente <= 0.05 or tentativi >= MASSIMO_TENTATIVI:
             return fine('ricerca_inconclusa')
-        scelti, status, solver = a.risolvi(deadline_s=rimanente, num_workers=num_workers, tolleranza_ottimo=0.0,
-                                            instrumenta=True, ferma_su_scarto_zero=True)
+        # FASE 1 - trova una selezione a scarto minimo (idealmente 0).
+        scelti1, status1, solver1 = a1.risolvi(deadline_s=rimanente, num_workers=num_workers, tolleranza_ottimo=0.0,
+                                                instrumenta=True, ferma_su_scarto_zero=True)
         if instrumenta:
-            soluzioni_per_tentativo.append(list(getattr(a, 'soluzioni_informazioni', [])))
-        if status == cp_model.INFEASIBLE:
+            soluzioni_per_tentativo.append(list(getattr(a1, 'soluzioni_informazioni', [])))
+        if status1 == cp_model.INFEASIBLE:
             return fine('impossibile_dimostrato')
-        if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+        if status1 not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
             return fine('ricerca_inconclusa')
-        tentativi += 1
-        scarti = a.scarti_valori(solver)
+        scarti = a1.scarti_valori(solver1)
         totale = sum(scarti.values())
         if migliore is None or totale < migliore[0]:
             migliore = (totale, scarti)
@@ -240,15 +293,39 @@ def genera_elastico(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_
             return fine('ricerca_inconclusa')
         if _rimanente(scadenza) <= 0.02:
             return fine('ricerca_inconclusa')
-        unico_per_pasto = {(g, p): bool(solver.boolean_value(m['unico'])) for (g, p), m in a.modelli.items()}
+        # FASE 2 - scarto provato 0: a2 (rigida, stessi tagli) è garantito
+        # FEASIBLE: riparte dalla zona di fase1 per una scelta concreta,
+        # con le preferenze di sempre (non_graditi, salute, quote...).
+        _hint_fra_modelli(a2, a1, solver1)
+        scelti, status2, solver = a2.risolvi(deadline_s=_rimanente(scadenza), num_workers=num_workers)
+        if status2 == cp_model.INFEASIBLE:
+            # Questo SÌ non dovrebbe succedere (vedi docstring): CP-SAT non
+            # dichiara mai INFEASIBLE per scadenza (solo UNKNOWN - vedi
+            # risolvi()), quindi è una prova vera, non un prodotto del
+            # tempo - e contraddice fase1 (scarto=0 provato raggiungibile
+            # con le stesse restrizioni rigide). Un numero che non torna,
+            # da fermare e scrivere, non da dichiarare "impossibile" a caso.
+            raise RuntimeError('BLOCCO R6 PARTE3: fase2 (rigida) INFEASIBLE dopo fase1 (elastica) scarto=0 - '
+                                'incoerenza fra i due modelli, vedi notte.md')
+        if status2 not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+            # UNKNOWN: non è un'incoerenza, è solo tempo scaduto su questo
+            # tentativo (fase1 di questo giro può aver consumato gran parte
+            # del budget residuo) - "non concluso" come ogni altra scadenza.
+            return fine('ricerca_inconclusa')
+        tentativi += 1
+        unico_per_pasto = {(g, p): bool(solver.boolean_value(m['unico'])) for (g, p), m in a2.modelli.items()}
         olio_fisso = _olio_fisso_risolto(scelti, solver) if olio_a_livelli else None
         b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, olio_fisso=olio_fisso)
         out, bstatus = b.risolvi(deadline_s=_rimanente(scadenza))
         if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
             if _rimanente(scadenza) <= 0.02:
                 return fine('ricerca_inconclusa')
-            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
-            a.imposta_suggerimento(solver)
+            nucleo = _nucleo_da_tagliare(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            if nucleo is not None:
+                _taglia_su_chiavi(a1, nucleo)
+                _taglia_su_chiavi(a2, nucleo)
+            a1.imposta_suggerimento(solver1)
+            a2.imposta_suggerimento(solver)
             tagli += 1
             continue
         try:
@@ -258,8 +335,12 @@ def genera_elastico(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_
             log.append({'livello': 'arrotondamento', 'giorno': None, 'errore': str(e)})
             if _rimanente(scadenza) <= 0.02:
                 return fine('ricerca_inconclusa')
-            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
-            a.imposta_suggerimento(solver)
+            nucleo = _nucleo_da_tagliare(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            if nucleo is not None:
+                _taglia_su_chiavi(a1, nucleo)
+                _taglia_su_chiavi(a2, nucleo)
+            a1.imposta_suggerimento(solver1)
+            a2.imposta_suggerimento(solver)
             tagli += 1
             continue
         risultato['tentativi'] = tentativi
