@@ -1222,3 +1222,84 @@ ovvia con nessuna delle dimensioni scelte al punto2, se non che
 ENTRAMBI riducono lo spazio di scelta rispetto al caso generico
 (P14: meno ricette ammesse; P29: meno giorni da riempire, 3invece di7).
 Osservazione, non una spiegazione provata - da verificare in PARTE2.
+
+### PARTE2 — un gruppo di regole alla volta (solo misura)
+
+**Meccanismo**: nessuna modifica al codice di produzione. Ogni corsa
+avviene in un sottoprocesso isolato dove gli attributi di `regole.py`
+del gruppo tolto sono sovrascritti (es. `R.SALE_GIORNO=10**6`) prima di
+costruire il catalogo/Livello A/B - zero differenze nei file del
+motore, verificato (`git diff` vuoto su `quadrio_gen/` dopo la corsa).
+Verificato anche che la corsa di controllo ("nessuno") riproduce
+l'esito di BLOCCO R5 per gli stessi profili a25s (P02 t=4/25,01s qui
+contro t=4/25,01s in BLOCCO R5, P14 t=4/24,6s contro t=4/25,0s, P29
+t=3/25,0s contro t=3/25,0s - stesso meccanismo, stessa riproducibilità).
+
+**Gruppi che il brief cita ma che NON ESISTONO nel motore due_livelli**
+(verificato con grep su livello_a.py/livello_b.py/regole.py/banco/criteri.js,
+non assunto): **fibra** esiste solo come peso morbido nell'obiettivo del
+MOTORE VECCHIO (obiettivo.py, `PESI_PREFERENZE['fibra']`) - mai un
+vincolo rigido, né nel motore vecchio né in due_livelli; nel verificatore
+(banco/criteri.js) è nei "registrati" (solo riportato), non nei criteri
+RIGIDI che fanno fallire un piano. **Frutta/verdura400g** e **zuccheri
+liberi** non esistono da nessuna parte nel codice (nessun hit). Non
+sono stati tolti perché non c'è nulla da togliere - non è un'omissione
+di misura, è un fatto sul codice attuale.
+
+**Gruppi usati, 11 (i10 del brief realmente implementati + `tempo`,
+aggiunto per completezza):** calorie_media (tolleranza±3% settimanale),
+proteine_minime (`protein_g_min=0`), saturi (10%energia, media
+settimanale), sale (6g/die e5g media), tetti_porzione (TETTI/PASTA_RISO
+per ingrediente), olio (15g/pasto, 37g/giorno, minimo5g), pane
+(150g/giorno), quote_proteiche (min/max settimanali per gruppo),
+varieta_ripetizioni (varietà giornaliera/settimanale + ripetizioni
+principali/spuntini), modelli_pasto (COMPLETI_MAX=2/settimana +
+AMIDO_PORTATE_MAX=1/pasto - NON la partizione unico/completo/
+secondo_contorno stessa, troppo strutturale per essere "tolta" senza
+ridisegnare come i candidati vengono rappresentati), tempo
+(minuti_pasto→illimitato).
+
+**Risultato (8 profili × 12 varianti incluso il controllo, 25s):**
+
+| id | sblocca con |
+|---|---|
+| P02 | saturi, tetti_porzione, olio, quote_proteiche, varieta_ripetizioni, modelli_pasto (6 gruppi diversi) |
+| P14 | proteine_minime, saturi, varieta_ripetizioni, modelli_pasto (4 gruppi) |
+| P24 | tetti_porzione (1 gruppo) |
+| P29 | modelli_pasto (1 gruppo) |
+| P05, P09, P20, P28 | NESSUN gruppo tolto da solo basta |
+
+**Quante volte ogni gruppo sblocca (su8profili):** modelli_pasto **3**
+(P02,P14,P29) - il più efficace; saturi **2** (P02,P14); varieta_
+ripetizioni **2** (P02,P14); tetti_porzione **2** (P02,P24); proteine_
+minime, olio, quote_proteiche **1** ciascuno (sempre P02); calorie_media,
+sale, pane, tempo: **0**, non sbloccano nessuno degli8 da soli.
+
+**P02 è un caso limite, non un caso duro**: si sblocca con6gruppi
+diversi presi singolarmente (quasi la metà dei gruppi provati) - è
+vicinissimo al margine su più fronti insieme, non bloccato da UNA regola
+specifica. P05/P09/P20/P28 sono l'opposto: nessuna singola regola,
+tolta da sola, li sblocca - la causa (se c'è) è nella combinazione, non
+in una regola isolata (consistente con PARTE1: questi4 restano
+inconclusi anche a300s).
+
+**Risposta alla CONSEGNA (non proporre di allentare, dire cosa manca)**:
+`modelli_pasto` è il gruppo più efficace (COMPLETI_MAX+AMIDO_PORTATE_MAX
+insieme). Il meccanismo più probabile, dato che COMPLETI_MAX limita a2
+i pasti "completo" (secondo+contorno separati) per settimana: se
+rilassarlo sblocca P02/P14/P29, l'ipotesi è che il catalogo non abbia
+ABBASTANZA piatti "unico" (primo con proteina o secondo con tutto incluso,
+senza bisogno del modello "completo") che da soli raggiungono il target
+calorico/proteico di questi profili - il motore avrebbe bisogno di più di
+2pasti "completo" a settimana per compensare, e il tetto glielo impedisce.
+Non verificato con un conteggio diretto dei piatti per modello in questo
+blocco (servirebbe un audit separato del catalogo per confermarlo con un
+numero, non solo con la meccanica del vincolo) - lo segnalo come ipotesi
+dal meccanismo, non come fatto misurato. Lo stesso vale, più debolmente,
+per `saturi` e `varieta_ripetizioni`: entrambi tolgono un tetto di
+settimana, consistente con "il catalogo ha scelte sufficienti giorno per
+giorno ma non abbastanza VARIETÀ nella settimana per restare sotto quei
+tetti senza ripetere piatti" - stessa cautela, ipotesi dal meccanismo,
+non un conteggio diretto.
+
+Commit a fine PARTE2.
