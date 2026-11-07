@@ -1663,3 +1663,38 @@ scheletro, scheletro_ciclo, elastica): **7/7 passano**, nessuna
 regressione sul comportamento di sempre (`ancora_precomposta=False` di
 default, invariato - verificato: stesso numero di variabili/vincoli a
 meno di28, il minimo che il bookkeeping sostituito comporta).
+
+### PARTE4 — misura
+
+Banco standard,36profili, seme101,25s, carico macchina1,3-2,8durante
+entrambe le corse (quieto, dentro soglia - vedi PARTE0 di R6 per la
+regola). base(c) rifatta FRESCA (non riusata da BLOCCO R5/R6) per un
+confronto onesto sulla STESSA macchina nello stesso momento.
+
+| id | giorni senza cucina | base(c) | ancora precomposta |
+|---|---|---|---|
+| P01 | 0 | piano t=1 v=17259 8,8s | piano t=4 v=17259 21,8s |
+| P02 | 0 | inconclusa t=4 25,0s | **piano** t=2 12,3s |
+| P03 | 0 | inconclusa t=3 25,0s | **piano** t=3 18,2s |
+| P08 | 0 | piano t=1 v=11429 4,7s | piano t=5 v=11429 18,8s |
+| P10 | 0 | **piano** t=2 v=14741 12,6s | inconclusa t=3 24,9s |
+| P19 | 0 | piano t=2 v=12350 9,1s | piano t=2 v=12350 9,3s |
+| P32 | 0 | piano t=1 v=17259 9,1s | piano t=2 v=17259 12,3s |
+| tutti gli altri29profili | 0 (tranneP29=4) | inconclusa | inconclusa |
+
+**Variabili del modello A: IDENTICHE fra base(c) e ancora precomposta,
+profilo per profilo** (es. P019×17259, P08×11429) - confermato quanto
+già osservato sul primo smoke test: l'ancora non riduce la DIMENSIONE
+del modello (ogni piatto ha comunque la sua VoceA, come prima), riduce
+solo il NUMERO di vincoli di bookkeeping (~28in meno, trascurabile).
+
+**Totali: base(c)5/36, ancora precomposta6/36** - P02 e P03 si
+sbloccano con l'ancora (nuovi), P10 si blocca (perso), gli altri33
+restano identici nell'esito. **Differenza netta: +1profilo, dentro il
+rumore** (base(c) stesso, misurato più volte in BLOCCO R5/R6 sulla
+stessa configurazione, è oscillato fra5e7/36 a seconda del carico
+macchina - +1non è un segnale, è lo stesso ordine di grandezza del
+rumore già documentato).
+
+**Sotto30/36: per decisione presa in anticipo, NON si propone un'altra
+variante del motore.** Diagnosi dei profili che restano bloccati, sotto.
