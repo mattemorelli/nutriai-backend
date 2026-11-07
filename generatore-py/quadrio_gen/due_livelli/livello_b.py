@@ -25,12 +25,22 @@ proporzione (nessuna riduzione possibile); nel caso misto (soglia dentro
 l'intervallo, raro) si fissa comunque alla proporzione, scelta sempre
 corretta verso il giudice ma che rinuncia a un po' di libertà in quel caso.
 """
+import time
 from dataclasses import dataclass
 from fractions import Fraction as F
 from ortools.linear_solver import pywraplp
 from .. import regole as R
 from ..modello import proteine_minime
 from ..catalogo import CAMPI
+
+
+def _rimanente(scadenza):
+    """BLOCCO R4 PARTE1: tempo vero rimasto fino alla scadenza assoluta
+    (time.monotonic()), None se nessuna scadenza è stata data (uso diretto
+    o nei test, nessun limite come prima di questo blocco)."""
+    if scadenza is None:
+        return None
+    return max(0.01, scadenza - time.monotonic())
 
 # Margini tecnici del Livello B (NON soglie nutrizionali): l'arrotondamento
 # del fattore al millesimo (dopo l'LP continuo) sposta ogni nutriente di una
@@ -282,7 +292,11 @@ class LivelloB:
             s.Add(s.Sum(sale_sett) <= float(R.SALE_MEDIA * R.GIORNI - MARGINE_G_B * R.GIORNI) + s_sale_w)
             s.Add(9 * s.Sum(sat_sett) <= float(R.SATURI_MEDIA) * s.Sum(kcal_sett) - MARGINE_SATURI_B * R.GIORNI + s_sat_w)
 
-    def risolvi(self):
+    def risolvi(self, deadline_s=None):
+        """BLOCCO R4 PARTE1: una scadenza vera, non un budget proprio. Senza
+        deadline_s (solo uso diretto/test) nessun limite, come prima."""
+        if deadline_s is not None:
+            self.solver.SetTimeLimit(max(1, int(deadline_s * 1000)))
         status = self.solver.Solve()
         if status != pywraplp.Solver.OPTIMAL and status != pywraplp.Solver.FEASIBLE:
             return None, status
@@ -314,15 +328,15 @@ class LivelloB:
         return out
 
 
-def _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None):
+def _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None, scadenza=None):
     if not voci:
         return set()
     b = LivelloB(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni=giorni, diagnostica=True, olio_fisso=olio_fisso)
-    b.risolvi()
+    b.risolvi(deadline_s=_rimanente(scadenza))
     return {nome for nome, _ in b.vincoli_coinvolti()}
 
 
-def nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None):
+def nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None, scadenza=None):
     """Filtro per rimozione (deletion filter), con un accorgimento contro un
     difetto noto di questo filtro: con vincoli sia di minimo (calorie,
     proteine) sia di massimo (sale, saturi) insieme, togliere piatti a caso
@@ -343,20 +357,22 @@ def nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto,
     punto 1. Assume che `voci` sia già impossibile (chiamare solo dopo un
     risolvi() fallito).
     """
-    cause_originali = _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso)
+    cause_originali = _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso, scadenza)
     nucleo = list(voci)
     for v in list(nucleo):
+        if scadenza is not None and _rimanente(scadenza) <= 0.02:
+            break  # BLOCCO R4 PARTE1: scadenza vera, non si continua a riprovare all'infinito.
         prova = [x for x in nucleo if x is not v]
         if not prova:
             continue
-        cause_prova = _vincoli(catalogo, profilo, kcal, protein_g_min, prova, unico_per_pasto, giorni, olio_fisso)
+        cause_prova = _vincoli(catalogo, profilo, kcal, protein_g_min, prova, unico_per_pasto, giorni, olio_fisso, scadenza)
         if cause_originali & cause_prova:
             nucleo = prova
     return nucleo
 
 
-def vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni, olio_fisso=None):
+def vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni, olio_fisso=None, scadenza=None):
     """I vincoli di aggregato coinvolti nel nucleo minimo (diagnostica)."""
     b = LivelloB(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni=giorni, diagnostica=True, olio_fisso=olio_fisso)
-    b.risolvi()
+    b.risolvi(deadline_s=_rimanente(scadenza))
     return b.vincoli_coinvolti()
