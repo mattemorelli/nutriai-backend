@@ -1012,3 +1012,146 @@ prodotto del tempo scaduto.
 Tutti si riducono alla stessa forma: una proprietà nota e fissa di ogni
 candidato giorno, combinata per somma o per catena cumulativa attraverso
 i 7 giorni. Procedo con l'implementazione (PARTE2).
+
+### PARTE2 — implementazione
+
+Fatto: `livello_a.py` esteso con `giorni=[g]` + `restrizioni` (limiti
+residui invece che totali di settimana) e `metadati_candidato()` (i
+contributi del punto8 e i conteggi 1-7, stessa aritmetica di oggi).
+Nuovo file `due_livelli/scheletro.py`: coordinatore che risolve i 7
+giorni IN ORDINE, verifica i vincoli1-8 sui candidati, e se il Livello B
+fallisce sui grammi taglia il Livello A-giorno responsabile (stesso
+nucleo minimo di ciclo.py, localizzato al giorno). Variante attivabile a
+parte (`scheletro.genera`), non sostituisce `ciclo.genera`. Commit
+91e3549.
+
+Test permanente (punto7 del brief): per ognuno dei 7 piani veri, lo
+scheletro che corrisponde esattamente al piano vero (restrizioni ricavate
+dai giorni PRECEDENTI dello stesso piano vero, non da un solve) è stato
+verificato su OGNI giorno - fissando le scelte vere come vincoli e
+controllando che il Livello A-giorno resti FEASIBLE. **0 violazioni su
+8 profili verificati** (`test_due_livelli_scheletro.py`).
+
+**Bug trovato in PARTE3, non in PARTE2**: vedi sotto.
+
+### PARTE3 — misura
+
+Prima corsa (36 profili, seme101, 25s, con `olio_a_livelli=True,
+informato=True` - la base di lavoro richiesta, "entrambe"): **0/36
+concludono**, quasi tutti a `ricerca_inconclusa` con 84-200 giri. Numero
+che non torna rispetto ai test di PARTE2 (che convergono in <1s senza
+flag): fermato, investigato prima di misurare oltre.
+
+**Causa, trovata per isolamento** (giorno1 da solo, con ciascun flag,
+converge in0,1-0,3s - il bug non è nella costruzione del Livello
+A-giorno):
+
+1. **Suggerimento mai collegato.** Il giro scheletro<->giornate
+   ricostruiva un `LivelloA` nuovo di zecca a ogni taglio sullo stesso
+   giorno (la base di lavoro "variante c" prevedeva il suggerimento dal
+   tentativo precedente, ma non era stato scritto in `scheletro.py`):
+   ogni ri-risolvi partiva a freddo. Con `olio_a_livelli`/`informato`
+   attivi questo bastava a far esplodere i giri. Le restrizioni di un
+   giorno dipendono SOLO dai giorni precedenti (mai dal giorno stesso,
+   provato al punto3 sopra): quando l'unica differenza fra un giro e il
+   successivo è un taglio in più sullo stesso giorno, si può riusare lo
+   stesso oggetto `LivelloA` e il suggerimento dal solver precedente,
+   invece di ricostruire da zero. Corretto con una cache per giorno
+   (`_ottieni_giorno`).
+2. **Un secondo buco, algoritmico non di prestazioni.** La verifica
+   finale (medie settimanali, punto8) tagliava SEMPRE e SOLO l'ultimo
+   giorno, anche quando la causa del fallimento stava nei giorni
+   precedenti: nessun taglio sull'ultimo giorno può risolverlo in quel
+   caso, quindi il giro restava bloccato a tagliare lo stesso giorno
+   all'infinito (osservato su P01 con `informato`: stesso `causa:
+   calorie_media_minimo` ripetuto decine di volte). Corretto con la
+   STESSA escalation già usata nel file per il backtrack su giorno
+   infeasible e per il fallback "nucleo di settimana" di
+   `_taglio_livello_b`: se lo stesso giorno viene tagliato troppe volte
+   di fila (soglia25) per questa causa, il taglio si allarga al giorno
+   precedente. Non una tecnica nuova.
+
+Dopo i due fix (commit be5bf9a), test permanente e smoke test rifatti
+girare: ancora 0 violazioni, 4/4 passati. Rimisurato P01 con `informato`
+da solo: converge, ma in39,2s (sopra i25s) - la soglia di escalation25
+è un compromesso fra i giri sprecati se troppo bassa e il tempo perso a
+insistere sullo stesso giorno se troppo alta; non ritoccata oltre,
+perché non è detto che un numero diverso aiuti IN GENERALE e non solo su
+questo profilo (decisione di disegno, non mia).
+
+**Misura vera, macchina non ferma** (46 minuti fra le due corse, carico
+salito a 5-11 di media durante la corsa scheletro per `corespotlightd`/
+`mds` di macOS - verificato con `ps`, non processi lasciati da questa
+sessione - sceso a~2 per la corsa base: le due corse NON sono state
+fatte a parità di carico, il numero dei GIRI/TENTATIVI non dipende dal
+carico ma il TEMPO sì, quindi i tempi sotto sono da leggere con questo
+margine di dubbio):
+
+| id | base(c): esito/tentativi/tagli/tempo | scheletro+giornate: esito/giri/tagli/tempo |
+|---|---|---|
+| P01 | piano 1/0/9,19s | piano 44/44/12,78s |
+| P02 | inconclusa 4/4/25,01s | inconclusa 26/26/4,72s |
+| P08 | piano 1/0/5,19s | inconclusa 99/99/24,99s |
+| P10 | piano 1/0/7,95s | inconclusa 92/92/25,0s |
+| P18 | piano 3/2/21,31s | inconclusa 86/86/24,99s |
+| P19 | piano 4/3/21,99s | inconclusa 88/88/25,0s |
+| P23 | piano 4/3/21,63s | inconclusa 76/76/25,0s |
+| P32 | piano 1/0/9,42s | piano 29/29/5,4s |
+| tutti gli altri (28 profili) | inconclusa | inconclusa |
+
+**Totali**: base(c) **7/36** concludono (media9,19-25,12s sui tentativi,
+media sui SOLO convergenti13,81s, massimo21,99s). scheletro+giornate
+**2/36** concludono (media sui convergenti9,09s, massimo12,78s - più
+rapido quando converge, ma converge quasi sempre meno spesso). Nessuno
+dei due arriva vicino a30/36: salto il rerun a3semi per entrambe le
+varianti, come previsto dal punto10 del brief.
+
+**P02 torna a concludere? No, in NESSUNA delle due varianti.** Con
+`olio_a_livelli=True, informato=True, usa_suggerimento=True`, base(c)
+resta a `ricerca_inconclusa` (4tentativi,25,01s) esattamente come
+scheletro+giornate - P02 non è un caso rotto da questo blocco, è un
+profilo difficile indipendente dalla scomposizione in giorni.
+
+**Il limite è il motore o il catalogo? Il motore.** Candidati per pasto
+(costruzione del Livello A-giorno1, nessun solve, stessi flag):
+
+| id | esito scheletro | variabili | candidati pranzo/cena |
+|---|---|---|---|
+| P01 | piano | 2448 | 329 |
+| P32 | piano | 2448 | 329 |
+| P03 | inconclusa | 2448 | 329 |
+| P05 | inconclusa | 2448 | 329 |
+| P29 | inconclusa | 2448 | 329 |
+| P08 | inconclusa | 1622 | 191 |
+| P36 | inconclusa | 1493 | 185 |
+
+P01 e P32 (gli unici che concludono) hanno ESATTAMENTE lo stesso numero
+di candidati di P03/P05/P29 (che non concludono): il catalogo non è più
+povero per i profili che falliscono. P08 e P36 hanno MENO candidati di
+P01 eppure falliscono comunque. Il catalogo non è il collo di bottiglia
+qui: è la ricerca che deve soddisfare insieme le3condizioni di media
+settimanale (punto8) E la fattibilità in grammi al Livello B con
+olio/porzioni discretizzate - per la maggioranza dei profili questo
+richiede esplorare molte più combinazioni di quante il ciclo
+taglio+suggerimento-per-giorno riesca a percorrere in25s (quasi tutti i
+casi falliti sono vincolati dal TEMPO, non da `MASSIMO_GIRI=200`: il
+massimo osservato è139giri su36profili, mai vicino al tetto).
+
+### Conclusione, non adottata
+
+Il bug del PARTE3 (suggerimento mai collegato + taglio sempre
+sull'ultimo giorno) era reale e ora è corretto: senza quel fix la
+variante sarebbe stata 0/36 per un difetto di implementazione, non per
+un limite intrinseco. Corretto il bug, il limite che resta (2/36 contro
+7/36 di base(c), sullo stesso catalogo e la stessa configurazione) è
+di ricerca: scomporre la settimana in7problemi piccoli rende OGNI
+singolo giorno quasi istantaneo (confermato in PARTE2), ma il
+coordinamento fra giorni per soddisfare le medie settimanali costa più
+giri di quanti il meccanismo di taglio-e-suggerimento-per-giorno riesca
+a esplorare in25s, per la maggioranza dei profili con `olio_a_livelli`
+e/o `informato` attivi.
+
+Non adotto questa variante come definitiva: resta un parametro
+(`scheletro.genera`, non sostituisce `ciclo.genera`). Si decide in chat.
+
+FINE BLOCCO R5.
