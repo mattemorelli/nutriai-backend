@@ -1914,6 +1914,97 @@ Non misurato quante volte sia accaduto nei blocchi precedenti (R2-R7):
 nessuno di quei blocchi aveva ancora controllato un taglio contro un
 piano vero.
 
-**FERMATO QUI per la regola del brief ("se non è0, fermati e scrivimi
-il primo taglio invalido"). PUNTO5/6 e CONSEGNA non ancora fatti -
-in attesa di decisione.**
+**Deciso con Matteo: proseguire** (il difetto resta descritto sopra, non
+corretto - nessuna delle due proposte autorizzata, "continua" significa
+andare avanti con la misura, non correggere).
+
+### PUNTO5 — piano vero come suggerimento (hint, non fissato)
+
+**Metodo**: Livello A libero (nessuna scelta fissata), ma con un hint
+completo sul piano vero (scelta, step informato più vicino, livello
+olio - stesso criterio fattore≥1 di PUNTO2 - e i bit u/c/ss derivati).
+Ciclo A→B identico a `ciclo.genera` (stesso codice riusato, solo con
+l'hint iniziale in più), scadenza25s.
+
+| id | esito | tentativi | tagli | tempo | confronto con base(c) |
+|---|---|---|---|---|---|
+| P01 | piano | 1 | 0 | 7,0s | uguale (già banale) |
+| P02 | **piano** | 1 | 0 | 7,0s | **base(c) non conclude mai, nemmeno a300s** |
+| P03 | **piano** | 1 | 0 | 7,0s | base(c) serviva40,4s/6tentativi |
+| P04 | inconclusa | 4 | 4 | 25,0s | uguale (base(c) non conclude nemmeno a300s) |
+| P05 | inconclusa | 4 | 4 | 25,0s | uguale (base(c) non conclude nemmeno a300s) |
+| P06 | **piano** | 1 | 0 | 6,9s | **base(c) non conclude mai, nemmeno a300s** |
+| P08 | inconclusa | 8 | 8 | 24,6s | **peggio - base(c) banale,4,7s,0tagli** |
+
+**Risultato misto, ma istruttivo**. Per3profili (P02,P03,P06) l'hint
+sblocca o accelera drasticamente - **P02 e P06 non concludono MAI in
+base(c) nemmeno a300s, ma CONVERGONO in7s con l'hint**: prova diretta
+che il piano vero resta raggiungibile, il problema per questi profili
+è la ricerca che non lo trova, non un'esclusione. Per P08 (banale senza
+hint) l'hint PEGGIORA le cose (8tagli invece di0): verificato che non è
+un difetto del test - il Livello A CON l'hint trova comunque una
+soluzione FEASIBLE in3,4s (controllato isolatamente) - il peggioramento
+è nel Livello B successivo: l'hint guida CP-SAT verso una variante
+VICINA al piano vero ma non identica (gli hint sono un suggerimento, non
+un vincolo), e quella variante specifica risulta più ostica per il
+Livello B di quanto lo sia la soluzione che Level A trova DA SOLO senza
+alcun hint. Per P04/P05 l'hint non cambia l'esito (restano inconclusi).
+
+**Lettura**: l'hint non è una garanzia di riprodurre esattamente il
+piano vero (è un suggerimento, CP-SAT può deviare), ma QUANDO converge
+vicino al piano vero i risultati sono netti (P02,P06: da "mai" a7s).
+Conferma, non contraddice, la diagnosi di PARTE1-3: il piano vero è
+raggiungibile, il collo di bottiglia è la ricerca.
+
+### PUNTO6 — punti2e4 come test permanenti
+
+- Punto2/3 (`test_livello_b_accetta_i_piani_veri_fissati`, già scritto
+  e passante,0violazioni): resta com'è, nessuna modifica necessaria.
+- Punto4 (`test_nessun_taglio_esclude_un_piano_vero`, nuovo): stessa
+  misura di PUNTO4 (base(c),7piani veri,300s, `nucleo_minimo`
+  tracciato), ma come test permanente - marcato **xfail(strict=True)**
+  con la diagnosi del difetto come motivazione: oggi FALLISCE per
+  costruzione (il difetto è reale e riproducibile), xfail lo rende
+  visibile come "difetto noto, tracciato" invece di un rosso ordinario
+  - se in futuro `nucleo_minimo` viene corretto, `strict=True` lo
+  segnalerà come "inaspettatamente passato", promemoria per togliere il
+  marcatore.
+
+### CONSEGNA
+
+**Risposta diretta: i piani veri restano raggiungibili - il problema
+PRINCIPALE è la ricerca, non un difetto che toglie piani validi** - con
+UN difetto reale trovato e descritto (non corretto), che non è la causa
+prevalente della non convergenza.
+
+- **PUNTO1**: 3/7 concludono in base(c) a25s (P01,P08 banali;P03
+  lento),4/7 non concludono nemmeno a300s (P02,P04,P05,P06).
+- **PUNTO2/3**: **0 difetti nel Livello B**, con e senza olio a
+  livelli, quando i livelli si scelgono insieme per pasto (non uno alla
+  volta) - i piani veri passano sempre. Il fallimento iniziale (6/7
+  violazioni) era un artefatto del metodo di test, non del motore.
+- **PUNTO4**: **1 difetto reale trovato** in `nucleo_minimo` (filtro
+  per rimozione degenera su cause di minimo - kcal_min, proteine - a un
+  nucleo di dimensione1 arbitrario, che può escludere un piatto del
+  piano vero). Portata limitata:3tagli invalidi su196totali,3profili
+  su7, sempre la stessa dinamica. Non corretto (due proposte scritte,
+  decisione di Matteo).
+- **PUNTO5**: il suggerimento del piano vero completo sblocca
+  ISTANTANEAMENTE2profili che in base(c) non concludono MAI nemmeno a
+  300s (P02,P06) - la prova più diretta di questo blocco che il piano
+  vero è raggiungibile e il motore, lasciato a sé, semplicemente non lo
+  trova in tempo per la maggioranza dei profili.
+
+**Il difetto di PUNTO4 non spiega la non convergenza generale**: è
+emerso SOLO su3dei7profili, sempre come SOTTOPRODOTTO di una ricerca
+già in difficoltà (un candidato Level A sotto-calorico, non il piano
+vero), mai come causa di un fallimento che altrimenti sarebbe riuscito.
+PUNTO5 lo conferma indipendentemente: con l'hint (nessuna correzione al
+difetto di PUNTO4), P02 e P06 convergono comunque in7s - il difetto non
+li blocca quando la ricerca è ben indirizzata.
+
+**Non corretto nessun difetto** (regola del brief): descritto, non
+implementato. Non adottata nessuna variante (questo blocco non ne
+proponeva). Si decide in chat.
+
+FINE BLOCCO R8.

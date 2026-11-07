@@ -183,3 +183,51 @@ def test_livello_b_accetta_i_piani_veri_fissati(olio_a_livelli):
                 problemi.append((pid, f"giorno_{g}_infeasible", None))
     assert profili_verificati >= 5
     assert problemi == [], f"{len(problemi)} violazioni ({'olio_a_livelli' if olio_a_livelli else 'olio_continuo'}): {problemi}"
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "BLOCCO R8 PUNTO4: difetto confermato in nucleo_minimo (livello_b.py, "
+    "righe 339-371) per le cause di MINIMO (kcal_min, proteine) - il filtro "
+    "per rimozione degenera a un nucleo di dimensione 1 arbitrario (l'ultimo "
+    "piatto non viene mai testato, riga 366 'if not prova: continue'), che "
+    "può escludere un piatto del piano vero senza colpa. Vedi notte.md, "
+    "BLOCCO R8 PUNTO4, per la diagnosi completa e le due correzioni proposte "
+    "(non implementate, in attesa di decisione). strict=True: se questo "
+    "test comincia a passare, vuol dire che il difetto è stato corretto - "
+    "togliere allora il marcatore xfail, non lasciarlo."
+))
+def test_nessun_taglio_esclude_un_piano_vero():
+    """BLOCCO R8 PUNTO4: base(c) sui 7 piani veri a 300s, con
+    `ciclo.nucleo_minimo` tracciato (ogni chiamata registra il nucleo
+    esatto) - per ogni nucleo capturato, se le sue chiavi (giorno,pasto,
+    ricetta_id) sono TUTTE nel piano vero di quel profilo, il taglio
+    `sum(scelta)<=len-1` lo escluderebbe. Deve dare 0 tagli invalidi.
+    """
+    from quadrio_gen.due_livelli import ciclo
+
+    cat = _catalogo()
+    profili_verificati = 0
+    tagli_invalidi = []
+    _originale = ciclo.nucleo_minimo
+    catture = []
+
+    def _wrapper(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None, scadenza=None):
+        nucleo = _originale(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso, scadenza)
+        catture.append([(v.giorno, v.pasto, v.ricetta.riga["id"]) for v in nucleo])
+        return nucleo
+
+    ciclo.nucleo_minimo = _wrapper
+    try:
+        for pid, profilo, giorni_veri in _piani_veri(cat):
+            profili_verificati += 1
+            reali = {(gi, pasto, r.riga["id"]) for gi, giorno in enumerate(giorni_veri, 1) for pasto, r, f, o, av in giorno}
+            catture.clear()
+            ciclo.genera(cat, profilo["kcal"], 101, profilo, deadline_s=300, olio_a_livelli=True, informato=True, usa_suggerimento=True)
+            for nucleo in catture:
+                keys = set(nucleo)
+                if keys and keys <= reali:
+                    tagli_invalidi.append((pid, nucleo))
+    finally:
+        ciclo.nucleo_minimo = _originale
+    assert profili_verificati >= 5
+    assert tagli_invalidi == [], f"{len(tagli_invalidi)} tagli invalidi: {tagli_invalidi[:3]}"
