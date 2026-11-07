@@ -48,27 +48,75 @@ def _piani_veri(cat):
 
 def fissa_piano_vero(a, giorni_veri, olio_a_livelli):
     """Fissa le scelte del Livello A al piano vero esatto; con olio a
-    livelli, fissa anche il livello (ridotto/normale) più vicino
-    all'olio reale usato in quel pasto. Ritorna le chiavi (giorno,pasto,
-    ricetta_id) del piano vero non ammissibili nel Livello A - vuota se
-    tutto torna (atteso, già provato dal test permanente di BLOCCO
-    R2/R5 su queste stesse condizioni necessarie)."""
+    livelli, fissa anche i livelli (ridotto/normale) più vicini
+    all'olio reale - ma scelti INSIEME per ogni pasto, non piatto per
+    piatto: "normale" è fisso al fattore1 (livello_b.py, _aggiungi -
+    "l'olio non scala con la porzione"), compatibile solo se il fattore
+    reale >=1; e la somma dei livelli scelti in un pasto deve restare
+    sotto OLIO_PASTO (15g) - un vincolo che lega i piatti dello STESSO
+    pasto fra loro, quindi il livello più vicino per un piatto preso da
+    solo può essere incompatibile col livello più vicino di un altro
+    piatto nello stesso pasto anche se ENTRAMBI singolarmente ammissibili
+    (misurato: P05/P06, due piatti nello stesso pasto, 12+5=17g>15g
+    scegliendo ognuno il proprio livello più vicino indipendentemente,
+    mentre Livello A lasciato libero trova subito una combinazione
+    valida - vedi notte.md BLOCCO R8 punto2). Si enumerano le
+    combinazioni ammesse (2^n, n piccolo per pasto) e si tiene quella
+    più vicina in somma di distanza assoluta, fra quelle sotto
+    OLIO_PASTO. Ritorna le chiavi (giorno,pasto,ricetta_id) del piano
+    vero non ammissibili nel Livello A - vuota se tutto torna (atteso,
+    già provato dal test permanente di BLOCCO R2/R5)."""
     scelti_reali = {}
+    fattori_reali = {}
     for gi, giorno in enumerate(giorni_veri, 1):
         for pasto, r, fattore, oli, avanzo in giorno:
-            scelti_reali[(gi, pasto, r.riga["id"])] = sum(oli.values()) if oli else F(0)
+            chiave = (gi, pasto, r.riga["id"])
+            scelti_reali[chiave] = sum(oli.values()) if oli else F(0)
+            fattori_reali[chiave] = fattore
     indice = {(v.giorno, v.pasto, v.ricetta.riga["id"]): v for v in a.voci}
     mancanti = [k for k in scelti_reali if k not in indice]
     if mancanti:
         return mancanti
     for k, v in indice.items():
-        scelto = k in scelti_reali
-        a.m.add(v.scelta == (1 if scelto else 0))
-        if scelto and olio_a_livelli and v.olio_livelli is not None and v.olio_livelli[2] is not None:
+        a.m.add(v.scelta == (1 if k in scelti_reali else 0))
+    if not olio_a_livelli:
+        return []
+    per_pasto = {}
+    fisso_per_pasto = {}
+    for k, v in indice.items():
+        if k not in scelti_reali or v.olio_livelli is None:
+            continue
+        chiave_pasto = (k[0], k[1])
+        if v.olio_livelli[2] is None:
+            fisso_per_pasto[chiave_pasto] = fisso_per_pasto.get(chiave_pasto, 0) + v.olio_livelli[0]
+            continue
+        per_pasto.setdefault(chiave_pasto, []).append((k, v))
+    import itertools
+    for chiave_pasto, voci_olio in per_pasto.items():
+        base = fisso_per_pasto.get(chiave_pasto, 0)
+        opzioni = []
+        for k, v in voci_olio:
             ridotto, normale, extra = v.olio_livelli
             reale = float(scelti_reali[k])
-            vicino_normale = abs(reale - normale) < abs(reale - ridotto)
-            a.m.add(extra == (1 if vicino_normale else 0))
+            compat_normale = fattori_reali[k] >= 1
+            scelte = [(ridotto, 0)] + ([(normale, 1)] if compat_normale else [])
+            opzioni.append((v, reale, scelte))
+        migliore = None
+        for combinazione in itertools.product(*(o[2] for o in opzioni)):
+            totale = base + sum(val for val, _ in combinazione)
+            if totale > R.OLIO_PASTO:
+                continue
+            distanza = sum(abs(opzioni[i][1] - combinazione[i][0]) for i in range(len(opzioni)))
+            if migliore is None or distanza < migliore[0]:
+                migliore = (distanza, combinazione)
+        if migliore is None:
+            # Nessuna combinazione sta sotto OLIO_PASTO neppure al minimo:
+            # non dovrebbe succedere (il piano vero è verificato valido),
+            # si tiene comunque quella di somma minima per non bloccare
+            # il resto del test - verrà segnalato come INFEASIBLE a valle.
+            migliore = (None, min(itertools.product(*(o[2] for o in opzioni)), key=lambda c: sum(v for v, _ in c)))
+        for (v, _, _), (_, extra_val) in zip(opzioni, migliore[1]):
+            a.m.add(v.olio_livelli[2] == extra_val)
     return []
 
 

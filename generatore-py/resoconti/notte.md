@@ -1786,3 +1786,50 @@ produce un piano per quel profilo, come già noto dai blocchi precedenti).
 **3/7 concludono** (P01,P08 banali;P03 solo con più tempo),**4/7
 no nemmeno a300s** (P02,P04,P05,P06) - stessa firma già vista nei
 blocchi precedenti sugli stessi profili.
+
+### PUNTO2/3 — piano vero fissato, solo Livello B (con e senza olio a livelli)
+
+**Metodo**: per ognuno dei7piani veri, fissati ESATTAMENTE i piatti del
+Livello A (vincolo rigido per ogni voce), poi solo Livello B (settimana
+intera + ogni giornata separata). Con olio a livelli, il livello
+(ridotto/normale) va scelto anche lui - non piatto per piatto in
+isolamento, ma INSIEME per ogni pasto (vedi sotto il perché), fra i
+soli livelli compatibili col fattore vero: "normale" è fisso al
+fattore1 (livello_b.py - "l'olio non scala con la porzione"), quindi è
+compatibile solo se il fattore vero≥1.
+
+**Primo tentativo (livello scelto piatto per piatto, indipendentemente)
+ha dato6violazioni su7**, con le due cause diverse previste dal brief:
+- P01 (giorno6) e P02 (giorno1): Livello B infeasible sulla giornata.
+- P05 e P06: persino il FISSAGGIO del Livello A risultava infeasible
+  (prima ancora di arrivare al Livello B).
+
+**Diagnosi (non un difetto, un artefatto del metodo di test)**: isolato
+il colpevole caso per caso (nucleo_minimo + un controllo manuale dei
+vincoli rigidi). Per P01/P02 la causa era aver ignorato il vincolo
+fattore≥1 per "normale" (corretto, 2casi rientrati). Il residuo
+P05/P06 aveva una causa diversa e più istruttiva: nello STESSO pasto
+(P05 giorno3 cena) **due piatti con olio**, ciascuno con un livello più
+vicino AL PROPRIO valore reale preso da solo, la cui SOMMA supera
+OLIO_PASTO=15g (12+5=17g) - un vincolo che lega i DUE piatti dello
+stesso pasto, non uno alla volta. Prova diretta che non è un difetto:
+lasciando i livelli LIBERI (non fissati) sulla stessa identica selezione
+di piatti, il Livello A trova SUBITO (OPTIMAL) una combinazione valida -
+la selezione non è mai stata il problema, solo il metodo "un piatto
+alla volta" per scegliere il livello da fissare nel test.
+
+**Corretto il metodo di test** (non il motore): i livelli si scelgono
+ora INSIEME per ogni pasto, enumerando le combinazioni ammesse (2^n,
+n piccolo) e tenendo quella più vicina in somma di distanza assoluta
+fra quelle che restano sotto OLIO_PASTO. **Con questa correzione:
+0violazioni su7piani veri, sia con olio a livelli sia con olio
+continuo** (`test_due_livelli_validita_b.py`, parametrizzato sulle due
+varianti).
+
+**Risposta a metà del brief punto3** ("se il piano vero passa senza
+livelli ma non con i livelli, i livelli tolgono piani validi"): **NO,
+non è così** - passano entrambi, 0violazioni. Il fallimento iniziale
+era nel modo di fissare il test (un piatto alla volta), non nella
+variante olio a livelli stessa, che resta corretta quando il livello si
+sceglie insieme per pasto (esattamente come fa il Livello A quando è
+libero di scegliere).
