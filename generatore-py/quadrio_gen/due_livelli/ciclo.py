@@ -57,7 +57,7 @@ def _olio_fisso_risolto(scelti, solver):
     return out
 
 
-def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza):
+def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza, tagli_corretti=True):
     """BLOCCO R9 PARTE1 (decisione permanente, vedi decisioni-notte.md):
     il tipo di taglio dipende dalla causa diagnosticata (prepara_taglio,
     livello_b.py) - 'nucleo' (filtro per rimozione, solo cause di TETTO:
@@ -69,7 +69,17 @@ def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, u
     la scadenza VERA prima di procedere - se è già passata, si ferma
     senza applicare un taglio (il ciclo tornerà "non concluso" al
     prossimo giro).
+
+    tagli_corretti=False (BLOCCO R9 PARTE3, solo per la colonna di
+    misura "base (c)" prima della correzione): usa il VECCHIO
+    `_nucleo_da_tagliare` (filtro per rimozione sempre, il difetto di
+    BLOCCO R8 PUNTO4) - solo per confronto, mai il percorso di default.
     """
+    if not tagli_corretti:
+        nucleo = _nucleo_da_tagliare(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+        if nucleo is not None:
+            a.aggiungi_taglio([v.scelta for v in nucleo])
+        return
     taglio = _decidi_taglio(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
     if taglio is None:
         return
@@ -169,7 +179,7 @@ def _hint_fra_modelli(a_destinazione, a_origine, solver_origine):
 
 def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False,
            num_workers=None, tolleranza_ottimo=None, instrumenta=False, usa_suggerimento=False, ancora_precomposta=False,
-           usa_costruttore=False, budget_costruttore_s=2.5):
+           usa_costruttore=False, budget_costruttore_s=2.5, tagli_corretti=True):
     """BLOCCO R4 PARTE1: una sola scadenza VERA (assoluta, time.monotonic()),
     non un budget proprio per ogni pezzo. Ogni solve del Livello A, ogni
     solve del Livello B e la ricerca del nucleo minimo ricevono il tempo
@@ -263,7 +273,7 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
             if _rimanente(scadenza) <= 0.02:
                 return fine('ricerca_inconclusa')
             t0 = time.monotonic()
-            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza, tagli_corretti)
             tempo_nucleo += time.monotonic() - t0
             if usa_suggerimento:
                 a.imposta_suggerimento(solver)
@@ -282,7 +292,7 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
             if _rimanente(scadenza) <= 0.02:
                 return fine('ricerca_inconclusa')
             t0 = time.monotonic()
-            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza, tagli_corretti)
             tempo_nucleo += time.monotonic() - t0
             if usa_suggerimento:
                 a.imposta_suggerimento(solver)
