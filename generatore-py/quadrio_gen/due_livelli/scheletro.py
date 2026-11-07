@@ -83,6 +83,36 @@ def _costruisci_giorno(catalogo, kcal, profilo, seme, protein_g_min, olio_a_live
     return a
 
 
+def _ottieni_giorno(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli, informato, g, restrizioni, tagli_per_giorno, cache):
+    """Variante c (suggerimento dal tentativo precedente): se le restrizioni
+    di g non sono cambiate da un giro all'altro (cioè nessun giorno PRIMA di
+    g è stato ritoccato: le restrizioni dipendono solo da _costruisci_restrizioni
+    su range(1,g)), il nuovo taglio è l'unica differenza dal modello già
+    costruito per g - si riusa lo stesso oggetto LivelloA, si aggiunge solo
+    il taglio nuovo e si parte dalla soluzione precedente come suggerimento,
+    invece di ricostruire e risolvere da zero a ogni giro (ciò che causava
+    centinaia di giri per via di una ricerca sempre a freddo, vedi notte.md)."""
+    tagli_g = tagli_per_giorno.get(g, [])
+    voce = cache.get(g)
+    if voce is not None and voce['restrizioni'] == restrizioni and len(tagli_g) >= voce['n_tagli']:
+        a = voce['a']
+        nuovi = tagli_g[voce['n_tagli']:]
+        if nuovi:
+            indice = {(v.pasto, v.ricetta.riga['id']): v.scelta for v in a.voci}
+            for nucleo in nuovi:
+                variabili = [indice[k] for k in nucleo if k in indice]
+                if variabili:
+                    a.aggiungi_taglio(variabili)
+            if voce['solver'] is not None:
+                a.imposta_suggerimento(voce['solver'])
+        voce['n_tagli'] = len(tagli_g)
+        return a, voce
+    a = _costruisci_giorno(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli, informato, g, restrizioni, tagli_per_giorno)
+    voce = {'a': a, 'restrizioni': restrizioni, 'n_tagli': len(tagli_g), 'solver': None}
+    cache[g] = voce
+    return a, voce
+
+
 def _verifica_finale(catalogo, kcal, protein_g_min, profilo, candidati):
     """Le sole condizioni di settimana che non si possono imporre un
     giorno alla volta (servono tutti e 7): quote minime, e le 3 condizioni
@@ -125,17 +155,23 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
     scadenza = inizio + deadline_s
     tagli_per_giorno = defaultdict(list)
     candidati = {}
+    cache_giorno = {}
     giri = 0
     tagli = 0
     log = []
     g = 1
+    finale_giorno_taglio = R.GIORNI
+    finale_tentativi = 0
+    SOGLIA_ESCALATION_FINALE = 25
     while True:
         if _rimanente(scadenza) <= 0.05 or giri >= MASSIMO_GIRI:
             return {'esito': 'ricerca_inconclusa', 'giri': giri, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
         if g <= R.GIORNI:
             restrizioni = _costruisci_restrizioni(candidati, g)
-            a = _costruisci_giorno(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli, informato, g, restrizioni, tagli_per_giorno)
+            a, voce_cache = _ottieni_giorno(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli, informato, g, restrizioni, tagli_per_giorno, cache_giorno)
             scelti, status, solver = a.risolvi(deadline_s=_rimanente(scadenza))
+            if status in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+                voce_cache['solver'] = solver
             if status == cp_model.INFEASIBLE:
                 restrizioni_vuote = (
                     not restrizioni['usi_principale'] and not restrizioni['usi_spuntino']
@@ -166,13 +202,24 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
         # Tutti e 7 i giorni hanno un candidato.
         cause = _verifica_finale(catalogo, kcal, protein_g_min, profilo, candidati)
         if cause:
-            log.append({'livello': 'scheletro_finale', 'giorno': R.GIORNI, 'causa': cause})
-            nucleo_keys = [(v.pasto, v.ricetta.riga['id']) for v in candidati[R.GIORNI][1]]
-            tagli_per_giorno[R.GIORNI].append(nucleo_keys)
-            candidati.pop(R.GIORNI, None)
-            g = R.GIORNI
+            log.append({'livello': 'scheletro_finale', 'giorno': finale_giorno_taglio, 'causa': cause})
+            nucleo_keys = [(v.pasto, v.ricetta.riga['id']) for v in candidati[finale_giorno_taglio][1]]
+            tagli_per_giorno[finale_giorno_taglio].append(nucleo_keys)
+            for g2 in range(finale_giorno_taglio, R.GIORNI + 1):
+                candidati.pop(g2, None)
+            g = finale_giorno_taglio
             tagli += 1
             giri += 1
+            finale_tentativi += 1
+            if finale_tentativi >= SOGLIA_ESCALATION_FINALE and finale_giorno_taglio > 1:
+                # Tagliare solo l'ultimo giorno non basta a risolvere questa
+                # causa di settimana (media su 7 giorni): il taglio si allarga
+                # al giorno precedente, stesso principio del backtrack su
+                # giorno infeasible qui sopra e del fallback "nucleo di
+                # settimana" di _taglio_livello_b - mai inventato apposta,
+                # la stessa idea già accettata altrove in questo file.
+                finale_giorno_taglio -= 1
+                finale_tentativi = 0
             continue
         scelti_tot = [v for gg in range(1, R.GIORNI + 1) for v in candidati[gg][1]]
         unico_per_pasto = {}
