@@ -185,49 +185,61 @@ def test_livello_b_accetta_i_piani_veri_fissati(olio_a_livelli):
     assert problemi == [], f"{len(problemi)} violazioni ({'olio_a_livelli' if olio_a_livelli else 'olio_continuo'}): {problemi}"
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "BLOCCO R8 PUNTO4: difetto confermato in nucleo_minimo (livello_b.py, "
-    "righe 339-371) per le cause di MINIMO (kcal_min, proteine) - il filtro "
-    "per rimozione degenera a un nucleo di dimensione 1 arbitrario (l'ultimo "
-    "piatto non viene mai testato, riga 366 'if not prova: continue'), che "
-    "può escludere un piatto del piano vero senza colpa. Vedi notte.md, "
-    "BLOCCO R8 PUNTO4, per la diagnosi completa e le due correzioni proposte "
-    "(non implementate, in attesa di decisione). strict=True: se questo "
-    "test comincia a passare, vuol dire che il difetto è stato corretto - "
-    "togliere allora il marcatore xfail, non lasciarlo."
-))
 def test_nessun_taglio_esclude_un_piano_vero():
-    """BLOCCO R8 PUNTO4: base(c) sui 7 piani veri a 300s, con
-    `ciclo.nucleo_minimo` tracciato (ogni chiamata registra il nucleo
-    esatto) - per ogni nucleo capturato, se le sue chiavi (giorno,pasto,
-    ricetta_id) sono TUTTE nel piano vero di quel profilo, il taglio
-    `sum(scelta)<=len-1` lo escluderebbe. Deve dare 0 tagli invalidi.
+    """BLOCCO R9 PARTE1 punto3: base(c) sui 7 piani veri a 300s, con
+    `ciclo._decidi_taglio` tracciato (ogni chiamata registra il taglio
+    esatto deciso - tipo, giorno, insieme). Due condizioni di invalidità
+    diverse per tipo (brief R9 punto3):
+    - 'nucleo'/'combinazione': invalido se le chiavi (giorno,pasto,
+      ricetta_id) dell'insieme tagliato sono TUTTE nel piano vero (il
+      piano vero le ha tutte scelte=1, il taglio sum(insieme)<=len-1
+      le escluderebbe).
+    - 'copertura': invalido se il piano vero di QUEL GIORNO ha tutti i
+      piatti dentro l'insieme S tagliato (il piano vero sceglie 0
+      piatti fuori da S quel giorno, il taglio sum(fuori_da_S)>=1 lo
+      escluderebbe).
+    Deve dare 0 tagli invalidi (non più xfail da BLOCCO R9: il difetto
+    di BLOCCO R8 PUNTO4 è corretto dalla classificazione per tipo di
+    causa - vedi decisioni-notte.md).
     """
     from quadrio_gen.due_livelli import ciclo
 
     cat = _catalogo()
     profili_verificati = 0
     tagli_invalidi = []
-    _originale = ciclo.nucleo_minimo
+    _originale = ciclo._decidi_taglio
     catture = []
 
-    def _wrapper(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None, scadenza=None):
-        nucleo = _originale(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso, scadenza)
-        catture.append([(v.giorno, v.pasto, v.ricetta.riga["id"]) for v in nucleo])
-        return nucleo
+    def _wrapper(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza):
+        taglio = _originale(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+        if taglio is not None:
+            catture.append({
+                "tipo": taglio["tipo"], "giorno": taglio["giorno"],
+                "chiavi": [(v.giorno, v.pasto, v.ricetta.riga["id"]) for v in taglio["insieme"]],
+            })
+        return taglio
 
-    ciclo.nucleo_minimo = _wrapper
+    ciclo._decidi_taglio = _wrapper
     try:
         for pid, profilo, giorni_veri in _piani_veri(cat):
             profili_verificati += 1
             reali = {(gi, pasto, r.riga["id"]) for gi, giorno in enumerate(giorni_veri, 1) for pasto, r, f, o, av in giorno}
+            reali_per_giorno = {}
+            for gi, giorno in enumerate(giorni_veri, 1):
+                reali_per_giorno[gi] = {(pasto, r.riga["id"]) for pasto, r, f, o, av in giorno}
             catture.clear()
             ciclo.genera(cat, profilo["kcal"], 101, profilo, deadline_s=300, olio_a_livelli=True, informato=True, usa_suggerimento=True)
-            for nucleo in catture:
-                keys = set(nucleo)
-                if keys and keys <= reali:
-                    tagli_invalidi.append((pid, nucleo))
+            for taglio in catture:
+                chiavi = set(taglio["chiavi"])
+                if taglio["tipo"] == "copertura":
+                    reali_giorno = reali_per_giorno.get(taglio["giorno"], set())
+                    insieme_giorno = {(p, rid) for (_, p, rid) in chiavi}
+                    if reali_giorno and reali_giorno <= insieme_giorno:
+                        tagli_invalidi.append((pid, taglio))
+                else:
+                    if chiavi and chiavi <= reali:
+                        tagli_invalidi.append((pid, taglio))
     finally:
-        ciclo.nucleo_minimo = _originale
+        ciclo._decidi_taglio = _originale
     assert profili_verificati >= 5
     assert tagli_invalidi == [], f"{len(tagli_invalidi)} tagli invalidi: {tagli_invalidi[:3]}"

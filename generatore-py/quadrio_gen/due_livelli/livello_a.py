@@ -755,6 +755,24 @@ class LivelloA:
         """
         self.m.add(sum(scelte_vietate) <= len(scelte_vietate) - 1)
 
+    def aggiungi_taglio_copertura(self, giorno, voci_scelte):
+        """BLOCCO R9 PARTE1: taglio di copertura, valido SOLO per cause di
+        MINIMO (kcal_min, proteine - mai per TETTI o cause MISTE/non
+        diagnosticate, vedi livello_b.py/prepara_taglio e decisioni-
+        notte.md). `voci_scelte` è l'insieme S proposto per `giorno` (le
+        VoceA scelte quel giorno nel tentativo appena fallito): un minimo
+        non soddisfatto da S non può mai essere risolto togliendo piatti
+        (un filtro per rimozione degenera, BLOCCO R8 PUNTO4) - qui invece
+        si impone che ALMENO UN piatto scelto quel giorno sia fuori da S,
+        senza decidere quale: in quel giorno deve cambiare qualcosa, ma
+        quale piatto aggiungere/sostituire resta alla ricerca successiva.
+        Mai più stretto del vero: non esclude S stesso né nessun piatto
+        specifico, solo "S intero, senza nessuna variazione" come esito.
+        """
+        ids_scelte = {id(v) for v in voci_scelte}
+        fuori = [v.scelta for v in self.voci if v.giorno == giorno and id(v) not in ids_scelte]
+        self.m.add(sum(fuori) >= 1)
+
     def risolvi(self, deadline_s=20.0, num_workers=None, tolleranza_ottimo=None, instrumenta=False, ferma_su_scarto_zero=False):
         """BLOCCO R4 PARTE3/4: num_workers (None = R.WORKERS_RICERCA_PRINCIPALE,
         misura (b)); tolleranza_ottimo (None = stop_after_first_solution come

@@ -2008,3 +2008,34 @@ implementato. Non adottata nessuna variante (questo blocco non ne
 proponeva). Si decide in chat.
 
 FINE BLOCCO R8.
+
+## BLOCCO R9 — correzione dei tagli + costruttore (7 novembre 2026, in chat)
+
+Base: "entrambe" + suggerimento (c). Nessuna variante nuova del motore
+su questo punto - solo una correzione (PARTE1) e uno strumento nuovo
+separato (PARTE2, il costruttore).
+
+### PARTE1 — correzione dei tagli (decisione presa)
+
+Classificazione implementata in `livello_b.py` (`tipo_causa`,
+`classifica_causa`, `prepara_taglio`): TETTO (kcal massime, sale,
+saturi, olio, pane, porzioni massime - ogni limite superiore) o MINIMO
+(kcal_min, proteine - ogni limite inferiore); MISTA se entrambe insieme
+o se nessuna causa è diagnosticabile (un vincolo rigido, mai
+scarto-avvolto - lo stesso caso di BLOCCO R8 PUNTO4). Taglio per tipo:
+solo TETTI → filtro per rimozione (invariato); solo MINIMI → taglio di
+copertura sulla giornata (`LivelloA.aggiungi_taglio_copertura`, "almeno
+un piatto fuori da S"); MISTA → combinazione esatta intera (invariato).
+Wired in `ciclo.py` (`_decidi_taglio`, usato da `_taglio_a_nucleo_minimo`
+- solo nel percorso di `genera()`/base(c); `genera_elastico()` resta sul
+vecchio `_nucleo_da_tagliare`, variante parcheggiata, fuori perimetro).
+
+**Test permanente aggiornato** (`test_nessun_taglio_esclude_un_piano_vero`,
+`test_due_livelli_validita_b.py`): due condizioni di invalidità per
+tipo (nucleo/combinazione: chiavi tutte nel piano vero; copertura:
+piano vero di quel giorno tutto dentro S). **xfail rimosso: PASSA
+(0 tagli invalidi su 7 piani veri a 300s)** - il difetto di BLOCCO R8
+PUNTO4 è corretto. Regola scritta in `decisioni-notte.md` come
+permanente. Suite esistente: 8/8 passano, nessuna regressione.
+
+Commit a fine PARTE1.

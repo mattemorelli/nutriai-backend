@@ -376,3 +376,56 @@ def vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per
     b = LivelloB(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni=giorni, diagnostica=True, olio_fisso=olio_fisso)
     b.risolvi(deadline_s=_rimanente(scadenza))
     return b.vincoli_coinvolti()
+
+
+# BLOCCO R9 PARTE1 (decisione permanente, vedi decisioni-notte.md): il
+# filtro per rimozione (nucleo_minimo) è valido SOLO per cause di TETTO
+# (un limite superiore - kcal massime, sale, saturi, olio, pane, porzioni
+# massime): aggiungere piatti non può mai farlo rientrare, solo togliere
+# piatti può farlo rientrare, quindi "il sottoinsieme minimo che lo
+# supera ancora" è un'informazione vera. Per cause di MINIMO (kcal_min,
+# proteine) è l'opposto: togliere piatti aggrava sempre un minimo, mai lo
+# risolve, quindi il filtro degenera a un nucleo arbitrario di dimensione
+# 1 (BLOCCO R8 PUNTO4, difetto confermato) - niente filtro per queste,
+# un taglio di copertura (LivelloA.aggiungi_taglio_copertura) invece.
+CAUSE_MINIMO = ('kcal_min', 'proteine')
+
+
+def tipo_causa(nome):
+    """'minimo' se il nome del vincolo diagnostico comincia per una delle
+    CAUSE_MINIMO (kcal_min_*, kcal_min_settimana, proteine_*), altrimenti
+    'tetto' (olio_pasto_*, olio_giorno_*, pane_*, kcal_max_*, sale_*,
+    saturi_settimana - tutti limiti superiori)."""
+    return 'minimo' if nome.startswith(CAUSE_MINIMO) else 'tetto'
+
+
+def classifica_causa(cause):
+    """(tetti, minimi): i due sottoinsiemi di `cause` per tipo - vuoti se
+    assenti. `cause` vuoto (nessun vincolo diagnosticabile con scarto
+    positivo, quindi la vera causa è un vincolo RIGIDO mai scarto-avvolto
+    - BLOCCO R8 PUNTO4) resta (set(),set()): il chiamante lo tratta come
+    MISTA (brief R9 punto1: "se la diagnosi non è sicura, MISTA")."""
+    tetti = {c for c in cause if tipo_causa(c) == 'tetto'}
+    minimi = {c for c in cause if tipo_causa(c) == 'minimo'}
+    return tetti, minimi
+
+
+def prepara_taglio(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso=None, scadenza=None):
+    """Decide il TIPO di taglio valido in base alla causa diagnosticata
+    sull'insieme ORIGINALE `voci` (non dopo nessuna riduzione): ritorna
+    {'tipo': 'nucleo'|'copertura'|'combinazione', 'insieme': [...voci...],
+    'vincoli': [...nomi...]}. 'nucleo' (filtro per rimozione, solo cause
+    di TETTO pure), 'copertura' (solo cause di MINIMO pure - mai un
+    sotto-insieme, l'insieme intero `voci`), 'combinazione' (cause MISTE
+    o non diagnosticate - la combinazione esatta intera, sempre sicura
+    qualunque sia la vera causa, invariata rispetto a prima di questo
+    blocco). Assume che `voci` sia già impossibile."""
+    cause = _vincoli(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso, scadenza)
+    tetti, minimi = classifica_causa(cause)
+    if minimi and not tetti:
+        return {'tipo': 'copertura', 'insieme': list(voci), 'vincoli': sorted(minimi)}
+    if tetti and not minimi:
+        nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, voci, unico_per_pasto, giorni, olio_fisso, scadenza)
+        vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, giorni, olio_fisso, scadenza)
+        return {'tipo': 'nucleo', 'insieme': nucleo, 'vincoli': vincoli}
+    return {'tipo': 'combinazione', 'insieme': list(voci), 'vincoli': sorted(tetti | minimi)}

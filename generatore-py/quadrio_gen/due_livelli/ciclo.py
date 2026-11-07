@@ -39,7 +39,7 @@ from ortools.sat.python import cp_model
 from ortools.linear_solver import pywraplp
 from .. import regole as R
 from .livello_a import LivelloA
-from .livello_b import LivelloB, nucleo_minimo, vincoli_del_nucleo, _rimanente
+from .livello_b import LivelloB, nucleo_minimo, vincoli_del_nucleo, prepara_taglio, _rimanente
 
 MASSIMO_TENTATIVI = 200
 
@@ -58,13 +58,51 @@ def _olio_fisso_risolto(scelti, solver):
 
 
 def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza):
-    """BLOCCO R4 PARTE1: ogni passo controlla la scadenza VERA (assoluta,
-    time.monotonic()) prima di procedere - se è già passata, si ferma senza
-    applicare un taglio (il ciclo tornerà "non concluso" al prossimo giro).
+    """BLOCCO R9 PARTE1 (decisione permanente, vedi decisioni-notte.md):
+    il tipo di taglio dipende dalla causa diagnosticata (prepara_taglio,
+    livello_b.py) - 'nucleo' (filtro per rimozione, solo cause di TETTO:
+    aggiungere piatti non può mai farle rientrare), 'copertura' (solo
+    cause di MINIMO: togliere piatti le aggrava sempre, mai un
+    sotto-insieme - BLOCCO R8 PUNTO4 aveva trovato il difetto del
+    vecchio filtro applicato anche qui), 'combinazione' (cause MISTE o
+    non diagnosticate - invariato, sempre sicuro). Ogni passo controlla
+    la scadenza VERA prima di procedere - se è già passata, si ferma
+    senza applicare un taglio (il ciclo tornerà "non concluso" al
+    prossimo giro).
     """
-    nucleo = _nucleo_da_tagliare(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
-    if nucleo is not None:
-        a.aggiungi_taglio([v.scelta for v in nucleo])
+    taglio = _decidi_taglio(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+    if taglio is None:
+        return
+    if taglio['tipo'] == 'copertura':
+        a.aggiungi_taglio_copertura(taglio['giorno'], taglio['insieme'])
+    else:
+        a.aggiungi_taglio([v.scelta for v in taglio['insieme']])
+
+
+def _decidi_taglio(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza):
+    """Localizza l'infattibilità (giorno per giorno, poi di settimana,
+    come sempre) e classifica la causa con `prepara_taglio` SOLO per il
+    caso di giorno (il caso di settimana resta la combinazione esatta
+    intera, invariato - raro, mai osservato in BLOCCO R2-R4). Ritorna
+    {'tipo','giorno','insieme'} o None se il tempo è scaduto."""
+    for g in range(1, R.GIORNI + 1):
+        if _rimanente(scadenza) <= 0.02:
+            return None
+        voci_g = [v for v in scelti if v.giorno == g]
+        if not voci_g:
+            continue
+        _, status = LivelloB(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, giorni=[g], olio_fisso=olio_fisso).risolvi(deadline_s=_rimanente(scadenza))
+        if status not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
+            taglio = prepara_taglio(catalogo, profilo, kcal, protein_g_min, voci_g, unico_per_pasto, [g], olio_fisso, scadenza)
+            log.append({'livello': 'giorno', 'giorno': g, 'tipo_taglio': taglio['tipo'],
+                        'nucleo_dimensione': len(taglio['insieme']), 'vincoli': taglio['vincoli']})
+            return {'tipo': taglio['tipo'], 'giorno': g, 'insieme': taglio['insieme']}
+    if _rimanente(scadenza) <= 0.02:
+        return None
+    nucleo = nucleo_minimo(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, None, olio_fisso, scadenza)
+    vincoli = vincoli_del_nucleo(catalogo, profilo, kcal, protein_g_min, nucleo, unico_per_pasto, None, olio_fisso, scadenza)
+    log.append({'livello': 'settimana', 'giorno': None, 'tipo_taglio': 'combinazione', 'nucleo_dimensione': len(nucleo), 'vincoli': vincoli})
+    return {'tipo': 'combinazione', 'giorno': None, 'insieme': nucleo}
 
 
 def _nucleo_da_tagliare(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza):
