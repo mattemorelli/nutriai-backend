@@ -1464,3 +1464,107 @@ al motore di sempre (`ciclo.genera`/`ciclo.genera_elastico`/
 `due_livelli.scheletro.genera`). Si decide in chat.
 
 FINE BLOCCO R6.
+
+## BLOCCO R7 — pasti precomposti (7 novembre 2026, in chat)
+
+Base di confronto: "entrambe" + suggerimento (variante c), come R6.
+Variante elastica e scheletro+giornate restano parcheggiate.
+
+### PARTE1 — generatore dei pasti validi
+
+Nuovo modulo `due_livelli/pasti.py`: enumerazione (non un solve) delle
+combinazioni di piatti valide per una casella, replicando ESATTAMENTE le
+regole di singolo pasto di `_pasto()`/`_vincoli_settimana()`
+(livello_a.py) - stessa struttura unico/completo/secondo_contorno
+(metadati.py/`modello()`), stesso tetto olio15g/pasto, stesso "un solo
+amido" (AMIDO_PORTATE_MAX), stessa esclusione cena-specifica su
+contorni/pane non-pane/patate, stesso tempo (pronti a0min), stessa
+trasportabilità, stessi `catalogo.ammesse()`/`vietati()` (solo Italia,
+dieta, allergie - già esistenti, riusati senza duplicare).
+
+**Trovato un buco nei dati, non nel codice, prima di misurare**: il
+brief chiede di filtrare per attrezzi, ma **nessuna ricetta del
+catalogo ha `attrezzi` popolato** (verificato su tutte le ricette:
+sempre `None`). La regola del livello più vecchio che fa questo
+controllo (`ab.py`) tratta "nessun dato" come "vietato sempre"
+(`isinstance(...,list)` richiesto) - applicata a QUESTO catalogo,
+azzererebbe ogni casella per ogni profilo: non può essere il
+comportamento inteso. Interpretato "nessun requisito dichiarato" come
+"sempre ammesso" (un requisito dichiarato, quando esiste, resta dentro
+ciò che il profilo possiede) - la lettura che non inventa un vincolo che
+i dati non sostengono.
+
+**Misura sui36profili, seme101** (colazione, spuntino, pranzo feriale,
+pranzo portato, pranzo weekend, cena feriale, cena weekend, pranzo/cena
+senza cucina -9caselle×36profili):
+
+| casella | esito |
+|---|---|
+| colazione | OK su **36/36**, 22-43 pasti |
+| spuntino | OK su **36/36**, 34-53 pasti |
+| pranzo feriale | **supera50.000 su36/36** - sempre |
+| pranzo portato da casa | **supera50.000 su36/36** - sempre, anche filtrando per trasportabile |
+| pranzo weekend | **supera50.000 su36/36** - sempre |
+| cena feriale | supera50.000 su**18/36** (i profili con cena_min generoso); OK sugli altri18 (106-904 pasti, cena_min breve) |
+| cena weekend | supera50.000 su**22/36**; OK sugli altri14 (236-1190 pasti) |
+| pranzo senza cucina | **0 pasti su36/36** |
+| cena senza cucina | **0 pasti su36/36** |
+
+Tempo: sempre <0,3s per casella (il limite si raggiunge quasi
+istantaneamente - la combinatoria esplode, non il tempo di calcolo).
+
+**0 pasti, impossibile dimostrato, causa trovata (brief punto3)**:
+pranzo/cena "senza cucina" (senza fare leva su un avanzo, che resta
+comunque una regola CROSS-pasto, PARTE3 punto6, non precomponibile qui)
+sono impossibili per OGNI profilo per la STESSA causa catalogo-wide:
+**zero ricette "pronto" con meal_slot primo o secondo** (verificato:
+0primi pronti, 0secondi pronti, su tutto il catalogo). Ogni pasto
+principale valido richiede un "ancora" (un primo proteico o un secondo)
+- senza nessuna ancora pronta, nessun pasto principale può esistere
+senza cucinare. Manca: un secondo (o un primo con proteina_principale)
+che sia anche "pronto" secondo la stessa regola di `metadati.pronto()`
+(solo ingredienti nei gruppi PRONTI_GRUPPI, nessuna parola di cottura
+negli step) - es. un secondo a base di affettati/formaggio/uova sode
+già pronte, o un primo freddo con legumi in scatola e verdura cruda.
+
+**Supera50.000, fermato, non implementata una riduzione (brief
+punto3)**: pranzo (tutte e3le varianti) sempre, cena per metà dei
+profili. Causa: la combinatoria di "completo" e "secondo_contorno" è
+anchor(secondo, fino a176) × primi_non(fino a40, solo completo) ×
+contorno_verdura(0/1 su~74) × contorno_pane(0/1 su~7) - già
+anchor×verdura×pane da solo supera50k per "completo" (176×40×75×8≈
+4,2milioni prima di qualunque filtro di tempo/attrezzi/dieta).
+
+**Proposte di riduzione (non implementate, per Matteo)**:
+1. **Deduplicare per intervallo nutrizionale, non per piatto esatto**: il
+   Livello A non ha bisogno di sapere QUALE contorno specifico, solo
+   l'intervallo risultante e gli ingredienti (per "max2portate"). Molti
+   contorni della stessa categoria producono intervalli quasi identici -
+   raggrupparli a scaglioni e tenere un rappresentante per scaglione×
+   categoria invece di tutti.
+2. **Fissare un contorno rappresentante "dominante" per categoria**
+   (quello con l'intervallo più ampio) e lasciare solo l'anchor come
+   variabile: drastica riduzione, ma perde la possibilità che il
+   Livello A VARI il contorno da un pasto all'altro (varietà settimanale
+   dei contorni ne risente).
+3. **Scartare le combinazioni dominate** (stesso anchor, intervallo
+   contenuto in un'altra, nessun vantaggio di tempo/olio/ingredienti) -
+   corretto in principio, ma un ordine parziale multidimensionale non
+   banale da implementare in modo efficiente.
+4. **Precomporre solo l'ancora, non il contorno**: il generatore
+   produce solo le opzioni di anchor (secondo/primo, ~150-200 opzioni,
+   dentro il limite), i contorni restano variabili booleane SEPARATE nel
+   Livello A come oggi - riduce l'ambito dell'idea originale (non tutte
+   le regole del pasto escono dal risolutore, solo quelle sull'ancora),
+   ma elimina l'esplosione senza perdere varietà.
+
+**Fermato qui prima di PARTE2/3** (regola del brief: un numero che non
+torna si scrive, non si decide da solo). PARTE2 punto4 chiede di
+verificare che ogni pasto dei7piani veri compaia nell'elenco generato -
+non c'è un elenco per pranzo in NESSUN profilo (sempre superato) e per
+metà delle cene, quindi quel test non è eseguibile come scritto per
+queste caselle. PARTE3 chiede un booleano per pasto valido - la stessa
+assenza di elenco per pranzo lo rende non implementabile come scritto,
+per qualunque profilo. Colazione e spuntino restano pienamente
+misurabili e implementabili (mai superato, mai zero su36/36) se Matteo
+vuole procedere solo su quelle.
