@@ -1568,3 +1568,50 @@ assenza di elenco per pranzo lo rende non implementabile come scritto,
 per qualunque profilo. Colazione e spuntino restano pienamente
 misurabili e implementabili (mai superato, mai zero su36/36) se Matteo
 vuole procedere solo su quelle.
+
+### Controllo decisivo: i profili che non concludono sono quelli senza cucina?
+
+Chiesto da Matteo prima di scrivere altro codice. Incrociati i36profili
+del banco standard (giorni senza cucina, pranzi fuori, esito base(c)a
+25s - BLOCCO R5/R6) con gli8profili di BLOCCO R6 PARTE1 (esito a300s):
+
+| giorni_senza_cucina>0 | pranzi_fuori>0 | profili | esito |
+|---|---|---|---|
+| Sì (P29, 4giorni) | No | 1/36 | **piano** a300s (via avanzi - il motore reale non ha bisogno della casella "senza cucina" pronto-only, gli avanzi bastano) |
+| No | Sì (P28,P35, 5giorni) | 2/36 | inconclusa (ma "pranzo fuori" è trasportabilità, NON la casella "senza cucina" - giorni_cucina resta7/7 per entrambi) |
+| No | No | **33/36** | 7piano,26inconclusa |
+
+**Risposta diretta: NO, i profili che non concludono NON sono in
+prevalenza quelli senza cucina.** Al contrario: **33dei36profili** non
+hanno NESSUN giorno senza cucina e NESSUN pranzo fuori, eppure26di
+questi33restano inconclusi in base(c). L'UNICO profilo con giorni senza
+cucina (P29) CONVERGE (a300s, non a25s - lento per altre ragioni, ma
+non per questa). La scoperta di PARTE1 ("0pasti per la casella senza
+cucina, nessun primo/secondo pronto in catalogo") è un difetto di
+catalogo VERO e dimostrato, ma **non è la causa prevalente** della
+difficoltà di convergenza generale - è irrilevante per33profili su36,
+e per il solo profilo che la riguarda il motore reale se la cava comunque
+tramite gli avanzi (che restano una regola cross-pasto, mai nella casella
+precomposta).
+
+**Difetto di catalogo, registrato (non scritto in dettaglio, come
+richiesto)**: manca almeno un primo o un secondo "pronto" (nessuna
+cottura, solo ingredienti nei gruppi PRONTI_GRUPPI) nel catalogo
+italiano. Tipi di piatto che lo risolverebbero, in linea con la cucina
+di casa italiana (categorie, non ricette specifiche): insalate composte
+con legumi in scatola o tonno in scatola; affettati magri o formaggi
+freschi con verdure crude e pane; uova sode con verdure; hummus o
+paté di legumi con verdure crude. Nessuno scritto o inserito in questo
+blocco - è una decisione di catalogo, non del generatore.
+
+### PARTE3 (rinominata: riduzione4, "ancora precomposta")
+
+Deciso con Matteo: si procede con la riduzione4 di PARTE1 (non le
+opzioni1-3), dato che il controllo sopra non mostra che il blocco sia
+tutto nei giorni senza cucina. Il generatore precompone solo
+l'**ancora** (il primo proteico o il secondo, col proprio livello
+d'olio, tempo, attrezzi, esclusioni - le regole che riguardano SOLO
+l'ancora); i contorni restano booleani separati nel Livello A, con la
+compatibilità ancora↔contorno espressa come TABELLA PER CATEGORIA
+(tipo di ancora×tipo di contorno ammesso), non una regola per coppia di
+piatti specifica.
