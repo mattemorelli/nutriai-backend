@@ -12,7 +12,7 @@ Non ancora portato in questo modulo (dichiarato, non simulato): il livello
 diagnostico/allentamento (conflitti.py), i tagli validi del Livello B->A
 (ciclo.py), e il livello AB con le sue ~15 regole aggiuntive (ab.py).
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction as F
 from math import ceil, floor
@@ -116,7 +116,22 @@ PASSO_INFORMATO = F(1, 4)  # BLOCCO R3 PARTE4: passo del fattore a grana grossa 
 
 
 class LivelloA:
-    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False):
+    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False, giorni=None, restrizioni=None):
+        """BLOCCO R5: giorni=None costruisce la settimana intera (comportamento
+        di sempre, invariato). Una lista esplicita di un solo giorno (es. [3])
+        costruisce SOLO il Livello A-giorno per quel giorno: nessun vincolo
+        che lega giorni diversi (completi_max, ripetizioni, quote, varietà
+        settimanale, condizioni necessarie di settimana - vedi notte.md,
+        BLOCCO R5 PARTE1 per l'elenco e la dimostrazione di esattezza),
+        sostituiti da `restrizioni` (quanto già usato/disponibile dai giorni
+        precedenti, già risolti in ordine) applicate come limiti residui.
+        `restrizioni` (solo quando giorni ha un solo elemento; dizionario,
+        chiavi assenti = nessuna restrizione):
+          usi_principale, usi_spuntino, usi_varieta: {food_id/dish_id: int},
+          quante volte già usato nei giorni precedenti.
+          avanzo_disponibile: set(food_id) preparato nel giorno g-1 o g-2.
+          completi_usati: int, quote_usate: {gruppo: int}.
+        """
         from ..catalogo import CAMPI
         self.CAMPI = CAMPI
         self.catalogo = catalogo
@@ -125,6 +140,9 @@ class LivelloA:
         self.seme = seme
         self.olio_a_livelli = olio_a_livelli
         self.informato = informato
+        self.giorni = giorni if giorni is not None else list(range(1, R.GIORNI + 1))
+        self.settimana_intera = giorni is None
+        self.restrizioni = restrizioni or {}
         self.protein_target = F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
         self.m = cp_model.CpModel()
         self.voci = []
@@ -145,13 +163,17 @@ class LivelloA:
         self.frequenze = {}
         import random
         self.rng = random.Random(seme)
-        for g in range(1, R.GIORNI + 1):
+        for g in self.giorni:
             self._pasto(g, 'colazione')
             self._pasto(g, 'pranzo')
             self._pasto(g, 'cena')
             self._pasto(g, 'spuntino_1')
             self._pasto(g, 'spuntino_2')
-        self.m.add(sum(self.completi) <= R.COMPLETI_MAX)
+        if self.settimana_intera:
+            self.m.add(sum(self.completi) <= R.COMPLETI_MAX)
+        else:
+            residuo = max(0, R.COMPLETI_MAX - self.restrizioni.get('completi_usati', 0))
+            self.m.add(sum(self.completi) <= residuo)
         self._avanzi()
         self._vincoli_settimana()
         self._varieta()
@@ -317,15 +339,26 @@ class LivelloA:
 
     def _avanzi(self):
         m = self.m
-        preparazioni = {}
-        for v in self.voci:
-            if v.giorno in self.cucina:
-                preparazioni.setdefault((v.giorno, v.ricetta.riga['id']), []).append(v.scelta)
-        for v in self.voci:
-            if v.giorno in self.cucina or v.ricetta.pronto:
-                continue
-            prima = [s for g in range(max(1, v.giorno - R.AVANZO_GIORNI), v.giorno) if g in self.cucina for s in preparazioni.get((g, v.ricetta.riga['id']), [])]
-            m.add(v.scelta <= sum(prima))
+        if self.settimana_intera:
+            preparazioni = {}
+            for v in self.voci:
+                if v.giorno in self.cucina:
+                    preparazioni.setdefault((v.giorno, v.ricetta.riga['id']), []).append(v.scelta)
+            for v in self.voci:
+                if v.giorno in self.cucina or v.ricetta.pronto:
+                    continue
+                prima = [s for g in range(max(1, v.giorno - R.AVANZO_GIORNI), v.giorno) if g in self.cucina for s in preparazioni.get((g, v.ricetta.riga['id']), [])]
+                m.add(v.scelta <= sum(prima))
+        else:
+            # BLOCCO R5: il giorno g-1/g-2 è già stato risolto; la
+            # disponibilità è un dato in ingresso (restrizioni), non più un
+            # vincolo fra variabili dello stesso modello.
+            disponibile = self.restrizioni.get('avanzo_disponibile', set())
+            for v in self.voci:
+                if v.giorno in self.cucina or v.ricetta.pronto:
+                    continue
+                if v.ricetta.riga['id'] not in disponibile:
+                    m.add(v.scelta == 0)
 
     def _vincoli_settimana(self):
         m = self.m
@@ -378,25 +411,58 @@ class LivelloA:
                     else:
                         m.add(usa == 0)
                     self.frequenze.setdefault(gr_nome, []).append(usa)
-        for ss in principali.values():
-            m.add(sum(ss) <= R.RIPETIZIONI_PRINCIPALI)
-        for ss in spuntini.values():
-            m.add(sum(ss) <= R.RIPETIZIONI_SPUNTINI)
         for ss in ingredienti.values():
-            m.add(sum(ss) <= R.INGREDIENTE_PORTATE_MAX)
-        precedenti = defaultdict(list)
-        for z in self.voci:
-            if z.scelta.index in contati and (z.giorno in self.cucina or z.ricetta.pronto):
-                precedenti[z.ricetta.riga['id']].append(z)
-        for v in self.voci:
-            if v.giorno in self.cucina or v.ricetta.pronto or v.scelta.index not in contati:
-                continue
-            prima = [contati[z.scelta.index] for z in precedenti[v.ricetta.riga['id']] if z.giorno < v.giorno]
-            m.add(contati[v.scelta.index] <= sum(prima))
-        for gr_nome, (lo, hi) in self.quote_limiti.items():
-            m.add(sum(self.frequenze[gr_nome]) >= lo)
-            if hi is not None:
-                m.add(sum(self.frequenze[gr_nome]) <= hi)
+            m.add(sum(ss) <= R.INGREDIENTE_PORTATE_MAX)  # chiave (g,food): già di un solo giorno, invariato.
+        self._principali_conta = principali  # BLOCCO R5: serve dopo il solve per i metadati del candidato.
+        self._contati = contati
+        if self.settimana_intera:
+            for ss in principali.values():
+                m.add(sum(ss) <= R.RIPETIZIONI_PRINCIPALI)
+            for ss in spuntini.values():
+                m.add(sum(ss) <= R.RIPETIZIONI_SPUNTINI)
+            precedenti = defaultdict(list)
+            for z in self.voci:
+                if z.scelta.index in contati and (z.giorno in self.cucina or z.ricetta.pronto):
+                    precedenti[z.ricetta.riga['id']].append(z)
+            for v in self.voci:
+                if v.giorno in self.cucina or v.ricetta.pronto or v.scelta.index not in contati:
+                    continue
+                prima = [contati[z.scelta.index] for z in precedenti[v.ricetta.riga['id']] if z.giorno < v.giorno]
+                m.add(contati[v.scelta.index] <= sum(prima))
+            for gr_nome, (lo, hi) in self.quote_limiti.items():
+                m.add(sum(self.frequenze[gr_nome]) >= lo)
+                if hi is not None:
+                    m.add(sum(self.frequenze[gr_nome]) <= hi)
+        else:
+            # BLOCCO R5: limiti RESIDUI rispetto a quanto già usato nei
+            # giorni precedenti (già risolti, in ordine) - vedi notte.md,
+            # PARTE1, punto3 della tabella di esattezza.
+            usi_principale = self.restrizioni.get('usi_principale', {})
+            usi_spuntino = self.restrizioni.get('usi_spuntino', {})
+            avanzo_disponibile = self.restrizioni.get('avanzo_disponibile', set())
+            quote_usate = self.restrizioni.get('quote_usate', {})
+            for fid, ss in principali.items():
+                residuo = max(0, R.RIPETIZIONI_PRINCIPALI - usi_principale.get(fid, 0))
+                m.add(sum(ss) <= residuo)
+            for fid, ss in spuntini.items():
+                residuo = max(0, R.RIPETIZIONI_SPUNTINI - usi_spuntino.get(fid, 0))
+                m.add(sum(ss) <= residuo)
+            # Catena "contati" semplificata in modalità giorno: un "conta"
+            # fuori cucina richiede la disponibilità come avanzo (stessa
+            # fonte di _avanzi) - coerente con RIPETIZIONI_PRINCIPALI=1 (al
+            # più una preparazione vera esiste in tutta la settimana).
+            for v in self.voci:
+                if v.giorno in self.cucina or v.ricetta.pronto or v.scelta.index not in contati:
+                    continue
+                if v.ricetta.riga['id'] not in avanzo_disponibile:
+                    m.add(contati[v.scelta.index] == 0)
+            for gr_nome in R.QUOTE:
+                hi = self.quote_limiti[gr_nome][1]
+                if hi is not None:
+                    residuo = max(0, hi - quote_usate.get(gr_nome, 0))
+                    m.add(sum(self.frequenze.get(gr_nome, [])) <= residuo)
+                # Il minimo (lo) non si verifica un giorno alla volta: serve
+                # vedere tutti e 7 i giorni insieme, resta al coordinatore.
 
     def _varieta(self):
         m = self.m
@@ -410,10 +476,17 @@ class LivelloA:
             giorni[v.giorno, rid].append(v.scelta)
             if v.giorno in self.cucina or v.ricetta.pronto:
                 settimana[rid].append(v.scelta)
-        for vv in settimana.values():
-            m.add(sum(vv) <= R.VARIETA_SETTIMANALE)
         for vv in giorni.values():
             m.add(sum(vv) <= R.VARIETA_GIORNALIERA)
+        self._settimana_varieta = settimana  # BLOCCO R5: serve dopo il solve per i metadati del candidato.
+        if self.settimana_intera:
+            for vv in settimana.values():
+                m.add(sum(vv) <= R.VARIETA_SETTIMANALE)
+        else:
+            usi_varieta = self.restrizioni.get('usi_varieta', {})
+            for rid, vv in settimana.items():
+                residuo = max(0, R.VARIETA_SETTIMANALE - usi_varieta.get(rid, 0))
+                m.add(sum(vv) <= residuo)
 
     def _termini(self, v, k, proxy):
         """(costante,passo) per il campo k di una voce, proxy 'hi' (con
@@ -440,7 +513,8 @@ class LivelloA:
         """
         m = self.m
         kcal_hi_sett, kcal_lo_sett, sale_lo_sett, sat_lo_sett = [], [], [], []
-        for g in range(1, R.GIORNI + 1):
+        self._termini_giorno = {}  # BLOCCO R5: (kcal_hi,kcal_lo,sale_lo,sat_lo) per giorno, per i metadati del candidato.
+        for g in self.giorni:
             vs = [v for v in self.voci if v.giorno == g]
             kcal_hi = [t for v in vs for t in self._termini(v, 'kcal', 'hi')]
             kcal_lo = [t for v in vs for t in self._termini(v, 'kcal', 'lo')]
@@ -457,12 +531,18 @@ class LivelloA:
             # R3, 6 novembre 2026) è solo sulla media settimanale, sotto.
             m.add(lin(pane_lo) <= R.PANE_GIORNO)
             m.add(lin(olio_min_giorno) <= R.OLIO_GIORNO)
+            self._termini_giorno[g] = (kcal_hi, kcal_lo, sale_lo, sat_lo)
             kcal_hi_sett.extend(kcal_hi); kcal_lo_sett.extend(kcal_lo); sale_lo_sett.extend(sale_lo); sat_lo_sett.extend(sat_lo)
-        m.add(lin(kcal_hi_sett) >= ceil(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI))
-        m.add(lin(kcal_lo_sett) <= floor(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI))
-        m.add(lin(sale_lo_sett) <= floor(R.SALE_MEDIA * R.GIORNI))
-        num, den = R.SATURI_MEDIA.numerator, R.SATURI_MEDIA.denominator
-        m.add(9 * den * lin(sat_lo_sett) <= num * lin(kcal_hi_sett))
+        if self.settimana_intera:
+            m.add(lin(kcal_hi_sett) >= ceil(self.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI))
+            m.add(lin(kcal_lo_sett) <= floor(self.kcal * (1 + R.TOLLERANZA_MEDIA) * R.GIORNI))
+            m.add(lin(sale_lo_sett) <= floor(R.SALE_MEDIA * R.GIORNI))
+            num, den = R.SATURI_MEDIA.numerator, R.SATURI_MEDIA.denominator
+            m.add(9 * den * lin(sat_lo_sett) <= num * lin(kcal_hi_sett))
+        # In modalità giorno: le 3 condizioni di media settimanale non si
+        # verificano qui (richiedono tutti e 7 i giorni insieme) - restano
+        # al coordinatore, sommando self._termini_giorno di ogni candidato
+        # già risolto (stesse formule, nessuna approssimazione nuova).
 
     def _obiettivo(self):
         """Preferenze booleane del blocco 3 (obiettivo.py): non graditi, voto
@@ -480,14 +560,19 @@ class LivelloA:
             self.objective.append((P['quote'] / 2) * d)
         for c in self.completi:
             self.objective.append(P['modelli'] * c)
-        for g in range(2, R.GIORNI + 1):
-            for p in ('pranzo', 'cena'):
-                for kind in ('unico', 'completo', 'secondo_contorno'):
-                    z = self.m.new_bool_var(f'rip_modello_{g}_{p}_{kind}')
-                    a = self.modelli[g - 1, p][kind]
-                    b = self.modelli[g, p][kind]
-                    self.m.add_min_equality(z, [a, b])
-                    self.objective.append(P['modelli'] * z)
+        if self.settimana_intera:
+            # Preferenza (non un vincolo): alternanza dei modelli fra un
+            # giorno e il successivo. In modalità giorno il giorno g-1 non
+            # fa parte di questo modello - nessuna perdita di correttezza
+            # (è solo un termine morbido dell'obiettivo), solo non replicata.
+            for g in range(2, R.GIORNI + 1):
+                for p in ('pranzo', 'cena'):
+                    for kind in ('unico', 'completo', 'secondo_contorno'):
+                        z = self.m.new_bool_var(f'rip_modello_{g}_{p}_{kind}')
+                        a = self.modelli[g - 1, p][kind]
+                        b = self.modelli[g, p][kind]
+                        self.m.add_min_equality(z, [a, b])
+                        self.objective.append(P['modelli'] * z)
 
     def imposta_suggerimento(self, solver):
         """BLOCCO R4 PARTE4 punto (c): punto di partenza per il prossimo
@@ -510,6 +595,39 @@ class LivelloA:
         for mm in self.modelli.values():
             for k in ('unico', 'completo', 'secondo_contorno'):
                 self.m.add_hint(mm[k], int(solver.boolean_value(mm[k])))
+
+    def _valore(self, termini, solver):
+        return sum(coef * solver.value(var) for var, coef in termini)
+
+    def metadati_candidato(self, solver):
+        """BLOCCO R5: dopo risolvi() in modalità giorno (self.giorni ha un
+        solo elemento), i metadati che il coordinatore (scheletro.py) usa
+        per verificare i vincoli di settimana su questo candidato - nessuna
+        formula nuova, le stesse già usate per costruire il modello (vedi
+        notte.md, BLOCCO R5 PARTE1).
+        """
+        assert not self.settimana_intera and len(self.giorni) == 1
+        g = self.giorni[0]
+        principale_usato = {fid for fid, ss in self._principali_conta.items() if any(solver.value(v) for v in ss)}
+        spuntino_usato = Counter()
+        for v in self.voci:
+            if v.pasto.startswith('spuntino') and solver.value(v.scelta):
+                spuntino_usato[v.ricetta.riga['id']] += 1
+        varieta_usato = {rid: n for rid, vv in self._settimana_varieta.items() if (n := sum(solver.value(v) for v in vv))}
+        quote_usate = {gr: n for gr, vv in self.frequenze.items() if (n := sum(solver.value(v) for v in vv))}
+        completo = any(solver.value(c) for c in self.completi)
+        kcal_hi, kcal_lo, sale_lo, sat_lo = self._termini_giorno[g]
+        return {
+            'giorno': g,
+            'completo': completo,
+            'principale_usato': principale_usato,
+            'spuntino_usato': dict(spuntino_usato),
+            'varieta_usato': varieta_usato,
+            'quote_usate': quote_usate,
+            'avanzo_preparato': principale_usato if g in self.cucina else set(),
+            'kcal_hi': self._valore(kcal_hi, solver), 'kcal_lo': self._valore(kcal_lo, solver),
+            'sale_lo': self._valore(sale_lo, solver), 'sat_lo': self._valore(sat_lo, solver),
+        }
 
     def aggiungi_taglio(self, scelte_vietate):
         """Un taglio valido: esclude la combinazione esatta di scelte (vere)
