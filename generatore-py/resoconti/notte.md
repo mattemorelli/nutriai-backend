@@ -1155,3 +1155,70 @@ Non adotto questa variante come definitiva: resta un parametro
 (`scheletro.genera`, non sostituisce `ciclo.genera`). Si decide in chat.
 
 FINE BLOCCO R5.
+
+## BLOCCO R6 — dove sta il limite + ricerca con obiettivi elastici (7 novembre 2026, in chat)
+
+Base di riferimento: "entrambe" (`olio_a_livelli=True, informato=True`) +
+suggerimento dal tentativo precedente (`usa_suggerimento=True`) su
+`ciclo.genera` - base(c), stessa configurazione di BLOCCO R5 PARTE3.
+scheletro+giornate resta parcheggiato, non toccato in questo blocco.
+
+### PARTE0 — condizioni di misura
+
+Carico prima della corsa di PARTE1: `uptime` → medie1,82/2,60/4,64 (sotto
+soglia3 sul minuto). Proseguo senza attesa.
+
+### PARTE1 — scelta degli8profili e perché
+
+Dai29profili che falliscono in base(c) a BLOCCO R5 PARTE3 (25s), scelti
+per coprire dimensioni DIVERSE del profilo, non solo kcal diverse:
+
+| id | perché | dimensione coperta |
+|---|---|---|
+| P02 | 1800kcal - il PIÙ BASSO fra i falliti (P01 a1500 converge) | poche kcal |
+| P05 | 2800kcal esatto, onnivoro senza altri vincoli | kcal richiesto dal brief |
+| P09 | vegetariano puro, nessun altro vincolo | dieta vegetariana |
+| P20 | pescetariano + glutine allergia assoluto, 3200kcal | combinazione richiesta dal brief |
+| P24 | cena15min + SENZA forno (unico profilo fallito con attrezzi ridotti) | pochi minuti E pochi attrezzi insieme |
+| P14 | lattosio intolleranza assoluto, onnivoro altrimenti semplice | allergia/intolleranza isolata (non glutine, già in P20) |
+| P29 | cucina solo3giorni/settimana (lun/mer/ven) invece di7 | avanzi/varietà sotto pressione |
+| P28 | pranzo fuori nei feriali | struttura pasti con pranzo esterno |
+
+P24 è l'unico profilo fallito con attrezzi ridotti nel banco, quindi
+copre "pochi attrezzi" E "pochi minuti" nello stesso profilo - non
+duplico la scelta con un secondo profilo solo-tempo (P26, vegetariano,
+avrebbe duplicato la dimensione dietetica già coperta da P09).
+
+Corsa lanciata: 8 profili, base(c), scadenza300s, stessa configurazione
+di BLOCCO R5 (seme101). Risultati sotto.
+
+**Risultato (scadenza300s, carico macchina2-5 durante la corsa, dentro
+soglia):**
+
+| id | esito | tentativi | tagli | tempo |
+|---|---|---|---|---|
+| P02 | inconclusa | 63 | 63 | 299,5s |
+| P05 | inconclusa | 56 | 56 | 300,1s |
+| P09 | inconclusa | 76 | 76 | 300,0s |
+| P20 | inconclusa | 53 | 53 | 299,5s |
+| P24 | inconclusa | 52 | 52 | 299,8s |
+| P14 | **piano** | 27 | 26 | 131,0s |
+| P29 | **piano** | 25 | 24 | 171,4s |
+| P28 | inconclusa | 45 | 45 | 299,3s |
+
+**2/8 concludono dandogli12× il tempo normale** (P14 a131s, P29 a171s -
+entrambi ben sopra i25s standard, ma ben sotto i300s disponibili: più
+tempo li avrebbe risolti anche a una scadenza intermedia). **6/8 restano
+inconclusi anche a300s** - non è un problema di "pochi secondi in più",
+a parità di configurazione16× più tempo non basta. **Nessuno dei8 risulta
+`impossibile_dimostrato`**: CP-SAT non prova mai l'impossibilità per
+questi casi, semplicemente non trova né una soluzione né una prova in
+tutto il tempo dato - la ricerca non converge, non si esaurisce.
+
+Nota: P14 e P29 (gli unici2 che risolvono) sono entrambi fra i profili
+con un VINCOLO SPECIFICO isolato (P14 lattosio, P29 cucina limitata a
+3giorni) più che per kcal basse o alte - non emerge una correlazione
+ovvia con nessuna delle dimensioni scelte al punto2, se non che
+ENTRAMBI riducono lo spazio di scelta rispetto al caso generico
+(P14: meno ricette ammesse; P29: meno giorni da riempire, 3invece di7).
+Osservazione, non una spiegazione provata - da verificare in PARTE2.
