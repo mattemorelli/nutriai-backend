@@ -83,7 +83,8 @@ def _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, u
     a.aggiungi_taglio([v.scelta for v in nucleo])
 
 
-def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False):
+def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, olio_a_livelli=False, informato=False,
+           num_workers=None, tolleranza_ottimo=None, instrumenta=False, usa_suggerimento=False):
     """BLOCCO R4 PARTE1: una sola scadenza VERA (assoluta, time.monotonic()),
     non un budget proprio per ogni pezzo. Ogni solve del Livello A, ogni
     solve del Livello B e la ricerca del nucleo minimo ricevono il tempo
@@ -92,6 +93,14 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
     dimostrato" - un'impossibilità richiede comunque un INFEASIBLE provato
     del Livello A (mai un prodotto del tempo scaduto: CP-SAT non dichiara
     mai INFEASIBLE per timeout, solo UNKNOWN - vedi risolvi() in livello_a.py).
+
+    BLOCCO R4 PARTE3/4: num_workers e tolleranza_ottimo passano al Livello A
+    (misure (b) e (a)); instrumenta=True aggiunge al risultato 'tempo_a',
+    'tempo_b', 'tempo_nucleo' (secondi, cumulati su tutti i tentativi),
+    'variabili'/'vincoli' (dimensione del modello A, fissa per tutti i
+    tentativi: i tagli aggiungono vincoli ma qui si registra la prima
+    costruzione) e 'soluzioni_per_tentativo' (una lista di
+    self.soluzioni_informazioni per tentativo, vedi risolvi() in livello_a.py).
     """
     inizio = time.monotonic()
     scadenza = inizio + deadline_s
@@ -99,26 +108,45 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
     tentativi = 0
     tagli = 0
     log = []
+    tempo_a = tempo_b = tempo_nucleo = 0.0
+    soluzioni_per_tentativo = []
+
+    def fine(esito):
+        out = {'esito': esito, 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+        if instrumenta:
+            out.update(tempo_a=tempo_a, tempo_b=tempo_b, tempo_nucleo=tempo_nucleo, variabili=a.variabili, vincoli=a.vincoli, soluzioni_per_tentativo=soluzioni_per_tentativo)
+        return out
+
     while True:
         rimanente = _rimanente(scadenza)
         if rimanente <= 0.05 or tentativi >= MASSIMO_TENTATIVI:
-            return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
-        scelti, status, solver = a.risolvi(deadline_s=rimanente)
+            return fine('ricerca_inconclusa')
+        t0 = time.monotonic()
+        scelti, status, solver = a.risolvi(deadline_s=rimanente, num_workers=num_workers, tolleranza_ottimo=tolleranza_ottimo, instrumenta=instrumenta)
+        tempo_a += time.monotonic() - t0
+        if instrumenta:
+            soluzioni_per_tentativo.append(list(getattr(a, 'soluzioni_informazioni', [])))
         if status == cp_model.INFEASIBLE:
-            return {'esito': 'impossibile_dimostrato', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+            return fine('impossibile_dimostrato')
         if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
-            return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+            return fine('ricerca_inconclusa')
         if _rimanente(scadenza) <= 0.02:
-            return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+            return fine('ricerca_inconclusa')
         tentativi += 1
         unico_per_pasto = {(g, p): bool(solver.boolean_value(m['unico'])) for (g, p), m in a.modelli.items()}
         olio_fisso = _olio_fisso_risolto(scelti, solver) if olio_a_livelli else None
+        t0 = time.monotonic()
         b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, olio_fisso=olio_fisso)
         out, bstatus = b.risolvi(deadline_s=_rimanente(scadenza))
+        tempo_b += time.monotonic() - t0
         if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
             if _rimanente(scadenza) <= 0.02:
-                return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+                return fine('ricerca_inconclusa')
+            t0 = time.monotonic()
             _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            tempo_nucleo += time.monotonic() - t0
+            if usa_suggerimento:
+                a.imposta_suggerimento(solver)
             tagli += 1
             continue
         try:
@@ -132,12 +160,18 @@ def genera(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=20.0, o
             # extra ancora dichiarato dal brief).
             log.append({'livello': 'arrotondamento', 'giorno': None, 'errore': str(e)})
             if _rimanente(scadenza) <= 0.02:
-                return {'esito': 'ricerca_inconclusa', 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+                return fine('ricerca_inconclusa')
+            t0 = time.monotonic()
             _taglio_a_nucleo_minimo(a, catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            tempo_nucleo += time.monotonic() - t0
+            if usa_suggerimento:
+                a.imposta_suggerimento(solver)
             tagli += 1
             continue
         risultato['tentativi'] = tentativi
         risultato['tagli'] = tagli
         risultato['tempo_s'] = time.monotonic() - inizio
         risultato['log'] = log
+        if instrumenta:
+            risultato.update(tempo_a=tempo_a, tempo_b=tempo_b, tempo_nucleo=tempo_nucleo, variabili=a.variabili, vincoli=a.vincoli, soluzioni_per_tentativo=soluzioni_per_tentativo)
         return risultato

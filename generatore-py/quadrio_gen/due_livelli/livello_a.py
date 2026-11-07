@@ -158,6 +158,8 @@ class LivelloA:
         self._condizioni_necessarie()
         self._obiettivo()
         self.m.minimize(sum(self.objective))
+        self.variabili = len(self.m.proto.variables)  # BLOCCO R4 PARTE3.
+        self.vincoli = len(self.m.proto.constraints)
 
     def _info(self, r):
         rid = r.riga['id']
@@ -487,6 +489,28 @@ class LivelloA:
                     self.m.add_min_equality(z, [a, b])
                     self.objective.append(P['modelli'] * z)
 
+    def imposta_suggerimento(self, solver):
+        """BLOCCO R4 PARTE4 punto (c): punto di partenza per il prossimo
+        solve dallo stesso tentativo precedente (stesso profilo, un taglio
+        in più) - il taglio cambia solo il nucleo appena escluso, il resto
+        della settimana trovata resta un punto di partenza ragionevole, più
+        vicino a una soluzione vera di una ricerca da zero. self.m è lo
+        stesso modello riusato fra i tentativi (i tagli si accumulano),
+        quindi i suggerimenti vanno svuotati a ogni chiamata (un nuovo
+        taglio non deve duplicare gli indici del punto precedente, come in
+        ab.py/risolvi_ab).
+        """
+        self.m.clear_hints()
+        for v in self.voci:
+            self.m.add_hint(v.scelta, int(solver.boolean_value(v.scelta)))
+            if v.step is not None:
+                self.m.add_hint(v.step, solver.value(v.step))
+            if v.olio_livelli is not None and v.olio_livelli[2] is not None:
+                self.m.add_hint(v.olio_livelli[2], int(solver.boolean_value(v.olio_livelli[2])))
+        for mm in self.modelli.values():
+            for k in ('unico', 'completo', 'secondo_contorno'):
+                self.m.add_hint(mm[k], int(solver.boolean_value(mm[k])))
+
     def aggiungi_taglio(self, scelte_vietate):
         """Un taglio valido: esclude la combinazione esatta di scelte (vere)
         passata come lista di variabili booleane scelte=1 nella soluzione da
@@ -495,9 +519,16 @@ class LivelloA:
         """
         self.m.add(sum(scelte_vietate) <= len(scelte_vietate) - 1)
 
-    def risolvi(self, deadline_s=20.0):
+    def risolvi(self, deadline_s=20.0, num_workers=None, tolleranza_ottimo=None, instrumenta=False):
+        """BLOCCO R4 PARTE3/4: num_workers (None = R.WORKERS_RICERCA_PRINCIPALE,
+        misura (b)); tolleranza_ottimo (None = stop_after_first_solution come
+        oggi; altrimenti relative_gap_limit, misura (a)); instrumenta=True
+        registra in self.soluzioni_informazioni = [(tempo_wall_s, tempo_deterministico_s, valore_obiettivo), ...]
+        una riga per ogni soluzione trovata (callback), per rispondere a
+        "quanto tempo va a trovare la prima soluzione contro a migliorarla".
+        """
         solver = cp_model.CpSolver()
-        solver.parameters.num_search_workers = R.WORKERS_RICERCA_PRINCIPALE
+        solver.parameters.num_search_workers = num_workers if num_workers is not None else R.WORKERS_RICERCA_PRINCIPALE
         solver.parameters.random_seed = self.seme % 2147483648
         solver.parameters.interleave_search = True
         solver.parameters.share_binary_clauses = False
@@ -509,8 +540,27 @@ class LivelloA:
         # spende l'intero budget a provare l'ottimalità anche quando una
         # buona soluzione è già trovata in pochi secondi (misurato: BLOCCO
         # R2, PARTE1 — un profilo che restava FEASIBLE per 59s su 60).
-        solver.parameters.stop_after_first_solution = True
-        status = solver.solve(self.m)
+        if tolleranza_ottimo is None:
+            solver.parameters.stop_after_first_solution = True
+        else:
+            solver.parameters.relative_gap_limit = tolleranza_ottimo
+        callback = None
+        if instrumenta:
+            import time as _time
+
+            class _Callback(cp_model.CpSolverSolutionCallback):
+                def __init__(self):
+                    super().__init__()
+                    self.righe = []
+                    self._t0 = _time.monotonic()
+
+                def on_solution_callback(self):
+                    self.righe.append((_time.monotonic() - self._t0, self.WallTime(), self.ObjectiveValue()))
+
+            callback = _Callback()
+        status = solver.solve(self.m, callback) if callback is not None else solver.solve(self.m)
+        if instrumenta:
+            self.soluzioni_informazioni = callback.righe
         if status == cp_model.MODEL_INVALID:
             raise ValueError('Livello A MODEL_INVALID: ' + solver.solution_info())
         if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL, cp_model.INFEASIBLE):

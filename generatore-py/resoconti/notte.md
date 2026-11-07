@@ -602,3 +602,65 @@ entrambe le varianti, log conservato):
    necessariamente migliore.
 
 FINE BLOCCO R3.
+
+## BLOCCO R4 — tempo del Livello A (7 novembre 2026, in chat)
+
+Base di lavoro: variante "entrambe" (olio a livelli + Livello A informato),
+come richiesto.
+
+### PARTE1 — scadenza vera (fatto, era un difetto reale)
+
+ciclo.py/livello_a.py/livello_b.py: una sola scadenza assoluta
+(time.monotonic()), passata a ogni solve del Livello A, ogni solve del
+Livello B (SetTimeLimit su GLOP, prima assente) e alla ricerca del nucleo
+minimo (che ora si ferma da sola quando il tempo è vicino a scadere,
+invece di continuare a ridurre). **Verificato sul profilo che si era
+bloccato oltre 23 minuti (P03, olio_a_livelli=True): ora conclude in
+25,01s con "ricerca_inconclusa".** Nessun profilo osservato nelle misure
+di questo blocco supera 26s. Test permanente dei 7 piani veri ancora a 0
+violazioni.
+
+### PARTE2 — test permanente sui saturi (fatto)
+
+Nuovo test_saturi_allineato_a_soglie.py: confronta SATURI_MEDIA di
+regole.py con banco/soglie.json e fallisce se sono diversi. Il generatore
+continua a non leggere i file del giudice (test_f5 ancora verde, invariato);
+solo questo test nuovo legge soglie.json, e solo per il confronto.
+
+### PARTE3 — dove va il tempo (misura sui 36 profili, seme 101, "entrambe")
+
+Dati completi in generatore-py/resoconti/blocco-R4-parte3-tempi.json.
+
+| Misura | Valore |
+|---|---|
+| Tempo nel Livello A (media) | 21,86s (di 22-25s totali) |
+| Tempo nel Livello B (media) | 0,0073s |
+| Tempo nella ricerca dei nuclei (media) | 0,0274s |
+| Variabili del modello A (media) | 14.923 (min9415,max17.370) |
+| Vincoli del modello A (media) | 17.765 (min12.093,max25.096) |
+
+**Il tempo è quasi tutto nel Livello A; Livello B e ricerca dei nuclei sono
+trascurabili** (sotto lo 0,2% del totale in ogni profilo misurato). Questo
+chiude la domanda lasciata aperta a FINE BLOCCO R3: il collo di bottiglia
+non è (più, con la scadenza vera) il ciclo attorno al Livello A, è il
+Livello A stesso.
+
+**Punto 5, risposta netta**: sì, il Livello A ha una funzione obiettivo
+(non_graditi, voto_salute, quote consigliate, alternanza modelli,
+obiettivo proteico/calorico "informato" quando attivo). **Zero tempo va a
+migliorarlo o dimostrare l'ottimo**: su 144 tentativi osservati (36
+profili), **0 hanno trovato più di una soluzione** - stop_after_first_solution
+funziona esattamente come deve, il solver si ferma all'istante alla prima
+soluzione ammissibile. Il tempo "dopo la prima soluzione" è 0,0s in ogni
+caso misurato. **113/144 tentativi hanno trovato una prima soluzione** (in
+media 6,78s, massimo 19,68s per trovarla); **31/144 (21,5%) non ne hanno
+trovata NESSUNA entro il tempo rimasto** (UNKNOWN). Il problema non è mai
+"il solver continua a ottimizzare quando dovrebbe fermarsi" - è "trovare
+anche una sola soluzione ammissibile è difficile o lento", in più di un
+tentativo su cinque impossibile nel tempo dato.
+
+Conseguenza diretta per PARTE4: la leva (a) (tolleranza sull'ottimo invece
+di fermarsi alla prima soluzione) non ha nulla da tagliare - il tempo
+dopo la prima soluzione è già zero. Misurata comunque sotto, come
+richiesto, ma il risultato atteso è "nessun cambiamento o leggero
+peggioramento", non un miglioramento.
