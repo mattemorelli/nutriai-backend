@@ -2786,6 +2786,92 @@ correzioni di PARTE1).
 
 Commit a fine PARTE2+3.
 
+### PARTE4 — misura
+
+Banco standard,36profili, seme101,25s. Colonna "base(tagli corretti)":
+dati di BLOCCO R9 PARTE3, non rifatti (stesso catalogo/seme/scadenza).
+Colonna "settimana da giorni v2": nuova corsa, `misure/r11/parte4.jsonl`.
+
+| colonna | concludono | nota |
+|---|---|---|
+| base (tagli corretti) | 6/36 | dati di BLOCCO R9 PARTE3 |
+| settimana da giorni v2 | **0/36** | nessun profilo trova una settimana completa entro25s |
+
+**Scomposizione (come R10)**: 27/36 restano con un pool SOTTO il
+numero di caselle richieste per almeno un tipo (limite di budget/
+tempo, non una prova di impossibilità). **9/36 hanno un pool completo**
+(P01,P02,P03,P10,P12,P14,P17,P19,P23) - di questi,5(P01,P02,P10,P12,
+P19) raggiungono ALMENO UN tentativo di selezione+LP+taglio (tentativi
+10-18, poi il tempo scade prima di convergere); i rimanenti4
+(P03,P14,P17,P23) non superano nemmeno la SELEZIONE CP-SAT (tentativi=0).
+
+**PUNTO9 - i6profili di BLOCCO R6, a25s**: 0/6 anche con la v2
+("settimana da giorni"), stessa firma (pool insufficiente per5dei6,
+P02 ha pool completo ma non converge - stesso profilo già nel gruppo
+dei9sopra).
+
+**PUNTO10 - quale regola, tolta da sola, sblocca quanti profili** (solo
+misura, a livello di SELEZIONE CP-SAT - non il punto5 completo con LP+
+verificatore esatto, per limiti di tempo di questa misura notturna;
+campione: i9profili con pool completo, dove il test è significativo -
+per i27con pool insufficiente togliere una regola di settimana non
+cambia il vero collo di bottiglia, che è upstream, nella generazione
+del pool):
+
+| regola tolta | profili sbloccati (su6 bloccati in selezione) |
+|---|---|
+| quote proteiche | **5** |
+| ripetizioni_principali (stesso piatto max2) | 1 |
+| pasto completo max2 | 0 |
+| avanzi | 0 |
+| media kcal ±3% | 0 |
+| sale medio | 0 |
+| saturi medi | 0 |
+
+3/9 profili (P01,P12,P19) passano GIÀ la selezione senza togliere
+nulla - il loro blocco è più a valle (LP+taglio+ritentativo, non
+ancora diagnosticato riga per riga in questa misura). Per i6profili
+bloccati IN selezione,**le quote proteiche (min/max per gruppo) sono
+di gran lunga la regola più vincolante** - 5/6 si sbloccano togliendo
+solo quella. Con un pool di7-9candidati per tipo, centrare ESATTAMENTE
+una distribuzione di quote (es. legumi≥2, carne_rossa≤1, uova1-2) è
+più difficile che centrare la media dei nutrienti (kcal/sale/saturi
+non hanno MAI sbloccato nessuno dei6, in questo campione).
+
+Commit a fine PARTE4.
+
+### CONSEGNA
+
+**Quanti profili su36 concludono con la v2: 0/36** (e0/6 sui profili
+di BLOCCO R6) - sotto la soglia di30/36 decisa in anticipo.
+
+**Nessuna nuova variante del motore** (come da soglia): tagli corretti
+(R9 PARTE1) resta l'unica correzione adottata di per sé; "giorno
+isolato" (R10 PARTE1) e "settimana da giorni"/"v2 con grammi sulla
+settimana" (R10/R11) restano sperimentali, nessuna sostituisce il
+motore attuale.
+
+**La tabella del punto10 è la base per la decisione di Matteo sulle
+regole settimanali**: nel campione misurato (i9profili con pool
+completo), la regola che da sola blocca più spesso la scelta della
+settimana è **quote proteiche** (5/6 dei casi bloccati in selezione),
+non le medie nutrizionali (kcal/sale/saturi, mai la causa in questo
+campione) né le ripetizioni (completi, avanzi - mai la causa). Questo
+è coerente col quadro emerso in R9/R10: il problema non è più "il
+giorno" (R10 PARTE1, 90% dei casi) né principalmente "le medie
+settimanali" (R11 non le trova quasi mai bloccanti quando il pool è
+completo) - è la combinazione fra un pool di generazione COSTOSO (27/36
+non arrivano nemmeno ad avere pool completo entro25s) e, quando il pool
+C'È, le QUOTE PROTEICHE a bloccare la scelta.
+
+**Non adottata nessuna variante come definitiva.** Si decide in chat:
+se investire sul rendere la generazione del pool più rapida (es. la
+parallelizzazione per tipo proposta in PARTE2 punto3) per arrivare a
+pool completi più spesso, o se le quote proteiche (la regola che la
+tabella del punto10 indica come la più vincolante) vanno riviste.
+
+FINE BLOCCO R11.
+
 
 
 
