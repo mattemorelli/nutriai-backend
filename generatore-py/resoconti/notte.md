@@ -2699,6 +2699,31 @@ Si procede a PARTE2 con due correzioni rispetto al meccanismo "nudo":
 margine di0,5g sul recinto di porzione (override locale, non nel file
 condiviso) e controllo SATURI_GIORNO in più nella verifica di giornata.
 
+**Correzione del punto1 (trovata costruendo PARTE2/3, non in PARTE1):
+il margine di0,5g sul recinto di porzione era SBAGLIATO, scartato.**
+Il test permanente di PARTE3 punto8 (sotto) l'ha rotto subito: anche
+un margine minuscolo (0,05g) rendeva impossibili i piani veri già
+validi di P01/P02. Motivo trovato: MOLTE voci (i contorni/spuntini
+"secondari", non l'ancora del pasto) stanno ESATTAMENTE al minimo di
+porzione per costruzione dell'obiettivo (minimizzare la spesa sulle
+voci secondarie) - non è un caso raro vicino al limite, è la norma; un
+margine sul vincolo continuo rompe proprio queste voci, la maggioranza
+dei casi, non un'eccezione. La vera causa del difetto originale (le
+0,04-0,16g sotto il minimo di PARTE1) è che fattore e olio si
+arrotondano OGNUNO alla propria griglia (FATTORE_SCALA, SCALA_OLIO)
+INDIPENDENTEMENTE - se l'olio arrotonda per difetto mentre il fattore
+è già al proprio minimo, la MASSA combinata può cadere sotto il
+minimo anche se il fattore da solo è esatto. **Corretto riparando
+`_estrai()`** (non il vincolo continuo): se la massa risultante cade
+fuori dal recinto, si sposta la differenza sull'olio (ha più margine,
+può solo scendere dalla proporzione) in aritmetica ESATTA (nessun
+nuovo arrotondamento), rispettando anche OLIO_PASTO/OLIO_GIORNO (un
+secondo difetto trovato e corretto nello stesso giro: la prima versione
+della riparazione spostava la carenza sull'olio senza controllare i
+tetti di pasto/giorno, e rompeva P05 - "Ricontrollo esatto: olio
+pasto"). Con questa correzione, SATURI_GIORNO (non il margine) resta
+l'unica aggiunta reale rispetto al motore di oggi.
+
 Commit a fine PARTE1.
 
 
