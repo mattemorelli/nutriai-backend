@@ -2193,3 +2193,63 @@ calibrazione attuale dato il peggioramento netto misurato). Si decide
 in chat.
 
 FINE BLOCCO R9.
+
+## BLOCCO R10 — giorno o settimana? (8 novembre 2026, in chat)
+
+Base: "entrambe" + suggerimento (c) + tagli corretti (PARTE1 di R9,
+adottata). Costruttore spento.
+
+### PARTE0 — dato mancante di R9
+
+Il dato ERA salvato (`misure/r9/costruttore.jsonl`, campo
+`violazioni_costruttore`, su tutti e36profili) - non serve rifare
+nessuna corsa, solo la tabella che in R9 non era stata scritta per
+profilo (solo i totali).
+
+| profilo | n.violazioni | regole |
+|---|---|---|
+| P01 | 8 | kcal_max × 8 (7 giorni + settimana) |
+| P02 | 7 | kcal_max × 7 (6 giorni + settimana) |
+| P03 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P04 | 0 | — |
+| P05 | 0 | — |
+| P06 | 2 | kcal_min × 2 (1 giorno + settimana) |
+| P07 | 4 | kcal_min × 4 (3 giorni + settimana) |
+| P08 | 4 | kcal_max × 4 (3 giorni + settimana) |
+| P09 | 0 | — |
+| P10 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P11 | 0 | — |
+| P12 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P13 | 2 | kcal_min × 2 (1 giorno + settimana) |
+| P14 | 2 | kcal_max × 2 (1 giorno + settimana) |
+| P15 | 0 | — |
+| P16 | 0 | — |
+| P17 | 1 | kcal_max × 1 (solo settimana) |
+| P18 | 0 | — |
+| P19 | 6 | kcal_max × 6 (5 giorni + settimana) |
+| P20 | 2 | kcal_min × 2 (1 giorno + settimana) |
+| P21 | 0 | — |
+| P22 | 0 | — |
+| P23 | 8 | verdura_assente_cena × 3 + kcal_max × 5 (4 giorni + settimana) |
+| P24 | 3 | verdura_assente_cena × 3 |
+| P25 | 7 | verdura_assente_cena × 1 + kcal_min × 6 (5 giorni + settimana) |
+| P26 | 3 | verdura_assente_cena × 3 |
+| P27 | 0 | — |
+| P28 | 0 | — |
+| P29 | 8 | verdura_assente (pranzo+cena) × 8 |
+| P30 | 0 | — |
+| P31 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P32 | 8 | kcal_max × 8 (7 giorni + settimana) |
+| P33 | 0 | — |
+| P34 | 4 | kcal_min × 4 (3 giorni + settimana) |
+| P35 | 3 | verdura_assente_cena × 1 + kcal_min × 2 (1 giorno + settimana) |
+| P36 | 0 | — |
+
+Totale94 (kcal_max53, kcal_min22, verdura_assente19) - stessi totali
+già scritti in R9, qui spezzati per profilo. Distribuzione:
+14profili a0violazioni,1a1,4a2,7a3,3a4,1a6,2a7,4a8. Confermato: nessuno
+dei14profili a0violazioni passava il verificatore esatto (vedi CONSEGNA
+di R9) - la "pulizia" stimata dal costruttore non predice l'esito vero.
+
+Commit a fine PARTE0.
+
