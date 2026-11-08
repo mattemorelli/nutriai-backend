@@ -3173,6 +3173,171 @@ cerchi attivamente per ora.
 
 FINE BLOCCO R12.
 
+## PROPOSTA D1 — piatti nuovi (preparazione, nessun inserimento)
+
+Nessun piatto è stato inserito nel database. Lista di proposta, da
+approvare in chat prima di qualunque inserimento.
+
+Partendo dai "buchi già noti" nominati dal brief (non dal conteggio
+grezzo di PARTE3, che non ne trova - vedi sopra, "numero non torna"):
+1. secondi di uova veloci (sotto20min, senza forno) - per i pasti
+   feriali dove il tempo cena è stretto, su TUTTI i profili non
+   esenti da uova (35/36 - solo P17 è esente per allergia assoluta).
+2. secondi di pesce veloci - stesso motivo, su tutti i profili non
+   esenti da pesce (24/36 - esenti: P08,P09,P10,P11,P19,P20,P21,P22,
+   P26,P34,P36, più il parziale di P18 già notato).
+3. piatti pronti senza cucina - rilevante solo per P29 (unico profilo
+   con giorni senza cucina, 4/7giorni) ma utile per qualunque profilo
+   futuro con la stessa scelta.
+4. piatti di casa più ricchi per fabbisogni sopra2400kcal - su13
+   profili (P05,P06,P07,P09,P11,P13,P15,P20,P21,P25,P33,P34,P35) -
+   combinano PIÙ gruppi ad alto tetto nello stesso piatto (misurato in
+   BLOCCO R9/R10: un problema di densità combinata, non di varietà).
+
+Tutte ricette di casa italiana quotidiana, nessun abbinamento insolito,
+porzioni dentro i tetti CREA/SINU già usati dal catalogo (R.TETTI).
+
+### Buco1 — secondi di uova veloci
+
+**U1. Uova strapazzate con zucchine**
+- Ingredienti/porzione: uova100g (~2uova), zucchine150g, olio
+  extravergine10g, sale/pepe qb.
+- Gruppo proteico: uova. Casella: cena (anche pranzo). Modello:
+  secondo_contorno (contorno verdura integrato nella stessa
+  preparazione, oppure servito con un contorno verdura separato - da
+  decidere in fase di scrittura). Tempo:12min. Attrezzi: piano cottura.
+  Trasportabile: no (si consuma caldo).
+- Copre: buco1, tutti i profili non esenti uova.
+
+**U2. Frittata di spinaci in padella**
+- Ingredienti/porzione: uova100g, spinaci150g, olio extravergine10g,
+  sale qb.
+- Gruppo: uova. Casella: cena/pranzo. Modello: secondo_contorno.
+  Tempo:15min (nessun forno). Attrezzi: piano cottura. Trasportabile:
+  sì (fredda, tipica per pranzo portato da casa).
+- Copre: buco1 + pranzo portato da casa (trasportabile).
+
+**U3. Uova in camicia con pomodorini e rucola**
+- Ingredienti/porzione: uova100g, pomodorini150g, rucola50g, olio
+  extravergine10g.
+- Gruppo: uova. Casella: cena. Modello: secondo_contorno. Tempo:
+  10min. Attrezzi: piano cottura. Trasportabile: no.
+- Copre: buco1, varietà (terzo piatto distinto per il gruppo uova).
+
+### Buco2 — secondi di pesce veloci
+
+**P1. Platessa in padella con limone e prezzemolo**
+- Ingredienti/porzione: platessa (filetto)150g, olio extravergine10g,
+  limone qb, prezzemolo qb.
+- Gruppo: pesce. Casella: cena/pranzo. Modello: secondo_contorno
+  (con un contorno verdura). Tempo:12min. Attrezzi: piano cottura.
+  Trasportabile: no.
+- Copre: buco2, tutti i profili non esenti pesce.
+
+**P2. Merluzzo al vapore con prezzemolo e olio**
+- Ingredienti/porzione: merluzzo150g, olio extravergine10g,
+  prezzemolo/limone qb.
+- Gruppo: pesce. Casella: cena. Modello: secondo_contorno. Tempo:
+  15min. Attrezzi: piano cottura (vaporiera o pentola con cestello).
+  Trasportabile: no.
+- Copre: buco2, varietà.
+
+**P3. Tonno scottato con rucola e pomodorini**
+- Ingredienti/porzione: tonno fresco150g, rucola50g, pomodorini100g,
+  olio extravergine10g.
+- Gruppo: pesce. Casella: cena/pranzo. Modello: secondo_contorno.
+  Tempo:10min. Attrezzi: piano cottura. Trasportabile: sì (a
+  temperatura ambiente).
+- Copre: buco2 + pranzo portato da casa.
+
+### Buco3 — piatti pronti senza cucina (nessuna cottura)
+
+**SC1. Insalata di tonno, fagioli e pomodorini**
+- Ingredienti/porzione: tonno in scatola (sgocciolato)100g, fagioli
+  cannellini (scatola, scolati)150g, pomodorini100g, olio
+  extravergine10g.
+- Gruppo: pesce (ancora proteica maggiore per grammi di proteina reale
+  - regola9) - copre ANCHE legumi come contorno/secondo anchor
+  secondario. Casella: giorno senza cucina (pranzo o cena). Modello:
+  secondo_contorno. Tempo:0min (nessuna cottura - "pronto"). Attrezzi:
+  nessuno. Trasportabile: sì.
+- Copre: buco3 (P29), gruppo pesce E legumi nello stesso piatto.
+
+**SC2. Hummus di ceci con carote e sedano**
+- Ingredienti/porzione: hummus di ceci (pronto, confezionato)150g,
+  carote100g, sedano50g.
+- Gruppo: legumi. Casella: giorno senza cucina. Modello:
+  secondo_contorno. Tempo:0min. Attrezzi: nessuno. Trasportabile: sì.
+- Copre: buco3 (P29), gruppo legumi.
+
+**SC3. Bresaola, grana e rucola**
+- Ingredienti/porzione: bresaola80g, grana padano30g, rucola50g, olio
+  extravergine5g.
+- Gruppo: carne_bianca/rossa (bresaola è carne bovina magra - da
+  classificare in fase di scrittura, probabilmente carne_rossa data la
+  materia prima, anche se magra). Casella: giorno senza cucina.
+  Modello: secondo_contorno. Tempo:0min. Attrezzi: nessuno.
+  Trasportabile: sì.
+- Copre: buco3 (P29), varietà per un giorno senza cucina.
+
+### Buco4 — piatti di casa più ricchi (fabbisogni sopra2400kcal)
+
+**R1. Pasta e ceci con olio e parmigiano**
+- Ingredienti/porzione: pasta formato corto100g, ceci (cotti)150g,
+  olio extravergine15g, parmigiano20g, rosmarino/aglio qb.
+- Gruppo: legumi (base_amidacea+proteina_principale - piatto unico).
+  Casella: pranzo/cena. Modello: piatto_unico. Tempo:20min. Attrezzi:
+  piano cottura. Trasportabile: sì.
+- Copre: buco4 - combina pasta+legumi+formaggio+olio, più denso del
+  solo "pasta e ceci" semplice.
+
+**R2. Polpette di manzo con purè di patate**
+- Ingredienti/porzione: manzo macinato130g, patate250g, pane
+  grattugiato15g, uovo (legante,~25g), olio extravergine10g, latte
+  (per il purè)50g.
+- Gruppo: carne_rossa. Casella: cena. Modello: secondo_contorno
+  (patate come contorno base_amidacea). Tempo:25min. Attrezzi: piano
+  cottura+forno (se le polpette si rosolano in forno) o solo piano
+  cottura (in padella) - da decidere in fase di scrittura. Trasportabile:
+  no.
+- Copre: buco4 - carne+patate+pane(legante)+olio combinati.
+
+**R3. Baccalà in umido con patate e olive**
+- Ingredienti/porzione: baccalà (ammollato)180g, patate200g, olive30g,
+  pomodoro100g, olio extravergine15g.
+- Gruppo: pesce. Casella: cena. Modello: secondo_contorno. Tempo:
+  25min. Attrezzi: piano cottura. Trasportabile: no.
+- Copre: buco4 - pesce+patate+olive+olio, tetti multipli vicini al
+  massimo per densità energetica.
+
+**R4. Farro con legumi misti, formaggio e noci**
+- Ingredienti/porzione: farro100g, legumi misti (cotti)150g,
+  formaggio a cubetti40g, noci15g, olio extravergine10g.
+- Gruppo: legumi (piatto_unico). Casella: pranzo. Modello:
+  piatto_unico. Tempo:20min (farro perlato, non il chicco integro che
+  richiede più tempo - verificare in fase di scrittura). Attrezzi:
+  piano cottura. Trasportabile: sì.
+- Copre: buco4 - cereale+legumi+formaggio+frutta secca, combinazione
+  ad alta densità.
+
+### Totale proposto
+
+| casella | n.piatti |
+|---|---|
+| cena/pranzo (cucina) | 10 (U1-U3,P1-P3,R1-R4) |
+| giorno senza cucina | 3 (SC1-SC3) |
+| **totale** | **13** |
+
+| gruppo proteico (ancora) | n.piatti |
+|---|---|
+| uova | 3 |
+| pesce | 5 (P1-P3+SC1+R3) |
+| legumi | 3 (R1+SC2+R4) |
+| carne_rossa | 2 (R2+SC3) |
+
+Nessun piatto scritto nel database. In attesa dell'approvazione di
+Matteo in chat prima di procedere.
+
 
 
 
