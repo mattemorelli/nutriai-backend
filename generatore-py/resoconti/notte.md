@@ -2109,3 +2109,87 @@ il Livello B). Non è una sorpresa data la sovrastima di kcal sopra: un
 hint con violazioni stimate (kcal_max su tutti e7i giorni) non è un
 punto di partenza neutro. La misura vera (PARTE3, su36profili) dirà se
 l'effetto netto è positivo altrove, non solo su un profilo già banale.
+
+**Interruzione di sessione**: la macchina si è riavviata durante la
+prima corsa di PARTE3 (risultati in /tmp, persi - PARTE1 e PARTE2 erano
+già committate, intatte). Rifatta con risultati nella cartella del
+progetto (`misure/r9/`, non committata - sono dati di misura grezzi,
+non codice), driver resumable (salta i profili già scritti) e
+`caffeinate -dims` per non perdere di nuovo la corsa a metà.
+
+### PARTE3 — misura
+
+Banco standard,36profili, seme101,25s, carico macchina quieto durante
+tutte e3le corse (sequenziali, nessuna in parallelo).
+
+**Totali: base(c)5/36, base(c)+tagli corretti6/36, tagli corretti+
+costruttore4/36.**
+
+| colonna | concludono | nota |
+|---|---|---|
+| base (c) | 5/36 | dentro il rumore già documentato (5-7/36 secondo il carico, BLOCCO R5-R8) |
+| base (c) + tagli corretti | 6/36 | +1 su base(c) - coerente con PUNTO4 di BLOCCO R8: il difetto riguardava3tagli su196,una correzione STRETTA, non la causa principale della non convergenza |
+| tagli corretti + costruttore | 4/36 | **-2 su "tagli corretti" senza costruttore** - il costruttore PEGGIORA il risultato netto |
+
+**Il costruttore non ha mai prodotto un piano promosso direttamente**
+(0/36 - nessuna settimana del costruttore passa il verificatore esatto
+senza toccare Livello A/B). Come hint, l'effetto è MISTO ma
+NETTAMENTE negativo: P03 e P36 si sbloccano (nuovi, non convergevano
+senza), ma P08, P10, P19 (banali senza costruttore,<17s) si bloccano
+con l'hint - lo stesso meccanismo del piccolo smoke test (BLOCCO R9
+PARTE2): un hint con violazioni stimate può sviare la ricerca verso un
+vicinato più difficile per il Livello B, più spesso di quanto aiuti.
+
+**Violazioni stimate del costruttore prima del risolutore (36profili,
+colonna "costruttore")**: 94violazioni totali, concentrate su**kcal_max**
+(53-sovrastima, il limite già visto su P01),**kcal_min**(22-su altri
+profili, tipicamente a kcal più alte, l'euristica SOTTOSTIMA invece),
+**verdura_assente**(19-lo stesso meccanismo "nessuna verdura entro i
+tetti residui" osservato prima della correzione del bug olio/cena, ma
+ancora presente in alcuni casi residui). Distribuzione per profilo:
+**14/36 hanno0violazioni stimate** (il candidato del costruttore è
+"pulito" secondo la propria stima) eppure NESSUNO di questi14passa il
+verificatore esatto - la propria stima non basta a predire l'esito
+vero, un margine reale fra "sembra a posto" e "è a posto".
+
+**PUNTO10 - i6profili di BLOCCO R6 rimasti senza piano, a25s, tutte e3
+le colonne**: NESSUNO dei6(P02,P05,P09,P20,P24,P28) converge in NESSUNA
+delle3varianti a25s - stessa firma di sempre (3-7tentativi,
+25stutti). Nessuna delle due correzioni di questo blocco li sblocca.
+
+**PUNTO11 - soglia30/36**: nessuna delle3colonne la raggiunge (massimo
+6/36) - nessun banco a3semi, come da soglia decisa in anticipo.
+
+Commit a fine PARTE3 (solo codice/notte.md - i file grezzi di
+`misure/r9/` non sono tracciati).
+
+### CONSEGNA
+
+**Quanti profili su36 concludono con il costruttore: 4/36** - MENO di
+base(c) senza nessuna correzione (5/36) e MENO di base(c)+tagli
+corretti (6/36). Il costruttore, nella calibrazione attuale, PEGGIORA
+il risultato netto rispetto a non usarlo.
+
+**I profili che restano: il costruttore arriva vicino o lontano?**
+Dipende dal profilo, non è uniforme: **14/36 hanno0violazioni stimate**
+(vicino, secondo la propria stima) ma NESSUNO di questi passa il
+verificatore esatto - quindi anche "vicino" secondo il costruttore non
+è "vicino" per il verificatore vero, un segnale che l'euristica non è
+una proxy fine abbastanza per distinguere i profili DAVVERO limitati
+dal catalogo da quelli limitati dalla ricerca. Per gli altri22/36 (con
+violazioni reali, tipicamente kcal_max o kcal_min su più giorni) la
+distanza è più chiaramente di CALIBRAZIONE (l'euristica stessa, non il
+catalogo: stesso target, stesso catalogo, un algoritmo diverso per
+scegliere porzioni troverebbe margine - il limite misurato in PARTE2,
+7-8caselle/giorno col minimo di porzione0,5che già supera il target sui
+profili a kcal basse, è strutturale all'euristica attuale, non al
+catalogo né alla ricerca di Livello A/B).
+
+**Non adottata nessuna variante come definitiva** (tagli corretti
+resta la CORREZIONE di un difetto reale, raccomandata di per sé - vedi
+PARTE1; il costruttore resta un parametro sperimentale,
+`usa_costruttore=False` di default, NON raccomandato nella
+calibrazione attuale dato il peggioramento netto misurato). Si decide
+in chat.
+
+FINE BLOCCO R9.
