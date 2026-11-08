@@ -2253,3 +2253,41 @@ di R9) - la "pulizia" stimata dal costruttore non predice l'esito vero.
 
 Commit a fine PARTE0.
 
+### PARTE1 — un giorno solo (FERMATO, numero che non torna)
+
+Prima di scrivere il risolutore per giornata isolata, verificato
+`regole.py` per la soglia di tolleranza kcal da usare: il brief (punto2)
+dice "kcal del giorno entro ±3% dell'obiettivo". Il motore vero ha
+**due regole diverse**, non una:
+- `TOLLERANZA_GIORNO=F(1,10)` (regole.py riga10) → **±10%**, applicata
+  per-giorno in `LivelloA._condizioni_necessarie` e `LivelloB._nutrizione`
+  (il vincolo che oggi decide se UN giorno, da solo, è dentro i limiti).
+- `TOLLERANZA_MEDIA=F(3,100)` (regole.py riga11, "decisione di progetto,
+  3novembre2026") → **±3%**, applicata SOLO alla MEDIA dei7giorni
+  (`self.settimana_intera` in entrambi i file) - una regola di
+  SETTIMANA, non di giorno.
+
+Il ±3% del brief è il numero della regola settimanale, non di quella
+giornaliera. Non è una differenza cosmetica: con ±10% un giorno isolato
+ha un intervallo kcal 3,3× più largo di quello con ±3% - usare il
+numero sbagliato cambia la risposta stessa di PARTE1 ("quante giornate
+isolate si trovano"), non solo la sua precisione.
+
+**Fermato qui, non si decide da solo quale usare.** Due letture
+possibili, entrambe legittime:
+1. ±10% (TOLLERANZA_GIORNO, la vera regola di giorno già nel motore) -
+   PARTE1 misurerebbe "la giornata rispetta le PROPRIE regole di
+   giorno", la lettura più coerente con "niente regole settimanali"
+   (punto2) visto che ±3% non è mai una regola di giorno nel motore
+   vero.
+2. ±3% (il numero scritto nel brief, preso alla lettera) - ma allora
+   PARTE1 misurerebbe una condizione PIÙ STRETTA di quella che il
+   motore vero impone a un giorno qualunque dentro una settimana intera
+   (dove ±10% basta, perché ±3% si applica solo alla media) - un test
+   che potrebbe fallire giornate che il motore vero accetterebbe
+   comunque.
+
+Nessuna corsa lanciata finché Matteo non decide. Commit di questa sola
+nota (nessun codice ancora).
+
+
