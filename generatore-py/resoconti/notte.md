@@ -2631,5 +2631,76 @@ brief).
 
 FINE BLOCCO R10.
 
+## BLOCCO R11 — settimana da giorni, grammi sulla settimana (8 novembre 2026, in chat)
+
+Base: "entrambe" + suggerimento (c) + tagli corretti.
+
+### PARTE1 — controllo rapido
+
+Sui4profili di R10 con insieme completo (P01,P02,P19,P23): rigenerati
+i pool (stesso meccanismo di R10), selezionata una settimana di
+giornate SENZA i vincoli di media (kcal/sale/saturi settimanali - quelli
+che R10 non riusciva a soddisfare a grammi fissati, qui non servono
+perché i grammi si decidono dopo), poi un `LivelloB` UNICO su tutta la
+settimana (`giorni=None`, le stesse regole di giorno±10%+le medie
+settimanali già esistenti in livello_b.py - nessuna formula nuova) sui
+SOLI piatti scelti (i grammi del pool vengono scartati, come chiede il
+brief).
+
+**Primo risultato: 0/4 passano** - tutti e4falliscono per
+"Ricontrollo esatto: recinto porzione" (formato.piano). Diagnosticato
+piatto per piatto: in tutti i casi la massa reale cade a 0,04-0,16g
+SOTTO il minimo di porzione (es. P01 giorno2: massa165,96g contro un
+minimo di166g) - un arrotondamento del fattore continuo al millesimo
+(R.FATTORE_SCALA) che lo sposta appena sotto un vincolo che l'LP
+continuo soddisfa quasi all'esatto limite, senza margine. **Non è un
+difetto dell'idea di R11**: è la stessa classe di evento che
+ciclo.genera() già gestisce con taglio+ritentativo (il commento di
+livello_b.py lo dice esplicitamente: gli altri vincoli hanno già un
+margine tecnico - MARGINE_KCAL_B, MARGINE_G_B, MARGINE_PANE_B,
+MARGINE_SATURI_B - proprio per questo; SOLO `_massa()` (il recinto di
+porzione) non ne ha uno.
+
+**Verificato con un margine di prova** (0,5g, stesso ordine di
+grandezza di MARGINE_G_B, applicato SOLO con un override locale nel
+nuovo modulo di R11 - non nel file condiviso livello_b.py, usato da R9/
+R10): **2/4 passano subito** (P19, P23). I rimanenti2(P01,P02) falliscono
+ora per "Ricontrollo esatto: proteine/sale/saturi" - diagnosticato:
+proteine e sale sono abbondantemente dentro i limiti su ogni giorno,
+**il vero colpevole è SATURI_GIORNO** (P01 giorno3: 9×17,97=161,73 >
+kcal×10%=154,8; P02 giorno6: 9×25,3=227,7 > kcal×10%=165,2). Questo è
+un vincolo che formato.piano applica PER GIORNO per retrocompatibilità
+col motore vecchio (regole.py riga30: "nessun tetto giornaliero
+separato nella regola decisa... non è un tetto nuovo, è lo stesso
+numero della media, corretto rispetto al12%di prima") - **ma che
+Livello A/B di oggi non modella mai per giorno** (solo sulla media
+settimanale, BLOCCO R3). In BLOCCO R10 questo gap era stato escluso
+deliberatamente da `_verifica_giorno` (giorno.py, "verificherebbe una
+regola che A+B-giorno non ha mai modellato") - **per PARTE1 di R11
+questo stesso gap torna a mordere**: scegliere i piatti di un giorno
+SENZA mai controllare il suo picco di saturi può produrre un giorno
+che il verificatore esatto rifiuta, anche se "valido per PARTE1 di
+R10".
+
+**Esito: 2/4 passano (non "nessuno"), quindi NIENTE fermo** - ma la
+causa dei2rimasti (SATURI_GIORNO) è un gap reale, non un caso isolato:
+corretto per PARTE2, aggiungendo il controllo SATURI_GIORNO alla
+costruzione delle giornate (vedi sotto) - non nel `_verifica_giorno`
+di R10/giorno.py (che resta quello di PARTE1 di R10, frozen per il
+test permanente di quel blocco), ma in una verifica NUOVA e più
+stretta per R11 (`_verifica_giorno_r11` nel nuovo modulo), perché qui
+la domanda cambia: non più "questo giorno rispetta le regole di
+giorno del motore attuale" ma "questo giorno, scelto in anticipo,
+potrà mai passare il verificatore esatto VERO dentro qualunque
+settimana" - e il verificatore vero, a differenza del motore, CONTROLLA
+SATURI_GIORNO per davvero.
+
+Si procede a PARTE2 con due correzioni rispetto al meccanismo "nudo":
+margine di0,5g sul recinto di porzione (override locale, non nel file
+condiviso) e controllo SATURI_GIORNO in più nella verifica di giornata.
+
+Commit a fine PARTE1.
+
+
 
 
