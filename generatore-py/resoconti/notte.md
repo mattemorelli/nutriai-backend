@@ -2726,6 +2726,66 @@ l'unica aggiunta reale rispetto al motore di oggi.
 
 Commit a fine PARTE1.
 
+### PARTE2+3 — insieme "solo piatti", scelta della settimana, LP unico
+
+Nuovo modulo `due_livelli/settimana_lp.py`. Riusa quasi tutto BLOCCO
+R10 (`genera_pool`, `metadati_candidato`, i tre meccanismi di
+diversità già corretti) - la differenza è SOLO in cosa si tiene di
+ogni candidato e in come si decidono i grammi.
+
+**Punto2 (intervalli min-max)**: per ogni candidato, `_intervalli_giorno`
+calcola kcal_hi/kcal_lo/sale_lo/sat_lo/prot_hi - stessa aritmetica di
+LivelloA._nut_bounds (ceil/floor, oli sottratti per il minimo), ma col
+tetto VERO (`_tetto_fattore`, ora che "unico" è noto per pasto) invece
+del tetto largo "per sicurezza" di LivelloA. **Scoperto un difetto
+mentre si scriveva questa parte**: riusare `metadati_candidato`'s
+kcal_hi/kcal_lo (BLOCCO R5) per questo scopo è SBAGLIATO - quei valori
+sono legati al passo/variabile "informato" di Livello A (una scelta di
+RICERCA, non l'intervallo vero su tutto il fattore ammesso) - misurato:
+kcal_hi risultava PIÙ BASSO del kcal REALE poi trovato da Livello B
+(1403 contro1451,9) - impossibile per un vero massimo. Corretto con la
+formula NON-informato (indipendente dal passo di ricerca).
+
+**Punto3 (tempo medio)**: ~3,7s/giornata (media su4profili, k_max=5,
+20tentativi/fetta - P01 3,6s, P08 1,8s, P18 4,1s, P30 5,4s). Il
+meccanismo GIÀ riusa i tagli fra una giornata e l'altra dello stesso
+profilo (brief, suggerimento esplicito): la stessa istanza di LivelloA
+resta viva per tutto il pool di un tipo, i tagli (esclusione+seme)
+si accumulano - non si ricostruisce il modello da zero a ogni
+giornata. Proposta per generarne di più nel budget (non implementata,
+solo proposta): i pool dei DIVERSI TIPI sono fra loro INDIPENDENTI
+(LivelloA diversi, nessuna variabile condivisa) - si potrebbero
+generare in PARALLELO (un processo/thread per tipo) invece che in
+sequenza, dimezzando il tempo totale su un profilo con2tipi (il caso
+comune, 33/36 profili).
+
+**Punto4 (selezione CP-SAT)**: `_costruisci_modello` - stessi vincoli
+di ripetizione/completi/quote/avanzi di R10 (verbatim), media
+settimanale come condizione NECESSARIA sugli intervalli (stessa
+formula di LivelloA._condizioni_necessarie/settimana_intera, qui su
+candidati fissi).
+
+**Punto5/6/7 (LP unico + taglio+ritentativo)**: `LivelloBMargineSaturi`
+(sottoclasse LOCALE di LivelloB, mai nel file condiviso) con
+SATURI_GIORNO vero e la riparazione dell'arrotondamento (vedi PARTE1
+corretta sopra). Se l'LP fallisce: `_taglio_settimana` generalizza
+`prepara_taglio`/la regola permanente di BLOCCO R9 PARTE1 alla
+granularità "giorno intero" invece che "piatto singolo" - stessa
+diagnosi (tetti/minimi/mista), ma il taglio esclude COMBINAZIONI DI
+GIORNI scelti (nucleo→quali giorni coinvolti nella causa; copertura→
+almeno un giorno diverso dalla scelta attuale; mista→questa esatta
+scelta di7giorni). Mai 'impossibile_dimostrato' (brief punto7):
+un'infattibilità di selezione o di LP è sempre relativa al pool
+generato, non una prova vera sul problema reale.
+
+**Test permanente (punto8)**: i piani veri (stesso fixture di BLOCCO
+R8/R10), presi come scelta di giornate (solo i piatti, grammi
+scartati), passano il punto5 - **0violazioni**
+(`tests/test_due_livelli_settimana_lp.py`, 1passed, dopo le due
+correzioni di PARTE1).
+
+Commit a fine PARTE2+3.
+
 
 
 
