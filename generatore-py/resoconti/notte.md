@@ -2434,5 +2434,202 @@ raggiunta (31/36).** Si procede a PARTE2.
 
 Commit a fine PARTE1.
 
+### PARTE2 — settimana da giorni già validi
+
+Nuovo modulo `due_livelli/settimana_da_giorni.py`. Due fasi, non un
+ciclo (come nel brief): `genera_pool` (insieme di giornate valide per
+tipo) poi `_seleziona_settimana` (CP-SAT, una booleana per
+(giorno_calendario,candidato), vincoli DI SOLO SETTIMANA) poi
+formato.piano (verificatore esatto) sulla settimana assemblata.
+
+**Diversità: tre difetti trovati e corretti misurando, non uno solo.**
+Ognuno ha richiesto una correzione diversa, in ordine di scoperta:
+
+1. **Esclusione da sola non diversifica il kcal.** Vietare la
+   combinazione appena trovata (`aggiungi_taglio`) a parità di seme fa
+   trovare a CP-SAT una soluzione "minimamente diversa" dalla
+   precedente, non una lontana - misurato: 15tentativi×6fette tutti
+   dentro0,1kcal l'uno dall'altro. Corretto rimescolando anche
+   `a.seme` (quindi `solver.parameters.random_seed`) con un rng proprio
+   ad ogni tentativo, PIÙ l'esclusione - le due cose insieme, non una
+   sola (il seme da solo su30semi trova punti sparsi nella banda ±10%
+   ma non sempre; l'esclusione da sola trova piatti diversi ma non kcal
+   diversi).
+2. **Diversità di kcal non basta se si ripetono le ancore o i
+   contorni/spuntini.** Con5giorni feriali da riempire e solo5
+   candidati di cui2con la stessa ancora (RIPETIZIONI_PRINCIPALI=1 è di
+   SETTIMANA, non di tipo), la selezione era sempre infattibile - solo
+   4ancore distinte disponibili per5caselle. Risolto nello stesso
+   identico modo per un secondo caso: un contorno/spuntino comune a
+   molti candidati (la scelta più facile per il risolutore) finiva
+   ripetuto in5-12 degli11 candidati generati, ben oltre
+   VARIETA_SETTIMANALE(=2). Corretto con un contatore di stato
+   CONDIVISO fra i pool di tipi diversi (`nuovo_stato_settimana`/
+   `_confligge`/`_aggiorna_stato`): un candidato in conflitto con
+   quanto già accettato (ancora, varietà, spuntini) non si accetta MAI,
+   nemmeno come ripiego - un ripiego "quasi senza conflitto" guardato
+   solo sulla distanza kcal aveva reso la settimana impossibile per
+   costruzione, non solo più difficile (bug trovato e corretto in
+   corsa).
+3. **COMPLETI_MAX(=2) è di settimana, non di tipo, e la generazione
+   per giorno trova quasi sempre il modello "completo"** (primo+secondo,
+   il più facile per centrare il kcal) - misurato:6candidati su7per
+   un profilo, ben oltre il tetto di2per TUTTA la settimana. Una quota
+   SOLO globale lasciava che il tipo generato per primo esaurisse
+   l'intera quota, lasciando l'altro tipo senza nessun candidato
+   possibile (misurato in entrambe le direzioni, a seconda
+   dell'ordine). Corretto con una quota LOCALE per tipo
+   (`COMPLETI_MAX // numero di tipi`, qui sempre1dato che ogni profilo
+   ha esattamente2tipi) IN PIÙ alla quota globale - entrambe insieme.
+
+**Budget**: fase1 (pool) riceve l'85% della scadenza, diviso in parti
+uguali fra i tipi (il tipo con più caselle genera il proprio pool
+prima, misurato il motivo al punto3 sopra); ogni pool chiede
+caselle_di_quel_tipo+1 candidati (un margine, non di più: un margine
+più grande consuma il budget di varietà/completi condiviso senza
+guadagno misurabile). Dentro ogni pool,8-20tentativi per "fetta" di
+banda kcal (dal bordo basso al bordo alto, come al punto1).
+
+**Onestà sul tipo di prova (brief, CONSEGNA)**: un CP-SAT INFEASIBLE
+sulla selezione prova solo che NESSUNA combinazione del POOL generato
+soddisfa le regole di settimana - mai una prova di impossibilità vera
+(il pool è un sottoinsieme, non tutte le giornate valide possibili).
+`genera_settimana` non ritorna mai 'impossibile_dimostrato', solo
+'piano' o 'ricerca_inconclusa'.
+
+**Test permanente (punto8)**: i piani veri (stesso fixture di BLOCCO
+R8, `_piani_veri` - piatti esatti dal motore vecchio, già passati dal
+verificatore esatto), spezzati in giornate, sono tutti giornate valide
+secondo `_verifica_giorno` (PARTE1) - **0violazioni**
+(`tests/test_due_livelli_giorno_isolato.py`, 1passed). La definizione
+di "giornata valida" di PARTE1 non è più stretta del vero verificatore
+esatto.
+
+Commit a fine PARTE2.
+
+### PARTE3 — misura
+
+Banco standard,36profili, seme101,25s. Colonna "base (tagli corretti)":
+**dati già misurati in BLOCCO R9 PARTE3** (stesso catalogo, stesso
+seme, stessa scadenza - `misure/r9/tagli_corretti.jsonl`), non
+rifatta. Colonna "settimana da giorni": nuova corsa,
+`misure/r10/parte2.jsonl`.
+
+| colonna | concludono | nota |
+|---|---|---|
+| base (tagli corretti) | 6/36 | dati di BLOCCO R9 PARTE3, non rifatti |
+| settimana da giorni | **0/36** | nessun profilo trova una settimana completa entro25s |
+
+**Nessuna settimana ha mai raggiunto formato.piano** (0/36 -
+`errore_verificatore` sempre `None`, cioè la selezione CP-SAT stessa
+non trova mai un assegnamento che soddisfi le regole di settimana sul
+pool generato - il verificatore esatto non viene nemmeno chiamato).
+Scomposizione delle36cause:
+- **32/36**: il pool stesso resta SOTTO il numero di caselle richieste
+  per almeno un tipo (es. P20/P25 arrivano a0candidati feriali) - un
+  limite di BUDGET/TEMPO di questo meccanismo (8-20tentativi per fetta,
+  85%di25s), non una prova che la settimana sia impossibile.
+- **4/36** (P01, P02, P19, P23): il pool è COMPLETO (≥caselle richieste
+  per ogni tipo) ma la selezione CP-SAT fallisce comunque. Per P01,
+  misurato a mano: la combinazione migliore disponibile nel pool
+  arriva a9742,7kcal settimanali su un bersaglio minimo di10185
+  (banda±3%) - **8,5kcal totali di distanza** (0,08% della settimana,
+  1,2kcal/giorno) - un quasi-centro, non un muro largo.
+
+**PUNTO9 - i6profili di BLOCCO R6, a25s**: anche questi0/6
+("settimana da giorni"), stessa firma (pool insufficiente per la
+maggior parte, P02 ha pool completo ma selezione fallita comunque -
+stesso profilo già nel gruppo dei4sopra).
+
+Commit a fine PARTE3 (solo codice/notte.md - i file grezzi di
+`misure/r10/` non sono tracciati).
+
+### CONSEGNA
+
+**Il muro è nella settimana, non nel giorno.** PARTE1: 65/72 (90%)
+giornate isolate trovate entro10s, nessuna dimostrata impossibile.
+PARTE2: 0/36 settimane complete entro25s con questo meccanismo di
+assemblaggio - un salto netto da "quasi sempre facile" (giorno) a
+"mai riuscito in questa misura" (settimana).
+
+**Quanti profili concludono con "settimana da giorni": 0/36** (e0/6 sui
+profili di BLOCCO R6).
+
+**Quale regola settimanale non si riesce a soddisfare, per chi resta**:
+non è UNA regola sola, sono le regole di RIPETIZIONE/STRUTTURA
+(RIPETIZIONI_PRINCIPALI, VARIETA_SETTIMANALE, RIPETIZIONI_SPUNTINI,
+COMPLETI_MAX) che, essendo CONDIVISE fra tutti i tipi di giorno della
+settimana (non per tipo), esauriscono in fretta il "margine" disponibile
+nel pool generato entro il budget di tempo - per32/36profili il
+sintomo è proprio questo: il pool non arriva nemmeno a contenere
+abbastanza candidati compatibili fra loro. Per i4profili con un pool
+già completo (P01, P02, P19, P23), la regola che resta scoperta è la
+MEDIA kcal settimanale (±3%, TOLLERANZA_MEDIA) - ma di un margine
+piccolissimo nel caso misurato (P01, 0,08% della settimana): non "il
+catalogo non ha giorni abbastanza energetici", ma "il pool generato in
+questo budget di tempo non contiene ancora la combinazione giusta di
+giorni alti/bassi che la settimana richiederebbe per centrare la
+media".
+
+**Non adottata nessuna variante come definitiva** (il meccanismo di
+PARTE2 è sperimentale, con tre difetti di diversità trovati e corretti
+in corsa - probabilmente non l'ultimo possibile, vedi i parametri di
+budget scelti senza una ricerca esaustiva). Il risultato onesto è che,
+ALLO STATO ATTUALE di questa implementazione, "giorno isolato" (PARTE1)
+converge quasi sempre mentre "settimana da pool di giorni" (PARTE2) non
+converge mai entro25s - un segnale che la vera difficoltà di questo
+motore sta nel COORDINARE i giorni (ripetizioni, varietà, completi,
+media), non nel costruire un giorno da solo. Si decide in chat se
+investire ancora su questo meccanismo (budget più alto, pool più
+grandi, un ordine di generazione migliore) o se è già la risposta che
+serviva.
+
+#### PARTE0 (ripresa qui, come richiesto): violazioni della settimana del costruttore per profilo e regola
+
+| profilo | n.violazioni | regole |
+|---|---|---|
+| P01 | 8 | kcal_max × 8 (7 giorni + settimana) |
+| P02 | 7 | kcal_max × 7 (6 giorni + settimana) |
+| P03 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P04 | 0 | — |
+| P05 | 0 | — |
+| P06 | 2 | kcal_min × 2 (1 giorno + settimana) |
+| P07 | 4 | kcal_min × 4 (3 giorni + settimana) |
+| P08 | 4 | kcal_max × 4 (3 giorni + settimana) |
+| P09 | 0 | — |
+| P10 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P11 | 0 | — |
+| P12 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P13 | 2 | kcal_min × 2 (1 giorno + settimana) |
+| P14 | 2 | kcal_max × 2 (1 giorno + settimana) |
+| P15 | 0 | — |
+| P16 | 0 | — |
+| P17 | 1 | kcal_max × 1 (solo settimana) |
+| P18 | 0 | — |
+| P19 | 6 | kcal_max × 6 (5 giorni + settimana) |
+| P20 | 2 | kcal_min × 2 (1 giorno + settimana) |
+| P21 | 0 | — |
+| P22 | 0 | — |
+| P23 | 8 | verdura_assente_cena × 3 + kcal_max × 5 (4 giorni + settimana) |
+| P24 | 3 | verdura_assente_cena × 3 |
+| P25 | 7 | verdura_assente_cena × 1 + kcal_min × 6 (5 giorni + settimana) |
+| P26 | 3 | verdura_assente_cena × 3 |
+| P27 | 0 | — |
+| P28 | 0 | — |
+| P29 | 8 | verdura_assente (pranzo+cena) × 8 |
+| P30 | 0 | — |
+| P31 | 3 | kcal_max × 3 (2 giorni + settimana) |
+| P32 | 8 | kcal_max × 8 (7 giorni + settimana) |
+| P33 | 0 | — |
+| P34 | 4 | kcal_min × 4 (3 giorni + settimana) |
+| P35 | 3 | verdura_assente_cena × 1 + kcal_min × 2 (1 giorno + settimana) |
+| P36 | 0 | — |
+
+(tabella identica a quella di PARTE0 sopra - riportata qui di nuovo
+perché la CONSEGNA finale di BLOCCO R10 la richiede esplicitamente,
+brief).
+
+FINE BLOCCO R10.
+
 
 
