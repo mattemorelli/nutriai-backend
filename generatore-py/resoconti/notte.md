@@ -2290,4 +2290,149 @@ possibili, entrambe legittime:
 Nessuna corsa lanciata finché Matteo non decide. Commit di questa sola
 nota (nessun codice ancora).
 
+**Deciso da Matteo (8novembre2026): ±10% (TOLLERANZA_GIORNO), la vera
+regola di giorno.** Il ±3% del brief era un errore: è la regola della
+media settimanale, resta solo per la PARTE2 (scelta delle7giornate).
+Riprendo PARTE1 con questa correzione.
+
+### PARTE1 — un giorno solo (ripresa)
+
+Nuovo modulo `due_livelli/giorno.py`: stesso motore A+B di
+ciclo.genera() (LivelloA/LivelloB con `giorni=[g]`, tagli corretti di
+BLOCCO R9 PARTE1 - `prepara_taglio`/`aggiungi_taglio_copertura`), ma
+`restrizioni={}` vere (nessun legame con altri giorni, a differenza di
+scheletro.py/BLOCCO R5 che incatena i giorni in ordine). "Trovata" =
+Livello A+B hanno successo sui grammi reali, riverificati da
+`_verifica_giorno` (nuova, dentro giorno.py - NON tocca formato.piano,
+che richiede sempre7giorni e non può validare un giorno solo da solo,
+vedi docstring del modulo) - le sole regole di GIORNO (struttura pasti,
+tetti, olio/pane giorno, ingrediente max2, kcal giorno±10%, proteine
+minime, sale giorno, spuntini max2); niente regole di settimana
+(completi_max, kcal/sale/saturi media, quote minime) e niente
+SATURI_GIORNO (un residuo del motore vecchio che formato.piano applica
+per retrocompatibilità ma che LivelloA/B-giorno non modella mai, vedi
+livello_a.py riga617 - verificarlo qui controllerebbe una regola che
+questo motore non ha mai promesso).
+
+**Classificazione del tipo di giorno** (il brief ne nomina4, non sono
+assi indipendenti nel motore - priorità applicata sui7giorni di ogni
+profilo): senza_cucina (g non in giorni_cucina) > pranzo_fuori
+(pranzo_fuori_il) > weekend (g>5) > feriale. Giorno rappresentante per
+tipo = il primo giorno di quel tipo nella settimana. Risultato sui36
+profili: 33profili hanno solo {feriale,weekend} (quasi tutti), P28/P35
+hanno {pranzo_fuori,weekend} (pranzo_fuori=True copre i giorni1-5),
+P29 ha {feriale,senza_cucina} (giorni_cucina=[1,3,5], gli altri4sono
+senza_cucina) - **72combinazioni (profilo,tipo) totali**, non 36×4
+(quasi nessun profilo ha tutti e4i tipi).
+
+Per "senza_cucina con avanzi disponibili" (solo P29):
+`restrizioni['avanzo_disponibile']` = TUTTE le ricette ammesse per il
+profilo (`giorno.tutte_le_ricette_ammesse`) - l'ipotesi esplicita del
+brief ("con avanzi disponibili"), non una prova che l'avanzo esista
+davvero (questione di settimana, parcheggiata in PARTE2).
+
+**Risultato: 65/72 (90%) giornate isolate trovate entro10s**, nessuna
+dimostrata impossibile (sempre "ricerca_inconclusa" per le7che restano,
+mai "impossibile_dimostrato"). **31/36 profili hanno TUTTI i loro tipi
+di giorno trovati** (≥30/36, soglia del brief per procedere a PARTE2).
+5profili hanno almeno un tipo non trovato: P05(feriale), P07(feriale
+E weekend), P17(feriale), P34(feriale E weekend), P35(pranzo_fuori).
+
+| profilo | feriale | weekend | pranzo_fuori | senza_cucina |
+|---|---|---|---|---|
+| P01 | trovata, scarto -9,7% | trovata, scarto -9,7% | - | - |
+| P02 | trovata, scarto -8,2% | trovata, scarto -9,7% | - | - |
+| P03 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P04 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P05 | ricerca_inconclusa (t=30) | trovata, scarto -9,8% | - | - |
+| P06 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P07 | ricerca_inconclusa (t=29) | ricerca_inconclusa (t=32) | - | - |
+| P08 | trovata, scarto -9,7% | trovata, scarto +0,0% | - | - |
+| P09 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P10 | trovata, scarto -9,7% | trovata, scarto -9,7% | - | - |
+| P11 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P12 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P13 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P14 | trovata, scarto -9,7% | trovata, scarto -9,8% | - | - |
+| P15 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P16 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P17 | ricerca_inconclusa (t=38) | trovata, scarto -9,8% | - | - |
+| P18 | trovata, scarto -9,8% | trovata, scarto -4,9% | - | - |
+| P19 | trovata, scarto -9,7% | trovata, scarto -9,7% | - | - |
+| P20 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P21 | trovata, scarto -9,8% | trovata, scarto -5,1% | - | - |
+| P22 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P23 | trovata, scarto -9,7% | trovata, scarto -9,6% | - | - |
+| P24 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P25 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P26 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P27 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P28 | - | trovata, scarto -9,8% | trovata, scarto -9,8% | - |
+| P29 | trovata, scarto -9,8% | - | - | trovata, scarto -9,8% |
+| P30 | trovata, scarto -6,4% | trovata, scarto -9,8% | - | - |
+| P31 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P32 | trovata, scarto -9,7% | trovata, scarto -9,7% | - | - |
+| P33 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+| P34 | ricerca_inconclusa (t=37) | ricerca_inconclusa (t=42) | - | - |
+| P35 | - | trovata, scarto -9,8% | ricerca_inconclusa (t=42) | - |
+| P36 | trovata, scarto -9,8% | trovata, scarto -9,8% | - | - |
+
+**Scoperta non richiesta dal brief ma rilevante per PARTE2: le giornate
+trovate si affollano quasi tutte sul bordo BASSO della banda ±10%**
+(mediana -9,78%, media -9,41% su65giornate; solo1/65 entro±3%, solo
+2/65 entro±5%). Con un seme solo (sempre101, come richiesto), il primo
+tentativo di Livello A (stop_after_first_solution) trova quasi sempre
+la combinazione "più facile", non quella più vicina al centro - Livello
+B poi spinge i grammi verso l'obiettivo DENTRO quella combinazione, ma
+se la combinazione scelta non può arrivare più in alto (vedi sotto, il
+muro dei tetti di porzione), il risultato resta vicino al minimo
+ammesso. Prova rapida (non nel banco standard, solo diagnostica): su
+P01/P03 variando il seme (7,42,999,2026) il risultato PUÒ cadere altrove
+nella banda (P01 seme999 → -0,0%) ma non in modo affidabile (P03 resta
+vicino a -9,8% su tutti e5i semi provati) - un segnale che la "diversità"
+richiesta dal brief per PARTE2 punto5 (semi diversi) funziona solo in
+parte, da tenere presente quando si genera l'insieme di giornate.
+
+**PARTE1 punto4 - le7combinazioni non trovate, regola per regola.**
+Tutte e7mostrano la STESSA causa diagnosticata: `kcal_min` (taglio di
+copertura, sempre - vedi livello_b.py/prepara_taglio), tranne P17 dove
+il diagnostico non riesce ad attribuire uno scarto a un vincolo preciso
+(classificato "combinazione"/MISTA per difetto, non perché la causa sia
+diversa - vedi sotto). Tutti e5i profili coinvolti hanno obiettivi kcal
+ALTI (P05=2800, P07=3500, P17=2200, P34=3500, P35=2900) - il giorno non
+riesce a RAGGIUNGERE il minimo kcal richiesto dalla banda ±10%, non a
+superarlo.
+
+Rimozione di una regola alla volta (solo misura, nessuna proposta di
+allentamento):
+- **OLIO_GIORNO, OLIO_PASTO, PANE_GIORNO, SALE_GIORNO**: rimossi uno
+  alla volta, MAI sbloccano nessuno dei7casi.
+- **PORZIONE_MAX** (il tetto 2× il peso nominale della ricetta): da
+  solo sblocca5dei6casi a causa `kcal_min` (P05, P07_weekend,
+  P34_feriale, P34_weekend, P35) con pochi tentativi.
+- **P07_feriale (il 6°caso a causa `kcal_min`) e P17 (il caso senza
+  causa diagnosticata) restano bloccati anche senza PORZIONE_MAX da
+  solo** - sbloccati SOLO rimuovendo ANCHE R.TETTI (i tetti per gruppo
+  ingrediente: carne_rossa<=100g, pasta_riso<=100-110g, olio<=15g,
+  verdura<=300g, ecc. - soglie.json) insieme a PORZIONE_MAX: con
+  entrambi rimossi, P07_feriale trova al tentativo1 (3500,15kcal,
+  scarto+0,0%) e P17 trova al tentativo1 (2200,14kcal, scarto+0,0%).
+
+**Quali piatti mancherebbero**: non un TIPO di piatto specifico assente
+dal catalogo, ma una densità per porzione che questo catalogo non offre
+abbastanza spesso per obiettivi kcal alti (2200-3500): i5pasti fissi di
+un giorno (colazione+pranzo+cena+2spuntini), ciascuno capato sia da
+PORZIONE_MAX (2×il peso nominale) sia dal tetto per gruppo ingrediente
+più basso presente nel piatto, non riescono a somministrare abbastanza
+energia nel loro insieme. Servirebbero piatti che combinano PIÙ gruppi
+ad alto tetto nello stesso piatto (es. pasta+carne+formaggio+olio
+insieme, non uno solo) per accumulare kcal senza toccare nessun tetto
+singolo - un problema di DENSITÀ combinata, non di varietà di piatti.
+
+**Esito: la soglia del brief (≥30/36 per procedere a PARTE2) è
+raggiunta (31/36).** Si procede a PARTE2.
+
+Commit a fine PARTE1.
+
+
 
