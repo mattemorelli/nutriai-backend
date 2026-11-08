@@ -2872,6 +2872,225 @@ tabella del punto10 indica come la più vincolante) vanno riviste.
 
 FINE BLOCCO R11.
 
+## BLOCCO R12 — minimi delle quote proteiche come obiettivo forte (8 novembre 2026, in chat)
+
+Base: motore base "entrambe"+suggerimento(c)+tagli corretti. Decisione
+di Matteo scritta in decisioni-notte.md con data e motivo (vedi riga
+"8novembre / BLOCCO R12").
+
+### PARTE1 — verificatore e banco (solo questa regola)
+
+**Modificato esattamente questo, niente altro**:
+1. `quadrio_gen/verifica_settimana.py`, funzione `verifica()`: la riga
+   `if freq[gr]<lo or hi is not None and freq[gr]>hi:raise ValueError(...)`
+   diventa `if hi is not None and freq[gr]>hi:raise ValueError(...)` (il
+   MASSIMO resta una bocciatura, invariato) PIÙ un nuovo valore di
+   ritorno `{gr:{'atteso':lo,'nel_piano':freq[gr]} for gr,(lo,hi) in
+   limiti.items() if lo>0}` (prima la funzione non ritornava nulla) -
+   la metrica richiesta dal brief (gruppo, pasti attesi, pasti nel
+   piano), SOLO per i gruppi con un minimo>0 (carne_bianca,pesce,uova,
+   legumi - carne_rossa e formaggi hanno minimo0, non interessante).
+2. `quadrio_gen/formato.py`, fine di `piano()`: `verifica(...)` (il
+   valore ignorato) diventa `out['quote_minimi']=verifica(...)` - la
+   metrica entra nell'output del verificatore esatto.
+3. **"Nel banco" non tocca `banco/criteri.js`/`banco/criteri-ab.js`**
+   (il banco JS del motore misto vecchio, mai usato da BLOCCO R9/R10/
+   R11 - quei blocchi hanno sempre misurato chiamando `ciclo.genera()`
+   e `formato.piano()` direttamente da script Python, non il banco
+   JS): "il banco" qui è lo stesso banco Python di R9-R11
+   (`misure/r12/*.py`), che userà `out['quote_minimi']` per riportare
+   la metrica invece di un pass/fail. Nessun file JS toccato -
+   scelta di perimetro, dichiarata qui per trasparenza, non
+   un'interpretazione nascosta.
+
+Nessun'altra regola cambiata: `_vincoli_settimana`/`livello_a.py` non
+tocca ancora nulla in questa PARTE (è PARTE2); i massimi, le altre
+regole di ripetizione/varietà/olio/pane/sale/saturi/calorie, tutto
+invariato.
+
+Commit a fine PARTE1.
+
+### PARTE2 — motore
+
+**Punto2**: `due_livelli/livello_a.py` - nuovo parametro
+`quote_minime_morbide=False` (default: comportamento invariato per
+R9/R10/R11, che non lo passano mai). Nuovo attributo
+`self.scarti_quota_min={}` e un nuovo metodo `_scarto_quota_min(gr_nome,
+lo)` - INDIPENDENTE da `elastica` (che governa un insieme diverso e più
+ampio di vincoli, BLOCCO R6, e qui resta sempre False nel motore base):
+senza `quote_minime_morbide`, IntVar fissata a0 (rigido, invariato);
+con, una IntVar libera0..lo. Il MASSIMO delle quote resta sul vecchio
+`_scarto` (sempre rigido quando `elastica=False`, mai toccato).
+
+**Punto2 (scelta del meccanismo)**: **due passi, non un peso limitato**.
+Motivo: `R.PESI_PREFERENZE` arriva già a1e12 (`non_graditi`) - un peso
+che debba dominare ANCHE quello (la priorità chiesta: i minimi PRIMA
+di tutte le preferenze esistenti, non solo di alcune) dovrebbe essere
+più grande ancora, la stessa fragilità che BLOCCO R6 PARTE3 aveva già
+incontrato e scartato esplicitamente (oltre1e20, MODEL_INVALID).
+"Pesi limitati" avrebbe richiesto un numero STRETTO fra1e12e il tetto
+di CP-SAT - un margine stretto e arbitrario, non "limitato" in alcun
+senso utile. Due passi non introducono NESSUN coefficiente nuovo.
+
+Nuova funzione `ciclo.genera_quote_morbide()`: fase1 (`a1`,
+`quote_minime_morbide=True`, obiettivo SOSTITUITO - minimizza SOLO la
+somma degli scarti) trova il miglior scarto raggiungibile S* per
+questo tentativo; fase2 (`a2`) usa l'obiettivo di sempre (preferenze)
+PIÙ il vincolo rigido `sum(scarti)<=S*`. `a2` è RICOSTRUITA ad ogni
+tentativo (a differenza di `genera_elastico`, che mantiene viva la sua
+fase2): lo scarto ottimo di fase1 non è mai decrescente nei tentativi
+successivi (un taglio toglie opzioni, mai ne aggiunge) - un vincolo
+`<=S*` scritto una volta e lasciato attivo per sempre diventerebbe
+troppo stretto se un taglio successivo peggiora S*, dichiarando
+INFEASIBLE per errore una fase2 che ha solo bisogno di un tetto più
+alto (CP-SAT non permette di rimuovere un vincolo già scritto). Lo
+storico dei tagli (oggetti di `a1`, persistente) si riapplica per
+chiave a ogni `a2` nuova - stesso meccanismo (`_taglia_su_chiavi`) già
+usato altrove per lo stesso motivo. Nuovo `_copertura_su_chiavi`
+(generalizzazione dello stesso meccanismo per il taglio di copertura
+di BLOCCO R9 PARTE1).
+
+**Difetto trovato e corretto misurando**: fase1 con `informato=True`
+(il parametro del chiamante) non trovava NEMMENO UNA soluzione in8s
+(P01, UNKNOWN) - le variabili "step" (pensate per guidare la ricerca
+quando l'obiettivo riguarda i grammi, BLOCCO R3 PARTE4) non aiutano
+affatto un obiettivo che è SOLO sulla scelta booleana delle ancore,
+anzi gonfiano lo spazio di ricerca senza motivo. Corretto: fase1 usa
+SEMPRE `informato=False` (indipendentemente dal parametro del
+chiamante) - su P01,2,6s OPTIMAL invece di8s UNKNOWN. Fase2 (il
+candidato reale per Livello B) resta su `informato` come richiesto dal
+chiamante.
+
+**Punto3 (tempo)**: nessuna divisione fissa a priori. Ogni tentativo fa
+SEMPRE fase1 (il miglior S* raggiungibile ORA) poi fase2 (il piano
+concreto per quel S*): se S*=0 al primo tentativo, nessun tempo
+sprecato a "migliorare" un piano già all'optimum. Se S*>0, il ciclo
+continua (ogni taglio da un fallimento di Livello B può cambiare lo
+spazio e quindi S*) finché S*=0 o la scadenza di25s non lascia più
+tempo - "migliorare" non è una fase con un proprio budget, è il
+risultato di fase1 ricalcolato a ogni giro con tutto quello che si è
+imparato (tagli) nei giri precedenti. **Misurato un costo reale di
+questa scelta**: ogni tentativo completo (fase1+costruzione fase2+
+fase2+Livello B) costa ~10s su P01/P08 (fase1~2,6s, costruzione
+fase2~0,2s, fase2~7s, Livello B istantaneo) - solo2-5tentativi entro
+25s, molto meno dei10-40 che il motore base usa talvolta (dati R9).
+Questo è un limite REALE della scelta a due passi (ogni tentativo
+costa il doppio di un solve Livello A solo) - dichiarato qui, non
+nascosto, e misurato di nuovo in PARTE4.
+
+**Punto4 (test permanenti)**: i7piani veri restano ammessi con
+0violazioni - garanzia STRUTTURALE, non da verificare con un nuovo
+test: `quote_minime_morbide=True` rende il vincolo di minimo PIÙ
+LARGO (uno scarto libero invece di una IntVar fissata a0), non più
+stretto - nessuna combinazione che era ammissibile prima può diventare
+inammissibile dopo (un vincolo rilassato non esclude mai nulla che
+includeva già). I test esistenti (mai passano `quote_minime_morbide`)
+restano bit-a-bit invariati per costruzione (il parametro è additivo,
+default False).
+
+Commit a fine PARTE2.
+
+### PARTE3 — piatti adatti per gruppo
+
+Metodologia: per ogni profilo, `pasti.genera_ancore()` (la STESSA
+funzione di ammissione usata dal motore - scelte utente, tempo,
+attrezzi, trasportabilità - nessuna formula nuova) su pranzo+cena,
+feriale+weekend+pranzo_fuori (se presente), unione dei dish_id
+distinti, classificati per gruppo quota (`quote.gruppo`).
+
+| profilo | carne_rossa | carne_bianca | pesce | legumi | uova | formaggi |
+|---|---|---|---|---|---|---|
+| P01 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P02 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P03 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P04 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P05 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P06 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P07 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P08 | 0* | 0* | 0* | 32 | 17 | 1* |
+| P09 | 0* | 0* | 0* | 32 | 17 | 1* |
+| P10 | 0* | 0* | 82 | 31 | 17 | 1* |
+| P11 | 0* | 0* | 82 | 31 | 17 | 1* |
+| P12 | 20* | 36 | 72 | 27 | 17 | 1* |
+| P13 | 20* | 36 | 72 | 27 | 17 | 1* |
+| P14 | 20* | 40 | 82 | 30 | 14 | 0* |
+| P15 | 20* | 40 | 82 | 30 | 14 | 0* |
+| P16 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P17 | 20* | 41 | 82 | 31 | 0* | 1* |
+| P18 | 20* | 41 | 10* | 31 | 17 | 1* |
+| P19 | 0* | 0* | 72 | 27 | 17 | 1* |
+| P20 | 0* | 0* | 72 | 27 | 17 | 1* |
+| P21 | 0* | 0* | 0* | 28 | 17 | 1* |
+| P22 | 0* | 0* | 0* | 31 | 14 | 0* |
+| P23 | 20* | 40 | 79 | 31 | 17 | 1* |
+| P24 | 20* | 40 | 79 | 31 | 17 | 1* |
+| P25 | 20* | 40 | 79 | 31 | 17 | 1* |
+| P26 | 0* | 0* | 0* | 32 | 17 | 1* |
+| P27 | 20* | 41 | 82 | 32 | 18 | 1* |
+| P28 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P29 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P30 | 20* | 41 | 82* | 31 | 17 | 1* |
+| P31 | 20* | 41 | 82 | 31* | 17 | 1* |
+| P32 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P33 | 20* | 41 | 82 | 31 | 17 | 1* |
+| P34 | 0* | 0* | 82 | 31 | 17 | 1* |
+| P35 | 20* | 40 | 79 | 31 | 17 | 1* |
+| P36 | 0* | 0* | 0* | 32 | 17 | 1* |
+
+`*` = minimo di quel gruppo GIÀ azzerato per quel profilo (dieta o
+vincolo) - il conteggio sotto non è un gap anche se basso/zero,
+coerente con l'invariante di Matteo ("minimo azzerato per gruppo
+escluso dall'utente").
+
+**Punto6 - casi con piatti adatti sotto il necessario**: necessario =
+⌈minimo/2⌉ (rispettando "stesso piatto max2" - il minimo più alto,
+legumi/pesce=2, richiede solo1piatto distinto se riusato come avanzo).
+**Nessun caso trovato** - 0/36×6. Anche con una soglia più severa
+(≥3piatti distinti, per una varietà reale, non solo il minimo
+aritmetico): ancora0casi. Ogni gruppo non azzerato ha SEMPRE almeno
+14piatti ammessi (il minimo osservato, P14/P15/P22 su uova/formaggi).
+
+**FERMATO - un numero non torna rispetto alla decisione di Matteo.**
+Il motivo dichiarato nella decisione (decisioni-notte.md) per declassare
+i minimi è "R11 ha mostrato che sono la regola settimanale più
+vincolante, IN BUONA PARTE PER MANCANZA DI PIATTI ADATTI NEL
+CATALOGO". Questa misura (PARTE3, la stessa funzione di ammissione del
+motore, nessuna semplificazione) **non trova nessuna mancanza di
+piatti ammessi** per nessun profilo su nessun gruppo non azzerato - il
+catalogo ha ampia scelta (14-82piatti) ovunque serva un minimo. La
+causa misurata in BLOCCO R11 (PARTE4 punto10) era la SELEZIONE
+CP-SAT su un POOL di giornate GENERATO (piccolo, 7-9 candidati,
+limitato dal budget di25s) - non il catalogo: un pool piccolo può
+mancare la combinazione giusta di quote anche se il catalogo ne offre
+decine, esattamente come la stessa misura aveva già mostrato per il
+kcal (R10/R11: i candidati trovati con un seme solo si ammassavano sul
+bordo basso della banda, non perché il catalogo non avesse piatti più
+calorici). Non correggo da solo la frase della decisione (non è il
+mio compito deciderlo), la scrivo qui perché chi deciderà la lista di
+piatti nuovi (PARTE3 punto6 + la proposta D1 più sotto) deve sapere che
+**la scarsità non è nel catalogo attuale misurata in questo modo** -
+se la lista di piatti nuovi si basasse SOLO su questo conteggio,
+sarebbe vuota. La sezione D1 più sotto usa invece i "buchi già noti"
+nominati esplicitamente dal brief (uova, pesce veloce, no-cucina,
+kcal alti) - buchi diversi e più specifici (tempo+kcal+caso d'uso,
+non un conteggio grezzo per gruppo), non contraddetti da questa misura.
+
+**Osservazione incidentale (non un difetto di questo blocco, invariante
+non toccato)**: per P18 (allergia assoluta a pesce+crostacei, non a
+molluschi), il conteggio "pesce" mostra10piatti ammessi (seppie,
+vongole, cozze - tutti molluschi, sicuri per P18) nonostante il minimo
+sia azzerato dalla regola esistente di `quote.assetto()` (zera TUTTO
+il gruppo quota se ANCHE SOLO UNA delle sue sotto-categorie - pesce,
+crostacei, molluschi, collassate in un unico bucket per le quote CREA
+- è allergica). La regola di zeroing di oggi non distingue "la
+sottocategoria allergica" da "l'intero bucket quota" - P18 potrebbe
+in teoria soddisfare il minimo "pesce" solo con molluschi, in sicurezza,
+ma oggi non gli viene nemmeno chiesto. Decisione di Matteo per questo
+blocco: "minimo azzerato per gruppo escluso dall'utente" resta
+INVARIATO - non è stato toccato, solo notato per completezza.
+
+Commit a fine PARTE3.
+
 
 
 

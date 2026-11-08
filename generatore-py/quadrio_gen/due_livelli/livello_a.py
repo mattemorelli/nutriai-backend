@@ -116,7 +116,7 @@ PASSO_INFORMATO = F(1, 4)  # BLOCCO R3 PARTE4: passo del fattore a grana grossa 
 
 
 class LivelloA:
-    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False, giorni=None, restrizioni=None, elastica=False, ancora_precomposta=False):
+    def __init__(self, catalogo, kcal, profilo, seme, protein_g_min=None, olio_a_livelli=False, informato=False, giorni=None, restrizioni=None, elastica=False, ancora_precomposta=False, quote_minime_morbide=False):
         """BLOCCO R5: giorni=None costruisce la settimana intera (comportamento
         di sempre, invariato). Una lista esplicita di un solo giorno (es. [3])
         costruisce SOLO il Livello A-giorno per quel giorno: nessun vincolo
@@ -161,6 +161,19 @@ class LivelloA:
         nessuna ricetta del catalogo ha 'attrezzi' popolato (verificato),
         quindi "nessun requisito dichiarato" vale "sempre ammesso" (vedi
         pasti.py per la stessa scelta, stessa motivazione).
+
+        BLOCCO R12 (decisione di Matteo, 8novembre2026): quote_minime_
+        morbide=True rende scarto>=0 (self.scarti_quota_min[gr_nome])
+        SOLO il minimo delle quote proteiche (carne_bianca,pesce,uova,
+        legumi) - indipendente da `elastica` (che qui resta sempre
+        False nel motore base, governa un insieme diverso e più ampio
+        di vincoli, BLOCCO R6). Il MASSIMO delle quote resta sempre
+        rigido (self._scarto ordinario, mai elastico quando elastica=
+        False) - invariato. Nessun termine di questi scarti entra
+        nell'obiettivo qui: la priorità ("prima zero scarti sui minimi,
+        poi le preferenze") si ottiene a DUE PASSI nel chiamante
+        (ciclo.genera_quote_morbide), non con un coefficiente enorme
+        nello stesso obiettivo - vedi quel modulo per il perché.
         """
         if elastica and giorni is not None:
             raise ValueError('elastica=True richiede settimana_intera (giorni=None): scheletro+giornate resta parcheggiato, BLOCCO R6.')
@@ -168,7 +181,9 @@ class LivelloA:
         self.CAMPI = CAMPI
         self.elastica = elastica
         self.ancora_precomposta = ancora_precomposta
+        self.quote_minime_morbide = quote_minime_morbide
         self.scarti = {}
+        self.scarti_quota_min = {}
         self.catalogo = catalogo
         self.profilo = profilo
         self.kcal = F(str(kcal))
@@ -489,7 +504,7 @@ class LivelloA:
                 prima = [contati[z.scelta.index] for z in precedenti[v.ricetta.riga['id']] if z.giorno < v.giorno]
                 m.add(contati[v.scelta.index] <= sum(prima))
             for gr_nome, (lo, hi) in self.quote_limiti.items():
-                s_lo = self._scarto(f'quota_min_{gr_nome}', 'quote_proteiche', max(1, lo))
+                s_lo = self._scarto_quota_min(gr_nome, lo)
                 m.add(sum(self.frequenze[gr_nome]) + s_lo >= lo)
                 if hi is not None:
                     s_hi = self._scarto(f'quota_max_{gr_nome}', 'quote_proteiche', max(1, hi))
@@ -583,6 +598,22 @@ class LivelloA:
         # vale qui, solo con un intervallo più ampio.
         peso = R.PESO_ELASTICO[gruppo_peso] * R.ELASTICA_SCALA / float(soglia)
         self.objective.append(peso * v)
+        return v
+
+    def _scarto_quota_min(self, gr_nome, lo):
+        """BLOCCO R12: variabile di scarto>=0 per il MINIMO di una quota
+        proteica (carne_bianca,pesce,uova,legumi) - indipendente da
+        `elastica` (governa un insieme diverso, BLOCCO R6), governata
+        da `self.quote_minime_morbide`. Senza: IntVar fissata a0 (il
+        vincolo resta rigido, comportamento di R9/R10/R11 invariato).
+        Con: una IntVar libera (0..lo, mai più di quanto manchi tutto),
+        registrata in self.scarti_quota_min - NESSUN termine qui
+        nell'obiettivo (la priorità si impone a due passi nel
+        chiamante, non con un peso)."""
+        if not self.quote_minime_morbide:
+            return self.m.new_int_var(0, 0, 'zero_quota_min_' + gr_nome)
+        v = self.m.new_int_var(0, lo, 'scarto_quota_min_' + gr_nome)
+        self.scarti_quota_min[gr_nome] = v
         return v
 
     def _condizioni_necessarie(self):

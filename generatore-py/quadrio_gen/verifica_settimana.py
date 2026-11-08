@@ -48,7 +48,13 @@ def verifica(catalogo,out,scelte,profilo):
     if any(n>R.RIPETIZIONI_SPUNTINI for n in snack.values()):raise ValueError('Ricontrollo esatto: ripetizioni spuntini')
     limiti,_,_,_=assetto(profilo)
     for gr,(lo,hi) in limiti.items():
-        if freq[gr]<lo or hi is not None and freq[gr]>hi:raise ValueError('Ricontrollo esatto: quote '+gr)
+        # BLOCCO R12 (decisione di Matteo, 8novembre2026): il MASSIMO resta
+        # una bocciatura (vincolo rigido, sicurezza - es. carne rossa);
+        # il MINIMO (frequenza CREA consigliata, non un obbligo) non
+        # boccia più da qui - diventa una metrica riportata dal chiamante
+        # (vedi il valore di ritorno, sotto), non un ValueError.
+        if hi is not None and freq[gr]>hi:raise ValueError('Ricontrollo esatto: quote '+gr)
 
     from .varieta import verifica as verifica_varieta
     verifica_varieta(out)
+    return {gr:{'atteso':lo,'nel_piano':freq[gr]} for gr,(lo,hi) in limiti.items() if lo>0}

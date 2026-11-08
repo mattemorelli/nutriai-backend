@@ -153,6 +153,16 @@ def _taglia_su_chiavi(a, nucleo):
         a.aggiungi_taglio(variabili)
 
 
+def _copertura_su_chiavi(a, giorno, nucleo):
+    """Come _taglia_su_chiavi, ma per un taglio di copertura (BLOCCO R9
+    PARTE1): traduce `nucleo` (voci di UN ALTRO modello) per chiave
+    sulle voci di `a`, poi applica aggiungi_taglio_copertura."""
+    indice = {(v.giorno, v.pasto, v.ricetta.riga['id']): v for v in a.voci}
+    voci_sel = [indice[k] for v in nucleo if (k := (v.giorno, v.pasto, v.ricetta.riga['id'])) in indice]
+    if voci_sel:
+        a.aggiungi_taglio_copertura(giorno, voci_sel)
+
+
 def _hint_fra_modelli(a_destinazione, a_origine, solver_origine):
     """Suggerimento per `a_destinazione` a partire dalla soluzione di
     `a_origine` (un modello DIVERSO, stessa settimana/profilo) - traduzione
@@ -434,4 +444,155 @@ def genera_elastico(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_
         risultato['scarto_totale'] = 0
         if instrumenta:
             risultato['soluzioni_per_tentativo'] = soluzioni_per_tentativo
+        return risultato
+
+
+def genera_quote_morbide(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=25.0, olio_a_livelli=False,
+                          informato=False, num_workers=None, usa_suggerimento=False):
+    """BLOCCO R12 (decisione di Matteo, 8novembre2026): i minimi delle
+    quote proteiche (carne_bianca,pesce,uova,legumi) come obiettivo
+    forte - PRIMA zero scarti sui minimi, POI le preferenze esistenti.
+
+    A DUE PASSI, non un coefficiente enorme (brief, "niente1e12/1e20"):
+    PESI_PREFERENZE arriva già a1e12(non_graditi) - un peso che
+    dominasse ANCHE quello (la priorità richiesta: minimi prima di
+    TUTTO il resto) avrebbe dovuto essere più grande ancora, la stessa
+    fragilità che BLOCCO R6 PARTE3 aveva già incontrato e scartato
+    (coefficienti sopra1e20, MODEL_INVALID - vedi genera_elastico). Due
+    passi separati non introducono NESSUN coefficiente nuovo: ogni
+    obiettivo resta quello che era.
+
+    Fase1 (`a1`, persistente fra i tentativi come il solito pattern,
+    quote_minime_morbide=True, obiettivo SOSTITUITO: minimizza SOLO la
+    somma degli scarti sui minimi) trova il miglior scarto raggiungibile
+    S* per questo tentativo. Fase2 (`a2`) usa l'obiettivo di sempre
+    (preferenze) PIÙ il vincolo rigido sum(scarti)<=S*: fra tutti i
+    piani che raggiungono il miglior scarto possibile, scelta libera
+    sulle preferenze esistenti - un VINCOLO, non un peso.
+
+    `a2` è RICOSTRUITA ad ogni tentativo (non mantenuta viva come in
+    genera_elastico): lo scarto ottimo di fase1 non è mai decrescente
+    nei tentativi successivi (un taglio toglie opzioni, non ne
+    aggiunge mai) - un vincolo "scarto<=S*" scritto una volta e
+    lasciato attivo per sempre diventerebbe troppo STRETTO se un
+    taglio successivo peggiora S*, dichiarando INFEASIBLE per errore
+    una fase2 che ha solo bisogno di un tetto più alto (CP-SAT non
+    permette di rimuovere un vincolo già scritto). Lo storico dei
+    tagli (`storico_tagli`, oggetti di a1 - persistente, sempre validi)
+    si riapplica per chiave a ogni a2 nuova (`_taglia_su_chiavi`/
+    `_copertura_su_chiavi`, già usate altrove per lo stesso motivo).
+
+    Tempo (brief punto3): nessuna divisione fissa a priori fra "trovare
+    un piano" e "migliorarlo" - ogni tentativo fa SEMPRE fase1 (trova
+    il miglior S* raggiungibile ORA) poi fase2 (il piano concreto per
+    quel S*): se S*=0 al primo tentativo, il piano è già perfetto sui
+    minimi, nessun tempo sprecato a "migliorare" quello che è già
+    all'optimum. Se S*>0, il ciclo continua a provare (ogni nuovo
+    taglio da un fallimento di Livello B può cambiare lo spazio e
+    quindi S*) finché S*=0 o la scadenza unica di25s non lascia più
+    tempo - "migliorare" non è una fase separata con un proprio
+    budget, è semplicemente il risultato di fase1 ricalcolato a ogni
+    giro con tutto quello che si è imparato (tagli) nei giri precedenti.
+    """
+    inizio = time.monotonic()
+    scadenza = inizio + deadline_s
+    # BLOCCO R12: fase1 usa SEMPRE informato=False, indipendentemente dal
+    # parametro - misurato (notte.md PARTE2): con informato=True, le
+    # variabili "step" (il passo del fattore, pensate per guidare la
+    # ricerca quando l'obiettivo riguarda i grammi) non aiutano affatto
+    # un obiettivo che è SOLO sulla scelta booleana delle ancore - anzi
+    # gonfiano lo spazio di ricerca senza motivo (su P01: 2,6s OPTIMAL
+    # senza informato, ancora UNKNOWN dopo quasi8s con informato). Fase2
+    # (il candidato reale per Livello B) resta su `informato` come
+    # richiesto dal chiamante - lì le variabili step servono davvero.
+    a1 = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli,
+                  informato=False, quote_minime_morbide=True)
+    a1.m.minimize(sum(a1.scarti_quota_min.values()) if a1.scarti_quota_min else 0)
+    storico_tagli = []
+    tentativi = 0
+    tagli = 0
+    log = []
+
+    def fine(esito, scarto_dettaglio=None):
+        out = {'esito': esito, 'tentativi': tentativi, 'tagli': tagli, 'tempo_s': time.monotonic() - inizio, 'log': log}
+        if scarto_dettaglio is not None:
+            out['scarto_quote_min'] = scarto_dettaglio
+        return out
+
+    while True:
+        rimanente = _rimanente(scadenza)
+        if rimanente <= 0.05 or tentativi >= MASSIMO_TENTATIVI:
+            return fine('ricerca_inconclusa')
+        scelti1, status1, solver1 = a1.risolvi(deadline_s=rimanente, num_workers=num_workers)
+        if status1 == cp_model.INFEASIBLE:
+            return fine('impossibile_dimostrato')
+        if status1 not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+            return fine('ricerca_inconclusa')
+        scarto_dettaglio = {gr: solver1.value(v) for gr, v in a1.scarti_quota_min.items() if solver1.value(v) > 0}
+        scarto_tot = sum(scarto_dettaglio.values())
+        if _rimanente(scadenza) <= 0.02:
+            return fine('ricerca_inconclusa')
+
+        a2 = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli,
+                      informato=informato, quote_minime_morbide=True)
+        for voce in storico_tagli:
+            if voce['tipo'] == 'copertura':
+                _copertura_su_chiavi(a2, voce['giorno'], voce['nucleo'])
+            else:
+                _taglia_su_chiavi(a2, voce['nucleo'])
+        if a2.scarti_quota_min:
+            a2.m.add(sum(a2.scarti_quota_min.values()) <= scarto_tot)
+        _hint_fra_modelli(a2, a1, solver1)
+
+        scelti, status2, solver = a2.risolvi(deadline_s=_rimanente(scadenza), num_workers=num_workers)
+        if status2 == cp_model.INFEASIBLE:
+            raise RuntimeError(f'BLOCCO R12: fase2 INFEASIBLE dopo che fase1 ha provato scarto={scarto_tot} '
+                                'raggiungibile - incoerenza fra i due modelli, vedi notte.md')
+        if status2 not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+            return fine('ricerca_inconclusa')
+        tentativi += 1
+        unico_per_pasto = {(g, p): bool(solver.boolean_value(m['unico'])) for (g, p), m in a2.modelli.items()}
+        olio_fisso = _olio_fisso_risolto(scelti, solver) if olio_a_livelli else None
+        b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, olio_fisso=olio_fisso)
+        out, bstatus = b.risolvi(deadline_s=_rimanente(scadenza))
+
+        def applica_e_registra_taglio():
+            nonlocal tagli
+            taglio = _decidi_taglio(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, log, olio_fisso, scadenza)
+            if taglio is None:
+                return
+            indice_a1 = {(v.giorno, v.pasto, v.ricetta.riga['id']): v for v in a1.voci}
+            nucleo_a1 = [indice_a1[k] for v in taglio['insieme'] if (k := (v.giorno, v.pasto, v.ricetta.riga['id'])) in indice_a1]
+            if not nucleo_a1:
+                return
+            if taglio['tipo'] == 'copertura':
+                a1.aggiungi_taglio_copertura(taglio['giorno'], nucleo_a1)
+            else:
+                a1.aggiungi_taglio([v.scelta for v in nucleo_a1])
+            storico_tagli.append({'tipo': taglio['tipo'], 'giorno': taglio['giorno'], 'nucleo': nucleo_a1})
+            tagli += 1
+
+        if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
+            if _rimanente(scadenza) <= 0.02:
+                return fine('ricerca_inconclusa')
+            applica_e_registra_taglio()
+            if usa_suggerimento:
+                a1.imposta_suggerimento(solver1)
+            continue
+        try:
+            from ..formato import piano as formato_piano
+            risultato = formato_piano(catalogo, out, seme, protein_g_min, False, None, None, profilo, kcal)
+        except ValueError as e:
+            log.append({'livello': 'arrotondamento', 'giorno': None, 'errore': str(e)})
+            if _rimanente(scadenza) <= 0.02:
+                return fine('ricerca_inconclusa')
+            applica_e_registra_taglio()
+            if usa_suggerimento:
+                a1.imposta_suggerimento(solver1)
+            continue
+        risultato['tentativi'] = tentativi
+        risultato['tagli'] = tagli
+        risultato['tempo_s'] = time.monotonic() - inizio
+        risultato['log'] = log
+        risultato['scarto_quote_min'] = scarto_dettaglio
         return risultato
