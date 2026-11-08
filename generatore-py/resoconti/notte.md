@@ -3091,6 +3091,88 @@ INVARIATO - non è stato toccato, solo notato per completezza.
 
 Commit a fine PARTE3.
 
+### PARTE4 — misura
+
+Banco standard,36profili, seme101,25s. Colonna "base(tagli corretti)":
+dati di BLOCCO R9 PARTE3 (6/36: P01,P08,P10,P19,P27,P32). Colonna
+"minimi quote come obiettivo": nuova corsa, `misure/r12/parte4.jsonl`,
+usando `ciclo.genera_quote_morbide()`.
+
+| colonna | concludono | scarto zero |
+|---|---|---|
+| base (tagli corretti) | 6/36 | n/d (minimi ancora rigidi in questa colonna) |
+| minimi quote come obiettivo | **0/36** | n/d (nessun piano concluso) |
+
+**0/36 concludono entro25s con la nuova colonna** - anche i4profili
+che il motore base risolve in1tentativo (P01,P08,P19,P32) qui
+restano a "ricerca_inconclusa", con solo2-9tentativi completati
+(contro1-2del motore base) prima dello scadere del tempo. Causa
+misurata direttamente (non supposta): ogni tentativo a due passi costa
+~10s (fase1~2,6s+costruzione fase2~0,2s+fase2~7s, misurato su P01/P08)
+contro~1satentativo del motore base a una fase sola - un costo reale
+della scelta "due passi" (dichiarato in PARTE2), non un difetto nuovo
+di questa misura.
+
+**PUNTO9 - i6profili di BLOCCO R6, a25s**: 0/6 anche con "minimi quote
+come obiettivo" (stessa firma,2-4tentativi, scadenza raggiunta).
+
+**PUNTO8 (3semi,108corse) NON eseguito**: sotto la soglia di30/36
+(0/36), come dichiarato nel brief stesso ("solo se arrivi ad almeno
+30/36").
+
+Commit a fine PARTE4.
+
+### CONSEGNA
+
+**Quanti profili concludono: 0/36.** Zero, quindi la domanda "quanti
+di questi rispettano anche tutti i minimi" non si pone (nessun piano
+concluso da cui leggere lo scarto).
+
+**Sotto30/36 - bisezione sul motore base** (brief, CONSEGNA): per i
+30profili che il motore base NON risolve (R9, tagli corretti), tolta
+UNA regola alla volta (solo misura, monkeypatch su `regole.py`,
+motore a UNA fase - `ciclo.genera()`, non il nuovo a due fasi):
+
+| regola tolta | sblocchi su30(10s) | sblocchi su30(25s, solo quote) |
+|---|---|---|
+| completi (COMPLETI_MAX) | 2 | n/d |
+| varietà settimanale (stesso piatto max2) | 0 | n/d |
+| quote massime | 0 | **0** |
+| quote minime | 0 | **0** |
+| media kcal settimanale | 0 | n/d |
+| sale medio | 0 | n/d |
+| saturi medi | 0 | n/d |
+
+**Nessuna regola, tolta da sola, sblocca più di2/30profili** - nemmeno
+le quote (ri-testate alla scadenza piena di25s, non solo10s di
+diagnostica rapida, proprio perché sono il tema di questo blocco):
+**0/30 si sbloccano togliendo quote minime O massime**, sul motore
+base, a parità di tempo. Questo è un segnale diverso da BLOCCO R11
+(dove le quote erano LA regola più vincolante, 5/6 casi): lì il
+collo di bottiglia era la SELEZIONE su un pool di giornate piccolo e
+GENERATO (R11); qui, sul motore a una fase che genera direttamente
+sull'intera settimana, questi30profili non si sbloccano isolando
+nessuna singola regola - la difficoltà è più diffusa (serve più
+tempo/tentativi in generale, non l'assenza di una regola specifica).
+
+**La lista dei piatti da scrivere (PARTE3 punto6)**: **vuota** - PARTE3
+non ha trovato nessun caso di piatti ammessi insufficienti per nessun
+gruppo/profilo (vedi sopra, con la nota sul "numero non torna" rispetto
+alla decisione di Matteo).
+
+**Non adottato niente come definitivo oltre alla decisione di Matteo**
+(già scritta in decisioni-notte.md). Il meccanismo a due passi
+(PARTE2) è corretto per costruzione (verificato: non rompe i piani
+veri, rispetta la priorità richiesta) ma troppo lento per convergere
+nel budget di25s su QUALUNQUE dei36profili misurati - un costo reale,
+non un difetto di implementazione, dichiarato e misurato, non
+nascosto. Si decide in chat se il meccanismo a due passi va mantenuto
+con un budget diverso, sostituito, o se le quote minime restano
+softte solo "sulla carta" (verificatore/banco) senza che il motore le
+cerchi attivamente per ora.
+
+FINE BLOCCO R12.
+
 
 
 
