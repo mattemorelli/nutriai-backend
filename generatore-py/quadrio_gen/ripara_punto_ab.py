@@ -10,6 +10,8 @@ from ortools.sat.python import cp_model
 
 
 def cerca(w, hint, deadline, budget=4):
+    if not hint or deadline - time.monotonic() < .1:
+        return None, {'status': 'NON_TENTATO'}
     selected = {v.scelta.index for v in w.voci}
     values = {i: value for i, value in hint.items() if i in selected}
     if not values or deadline - time.monotonic() < .1:

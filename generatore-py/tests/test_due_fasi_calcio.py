@@ -2,6 +2,7 @@ import copy
 import json
 import subprocess
 import sys
+import time
 from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
@@ -64,14 +65,16 @@ def test_clone_disattiva_solo_il_vincolo_ar_del_calcio(richiesta, catalogo, tmp_
 
 
 def esegui_processo(richiesta):
+    inizio = time.monotonic()
     esecuzione = subprocess.run(
         [sys.executable, '-B', '-m', 'quadrio_gen.due_fasi_calcio'],
         cwd=GENERATORE,
         input=json.dumps(richiesta),
         text=True,
         capture_output=True,
-        timeout=25,
+        timeout=20.5,
     )
+    assert time.monotonic() - inizio <= 20.5
     assert esecuzione.returncode == 0, esecuzione.stderr
     out = json.loads(esecuzione.stdout)
     assert out['esito'] == 'piano', out['diagnostica']
@@ -106,7 +109,7 @@ def piano_senza_tempi(piano):
 
 
 @pytest.mark.parametrize(('id_profilo', 'target'), [
-    ('P01', 66), ('P10', 76), ('P14', 77), ('P20', 102), ('P34', 144),
+    ('P01', 66), ('P10', 76), ('P14', 77), ('P20', 102), ('P30', 94),
 ])
 def test_stesso_seme_stesso_piano_in_due_processi(id_profilo, target, request):
     richiesta = richiesta_profilo(id_profilo, target)
@@ -146,7 +149,7 @@ def test_ripartenza_riusa_modello_e_calcola_un_nuovo_hint(monkeypatch, richiesta
     monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
     monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
 
-    out = due_fasi_calcio.genera_due_fasi(richiesta, catalogo)
+    out = due_fasi_calcio._genera_due_fasi(richiesta, catalogo, t0=100, deadline=120)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
     assert len(modelli) == 1
     semi = [101, 1810080012, 1810120515, 1810161018]
@@ -155,7 +158,48 @@ def test_ripartenza_riusa_modello_e_calcola_un_nuovo_hint(monkeypatch, richiesta
     for w, seme, inizio, scadenza, hint in fase2:
         assert w is modelli[0] and hint == {0: seme}
         assert 0 < scadenza - inizio <= 5 and scadenza < 120
-    for w, _, inizio, scadenza in fase1:
-        assert w is modelli[0] and 0 < scadenza - inizio <= 4
+    for k, (w, _, inizio, scadenza) in enumerate(fase1):
+        cap = 4 if k % 2 == 0 else 1.5
+        assert w is modelli[0] and 0 < scadenza - inizio <= cap
         assert 120 - inizio >= 4
+    assert [scadenza - inizio for _, _, inizio, scadenza in fase1[:3]] == pytest.approx([3.85, 1.35, 3.85])
     assert 120 - istante < 4
+
+
+def test_generazione_bloccata_termina_entro_20_secondi_e_mezzo(monkeypatch, tmp_path):
+    richiesta = richiesta_profilo('P25', 103)
+    avvia = subprocess.Popen
+    marcatore = tmp_path / 'solver-bloccato'
+    processi = []
+
+    codice = '''
+import sys
+import time
+from pathlib import Path
+from ortools.sat.python import cp_model
+from quadrio_gen import due_fasi_calcio
+
+marcatore = Path(sys.argv[1])
+def blocca_solver(*args, **kwargs):
+    marcatore.touch()
+    time.sleep(32)
+
+cp_model.CpSolver.solve = blocca_solver
+sys.argv[1:] = ['--lavoratore']
+raise SystemExit(due_fasi_calcio.main())
+'''
+
+    def lavoratore_bloccato(args, **kwargs):
+        figlio = avvia([sys.executable, '-B', '-c', codice, str(marcatore)], **kwargs)
+        processi.append(figlio)
+        return figlio
+
+    monkeypatch.setattr(subprocess, 'Popen', lavoratore_bloccato)
+    inizio = time.monotonic()
+    out = due_fasi_calcio.genera_due_fasi(richiesta, None)
+    assert time.monotonic() - inizio <= 20.5
+    assert marcatore.exists()
+    assert len(processi) == 1 and processi[0].poll() is not None
+    assert out['stato_ricerca'] == 'ricerca_inconclusa'
+    assert out['diagnostica']['limite_tempo_raggiunto'] is True
+    assert out['tempo_ms'] <= 20_000

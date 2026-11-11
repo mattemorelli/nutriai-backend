@@ -198,7 +198,7 @@ class ModelloAB(Settimana):
   solver=cp_model.CpSolver();solver.parameters.num_workers=R.WORKERS_RICERCA_PRINCIPALE
   solver.parameters.random_seed=(self.seme if seme_solver is None else seme_solver)%2147483648
   solver.parameters.interleave_search=True;solver.parameters.share_binary_clauses=False  # deterministico indipendentemente da num_workers, sat_parameters.proto; disattiva la condivisione clausole non necessaria con la ricerca interallacciata e non garantita deterministica dallo stesso commento.
-  solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
+  solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
   if hint_integrale is not None:
    # Sul proto integrale suggerisci le decisioni senza fissarle.
    try:
@@ -231,8 +231,10 @@ class ModelloAB(Settimana):
     colazioni_proiezione(self,pm,idx)
     from .preferenze_hint_ab import applica as preferenze_hint
     if (len(self.m.proto.variables)<=20000 and self.profilo['kcal']<=2800)or self.profilo.get('principali_recenti')or self.profilo.get('storico_esiti'):preferenze_hint(self,pm,idx)
+    remaining=deadline-time.monotonic()
+    if remaining<=0:return None
     ps=cp_model.CpSolver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
-    ps.parameters.max_time_in_seconds=min(3,max(.01,deadline-time.monotonic()-2));ps.parameters.max_deterministic_time=2;ps.parameters.cp_model_probing_level=0;ps.parameters.symmetry_level=0
+    ps.parameters.max_time_in_seconds=min(3,max(.01,remaining-2));ps.parameters.max_deterministic_time=2;ps.parameters.cp_model_probing_level=0;ps.parameters.symmetry_level=0
     pst=ps.solve(pm);self.proiezione_ab={'status':ps.status_name(pst),'tempo_deterministico':round(ps.deterministic_time,3),'variabili':len(pm.proto.variables)}
     if pst in (cp_model.FEASIBLE,cp_model.OPTIMAL):return {v.scelta.index:ps.value(idx[v.scelta.index])for v in self.voci}
     return None # Non autorizza concessioni o impossibilità.
@@ -263,9 +265,12 @@ class ModelloAB(Settimana):
       from .ripara_punto_ab import cerca as ripara_punto
       checked,self.riparazione_ab=ripara_punto(self,{i:value for i,value in hint.items()if i in keep},deadline)
    except (KeyError,ValueError,IndexError):self.m.clear_hints()
-   solver.parameters.max_time_in_seconds=max(.01,deadline-time.monotonic())
    solver.parameters.stop_after_first_solution=True
-  if checked is None:status=solver.solve(self.m)
+  if checked is None:
+   remaining=deadline-time.monotonic()
+   if remaining<=0:return None,cp_model.UNKNOWN,None
+   solver.parameters.max_time_in_seconds=max(.01,remaining)
+   status=solver.solve(self.m)
   else:solver,status=checked
   if status==cp_model.MODEL_INVALID:raise ValueError('ModelloA-B non valido:'+solver.solution_info())
   if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return None,status,solver

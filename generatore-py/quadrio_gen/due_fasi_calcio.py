@@ -3,19 +3,22 @@
 import copy
 from fractions import Fraction
 import json
+import os
+from pathlib import Path
+import subprocess
 import sys
 import time
 
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
 from . import ab, servizio_ab
-from .catalogo import carica
+from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
 
 CALCIO = 'calcium_mg_100g'
 TOT_S = 20.0
-FASE1_S = 4.0
+FASE1_S = (4.0, 1.5)
 FASE2_S = 5.0
 MINIMO_TENTATIVO_S = 4.0
 MINIMO_FASE2_S = 1.0
@@ -91,10 +94,8 @@ def _rispetta_ar_calcio(out, cat, profilo):
     return calcio >= len(out['giorni']) * ab.target_micro(profilo)[CALCIO]
 
 
-def genera_due_fasi(request, cat0, inizio=None):
-    t0 = time.monotonic() if inizio is None else inizio
+def _genera_due_fasi(request, cat0, t0, deadline):
     seme = request['seme']
-    deadline = t0 + TOT_S
     fine_ricerca = deadline - RISERVA_USCITA_S
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     tentativi = []
@@ -105,8 +106,10 @@ def genera_due_fasi(request, cat0, inizio=None):
         tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
 
         while deadline - (fase1 := time.monotonic()) >= MINIMO_TENTATIVO_S:
-            seme_solver = _deriva_seme(seme, len(tentativi))
-            limite1 = min(fase1 + FASE1_S, fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
+            k = len(tentativi)
+            seme_solver = _deriva_seme(seme, k)
+            durata_fase1 = FASE1_S[k % len(FASE1_S)]
+            limite1 = min(fase1 + durata_fase1, fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
             hint = _fase1(w, seme_solver, limite1)
 
             fase2 = time.monotonic()
@@ -128,10 +131,7 @@ def genera_due_fasi(request, cat0, inizio=None):
             if esito == 'piano' and fine < deadline:
                 break
         else:
-            out = servizio_ab.vuoto(
-                request, 'UNKNOWN', [], 0, (time.monotonic() - t0) * 1000,
-                'Due fasi: nessun tentativo concluso nel budget totale.',
-            )
+            out = _inconcluso(request, t0, 'Due fasi: nessun tentativo concluso nel budget totale.')
 
     out['tempo_ms'] = (time.monotonic() - t0) * 1000
     out['diagnostica']['due_fasi_tentativi'] = tentativi
@@ -139,19 +139,72 @@ def genera_due_fasi(request, cat0, inizio=None):
     return out
 
 
+def _inconcluso(request, inizio, motivo):
+    return servizio_ab.vuoto(request, 'UNKNOWN', [], 0, (time.monotonic() - inizio) * 1000, motivo)
+
+
+def genera_due_fasi(request, cat0, inizio=None):
+    inizio = time.monotonic() if inizio is None else inizio
+    deadline = inizio + TOT_S
+    dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
+    if cat0 is not None:
+        dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
+    ingresso = json.dumps(dati)
+    out = _attendi_lavoratore(ingresso, deadline - RISERVA_FASE_S)
+    if out is None:
+        out = _inconcluso(request, inizio, 'Due fasi: scaduto il limite di generazione.')
+        out['diagnostica']['due_fasi_tentativi'] = []
+        out['diagnostica']['limite_tempo_raggiunto'] = True
+    out['tempo_ms'] = (time.monotonic() - inizio) * 1000
+    return out
+
+
+def _attendi_lavoratore(ingresso, scadenza):
+    if time.monotonic() >= scadenza:
+        return None
+    ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
+    with subprocess.Popen(
+        [sys.executable, '-B', '-m', 'quadrio_gen.due_fasi_calcio', '--lavoratore'],
+        cwd=Path(__file__).resolve().parents[1], env=ambiente, text=True,
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    ) as figlio:
+        # Misura il tempo residuo anche dopo l'avvio. Il padre può interrompere
+        # il lavoro se una chiamata nativa non rispetta la scadenza cooperativa.
+        try:
+            stdout, stderr = figlio.communicate(ingresso, timeout=max(0, scadenza - time.monotonic()))
+        except subprocess.TimeoutExpired:
+            figlio.kill()
+            return None
+        except BaseException:
+            figlio.kill()
+            raise
+    if figlio.returncode != 0:
+        raise RuntimeError(stderr.strip() or f'Generatore terminato ({figlio.returncode})')
+    return json.loads(stdout)
+
+
+def _lavoratore(dati):
+    richiesta = dati['richiesta']
+    if 'catalogo' in dati:
+        catalogo = Catalogo(*dati['catalogo'])
+    else:
+        catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
+    return _genera_due_fasi(richiesta, catalogo, dati['inizio'], dati['deadline'])
+
+
 def main():
     inizio = time.monotonic() if _INIZIO_CLI is None else _INIZIO_CLI
-    from .main import blocca_rete, pulisci_ambiente
+    from .main import blocca_rete
     blocca_rete()
     try:
-        richiesta = json.load(sys.stdin)
-        seme = richiesta['seme']
-        if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
-            raise ValueError('Seme fuori intervallo uint32 del formato v1')
-        pulisci_ambiente()
-        catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
-        out = genera_due_fasi(richiesta, catalogo, inizio=inizio)
-        out['tempo_ms'] = (time.monotonic() - inizio) * 1000
+        dati = json.load(sys.stdin)
+        if sys.argv[1:] == ['--lavoratore']:
+            out = _lavoratore(dati)
+        else:
+            seme = dati['seme']
+            if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
+                raise ValueError('Seme fuori intervallo uint32 del formato v1')
+            out = genera_due_fasi(dati, None, inizio=inizio)
         json.dump(out, sys.stdout, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         sys.stdout.write("\n")
     except Exception as errore:
