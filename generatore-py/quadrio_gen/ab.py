@@ -200,20 +200,25 @@ class ModelloAB(Settimana):
   solver.parameters.interleave_search=True;solver.parameters.share_binary_clauses=False  # deterministico indipendentemente da num_workers, sat_parameters.proto; disattiva la condivisione clausole non necessaria con la ricerca interallacciata e non garantita deterministica dallo stesso commento.
   solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
   if hint_integrale is not None:
-   # Ricerca sul modello integrale con obiettivo e vincoli originali.
-   for index,value in hint_integrale.items():
-    self.m.add_hint(self.m.get_int_var_from_proto_index(index),value)
-   if len(hint_integrale)==len(self.m.proto.variables):
-    # OR-Tools 9.15 può arrestarsi prima di sincronizzare l'hint completo
-    # con stop_after_first_solution e interleave_search insieme.
-    solver.parameters.interleave_search=False
-   elif hint_integrale:
-    solver.parameters.repair_hint=True
-    solver.parameters.hint_conflict_limit=10000
-   remaining=deadline-time.monotonic()
-   if remaining<=.05:return None,cp_model.UNKNOWN,None
-   solver.parameters.max_time_in_seconds=remaining
-   solver.parameters.stop_after_first_solution=True
+   # Sul proto integrale suggerisci le decisioni senza fissarle.
+   try:
+    for index,value in hint_integrale.items():
+     self.m.add_hint(self.m.get_int_var_from_proto_index(index),value)
+    solver.parameters.repair_hint=False
+    if len(hint_integrale)==len(self.m.proto.variables):
+     # Con un hint ammissibile completo, lascia sincronizzare il primo
+     # batch. In OR-Tools 9.15 stop_after_first_solution si ferma prima.
+     solver.parameters.hint_conflict_limit=0
+     solver.parameters.interleave_batch_size=solver.parameters.num_workers
+     solver.parameters.max_num_deterministic_batches=1
+    else:
+     solver.parameters.hint_conflict_limit=10000
+    remaining=deadline-time.monotonic()
+    if remaining<=.05:return None,cp_model.UNKNOWN,None
+    solver.parameters.max_time_in_seconds=remaining
+    checked=solver,solver.solve(self.m)
+   finally:
+    self.m.clear_hints()
   elif not self.diagnostica and not(self.capacita_pronti_ab or{}).get('contraddizione'):
    # Il punto iniziale è solo un suggerimento,mai una prova di impossibilità.
    hint=getattr(self,'hint_correzione_colazioni',None);origine='riparazione'if hint is not None else'aritmetico'

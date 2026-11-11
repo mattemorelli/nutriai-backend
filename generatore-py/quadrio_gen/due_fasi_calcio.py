@@ -15,15 +15,17 @@ from .ripara_punto_ab import cerca as ripara_punto
 
 CALCIO = 'calcium_mg_100g'
 TOT_S = 20.0
-FASE1_S = 5.0
-FINE_PRIMO_TENTATIVO_S = 15.0
+FASE1_S = 4.0
+FASE2_S = 5.0
+MINIMO_TENTATIVO_S = 4.0
+MINIMO_FASE2_S = 1.0
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
 
 
-def _deriva_seme(seme):
-    """Seme della prima ripartenza nella diagnosi (run_2fr.py)."""
-    return (seme * 2654435761 + 40503) % (2 ** 32)
+def _deriva_seme(seme, k):
+    """Seme del tentativo k nella diagnosi (run_2fr.py)."""
+    return seme if k == 0 else (seme * 2654435761 + k * 40503) % (2 ** 32)
 
 
 def _clona_senza_ar_calcio(w):
@@ -40,8 +42,9 @@ def _clona_senza_ar_calcio(w):
     return fase1
 
 
-def _fase1(w, scadenza):
+def _fase1(w, seme, scadenza):
     fase1 = _clona_senza_ar_calcio(w)
+    fase1.seme = seme
     days, _, solver = fase1.risolvi_ab(scadenza)
     if days is not None:
         return dict(enumerate(solver.response_proto.solution))
@@ -50,6 +53,7 @@ def _fase1(w, scadenza):
 
 
 def _prepara_hint_integrale(w, hint, scadenza):
+    w.riparazione_ab = None
     if not hint or w.vincolo_ar_calcio is None:
         return hint
     calcio = w.m.proto.constraints[w.vincolo_ar_calcio].linear
@@ -67,7 +71,7 @@ def _prepara_hint_integrale(w, hint, scadenza):
     if completo is not None:
         solver, _ = completo
         return dict(enumerate(solver.response_proto.solution))
-    # Con un punto ancora da riparare, suggerisci solo le decisioni del menu.
+    # Se il punto resta incompleto o inammissibile, usa solo le voci del menu.
     return {
         var.index: hint[var.index]
         for v in w.voci
@@ -91,39 +95,38 @@ def genera_due_fasi(request, cat0, inizio=None):
     t0 = time.monotonic() if inizio is None else inizio
     seme = request['seme']
     deadline = t0 + TOT_S
-    primo_limite = t0 + FINE_PRIMO_TENTATIVO_S
+    fine_ricerca = deadline - RISERVA_USCITA_S
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     tentativi = []
-    tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0}
+    tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0, 'per_tentativo': []}
     with ab.contesto(profilo, 0, componenti):
         costruzione = time.monotonic()
         w = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, 0)
         tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
 
-        hint = {}
-        fase1 = time.monotonic()
-        if fase1 < primo_limite:
-            hint = _fase1(w, min(fase1 + FASE1_S, primo_limite) - RISERVA_FASE_S)
-            tempi['fase1_ms'] = (time.monotonic() - fase1) * 1000
+        while deadline - (fase1 := time.monotonic()) >= MINIMO_TENTATIVO_S:
+            seme_solver = _deriva_seme(seme, len(tentativi))
+            limite1 = min(fase1 + FASE1_S, fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
+            hint = _fase1(w, seme_solver, limite1)
 
-        fase2 = time.monotonic()
-        hint = _prepara_hint_integrale(w, hint, primo_limite)
-        finestre = ((seme, primo_limite - RISERVA_FASE_S), (_deriva_seme(seme), deadline - RISERVA_USCITA_S))
-        for seme_solver, scadenza in finestre:
-            if time.monotonic() >= scadenza:
-                continue
+            fase2 = time.monotonic()
+            limite2 = min(fase2 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
+            hint = _prepara_hint_integrale(w, hint, limite2)
             out = servizio_ab.esegui_modello(
-                request, w, t0, scadenza, [], seme_solver=seme_solver, hint_integrale=hint,
+                request, w, t0, limite2, [], seme_solver=seme_solver, hint_integrale=hint,
             )
-            esito = (out.get('stato_ricerca', out['esito']) if out is not None else 'INFEASIBLE')
+            esito = out.get('stato_ricerca', out['esito']) if out is not None else 'INFEASIBLE'
             if esito == 'piano' and not _rispetta_ar_calcio(out, cat, profilo):
                 esito = 'AR_calcio'
-            durata = time.monotonic() - fase2
-            tempi['fase2_ms'] += durata * 1000
-            tentativi.append((seme_solver, esito, round(durata, 2)))
-            if esito == 'piano' and time.monotonic() < deadline:
+            fine = time.monotonic()
+            durata1 = (fase2 - fase1) * 1000
+            durata2 = (fine - fase2) * 1000
+            tempi['fase1_ms'] += durata1
+            tempi['fase2_ms'] += durata2
+            tempi['per_tentativo'].append({'fase1_ms': durata1, 'fase2_ms': durata2})
+            tentativi.append((seme_solver, esito, round(fine - fase1, 2)))
+            if esito == 'piano' and fine < deadline:
                 break
-            fase2 = time.monotonic()
         else:
             out = servizio_ab.vuoto(
                 request, 'UNKNOWN', [], 0, (time.monotonic() - t0) * 1000,

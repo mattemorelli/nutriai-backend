@@ -1,8 +1,10 @@
+import copy
 import json
 import subprocess
 import sys
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -15,18 +17,22 @@ BANCO = GENERATORE.parent / 'banco'
 CALCIO = 'calcium_mg_100g'
 
 
-@pytest.fixture(scope='module')
-def richiesta():
+def richiesta_profilo(id_profilo, target):
     profili = json.loads((BANCO / 'profili.json').read_text())
-    profilo = next(p for p in profili if p['id'] == 'P01')
+    profilo = next(p for p in profili if p['id'] == id_profilo)
     return {
         'profilo': {**profilo, 'inizio_settimana': '2026-11-09'},
         'kcal': profilo['kcal'],
-        'protein_g_min': 66,
+        'protein_g_min': target,
         'seme': 101,
         'fotografia': str(BANCO / 'catalogo/2026-11-06-2H.json'),
         'fotografia_sha256': '03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6',
     }
+
+
+@pytest.fixture(scope='module')
+def richiesta():
+    return richiesta_profilo('P01', 66)
 
 
 @pytest.fixture(scope='module')
@@ -88,36 +94,68 @@ def test_piano_due_fasi_rispetta_ar_calcio(piano, catalogo, richiesta):
     assert calcio >= 7 * ab.target_micro(richiesta['profilo'])[CALCIO]
 
 
-def test_stesso_seme_stesso_piano_in_due_processi(piano, richiesta):
+def piano_senza_tempi(piano):
+    out = copy.deepcopy(piano)
+    out.pop('tempo_ms')
+    diagnostica = out['diagnostica']
+    diagnostica.pop('due_fasi_tempi')
+    diagnostica['due_fasi_tentativi'] = [(seme, esito) for seme, esito, _ in diagnostica['due_fasi_tentativi']]
+    for settimana in diagnostica['settimana']:
+        settimana.pop('tempo_deterministico')
+    return out
+
+
+@pytest.mark.parametrize(('id_profilo', 'target'), [
+    ('P01', 66), ('P10', 76), ('P14', 77), ('P20', 102), ('P34', 144),
+])
+def test_stesso_seme_stesso_piano_in_due_processi(id_profilo, target, request):
+    richiesta = richiesta_profilo(id_profilo, target)
+    primo = request.getfixturevalue('piano') if id_profilo == 'P01' else esegui_processo(richiesta)
     secondo = esegui_processo(richiesta)
-    for campo in ('seme', 'giorni', 'inizio_settimana', 'gradino', 'concessioni'):
-        assert piano[campo] == secondo[campo]
+    assert piano_senza_tempi(primo) == piano_senza_tempi(secondo)
 
 
-def test_ripartenza_riusa_modello_e_hint_cambiando_solo_il_seme(monkeypatch, richiesta, catalogo):
+def test_ripartenza_riusa_modello_e_calcola_un_nuovo_hint(monkeypatch, richiesta, catalogo):
     modelli = []
-    tentativi = []
-    hint = {0: 1}
+    fase1 = []
+    fase2 = []
+    istante = 100.0
 
     def costruisci(*args):
+        nonlocal istante
         w = object()
         modelli.append(w)
+        istante += 3
         return w
 
+    def rilassa(w, seme, scadenza):
+        nonlocal istante
+        fase1.append((w, seme, istante, scadenza))
+        istante += 2
+        return {0: seme}
+
     def risolvi(request, w, inizio, scadenza, prove, *, seme_solver, hint_integrale):
-        tentativi.append((w, seme_solver, hint_integrale, scadenza - inizio))
+        nonlocal istante
+        fase2.append((w, seme_solver, istante, scadenza, hint_integrale))
+        istante += 2
         return {'esito': 'impossibile', 'stato_ricerca': 'ricerca_inconclusa'}
 
+    monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
     monkeypatch.setattr(ab, 'ModelloAB', costruisci)
-    monkeypatch.setattr(due_fasi_calcio, '_fase1', lambda w, scadenza: hint)
+    monkeypatch.setattr(due_fasi_calcio, '_fase1', rilassa)
     monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
     monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
 
     out = due_fasi_calcio.genera_due_fasi(richiesta, catalogo)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
     assert len(modelli) == 1
-    assert len(tentativi) == 2
-    assert tentativi[0][:3] == (modelli[0], 101, hint)
-    assert tentativi[1][:3] == (modelli[0], 1810080012, hint)
-    assert tentativi[0][2] is tentativi[1][2]
-    assert 0 < tentativi[0][3] <= 15 < tentativi[1][3] <= 20
+    semi = [101, 1810080012, 1810120515, 1810161018]
+    assert [s for _, s, _, _ in fase1] == semi
+    assert [s for _, s, _, _, _ in fase2] == semi
+    for w, seme, inizio, scadenza, hint in fase2:
+        assert w is modelli[0] and hint == {0: seme}
+        assert 0 < scadenza - inizio <= 5 and scadenza < 120
+    for w, _, inizio, scadenza in fase1:
+        assert w is modelli[0] and 0 < scadenza - inizio <= 4
+        assert 120 - inizio >= 4
+    assert 120 - istante < 4
