@@ -160,8 +160,12 @@ class ModelloAB(Settimana):
    self.regola('zuccheri_liberi',40*lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')])<=kcal-round(.05*S))
    for field in MICRO:week[field]+=[t for v in vs for t in self.quantita(v,field)]
    if p.get('numero_spuntini')is not None:self.regola('scelte_utente',sum(v.scelta for v in vs if v.pasto.startswith('spuntino'))==p['numero_spuntini'])
+  self.vincolo_ar_calcio = None
   for field,tt in week.items():
-   if self.copertura.get(field,{}).get('stato')=='obbligatorio':self.regola('micronutriente_'+field,lin(tt)>=round((ar[field]*7+.01)*S))
+   if self.copertura.get(field,{}).get('stato')=='obbligatorio':
+    vincolo = self.regola('micronutriente_'+field,lin(tt)>=round((ar[field]*7+.01)*S))
+    if field == 'calcium_mg_100g':
+     self.vincolo_ar_calcio = vincolo.index
    if not self.diagnostica:
     bound=max(round(pri[field]*7*S),sum(abs(c)*list(v.proto.domain)[-1]for v,c in tt))
     deficit=self.m.new_int_var(0,bound,'deficit_'+field);self.m.add(deficit>=round(pri[field]*7*S)-lin(tt));self.preferenze_ab.append((1e7/S)*deficit)
@@ -186,15 +190,31 @@ class ModelloAB(Settimana):
     # Penalità sulla quota non integrale:non impone eliminazioni di cereali.
     if grams:self.preferenze_ab.append(float((grams-2*integral)*F(300,1000))*v.fattore)
 
- def risolvi_ab(self,deadline):
+ def risolvi_ab(self,deadline,*,seme_solver=None,hint_integrale=None):
   self.m.clear_hints() # Un nuovo taglio non deve duplicare gli indici del punto precedente.
   remaining=deadline-time.monotonic()
   if remaining<=.05:return None,cp_model.UNKNOWN,None
   checked=None
-  solver=cp_model.CpSolver();solver.parameters.num_workers=R.WORKERS_RICERCA_PRINCIPALE;solver.parameters.random_seed=self.seme%2147483648
+  solver=cp_model.CpSolver();solver.parameters.num_workers=R.WORKERS_RICERCA_PRINCIPALE
+  solver.parameters.random_seed=(self.seme if seme_solver is None else seme_solver)%2147483648
   solver.parameters.interleave_search=True;solver.parameters.share_binary_clauses=False  # deterministico indipendentemente da num_workers, sat_parameters.proto; disattiva la condivisione clausole non necessaria con la ricerca interallacciata e non garantita deterministica dallo stesso commento.
   solver.parameters.max_time_in_seconds=max(.01,remaining);solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
-  if not self.diagnostica and not(self.capacita_pronti_ab or{}).get('contraddizione'):
+  if hint_integrale is not None:
+   # Ricerca sul modello integrale con obiettivo e vincoli originali.
+   for index,value in hint_integrale.items():
+    self.m.add_hint(self.m.get_int_var_from_proto_index(index),value)
+   if len(hint_integrale)==len(self.m.proto.variables):
+    # OR-Tools 9.15 può arrestarsi prima di sincronizzare l'hint completo
+    # con stop_after_first_solution e interleave_search insieme.
+    solver.parameters.interleave_search=False
+   elif hint_integrale:
+    solver.parameters.repair_hint=True
+    solver.parameters.hint_conflict_limit=10000
+   remaining=deadline-time.monotonic()
+   if remaining<=.05:return None,cp_model.UNKNOWN,None
+   solver.parameters.max_time_in_seconds=remaining
+   solver.parameters.stop_after_first_solution=True
+  elif not self.diagnostica and not(self.capacita_pronti_ab or{}).get('contraddizione'):
    # Il punto iniziale è solo un suggerimento,mai una prova di impossibilità.
    hint=getattr(self,'hint_correzione_colazioni',None);origine='riparazione'if hint is not None else'aritmetico'
    if not hasattr(self,'proiezione_ab'):self.proiezione_ab=None

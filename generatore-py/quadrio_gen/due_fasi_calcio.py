@@ -1,159 +1,143 @@
-"""Adattatore sperimentale: due fasi + ripartenza, per il vincolo AR del
-calcio che il punto iniziale aritmetico di risolvi_ab (punto_iniziale_ab.py)
-ignora quando calcola il suo suggerimento (diagnosi del 9novembre2026,
-vedi generatore-py/misure/diagnosi-claude-2026-11-09/ - in particolare
-run_2f.py/run_2fr.py, da cui questo modulo riprende la strategia
-provata, senza il parallelismo di diagnostica che lì serviva solo a
-velocizzare le prove locali).
+"""Ricerca A-B in due fasi a partire da un solo modello settimanale."""
 
-Fase1: un ModelloAB SENZA il vincolo `micronutriente_calcium` (budget
-breve, ~5s) - serve SOLO a trovare un punto che soddisfa già tutto il
-resto (struttura dei pasti, tetti, altri micronutrienti...), non un
-piano da usare. Fase2: il modello COMPLETO, con TUTTE le regole
-incluso il calcio - `servizio_ab.esegui`, MAI modificato - che parte
-da quel punto come suggerimento (`hint_correzione_colazioni`, lo
-STESSO meccanismo già usato in produzione per le colazioni doppie,
-non una logica nuova: qui gli si passa un punto diverso, non si
-cambia cosa fa). Se non conclude entro il budget di un tentativo, si
-riprova con un seme derivato, fino a un budget totale fisso.
-
-Protocollo stdin/stdout identico a `main.py` (che non viene toccato):
-JSON in, JSON out - lo stesso contratto del servizio di produzione,
-perché il banco/giudice (`criteri.js`/`criteri-ab.js`/`soglie.json`,
-MAI toccati qui) valuta il piano con le stesse regole di sempre.
-`R.WORKERS_RICERCA_PRINCIPALE` non viene toccato: resta il valore di
-produzione (oggi10, tutti i core fisici - regole.py) - a differenza
-degli script di diagnosi, che lo abbassavano a4 solo per velocizzare
-le prove in parallelo sulla stessa macchina.
-"""
 import copy
-import datetime
+from fractions import Fraction
 import json
 import sys
 import time
-from zoneinfo import ZoneInfo
-from . import ab, modello, servizio_ab
+
+_INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
+
+from . import ab, servizio_ab
 from .catalogo import carica
+from .punto_verificato_ab import verifica as completa_scelte
+from .ripara_punto_ab import cerca as ripara_punto
 
-TOT_S = 20.0             # budget totale per tutti i tentativi (brief).
-CAP_TENTATIVO_S = 9.8    # budget massimo di un singolo tentativo (fase1+fase2).
-FASE1_S = 5.0            # budget della fase1 (circa, brief) - passato a risolvi_ab
-                         # come deadline per il SOLVE; la costruzione di ModelloAB
-                         # (prima del solve, non compresa in questo budget) è una
-                         # spesa fissa misurata separatamente (vedi il resoconto
-                         # consegnato in chat: su questa macchina costa da sola
-                         # ~3s, PRIMA che risolvi_ab riceva questo budget).
-MASSIMI_TENTATIVI = 4
-
-
-def _deriva_seme(seme, k):
-    """Seme per il tentativo k (k=0: il seme originale) - stessa
-    formula della diagnosi (run_2fr.py), solo per diversificare i
-    tentativi successivi senza mai uscire dall'intervallo uint32."""
-    return seme if k == 0 else (seme * 2654435761 + k * 40503) % (2 ** 32)
+CALCIO = 'calcium_mg_100g'
+TOT_S = 20.0
+FASE1_S = 5.0
+FINE_PRIMO_TENTATIVO_S = 15.0
+RISERVA_USCITA_S = 0.35
+RISERVA_FASE_S = 0.15
 
 
-def _giorno_inizio_settimana(p):
-    """Stessa formula di servizio_ab.esegui (lunedì della settimana
-    corrente, Europe/Rome) - fase1 e fase2 devono calcolare lo STESSO
-    calendario, altrimenti l'hint (per indice di variabile, non per
-    significato) rischia di non corrispondere più alla stessa voce."""
-    if 'inizio_settimana' in p:
-        return p['inizio_settimana']
-    oggi = datetime.datetime.now(ZoneInfo('Europe/Rome')).date()
-    return (oggi - datetime.timedelta(days=oggi.weekday())).isoformat()
+def _deriva_seme(seme):
+    """Seme della prima ripartenza nella diagnosi (run_2fr.py)."""
+    return (seme * 2654435761 + 40503) % (2 ** 32)
 
 
-_STATO_DROP = {'attivo': False}
-_regola_originale = modello.Settimana.regola
+def _clona_senza_ar_calcio(w):
+    fase1 = copy.copy(w)
+    fase1.m = w.m.clone()
+    if w.vincolo_ar_calcio is not None:
+        # Un AND vuoto è sempre vero e mantiene l'indice del vincolo.
+        vincolo = fase1.m.proto.constraints[w.vincolo_ar_calcio]
+        vincolo.clear_linear()
+        vincolo.bool_and.literals.extend(())
+    # La proiezione legge questi indici. Il clone di OR-Tools copia solo il proto.
+    fase1.m.booleani = w.m.booleani
+    fase1.m.vincoli_booleani = w.m.vincoli_booleani
+    return fase1
 
 
-def _regola_con_drop(self, gruppo, expr):
-    if _STATO_DROP['attivo'] and gruppo.startswith('micronutriente_calcium'):
-        return self.m.add(True)
-    return _regola_originale(self, gruppo, expr)
+def _fase1(w, scadenza):
+    fase1 = _clona_senza_ar_calcio(w)
+    days, _, solver = fase1.risolvi_ab(scadenza)
+    if days is not None:
+        return dict(enumerate(solver.response_proto.solution))
+    hint = fase1.m.proto.solution_hint
+    return dict(zip(hint.vars, hint.values))
 
 
-modello.Settimana.regola = _regola_con_drop
+def _prepara_hint_integrale(w, hint, scadenza):
+    if not hint or w.vincolo_ar_calcio is None:
+        return hint
+    calcio = w.m.proto.constraints[w.vincolo_ar_calcio].linear
+    if all(i in hint for i in calcio.vars):
+        quantita = sum(hint[i] * c for i, c in zip(calcio.vars, calcio.coeffs))
+        if quantita >= calcio.domain[0]:
+            return hint
+    # Prima prova a cambiare le quantità a parità di piatti. I solutori
+    # ausiliari lavorano su copie e producono soltanto un hint.
+    scadenza_hint = scadenza - 1.0
+    scelte = {v.scelta.index: hint[v.scelta.index] for v in w.voci if v.scelta.index in hint}
+    completo, w.riparazione_ab = completa_scelte(w, scelte, scadenza_hint)
+    if completo is None:
+        completo, w.riparazione_ab = ripara_punto(w, hint, scadenza_hint)
+    if completo is not None:
+        solver, _ = completo
+        return dict(enumerate(solver.response_proto.solution))
+    # Con un punto ancora da riparare, suggerisci solo le decisioni del menu.
+    return {
+        var.index: hint[var.index]
+        for v in w.voci
+        for var in (v.scelta, v.fattore, *v.oli.values())
+        if var.index in hint
+    }
 
-_STATO_HINT = {'valore': None}
-_init_originale = ab.ModelloAB.__init__
 
-
-def _init_con_hint(self, *a, **k):
-    _init_originale(self, *a, **k)
-    if _STATO_HINT['valore'] is not None and not self.diagnostica:
-        self.hint_correzione_colazioni = dict(_STATO_HINT['valore'])
-
-
-ab.ModelloAB.__init__ = _init_con_hint
-servizio_ab.ModelloAB = ab.ModelloAB
-
-
-def _fase1(cat0, p, seme, target, budget_s):
-    """ModelloAB SENZA il vincolo calcio, un solo step (AB_0) - solo
-    per il punto di partenza di fase2, mai un piano da restituire."""
-    cat = ab.prepara_catalogo(cat0)
-    component_ids = ['componente:' + fid for fid, f in cat.foods.items() if f.get('componente_colazione')]
-    pp = copy.deepcopy(p)
-    pp['inizio_settimana'] = _giorno_inizio_settimana(pp)
-    _STATO_DROP['attivo'] = True
-    try:
-        with ab.contesto(pp, 0, component_ids):
-            w = ab.ModelloAB(cat, pp, seme, target, False, 0)
-            days, status, solver = w.risolvi_ab(time.monotonic() + budget_s)
-            if days is None:
-                return None
-            return {var.index: solver.value(var) for v in w.voci for var in [v.scelta, v.fattore, *v.oli.values()]}
-    finally:
-        _STATO_DROP['attivo'] = False
+def _rispetta_ar_calcio(out, cat, profilo):
+    calcio = sum(
+        Fraction(str(i['grammi'])) * Fraction(str(cat.foods[i['food_id']].get(CALCIO) or 0)) / 100
+        for giorno in out['giorni']
+        for pasto in giorno['pasti']
+        for piatto in pasto['piatti']
+        for i in piatto['ingredienti']
+    )
+    return calcio >= len(out['giorni']) * ab.target_micro(profilo)[CALCIO]
 
 
 def genera_due_fasi(request, cat0, inizio=None):
-    """Due fasi + ripartenza (brief): fino a MASSIMI_TENTATIVI semi
-    derivati, ciascuno con fase1 (calcio escluso, budget breve) poi
-    fase2 (`servizio_ab.esegui`, invariato, tutte le regole, dall'hint
-    di fase1) - entro TOT_S in totale. Ritorna il primo piano trovato,
-    o un esito "non concluso" (mai un'impossibilità: questa variante
-    prova solo più in fretta, non dimostra nulla di nuovo)."""
     t0 = time.monotonic() if inizio is None else inizio
-    p = copy.deepcopy(request['profilo'])
-    target = request['protein_g_min']
-    seme_originale = request['seme']
+    seme = request['seme']
+    deadline = t0 + TOT_S
+    primo_limite = t0 + FINE_PRIMO_TENTATIVO_S
+    cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     tentativi = []
-    for k in range(MASSIMI_TENTATIVI):
-        rimanente = TOT_S - (time.monotonic() - t0)
-        if rimanente < 4:
-            break
-        cap = min(CAP_TENTATIVO_S, rimanente)
-        seme_k = _deriva_seme(seme_originale, k)
-        ta = time.monotonic()
-        _STATO_HINT['valore'] = _fase1(cat0, p, seme_k, target, min(FASE1_S, cap - 1))
-        req_k = {**request, 'seme': seme_k}
-        usato = time.monotonic() - ta
-        cap2 = cap - usato
-        if cap2 <= 1:
-            _STATO_HINT['valore'] = None
-            tentativi.append((seme_k, 'tempo', round(time.monotonic() - ta, 2)))
-            continue
-        # servizio_ab.esegui calcola la propria scadenza interna da `inizio`
-        # (start+19,75s) - questo spostamento le lascia esattamente cap2
-        # secondi, senza aggiungere un parametro di scadenza lì (non esiste,
-        # e il brief non autorizza a toccare servizio_ab.py).
-        out = servizio_ab.esegui(req_k, cat0, inizio=time.monotonic() - (19.75 - cap2))
-        _STATO_HINT['valore'] = None
-        tentativi.append((seme_k, out.get('esito'), round(time.monotonic() - ta, 2)))
-        if out.get('esito') == 'piano':
-            out['seme'] = seme_originale
-            out.setdefault('diagnostica', {})['due_fasi_tentativi'] = tentativi
-            return out
-    out = servizio_ab.vuoto(request, 'UNKNOWN', [], 0, (time.monotonic() - t0) * 1000,
-                             'Due fasi: nessun tentativo concluso nel budget totale.')
+    tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0}
+    with ab.contesto(profilo, 0, componenti):
+        costruzione = time.monotonic()
+        w = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, 0)
+        tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
+
+        hint = {}
+        fase1 = time.monotonic()
+        if fase1 < primo_limite:
+            hint = _fase1(w, min(fase1 + FASE1_S, primo_limite) - RISERVA_FASE_S)
+            tempi['fase1_ms'] = (time.monotonic() - fase1) * 1000
+
+        fase2 = time.monotonic()
+        hint = _prepara_hint_integrale(w, hint, primo_limite)
+        finestre = ((seme, primo_limite - RISERVA_FASE_S), (_deriva_seme(seme), deadline - RISERVA_USCITA_S))
+        for seme_solver, scadenza in finestre:
+            if time.monotonic() >= scadenza:
+                continue
+            out = servizio_ab.esegui_modello(
+                request, w, t0, scadenza, [], seme_solver=seme_solver, hint_integrale=hint,
+            )
+            esito = (out.get('stato_ricerca', out['esito']) if out is not None else 'INFEASIBLE')
+            if esito == 'piano' and not _rispetta_ar_calcio(out, cat, profilo):
+                esito = 'AR_calcio'
+            durata = time.monotonic() - fase2
+            tempi['fase2_ms'] += durata * 1000
+            tentativi.append((seme_solver, esito, round(durata, 2)))
+            if esito == 'piano' and time.monotonic() < deadline:
+                break
+            fase2 = time.monotonic()
+        else:
+            out = servizio_ab.vuoto(
+                request, 'UNKNOWN', [], 0, (time.monotonic() - t0) * 1000,
+                'Due fasi: nessun tentativo concluso nel budget totale.',
+            )
+
+    out['tempo_ms'] = (time.monotonic() - t0) * 1000
     out['diagnostica']['due_fasi_tentativi'] = tentativi
+    out['diagnostica']['due_fasi_tempi'] = tempi
     return out
 
 
 def main():
+    inizio = time.monotonic() if _INIZIO_CLI is None else _INIZIO_CLI
     from .main import blocca_rete, pulisci_ambiente
     blocca_rete()
     try:
@@ -162,7 +146,6 @@ def main():
         if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
             raise ValueError('Seme fuori intervallo uint32 del formato v1')
         pulisci_ambiente()
-        inizio = time.monotonic()
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
         out = genera_due_fasi(richiesta, catalogo, inizio=inizio)
         out['tempo_ms'] = (time.monotonic() - inizio) * 1000
