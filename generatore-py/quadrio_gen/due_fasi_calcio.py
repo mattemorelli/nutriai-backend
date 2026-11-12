@@ -1,6 +1,8 @@
-"""Ricerca A-B in due fasi, con concessioni progressive entro il budget."""
+"""Ricerca A-B in due fasi, con tre gradini di concessioni in parallelo."""
 
 import copy
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import ExitStack
 from fractions import Fraction
 import json
 import os
@@ -22,11 +24,14 @@ TOT_S = 20.0
 FASE1_S = (4.0, 1.5)
 FASE2_S = 5.0
 MINIMO_TENTATIVO_S = 4.0
-MINIMO_FASE2_S = 1.8
+MINIMO_FASE2_S = 1.0
+RISERVA_FASE2_B_C_S = 1.8
 RISERVA_FASE2_A_S = 2.3
 SCALA = ((0, 8.5), (2, 14.0), (ab.ULTIMO_PASSO, 19.5))
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
+GRADINI_PARALLELI = ((0, 4), (2, 3), (ab.ULTIMO_PASSO, 3))
+ATTESA_GRADINO_INFERIORE_S = 3.0
 
 
 def _deriva_seme(seme, k):
@@ -108,7 +113,8 @@ def _hint_per_gradino(w, hint):
     return {var.index: hint[var.name] for var in _variabili_menu(w) if var.name in hint}
 
 
-def _genera_due_fasi(request, cat0, t0, deadline):
+def _genera_sessione(request, cat0, t0, deadline):
+    """Percorso in-process che conserva la sessione per il servizio JSONL."""
     seme = request['seme']
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     tentativi = []
@@ -149,7 +155,7 @@ def _genera_due_fasi(request, cat0, t0, deadline):
                 hint = hint_trasferito if primo and step == ab.ULTIMO_PASSO else {}
                 if not hint:
                     durata1 = FASE1_S[(0 if primo else k) % len(FASE1_S)]
-                    riserva = RISERVA_FASE2_A_S if step == 0 else MINIMO_FASE2_S
+                    riserva = RISERVA_FASE2_A_S if step == 0 else RISERVA_FASE2_B_C_S
                     limite1 = min(inizio1 + durata1, limite_gradino - riserva) - RISERVA_FASE_S
                     if limite1 > inizio1:
                         hint = _fase1(w, seme_solver, limite1)
@@ -196,44 +202,134 @@ def _inconcluso(request, inizio, motivo):
     return servizio_ab.vuoto(request, 'UNKNOWN', [], 0, (time.monotonic() - inizio) * 1000, motivo)
 
 
+def _cerca_gradino(request, cat0, t0, deadline, step, workers):
+    cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
+    fine_ricerca = deadline - RISERVA_USCITA_S
+    seme = request['seme']
+    tentativi = []
+    tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0, 'per_tentativo': []}
+    with ab.contesto(profilo, step, componenti):
+        costruzione = time.monotonic()
+        w = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, step)
+        w.num_workers_ricerca = workers
+        tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
+
+        while deadline - (inizio1 := time.monotonic()) >= MINIMO_TENTATIVO_S:
+            k = len(tentativi)
+            seme_solver = _deriva_seme(seme, k)
+            limite1 = min(inizio1 + FASE1_S[k % len(FASE1_S)], fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
+            hint = _fase1(w, seme_solver, limite1)
+
+            inizio2 = time.monotonic()
+            limite2 = min(inizio2 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
+            hint = _prepara_hint_integrale(w, hint, limite2)
+            out = servizio_ab.esegui_modello(
+                request, w, t0, limite2, [], seme_solver=seme_solver, hint_integrale=hint,
+            )
+            esito = out.get('stato_ricerca', out['esito']) if out is not None else 'INFEASIBLE'
+            if esito == 'piano' and not _rispetta_ar_calcio(out, cat, profilo):
+                esito = 'AR_calcio'
+            fine = time.monotonic()
+            durata1 = (inizio2 - inizio1) * 1000
+            durata2 = (fine - inizio2) * 1000
+            tempi['fase1_ms'] += durata1
+            tempi['fase2_ms'] += durata2
+            tempi['per_tentativo'].append({'passo': step, 'fase1_ms': durata1, 'fase2_ms': durata2})
+            tentativi.append((seme_solver, esito, round(fine - inizio1, 2)))
+            if esito == 'piano' and fine < deadline:
+                return _diagnostica(out, t0, tentativi, tempi, False)
+            if esito == 'INFEASIBLE':
+                break
+
+    out = _inconcluso(request, t0, 'Due fasi: nessun piano trovato per il gradino entro il budget.')
+    return _diagnostica(out, t0, tentativi, tempi, False)
+
+
 def genera_due_fasi(request, cat0, inizio=None):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
     if cat0 is not None:
         dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
-    ingresso = json.dumps(dati)
-    out = _attendi_lavoratore(ingresso, deadline - RISERVA_FASE_S)
-    if out is None:
-        out = _inconcluso(request, inizio, 'Due fasi: scaduto il limite di generazione.')
-        out['diagnostica']['due_fasi_tentativi'] = []
-        out['diagnostica']['limite_tempo_raggiunto'] = True
+    risultati, troncati = _attendi_gradini(dati, deadline - RISERVA_FASE_S)
+    piani = {step: out for step, (out, _) in risultati.items() if out and out['esito'] == 'piano'}
+    errori = {step: errore for step, (_, errore) in risultati.items() if errore is not None}
+    if piani:
+        out = piani[min(piani)]
+    elif errori:
+        raise RuntimeError(' / '.join(f'AB_{step}: {errore}' for step, errore in sorted(errori.items())))
+    else:
+        out = next((risultati[step][0] for step, _ in GRADINI_PARALLELI if step in risultati), None)
+        if out is None:
+            out = _inconcluso(request, inizio, 'Due fasi: scaduto il limite di generazione.')
+            out['diagnostica']['due_fasi_tentativi'] = []
+        if troncati:
+            out['diagnostica']['limite_tempo_raggiunto'] = True
+    out['diagnostica']['gradini_paralleli'] = [
+        {
+            'id': f'AB_{step}', 'worker': workers,
+            'esito': risultati[step][0]['esito'] if step in risultati and step not in errori else (
+                'errore' if step in errori else 'interrotto'
+            ),
+            **({'tempo_ms': risultati[step][0]['tempo_ms']} if step in risultati and step not in errori else {}),
+            **({'errore': errori[step]} if step in errori else {}),
+        }
+        for step, workers in GRADINI_PARALLELI
+    ]
     out['tempo_ms'] = (time.monotonic() - inizio) * 1000
     return out
 
 
-def _attendi_lavoratore(ingresso, scadenza):
-    if time.monotonic() >= scadenza:
-        return None
-    ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
-    with subprocess.Popen(
-        [sys.executable, '-B', '-m', 'quadrio_gen.due_fasi_calcio', '--lavoratore'],
-        cwd=Path(__file__).resolve().parents[1], env=ambiente, text=True,
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-    ) as figlio:
-        # Misura il tempo residuo anche dopo l'avvio. Il padre può interrompere
-        # il lavoro se una chiamata nativa non rispetta la scadenza cooperativa.
-        try:
-            stdout, stderr = figlio.communicate(ingresso, timeout=max(0, scadenza - time.monotonic()))
-        except subprocess.TimeoutExpired:
-            figlio.kill()
-            return None
-        except BaseException:
-            figlio.kill()
-            raise
+def _leggi_gradino(figlio, ingresso):
+    stdout, stderr = figlio.communicate(ingresso)
+    fine = time.monotonic()
     if figlio.returncode != 0:
-        raise RuntimeError(stderr.strip() or f'Generatore terminato ({figlio.returncode})')
-    return json.loads(stdout)
+        return fine, None, stderr.strip().splitlines()[0] if stderr.strip() else f'Processo terminato ({figlio.returncode})'
+    try:
+        return fine, json.loads(stdout), None
+    except json.JSONDecodeError as errore:
+        return fine, None, f'Risposta del lavoratore non valida: {errore}'
+
+
+def _attendi_gradini(dati, scadenza):
+    if time.monotonic() >= scadenza:
+        return {}, True
+    ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
+    comando = [sys.executable, '-B', '-m', 'quadrio_gen.due_fasi_calcio', '--lavoratore']
+    cartella = Path(__file__).resolve().parents[1]
+    figli = []
+    pendenti = {}
+    conclusi = {}
+    termine = scadenza
+    with ExitStack() as stack, ThreadPoolExecutor(max_workers=len(GRADINI_PARALLELI)) as lettori:
+        try:
+            for step, workers in GRADINI_PARALLELI:
+                figlio = stack.enter_context(subprocess.Popen(
+                    comando, cwd=cartella, env=ambiente, text=True,
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                ))
+                figli.append(figlio)
+                ingresso = json.dumps({**dati, 'passo': step, 'worker': workers})
+                pendenti[lettori.submit(_leggi_gradino, figlio, ingresso)] = step
+            while pendenti:
+                pronti, _ = wait(pendenti, timeout=max(0, termine - time.monotonic()), return_when=FIRST_COMPLETED)
+                if not pronti:
+                    break
+                for futuro in pronti:
+                    conclusi[pendenti.pop(futuro)] = futuro.result()
+                piani = [(step, fine) for step, (fine, out, _) in conclusi.items() if fine <= termine and out and out['esito'] == 'piano']
+                if piani:
+                    termine = min(scadenza, min(fine for _, fine in piani) + ATTESA_GRADINO_INFERIORE_S)
+                    migliore = min(step for step, fine in piani if fine <= termine)
+                    if not any(step < migliore for step in pendenti.values()):
+                        break
+        finally:
+            for figlio in figli:
+                if figlio.poll() is None:
+                    figlio.kill()
+    ricevuti = {step: (out, errore) for step, (fine, out, errore) in conclusi.items() if fine <= termine}
+    fuori_tempo = any(fine > scadenza for fine, _, _ in conclusi.values())
+    return ricevuti, (bool(pendenti) or fuori_tempo) and time.monotonic() >= scadenza
 
 
 def _lavoratore(dati):
@@ -242,7 +338,7 @@ def _lavoratore(dati):
         catalogo = Catalogo(*dati['catalogo'])
     else:
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
-    return _genera_due_fasi(richiesta, catalogo, dati['inizio'], dati['deadline'])
+    return _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'])
 
 
 def main():

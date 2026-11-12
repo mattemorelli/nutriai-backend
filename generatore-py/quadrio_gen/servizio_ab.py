@@ -43,11 +43,11 @@ def prepara_richiesta(request,cat):
  return cat,p,component_ids
 
 def esegui(request,cat,inizio=None):
- from .due_fasi_calcio import TOT_S, _genera_due_fasi, genera_due_fasi
+ from .due_fasi_calcio import TOT_S, _genera_sessione, genera_due_fasi
  start=time.monotonic() if inizio is None else inizio
  if request.get('prepara_sostituzioni') is True:
   # La sessione di sostituzione deve appartenere al processo JSONL chiamante.
-  return _genera_due_fasi(request,cat,start,start+TOT_S)
+  return _genera_sessione(request,cat,start,start+TOT_S)
  return genera_due_fasi(request,cat,inizio=start)
 
 def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integrale=None):

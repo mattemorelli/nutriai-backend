@@ -71,6 +71,22 @@ def contesto(p,step,component_ids=(),*,concesse=None):
  finally:
   for k,v in old.items():setattr(R,k,v)
 
+@contextmanager
+def sola_fattibilita(m):
+ """Mantiene tutti i vincoli e ripristina l'obiettivo dopo la ricerca."""
+ proto=m.proto
+ if proto.has_floating_point_objective():campo='floating_point_objective'
+ elif proto.has_objective():campo='objective'
+ else:
+  yield
+  return
+ obiettivo=getattr(proto,campo)
+ originale=type(obiettivo)()
+ originale.copy_from(obiettivo)
+ m.clear_objective()
+ try:yield
+ finally:getattr(proto,campo).copy_from(originale)
+
 def verifica_profilo(p):
  for k in ['peso_kg','altezza_cm','kcal','cena_min','eta']:
   if isinstance(p.get(k),bool)or not isinstance(p.get(k),(int,float))or p[k]<=0:raise ValueError('Profilo non valido:'+k)
@@ -267,7 +283,7 @@ class ModelloAB(Settimana):
   remaining=deadline-time.monotonic()
   if remaining<=.05:return None,cp_model.UNKNOWN,None
   checked=None
-  solver=cp_model.CpSolver();solver.parameters.num_workers=R.WORKERS_RICERCA_PRINCIPALE
+  solver=cp_model.CpSolver();solver.parameters.num_workers=getattr(self,'num_workers_ricerca',R.WORKERS_RICERCA_PRINCIPALE)
   solver.parameters.random_seed=(self.seme if seme_solver is None else seme_solver)%2147483648
   solver.parameters.interleave_search=True;solver.parameters.share_binary_clauses=False  # deterministico indipendentemente da num_workers, sat_parameters.proto; disattiva la condivisione clausole non necessaria con la ricerca interallacciata e non garantita deterministica dallo stesso commento.
   solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
@@ -277,18 +293,15 @@ class ModelloAB(Settimana):
     for index,value in hint_integrale.items():
      self.m.add_hint(self.m.get_int_var_from_proto_index(index),value)
     solver.parameters.repair_hint=False
-    if len(hint_integrale)==len(self.m.proto.variables):
-     # Con un hint ammissibile completo, lascia sincronizzare il primo
-     # batch. In OR-Tools 9.15 stop_after_first_solution si ferma prima.
-     solver.parameters.hint_conflict_limit=0
-     solver.parameters.interleave_batch_size=solver.parameters.num_workers
-     solver.parameters.max_num_deterministic_batches=1
-    else:
-     solver.parameters.hint_conflict_limit=10000
+    solver.parameters.hint_conflict_limit=0 if len(hint_integrale)==len(self.m.proto.variables) else 10000
     remaining=deadline-time.monotonic()
     if remaining<=.05:return None,cp_model.UNKNOWN,None
     solver.parameters.max_time_in_seconds=remaining
-    checked=solver,solver.solve(self.m)
+    # Con interleave_search, stop_after_first_solution può interrompere
+    # il postsolve di un hint completo in OR-Tools 9.15. Senza obiettivo,
+    # CP-SAT termina alla prima soluzione sincronizzata.
+    with sola_fattibilita(self.m):
+     checked=solver,solver.solve(self.m)
    finally:
     self.m.clear_hints()
   elif not self.diagnostica and not(self.capacita_pronti_ab or{}).get('contraddizione'):

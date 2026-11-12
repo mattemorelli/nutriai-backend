@@ -77,9 +77,7 @@ def esegui_processo(richiesta):
     )
     assert time.monotonic() - inizio <= 20.5
     assert esecuzione.returncode == 0, esecuzione.stderr
-    out = json.loads(esecuzione.stdout)
-    assert out['esito'] == 'piano', out['diagnostica']
-    return out
+    return json.loads(esecuzione.stdout)
 
 
 @pytest.fixture(scope='module')
@@ -88,6 +86,7 @@ def piano(richiesta):
 
 
 def test_piano_due_fasi_rispetta_ar_calcio(piano, catalogo, richiesta):
+    assert piano['esito'] == 'piano', piano['diagnostica']
     calcio = sum(
         Fraction(str(i['grammi'])) * Fraction(str(catalogo.foods[i['food_id']].get(CALCIO) or 0)) / 100
         for giorno in piano['giorni']
@@ -103,6 +102,7 @@ def piano_senza_tempi(piano):
     out.pop('tempo_ms')
     diagnostica = out['diagnostica']
     diagnostica.pop('due_fasi_tempi')
+    diagnostica.pop('gradini_paralleli', None)
     diagnostica['due_fasi_tentativi'] = [(seme, esito) for seme, esito, _ in diagnostica['due_fasi_tentativi']]
     for settimana in diagnostica['settimana']:
         settimana.pop('tempo_deterministico')
@@ -116,6 +116,10 @@ def test_stesso_seme_stesso_piano_in_due_processi(id_profilo, target, request):
     richiesta = richiesta_profilo(id_profilo, target)
     primo = request.getfixturevalue('piano') if id_profilo == 'P01' else esegui_processo(richiesta)
     secondo = esegui_processo(richiesta)
+    gradini = [(out.get('gradino') or {}).get('id', out['esito']) for out in (primo, secondo)]
+    print(f'{id_profilo}: {gradini[0]} / {gradini[1]}')
+    assert primo['esito'] == secondo['esito'] == 'piano', gradini
+    assert gradini[0] == gradini[1], gradini
     assert piano_senza_tempi(primo) == piano_senza_tempi(secondo)
 
 
@@ -160,7 +164,7 @@ def test_ripartenza_e_scala_senza_prove(monkeypatch, richiesta, catalogo):
     monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
     monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
 
-    out = due_fasi_calcio._genera_due_fasi(richiesta, catalogo, t0=100, deadline=120)
+    out = due_fasi_calcio._genera_sessione(richiesta, catalogo, t0=100, deadline=120)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
     assert len(modelli) == 2
     assert gradini == [
@@ -219,9 +223,79 @@ def test_terzo_spuntino_anticipato_da_un_limite_energetico(monkeypatch, richiest
     monkeypatch.setattr(due_fasi_calcio, '_rispetta_ar_calcio', lambda *args: True)
     monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
     inizio = time.monotonic()
-    out = due_fasi_calcio._genera_due_fasi(richiesta, catalogo, inizio, inizio + 20)
+    out = due_fasi_calcio._genera_sessione(richiesta, catalogo, inizio, inizio + 20)
     assert out['diagnostica']['spuntino_iniziale'] is True
     assert [(w.step, w.concesse) for w in costruiti] == [(0, set()), (0, {'spuntini'})]
+
+
+@pytest.mark.parametrize(('ritardi', 'atteso'), [
+    ((.04, .12, .25), 0),
+    ((.13, .30, .04), 0),
+    ((.65, .14, .04), 2),
+    ((.65, .45, .04), ab.ULTIMO_PASSO),
+])
+def test_selezione_gradino_e_arresto_degli_altri_processi(monkeypatch, richiesta, ritardi, atteso):
+    avvia = subprocess.Popen
+    processi = []
+    codice = """
+import json
+import sys
+import time
+dati = json.load(sys.stdin)
+time.sleep(float(sys.argv[1]))
+print(json.dumps({'esito': 'piano', 'gradino': {'id': 'AB_'+str(dati['passo'])},
+                  'diagnostica': {}, 'tempo_ms': (time.monotonic()-dati['inizio'])*1000}))
+"""
+
+    def avvia_finto(args, **kwargs):
+        figlio = avvia([sys.executable, '-B', '-c', codice, str(ritardi[len(processi)])], **kwargs)
+        processi.append(figlio)
+        return figlio
+
+    monkeypatch.setattr(subprocess, 'Popen', avvia_finto)
+    monkeypatch.setattr(due_fasi_calcio, 'ATTESA_GRADINO_INFERIORE_S', .24)
+    out = due_fasi_calcio.genera_due_fasi(richiesta, None)
+    assert out['gradino']['id'] == f'AB_{atteso}'
+    assert len(processi) == 3 and all(p.poll() is not None for p in processi)
+    assert [x['worker'] for x in out['diagnostica']['gradini_paralleli']] == [4, 3, 3]
+    assert out['tempo_ms'] < 600
+
+
+def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, catalogo):
+    istante = 100.
+    modelli = []
+    limiti = []
+
+    def costruisci(cat, profilo, seme, target, diagnostica, step):
+        nonlocal istante
+        istante += 3
+        modello = SimpleNamespace(step=step)
+        modelli.append(modello)
+        return modello
+
+    def fase1(w, seme, scadenza):
+        nonlocal istante
+        assert w is modelli[0] and w.step == 2 and w.num_workers_ricerca == 3
+        limiti.append((seme, scadenza - istante))
+        istante = scadenza
+        return {0: seme}
+
+    def fase2(request, w, inizio, scadenza, prove, *, seme_solver, hint_integrale):
+        nonlocal istante
+        assert w is modelli[0] and prove == [] and hint_integrale == {0: seme_solver}
+        istante += min(1.5, scadenza - istante)
+        return {'esito': 'impossibile', 'stato_ricerca': 'ricerca_inconclusa'}
+
+    monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
+    monkeypatch.setattr(ab, 'ModelloAB', costruisci)
+    monkeypatch.setattr(due_fasi_calcio, '_fase1', fase1)
+    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
+    monkeypatch.setattr(servizio_ab, 'esegui_modello', fase2)
+    out = due_fasi_calcio._cerca_gradino(richiesta, catalogo, 100, 120, 2, 3)
+    assert out['stato_ricerca'] == 'ricerca_inconclusa'
+    assert len(modelli) == 1
+    assert [s for s, _ in limiti] == [due_fasi_calcio._deriva_seme(101, k) for k in range(3)]
+    assert [s for _, s in limiti] == pytest.approx([3.85, 1.35, 3.85])
 
 
 def test_generazione_bloccata_termina_entro_20_secondi_e_mezzo(monkeypatch, tmp_path):
@@ -257,7 +331,7 @@ raise SystemExit(due_fasi_calcio.main())
     out = due_fasi_calcio.genera_due_fasi(richiesta, None)
     assert time.monotonic() - inizio <= 20.5
     assert marcatore.exists()
-    assert len(processi) == 1 and processi[0].poll() is not None
+    assert len(processi) == 3 and all(p.poll() is not None for p in processi)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
     assert out['diagnostica']['limite_tempo_raggiunto'] is True
     assert out['tempo_ms'] <= 20_000
