@@ -7,6 +7,7 @@ const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
 const EPS=1e-7;
 const MICRO=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g'];
 const AI={vitamin_b12_ug_100g:4,iodine_ug_100g:150,vitamin_d_ug_100g:15,epa_dha_mg_100g:250};
+const CONCESSIONI=new Set(['calorie_media','varieta_settimanale','olio_minimo','modelli','ingrediente_giornaliero','spuntini']);
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 function attrezziUtente(p){return new Set((p.attrezzi||[]).filter(x=>!['piano cottura','piano_cottura','padella','pentola'].includes(x)));}
 function soglieMicro(p){const female=p.sesso==='F',young=p.eta<25,veg=['vegano','vegetariano'].includes(p.dieta);return {calcium_mg_100g:young?860:750,iron_mg_100g:female&&p.eta<50?7:6,zinc_mg_100g:female?(veg?8.9:7.6):(veg?11:9.3),folate_ug_dfe_100g:250};}
@@ -18,13 +19,20 @@ function composizioneColazione(d,idx){
  return d.ingredienti.every(i=>idx.alimenti.get(i.food_id)?.componente_colazione===true||['miele','marmellata'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])))&&gr.filter(x=>['latte','yogurt'].includes(x)).length===1&&gr.filter(x=>['cereali_colazione','fette_biscottate','biscotti_secchi'].includes(x)).length===1&&gr.includes('frutta_fresca')&&!gr.includes('pane');
 }
 function provaRisolutore(piano,profilo,foto){
- const prove=piano.diagnostica?.prove_allentamenti||[];
  const passi=piano.concessioni||[];
- if(!passi.length&&piano.esito!=='impossibile')return {ok:true};
- if(passi.length>7||prove.length<passi.length)return {ok:false,motivo:'Mancano le prove di impossibilità prima degli allentamenti'};
- if(passi.some((c,i)=>c.regola!==soglie.allentamenti[i].criterio||typeof c.frase!=='string'||!c.frase.trim()))return {ok:false,motivo:'Concessioni fuori ordine o prive della frase italiana'};
- if(prove.some(p=>p.status!=='INFEASIBLE'||p.minimo_dimostrato!==true||!Array.isArray(p.nucleo)))return {ok:false,motivo:'UNKNOWN o nucleo non minimo non autorizza una concessione'};
- if(piano.esito==='impossibile'&&(passi.length!==7||piano.motivo?.minimo_dimostrato!==true||piano.ricerca_esaurita!==true))return {ok:false,motivo:'Impossibilità senza tutti i sette allentamenti e nucleo minimo'};
+ const regole=new Set();
+ for(const c of passi){
+  if(!CONCESSIONI.has(c?.regola)||regole.has(c.regola)||typeof c.frase!=='string'||!c.frase.trim()||c.regola==='spuntini'&&!(profilo.kcal>=3200))
+   return {ok:false,motivo:'Concessione non ammessa per il profilo, duplicata o priva della frase italiana'};
+  regole.add(c.regola);
+ }
+ if(piano.esito!=='impossibile')return {ok:true};
+ if(piano.stato_ricerca==='ricerca_inconclusa'&&piano.ricerca_esaurita===false&&piano.motivo?.minimo_dimostrato===false&&regole.size===0)
+  return {ok:true,inconclusa:true};
+ const prove=piano.diagnostica?.prove_allentamenti||[];
+ if(prove.length!==CONCESSIONI.size+1||piano.motivo?.minimo_dimostrato!==true||piano.ricerca_esaurita!==true||
+    prove.some(p=>p.status!=='INFEASIBLE'||p.minimo_dimostrato!==true||!Array.isArray(p.nucleo)))
+  return {ok:false,motivo:'Impossibilità senza un nucleo minimo dimostrato a ogni gradino'};
  // Replay del modello del risolutore, in processo isolato. Un file mancante
  // o una prova non confermata fallisce: non ci si fida del testo del piano.
  const file=path.resolve(__dirname,'../generatore-py/strumenti/verifica-prove-AB.py');
@@ -41,9 +49,10 @@ async function valuta(piano,p,foto){
  const max=(k,v,l,msg,e)=>{if(v>l+EPS)err(k,msg,v,l,e);};const min=(k,v,l,msg,e)=>{if(v+EPS<l)err(k,msg,v,l,e);};
  if(piano?.versione_formato!==1||!['piano','impossibile'].includes(piano.esito)||!Array.isArray(piano.concessioni)||!valid(piano.tempo_ms))throw Error('Formato A-B non valido');
  const proof=provaRisolutore(piano,p,foto);if(!proof.ok)err('concessioni',proof.motivo);
- if(piano.esito==='impossibile')return {esito:violazioni.length?'FALLISCE':'IMPOSSIBILE DICHIARATO',criteri:Object.fromEntries(rigid.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'NON VALUTABILE'])),violazioni,registrati};
+ if(piano.esito==='impossibile')return {esito:violazioni.length||proof.inconclusa?'FALLISCE':'IMPOSSIBILE DICHIARATO',criteri:Object.fromEntries(rigid.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'NON VALUTABILE'])),violazioni,registrati};
  if(!Array.isArray(piano.giorni)||piano.giorni.length!==7||new Set(piano.giorni.map(g=>g.giorno)).size!==7)throw Error('Sette giorni distinti richiesti');
- const relax=piano.concessioni.length,eff={media:relax>=1?.05:.03,varieta:relax>=2?3:2,spuntini:relax>=3&&p.kcal>2800?3:2,paneAccanto:relax>=4,olioMin:relax>=5?3:5,completi:relax>=6?3:2,ingrediente:relax>=7?3:2};
+ const relax=new Set(proof.ok?piano.concessioni.map(c=>c.regola):[]);
+ const eff={media:relax.has('calorie_media')?.05:.03,varieta:relax.has('varieta_settimanale')?3:2,spuntini:relax.has('spuntini')?3:2,olioMin:relax.has('olio_minimo')?3:5,completi:relax.has('modelli')?3:2,ingrediente:relax.has('ingrediente_giornaliero')?3:2};
  const dieta={vegano:['carne_rossa','maiale','carne_bianca','pesce','crostacei','molluschi','uova','latticini','lattosio'],vegetariano:['carne_rossa','maiale','carne_bianca','pesce','crostacei','molluschi'],pescetariano:['carne_rossa','maiale','carne_bianca']}[p.dieta]||[];
  const bannedCats=new Set(dieta),bannedFood=new Set();for(const v of p.vincoli||[]){if(v.tipo==='non_gradito'&&v.severita==='preferibile')continue;if(v.alimento)bannedFood.add(v.alimento);if(v.categoria)bannedCats.add(v.categoria);}
  if(bannedCats.has('latticini'))bannedCats.add('lattosio');if(bannedCats.has('carne_rossa'))bannedCats.add('maiale');
@@ -112,7 +121,7 @@ async function valuta(piano,p,foto){
     if(!esentiPane.has(d.dish_id)){dailyDishes.set(d.dish_id,(dailyDishes.get(d.dish_id)||0)+1);if(!d.avanzo)usiSet.set(d.dish_id,(usiSet.get(d.dish_id)||0)+1);}
     if(['primo','secondo'].includes(src.meal_slot)&&!d.avanzo)usiMain.set(d.dish_id,(usiMain.get(d.dish_id)||0)+1);
     if(meal.tipo==='spuntino')usiSnack.set(d.dish_id,(usiSnack.get(d.dish_id)||0)+1);
-    if(groups.has('pane')||src.ruoli_coperti?.includes('base_amidacea')){if(!(eff.paneAccanto&&groups.has('pane')))amidi++;if(meal.tipo==='cena'&&(src.meal_slot==='contorno'||groups.has('pane'))&&!groups.has('pane')&&!groups.has('patate'))err('amido_unico','Accompagnamento cena non pane/patate',d.dish_id,null,ctx);}
+    if(groups.has('pane')||src.ruoli_coperti?.includes('base_amidacea')){amidi++;if(meal.tipo==='cena'&&(src.meal_slot==='contorno'||groups.has('pane'))&&!groups.has('pane')&&!groups.has('patate'))err('amido_unico','Accompagnamento cena non pane/patate',d.dish_id,null,ctx);}
     const grProteico=baseIng?require('../genera').gruppoDa(baseIng.map(i=>({food_id:i.food_id,nome:idx.alimenti.get(i.food_id).name,grams:i.grams,protein_100g:idx.alimenti.get(i.food_id).protein_100g})),idx.categorie):null;
     copy.push({...d,slot:src.meal_slot,ruoli_coperti:src.ruoli_coperti||[],paese:src.paese,profilo:src.profilo,gruppo_proteico:grProteico,ingredienti:d.ingredienti.map(i=>({...i,gruppo:gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])}))});
    }
