@@ -13,7 +13,7 @@ def aggiungi(w):
     for (g,p),vv in w.pasti.items():
         main=p in ('pranzo','cena')
         if main:
-            amidacei=[]
+            amidacei=[];pani=[];paste=[]
             u=w.unici_reali[g,p]
         for v in vv:
             r=v.ricetta;d=r.riga;fid=d['id'];gr=gruppi[fid]
@@ -34,6 +34,12 @@ def aggiungi(w):
                 amido='base_amidacea' in (d.get('ruoli_coperti') or []) or bool(gr.intersection(R.GRUPPI_PANE))
                 if amido:
                     amidacei.append(v.scelta)
+                    if R.PANE_ACCANTO:
+                        if R.pane_di_accompagnamento(d['meal_slot'],gr):pani.append(v.scelta)
+                        if 'pasta_riso' in gr and d['meal_slot'] in ('primo','secondo') and any(
+                            classi[i['food_id']]['gruppo']=='pasta_riso' and R.e_pasta(w.catalogo.foods[i['food_id']])
+                            for i in r.ingredienti
+                        ):paste.append(v.scelta)
                     if p=='cena' and (d['meal_slot']=='contorno' or gr.intersection(R.GRUPPI_PANE)):
                         if not gr.intersection(R.GRUPPI_PANE+R.GRUPPI_PATATE) or gr.intersection(R.ALTRI_GRUPPI_AMIDACEI):w.regola('amido_unico',v.scelta==0)
             # Una sola occorrenza per food_id nella portata, anche con righe doppie.
@@ -43,7 +49,11 @@ def aggiungi(w):
                 from .olio_minimo import aggiungi as minimo_olio
                 minimo_olio(w,v,g,p,fid)
         if main:
-            w.regola('amido_unico',sum(amidacei)<=R.AMIDO_PORTATE_MAX)
+            if R.PANE_ACCANTO:
+                w.regola('amido_unico',sum(amidacei)<=1+sum(pani))
+                w.regola('amido_unico',sum(amidacei)<=1+u+sum(paste))
+            else:
+                w.regola('amido_unico',sum(amidacei)<=R.AMIDO_PORTATE_MAX)
             for gruppo in R.QUOTE:
                 scelte=[v.scelta for v in vv if v.ricetta.riga['meal_slot'] in ('primo','secondo') and 'proteina_principale' in (v.ricetta.riga.get('ruoli_coperti') or []) and w.gruppi_quote[v.ricetta.riga['id']]==gruppo]
                 usa=m.new_bool_var(f'quota_{g}_{p}_{gruppo}')

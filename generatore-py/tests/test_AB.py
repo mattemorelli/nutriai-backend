@@ -3,7 +3,7 @@ import pytest
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
 from quadrio_gen import regole as R
-from quadrio_gen.ab import ULTIMO_PASSO,concessioni_attive,contesto,target_micro,ModelloAB,prepara_catalogo
+from quadrio_gen.ab import PASSO_C,ULTIMO_PASSO,spuntini_da_correggere,concessioni_attive,contesto,target_micro,ModelloAB,prepara_catalogo
 from quadrio_gen.catalogo import Catalogo
 
 P={'id':'test','peso_kg':70,'altezza_cm':175,'sesso':'M','eta':30,'kcal':2400,'dieta':'onnivoro','vincoli':[],'giorni_cucina':[1,2,3,4,5,6,7],'cena_min':40,'pranzo_fuori':False,'attrezzi':[]}
@@ -24,7 +24,7 @@ def test_terzo_spuntino_soglia_e_scelta_utente(kcal,scelti,massimo):
  p={**P,'kcal':kcal,'numero_spuntini':scelti}
  with contesto(p,ULTIMO_PASSO):
   assert R.SPUNTINI_MAX==massimo
- concesse=concessioni_attive(p,0,spuntino_iniziale=True)
+ concesse=concessioni_attive(p,PASSO_C) & {'spuntini'}
  assert concesse==({'spuntini'} if massimo==3 else set())
  with contesto(p,0,concesse=concesse):
   assert R.SPUNTINI_MAX==massimo and R.TOLLERANZA_MEDIA==F(3,100) and R.OLIO_MINIMO_G==5
@@ -64,11 +64,11 @@ def test_ricerca_inconclusa_non_si_presenta_come_impossibile():
  assert out['stato_ricerca']=='ricerca_inconclusa' and out['ricerca_esaurita'] is False
  assert out['motivo']['minimo_dimostrato'] is False
  assert out['concessioni']==[]
- proofs=[{'passo':i,'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':['test'],'spiegazione':['test']}for i in range(ULTIMO_PASSO+1)]
- assert vuoto(request,'INFEASIBLE',proofs,ULTIMO_PASSO,24000,'')['esito']=='impossibile'
- assert vuoto(request,'INFEASIBLE',proofs[-1:],ULTIMO_PASSO,24000,'')['stato_ricerca']=='ricerca_inconclusa'
+ proofs=[{'passo':i,'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':['test'],'spiegazione':['test']}for i in range(PASSO_C+1)]
+ assert vuoto(request,'INFEASIBLE',proofs,PASSO_C,24000,'')['esito']=='impossibile'
+ assert vuoto(request,'INFEASIBLE',proofs[-1:],PASSO_C,24000,'')['stato_ricerca']=='ricerca_inconclusa'
  proofs[0]['minimo_dimostrato']=False
- assert vuoto(request,'INFEASIBLE',proofs,ULTIMO_PASSO,24000,'')['stato_ricerca']=='ricerca_inconclusa'
+ assert vuoto(request,'INFEASIBLE',proofs,PASSO_C,24000,'')['stato_ricerca']=='ricerca_inconclusa'
 
 
 def test_nuova_ricerca_non_duplica_gli_indici_dei_suggerimenti():
@@ -97,3 +97,21 @@ def test_limite_energetico_conta_solo_due_spuntini():
  assert serve_terzo_spuntino(w)
  w.kcal=2800
  assert not serve_terzo_spuntino(w)
+
+
+@pytest.mark.parametrize('kcal,pasta,riso_unico,pane,patate,pesce,spuntini',[
+ (3299,100,110,60,250,180,0),(3300,130,145,80,330,225,2),
+ (3999,130,145,80,330,225,2),(4000,150,160,90,375,225,2),
+])
+def test_porzione_e_spuntini_ai_confini(kcal,pasta,riso_unico,pane,patate,pesce,spuntini):
+ p={**P,'kcal':kcal,'numero_spuntini':1}
+ with contesto(p,ULTIMO_PASSO):
+  assert R.tetto_porzione('pasta_riso',{'name_it':'Pasta integrale'})==pasta
+  assert R.tetto_porzione('pasta_riso',{'name_it':'Riso bianco'},True)==riso_unico
+  assert R.tetto_porzione('pasta_riso',{'name_it':'Polenta'},True)==110
+  assert R.tetto_porzione('farine_cereali',{'name_it':'Polenta taragna'})==80
+  assert R.TETTI['pane']==pane and R.TETTI['patate']==patate and R.TETTI['pesce_fresco']==pesce
+  assert R.OLIO_PASTO==15 and R.OLIO_GIORNO==37 and R.TETTI['verdura']==300
+  assert R.SPUNTINI_MIN==spuntini and R.SPUNTINI_MAX==2
+  assert R.PANE_ACCANTO==(kcal>=3300)
+  assert spuntini_da_correggere(p)==(kcal>=3300)

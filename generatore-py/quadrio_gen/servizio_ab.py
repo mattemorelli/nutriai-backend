@@ -4,11 +4,12 @@ from collections import Counter,defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
-from .ab import ModelloAB,ULTIMO_PASSO,contesto,dichiarazioni,metadati_nutrizionali,prepara_catalogo,verifica_profilo
+from .ab import ModelloAB,contesto,dichiarazioni,metadati_nutrizionali,prepara_catalogo,ultimo_passo,verifica_profilo
 from . import regole as R
 
 def vuoto(request,status,proofs,step,ms,reason):
- proven=status=='INFEASIBLE'and step==ULTIMO_PASSO and len(proofs)==ULTIMO_PASSO+1 and all(pr.get('passo')==i and pr.get('status')=='INFEASIBLE'and pr.get('minimo_dimostrato')for i,pr in enumerate(proofs))
+ ultimo=ultimo_passo(request)
+ proven=status=='INFEASIBLE'and step==ultimo and len(proofs)==ultimo+1 and all(pr.get('passo')==i and pr.get('status')=='INFEASIBLE'and pr.get('minimo_dimostrato')for i,pr in enumerate(proofs))
  return {'versione_formato':1,'esito':'impossibile','stato_ricerca':'impossibilita_dimostrata'if proven else'ricerca_inconclusa','ricerca_esaurita':bool(proven),'motivo':{'codice':'vincoli_in_conflitto'if proven else'ricerca_non_conclusa','status':status,'minimo_dimostrato':bool(proven),'gruppi':proofs[-1].get('nucleo',[])if proven else[],'spiegazione':proofs[-1].get('spiegazione',[])if proven else[reason+' Non è una prova di impossibilità.']},'gradino':None,'concessioni':[],'tempo_ms':ms,'seme':request['seme'],'protein_g_min':request['protein_g_min'],'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT','prove_allentamenti':proofs},'avvisi':[],'micronutrienti':[]}
 
 def duplicati_colazioni(w,scelte,*,aggiungi_tagli=True):
@@ -43,12 +44,8 @@ def prepara_richiesta(request,cat):
  return cat,p,component_ids
 
 def esegui(request,cat,inizio=None):
- from .due_fasi_calcio import TOT_S, _genera_sessione, genera_due_fasi
- start=time.monotonic() if inizio is None else inizio
- if request.get('prepara_sostituzioni') is True:
-  # La sessione di sostituzione deve appartenere al processo JSONL chiamante.
-  return _genera_sessione(request,cat,start,start+TOT_S)
- return genera_due_fasi(request,cat,inizio=start)
+ from .due_fasi_calcio import genera_due_fasi
+ return genera_due_fasi(request,cat,inizio=inizio)
 
 def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integrale=None):
  """Risolve e formatta un gradino nel suo contesto A-B. None indica INFEASIBLE."""

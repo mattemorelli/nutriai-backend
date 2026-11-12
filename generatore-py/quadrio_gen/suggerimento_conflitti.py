@@ -28,7 +28,7 @@ def prepara(w,attivi):
             for i in r.ingredienti:
                 gr=w.catalogo.classificazione[i['food_id']]['gruppo'];grammi=F(str(i['grams']))
                 if gr in (None,'olio') or not grammi:continue
-                cap=R.PASTA_RISO['piatto_unico' if p in ('pranzo','cena') else 'primo_con_secondo'] if gr=='pasta_riso' else R.TETTI[gr]
+                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],p in ('pranzo','cena'))
                 massimo=min(massimo,F(str(cap))/grammi)
             h.hint_hi[v.scelta.index]=floor(massimo*R.FATTORE_SCALA) if 'porzioni' in attivi else R.DIAGNOSI_FATTORE_DOMINIO
             h.voci.append(v);h.pasti[g,p].append(v)

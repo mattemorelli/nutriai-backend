@@ -1,5 +1,6 @@
 """Regole e fonti offline del generatore; nessun import del giudice."""
 from fractions import Fraction as F
+import re
 
 GIORNI=7  # brief/blocco-2.md, 1.A.
 FATTORE_SCALA=1000  # precisione tecnica del fattore unico: 0,001.
@@ -14,6 +15,7 @@ BMI_CORREZIONE=30  # stessa fonte.
 BMI_RIFERIMENTO=25  # stessa fonte.
 OLIO_PASTO=15  # soglie.json, criteri.olio.valore.pasto_g.
 OLIO_GIORNO=37  # soglie.json, criteri.olio.valore.giorno_g.
+PANE_PASTO=None
 PANE_GIORNO=150  # soglie.json, criteri.pane.valore.giorno_g.
 SALE_GIORNO=6  # soglie.json, criteri.sale.valore.giorno_g.
 SALE_MEDIA=5  # soglie.json, criteri.sale.valore.media_g.
@@ -29,6 +31,7 @@ SALE_MEDIA=5  # soglie.json, criteri.sale.valore.media_g.
 SATURI_MEDIA=F(1,10)
 SATURI_GIORNO=SATURI_MEDIA  # nessun tetto giornaliero separato nella regola decisa; stesso valore solo perché modello.py (motore vecchio, non toccato in BLOCCO R3) legge ancora questa costante per il suo controllo di giorno - non e' un tetto nuovo, e' lo stesso numero della media, corretto rispetto al 12% di prima.
 COMPLETI_MAX=2  # soglie.json, criteri.modelli.valore.completo_settimana_max.
+SPUNTINI_MIN=0
 SPUNTINI_MAX=2  # soglie.json, criteri.spuntini.valore.
 PRANZO_FERIALE=40  # soglie.json, criteri.tempo.valore.
 COLAZIONE_MIN=15  # stessa fonte.
@@ -62,6 +65,23 @@ MARGINE_ENERGIA_SATURI=F(1,50)
 
 TETTI={'pane': 60, 'patate': 250, 'verdura': 300, 'carne_rossa': 100, 'carne_bianca': 150, 'pesce_fresco': 180, 'pesce_conservato': 80, 'uova': 100, 'legumi': 200, 'formaggio_leggero': 100, 'formaggio_grasso': 50, 'olio': 15, 'frutta_secca': 30, 'frutta_fresca': 225, 'latte': 250, 'yogurt': 188, 'cereali_colazione': 45, 'fette_biscottate': 30, 'biscotti_secchi': 38, 'tofu_tempeh': 200, 'crostacei_molluschi': 180, 'polenta': 582, 'frutta_essiccata': 30, 'farina_legumi': 50, 'farine_cereali': 80, 'olive': 30, 'marmellata': 10, 'cioccolato': 10, 'miele': 5, 'zucchero': 5}  # soglie.json, criteri.porzioni.valore.gruppi; fonti CREA/SINU 2C/2D lì dichiarate.
 PASTA_RISO={'primo_con_secondo': 100, 'piatto_unico': 110}  # stessa fonte, pasta_riso.
+PASTA_RISO_ALTA=None
+_TETTI_STANDARD=TETTI
+
+def nome_alimento(alimento):
+    return alimento.get('name_it') or alimento.get('name') or ''
+
+def e_pasta(alimento):
+    return bool(re.search(r'\b(past[ae]|spaghett\w*|penne|fusill\w*|farfalle|tagliatell\w*|lasagn\w*|noodle\w*|soba|raviol\w*|tortellin\w*)\b',nome_alimento(alimento),re.I))
+
+def tetto_porzione(gruppo,alimento,unico=False):
+    if gruppo=='pasta_riso':
+        aumentato=PASTA_RISO_ALTA is not None and (e_pasta(alimento) or re.search(r'\briso\b',nome_alimento(alimento),re.I))
+        return (PASTA_RISO_ALTA if aumentato else PASTA_RISO)['piatto_unico' if unico else 'primo_con_secondo']
+    if gruppo=='farine_cereali' and PASTA_RISO_ALTA is not None and re.search(r'\bpolenta\b',nome_alimento(alimento),re.I):
+        return _TETTI_STANDARD[gruppo]
+    return TETTI[gruppo]
+
 
 # Parametri tecnici del suggerimento autorizzato, non vincoli nutrizionali.
 HINT_TENTATIVI_SETTIMANA=3
@@ -87,11 +107,16 @@ GRUPPI_FORMAGGI={'formaggio_leggero','formaggio_grasso'}
 # scostamento proteine/fibra, pasto di quota, modello, punto salute, kcal.
 # Sono pesi morbidi, non nuovi limiti; nessuna garanzia di ottimo globale.
 PESI_PREFERENZE={'non_graditi':1e12,'proteine':1e9,'fibra':1e6,'quote':1e3,'modelli':1e2,'salute':10,'calorie':1}
+PANE_ACCANTO=False
 AMIDO_PORTATE_MAX=1
 OLIO_MINIMO_G=5
 GRUPPI_PANE=['pane']
 GRUPPI_PATATE=['patate']
 ALTRI_GRUPPI_AMIDACEI=['pasta_riso', 'polenta', 'farine_cereali', 'farina_legumi', 'fette_biscottate', 'cereali_colazione', 'biscotti_secchi']
+
+def pane_di_accompagnamento(slot,gruppi):
+    return slot=='contorno' and 'pane' in gruppi and not gruppi.intersection(GRUPPI_PATATE+ALTRI_GRUPPI_AMIDACEI)
+
 INGREDIENTE_PORTATE_MAX=2
 INGREDIENTE_GRUPPI_ESCLUSI=['olio', 'pane']
 INGREDIENTE_FOOD_ESCLUSI=['169230', '170075', '170917', '170923', '170929', '171315', '171321', '171323', '171328', '171329', '173468', '173471', '173475', 'aneto_it', 'anice_stellato_it', 'basilico_it', 'basilico_thai_it', 'cannella_it', 'cardamomo_it', 'citronella_it', 'coriandolo_it', 'curcuma_it', 'curry_it', 'erba_cipollina_it', 'estragone_it', 'kummel_it', 'limone_it', 'maggiorana_it', 'menta_it', 'noce_moscata_it', 'pepe_nero_it', 'prezzemolo_it', 'rosmarino_it', 'salvia_it', 'scorza_limone_it', 'succo_limone_it', 'timo_it', 'vaniglia_it', 'zenzero_it']

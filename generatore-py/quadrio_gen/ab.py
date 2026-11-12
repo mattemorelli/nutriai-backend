@@ -8,7 +8,6 @@ from collections import Counter,defaultdict
 from contextlib import contextmanager
 from dataclasses import replace
 from fractions import Fraction as F
-from math import ceil, floor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
@@ -27,8 +26,18 @@ RELAX={
  'modelli':'Sono ammessi fino a tre pasti completi.',
  'ingrediente_giornaliero':'Un ingrediente può comparire fino a tre portate al giorno.',
  'spuntini':'Da 3200 kcal sono ammessi fino a tre spuntini.',
+ 'amido_unico':'Da 3300 kcal il pane può accompagnare la pasta o un piatto unico.',
 }
 ULTIMO_PASSO=len(RELAX)
+PASSO_C=ULTIMO_PASSO-1
+SOGLIA_ALTA=3300
+AMIDI_ALTI=(
+ {'pane':80,'patate':330,'cereali_colazione':60,'fette_biscottate':40,'biscotti_secchi':50,'farine_cereali':105},
+ {'pane':90,'patate':375,'cereali_colazione':70,'fette_biscottate':45,'biscotti_secchi':55,'farine_cereali':120},
+)
+PROTEINE_ALTE={'carne_rossa':125,'carne_bianca':185,'pesce_fresco':225,'pesce_conservato':100,'uova':125,
+ 'legumi':250,'crostacei_molluschi':225,'formaggio_leggero':125,'formaggio_grasso':60}
+AVVISO_SPUNTINI={'campo':'spuntini_minimi','frase':'Da 3300 kcal il piano prevede almeno due spuntini al giorno. Abbiamo portato a due il numero che avevi scelto.'}
 SOGLIA_TERZO_SPUNTINO=3200
 EXTRA=['sicurezza_lino','attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
 
@@ -37,13 +46,19 @@ def target_micro(p,pri=False):
  if pri:return dict(zip(MICRO,[1000 if young else 950,16 if female and p['eta']<50 else 11,(11 if veg else 9.3)if female else(14 if veg else 11.7),330]))
  return dict(zip(MICRO,[860 if young else 750,7 if female and p['eta']<50 else 6,(8.9 if veg else 7.6)if female else(11 if veg else 9.3),250]))
 
+def ultimo_passo(p):
+ return ULTIMO_PASSO if p.get('kcal',0)>=SOGLIA_ALTA else PASSO_C
+
+def spuntini_da_correggere(p):
+ return p['kcal']>=SOGLIA_ALTA and p.get('numero_spuntini') in (0,1)
+
 def puo_aggiungere_spuntino(p):
  return p['kcal']>=SOGLIA_TERZO_SPUNTINO and p.get('numero_spuntini') in (None,3)
 
-def concessioni_attive(p,step,*,spuntino_iniziale=False):
+def concessioni_attive(p,step):
  attive=set(list(RELAX)[:step])
- if spuntino_iniziale:attive.add('spuntini')
  if not puo_aggiungere_spuntino(p):attive.discard('spuntini')
+ if p['kcal']<SOGLIA_ALTA:attive.discard('amido_unico')
  return frozenset(attive)
 
 def dichiarazioni(concesse):
@@ -58,13 +73,20 @@ def contesto(p,step,component_ids=(),*,concesse=None):
   'TOLLERANZA_MEDIA':F(5 if 'calorie_media' in concesse else 3,100),
   'VARIETA_SETTIMANALE':3 if 'varieta_settimanale' in concesse else 2,
   'SPUNTINI_MAX':3 if 'spuntini' in concesse and puo_aggiungere_spuntino(p) else 2,
-  'AMIDO_PORTATE_MAX':1,'OLIO_MINIMO_G':3 if 'olio_minimo' in concesse else 5,
+  'AMIDO_PORTATE_MAX':1,'PANE_ACCANTO':'amido_unico' in concesse and p['kcal']>=SOGLIA_ALTA,'OLIO_MINIMO_G':3 if 'olio_minimo' in concesse else 5,
   'COMPLETI_MAX':3 if 'modelli' in concesse else 2,
   'INGREDIENTE_PORTATE_MAX':3 if 'ingrediente_giornaliero' in concesse else 2,
   'PROTEINE_KG':F(11 if p['eta']>=65 else 9,10),'FOOD_DIETA':{},
   'PANE_SEMPLICE_ESCLUSO':list(R.PANE_SEMPLICE_ESCLUSO)+list(component_ids),
   'GRUPPI_CONFLITTO':list(dict.fromkeys(R.GRUPPI_CONFLITTO+EXTRA)),
  }
+ if p['kcal']>=SOGLIA_ALTA:
+  fascia=int(p['kcal']>=4000)
+  changes.update(
+   TETTI={**R.TETTI,**AMIDI_ALTI[fascia],**PROTEINE_ALTE},
+   PASTA_RISO_ALTA={'primo_con_secondo':150 if fascia else 130,'piatto_unico':160 if fascia else 145},
+   PANE_PASTO=AMIDI_ALTI[fascia]['pane'],PANE_GIORNO=340 if fascia else 300,SPUNTINI_MIN=2,
+  )
  old={k:getattr(R,k)for k in changes}
  for k,v in changes.items():setattr(R,k,v)
  try:yield
@@ -108,8 +130,6 @@ def prepara_catalogo(cat):
 
 class ModelloAB(Settimana):
  def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0,*,concesse=None):
-  self._varieta_ricette=[]
-  self._varieta_combinazioni=None
   self.concesse=concessioni_attive(p,step) if concesse is None else concesse
   self.step=step;self.componenti=[];self.colazione_catalogo={};self.limite_colazioni=R.VARIETA_SETTIMANALE;self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
   self.ricette_componenti={};self.termini_ab={};self._ab_coefficients={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
@@ -117,40 +137,6 @@ class ModelloAB(Settimana):
   self.aggiungi_ab()
   if not diagnostica:
    self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
-
- def regola(self,gruppo,expr):
-  vincolo=super().regola(gruppo,expr)
-  if gruppo=='varieta_settimanale' and not self.diagnostica:
-   self._varieta_ricette.append(vincolo.index)
-  return vincolo
-
- def calorie_media(self,k):
-  min_media,max_media=super().calorie_media(k)
-  self._calorie_media=(min_media.index,max_media.index)
-  return min_media,max_media
-
- def passa_a_calorie_e_varieta(self,step,concesse):
-  """Aggiorna solo le due regole del gradino B, senza cambiare le variabili."""
-  from .varieta_colazioni import limita_ripetizioni
-  proto=self.m.proto
-  scala=R.GIORNI*R.SCALA_NUTRIENTI
-  minimo=ceil((self.kcal*(1-R.TOLLERANZA_MEDIA)+R.MARGINE_KCAL)*scala)
-  massimo=floor((self.kcal*(1+R.TOLLERANZA_MEDIA)-R.MARGINE_KCAL)*scala)
-  for indice,estremo,valore in zip(self._calorie_media,(0,1),(minimo,massimo)):
-   vincolo=proto.constraints[indice]
-   if vincolo.has_linear():vincolo.linear.domain[estremo]=valore
-  for indice in self._varieta_ricette:
-   proto.constraints[indice].linear.domain[1]=R.VARIETA_SETTIMANALE
-  if self._varieta_combinazioni is not None:
-   eq,vincoli=self._varieta_combinazioni
-   for indice in vincoli:
-    vincolo=proto.constraints[indice]
-    vincolo.clear_linear()
-    vincolo.bool_and.literals.extend(())
-   self._varieta_combinazioni=eq,limita_ripetizioni(eq,R.VARIETA_SETTIMANALE,self.regola)
-  self.step=step
-  self.concesse=concesse
-  self.limite_colazioni=R.VARIETA_SETTIMANALE
 
  def pasto(self,g,pasto):
   if pasto!='colazione':
@@ -212,10 +198,7 @@ class ModelloAB(Settimana):
   # Due rappresentazioni equivalenti:codici nei modelli piccoli,tagli validi
   # dopo la soluzione nei modelli grandi. Nessun candidato è escluso.
   self.varieta_colazioni_metodo='codice'if self.diagnostica or len(self.m.proto.variables)<=20000 or self.profilo['kcal']>=2500 else'tagli_validi'
-  if self.varieta_colazioni_metodo=='codice':
-   n=len(self._varieta_ricette)
-   self._varieta_combinazioni=varieta_colazioni(self)
-   del self._varieta_ricette[n:]
+  if self.varieta_colazioni_metodo=='codice':varieta_colazioni(self)
   from .blocchi_ab import aggiungi as blocchi_utente
   blocchi_utente(self)
   from .storico_ab import aggiungi as preferenze_storico
@@ -247,7 +230,10 @@ class ModelloAB(Settimana):
    self.regola('frutta_verdura',lin([t for v in vs for t in self.quantita(v,'frutta_verdura_g')])>=round((400+float(R.MARGINE_G))*S))
    self.regola('zuccheri_liberi',40*lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')])<=kcal-round(.05*S))
    for field in MICRO:week[field]+=[t for v in vs for t in self.quantita(v,field)]
-   if p.get('numero_spuntini')is not None:self.regola('scelte_utente',sum(v.scelta for v in vs if v.pasto.startswith('spuntino'))==p['numero_spuntini'])
+   spuntini=sum(v.scelta for v in vs if v.pasto.startswith('spuntino_'))
+   if R.SPUNTINI_MIN:self.regola('spuntini',spuntini>=R.SPUNTINI_MIN)
+   richiesti=2 if spuntini_da_correggere(p) else p.get('numero_spuntini')
+   if richiesti is not None:self.regola('scelte_utente',spuntini==richiesti)
   self.vincolo_ar_calcio = None
   for field,tt in week.items():
    if self.copertura.get(field,{}).get('stato')=='obbligatorio':
@@ -410,7 +396,8 @@ def metadati_nutrizionali(out,cat,p):
       else:total[field]+=i['grammi']*f[field]/100
    has_starch=any('base_amidacea'in d.get('ruoli_coperti',[])for d in meal['piatti'])
    if meal['tipo']in ('pranzo','cena')and allcold and minutes<=10 and has_starch:meal['modello']='freddo_veloce'
- out['micronutrienti']=[{'campo':f,'media_minima_nota':total[f]/7,'percentuale_grammi_non_verificabili':100*unknown[f]/mass}for f in fields];out['avvisi']=[]
+ out['micronutrienti']=[{'campo':f,'media_minima_nota':total[f]/7,'percentuale_grammi_non_verificabili':100*unknown[f]/mass}for f in fields]
+ out['avvisi']=[dict(AVVISO_SPUNTINI)] if spuntini_da_correggere(p) else []
  coverage=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
  for f in fields:
   if unknown[f]>0 or f in MICRO and coverage.get(f,{}).get('stato')!='obbligatorio'or f in AI and total[f]/7<AI[f]:

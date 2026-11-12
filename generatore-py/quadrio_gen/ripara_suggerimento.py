@@ -111,7 +111,7 @@ def completa(w,giorni,cache,rcache):
                         hi=cache[new.scelta.index][0]
                         if not un:
                             for i in rr.ingredienti:
-                                if w.catalogo.classificazione[i['food_id']]['gruppo']=='pasta_riso' and i['grams']>0:hi=min(hi,floor((R.PASTA_RISO['primo_con_secondo']*R.FATTORE_SCALA)/i['grams']))
+                                if w.catalogo.classificazione[i['food_id']]['gruppo']=='pasta_riso' and i['grams']>0:hi=min(hi,floor((R.tetto_porzione('pasta_riso',w.catalogo.foods[i['food_id']])*R.FATTORE_SCALA)/i['grams']))
                         if hi<prop(new)[0]:continue
                         gain=hi*cache[new.scelta.index][1]['kcal']-dd['q'][old.scelta.index]*cache[old.scelta.index][1]['kcal']
                         alternative.append((prop(new)[6],-gain,new,hi))
@@ -139,7 +139,7 @@ def completa(w,giorni,cache,rcache):
                                         hhi=cache[vv.scelta.index][0]
                                         if not up:
                                             for ii in vv.ricetta.ingredienti:
-                                                if w.catalogo.classificazione[ii['food_id']]['gruppo']=='pasta_riso' and ii['grams']>0:hhi=min(hhi,floor((R.PASTA_RISO['primo_con_secondo']*R.FATTORE_SCALA)/ii['grams']))
+                                                if w.catalogo.classificazione[ii['food_id']]['gruppo']=='pasta_riso' and ii['grams']>0:hhi=min(hhi,floor((R.tetto_porzione('pasta_riso',w.catalogo.foods[ii['food_id']])*R.FATTORE_SCALA)/ii['grams']))
                                         if hhi>=prop(vv)[0]:opzioni.append((hhi*cache[vv.scelta.index][1]['kcal'],vv,hhi))
                                     for _,vv,hhi in sorted(opzioni,key=lambda x:-x[0])[:10]:
                                         dd['vs']=[vv if v.scelta.index==victim.scelta.index else v for v in base_vs];dd['pasti']={p0:[vv if v.scelta.index==victim.scelta.index else v for v in zz] for p0,zz in base_pasti.items()};dd['q']={k:v for k,v in base_q.items() if k!=victim.scelta.index};dd['q'][vv.scelta.index]=hhi;dd['oli']={k:v for k,v in base_oli.items() if k not in {o.index for o in victim.oli.values()}}

@@ -11,7 +11,7 @@ def verifica(catalogo,out,scelte,profilo):
         fonti={(p,r.riga['id']):(r,fattore,oli,avanzo) for p,r,fattore,oli,avanzo in righe}
         usi=Counter()
         for m in giorno['pasti']:
-            amidi=0;gruppi=set()
+            amidi=0;gruppi=set();pane_lato=False;pasta=False
             for d in m['piatti']:
                 r,fattore,oli,avanzo=fonti[m['id'],d['dish_id']]
                 if len(d['ingredienti'])!=len(r.ingredienti):raise ValueError('Ricontrollo esatto: elenco ingredienti')
@@ -39,9 +39,17 @@ def verifica(catalogo,out,scelte,profilo):
                         if grq:gruppi.add(grq)
                     amido='base_amidacea' in (r.riga.get('ruoli_coperti') or []) or bool(gruppi_ricetta.intersection(R.GRUPPI_PANE))
                     amidi+=amido
+                    if R.PANE_ACCANTO and amido:
+                        pane_lato|=R.pane_di_accompagnamento(d['slot'],gruppi_ricetta)
+                        pasta|=d['slot'] in ('primo','secondo') and 'pasta_riso' in gruppi_ricetta and any(
+                            catalogo.classificazione[i['food_id']]['gruppo']=='pasta_riso' and R.e_pasta(catalogo.foods[i['food_id']])
+                            for i in r.ingredienti
+                        )
                     if amido and m['tipo']=='cena' and (d['slot']=='contorno' or gruppi_ricetta.intersection(R.GRUPPI_PANE)):
                         if not gruppi_ricetta.intersection(R.GRUPPI_PANE+R.GRUPPI_PATATE) or gruppi_ricetta.intersection(R.ALTRI_GRUPPI_AMIDACEI):raise ValueError('Ricontrollo esatto: amido cena')
-            if amidi>R.AMIDO_PORTATE_MAX:raise ValueError('Ricontrollo esatto: amido unico')
+            if amidi>R.AMIDO_PORTATE_MAX and not (
+                R.PANE_ACCANTO and amidi==2 and pane_lato and (pasta or m['modello']=='piatto_unico')
+            ):raise ValueError('Ricontrollo esatto: amido unico')
             freq.update(gruppi)
         if any(n>R.INGREDIENTE_PORTATE_MAX for n in usi.values()):raise ValueError('Ricontrollo esatto: ingrediente giornaliero')
     if any(n>R.RIPETIZIONI_PRINCIPALI for n in principali.values()):raise ValueError('Ricontrollo esatto: ripetizioni principali')

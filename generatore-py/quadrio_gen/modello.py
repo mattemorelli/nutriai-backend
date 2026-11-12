@@ -88,7 +88,7 @@ class Settimana:
             for i in r.ingredienti:
                 gr=self.catalogo.classificazione[i['food_id']]['gruppo']
                 if gr is None or gr=='olio' or i['grams']==0:continue
-                tetto=R.PASTA_RISO['primo_con_secondo' if unico is None else 'piatto_unico'] if gr=='pasta_riso' else R.TETTI[gr]
+                tetto=R.tetto_porzione(gr,self.catalogo.foods[i['food_id']],unico is not None)
                 massimo=min(massimo,F(str(tetto))/F(str(i['grams'])))
             self._limiti_cache[chiave]=floor(massimo*R.FATTORE_SCALA)
         hi=self._limiti_cache[chiave]
@@ -103,7 +103,7 @@ class Settimana:
         if unico is not None:
             for i in r.ingredienti:
                 if self.catalogo.classificazione[i['food_id']]['gruppo']=='pasta_riso' and i['grams']>0:
-                    nonhi=min(nonhi,floor(F(str(R.PASTA_RISO['primo_con_secondo']))*R.FATTORE_SCALA/F(str(i['grams']))))
+                    nonhi=min(nonhi,floor(F(str(R.tetto_porzione('pasta_riso',self.catalogo.foods[i['food_id']])))*R.FATTORE_SCALA/F(str(i['grams']))))
             if nonhi<hi and (d['meal_slot']=='primo' and 'proteina_principale' not in ruoli or d['meal_slot']=='contorno' and r.gruppo_contorno=='base'):
                 # Queste selezioni implicano già unico=false nei modelli.
                 self.conseguenza(['porzioni','modelli'],q<=nonhi*s)
@@ -132,7 +132,7 @@ class Settimana:
             else:
                 if gr=='pane':pane.append((q,grammi))
                 if gr=='pasta_riso' and unico is not None:
-                    self.regola('porzioni',grammi.numerator*q<=R.PASTA_RISO['primo_con_secondo']*R.FATTORE_SCALA*grammi.denominator).only_enforce_if(unico.Not())
+                    self.regola('porzioni',grammi.numerator*q<=R.tetto_porzione(gr,self.catalogo.foods[fid])*R.FATTORE_SCALA*grammi.denominator).only_enforce_if(unico.Not())
         for k,campo in CAMPI.items():
             if (d['id'],k) not in self._coefficienti_base:
                 base=r.nutrienti_base[k]-sum((F(str(i['grams']))*F(str(self.catalogo.foods[i['food_id']][campo]))/100 for i in r.oli),F(0))

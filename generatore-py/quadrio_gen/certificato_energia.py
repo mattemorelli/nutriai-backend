@@ -30,9 +30,9 @@ def prepara(w):
         for i in r.ingredienti:
             gr=w.catalogo.classificazione[i['food_id']]['gruppo'];g=F(str(i['grams']))
             if gr in (None,'olio') or not g:continue
-            cap=R.PASTA_RISO['piatto_unico' if slot in ('primo','secondo','contorno') else 'primo_con_secondo'] if gr=='pasta_riso' else R.TETTI[gr]
+            cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],slot in ('primo','secondo','contorno'))
             maxq=min(maxq,F(str(cap))/g)
-            nonq=min(nonq,F(str(R.PASTA_RISO['primo_con_secondo'] if gr=='pasta_riso' else cap))/g)
+            nonq=min(nonq,F(str(R.tetto_porzione(gr,w.catalogo.foods[i['food_id']])))/g)
         olio=sum((F(str(i['grams']))*F(str(w.catalogo.foods[i['food_id']]['kcal_100g']))/100 for i in r.oli),F(0))
         coeff=round((r.nutrienti_base['kcal']-olio)*R.SCALA_NUTRIENTI/R.FATTORE_SCALA)
         oc=max([0]+[round(F(str(w.catalogo.foods[i['food_id']]['kcal_100g']))*R.SCALA_NUTRIENTI/(100*R.SCALA_OLIO)) for i in r.oli])
@@ -81,7 +81,7 @@ def _pacchetto(w,righe,attivi,olio_separato):
     for gr in sorted(set(main)|set(w.quote_limiti),key=lambda x:x or ''):
         lo,hi=w.quote_limiti.get(gr,(0,None))
         lim[gr]=(lo if f'quota_{gr}_min' in attivi else 0,min(len(main.get(gr,[])),hi if hi is not None and f'quota_{gr}_max' in attivi else 14))
-    return {'costante':top(b,7)+top(sn,14 if 'spuntini' in attivi else len(sn))+oil,'main':main,'limiti':lim,'extra':extra,'verd':verd,'base':base,'extra_max':2 if 'modelli' in attivi else 14,'base_max':14 if 'amido_unico' in attivi else 28,'tempo':tempo,'usa_tempo':'tempo' in attivi,'usa_amido':'amido_unico' in attivi}
+    return {'costante':top(b,7)+top(sn,7*R.SPUNTINI_MAX if 'spuntini' in attivi else len(sn))+oil,'main':main,'limiti':lim,'extra':extra,'verd':verd,'base':base,'extra_max':R.COMPLETI_MAX if 'modelli' in attivi else 14,'base_max':14 if 'amido_unico' in attivi and not R.PANE_ACCANTO else 28,'tempo':tempo,'usa_tempo':'tempo' in attivi,'usa_amido':'amido_unico' in attivi and not R.PANE_ACCANTO}
 
 
 def pacchetto(w,righe,attivi,separato):

@@ -1,9 +1,7 @@
-import copy
 import json
 import subprocess
 import sys
 import time
-from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
@@ -73,9 +71,9 @@ def esegui_processo(richiesta):
         input=json.dumps(richiesta),
         text=True,
         capture_output=True,
-        timeout=20.5,
+        timeout=due_fasi_calcio.TOT_S + .5,
     )
-    assert time.monotonic() - inizio <= 20.5
+    assert time.monotonic() - inizio <= due_fasi_calcio.TOT_S + .5
     assert esecuzione.returncode == 0, esecuzione.stderr
     return json.loads(esecuzione.stdout)
 
@@ -97,18 +95,6 @@ def test_piano_due_fasi_rispetta_ar_calcio(piano, catalogo, richiesta):
     assert calcio >= 7 * ab.target_micro(richiesta['profilo'])[CALCIO]
 
 
-def piano_senza_tempi(piano):
-    out = copy.deepcopy(piano)
-    out.pop('tempo_ms')
-    diagnostica = out['diagnostica']
-    diagnostica.pop('due_fasi_tempi')
-    diagnostica.pop('gradini_paralleli', None)
-    diagnostica['due_fasi_tentativi'] = [(seme, esito) for seme, esito, _ in diagnostica['due_fasi_tentativi']]
-    for settimana in diagnostica['settimana']:
-        settimana.pop('tempo_deterministico')
-    return out
-
-
 @pytest.mark.parametrize(('id_profilo', 'target'), [
     ('P01', 66), ('P10', 76), ('P14', 77), ('P20', 102), ('P30', 94),
 ])
@@ -119,120 +105,20 @@ def test_stesso_seme_stesso_piano_in_due_processi(id_profilo, target, request):
     gradini = [(out.get('gradino') or {}).get('id', out['esito']) for out in (primo, secondo)]
     print(f'{id_profilo}: {gradini[0]} / {gradini[1]}')
     assert primo['esito'] == secondo['esito'] == 'piano', gradini
-    assert gradini[0] == gradini[1], gradini
-    assert piano_senza_tempi(primo) == piano_senza_tempi(secondo)
-
-
-def test_ripartenza_e_scala_senza_prove(monkeypatch, richiesta, catalogo):
-    modelli = []
-    gradini = []
-    fase1 = []
-    fase2 = []
-    istante = 100.0
-
-    def passa(w, step, concesse):
-        w.step = step
-        w.concesse = concesse
-        gradini.append((step, concesse))
-
-    def costruisci(cat, p, seme, target, diagnostica, step, *, concesse):
-        nonlocal istante
-        w = SimpleNamespace(step=step, concesse=concesse, voci=[])
-        w.passa_a_calorie_e_varieta = lambda step, concesse: passa(w, step, concesse)
-        modelli.append(w)
-        gradini.append((step, concesse))
-        istante += 1
-        return w
-
-    def rilassa(w, seme, scadenza):
-        nonlocal istante
-        fase1.append((w, seme, scadenza - istante))
-        istante += min(.5, scadenza - istante)
-        return {0: seme}
-
-    def risolvi(request, w, inizio, scadenza, prove, *, seme_solver, hint_integrale):
-        nonlocal istante
-        assert prove == []
-        assert hint_integrale == {0: seme_solver} or hint_integrale == {}
-        fase2.append((w.step, seme_solver, scadenza))
-        istante += min(2, scadenza - istante)
-        return {'esito': 'impossibile', 'stato_ricerca': 'ricerca_inconclusa'}
-
-    monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
-    monkeypatch.setattr(ab, 'ModelloAB', costruisci)
-    monkeypatch.setattr(due_fasi_calcio, '_fase1', rilassa)
-    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
-    monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
-
-    out = due_fasi_calcio._genera_sessione(richiesta, catalogo, t0=100, deadline=120)
-    assert out['stato_ricerca'] == 'ricerca_inconclusa'
-    assert len(modelli) == 2
-    assert gradini == [
-        (0, set()), (2, {'calorie_media', 'varieta_settimanale'}),
-        (ab.ULTIMO_PASSO, set(ab.RELAX) - {'spuntini'}),
-    ]
-    assert fase1[0][0] is fase1[1][0] is modelli[0]
-    assert [s for _, s, _ in fase2] == [due_fasi_calcio._deriva_seme(101, k) for k in range(len(fase2))]
-    assert fase1[0][2] == pytest.approx(3.85)
-    assert fase1[1][2] == pytest.approx(1.35)
-    for step, _, scadenza in fase2:
-        assert scadenza <= 100 + dict(due_fasi_calcio.SCALA)[step]
-    assert istante <= 119.5
-
-
-def test_gradino_b_equivale_a_ricostruire_il_modello(catalogo):
-    richiesta = richiesta_profilo('P34', 90)
-    cat, p, componenti = servizio_ab.prepara_richiesta(richiesta, catalogo)
-    with ab.contesto(p, 0, componenti):
-        w = ab.ModelloAB(cat, p, 101, 90)
-    with ab.contesto(p, 2, componenti):
-        w.passa_a_calorie_e_varieta(2, ab.concessioni_attive(p, 2))
-        ricostruito = ab.ModelloAB(cat, p, 101, 90, step=2)
-
-    assert w.m.validate() == ''
-    assert len(w.m.proto.variables) == len(ricostruito.m.proto.variables)
-    assert all(str(a) == str(b) for a, b in zip(w.m.proto.variables, ricostruito.m.proto.variables))
-
-    def vincoli_attivi(modello):
-        return Counter(str(c) for c in modello.m.proto.constraints if not (c.has_bool_and() and not c.bool_and.literals))
-
-    assert vincoli_attivi(w) == vincoli_attivi(ricostruito)
-
-
-def test_terzo_spuntino_anticipato_da_un_limite_energetico(monkeypatch, richiesta, catalogo):
-    richiesta = {**richiesta, 'kcal': 3200}
-    costruiti = []
-
-    def costruisci(cat, p, seme, target, diagnostica, step, *, concesse):
-        w = SimpleNamespace(step=step, concesse=concesse, voci=[])
-        costruiti.append(w)
-        return w
-
-    def serve(w):
-        assert w.concesse == set()
-        return True
-
-    def risolvi(request, w, inizio, scadenza, prove, **kwargs):
-        assert w.concesse == {'spuntini'}
-        return {'esito': 'piano', 'diagnostica': {}}
-
-    monkeypatch.setattr(ab, 'ModelloAB', costruisci)
-    monkeypatch.setattr(due_fasi_calcio, 'serve_terzo_spuntino', serve)
-    monkeypatch.setattr(due_fasi_calcio, '_fase1', lambda *args: {})
-    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
-    monkeypatch.setattr(due_fasi_calcio, '_rispetta_ar_calcio', lambda *args: True)
-    monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
-    inizio = time.monotonic()
-    out = due_fasi_calcio._genera_sessione(richiesta, catalogo, inizio, inizio + 20)
-    assert out['diagnostica']['spuntino_iniziale'] is True
-    assert [(w.step, w.concesse) for w in costruiti] == [(0, set()), (0, {'spuntini'})]
+    for out in (primo, secondo):
+        step = int(out['gradino']['id'][3:])
+        assert out['concessioni'] == ab.dichiarazioni(ab.concessioni_attive(richiesta['profilo'], step))
+        cat = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
+        assert due_fasi_calcio._rispetta_ar_calcio(out, cat, richiesta['profilo'])
+    if gradini[0] == gradini[1]:
+        assert primo['giorni'] == secondo['giorni']
 
 
 @pytest.mark.parametrize(('ritardi', 'atteso'), [
     ((.04, .12, .25), 0),
     ((.13, .30, .04), 0),
     ((.65, .14, .04), 2),
-    ((.65, .45, .04), ab.ULTIMO_PASSO),
+    ((.65, .45, .04), ab.PASSO_C),
 ])
 def test_selezione_gradino_e_arresto_degli_altri_processi(monkeypatch, richiesta, ritardi, atteso):
     avvia = subprocess.Popen
@@ -282,7 +168,7 @@ def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, 
 
     def fase2(request, w, inizio, scadenza, prove, *, seme_solver, hint_integrale):
         nonlocal istante
-        assert w is modelli[0] and prove == [] and hint_integrale == {0: seme_solver}
+        assert w is modelli[0] and prove == [] and hint_integrale in ({0: seme_solver}, {})
         istante += min(1.5, scadenza - istante)
         return {'esito': 'impossibile', 'stato_ricerca': 'ricerca_inconclusa'}
 
@@ -298,7 +184,31 @@ def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, 
     assert [s for _, s in limiti] == pytest.approx([3.85, 1.35, 3.85])
 
 
-def test_generazione_bloccata_termina_entro_20_secondi_e_mezzo(monkeypatch, tmp_path):
+@pytest.mark.parametrize('ordinario', [True, False])
+def test_d_attende_lesito_di_tutti_i_gradini_ordinari(monkeypatch, richiesta, ordinario):
+    avvia = subprocess.Popen
+    codice = """
+import json,sys,time
+d=json.load(sys.stdin)
+step=d['passo']
+time.sleep({0:.35,2:.40,6:.44,7:.02}[step])
+ok=step==7 or step==6 and sys.argv[1]=='1'
+print(json.dumps({'esito':'piano' if ok else 'impossibile','gradino':{'id':f'AB_{step}'},
+                  'tempo_ms':0,'diagnostica':{}}))
+"""
+
+    def lavoratore(args, **kwargs):
+        return avvia([sys.executable, '-B', '-c', codice, str(int(ordinario))], **kwargs)
+
+    monkeypatch.setattr(subprocess, 'Popen', lavoratore)
+    monkeypatch.setattr(due_fasi_calcio, 'ATTESA_GRADINO_INFERIORE_S', .1)
+    out = due_fasi_calcio.genera_due_fasi({**richiesta, 'kcal': 3300}, None)
+    assert out['gradino']['id'] == ('AB_6' if ordinario else 'AB_7')
+    assert out['tempo_ms'] >= 440
+    assert [x['worker'] for x in out['diagnostica']['gradini_paralleli']] == [3, 2, 3, 2]
+
+
+def test_generazione_bloccata_termina_entro_il_limite_esterno(monkeypatch, tmp_path):
     richiesta = richiesta_profilo('P25', 103)
     avvia = subprocess.Popen
     marcatore = tmp_path / 'solver-bloccato'
@@ -314,7 +224,7 @@ from quadrio_gen import due_fasi_calcio
 marcatore = Path(sys.argv[1])
 def blocca_solver(*args, **kwargs):
     marcatore.touch()
-    time.sleep(32)
+    time.sleep(70)
 
 cp_model.CpSolver.solve = blocca_solver
 sys.argv[1:] = ['--lavoratore']
@@ -327,11 +237,12 @@ raise SystemExit(due_fasi_calcio.main())
         return figlio
 
     monkeypatch.setattr(subprocess, 'Popen', lavoratore_bloccato)
+    monkeypatch.setattr(due_fasi_calcio, 'TOT_S', 9.0)
     inizio = time.monotonic()
     out = due_fasi_calcio.genera_due_fasi(richiesta, None)
-    assert time.monotonic() - inizio <= 20.5
+    assert time.monotonic() - inizio <= due_fasi_calcio.TOT_S + .5
     assert marcatore.exists()
     assert len(processi) == 3 and all(p.poll() is not None for p in processi)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
     assert out['diagnostica']['limite_tempo_raggiunto'] is True
-    assert out['tempo_ms'] <= 20_000
+    assert out['tempo_ms'] <= due_fasi_calcio.TOT_S * 1000

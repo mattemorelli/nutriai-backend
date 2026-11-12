@@ -14,7 +14,7 @@ def test_nucleo_puro_riconfermato_con_controprove_integrali(monkeypatch):
  w=fixture(monkeypatch);p=B.certifica(w,101,0,time.monotonic()+5)
  assert p['status']=='INFEASIBLE'and p['minimo_dimostrato']is True
  assert set(p['nucleo'])=={'solo_italia','avanzi_giorni_senza_cucina'}
- assert p['persistente_fino_al_passo']==B.ULTIMO_PASSO
+ assert p['persistente_fino_al_passo']==B.ultimo_passo(w.profilo)
  assert len(p['controprove'])==2 and all(x['status']in('OPTIMAL','FEASIBLE')for x in p['controprove'])
 
 def test_non_usa_il_percorso_invariante_per_nutrienti_o_budget_scaduto(monkeypatch):

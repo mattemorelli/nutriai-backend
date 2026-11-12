@@ -43,7 +43,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             if m['tipo'] in ('pranzo','cena') and m['modello'] not in ('piatto_unico','completo','secondo_contorno'):raise ValueError('Ricontrollo esatto: modello')
             completi+=m['modello']=='completo'
             if sum(d['minuti'] for d in m['piatti'])>minuti_pasto(m['tipo'],n,profilo):raise ValueError('Ricontrollo esatto: minuti')
-            olio_p=F(0)
+            olio_p=F(0);pane_p=F(0)
             for d in m['piatti']:
                 fattore=F(d['fattore_scala']['numeratore'],d['fattore_scala']['denominatore'])
                 r=next(r for _,r,_,_,_ in righe if r.riga['id']==d['dish_id'])
@@ -51,15 +51,18 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
                     g=F(str(i['grammi'])) if i['gruppo']=='olio' else F(str(originale['grams']))*fattore
                     gr=i['gruppo']
                     if gr is not None:
-                        tetto=R.PASTA_RISO['piatto_unico' if m['modello']=='piatto_unico' else 'primo_con_secondo'] if gr=='pasta_riso' else R.TETTI[gr]
+                        tetto=R.tetto_porzione(gr,catalogo.foods[i['food_id']],m['modello']=='piatto_unico')
                         if g>tetto:raise ValueError('Ricontrollo esatto: tetto '+gr)
                     if gr=='olio':olio_p+=g
-                    if gr=='pane' and m['tipo']=='colazione' and g>0:raise ValueError('Ricontrollo esatto: pane colazione')
+                    if gr=='pane':
+                        pane_p+=g
+                        if m['tipo']=='colazione' and g>0:raise ValueError('Ricontrollo esatto: pane colazione')
+            if R.PANE_PASTO is not None and pane_p>R.PANE_PASTO:raise ValueError('Ricontrollo esatto: pane pasto')
             if olio_p>R.OLIO_PASTO:raise ValueError('Ricontrollo esatto: olio pasto')
         if olio_g>R.OLIO_GIORNO or pane_g>R.PANE_GIORNO:raise ValueError('Ricontrollo esatto: olio/pane giorno')
         if not F(str(kcal))*(1-R.TOLLERANZA_GIORNO)<=exact['kcal']<=F(str(kcal))*(1+R.TOLLERANZA_GIORNO):raise ValueError('Ricontrollo esatto: calorie giorno')
         if exact['proteine_g']<proteine_minime(profilo) or exact['sale_g']>R.SALE_GIORNO or exact['saturi_g']*9>exact['kcal']*R.SATURI_GIORNO:raise ValueError('Ricontrollo esatto: proteine/sale/saturi')
-        if sum(m['tipo']=='spuntino' for m in pasti.values())>R.SPUNTINI_MAX:raise ValueError('Ricontrollo esatto: spuntini')
+        if not R.SPUNTINI_MIN<=sum(m['tipo']=='spuntino' for m in pasti.values())<=R.SPUNTINI_MAX:raise ValueError('Ricontrollo esatto: spuntini')
         if not all(any(m['tipo']==t for m in pasti.values()) for t in ('colazione','pranzo','cena')):raise ValueError('Ricontrollo esatto: pasto assente')
         for k in CAMPI:week[k]+=exact[k]
         out['giorni'].append({'giorno':n,'pasti':list(pasti.values()),'totali':tot})

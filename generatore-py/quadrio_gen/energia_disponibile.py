@@ -25,8 +25,8 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
             for i in r.ingredienti:
                 gr=w.catalogo.classificazione[i['food_id']]['gruppo'];g=F(str(i['grams']))
                 if gr in (None,'olio') or not g:continue
-                cap=R.PASTA_RISO['piatto_unico' if main else 'primo_con_secondo'] if gr=='pasta_riso' else R.TETTI[gr]
-                hi=min(hi,F(str(cap))/g);hn=min(hn,F(str(R.PASTA_RISO['primo_con_secondo'] if gr=='pasta_riso' else cap))/g)
+                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],main)
+                hi=min(hi,F(str(cap))/g);hn=min(hn,F(str(R.tetto_porzione(gr,w.catalogo.foods[i['food_id']])))/g)
             hi=floor(hi*R.FATTORE_SCALA)
             hn=min(hi,floor(hn*R.FATTORE_SCALA)) if d['meal_slot']=='primo' and 'proteina_principale' not in (d.get('ruoli_coperti') or []) or d['meal_slot']=='contorno' and r.gruppo_contorno=='base' else hi
             raw=sum((F(str(i['grams'])) for i in r.oli),F(0));dati[rid]=(hi,hn,raw,r.peso-raw)

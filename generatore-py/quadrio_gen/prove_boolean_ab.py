@@ -6,7 +6,7 @@ le sue selezioni vengono fissate e confermate dal CP-SAT integrale.
 """
 import time
 from ortools.sat.python import cp_model
-from .ab import ULTIMO_PASSO
+from .ab import ultimo_passo
 from .rilassamento_conflitti import modello as costruisci_proiezione
 
 # Nessun gruppo allentabile, nessun vincolo nutrizionale e nessuna
@@ -54,14 +54,15 @@ def certifica(d,seme,step,deadline,nucleo_richiesto=None):
    selected={v.scelta.index for v in d.voci if ps.value(idx[v.scelta.index])};status=conferma(active,selected)
   checks.append({'tolto':group,'status':cp_model.CpSolver().status_name(status)if status is not None else'UNKNOWN','metodo':'testimone_confermato_modello_integrale'})
   if status not in(cp_model.FEASIBLE,cp_model.OPTIMAL):return None
- return {'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':core,'passo':0,'controprove':checks,'metodo':'nucleo_discreto_invariante','persistente_fino_al_passo':ULTIMO_PASSO,'spiegazione':spiegazione(core,d.profilo)}
+ return {'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':core,'passo':0,'controprove':checks,'metodo':'nucleo_discreto_invariante','persistente_fino_al_passo':ultimo_passo(d.profilo),'spiegazione':spiegazione(core,d.profilo)}
 
 def spiegazione(core,p):
  labels={'solo_italia':'Servono piatti italiani o generici neutri ammessi in Italia.','avanzi_giorni_senza_cucina':'Nei giorni senza cucina servono piatti pronti oppure avanzi preparati nei due giorni precedenti.','ripetizioni':'Le portate principali nuove non possono essere ripetute oltre il limite approvato;gli avanzi richiedono una preparazione precedente.','varieta_giornaliera':'Lo stesso piatto non può occupare due pasti dello stesso giorno.','tempo':'Ogni pasto deve rispettare il tempo disponibile della persona.','attrezzi':'Ogni piatto deve richiedere soltanto attrezzi posseduti.','voto_salute':'Ogni piatto deve avere voto salute almeno6.','piatti_occasionali':'I piatti occasionali restano fuori dalla rotazione.','tecnica_feriali':'Nei feriali sono ammesse tecniche semplici.','trasportabili':'I pranzi fuori devono essere trasportabili.','carni_trasformate':'Le carni trasformate restano entro il limite settimanale.'}
  return [labels[g]for g in core]or['Il catalogo non contiene le portate necessarie per comporre i pasti.']
 
 def verifica_persistente(cat,p,seme,target,prove,crea_modello,contesto,component_ids):
- if len(prove)!=ULTIMO_PASSO+1 or any(pr.get('passo')!=i or pr.get('metodo')!='nucleo_discreto_invariante'or pr.get('persistente_fino_al_passo')!=ULTIMO_PASSO for i,pr in enumerate(prove)):return None
+ ultimo=ultimo_passo(p)
+ if len(prove)!=ultimo+1 or any(pr.get('passo')!=i or pr.get('metodo')!='nucleo_discreto_invariante'or pr.get('persistente_fino_al_passo')!=ultimo for i,pr in enumerate(prove)):return None
  core=set(prove[0].get('nucleo',[]))
  if not core<=INVARIANTI or any(set(pr.get('nucleo',[]))!=core for pr in prove):return {'ok':False,'motivo':'Nucleo persistente non valido'}
  # Ricostruzione indipendente:la struttura del passo0 e questi gruppi sono

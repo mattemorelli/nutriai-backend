@@ -48,3 +48,29 @@ def test_firma_resiste_al_passaggio_JSON_che_converte_100_float_in_100_intero():
     other['giorni'][0]['pasti'][0]['piatti'][0]['ingredienti'][0]['grammi']=100.0
     assert firma(p)==firma(other)
     assert Sessione(w,s,p).sostituisci(other,{'giorno':1,'pasto':'pranzo','posizione':0})['esito']=='casella_bloccata'
+
+
+def test_sessione_remota_riusa_il_processo_e_ferma_una_richiesta_bloccata():
+    import subprocess
+    import sys
+    import time
+    from quadrio_gen import sessioni_remote
+
+    codice = """
+import json,sys,time
+for raw in sys.stdin:
+    dati=json.loads(raw)
+    if dati.get('blocca'):
+        time.sleep(5)
+    print(json.dumps({'esito':'alternative','proposte':[{'sessione_sostituzioni':'figlio'}]}),flush=True)
+"""
+    proc=subprocess.Popen([sys.executable,'-B','-c',codice],text=True,
+                          stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    sessioni_remote.registra(proc,'radice')
+    try:
+        assert sessioni_remote.esegui('radice',{},time.monotonic()+1)['esito']=='alternative'
+        start=time.monotonic()
+        assert sessioni_remote.esegui('figlio',{'blocca':True},start+.20) is None
+        assert time.monotonic()-start<.75 and proc.poll() is not None
+    finally:
+        sessioni_remote._chiudi_sessioni()

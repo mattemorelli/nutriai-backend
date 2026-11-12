@@ -114,6 +114,12 @@ def registra(w,solver,plan):
 
 def esegui_richiesta(request):
     start=time.monotonic();token=request.get('sessione_sostituzioni')
+    if isinstance(token,str) and token not in _SESSIONI:
+        from .sessioni_remote import esegui as esegui_remota
+        risposta=esegui_remota(token,request,start+1.96)
+        if risposta is not None:
+            risposta['tempo_ms']=(time.monotonic()-start)*1000
+            return risposta
     if not isinstance(token,str)or token not in _SESSIONI:
         return {'esito':'sessione_scaduta','proposte':[],'completo':False,'tempo_ms':(time.monotonic()-start)*1000,
                 'messaggio':'Prepara nuovamente questo piano prima di chiedere le alternative.'}
