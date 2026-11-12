@@ -48,3 +48,18 @@ test('A-B: dieta e allergia restano assolute anche se il piano promette preferen
  const profile={...p,dieta:'vegano',vincoli:[{tipo:'allergia',severita:'preferibile',categoria:'glutine'}]};
  const r=await valuta(g.piano,profile,foto);assert(r.violazioni.some(v=>v.criterio==='scelte_utente'));
 });
+
+
+test('A-B: D richiede dichiarazione e fabbisogno da 3300 kcal',()=>{
+ const piano={esito:'piano',gradino:{id:'AB_7'},concessioni:[{regola:'amido_unico',frase:'Pane con la pasta.'}]};
+ assert.equal(provaRisolutore(piano,{...p,kcal:3299},foto).ok,false);
+ assert.equal(provaRisolutore(piano,{...p,kcal:3300},foto).ok,true);
+ assert.equal(provaRisolutore({...piano,concessioni:[]},{...p,kcal:3300},foto).ok,false);
+ assert.equal(provaRisolutore({...piano,gradino:{id:'AB_6'}},{...p,kcal:3300},foto).ok,false);
+});
+test('A-B: il giudice registra una violazione oltre 60000 ms',async()=>{
+ const piano={versione_formato:1,esito:'impossibile',concessioni:[],stato_ricerca:'ricerca_inconclusa',
+  ricerca_esaurita:false,motivo:{minimo_dimostrato:false},tempo_ms:60000};
+ assert.equal((await valuta(piano,p,foto)).violazioni.length,0);
+ assert.equal((await valuta({...piano,tempo_ms:60001},p,foto)).violazioni[0].criterio,'tempo');
+});
