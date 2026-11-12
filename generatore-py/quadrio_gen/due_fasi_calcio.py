@@ -1,4 +1,4 @@
-"""Ricerca A-B in due fasi a partire da un solo modello settimanale."""
+"""Ricerca A-B in due fasi, con concessioni progressive entro il budget."""
 
 import copy
 from fractions import Fraction
@@ -13,6 +13,7 @@ _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
 from . import ab, servizio_ab
 from .catalogo import Catalogo, carica
+from .energia_disponibile import serve_terzo_spuntino
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
 
@@ -21,7 +22,9 @@ TOT_S = 20.0
 FASE1_S = (4.0, 1.5)
 FASE2_S = 5.0
 MINIMO_TENTATIVO_S = 4.0
-MINIMO_FASE2_S = 1.0
+MINIMO_FASE2_S = 1.8
+RISERVA_FASE2_A_S = 2.3
+SCALA = ((0, 8.5), (2, 14.0), (ab.ULTIMO_PASSO, 19.5))
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
 
@@ -60,7 +63,7 @@ def _prepara_hint_integrale(w, hint, scadenza):
     if not hint or w.vincolo_ar_calcio is None:
         return hint
     calcio = w.m.proto.constraints[w.vincolo_ar_calcio].linear
-    if all(i in hint for i in calcio.vars):
+    if len(hint) == len(w.m.proto.variables) and all(i in hint for i in calcio.vars):
         quantita = sum(hint[i] * c for i, c in zip(calcio.vars, calcio.coeffs))
         if quantita >= calcio.domain[0]:
             return hint
@@ -94,48 +97,98 @@ def _rispetta_ar_calcio(out, cat, profilo):
     return calcio >= len(out['giorni']) * ab.target_micro(profilo)[CALCIO]
 
 
+def _variabili_menu(w):
+    for v in w.voci:
+        yield v.scelta
+        yield v.fattore
+        yield from v.oli.values()
+
+
+def _hint_per_gradino(w, hint):
+    return {var.index: hint[var.name] for var in _variabili_menu(w) if var.name in hint}
+
+
 def _genera_due_fasi(request, cat0, t0, deadline):
     seme = request['seme']
-    fine_ricerca = deadline - RISERVA_USCITA_S
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     tentativi = []
     tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0, 'per_tentativo': []}
-    with ab.contesto(profilo, 0, componenti):
-        costruzione = time.monotonic()
-        w = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, 0)
-        tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
+    hint_precedente = {}
+    spuntino_iniziale = False
+    w = None
 
-        while deadline - (fase1 := time.monotonic()) >= MINIMO_TENTATIVO_S:
-            k = len(tentativi)
-            seme_solver = _deriva_seme(seme, k)
-            durata_fase1 = FASE1_S[k % len(FASE1_S)]
-            limite1 = min(fase1 + durata_fase1, fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
-            hint = _fase1(w, seme_solver, limite1)
+    def costruisci(step, concesse):
+        inizio = time.monotonic()
+        modello = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, step, concesse=concesse)
+        tempi['costruzione_ms'] += (time.monotonic() - inizio) * 1000
+        return modello
 
-            fase2 = time.monotonic()
-            limite2 = min(fase2 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
-            hint = _prepara_hint_integrale(w, hint, limite2)
-            out = servizio_ab.esegui_modello(
-                request, w, t0, limite2, [], seme_solver=seme_solver, hint_integrale=hint,
-            )
-            esito = out.get('stato_ricerca', out['esito']) if out is not None else 'INFEASIBLE'
-            if esito == 'piano' and not _rispetta_ar_calcio(out, cat, profilo):
-                esito = 'AR_calcio'
-            fine = time.monotonic()
-            durata1 = (fase2 - fase1) * 1000
-            durata2 = (fine - fase2) * 1000
-            tempi['fase1_ms'] += durata1
-            tempi['fase2_ms'] += durata2
-            tempi['per_tentativo'].append({'fase1_ms': durata1, 'fase2_ms': durata2})
-            tentativi.append((seme_solver, esito, round(fine - fase1, 2)))
-            if esito == 'piano' and fine < deadline:
-                break
-        else:
-            out = _inconcluso(request, t0, 'Due fasi: nessun tentativo concluso nel budget totale.')
+    for step, termine in SCALA:
+        limite_gradino = min(t0 + termine, deadline - RISERVA_USCITA_S)
+        if time.monotonic() >= limite_gradino:
+            continue
+        concesse = ab.concessioni_attive(profilo, step, spuntino_iniziale=spuntino_iniziale)
+        with ab.contesto(profilo, step, componenti, concesse=concesse):
+            if step == 2 and w is not None:
+                w.passa_a_calorie_e_varieta(step, concesse)
+            else:
+                w = costruisci(step, concesse)
+            if step == 0 and ab.puo_aggiungere_spuntino(profilo):
+                spuntino_iniziale = serve_terzo_spuntino(w)
+        if step == 0 and spuntino_iniziale:
+            concesse = ab.concessioni_attive(profilo, step, spuntino_iniziale=True)
+            with ab.contesto(profilo, step, componenti, concesse=concesse):
+                w = costruisci(step, concesse)
 
+        with ab.contesto(profilo, step, componenti, concesse=concesse):
+            hint_trasferito = _hint_per_gradino(w, hint_precedente)
+            primo = True
+            while limite_gradino - (inizio1 := time.monotonic()) >= (0.8 if primo else MINIMO_TENTATIVO_S):
+                k = len(tentativi)
+                seme_solver = _deriva_seme(seme, k)
+                hint = hint_trasferito if primo and step == ab.ULTIMO_PASSO else {}
+                if not hint:
+                    durata1 = FASE1_S[(0 if primo else k) % len(FASE1_S)]
+                    riserva = RISERVA_FASE2_A_S if step == 0 else MINIMO_FASE2_S
+                    limite1 = min(inizio1 + durata1, limite_gradino - riserva) - RISERVA_FASE_S
+                    if limite1 > inizio1:
+                        hint = _fase1(w, seme_solver, limite1)
+                    if primo and not hint:
+                        hint = hint_trasferito
+                if hint:
+                    hint_precedente = {var.name: hint[var.index] for var in _variabili_menu(w) if var.index in hint}
+
+                inizio2 = time.monotonic()
+                limite2 = min(inizio2 + FASE2_S, limite_gradino) - RISERVA_FASE_S
+                hint = _prepara_hint_integrale(w, hint, limite2)
+                out = servizio_ab.esegui_modello(
+                    request, w, t0, limite2, [], seme_solver=seme_solver, hint_integrale=hint,
+                )
+                esito = out.get('stato_ricerca', out['esito']) if out is not None else 'INFEASIBLE'
+                if esito == 'piano' and not _rispetta_ar_calcio(out, cat, profilo):
+                    esito = 'AR_calcio'
+                fine = time.monotonic()
+                durata1 = (inizio2 - inizio1) * 1000
+                durata2 = (fine - inizio2) * 1000
+                tempi['fase1_ms'] += durata1
+                tempi['fase2_ms'] += durata2
+                tempi['per_tentativo'].append({'passo': step, 'fase1_ms': durata1, 'fase2_ms': durata2})
+                tentativi.append((seme_solver, esito, round(fine - inizio1, 2)))
+                if esito == 'piano' and fine <= min(t0 + SCALA[-1][1], deadline):
+                    return _diagnostica(out, t0, tentativi, tempi, spuntino_iniziale)
+                primo = False
+                if esito == 'INFEASIBLE':
+                    break
+
+    out = _inconcluso(request, t0, 'Due fasi: nessun piano trovato entro il budget.')
+    return _diagnostica(out, t0, tentativi, tempi, spuntino_iniziale)
+
+
+def _diagnostica(out, t0, tentativi, tempi, spuntino_iniziale):
     out['tempo_ms'] = (time.monotonic() - t0) * 1000
     out['diagnostica']['due_fasi_tentativi'] = tentativi
     out['diagnostica']['due_fasi_tempi'] = tempi
+    out['diagnostica']['spuntino_iniziale'] = spuntino_iniziale
     return out
 
 

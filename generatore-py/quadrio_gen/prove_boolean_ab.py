@@ -1,14 +1,15 @@
 """Nuclei puramente discreti: proiezione necessaria e testimoni nel modello completo.
 
-Il percorso persistente è limitato a regole che non cambiano nei sette
-allentamenti. Non usa una soluzione della proiezione come piano o testimone:
+Il percorso persistente è limitato a regole che non cambiano nelle
+concessioni. Non usa una soluzione della proiezione come piano o testimone:
 le sue selezioni vengono fissate e confermate dal CP-SAT integrale.
 """
 import time
 from ortools.sat.python import cp_model
+from .ab import ULTIMO_PASSO
 from .rilassamento_conflitti import modello as costruisci_proiezione
 
-# Nessuno dei sette gruppi allentabili, nessun vincolo nutrizionale e nessuna
+# Nessun gruppo allentabile, nessun vincolo nutrizionale e nessuna
 # richiesta sul numero di spuntini. Le eventuali nuove caselle di spuntino
 # sono facoltative: metterle a zero conserva tutte queste regole.
 INVARIANTI=frozenset(['solo_italia','avanzi_giorni_senza_cucina','ripetizioni','varieta_giornaliera','attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','tempo','trasportabili','carni_trasformate'])
@@ -53,23 +54,23 @@ def certifica(d,seme,step,deadline,nucleo_richiesto=None):
    selected={v.scelta.index for v in d.voci if ps.value(idx[v.scelta.index])};status=conferma(active,selected)
   checks.append({'tolto':group,'status':cp_model.CpSolver().status_name(status)if status is not None else'UNKNOWN','metodo':'testimone_confermato_modello_integrale'})
   if status not in(cp_model.FEASIBLE,cp_model.OPTIMAL):return None
- return {'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':core,'passo':0,'controprove':checks,'metodo':'nucleo_discreto_invariante','persistente_fino_al_passo':7,'spiegazione':spiegazione(core,d.profilo)}
+ return {'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':core,'passo':0,'controprove':checks,'metodo':'nucleo_discreto_invariante','persistente_fino_al_passo':ULTIMO_PASSO,'spiegazione':spiegazione(core,d.profilo)}
 
 def spiegazione(core,p):
  labels={'solo_italia':'Servono piatti italiani o generici neutri ammessi in Italia.','avanzi_giorni_senza_cucina':'Nei giorni senza cucina servono piatti pronti oppure avanzi preparati nei due giorni precedenti.','ripetizioni':'Le portate principali nuove non possono essere ripetute oltre il limite approvato;gli avanzi richiedono una preparazione precedente.','varieta_giornaliera':'Lo stesso piatto non può occupare due pasti dello stesso giorno.','tempo':'Ogni pasto deve rispettare il tempo disponibile della persona.','attrezzi':'Ogni piatto deve richiedere soltanto attrezzi posseduti.','voto_salute':'Ogni piatto deve avere voto salute almeno6.','piatti_occasionali':'I piatti occasionali restano fuori dalla rotazione.','tecnica_feriali':'Nei feriali sono ammesse tecniche semplici.','trasportabili':'I pranzi fuori devono essere trasportabili.','carni_trasformate':'Le carni trasformate restano entro il limite settimanale.'}
  return [labels[g]for g in core]or['Il catalogo non contiene le portate necessarie per comporre i pasti.']
 
 def verifica_persistente(cat,p,seme,target,prove,crea_modello,contesto,component_ids):
- if len(prove)!=8 or any(pr.get('passo')!=i or pr.get('metodo')!='nucleo_discreto_invariante'or pr.get('persistente_fino_al_passo')!=7 for i,pr in enumerate(prove)):return None
+ if len(prove)!=ULTIMO_PASSO+1 or any(pr.get('passo')!=i or pr.get('metodo')!='nucleo_discreto_invariante'or pr.get('persistente_fino_al_passo')!=ULTIMO_PASSO for i,pr in enumerate(prove)):return None
  core=set(prove[0].get('nucleo',[]))
  if not core<=INVARIANTI or any(set(pr.get('nucleo',[]))!=core for pr in prove):return {'ok':False,'motivo':'Nucleo persistente non valido'}
  # Ricostruzione indipendente:la struttura del passo0 e questi gruppi sono
- # invarianti. I sette allentamenti riguardano solo gruppi esterni al nucleo;
+ # invarianti. Le concessioni riguardano solo gruppi esterni al nucleo;
  # una casella aggiunta di spuntino può sempre restare vuota.
  with contesto(p,0,component_ids):
   w=crea_modello(cat,p,seme,target,True,0);proof=certifica(w,seme,0,time.monotonic()+45,nucleo_richiesto=sorted(core))
  if proof is None or set(proof['nucleo'])!=core:return {'ok':False,'motivo':'Nucleo discreto o testimoni non riconfermati'}
- return {'ok':True,'prove_ricontrollate':8,'metodo':'proiezione_necessaria_e_testimoni_integrali','invarianza':'nessun gruppo allentato appartiene al nucleo'}
+ return {'ok':True,'prove_ricontrollate':len(prove),'metodo':'proiezione_necessaria_e_testimoni_integrali','invarianza':'nessun gruppo allentato appartiene al nucleo'}
 
 def bozza(d,active):
  """Selezioni euristiche per la sola controprova;il modello integrale decide SAT."""

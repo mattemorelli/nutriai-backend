@@ -4,12 +4,12 @@ from collections import Counter,defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
-from .ab import ModelloAB,RELAX,contesto,metadati_nutrizionali,minimo,prepara_catalogo,verifica_profilo
+from .ab import ModelloAB,ULTIMO_PASSO,contesto,dichiarazioni,metadati_nutrizionali,prepara_catalogo,verifica_profilo
 from . import regole as R
 
 def vuoto(request,status,proofs,step,ms,reason):
- proven=status=='INFEASIBLE'and step==7 and len(proofs)==8 and all(pr.get('passo')==i and pr.get('status')=='INFEASIBLE'and pr.get('minimo_dimostrato')for i,pr in enumerate(proofs))
- return {'versione_formato':1,'esito':'impossibile','stato_ricerca':'impossibilita_dimostrata'if proven else'ricerca_inconclusa','ricerca_esaurita':bool(proven),'motivo':{'codice':'vincoli_in_conflitto'if proven else'ricerca_non_conclusa','status':status,'minimo_dimostrato':bool(proven),'gruppi':proofs[-1].get('nucleo',[])if proven else[],'spiegazione':proofs[-1].get('spiegazione',[])if proven else[reason+' Non è una prova di impossibilità.']},'gradino':None,'concessioni':[{'regola':k,'frase':s}for k,s in RELAX[:step]],'tempo_ms':ms,'seme':request['seme'],'protein_g_min':request['protein_g_min'],'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT','prove_allentamenti':proofs},'avvisi':[],'micronutrienti':[]}
+ proven=status=='INFEASIBLE'and step==ULTIMO_PASSO and len(proofs)==ULTIMO_PASSO+1 and all(pr.get('passo')==i and pr.get('status')=='INFEASIBLE'and pr.get('minimo_dimostrato')for i,pr in enumerate(proofs))
+ return {'versione_formato':1,'esito':'impossibile','stato_ricerca':'impossibilita_dimostrata'if proven else'ricerca_inconclusa','ricerca_esaurita':bool(proven),'motivo':{'codice':'vincoli_in_conflitto'if proven else'ricerca_non_conclusa','status':status,'minimo_dimostrato':bool(proven),'gruppi':proofs[-1].get('nucleo',[])if proven else[],'spiegazione':proofs[-1].get('spiegazione',[])if proven else[reason+' Non è una prova di impossibilità.']},'gradino':None,'concessioni':[],'tempo_ms':ms,'seme':request['seme'],'protein_g_min':request['protein_g_min'],'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT','prove_allentamenti':proofs},'avvisi':[],'micronutrienti':[]}
 
 def duplicati_colazioni(w,scelte,*,aggiungi_tagli=True):
  used=defaultdict(list)
@@ -43,23 +43,12 @@ def prepara_richiesta(request,cat):
  return cat,p,component_ids
 
 def esegui(request,cat,inizio=None):
- start=time.monotonic()if inizio is None else inizio;deadline=start+24.5
- cat,p,component_ids=prepara_richiesta(request,cat)
- proofs=[];seed=request['seme'];target=request['protein_g_min']
- scadenza_solve=min(deadline-2,start+19.75)
- for step in range(8):
-  if time.monotonic()>=deadline:return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Tempo di ricerca esaurito.')
-  with contesto(p,step,component_ids):
-   w=ModelloAB(cat,p,seed,target,False,step)
-   out=esegui_modello(request,w,start,scadenza_solve,proofs)
-   if out is not None:return out
-   proof=minimo(cat,p,seed,target,step,deadline);proofs.append(proof)
-   if proof['status']!='INFEASIBLE'or not proof['minimo_dimostrato']:return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'L’impossibilità non ha un nucleo minimo dimostrato entro il budget.')
-   if step==0 and proof.get('persistente_fino_al_passo')==7:
-    proofs=[{**proof,'passo':i}for i in range(8)]
-    return vuoto(request,'INFEASIBLE',proofs,7,(time.monotonic()-start)*1000,'')
-   if step==7:return vuoto(request,'INFEASIBLE',proofs,step,(time.monotonic()-start)*1000,'')
- raise AssertionError('Percorso non raggiungibile')
+ from .due_fasi_calcio import TOT_S, _genera_due_fasi, genera_due_fasi
+ start=time.monotonic() if inizio is None else inizio
+ if request.get('prepara_sostituzioni') is True:
+  # La sessione di sostituzione deve appartenere al processo JSONL chiamante.
+  return _genera_due_fasi(request,cat,start,start+TOT_S)
+ return genera_due_fasi(request,cat,inizio=start)
 
 def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integrale=None):
  """Risolve e formatta un gradino nel suo contesto A-B. None indica INFEASIBLE."""
@@ -86,7 +75,7 @@ def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integ
   out['diagnostica']['blocchi']=[{'giorno':r['giorno'],'pasto':r['pasto'],'posizione':r['posizione'],'dish_id':r['piatto']['dish_id']}for r in w.blocchi_applicati]
   from .storico_ab import riepilogo as riepilogo_storico
   out['diagnostica']['storico_esiti']=riepilogo_storico(out,w.storico_pesi);out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
-  out['concessioni']=[{'regola':k,'frase':s}for k,s in RELAX[:step]];out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
+  out['concessioni']=dichiarazioni(w.concesse);out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
   if request.get('riuso_ingredienti',False):
    from .riuso_ab import ottimizza as riuso_ingredienti
    out,solver=riuso_ingredienti(w,solver,out,scadenza)

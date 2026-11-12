@@ -17,9 +17,21 @@ test('A-B: confini età,sesso,dieta per AR indipendenti dai dati del piano',()=>
  assert.equal(soglieMicro({sesso:'F',eta:49,dieta:'onnivoro'}).iron_mg_100g,7);assert.equal(soglieMicro({sesso:'F',eta:50,dieta:'onnivoro'}).iron_mg_100g,6);
  assert.equal(soglieMicro({sesso:'M',eta:30,dieta:'vegano'}).zinc_mg_100g,11);assert.equal(soglieMicro({sesso:'F',eta:30,dieta:'vegetariano'}).zinc_mg_100g,8.9);
 });
-test('A-B: il banco rigetta concessioni e impossibilità autoattribuite',()=>{
- assert.equal(provaRisolutore({esito:'piano',concessioni:[{regola:'calorie_media',frase:'Concessione'}]},p,foto).ok,false);
+test('A-B: le concessioni ammesse sono dichiarate per nome senza prove',()=>{
+ const piano=(...regole)=>({esito:'piano',concessioni:regole.map(regola=>({regola,frase:'Concessione'}))});
+ assert.equal(provaRisolutore(piano('calorie_media'),p,foto).ok,true);
+ assert.equal(provaRisolutore(piano('olio_minimo','modelli'),p,foto).ok,true);
+ assert.equal(provaRisolutore(piano('amido_unico'),p,foto).ok,false);
+ assert.equal(provaRisolutore(piano('sale'),p,foto).ok,false);
+ assert.equal(provaRisolutore(piano('modelli','modelli'),p,foto).ok,false);
+ assert.equal(provaRisolutore(piano('spuntini'),{...p,kcal:3199},foto).ok,false);
+ assert.equal(provaRisolutore(piano('spuntini'),{...p,kcal:3200},foto).ok,true);
  assert.equal(provaRisolutore({esito:'impossibile',concessioni:[],ricerca_esaurita:true,motivo:{minimo_dimostrato:true}},p,foto).ok,false);
+});
+test('A-B: una ricerca inconclusa fallisce senza violazioni di un piano',async()=>{
+ const r=await valuta({versione_formato:1,esito:'impossibile',tempo_ms:19500,concessioni:[],
+  stato_ricerca:'ricerca_inconclusa',ricerca_esaurita:false,motivo:{minimo_dimostrato:false}},p,foto);
+ assert.equal(r.esito,'FALLISCE');assert.deepEqual(r.violazioni,[]);
 });
 test('A-B: nessun attrezzo opzionale non equivale ad avere forno e frullatore',()=>{assert.deepEqual([...attrezziUtente({attrezzi:['piano cottura']})],[]);assert.deepEqual([...attrezziUtente({attrezzi:['piano cottura','microonde']})],['microonde']);});
 test('A-B: l’archivio si rivaluta senza rigenerarlo e segnala nuovi controlli',async()=>{const r=await valuta(g.piano,p,foto);assert.equal(r.esito,'FALLISCE');assert(r.violazioni.some(v=>v.criterio==='trasparenza_nutrizionale'));assert(r.registrati.micronutrienti.length===8);});

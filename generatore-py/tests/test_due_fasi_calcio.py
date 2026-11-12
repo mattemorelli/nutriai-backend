@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 import time
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
@@ -118,29 +119,39 @@ def test_stesso_seme_stesso_piano_in_due_processi(id_profilo, target, request):
     assert piano_senza_tempi(primo) == piano_senza_tempi(secondo)
 
 
-def test_ripartenza_riusa_modello_e_calcola_un_nuovo_hint(monkeypatch, richiesta, catalogo):
+def test_ripartenza_e_scala_senza_prove(monkeypatch, richiesta, catalogo):
     modelli = []
+    gradini = []
     fase1 = []
     fase2 = []
     istante = 100.0
 
-    def costruisci(*args):
+    def passa(w, step, concesse):
+        w.step = step
+        w.concesse = concesse
+        gradini.append((step, concesse))
+
+    def costruisci(cat, p, seme, target, diagnostica, step, *, concesse):
         nonlocal istante
-        w = object()
+        w = SimpleNamespace(step=step, concesse=concesse, voci=[])
+        w.passa_a_calorie_e_varieta = lambda step, concesse: passa(w, step, concesse)
         modelli.append(w)
-        istante += 3
+        gradini.append((step, concesse))
+        istante += 1
         return w
 
     def rilassa(w, seme, scadenza):
         nonlocal istante
-        fase1.append((w, seme, istante, scadenza))
-        istante += 2
+        fase1.append((w, seme, scadenza - istante))
+        istante += min(.5, scadenza - istante)
         return {0: seme}
 
     def risolvi(request, w, inizio, scadenza, prove, *, seme_solver, hint_integrale):
         nonlocal istante
-        fase2.append((w, seme_solver, istante, scadenza, hint_integrale))
-        istante += 2
+        assert prove == []
+        assert hint_integrale == {0: seme_solver} or hint_integrale == {}
+        fase2.append((w.step, seme_solver, scadenza))
+        istante += min(2, scadenza - istante)
         return {'esito': 'impossibile', 'stato_ricerca': 'ricerca_inconclusa'}
 
     monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
@@ -151,19 +162,66 @@ def test_ripartenza_riusa_modello_e_calcola_un_nuovo_hint(monkeypatch, richiesta
 
     out = due_fasi_calcio._genera_due_fasi(richiesta, catalogo, t0=100, deadline=120)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
-    assert len(modelli) == 1
-    semi = [101, 1810080012, 1810120515, 1810161018]
-    assert [s for _, s, _, _ in fase1] == semi
-    assert [s for _, s, _, _, _ in fase2] == semi
-    for w, seme, inizio, scadenza, hint in fase2:
-        assert w is modelli[0] and hint == {0: seme}
-        assert 0 < scadenza - inizio <= 5 and scadenza < 120
-    for k, (w, _, inizio, scadenza) in enumerate(fase1):
-        cap = 4 if k % 2 == 0 else 1.5
-        assert w is modelli[0] and 0 < scadenza - inizio <= cap
-        assert 120 - inizio >= 4
-    assert [scadenza - inizio for _, _, inizio, scadenza in fase1[:3]] == pytest.approx([3.85, 1.35, 3.85])
-    assert 120 - istante < 4
+    assert len(modelli) == 2
+    assert gradini == [
+        (0, set()), (2, {'calorie_media', 'varieta_settimanale'}),
+        (ab.ULTIMO_PASSO, set(ab.RELAX) - {'spuntini'}),
+    ]
+    assert fase1[0][0] is fase1[1][0] is modelli[0]
+    assert [s for _, s, _ in fase2] == [due_fasi_calcio._deriva_seme(101, k) for k in range(len(fase2))]
+    assert fase1[0][2] == pytest.approx(3.85)
+    assert fase1[1][2] == pytest.approx(1.35)
+    for step, _, scadenza in fase2:
+        assert scadenza <= 100 + dict(due_fasi_calcio.SCALA)[step]
+    assert istante <= 119.5
+
+
+def test_gradino_b_equivale_a_ricostruire_il_modello(catalogo):
+    richiesta = richiesta_profilo('P34', 90)
+    cat, p, componenti = servizio_ab.prepara_richiesta(richiesta, catalogo)
+    with ab.contesto(p, 0, componenti):
+        w = ab.ModelloAB(cat, p, 101, 90)
+    with ab.contesto(p, 2, componenti):
+        w.passa_a_calorie_e_varieta(2, ab.concessioni_attive(p, 2))
+        ricostruito = ab.ModelloAB(cat, p, 101, 90, step=2)
+
+    assert w.m.validate() == ''
+    assert len(w.m.proto.variables) == len(ricostruito.m.proto.variables)
+    assert all(str(a) == str(b) for a, b in zip(w.m.proto.variables, ricostruito.m.proto.variables))
+
+    def vincoli_attivi(modello):
+        return Counter(str(c) for c in modello.m.proto.constraints if not (c.has_bool_and() and not c.bool_and.literals))
+
+    assert vincoli_attivi(w) == vincoli_attivi(ricostruito)
+
+
+def test_terzo_spuntino_anticipato_da_un_limite_energetico(monkeypatch, richiesta, catalogo):
+    richiesta = {**richiesta, 'kcal': 3200}
+    costruiti = []
+
+    def costruisci(cat, p, seme, target, diagnostica, step, *, concesse):
+        w = SimpleNamespace(step=step, concesse=concesse, voci=[])
+        costruiti.append(w)
+        return w
+
+    def serve(w):
+        assert w.concesse == set()
+        return True
+
+    def risolvi(request, w, inizio, scadenza, prove, **kwargs):
+        assert w.concesse == {'spuntini'}
+        return {'esito': 'piano', 'diagnostica': {}}
+
+    monkeypatch.setattr(ab, 'ModelloAB', costruisci)
+    monkeypatch.setattr(due_fasi_calcio, 'serve_terzo_spuntino', serve)
+    monkeypatch.setattr(due_fasi_calcio, '_fase1', lambda *args: {})
+    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
+    monkeypatch.setattr(due_fasi_calcio, '_rispetta_ar_calcio', lambda *args: True)
+    monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
+    inizio = time.monotonic()
+    out = due_fasi_calcio._genera_due_fasi(richiesta, catalogo, inizio, inizio + 20)
+    assert out['diagnostica']['spuntino_iniziale'] is True
+    assert [(w.step, w.concesse) for w in costruiti] == [(0, set()), (0, {'spuntini'})]
 
 
 def test_generazione_bloccata_termina_entro_20_secondi_e_mezzo(monkeypatch, tmp_path):

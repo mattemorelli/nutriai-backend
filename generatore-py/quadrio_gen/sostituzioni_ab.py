@@ -6,7 +6,7 @@ import time
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
 from . import regole as R
-from .ab import contesto,metadati_nutrizionali
+from .ab import RELAX,concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali
 from .formato import piano as formato
 from .servizio_ab import duplicati_colazioni
 from .blocchi_ab import riordina,verifica_piano
@@ -55,7 +55,7 @@ class Sessione:
             m.add(target[0].scelta==0)
             if not breakfast:m.add(sum(v.scelta for v in pool)==1)
         suggestions=[];statuses=[];component_ids=['componente:'+fid for fid,f in w.catalogo.foods.items()if f.get('componente_colazione')]
-        with contesto(w.profilo,w.step,component_ids):
+        with contesto(w.profilo,w.step,component_ids,concesse=w.concesse):
             while len(suggestions)<3 and deadline-time.monotonic()>.16:
                 solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=w.seme%2147483648
                 solver.parameters.max_time_in_seconds=max(.01,(deadline-time.monotonic()-.12)/(3-len(suggestions)));solver.parameters.repair_hint=False
@@ -144,8 +144,13 @@ def prepara_da_piano(request):
     p['inizio_settimana']=base['inizio_settimana']
     cat=prepara_catalogo(carica(request['fotografia'],request['fotografia_sha256']))
     ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
-    with contesto(p,0,ids):
-        w=ModelloAB(cat,p,seed,request['protein_g_min'],False,0)
+    dichiarate=base.get('concessioni',[])
+    concesse=frozenset(c['regola'] for c in dichiarate)
+    if len(concesse)!=len(dichiarate) or not concesse<=concessioni_attive(p,len(RELAX)):
+        raise ValueError('Concessioni del piano non ammesse per il profilo')
+    step=max((i for i,k in enumerate(RELAX,1) if k in concesse and k!='spuntini'),default=0)
+    with contesto(p,step,ids,concesse=concesse):
+        w=ModelloAB(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse)
         view=copy.copy(w);view.m=w.m.clone();view.m.clear_hints();view.m.clear_objective()
         full=[{'giorno':d['giorno'],'pasti':d['pasti']}for d in base['giorni']]
         view.profilo={**p,'bloccati':full};applica_blocchi(view)
@@ -162,7 +167,7 @@ def prepara_da_piano(request):
             return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Le ripetizioni della colazione non rispettano la regola originale.'}
         out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal']);out=metadati_nutrizionali(out,cat,p)
         out=riordina(out,view.blocchi_applicati);verifica_piano(out,full)
-        out['concessioni']=[];out['gradino']={'id':'AB_0','soglia_salute':6};out['diagnostica']['prove_allentamenti']=[]
+        out['concessioni']=dichiarazioni(concesse);out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=[]
         out['diagnostica']['preparato_da_piano']=True;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
         out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
         out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti

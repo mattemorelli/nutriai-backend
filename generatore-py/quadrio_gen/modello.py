@@ -239,10 +239,16 @@ class Settimana:
                 dev=m.new_int_var(0,ceil(self.kcal*S),f'dev{g}');m.add_abs_equality(dev,kcal-round(self.kcal*S))
                 self.objective.append((1/S)*dev)
         k=lin(wk['kcal']);sat=lin(wk['saturi_g'])
-        self.regola("calorie",k>=ceil((self.kcal*(1-R.TOLLERANZA_MEDIA)+R.MARGINE_KCAL)*R.GIORNI*S))
-        self.regola("calorie",k<=floor((self.kcal*(1+R.TOLLERANZA_MEDIA)-R.MARGINE_KCAL)*R.GIORNI*S))
+        self.calorie_media(k)
         self.regola("sale",lin(wk['sale_g'])<=floor((R.SALE_MEDIA-R.MARGINE_G)*R.GIORNI*S))
         self.regola("saturi",sat*9*R.SATURI_MEDIA.denominator<=k*R.SATURI_MEDIA.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*R.GIORNI*R.SATURI_MEDIA.denominator))
+
+    def calorie_media(self,k):
+        S=R.SCALA_NUTRIENTI
+        return (
+            self.regola("calorie",k>=ceil((self.kcal*(1-R.TOLLERANZA_MEDIA)+R.MARGINE_KCAL)*R.GIORNI*S)),
+            self.regola("calorie",k<=floor((self.kcal*(1+R.TOLLERANZA_MEDIA)-R.MARGINE_KCAL)*R.GIORNI*S)),
+        )
 
     def vincoli_blocco3(self):
         from .vincoli_settimana import aggiungi

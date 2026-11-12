@@ -78,7 +78,7 @@ def ottimizza(w,original,base,deadline,budget=2.5):
         return out,solver
     if deadline-time.monotonic()<.4:return finish(base,original,'NON_TENTATO_TEMPO')
     component_ids=['componente:'+fid for fid,f in w.catalogo.foods.items()if f.get('componente_colazione')]
-    with contesto(w.profilo,w.step,component_ids):
+    with contesto(w.profilo,w.step,component_ids,concesse=w.concesse):
         m=w.m.clone();m.clear_hints();m.clear_objective();used=defaultdict(list);masses=defaultdict(list);recipes=defaultdict(list)
         for v in w.voci:
             d=v.ricetta.riga;main=v.pasto in('pranzo','cena')

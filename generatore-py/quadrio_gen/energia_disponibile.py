@@ -79,3 +79,62 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
     regola(['calorie'],sum(ee)>=ceil((w.kcal*(1-R.TOLLERANZA_MEDIA)+R.MARGINE_KCAL)*R.GIORNI*1000))
     regola(['calorie'],sum(ee)<=ceil((w.kcal*(1+R.TOLLERANZA_MEDIA)-R.MARGINE_KCAL)*R.GIORNI*1000)+R.GIORNI)
     return ee
+
+
+def limite_due_spuntini(w):
+    """Limiti superiori per giorno e settimana, nella scala del modello A-B."""
+    base_giorno = {g: 0 for g in range(1, R.GIORNI + 1)}
+    extra_completo = []
+    coeff_olio = 0
+    for (g, pasto), voci in w.pasti.items():
+        if pasto == 'spuntino_3':
+            continue
+        massimi = {}
+        for v in voci:
+            ricetta = v.ricetta.riga
+            ruoli = ricetta.get('ruoli_coperti') or ()
+            dominio = v.fattore.proto.domain
+            hi = dominio[len(dominio) - 1]
+            energia = 0
+            for var, coeff in v.nutrienti['kcal']:
+                if var.index == v.fattore.index:
+                    energia += max(0, coeff * hi)
+                else:
+                    coeff_olio = max(coeff_olio, coeff)
+            if pasto in ('pranzo', 'cena'):
+                slot = ricetta['meal_slot']
+                categoria = ('contorno', v.ricetta.gruppo_contorno) if slot == 'contorno' else (
+                    'principale' if 'proteina_principale' in ruoli else 'primo',
+                )
+            else:
+                categoria = tuple(ruoli) if ricetta.get('_ab_componente') else ('ricetta',)
+            massimi[categoria] = max(massimi.get(categoria, 0), energia)
+        if pasto in ('pranzo', 'cena'):
+            # Il contorno di base è ammesso solo nel secondo con contorno.
+            # Il pane è contato anche quando un'altra portata lo escluderebbe.
+            base = massimi.get(('contorno', 'base'), 0)
+            base_giorno[g] += (
+                massimi.get(('principale',), 0) + massimi.get(('contorno', 'verdura'), 0)
+                + massimi.get(('contorno', 'pane'), 0) + base
+            )
+            extra_completo.append((g, max(0, massimi.get(('primo',), 0) - base)))
+        else:
+            composto = sum(v for k, v in massimi.items() if k != ('ricetta',))
+            base_giorno[g] += max(composto, massimi.get(('ricetta',), 0))
+    olio = coeff_olio * R.OLIO_GIORNO * R.SCALA_OLIO
+    extra_giorno = {g: 0 for g in base_giorno}
+    for g, extra in extra_completo:
+        extra_giorno[g] += extra
+    giorni = {g: base + olio + extra_giorno[g] for g, base in base_giorno.items()}
+    settimana = sum(base_giorno.values()) + len(giorni) * olio + sum(
+        sorted((extra for _, extra in extra_completo), reverse=True)[:R.COMPLETI_MAX]
+    )
+    return giorni, settimana
+
+
+def serve_terzo_spuntino(w):
+    giorni, settimana = limite_due_spuntini(w)
+    scala = R.SCALA_NUTRIENTI
+    minimo_giorno = w.kcal * (1 - R.TOLLERANZA_GIORNO) * scala
+    minimo_settimana = w.kcal * (1 - R.TOLLERANZA_MEDIA) * R.GIORNI * scala
+    return min(giorni.values()) < minimo_giorno or settimana < minimo_settimana

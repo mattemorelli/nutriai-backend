@@ -1,22 +1,33 @@
 import copy
+import pytest
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
 from quadrio_gen import regole as R
-from quadrio_gen.ab import contesto,target_micro,ModelloAB,prepara_catalogo
+from quadrio_gen.ab import ULTIMO_PASSO,concessioni_attive,contesto,target_micro,ModelloAB,prepara_catalogo
 from quadrio_gen.catalogo import Catalogo
 
 P={'id':'test','peso_kg':70,'altezza_cm':175,'sesso':'M','eta':30,'kcal':2400,'dieta':'onnivoro','vincoli':[],'giorni_cucina':[1,2,3,4,5,6,7],'cena_min':40,'pranzo_fuori':False,'attrezzi':[]}
 
-def test_contesto_allenta_solo_le_sette_scelte_interne_e_ripristina_stato():
+def test_contesto_applica_le_concessioni_e_ripristina_lo_stato():
  old=(R.SALE_GIORNO,R.SATURI_GIORNO,R.PANE_GIORNO,R.SPUNTINI_MAX,R.FOOD_DIETA)
- with contesto(P,7):
+ with contesto(P,ULTIMO_PASSO):
   assert R.SALE_GIORNO==5 and R.SATURI_GIORNO==F(1,10)
-  assert R.TOLLERANZA_GIORNO==F(1,10) and R.AVANZO_GIORNI==2
+  assert R.TOLLERANZA_GIORNO==F(1,10) and R.AVANZO_GIORNI==2 and R.AMIDO_PORTATE_MAX==1
   assert R.SPUNTINI_MAX==2 #2400kcal non autorizza il terzo.
   assert R.VARIETA_SETTIMANALE==3 and R.COMPLETI_MAX==3 and R.OLIO_MINIMO_G==3
   assert R.TOLLERANZA_MEDIA==F(5,100) and R.OLIO_PASTO==15 and R.OLIO_GIORNO==37
  assert (R.SALE_GIORNO,R.SATURI_GIORNO,R.PANE_GIORNO,R.SPUNTINI_MAX,R.FOOD_DIETA)==old
- with contesto({**P,'kcal':2801,'eta':65},3):assert R.SPUNTINI_MAX==3 and R.PROTEINE_KG==F(11,10)
+ with contesto({**P,'eta':65},0):assert R.PROTEINE_KG==F(11,10)
+
+@pytest.mark.parametrize('kcal,scelti,massimo',[(3199,None,2),(3200,None,3),(3200,2,2),(3200,3,3),(5000,0,2)])
+def test_terzo_spuntino_soglia_e_scelta_utente(kcal,scelti,massimo):
+ p={**P,'kcal':kcal,'numero_spuntini':scelti}
+ with contesto(p,ULTIMO_PASSO):
+  assert R.SPUNTINI_MAX==massimo
+ concesse=concessioni_attive(p,0,spuntino_iniziale=True)
+ assert concesse==({'spuntini'} if massimo==3 else set())
+ with contesto(p,0,concesse=concesse):
+  assert R.SPUNTINI_MAX==massimo and R.TOLLERANZA_MEDIA==F(3,100) and R.OLIO_MINIMO_G==5
 
 def test_AR_e_PRI_per_sesso_eta_e_dieta():
  assert target_micro({**P,'sesso':'F','eta':24,'dieta':'vegano'})=={'calcium_mg_100g':860,'iron_mg_100g':7,'zinc_mg_100g':8.9,'folate_ug_dfe_100g':250}
@@ -33,8 +44,8 @@ def piccolo():
 
 def test_voto_salute_assumption_reale_non_filtro_euristico():
  cat=piccolo()
- with contesto(P,7):
-  w=ModelloAB(cat,P,101,80,True,7)
+ with contesto(P,ULTIMO_PASSO):
+  w=ModelloAB(cat,P,101,80,True,ULTIMO_PASSO)
   def solve(active):
    w.m.clear_assumptions();w.m.add_assumptions([v if k in active else v.Not()for k,v in w.assunzioni.items()]);s=cp_model.CpSolver();s.parameters.num_search_workers=1;s.parameters.max_time_in_seconds=3;return s.solve(w.m)
   assert solve({'voto_salute'})==cp_model.INFEASIBLE
@@ -53,11 +64,11 @@ def test_ricerca_inconclusa_non_si_presenta_come_impossibile():
  assert out['stato_ricerca']=='ricerca_inconclusa' and out['ricerca_esaurita'] is False
  assert out['motivo']['minimo_dimostrato'] is False
  assert out['concessioni']==[]
- proofs=[{'passo':i,'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':['test'],'spiegazione':['test']}for i in range(8)]
- assert vuoto(request,'INFEASIBLE',proofs,7,24000,'')['esito']=='impossibile'
- assert vuoto(request,'INFEASIBLE',proofs[-1:],7,24000,'')['stato_ricerca']=='ricerca_inconclusa'
+ proofs=[{'passo':i,'status':'INFEASIBLE','minimo_dimostrato':True,'nucleo':['test'],'spiegazione':['test']}for i in range(ULTIMO_PASSO+1)]
+ assert vuoto(request,'INFEASIBLE',proofs,ULTIMO_PASSO,24000,'')['esito']=='impossibile'
+ assert vuoto(request,'INFEASIBLE',proofs[-1:],ULTIMO_PASSO,24000,'')['stato_ricerca']=='ricerca_inconclusa'
  proofs[0]['minimo_dimostrato']=False
- assert vuoto(request,'INFEASIBLE',proofs,7,24000,'')['stato_ricerca']=='ricerca_inconclusa'
+ assert vuoto(request,'INFEASIBLE',proofs,ULTIMO_PASSO,24000,'')['stato_ricerca']=='ricerca_inconclusa'
 
 
 def test_nuova_ricerca_non_duplica_gli_indici_dei_suggerimenti():
@@ -68,3 +79,21 @@ def test_nuova_ricerca_non_duplica_gli_indici_dei_suggerimenti():
  days,status,solver=ModelloAB.risolvi_ab(w,time.monotonic()+2)
  assert status==cp_model.OPTIMAL and days==[[]for _ in range(7)]
  assert solver.value(x)==1
+
+
+def test_limite_energetico_conta_solo_due_spuntini():
+ from types import SimpleNamespace
+ from quadrio_gen.energia_disponibile import limite_due_spuntini,serve_terzo_spuntino
+ m=cp_model.CpModel();q=m.new_int_var(0,1,'q')
+ def voce(kcal):
+  return SimpleNamespace(fattore=q,nutrienti={'kcal':[(q,kcal*R.SCALA_NUTRIENTI)]},
+                         ricetta=SimpleNamespace(riga={}))
+ pasti={(g,p):[voce(kcal)] for g in range(1,8) for p,kcal in
+        [('colazione',1950),('spuntino_1',450),('spuntino_2',450),('spuntino_3',450)]}
+ w=SimpleNamespace(kcal=3200,pasti=pasti)
+ giorni,settimana=limite_due_spuntini(w)
+ assert set(giorni.values())=={2850*R.SCALA_NUTRIENTI}
+ assert settimana==7*2850*R.SCALA_NUTRIENTI
+ assert serve_terzo_spuntino(w)
+ w.kcal=2800
+ assert not serve_terzo_spuntino(w)
