@@ -8,6 +8,7 @@ const EPS=1e-7;
 const MICRO=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g'];
 const AI={vitamin_b12_ug_100g:4,iodine_ug_100g:150,vitamin_d_ug_100g:15,epa_dha_mg_100g:250};
 const CONCESSIONI=new Set(['calorie_media','varieta_settimanale','olio_minimo','modelli','ingrediente_giornaliero','spuntini','amido_unico']);
+const GRADINI_QUOTA_MINIMA=new Set(['AB_2','AB_6','AB_7']);
 const SOGLIA_ALTA=3300,LIMITE_GENERAZIONE_MS=60000;
 const AMIDI_ALT=[{pane:80,patate:330,cereali_colazione:60,fette_biscottate:40,biscotti_secchi:50,farine_cereali:105},
                  {pane:90,patate:375,cereali_colazione:70,fette_biscottate:45,biscotti_secchi:55,farine_cereali:120}];
@@ -43,8 +44,16 @@ function composizioneColazione(d,idx){
 }
 function provaRisolutore(piano,profilo,foto){
  const passi=piano.concessioni||[];
- const regole=new Set();
+ const regole=new Set(),quoteMinime=new Map();
  for(const c of passi){
+  if(c?.regola==='quota_minima'){
+   if(piano.esito!=='piano'||!GRADINI_QUOTA_MINIMA.has(piano.gradino?.id)||
+      !Object.hasOwn(soglie.criteri.quote.valore,c.gruppo)||quoteMinime.has(c.gruppo)||
+      c.porzioni_mancanti!==1||typeof c.frase!=='string'||!c.frase.trim())
+    return {ok:false,motivo:'Concessione quota minima non valida'};
+   quoteMinime.set(c.gruppo,c.porzioni_mancanti);
+   continue;
+  }
   if(!CONCESSIONI.has(c?.regola)||regole.has(c.regola)||typeof c.frase!=='string'||!c.frase.trim()||c.regola==='spuntini'&&!(profilo.kcal>=3200)||
      c.regola==='amido_unico'&&(!(profilo.kcal>=SOGLIA_ALTA)||piano.gradino?.id!=='AB_7'))
    return {ok:false,motivo:'Concessione non ammessa per il profilo, duplicata o priva della frase italiana'};
@@ -52,7 +61,7 @@ function provaRisolutore(piano,profilo,foto){
  }
  if(piano.esito!=='impossibile'){
   if(piano.gradino?.id==='AB_7'&&!regole.has('amido_unico'))return {ok:false,motivo:'Il gradino D deve dichiarare la concessione del pane'};
-  return {ok:true};
+  return {ok:true,quoteMinime};
  }
  if(piano.stato_ricerca==='ricerca_inconclusa'&&piano.ricerca_esaurita===false&&piano.motivo?.minimo_dimostrato===false&&regole.size===0)
   return {ok:true,inconclusa:true};
@@ -190,7 +199,14 @@ async function valuta(piano,p,foto){
  }
  min('calorie_media',weekKcal/7,p.kcal*(1-eff.media),'Media calorica sotto limite');max('calorie_media',weekKcal/7,p.kcal*(1+eff.media),'Media calorica sopra limite');max('modelli',completi,eff.completi,'Troppi pasti completi');max('carni_trasformate',processati,1,'Carni trasformate oltre1pasto');
  for(const n of usiSet.values())max('varieta_settimanale',n,eff.varieta,'Troppe preparazioni');for(const n of usiMain.values())max('ripetizioni',n,1,'Principale ripetuta');for(const n of usiSnack.values())max('ripetizioni',n,3,'Spuntino ripetuto oltre3');
- const {assettoQuote}=require('./criteri');for(const [gr,q]of Object.entries(assettoQuote(p).limiti)){min('quote',frequenze[gr]||0,q.min,'Quota sotto minimo',{gruppo:gr});if(q.max!==null)max('quote',frequenze[gr]||0,q.max,'Quota sopra massimo',{gruppo:gr});}
+ const {assettoQuote}=require('./criteri');
+ for(const [gr,q]of Object.entries(assettoQuote(p).limiti)){
+  const frequenza=frequenze[gr]||0,mancanti=Math.max(0,q.min-frequenza);
+  const dichiarate=proof.quoteMinime?.get(gr);
+  if(mancanti!==dichiarate)min('quote',frequenza,q.min,'Quota sotto minimo',{gruppo:gr});
+  if(dichiarate!==undefined&&dichiarate!==mancanti)err('concessioni','Quota minima dichiarata diversa dal ricalcolo',dichiarate,mancanti,{gruppo:gr});
+  if(q.max!==null)max('quote',frequenza,q.max,'Quota sopra massimo',{gruppo:gr});
+ }
  for(const field of [...MICRO,...Object.keys(AI)]){
   const n=wk[field]/7,nonVer=100*unknown[field]/Math.max(1,weekGrams),stato=coverage[field]?.stato||'solo_misurato_con_avviso';
   registrati.micronutrienti.push({campo:field,media_minima_nota:n,percentuale_grammi_non_verificabili:nonVer,stato});

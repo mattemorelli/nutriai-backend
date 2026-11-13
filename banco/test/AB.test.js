@@ -1,10 +1,11 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {gunzipSync}=require('node:zlib');
 const {valuta,soglieMicro,attrezziUtente,provaRisolutore}=require('../criteri-ab');
 const root=path.resolve(__dirname,'../..');
 const foto=JSON.parse(fs.readFileSync(path.join(root,'banco/catalogo/2026-11-05-2G.json')));
 const profili=require('../profili.json'),ext=require('../profili-estremi.json'),S=require('../soglie.json');
-const archivio=JSON.parse(fs.readFileSync(path.join(root,'banco/risultati/2026-11-04-1744/risultati.json')));
+const archivio=JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'banco/risultati/2026-11-04-1744/risultati.json.gz'))));
 const p=profili[0],g=archivio.generazioni.find(x=>x.profilo===p.id&&x.piano.esito==='piano');
 test('A-B: ogni criterio ha livello,fonte e tipo;allentamenti ordinati congelati',()=>{
  for(const c of Object.values(S.criteri)){assert([1,2,3].includes(c.livello));assert(c.fonte);assert(['rigido','registrato'].includes(c.tipo));}
@@ -62,4 +63,30 @@ test('A-B: il giudice registra una violazione oltre 60000 ms',async()=>{
   ricerca_esaurita:false,motivo:{minimo_dimostrato:false},tempo_ms:60000};
  assert.equal((await valuta(piano,p,foto)).violazioni.length,0);
  assert.equal((await valuta({...piano,tempo_ms:60001},p,foto)).violazioni[0].criterio,'tempo');
+});
+
+for(const [nome,gradino,mancanti,dichiarata,violazione] of [
+ ['A sotto minimo','AB_0',1,true,true],
+ ['B una porzione sotto dichiarata','AB_2',1,true,false],
+ ['B una porzione sotto non dichiarata','AB_2',1,false,true],
+ ['C due porzioni sotto','AB_6',2,true,true],
+])test('A-B quote: '+nome,async()=>{
+ const piano=structuredClone(g.piano);
+ piano.gradino={id:gradino};
+ piano.concessioni=dichiarata?[{regola:'quota_minima',gruppo:'pesce',porzioni_mancanti:1,frase:'Manca una porzione di pesce.'}]:[];
+ const piattiPesce=new Set(['d4a4ccda-9773-4393-a4a4-5d9225a0258c','9c2d00ff-af93-414c-9cc5-47e5715db659','3cd21c4e-760a-423d-b81d-1fd9704bbec5']);
+ let daTogliere=mancanti+1;
+ for(const giorno of piano.giorni)for(const pasto of giorno.pasti){
+  pasto.piatti=pasto.piatti.filter(piatto=>{
+   if(daTogliere===0||!piattiPesce.has(piatto.dish_id))return true;
+   daTogliere--;
+   for(const k of Object.keys(giorno.totali))giorno.totali[k]-=piatto.totali[k];
+   return false;
+  });
+ }
+ assert.equal(daTogliere,0);
+ const r=await valuta(piano,p,foto);
+ const quota=r.violazioni.find(v=>v.criterio==='quote'&&v.gruppo==='pesce');
+ if(violazione){assert.equal(quota?.messaggio,'Quota sotto minimo');assert.equal(quota.valore,2-mancanti);}
+ else{assert.equal(quota,undefined);assert(!r.violazioni.some(v=>v.criterio==='concessioni'));}
 });
