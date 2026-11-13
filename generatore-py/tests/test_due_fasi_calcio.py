@@ -107,11 +107,30 @@ def test_stesso_seme_stesso_piano_in_due_processi(id_profilo, target, request):
     assert primo['esito'] == secondo['esito'] == 'piano', gradini
     for out in (primo, secondo):
         step = int(out['gradino']['id'][3:])
-        assert out['concessioni'] == ab.dichiarazioni(ab.concessioni_attive(richiesta['profilo'], step))
+        normali = [c for c in out['concessioni'] if c['regola'] != 'quota_minima']
+        assert normali == [{'regola': k, 'frase': ab.RELAX[k]} for k in ab.RELAX
+                           if k in ab.concessioni_attive(richiesta['profilo'], step)]
+        quote = {c['gruppo']: c['porzioni_mancanti'] for c in out['concessioni'] if c['regola'] == 'quota_minima'}
+        assert quote == {gr: q['atteso'] - q['nel_piano'] for gr, q in out['quote_minimi'].items()
+                         if q['nel_piano'] < q['atteso']}
+        assert all(n == 1 and step in (2, 6, 7) for n in quote.values())
         cat = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
         assert due_fasi_calcio._rispetta_ar_calcio(out, cat, richiesta['profilo'])
     if gradini[0] == gradini[1]:
         assert primo['giorni'] == secondo['giorni']
+
+
+def test_quota_minima_dichiara_ogni_gruppo_e_rifiuta_scarti_eccessivi():
+    quote = {'pesce': {'atteso': 2, 'nel_piano': 1}, 'uova': {'atteso': 1, 'nel_piano': 0}}
+    for step in (2, 6, 7):
+        dichiarate = ab.dichiarazioni([], step, quote)
+        assert [(c['regola'], c['gruppo'], c['porzioni_mancanti']) for c in dichiarate] == [
+            ('quota_minima', 'pesce', 1), ('quota_minima', 'uova', 1),
+        ]
+    with pytest.raises(ValueError, match='quota minima pesce'):
+        ab.dichiarazioni([], 0, quote)
+    with pytest.raises(ValueError, match='quota minima pesce'):
+        ab.dichiarazioni([], 6, {'pesce': {'atteso': 2, 'nel_piano': 0}})
 
 
 @pytest.mark.parametrize(('ritardi', 'atteso'), [

@@ -69,7 +69,7 @@ class Sessione:
                 if duplicati_colazioni(view,days):continue
                 out=formato(w.catalogo,days,w.seme,self.base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal'])
                 out=metadati_nutrizionali(out,w.catalogo,w.profilo);out=riordina(out,w.blocchi_applicati)
-                out['concessioni']=copy.deepcopy(self.base['concessioni']);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
+                out['concessioni']=dichiarazioni(w.concesse,w.step,out['quote_minimi']);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
                 out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi);out['inizio_settimana']=self.base['inizio_settimana']
                 out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
                 out['diagnostica']['ricette_escluse_dati_non_verificabili']=w.catalogo.ricette_non_verificabili
@@ -151,9 +151,13 @@ def prepara_da_piano(request):
     cat=prepara_catalogo(carica(request['fotografia'],request['fotografia_sha256']))
     ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
     dichiarate=base.get('concessioni',[])
-    concesse=frozenset(c['regola'] for c in dichiarate)
-    if len(concesse)!=len(dichiarate) or not concesse<=concessioni_attive(p,len(RELAX)):
+    altre=[c['regola']for c in dichiarate if c['regola']!='quota_minima']
+    concesse=frozenset(altre)
+    if len(concesse)!=len(altre) or not concesse<=concessioni_attive(p,len(RELAX)):
         raise ValueError('Concessioni del piano non ammesse per il profilo')
+    quote_dichiarate=[(c.get('gruppo'),c.get('porzioni_mancanti'))for c in dichiarate if c['regola']=='quota_minima']
+    if any(not isinstance(gr,str)or type(n)is not int or n!=1 for gr,n in quote_dichiarate):
+        raise ValueError('Concessione quota minima non valida')
     step=max((i for i,k in enumerate(RELAX,1) if k in concesse and k!='spuntini'),default=0)
     with contesto(p,step,ids,concesse=concesse):
         w=ModelloAB(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse)
@@ -173,7 +177,10 @@ def prepara_da_piano(request):
             return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Le ripetizioni della colazione non rispettano la regola originale.'}
         out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal']);out=metadati_nutrizionali(out,cat,p)
         out=riordina(out,view.blocchi_applicati);verifica_piano(out,full)
-        out['concessioni']=dichiarazioni(concesse);out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=[]
+        out['concessioni']=dichiarazioni(concesse,step,out['quote_minimi'])
+        quote_effettive=[(c['gruppo'],c['porzioni_mancanti'])for c in out['concessioni']if c['regola']=='quota_minima']
+        if sorted(quote_dichiarate)!=sorted(quote_effettive):raise ValueError('Quote minime dichiarate diverse dal ricontrollo')
+        out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=[]
         out['diagnostica']['preparato_da_piano']=True;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
         out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
         out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti

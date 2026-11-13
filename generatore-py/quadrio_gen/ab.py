@@ -14,6 +14,7 @@ from ortools.sat.python import cp_model
 from . import regole as R
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
+from .quote import assetto
 from .alimenti_ab import succo,frutta_verdura
 from .metadati import minuti_pasto
 
@@ -61,8 +62,19 @@ def concessioni_attive(p,step):
  if p['kcal']<SOGLIA_ALTA:attive.discard('amido_unico')
  return frozenset(attive)
 
-def dichiarazioni(concesse):
- return [{'regola':k,'frase':frase} for k,frase in RELAX.items() if k in concesse]
+def scarto_quota_minima(step):
+ return int(step in (2,PASSO_C,ULTIMO_PASSO))
+
+def dichiarazioni(concesse,step,quote_minimi):
+ out=[{'regola':k,'frase':frase} for k,frase in RELAX.items() if k in concesse]
+ for gruppo,quota in quote_minimi.items():
+  mancanti=quota['atteso']-quota['nel_piano']
+  if mancanti<=0:continue
+  if mancanti>scarto_quota_minima(step):raise ValueError('Ricontrollo esatto: quota minima '+gruppo)
+  nome=gruppo.replace('_',' ')
+  out.append({'regola':'quota_minima','gruppo':gruppo,'porzioni_mancanti':mancanti,
+              'frase':f'Nella settimana manca una porzione di {nome} rispetto alla quota minima.'})
+ return out
 
 @contextmanager
 def contesto(p,step,component_ids=(),*,concesse=None):
@@ -133,7 +145,12 @@ class ModelloAB(Settimana):
   self.concesse=concessioni_attive(p,step) if concesse is None else concesse
   self.step=step;self.componenti=[];self.colazione_catalogo={};self.limite_colazioni=R.VARIETA_SETTIMANALE;self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
   self.ricette_componenti={};self.termini_ab={};self._ab_coefficients={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
-  super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica)
+  scarto=scarto_quota_minima(step)
+  quote_limiti=None
+  if scarto:
+   limiti,_,_,_=assetto(p)
+   quote_limiti={gr:(max(0,lo-scarto),hi)for gr,(lo,hi)in limiti.items()}
+  super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti)
   self.aggiungi_ab()
   if not diagnostica:
    self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
