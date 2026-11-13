@@ -362,10 +362,13 @@ class ModelloAB(Settimana):
   else:solver,status=checked
   if status==cp_model.MODEL_INVALID:raise ValueError('ModelloA-B non valido:'+solver.solution_info())
   if status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return None,status,solver
-  days=[[]for _ in range(7)]
-  for v in self.voci:
-   if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in self.cucina and not v.ricetta.pronto))
-  return days,status,solver
+  return scelte_risolte(self,solver),status,solver
+
+def scelte_risolte(w,solver):
+ days=[[]for _ in range(7)]
+ for v in w.voci:
+  if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
+ return days
 
 def frase(group,p):
  if group.startswith('micronutriente_'):return 'Il minimo settimanale del nutriente '+MICRO[group[len('micronutriente_'):]]+' è incompatibile con le altre regole indicate.'

@@ -133,6 +133,35 @@ def test_quota_minima_dichiara_ogni_gruppo_e_rifiuta_scarti_eccessivi():
         ab.dichiarazioni([], 6, {'pesce': {'atteso': 2, 'nel_piano': 0}})
 
 
+@pytest.mark.parametrize('esito', ['valido', 'formato', 'calcio', 'colazioni'])
+def test_punto_integrale_riutilizzato_solo_se_supera_i_ricontrolli(monkeypatch, richiesta, esito):
+    from ortools.sat.python import cp_model
+
+    solver, days = object(), object()
+    w = SimpleNamespace(catalogo=object(), profilo=richiesta['profilo'])
+    out = {'diagnostica': {}}
+    def formatta(req, modello, start, prove, scelte, risolutore, status):
+        assert (modello, scelte, risolutore, status) == (w, days, solver, cp_model.FEASIBLE)
+        if esito == 'formato':
+            raise ValueError('Ricontrollo esatto')
+        return out
+
+    def completa(req, modello, start, scadenza, piano, risolutore):
+        assert esito == 'valido'
+        return piano
+
+    monkeypatch.setattr(ab, 'scelte_risolte', lambda modello, s: days)
+    monkeypatch.setattr(servizio_ab, 'duplicati_colazioni', lambda w, days, *, aggiungi_tagli: esito == 'colazioni')
+    monkeypatch.setattr(servizio_ab, 'verifica_e_formatta', formatta)
+    monkeypatch.setattr(servizio_ab, 'completa_piano', completa)
+    monkeypatch.setattr(due_fasi_calcio, '_rispetta_ar_calcio', lambda *args: esito != 'calcio')
+    recuperato = due_fasi_calcio._recupera_punto(richiesta, w, 0., 1., (solver, cp_model.FEASIBLE))
+    if esito == 'valido':
+        assert recuperato['diagnostica']['punto_integrale_recuperato'] is True
+    else:
+        assert recuperato is None
+
+
 @pytest.mark.parametrize(('ritardi', 'atteso'), [
     ((.04, .12, .25), 0),
     ((.13, .30, .04), 0),
@@ -194,7 +223,7 @@ def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, 
     monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
     monkeypatch.setattr(ab, 'ModelloAB', costruisci)
     monkeypatch.setattr(due_fasi_calcio, '_fase1', fase1)
-    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: hint)
+    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: (hint, None))
     monkeypatch.setattr(servizio_ab, 'esegui_modello', fase2)
     out = due_fasi_calcio._cerca_gradino(richiesta, catalogo, 100, 120, 2, 3)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'

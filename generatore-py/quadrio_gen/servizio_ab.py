@@ -49,8 +49,7 @@ def esegui(request,cat,inizio=None):
 
 def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integrale=None):
  """Risolve e formatta un gradino nel suo contesto A-B. None indica INFEASIBLE."""
- cat,p,step=w.catalogo,w.profilo,w.step
- seed=request['seme'];target=request['protein_g_min']
+ step=w.step
  while True:
   if hint_integrale is None:
    days,status,solver=w.risolvi_ab(scadenza)
@@ -64,26 +63,34 @@ def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integ
    continue
   break
  if status in (cp_model.FEASIBLE,cp_model.OPTIMAL):
-  from .formato import piano
-  out=piano(cat,days,seed,target,False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'])
-  out=metadati_nutrizionali(out,cat,p)
-  from .blocchi_ab import riordina,verifica_piano as verifica_blocchi
-  out=riordina(out,w.blocchi_applicati);verifica_blocchi(out,p.get('bloccati',[]))
-  out['diagnostica']['blocchi']=[{'giorno':r['giorno'],'pasto':r['pasto'],'posizione':r['posizione'],'dish_id':r['piatto']['dish_id']}for r in w.blocchi_applicati]
-  from .storico_ab import riepilogo as riepilogo_storico
-  out['diagnostica']['storico_esiti']=riepilogo_storico(out,w.storico_pesi);out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
-  out['concessioni']=dichiarazioni(w.concesse,step,out['quote_minimi']);out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
-  if request.get('riuso_ingredienti',False):
-   from .riuso_ab import ottimizza as riuso_ingredienti
-   out,solver=riuso_ingredienti(w,solver,out,scadenza)
-   out['tempo_ms']=(time.monotonic()-start)*1000
-  if request.get('prepara_sostituzioni',False):
-   from .sostituzioni_ab import registra as prepara_sessione
-   out['sessione_sostituzioni']=prepara_sessione(w,solver,out)
-   out['tempo_ms']=(time.monotonic()-start)*1000
-  return out
+  out=verifica_e_formatta(request,w,start,proofs,days,solver,status)
+  return completa_piano(request,w,start,scadenza,out,solver)
  if status!=cp_model.INFEASIBLE:return vuoto(request,solver.status_name(status)if solver else'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Il risolutore non ha concluso la ricerca.')
  return None
+
+def verifica_e_formatta(request,w,start,proofs,days,solver,status):
+ cat,p,step=w.catalogo,w.profilo,w.step
+ from .formato import piano
+ out=piano(cat,days,request['seme'],request['protein_g_min'],False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'])
+ out=metadati_nutrizionali(out,cat,p)
+ from .blocchi_ab import riordina,verifica_piano as verifica_blocchi
+ out=riordina(out,w.blocchi_applicati);verifica_blocchi(out,p.get('bloccati',[]))
+ out['diagnostica']['blocchi']=[{'giorno':r['giorno'],'pasto':r['pasto'],'posizione':r['posizione'],'dish_id':r['piatto']['dish_id']}for r in w.blocchi_applicati]
+ from .storico_ab import riepilogo as riepilogo_storico
+ out['diagnostica']['storico_esiti']=riepilogo_storico(out,w.storico_pesi);out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
+ out['concessioni']=dichiarazioni(w.concesse,step,out['quote_minimi']);out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
+ return out
+
+def completa_piano(request,w,start,scadenza,out,solver):
+ if request.get('riuso_ingredienti',False):
+  from .riuso_ab import ottimizza as riuso_ingredienti
+  out,solver=riuso_ingredienti(w,solver,out,scadenza)
+  out['tempo_ms']=(time.monotonic()-start)*1000
+ if request.get('prepara_sostituzioni',False):
+  from .sostituzioni_ab import registra as prepara_sessione
+  out['sessione_sostituzioni']=prepara_sessione(w,solver,out)
+  out['tempo_ms']=(time.monotonic()-start)*1000
+ return out
 
 def verifica_prove(piano,profilo,foto):
  """Replay:conferma nucleo e necessità di ogni suo gruppo,non il testo."""

@@ -64,14 +64,14 @@ def _fase1(w, seme, scadenza):
 def _prepara_hint_integrale(w, hint, scadenza):
     w.riparazione_ab = None
     if not hint or w.vincolo_ar_calcio is None:
-        return hint
+        return hint, None
     calcio = w.m.proto.constraints[w.vincolo_ar_calcio].linear
     if len(hint) == len(w.m.proto.variables) and all(i in hint for i in calcio.vars):
         quantita = sum(hint[i] * c for i, c in zip(calcio.vars, calcio.coeffs))
         if quantita >= calcio.domain[0]:
-            return hint
+            return hint, None
     # Prima prova a cambiare le quantità a parità di piatti. I solutori
-    # ausiliari lavorano su copie e producono soltanto un hint.
+    # ausiliari lavorano su copie del modello integrale.
     scadenza_hint = scadenza - 1.0
     scelte = {v.scelta.index: hint[v.scelta.index] for v in w.voci if v.scelta.index in hint}
     completo, w.riparazione_ab = completa_scelte(w, scelte, scadenza_hint)
@@ -79,14 +79,14 @@ def _prepara_hint_integrale(w, hint, scadenza):
         completo, w.riparazione_ab = ripara_punto(w, hint, scadenza_hint)
     if completo is not None:
         solver, _ = completo
-        return dict(enumerate(solver.response_proto.solution))
+        return dict(enumerate(solver.response_proto.solution)), completo
     # Se il punto resta incompleto o inammissibile, usa solo le voci del menu.
     return {
         var.index: hint[var.index]
         for v in w.voci
         for var in (v.scelta, v.fattore, *v.oli.values())
         if var.index in hint
-    }
+    }, None
 
 
 def _rispetta_ar_calcio(out, cat, profilo):
@@ -98,6 +98,22 @@ def _rispetta_ar_calcio(out, cat, profilo):
         for i in piatto['ingredienti']
     )
     return calcio >= len(out['giorni']) * ab.target_micro(profilo)[CALCIO]
+
+
+def _recupera_punto(request, w, t0, scadenza, punto):
+    solver, status = punto
+    days = ab.scelte_risolte(w, solver)
+    if servizio_ab.duplicati_colazioni(w, days, aggiungi_tagli=False):
+        return None
+    try:
+        out = servizio_ab.verifica_e_formatta(request, w, t0, [], days, solver, status)
+    except ValueError:
+        return None
+    if not _rispetta_ar_calcio(out, w.catalogo, w.profilo):
+        return None
+    out['diagnostica']['punto_integrale_recuperato'] = True
+    finale = servizio_ab.completa_piano(request, w, t0, scadenza, out, solver)
+    return finale if _rispetta_ar_calcio(finale, w.catalogo, w.profilo) else None
 
 
 def _diagnostica(out, t0, tentativi, tempi):
@@ -131,13 +147,17 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers):
 
             inizio2 = time.monotonic()
             limite2 = min(inizio2 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
-            hint = _prepara_hint_integrale(w, hint, limite2)
+            hint, punto = _prepara_hint_integrale(w, hint, limite2)
             out = servizio_ab.esegui_modello(
                 request, w, t0, limite2, [], seme_solver=seme_solver, hint_integrale=hint,
             )
             esito = out.get('stato_ricerca', out['esito']) if out is not None else 'INFEASIBLE'
             if esito == 'piano' and not _rispetta_ar_calcio(out, cat, profilo):
                 esito = 'AR_calcio'
+            if esito not in ('piano', 'INFEASIBLE') and punto is not None:
+                recuperato = _recupera_punto(request, w, t0, limite2, punto)
+                if recuperato is not None:
+                    out, esito = recuperato, 'piano'
             fine = time.monotonic()
             durata1 = (inizio2 - inizio1) * 1000
             durata2 = (fine - inizio2) * 1000
