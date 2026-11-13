@@ -136,12 +136,15 @@ def _senza_piano(request, inizio, status):
     return out
 
 
-def _cerca_gradino(request, cat0, t0, deadline, step, workers):
+def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante=''):
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     fine_ricerca = deadline - RISERVA_USCITA_S
     seme = request['seme']
     tentativi = []
     status = 'UNKNOWN'
+    ricerca_lunga = variante == 'X' or variante == 'Y' and step in (ab.PASSO_C, ab.ULTIMO_PASSO)
+    hint_migliore, punto_migliore = {}, None
+    qualita_migliore = (-1, 0)
     tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0, 'per_tentativo': []}
     with ab.contesto(profilo, step, componenti):
         costruzione = time.monotonic()
@@ -152,12 +155,17 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers):
         while fine_ricerca - (inizio1 := time.monotonic()) >= MINIMO_ULTIMO_SOLVE_S:
             k = len(tentativi)
             seme_solver = _deriva_seme(seme, k)
-            limite1 = min(inizio1 + FASE1_S[k % len(FASE1_S)], fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
-            hint = _fase1(w, seme_solver, limite1) if fine_ricerca - inizio1 >= MINIMO_TENTATIVO_S else {}
-
-            inizio2 = time.monotonic()
-            limite2 = min(inizio2 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
-            hint, punto = _prepara_hint_integrale(w, hint, limite2)
+            lungo = ricerca_lunga and k == 2
+            if lungo:
+                inizio2, limite2 = inizio1, fine_ricerca
+                hint, punto = hint_migliore, punto_migliore
+                tempi['tentativo_integrale_lungo'] = True
+            else:
+                limite1 = min(inizio1 + FASE1_S[k % len(FASE1_S)], fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
+                hint = _fase1(w, seme_solver, limite1) if fine_ricerca - inizio1 >= MINIMO_TENTATIVO_S else {}
+                inizio2 = time.monotonic()
+                limite2 = min(inizio2 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
+                hint, punto = _prepara_hint_integrale(w, hint, limite2)
             out = servizio_ab.esegui_modello(
                 request, w, t0, limite2, [], seme_solver=seme_solver, hint_integrale=hint,
             )
@@ -180,15 +188,27 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers):
             if esito == 'INFEASIBLE':
                 status = 'INFEASIBLE'
                 break
+            if lungo:
+                break
+            if ricerca_lunga:
+                # Preferisci un punto verificato sul modello integrale, poi l'hint più completo.
+                qualita = (punto is not None, len(hint))
+                if qualita >= qualita_migliore:
+                    hint_migliore, punto_migliore = hint, punto
+                    qualita_migliore = qualita
 
     out = _senza_piano(request, t0, status)
     return _diagnostica(out, t0, tentativi, tempi)
 
 
-def genera_due_fasi(request, cat0, inizio=None):
+def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
+    if variante not in ('', 'X', 'Y'):
+        raise ValueError('QUADRIO_RICERCA_LUNGA deve essere X, Y oppure vuoto')
+    if variante:
+        dati['variante'] = variante
     if cat0 is not None:
         dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
     gradini = GRADINI_CON_D if request['kcal']>=ab.SOGLIA_ALTA else GRADINI_PARALLELI
@@ -222,10 +242,14 @@ def genera_due_fasi(request, cat0, inizio=None):
             'status': ('ERRORE' if step in errori else risultati[step][0].get('motivo', {}).get('status')
                        if step in risultati and risultati[step][0]['esito'] != 'piano'
                        else 'PIANO' if step in risultati else 'INTERROTTO'),
+            **({'tentativo_integrale_lungo': bool(risultati[step][0]['diagnostica'].get('due_fasi_tempi', {}).get('tentativo_integrale_lungo'))}
+               if variante and step in risultati and step not in errori else {}),
             **({'errore': errori[step]} if step in errori else {}),
         }
         for step, workers in gradini
     ]
+    if variante:
+        out['diagnostica']['esperimento_ricerca_lunga'] = variante
     out['tempo_ms'] = (time.monotonic() - inizio) * 1000
     return out
 
@@ -323,11 +347,12 @@ def _lavoratore(dati):
         catalogo = Catalogo(*dati['catalogo'])
     else:
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
-    return _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'])
+    return _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'], dati.get('variante', ''))
 
 
 def main():
     inizio = time.monotonic() if _INIZIO_CLI is None else _INIZIO_CLI
+    variante = os.environ.get('QUADRIO_RICERCA_LUNGA', '')
     from .main import blocca_rete
     blocca_rete()
     try:
@@ -339,7 +364,7 @@ def main():
             seme = dati['seme']
             if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
                 raise ValueError('Seme fuori intervallo uint32 del formato v1')
-            out = genera_due_fasi(dati, None, inizio=inizio)
+            out = genera_due_fasi(dati, None, inizio=inizio, variante=variante)
         json.dump(out, sys.stdout, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         sys.stdout.write("\n")
         sys.stdout.flush()

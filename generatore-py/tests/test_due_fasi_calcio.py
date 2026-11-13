@@ -232,6 +232,57 @@ def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, 
     assert [s for _, s in limiti] == pytest.approx([3.85, 1.35, 3.85])
 
 
+@pytest.mark.parametrize(('variante', 'step', 'lungo'), [
+    ('', 0, False), ('X', 0, True), ('Y', 0, False), ('Y', 2, False),
+    ('Y', ab.PASSO_C, True), ('Y', ab.ULTIMO_PASSO, True),
+])
+def test_esperimento_solve_lungo_dopo_due_tentativi(monkeypatch, richiesta, catalogo, variante, step, lungo):
+    istante = 100.
+    fasi1, fasi2 = [], []
+
+    def fase1(w, seme, scadenza):
+        nonlocal istante
+        fasi1.append(scadenza - istante)
+        istante = scadenza
+        return {0: 1, 1: 1} if len(fasi1) == 1 else {0: 2}
+
+    def fase2(request, w, inizio, scadenza, prove, *, seme_solver, hint_integrale):
+        nonlocal istante
+        fasi2.append((scadenza - istante, hint_integrale))
+        istante += min(1., scadenza - istante)
+        return {'esito': 'impossibile', 'stato_ricerca': 'ricerca_inconclusa'}
+
+    monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
+    monkeypatch.setattr(ab, 'ModelloAB', lambda *args: SimpleNamespace())
+    monkeypatch.setattr(due_fasi_calcio, '_fase1', fase1)
+    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: (hint, None))
+    monkeypatch.setattr(servizio_ab, 'esegui_modello', fase2)
+    out = due_fasi_calcio._cerca_gradino(richiesta, catalogo, 100., 130., step, 3, variante)
+    assert fasi1[:2] == pytest.approx([3.85, 1.35])
+    assert [durata for durata, _ in fasi2[:2]] == pytest.approx([4.85, 4.85])
+    if lungo:
+        assert len(fasi1) == 2 and len(fasi2) == 3
+        assert fasi2[2][0] == pytest.approx(22.45)
+        assert fasi2[2][1] == {0: 1, 1: 1}
+        assert out['diagnostica']['due_fasi_tempi']['tentativo_integrale_lungo'] is True
+    else:
+        assert len(fasi1) > 2 and 'tentativo_integrale_lungo' not in out['diagnostica']['due_fasi_tempi']
+
+
+def test_la_cli_legge_la_variante_prima_di_pulire_l_ambiente(monkeypatch, capsys):
+    from io import StringIO
+    from quadrio_gen import main
+
+    monkeypatch.setenv('QUADRIO_RICERCA_LUNGA', 'Y')
+    monkeypatch.setattr(main, 'blocca_rete', lambda: monkeypatch.delenv('QUADRIO_RICERCA_LUNGA'))
+    monkeypatch.setattr(sys, 'argv', ['due_fasi_calcio.py'])
+    monkeypatch.setattr(sys, 'stdin', StringIO('{"seme":101}'))
+    monkeypatch.setattr(due_fasi_calcio, 'genera_due_fasi',
+                        lambda req, cat, **kwargs: {'variante': kwargs['variante']})
+    assert due_fasi_calcio.main() == 0
+    assert json.loads(capsys.readouterr().out) == {'variante': 'Y'}
+
+
 @pytest.mark.parametrize('ordinario', [True, False])
 def test_d_attende_lesito_di_tutti_i_gradini_ordinari(monkeypatch, richiesta, ordinario):
     avvia = subprocess.Popen
