@@ -256,6 +256,25 @@ print(json.dumps({'esito':'piano' if ok else 'impossibile','gradino':{'id':f'AB_
     assert [x['worker'] for x in out['diagnostica']['gradini_paralleli']] == [3, 2, 3, 2]
 
 
+@pytest.mark.parametrize(('stati', 'status', 'chiusura'), [
+    (('INFEASIBLE', 'INFEASIBLE', 'INFEASIBLE'), 'INFEASIBLE', 'impossibilita_dimostrata'),
+    (('INFEASIBLE', 'UNKNOWN', 'INFEASIBLE'), 'UNKNOWN', 'tempo_esaurito'),
+    (('INFEASIBLE', 'UNKNOWN', None), 'INTERROTTO', 'processo_interrotto'),
+])
+def test_chiusura_distingue_prova_timeout_e_interruzione(monkeypatch, richiesta, stati, status, chiusura):
+    def attendi(dati, gradini, scadenza):
+        risultati = {step: (due_fasi_calcio._senza_piano(richiesta, dati['inizio'], stato), None)
+                     for (step, _), stato in zip(gradini, stati) if stato is not None}
+        return risultati, None in stati
+
+    monkeypatch.setattr(due_fasi_calcio, '_attendi_gradini', attendi)
+    out = due_fasi_calcio.genera_due_fasi(richiesta, None)
+    assert out['motivo']['status'] == status
+    assert out['motivo']['chiusura'] == chiusura
+    assert out['motivo']['minimo_dimostrato'] is False
+    assert [g['status'] for g in out['diagnostica']['gradini_paralleli']] == [s or 'INTERROTTO' for s in stati]
+
+
 def test_generazione_bloccata_termina_entro_il_limite_esterno(monkeypatch, tmp_path):
     richiesta = richiesta_profilo('P25', 103)
     avvia = subprocess.Popen
@@ -288,9 +307,10 @@ raise SystemExit(due_fasi_calcio.main())
     monkeypatch.setattr(due_fasi_calcio, 'TOT_S', 9.0)
     inizio = time.monotonic()
     out = due_fasi_calcio.genera_due_fasi(richiesta, None)
-    assert time.monotonic() - inizio <= due_fasi_calcio.TOT_S + .5
+    assert time.monotonic() - inizio <= due_fasi_calcio.TOT_S - 2
     assert marcatore.exists()
     assert len(processi) == 3 and all(p.poll() is not None for p in processi)
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
     assert out['diagnostica']['limite_tempo_raggiunto'] is True
-    assert out['tempo_ms'] <= due_fasi_calcio.TOT_S * 1000
+    assert out['motivo']['status'] == 'INTERROTTO'
+    assert out['tempo_ms'] <= (due_fasi_calcio.TOT_S - 2) * 1000

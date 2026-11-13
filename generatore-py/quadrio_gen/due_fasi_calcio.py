@@ -20,6 +20,7 @@ from .ripara_punto_ab import cerca as ripara_punto
 
 CALCIO = 'calcium_mg_100g'
 TOT_S = 60.0
+MARGINE_COORDINATORE_S = 2.5
 FASE1_S = (4.0, 1.5)
 FASE2_S = 5.0
 MINIMO_TENTATIVO_S = 4.0
@@ -123,8 +124,16 @@ def _diagnostica(out, t0, tentativi, tempi):
     return out
 
 
-def _inconcluso(request, inizio, motivo):
-    return servizio_ab.vuoto(request, 'UNKNOWN', [], 0, (time.monotonic() - inizio) * 1000, motivo)
+def _senza_piano(request, inizio, status):
+    chiusura, spiegazione = {
+        'INFEASIBLE': ('impossibilita_dimostrata', 'CP-SAT ha dimostrato che il modello integrale non ammette piani.'),
+        'UNKNOWN': ('tempo_esaurito', 'La ricerca è terminata senza trovare un piano nel tempo disponibile.'),
+        'INTERROTTO': ('processo_interrotto', 'Almeno un processo di ricerca è stato interrotto prima di concludere.'),
+    }[status]
+    out = servizio_ab.vuoto(request, status, [], 0, (time.monotonic() - inizio) * 1000, spiegazione)
+    # Il formato del giudice riserva la dichiarazione formale ai nuclei minimi.
+    out['motivo'].update(chiusura=chiusura, spiegazione=[spiegazione])
+    return out
 
 
 def _cerca_gradino(request, cat0, t0, deadline, step, workers):
@@ -132,6 +141,7 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers):
     fine_ricerca = deadline - RISERVA_USCITA_S
     seme = request['seme']
     tentativi = []
+    status = 'UNKNOWN'
     tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0, 'per_tentativo': []}
     with ab.contesto(profilo, step, componenti):
         costruzione = time.monotonic()
@@ -168,15 +178,16 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers):
             if esito == 'piano' and fine < deadline:
                 return _diagnostica(out, t0, tentativi, tempi)
             if esito == 'INFEASIBLE':
+                status = 'INFEASIBLE'
                 break
 
-    out = _inconcluso(request, t0, 'Due fasi: nessun piano trovato per il gradino entro il budget.')
+    out = _senza_piano(request, t0, status)
     return _diagnostica(out, t0, tentativi, tempi)
 
 
 def genera_due_fasi(request, cat0, inizio=None):
     inizio = time.monotonic() if inizio is None else inizio
-    deadline = inizio + TOT_S
+    deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
     if cat0 is not None:
         dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
@@ -189,9 +200,15 @@ def genera_due_fasi(request, cat0, inizio=None):
     elif errori:
         raise RuntimeError(' / '.join(f'AB_{step}: {errore}' for step, errore in sorted(errori.items())))
     else:
-        out = next((risultati[step][0] for step, _ in gradini if step in risultati), None)
-        if out is None:
-            out = _inconcluso(request, inizio, 'Due fasi: scaduto il limite di generazione.')
+        esiti = [risultati.get(step, (None, None))[0] for step, _ in gradini]
+        stati = [out['motivo']['status'] if out is not None else 'INTERROTTO' for out in esiti]
+        status = ('INFEASIBLE' if all(s == 'INFEASIBLE' for s in stati)
+                  else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
+        out = _senza_piano(request, inizio, status)
+        primo = next((esito for esito in esiti if esito is not None), None)
+        if primo is not None:
+            out['diagnostica'].update(primo['diagnostica'])
+        else:
             out['diagnostica']['due_fasi_tentativi'] = []
         if troncati:
             out['diagnostica']['limite_tempo_raggiunto'] = True
@@ -202,6 +219,9 @@ def genera_due_fasi(request, cat0, inizio=None):
                 'errore' if step in errori else 'interrotto'
             ),
             **({'tempo_ms': risultati[step][0]['tempo_ms']} if step in risultati and step not in errori else {}),
+            'status': ('ERRORE' if step in errori else risultati[step][0].get('motivo', {}).get('status')
+                       if step in risultati and risultati[step][0]['esito'] != 'piano'
+                       else 'PIANO' if step in risultati else 'INTERROTTO'),
             **({'errore': errori[step]} if step in errori else {}),
         }
         for step, workers in gradini
@@ -223,6 +243,9 @@ def _leggi_gradino(figlio, ingresso, conserva):
     else:
         stdout, stderr = figlio.communicate(ingresso)
     fine = time.monotonic()
+    if figlio.returncode is not None and figlio.returncode < 0:
+        request = json.loads(ingresso)
+        return fine, _senza_piano(request['richiesta'], request['inizio'], 'INTERROTTO'), None
     if figlio.returncode not in (None, 0):
         return fine, None, stderr.strip().splitlines()[0] if stderr.strip() else f'Processo terminato ({figlio.returncode})'
     try:
