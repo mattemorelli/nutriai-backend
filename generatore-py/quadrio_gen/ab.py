@@ -56,6 +56,9 @@ def spuntini_da_correggere(p):
 def puo_aggiungere_spuntino(p):
  return p['kcal']>=SOGLIA_TERZO_SPUNTINO and p.get('numero_spuntini') in (None,3)
 
+def spuntini_scelti_tre(p):
+ return p.get('numero_spuntini')==3 and puo_aggiungere_spuntino(p)
+
 def concessioni_attive(p,step):
  attive=set(list(RELAX)[:step])
  if not puo_aggiungere_spuntino(p):attive.discard('spuntini')
@@ -84,7 +87,7 @@ def contesto(p,step,component_ids=(),*,concesse=None):
   'PANE_GIORNO':125 if p['kcal']<1750 else 175 if p['kcal']<=2250 else 225,
   'TOLLERANZA_MEDIA':F(5 if 'calorie_media' in concesse else 3,100),
   'VARIETA_SETTIMANALE':3 if 'varieta_settimanale' in concesse else 2,
-  'SPUNTINI_MAX':3 if 'spuntini' in concesse and puo_aggiungere_spuntino(p) else 2,
+  'SPUNTINI_MAX':3 if spuntini_scelti_tre(p) or 'spuntini' in concesse and puo_aggiungere_spuntino(p) else 2,
   'AMIDO_PORTATE_MAX':1,'PANE_ACCANTO':'amido_unico' in concesse and p['kcal']>=SOGLIA_ALTA,'OLIO_MINIMO_G':3 if 'olio_minimo' in concesse else 5,
   'COMPLETI_MAX':3 if 'modelli' in concesse else 2,
   'INGREDIENTE_PORTATE_MAX':3 if 'ingrediente_giornaliero' in concesse else 2,
@@ -140,6 +143,15 @@ def prepara_catalogo(cat):
  out.ammesse=lambda p:[r for r in Catalogo.ammesse(out,p)if isinstance(r.riga.get('health_score'),(int,float))and r.riga['health_score']>=6 and r.riga.get('occasione')!='occasionale']
  return out
 
+def ricette_colazione_componenti(cat):
+ for fid,f in cat.foods.items():
+  if not f.get('componente_colazione'):continue
+  gr=cat.classificazione[fid]['gruppo'];kind='latte'if gr in ('latte','yogurt')else'base'if gr in ('cereali_colazione','fette_biscottate','biscotti_secchi')else'frutta'if gr=='frutta_fresca'else None
+  if kind is None or not all(isinstance(f.get(c),(int,float))for c in CAMPI.values()):continue
+  mass=F(125 if kind=='latte'else 30 if kind=='base'else 150);ns={k:mass*F(str(f[c]))/100 for k,c in CAMPI.items()}
+  d={'id':'componente:'+fid,'name':f.get('name_it')or f['name'],'meal_slot':'colazione','prep_min':0,'paese':'italia','profilo':'neutro','mercati':['it'],'attrezzi':[],'freddo':True,'tecnica':'semplice','occasione':'quotidiano','health_score':8.5,'trasportabile':True,'ruoli_coperti':['latticino'if kind=='latte'else'base_amidacea'if kind=='base'else'frutta'],'_ab_componente':fid,'_ab_pronto_originale':True}
+  yield fid,kind,Ricetta(d,({'food_id':fid,'grams':float(mass)},),mass,ns['kcal']/mass,True,None,None,ns,())
+
 class ModelloAB(Settimana):
  def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0,*,concesse=None):
   self.concesse=concessioni_attive(p,step) if concesse is None else concesse
@@ -171,16 +183,12 @@ class ModelloAB(Settimana):
     if not ('it'in(r.riga.get('mercati')or[])and(r.riga['paese']=='italia'or r.riga['paese']in R.GENERICI and r.riga['profilo']=='neutro')):self.regola('solo_italia',v.scelta==0)
   m.add(sum(v.scelta for v in vv)==normal)
   choices={'latte':[],'base':[],'frutta':[]}
-  for fid,f in self.catalogo.foods.items():
-   if not f.get('componente_colazione'):continue
-   gr=self.catalogo.classificazione[fid]['gruppo'];kind='latte'if gr in ('latte','yogurt')else'base'if gr in ('cereali_colazione','fette_biscottate','biscotti_secchi')else'frutta'if gr=='frutta_fresca'else None
-   if kind is None or not self.diagnostica and fid in vietati:continue
-   if not all(isinstance(f.get(c),(int,float))for c in CAMPI.values()):continue
-   rid='componente:'+fid
+  if g==1:self._componenti_disponibili=list(ricette_colazione_componenti(self.catalogo))
+  for fid,kind,ricetta in self._componenti_disponibili:
+   if not self.diagnostica and fid in vietati:continue
+   rid=ricetta.riga['id']
    if rid not in self.ricette_componenti:
-    mass=F(125 if kind=='latte'else 30 if kind=='base'else 150);ns={k:mass*F(str(f[c]))/100 for k,c in CAMPI.items()}
-    d={'id':rid,'name':f.get('name_it')or f['name'],'meal_slot':'colazione','prep_min':0,'paese':'italia','profilo':'neutro','mercati':['it'],'attrezzi':[],'freddo':True,'tecnica':'semplice','occasione':'quotidiano','health_score':8.5,'trasportabile':True,'ruoli_coperti':['latticino'if kind=='latte'else'base_amidacea'if kind=='base'else'frutta'],'_ab_componente':fid,'_ab_pronto_originale':True}
-    self.ricette_componenti[rid]=Ricetta(d,({'food_id':fid,'grams':float(mass)},),mass,ns['kcal']/mass,True,None,None,ns,())
+    self.ricette_componenti[rid]=ricetta
     self.ammessi.append(self.ricette_componenti[rid])
    self.gruppi_quote[rid]=None
    v=self.aggiungi(g,pasto,self.ricette_componenti[rid],None);vv.append(v);choices[kind].append(v.scelta);self.componenti.append(v)

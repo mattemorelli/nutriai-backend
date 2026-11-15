@@ -13,7 +13,7 @@ import time
 
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
-from . import ab, servizio_ab
+from . import ab, capacita_ab, servizio_ab
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
@@ -30,7 +30,6 @@ RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
 GRADINI_PARALLELI = ((0, 4), (2, 3), (ab.PASSO_C, 3))
 GRADINI_CON_D = ((0, 3), (2, 2), (ab.PASSO_C, 3), (ab.ULTIMO_PASSO, 2))
-ATTESA_GRADINO_INFERIORE_S = 3.0
 
 
 def _deriva_seme(seme, k):
@@ -126,10 +125,12 @@ def _diagnostica(out, t0, tentativi, tempi):
 
 def _senza_piano(request, inizio, status):
     chiusura, spiegazione = {
+        'IMPOSSIBILE_CAPACITA': ('impossibile_capacita', 'Il limite superiore delle calorie disponibili è sotto il minimo richiesto.'),
         'INFEASIBLE': ('impossibilita_dimostrata', 'CP-SAT ha dimostrato che il modello integrale non ammette piani.'),
         'UNKNOWN': ('tempo_esaurito', 'La ricerca è terminata senza trovare un piano nel tempo disponibile.'),
         'INTERROTTO': ('processo_interrotto', 'Almeno un processo di ricerca è stato interrotto prima di concludere.'),
     }[status]
+    # Il giudice distingue le prove CP-SAT da un limite aritmetico.
     out = servizio_ab.vuoto(request, status, [], 0, (time.monotonic() - inizio) * 1000, spiegazione)
     # Il formato del giudice riserva la dichiarazione formale ai nuclei minimi.
     out['motivo'].update(chiusura=chiusura, spiegazione=[spiegazione])
@@ -147,6 +148,14 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante=''):
     qualita_migliore = (-1, 0)
     tempi = {'costruzione_ms': 0, 'fase1_ms': 0, 'fase2_ms': 0, 'per_tentativo': []}
     with ab.contesto(profilo, step, componenti):
+        inizio_capacita = time.monotonic()
+        capacita = capacita_ab.limite(cat, profilo)
+        capacita['tempo_ms'] = (time.monotonic() - inizio_capacita) * 1000
+        tempi['capacita'] = capacita
+        if capacita['impossibile']:
+            out = _senza_piano(request, t0, 'IMPOSSIBILE_CAPACITA')
+            out['motivo']['capacita'] = capacita
+            return _diagnostica(out, t0, tentativi, tempi)
         costruzione = time.monotonic()
         w = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, step)
         w.num_workers_ricerca = workers
@@ -222,9 +231,14 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
     else:
         esiti = [risultati.get(step, (None, None))[0] for step, _ in gradini]
         stati = [out['motivo']['status'] if out is not None else 'INTERROTTO' for out in esiti]
-        status = ('INFEASIBLE' if all(s == 'INFEASIBLE' for s in stati)
+        status = ('IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati)
+                  else 'INFEASIBLE' if all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
                   else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
         out = _senza_piano(request, inizio, status)
+        if status == 'IMPOSSIBILE_CAPACITA':
+            out['motivo']['capacita_per_gradino'] = {
+                f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini
+            }
         primo = next((esito for esito in esiti if esito is not None), None)
         if primo is not None:
             out['diagnostica'].update(primo['diagnostica'])
@@ -239,6 +253,10 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
                 'errore' if step in errori else 'interrotto'
             ),
             **({'tempo_ms': risultati[step][0]['tempo_ms']} if step in risultati and step not in errori else {}),
+            **({'capacita': risultati[step][0]['diagnostica']['due_fasi_tempi']['capacita']}
+               if step in risultati and step not in errori
+               and 'capacita' in risultati[step][0]['diagnostica'].get('due_fasi_tempi', {})
+               else {}),
             'status': ('ERRORE' if step in errori else risultati[step][0].get('motivo', {}).get('status')
                        if step in risultati and risultati[step][0]['esito'] != 'piano'
                        else 'PIANO' if step in risultati else 'INTERROTTO'),
@@ -291,7 +309,6 @@ def _attendi_gradini(dati, gradini, scadenza):
     conservato = None
     pendenti = {}
     conclusi = {}
-    termine = scadenza
 
     def chiudi_se_non_conservato(figlio):
         if figlio is not conservato:
@@ -309,23 +326,15 @@ def _attendi_gradini(dati, gradini, scadenza):
                 ingresso = json.dumps({**dati, 'passo': step, 'worker': workers})
                 pendenti[lettori.submit(_leggi_gradino, figlio, ingresso, conserva)] = step
             while pendenti:
-                pronti, _ = wait(pendenti, timeout=max(0, termine - time.monotonic()), return_when=FIRST_COMPLETED)
+                pronti, _ = wait(pendenti, timeout=max(0, scadenza - time.monotonic()), return_when=FIRST_COMPLETED)
                 if not pronti:
                     break
                 for futuro in pronti:
                     conclusi[pendenti.pop(futuro)] = futuro.result()
-                ordinari = [(step, fine) for step, (fine, out, _) in conclusi.items()
-                            if step!=ab.ULTIMO_PASSO and fine<=termine and out and out['esito']=='piano']
-                if ordinari:
-                    termine = min(scadenza, min(fine for _, fine in ordinari) + ATTESA_GRADINO_INFERIORE_S)
-                    migliore = min(step for step, fine in ordinari if fine <= termine)
-                    if not any(step < migliore for step in pendenti.values()):
-                        break
-                # Un piano D in attesa non avvia il timer dei 3 s.
-                elif not any(step!=ab.ULTIMO_PASSO for step in pendenti.values()):
-                    if ab.ULTIMO_PASSO in conclusi:
-                        break
-            ricevuti = {step: (out, errore) for step, (fine, out, errore) in conclusi.items() if fine <= termine}
+                fine_a, piano_a, _ = conclusi.get(0, (0, None, None))
+                if fine_a <= scadenza and piano_a and piano_a['esito'] == 'piano':
+                    break
+            ricevuti = {step: (out, errore) for step, (fine, out, errore) in conclusi.items() if fine <= scadenza}
             if conserva:
                 piani = [step for step, (out, _) in ricevuti.items() if out and out['esito']=='piano']
                 if piani:

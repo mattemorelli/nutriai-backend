@@ -9,7 +9,7 @@ const MICRO=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g
 const AI={vitamin_b12_ug_100g:4,iodine_ug_100g:150,vitamin_d_ug_100g:15,epa_dha_mg_100g:250};
 const CONCESSIONI=new Set(['calorie_media','varieta_settimanale','olio_minimo','modelli','ingrediente_giornaliero','spuntini','amido_unico']);
 const GRADINI_QUOTA_MINIMA=new Set(['AB_2','AB_6','AB_7']);
-const SOGLIA_ALTA=3300,LIMITE_GENERAZIONE_MS=60000;
+const SOGLIA_ALTA=3300,SOGLIA_TERZO_SPUNTINO=3200,LIMITE_GENERAZIONE_MS=60000;
 const AMIDI_ALT=[{pane:80,patate:330,cereali_colazione:60,fette_biscottate:40,biscotti_secchi:50,farine_cereali:105},
                  {pane:90,patate:375,cereali_colazione:70,fette_biscottate:45,biscotti_secchi:55,farine_cereali:120}];
 const PROTEINE_ALTE={carne_rossa:125,carne_bianca:185,pesce_fresco:225,pesce_conservato:100,uova:125,legumi:250,
@@ -54,7 +54,9 @@ function provaRisolutore(piano,profilo,foto){
    quoteMinime.set(c.gruppo,c.porzioni_mancanti);
    continue;
   }
-  if(!CONCESSIONI.has(c?.regola)||regole.has(c.regola)||typeof c.frase!=='string'||!c.frase.trim()||c.regola==='spuntini'&&!(profilo.kcal>=3200)||
+  if(!CONCESSIONI.has(c?.regola)||regole.has(c.regola)||typeof c.frase!=='string'||!c.frase.trim()||
+     c.regola==='spuntini'&&(!(profilo.kcal>=SOGLIA_TERZO_SPUNTINO)||!['AB_6','AB_7'].includes(piano.gradino?.id)||
+                            profilo.numero_spuntini!=null&&profilo.numero_spuntini!==3)||
      c.regola==='amido_unico'&&(!(profilo.kcal>=SOGLIA_ALTA)||piano.gradino?.id!=='AB_7'))
    return {ok:false,motivo:'Concessione non ammessa per il profilo, duplicata o priva della frase italiana'};
   regole.add(c.regola);
@@ -89,7 +91,8 @@ async function valuta(piano,p,foto){
  if(piano.esito==='impossibile')return {esito:violazioni.length||proof.inconclusa?'FALLISCE':'IMPOSSIBILE DICHIARATO',criteri:Object.fromEntries(rigid.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'NON VALUTABILE'])),violazioni,registrati};
  if(!Array.isArray(piano.giorni)||piano.giorni.length!==7||new Set(piano.giorni.map(g=>g.giorno)).size!==7)throw Error('Sette giorni distinti richiesti');
  const relax=new Set(proof.ok?piano.concessioni.map(c=>c.regola):[]);
- const eff={media:relax.has('calorie_media')?.05:.03,varieta:relax.has('varieta_settimanale')?3:2,spuntini:relax.has('spuntini')?3:2,olioMin:relax.has('olio_minimo')?3:5,completi:relax.has('modelli')?3:2,ingrediente:relax.has('ingrediente_giornaliero')?3:2};
+ const treSpuntiniScelti=p.kcal>=SOGLIA_TERZO_SPUNTINO&&p.numero_spuntini===3;
+ const eff={media:relax.has('calorie_media')?.05:.03,varieta:relax.has('varieta_settimanale')?3:2,spuntini:treSpuntiniScelti||relax.has('spuntini')?3:2,olioMin:relax.has('olio_minimo')?3:5,completi:relax.has('modelli')?3:2,ingrediente:relax.has('ingrediente_giornaliero')?3:2};
  const fasciaAlta=p.kcal>=SOGLIA_ALTA,spuntiniCorretto=fasciaAlta&&[0,1].includes(p.numero_spuntini);
  const spuntiniRichiesti=spuntiniCorretto?2:p.numero_spuntini;
  if(spuntiniCorretto)registrati.avvisi_attesi.push('spuntini_minimi');

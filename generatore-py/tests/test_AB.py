@@ -29,6 +29,14 @@ def test_terzo_spuntino_soglia_e_scelta_utente(kcal,scelti,massimo):
  with contesto(p,0,concesse=concesse):
   assert R.SPUNTINI_MAX==massimo and R.TOLLERANZA_MEDIA==F(3,100) and R.OLIO_MINIMO_G==5
 
+@pytest.mark.parametrize('kcal,scelti,massimo', [(3200,3,3), (3199,3,2), (3200,None,2)])
+def test_terzo_spuntino_nei_gradini_a_e_b(kcal,scelti,massimo):
+ p={**P,'kcal':kcal,'numero_spuntini':scelti}
+ for step in (0,2):
+  assert 'spuntini' not in concessioni_attive(p,step)
+  with contesto(p,step):
+   assert R.SPUNTINI_MAX==massimo
+
 def test_AR_e_PRI_per_sesso_eta_e_dieta():
  assert target_micro({**P,'sesso':'F','eta':24,'dieta':'vegano'})=={'calcium_mg_100g':860,'iron_mg_100g':7,'zinc_mg_100g':8.9,'folate_ug_dfe_100g':250}
  assert target_micro({**P,'sesso':'F','eta':50},True)['iron_mg_100g']==11

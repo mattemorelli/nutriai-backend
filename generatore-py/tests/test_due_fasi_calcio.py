@@ -164,9 +164,9 @@ def test_punto_integrale_riutilizzato_solo_se_supera_i_ricontrolli(monkeypatch, 
 
 @pytest.mark.parametrize(('ritardi', 'atteso'), [
     ((.04, .12, .25), 0),
-    ((.13, .30, .04), 0),
-    ((.65, .14, .04), 2),
-    ((.65, .45, .04), ab.PASSO_C),
+    ((.50, .30, .04), 0),
+    ((1.5, .14, .04), 2),
+    ((1.5, 1.5, .04), ab.PASSO_C),
 ])
 def test_selezione_gradino_e_arresto_degli_altri_processi(monkeypatch, richiesta, ritardi, atteso):
     avvia = subprocess.Popen
@@ -187,12 +187,12 @@ print(json.dumps({'esito': 'piano', 'gradino': {'id': 'AB_'+str(dati['passo'])},
         return figlio
 
     monkeypatch.setattr(subprocess, 'Popen', avvia_finto)
-    monkeypatch.setattr(due_fasi_calcio, 'ATTESA_GRADINO_INFERIORE_S', .24)
+    monkeypatch.setattr(due_fasi_calcio, 'TOT_S', due_fasi_calcio.MARGINE_COORDINATORE_S + .90)
     out = due_fasi_calcio.genera_due_fasi(richiesta, None)
     assert out['gradino']['id'] == f'AB_{atteso}'
     assert len(processi) == 3 and all(p.poll() is not None for p in processi)
     assert [x['worker'] for x in out['diagnostica']['gradini_paralleli']] == [4, 3, 3]
-    assert out['tempo_ms'] < 600
+    assert out['tempo_ms'] < 1000
 
 
 def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, catalogo):
@@ -300,7 +300,6 @@ print(json.dumps({'esito':'piano' if ok else 'impossibile','gradino':{'id':f'AB_
         return avvia([sys.executable, '-B', '-c', codice, str(int(ordinario))], **kwargs)
 
     monkeypatch.setattr(subprocess, 'Popen', lavoratore)
-    monkeypatch.setattr(due_fasi_calcio, 'ATTESA_GRADINO_INFERIORE_S', .1)
     out = due_fasi_calcio.genera_due_fasi({**richiesta, 'kcal': 3300}, None)
     assert out['gradino']['id'] == ('AB_6' if ordinario else 'AB_7')
     assert out['tempo_ms'] >= 440
@@ -324,6 +323,24 @@ def test_chiusura_distingue_prova_timeout_e_interruzione(monkeypatch, richiesta,
     assert out['motivo']['chiusura'] == chiusura
     assert out['motivo']['minimo_dimostrato'] is False
     assert [g['status'] for g in out['diagnostica']['gradini_paralleli']] == [s or 'INTERROTTO' for s in stati]
+
+
+def test_capacita_insufficiente_salva_la_prova_senza_costruire_il_modello(monkeypatch, richiesta, catalogo):
+    def non_costruire(*args):
+        pytest.fail('Il limite insufficiente deve precedere la costruzione del modello')
+
+    monkeypatch.setattr(ab, 'ModelloAB', non_costruire)
+    profilo = {**richiesta['profilo'], 'kcal': 5000, 'giorni_cucina': [], 'numero_spuntini': 2}
+    inizio = time.monotonic()
+    out = due_fasi_calcio._cerca_gradino({**richiesta, 'profilo': profilo, 'kcal': 5000},
+                                        catalogo, inizio, inizio + 60, 0, 3)
+    assert out['motivo']['status'] == 'IMPOSSIBILE_CAPACITA'
+    prova = out['motivo']['capacita']
+    assert prova['tempo_ms'] < 1000
+    assert (prova['limite_kcal'] < prova['minimo_kcal']
+            or prova['limite_media_kcal'] < prova['minimo_media_kcal'])
+    assert prova['pasto_maggiore'] in ('colazione', 'pranzo', 'cena', 'spuntino')
+    assert out['diagnostica']['due_fasi_tentativi'] == []
 
 
 def test_generazione_bloccata_termina_entro_il_limite_esterno(monkeypatch, tmp_path):

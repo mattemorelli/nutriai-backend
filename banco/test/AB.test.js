@@ -25,9 +25,37 @@ test('A-B: le concessioni ammesse sono dichiarate per nome senza prove',()=>{
  assert.equal(provaRisolutore(piano('amido_unico'),p,foto).ok,false);
  assert.equal(provaRisolutore(piano('sale'),p,foto).ok,false);
  assert.equal(provaRisolutore(piano('modelli','modelli'),p,foto).ok,false);
- assert.equal(provaRisolutore(piano('spuntini'),{...p,kcal:3199},foto).ok,false);
- assert.equal(provaRisolutore(piano('spuntini'),{...p,kcal:3200},foto).ok,true);
+ const spuntini={...piano('spuntini'),gradino:{id:'AB_6'}};
+ assert.equal(provaRisolutore(spuntini,{...p,kcal:3199,numero_spuntini:null},foto).ok,false);
+ assert.equal(provaRisolutore(spuntini,{...p,kcal:3200,numero_spuntini:null},foto).ok,true);
  assert.equal(provaRisolutore({esito:'impossibile',concessioni:[],ricerca_esaurita:true,motivo:{minimo_dimostrato:true}},p,foto).ok,false);
+});
+for(const [nome,kcal,scelti,troppi] of [
+ ['sopra soglia con scelta di tre',3200,3,false],
+ ['sotto soglia con scelta di tre',3199,3,true],
+ ['sopra soglia flessibile',3200,null,true],
+])test('A-B spuntini: '+nome,async()=>{
+ for(const id of ['AB_0','AB_2','AB_6']){
+  const piano=structuredClone(g.piano);
+  piano.gradino={id};
+  piano.concessioni=[];
+  for(const giorno of piano.giorni){
+   const pasti=giorno.pasti.filter(m=>m.tipo!=='spuntino');
+   const [pasto]=giorno.pasti.filter(m=>m.tipo==='spuntino');
+   assert(pasto);
+   giorno.pasti=[...pasti,...[1,2,3].map(n=>({...pasto,id:'spuntino_'+n}))];
+   for(const k of Object.keys(giorno.totali))
+    giorno.totali[k]=giorno.pasti.flatMap(m=>m.piatti).reduce((sum,d)=>sum+d.totali[k],0);
+  }
+  const profilo={...p,kcal,numero_spuntini:scelti};
+  const {violazioni}=await valuta(piano,profilo,foto);
+  assert.equal(violazioni.filter(v=>v.criterio==='spuntini'&&v.messaggio==='Troppi spuntini').length,troppi?7:0);
+  if(id==='AB_6'&&scelti===null){
+   piano.concessioni=[{regola:'spuntini',frase:'Terzo spuntino ammesso.'}];
+   const conConcessione=await valuta(piano,profilo,foto);
+   assert(!conConcessione.violazioni.some(v=>['spuntini','concessioni'].includes(v.criterio)));
+  }
+ }
 });
 test('A-B: una ricerca inconclusa fallisce senza violazioni di un piano',async()=>{
  const r=await valuta({versione_formato:1,esito:'impossibile',tempo_ms:19500,concessioni:[],
