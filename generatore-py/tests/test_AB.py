@@ -50,6 +50,15 @@ def piccolo():
  foto={'tabelle':{k:{'righe':v}for k,v in {'foods':foods,'dishes':ds,'dish_ingredients':ii,'categorie_alimenti':[]}.items()}}
  return prepara_catalogo(Catalogo(foto,{'x':{'gruppo':'legumi','gruppo_regex':'legumi'}}))
 
+
+@pytest.mark.parametrize('step', (0, 2))
+@pytest.mark.parametrize('kcal, scelti, terzo', [(3200, 3, True), (3199, 3, False), (3200, None, False)])
+def test_modello_ab_costruisce_il_terzo_spuntino_solo_se_ammesso(step, kcal, scelti, terzo):
+ p = {**P, 'kcal': kcal, 'numero_spuntini': scelti}
+ with contesto(p, step):
+  modello = ModelloAB(piccolo(), p, 101, 80, False, step)
+ assert {g for g, pasto in modello.pasti if pasto == 'spuntino_3'} == (set(range(1, 8)) if terzo else set())
+
 def test_voto_salute_assumption_reale_non_filtro_euristico():
  cat=piccolo()
  with contesto(P,ULTIMO_PASSO):
