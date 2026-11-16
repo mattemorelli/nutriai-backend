@@ -1,4 +1,7 @@
-"""Ricerca A-B in due fasi, con gradini di concessioni in parallelo."""
+"""Ricerca A-B in due fasi, con gradini di concessioni in parallelo.
+
+QUADRIO_SUGGERIMENTO_LINEARE=1 abilita il rilassamento sperimentale dalla CLI.
+"""
 
 import copy
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -23,6 +26,7 @@ TOT_S = 60.0
 MARGINE_COORDINATORE_S = 2.5
 FASE1_S = (4.0, 1.5)
 FASE2_S = 5.0
+RILASSAMENTO_S = 8.0
 MINIMO_TENTATIVO_S = 4.0
 MINIMO_ULTIMO_SOLVE_S = 0.75
 MINIMO_FASE2_S = 1.0
@@ -137,7 +141,7 @@ def _senza_piano(request, inizio, status):
     return out
 
 
-def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante=''):
+def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, lineare=False):
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     fine_ricerca = deadline - RISERVA_USCITA_S
     seme = request['seme']
@@ -160,6 +164,18 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante=''):
         w = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, step)
         w.num_workers_ricerca = workers
         tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
+        hint_lineare = None
+        if lineare:
+            from .rilassamento_lineare_ab import prepara
+            scadenza_lp = min(time.monotonic() + RILASSAMENTO_S, fine_ricerca - MINIMO_TENTATIVO_S)
+            if time.monotonic() < scadenza_lp:
+                hint_lineare, prova_lp = prepara(w, scadenza_lp)
+                tempi['rilassamento_lineare'] = prova_lp
+                if prova_lp['certificato'] is not None:
+                    out = _senza_piano(request, t0, 'IMPOSSIBILE_CAPACITA')
+                    out['motivo']['spiegazione'] = ['Il rilassamento lineare è impossibile con un certificato verificato.']
+                    out['motivo']['capacita'] = prova_lp
+                    return _diagnostica(out, t0, tentativi, tempi)
 
         while fine_ricerca - (inizio1 := time.monotonic()) >= MINIMO_ULTIMO_SOLVE_S:
             k = len(tentativi)
@@ -169,6 +185,9 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante=''):
                 inizio2, limite2 = inizio1, fine_ricerca
                 hint, punto = hint_migliore, punto_migliore
                 tempi['tentativo_integrale_lungo'] = True
+            elif hint_lineare:
+                inizio2, limite2 = inizio1, min(inizio1 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
+                hint, punto = hint_lineare, None
             else:
                 limite1 = min(inizio1 + FASE1_S[k % len(FASE1_S)], fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
                 hint = _fase1(w, seme_solver, limite1) if fine_ricerca - inizio1 >= MINIMO_TENTATIVO_S else {}
@@ -210,7 +229,7 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante=''):
     return _diagnostica(out, t0, tentativi, tempi)
 
 
-def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
+def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
@@ -218,6 +237,8 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
         raise ValueError('QUADRIO_RICERCA_LUNGA deve essere X, Y oppure vuoto')
     if variante:
         dati['variante'] = variante
+    if lineare:
+        dati['lineare'] = True
     if cat0 is not None:
         dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
     gradini = GRADINI_CON_D if request['kcal']>=ab.SOGLIA_ALTA else GRADINI_PARALLELI
@@ -239,6 +260,8 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
             out['motivo']['capacita_per_gradino'] = {
                 f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini
             }
+            if any(cap.get('certificato') for cap in out['motivo']['capacita_per_gradino'].values()):
+                out['motivo']['spiegazione'] = ['Nessun gradino supera i controlli di capacità verificati.']
         primo = next((esito for esito in esiti if esito is not None), None)
         if primo is not None:
             out['diagnostica'].update(primo['diagnostica'])
@@ -257,6 +280,10 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
                if step in risultati and step not in errori
                and 'capacita' in risultati[step][0]['diagnostica'].get('due_fasi_tempi', {})
                else {}),
+            **({'rilassamento_lineare': risultati[step][0]['diagnostica']['due_fasi_tempi']['rilassamento_lineare']}
+               if step in risultati and step not in errori
+               and 'rilassamento_lineare' in risultati[step][0]['diagnostica'].get('due_fasi_tempi', {})
+               else {}),
             'status': ('ERRORE' if step in errori else risultati[step][0].get('motivo', {}).get('status')
                        if step in risultati and risultati[step][0]['esito'] != 'piano'
                        else 'PIANO' if step in risultati else 'INTERROTTO'),
@@ -268,6 +295,8 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante=''):
     ]
     if variante:
         out['diagnostica']['esperimento_ricerca_lunga'] = variante
+    if lineare:
+        out['diagnostica']['suggerimento_lineare'] = True
     out['tempo_ms'] = (time.monotonic() - inizio) * 1000
     return out
 
@@ -356,12 +385,14 @@ def _lavoratore(dati):
         catalogo = Catalogo(*dati['catalogo'])
     else:
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
-    return _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'], dati.get('variante', ''))
+    return _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'],
+                         dati.get('variante', ''), lineare=dati.get('lineare', False))
 
 
 def main():
     inizio = time.monotonic() if _INIZIO_CLI is None else _INIZIO_CLI
     variante = os.environ.get('QUADRIO_RICERCA_LUNGA', '')
+    lineare = os.environ.get('QUADRIO_SUGGERIMENTO_LINEARE') == '1'
     from .main import blocca_rete
     blocca_rete()
     try:
@@ -373,7 +404,8 @@ def main():
             seme = dati['seme']
             if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
                 raise ValueError('Seme fuori intervallo uint32 del formato v1')
-            out = genera_due_fasi(dati, None, inizio=inizio, variante=variante)
+            opzioni = {'lineare': True} if lineare else {}
+            out = genera_due_fasi(dati, None, inizio=inizio, variante=variante, **opzioni)
         json.dump(out, sys.stdout, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         sys.stdout.write("\n")
         sys.stdout.flush()

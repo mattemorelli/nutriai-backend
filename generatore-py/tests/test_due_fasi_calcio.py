@@ -283,6 +283,47 @@ def test_la_cli_legge_la_variante_prima_di_pulire_l_ambiente(monkeypatch, capsys
     assert json.loads(capsys.readouterr().out) == {'variante': 'Y'}
 
 
+@pytest.mark.parametrize('opzione, lineare', [(None, False), ('0', False), ('1', True)])
+def test_la_cli_abilita_il_rilassamento_solo_con_opzione_esplicita(monkeypatch, capsys, opzione, lineare):
+    from io import StringIO
+    from quadrio_gen import main
+
+    chiave = 'QUADRIO_SUGGERIMENTO_LINEARE'
+    monkeypatch.delenv(chiave, raising=False)
+    if opzione is not None:
+        monkeypatch.setenv(chiave, opzione)
+    monkeypatch.setattr(main, 'blocca_rete', lambda: monkeypatch.delenv(chiave, raising=False))
+    monkeypatch.setattr(sys, 'argv', ['due_fasi_calcio.py'])
+    monkeypatch.setattr(sys, 'stdin', StringIO('{"seme":101}'))
+    monkeypatch.setattr(due_fasi_calcio, 'genera_due_fasi',
+                        lambda req, cat, **kwargs: {'lineare': kwargs.get('lineare', False)})
+    assert due_fasi_calcio.main() == 0
+    assert json.loads(capsys.readouterr().out) == {'lineare': lineare}
+
+
+@pytest.mark.parametrize('certificato', [None, {'righe_usate': 2}])
+def test_gradino_usa_l_hint_lp_o_si_ferma_con_prova(monkeypatch, richiesta, catalogo, certificato):
+    from quadrio_gen import rilassamento_lineare_ab
+
+    def vietato(*args):
+        pytest.fail('Percorso di ricerca inatteso')
+
+    def risolvi(request, w, t0, deadline, prove, *, seme_solver, hint_integrale):
+        assert certificato is None
+        assert hint_integrale == {123: 1}
+        return None
+
+    inizio = time.monotonic()
+    monkeypatch.setattr(ab, 'ModelloAB', lambda *args: SimpleNamespace())
+    monkeypatch.setattr(due_fasi_calcio, '_fase1', vietato)
+    monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', vietato)
+    monkeypatch.setattr(servizio_ab, 'esegui_modello', risolvi)
+    monkeypatch.setattr(rilassamento_lineare_ab, 'prepara',
+                        lambda *args: ({123: 1}, {'certificato': certificato}))
+    out = due_fasi_calcio._cerca_gradino(richiesta, catalogo, inizio, inizio + 20, 2, 3, lineare=True)
+    assert out['motivo']['status'] == ('IMPOSSIBILE_CAPACITA' if certificato else 'INFEASIBLE')
+
+
 @pytest.mark.parametrize('ordinario', [True, False])
 def test_d_attende_lesito_di_tutti_i_gradini_ordinari(monkeypatch, richiesta, ordinario):
     avvia = subprocess.Popen
