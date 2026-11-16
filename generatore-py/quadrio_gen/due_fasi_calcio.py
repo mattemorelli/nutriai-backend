@@ -21,7 +21,7 @@ from . import ab, capacita_ab, servizio_ab
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
-from .solve_scadenza import entro
+from .solve_scadenza import ENV_LOG_TEMPI, entro, registra_tempo, tempo_gradino
 
 CALCIO = 'calcium_mg_100g'
 TOT_S = 60.0
@@ -163,9 +163,11 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
             out['motivo']['capacita'] = capacita
             return _diagnostica(out, t0, tentativi, tempi)
         costruzione = time.monotonic()
+        tempo_gradino('costruzione_inizio')
         w = ab.ModelloAB(cat, profilo, seme, request['protein_g_min'], False, step)
         w.num_workers_ricerca = workers
         tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
+        tempo_gradino('costruzione_fine')
         hint_lineare = None
         if lineare:
             from .rilassamento_lineare_ab import prepara
@@ -231,10 +233,13 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
     return _diagnostica(out, t0, tentativi, tempi)
 
 
-def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False):
+def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, log_tempi=None):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
+    if log_tempi:
+        dati['log_tempi'] = log_tempi
+        registra_tempo((log_tempi, None), 'generazione_avvio', istante=inizio)
     if variante not in ('', 'X', 'Y'):
         raise ValueError('QUADRIO_RICERCA_LUNGA deve essere X, Y oppure vuoto')
     if variante:
@@ -336,6 +341,7 @@ def _attendi_gradini(dati, gradini, scadenza):
     if time.monotonic() >= scadenza:
         return {}, True
     ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
+    file_log = dati.get('log_tempi')
     conserva = dati['richiesta'].get('prepara_sostituzioni') is True
     comando = [sys.executable, '-B', '-m', 'quadrio_gen.due_fasi_calcio',
                '--sessione' if conserva else '--lavoratore']
@@ -353,6 +359,8 @@ def _attendi_gradini(dati, gradini, scadenza):
     with ExitStack() as stack, ThreadPoolExecutor(max_workers=len(gradini)) as lettori:
         try:
             for step, workers in gradini:
+                if file_log:
+                    registra_tempo((file_log, step), 'gradino_lancio')
                 figlio = subprocess.Popen(
                     comando, cwd=cartella, env=ambiente, text=True,
                     start_new_session=True,
@@ -367,7 +375,11 @@ def _attendi_gradini(dati, gradini, scadenza):
                 if not pronti:
                     break
                 for futuro in pronti:
-                    conclusi[pendenti.pop(futuro)] = futuro.result()
+                    risultato = futuro.result()
+                    step = pendenti.pop(futuro)
+                    conclusi[step] = risultato
+                    if file_log:
+                        registra_tempo((file_log, step), 'gradino_ricevuto', istante=conclusi[step][0])
                 fine_a, piano_a, _ = conclusi.get(0, (0, None, None))
                 if fine_a <= scadenza and piano_a and piano_a['esito'] == 'piano':
                     break
@@ -380,20 +392,25 @@ def _attendi_gradini(dati, gradini, scadenza):
                     registra(figli[vincitore], token)
                     conservato = figli[vincitore]
         finally:
-            for figlio in figli.values():
+            for step, figlio in figli.items():
                 if figlio is not conservato:
                     interrompi(figlio, gruppo=True)
+                    if file_log and step not in conclusi:
+                        registra_tempo((file_log, step), 'gradino_arresto')
     fuori_tempo = any(fine > scadenza for fine, _, _ in conclusi.values())
     return ricevuti, (bool(pendenti) or fuori_tempo) and time.monotonic() >= scadenza
 
 
 def _lavoratore(dati):
+    file_log = dati.get('log_tempi')
+    log = (file_log, dati['passo']) if file_log else None
+    registra_tempo(log, 'gradino_avvio', istante=_INIZIO_CLI)
     richiesta = dati['richiesta']
     if 'catalogo' in dati:
         catalogo = Catalogo(*dati['catalogo'])
     else:
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
-    with entro(dati['deadline'] - RISERVA_USCITA_S, dati.get('scambio_solve')) as traccia:
+    with entro(dati['deadline'] - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia:
         out = _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'],
                             dati.get('variante', ''), lineare=dati.get('lineare', False))
     out['diagnostica']['arresti_cp_sat'] = traccia
@@ -404,22 +421,30 @@ def main():
     inizio = time.monotonic() if _INIZIO_CLI is None else _INIZIO_CLI
     variante = os.environ.get('QUADRIO_RICERCA_LUNGA', '')
     lineare = os.environ.get('QUADRIO_SUGGERIMENTO_LINEARE') == '1'
+    file_log = os.environ.get(ENV_LOG_TEMPI)
+    log = None
     from .main import blocca_rete
     blocca_rete()
     try:
         sessione = sys.argv[1:] == ['--sessione']
         dati = json.loads(sys.stdin.readline()) if sessione else json.load(sys.stdin)
         if sessione or sys.argv[1:] == ['--lavoratore']:
+            if dati.get('log_tempi'):
+                log = (dati['log_tempi'], dati['passo'])
             out = _lavoratore(dati)
         else:
             seme = dati['seme']
             if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
                 raise ValueError('Seme fuori intervallo uint32 del formato v1')
             opzioni = {'lineare': True} if lineare else {}
+            if file_log:
+                log = (file_log, None)
+                opzioni['log_tempi'] = file_log
             out = genera_due_fasi(dati, None, inizio=inizio, variante=variante, **opzioni)
         json.dump(out, sys.stdout, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         sys.stdout.write("\n")
         sys.stdout.flush()
+        registra_tempo(log, 'gradino_risposta' if log and log[1] is not None else 'generazione_risposta')
         if sessione and out['esito']=='piano':
             from .sostituzioni_ab import esegui_richiesta
             for raw in sys.stdin:

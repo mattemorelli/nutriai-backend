@@ -12,18 +12,23 @@ from tempfile import TemporaryDirectory
 from threading import Lock, Timer
 from time import monotonic
 
+# L’avvio precede anche il caricamento di OR-Tools nel processo isolato.
+_AVVIO_PROCESSO = monotonic() if __name__ == '__main__' else None
+
 from ortools.sat.python import cp_model, cp_model_helper
 
 MAX_SOLVE_S = 30.0
 MARGINE_STOP_S = 3.0
 MARGINE_SEGNALE_S = .05
+ENV_LOG_TEMPI = 'QUADRIO_LOG_TEMPI_CP_SAT'
+_ENV_GRADINO = 'QUADRIO_LOG_GRADINO_CP_SAT'
 _contesto = ContextVar('scadenza_cp_sat', default=None)
 
 
 @contextmanager
-def entro(scadenza, scambio=None):
+def entro(scadenza, scambio=None, *, log=None):
     traccia = []
-    token = _contesto.set((scadenza, traccia, scambio))
+    token = _contesto.set((scadenza, traccia, scambio, log))
     try:
         yield traccia
     finally:
@@ -35,6 +40,27 @@ def nuovo_solver():
     return cp_model.CpSolver() if contesto is None else SolverConScadenza(*contesto)
 
 
+def registra_tempo(log, evento, *, istante=None, **dati):
+    """Traccia facoltativa, esterna al formato del piano e al protocollo del solve."""
+    if log is None:
+        return
+    file, gradino = log
+    riga = {'evento': evento, 'gradino': gradino, 'pid': os.getpid(),
+            'istante': monotonic() if istante is None else istante, **dati}
+    try:
+        with open(file, 'ab', buffering=0) as flusso:
+            flusso.write((json.dumps(riga, separators=(',', ':')) + '\n').encode())
+    except OSError:
+        # Un errore di diagnostica non modifica l'esito della generazione.
+        pass
+
+
+def tempo_gradino(evento):
+    contesto = _contesto.get()
+    if contesto is not None:
+        registra_tempo(contesto[3], evento)
+
+
 def _risposta(testo):
     risposta = cp_model_helper.CpSolverResponse()
     if not risposta.parse_text_format(testo):
@@ -43,11 +69,12 @@ def _risposta(testo):
 
 
 class SolverConScadenza(cp_model.CpSolver):
-    def __init__(self, scadenza, traccia, scambio):
+    def __init__(self, scadenza, traccia, scambio, log):
         super().__init__()
         self.scadenza = scadenza
         self.traccia = traccia
         self.scambio = scambio
+        self.log = log
         self.diagnostica_stop = None
         self._risposta = None
         self._pubblicati = []
@@ -82,12 +109,15 @@ class SolverConScadenza(cp_model.CpSolver):
         self._pubblicati = []
         with TemporaryDirectory(prefix='solve-', dir=self.scambio) as temp:
             cartella = Path(temp)
+            registra_tempo(self.log, 'supervisione_avvio', solve=cartella.name,
+                           workers=self.parameters.num_workers or self.parameters.num_search_workers)
             if monotonic() < self.scadenza:
                 if not model.export_to_file(str(cartella / 'modello.pbtxt')):
                     raise ValueError('Esportazione del modello CP-SAT fallita')
                 (cartella / 'parametri').write_text(str(self.parameters))
+                registra_tempo(self.log, 'esportazione_fine', solve=cartella.name)
             if monotonic() < self.scadenza:
-                inizio, termine, stop = _supervisiona(cartella, self.scadenza)
+                inizio, termine, stop = _supervisiona(cartella, self.scadenza, self.log)
             else:
                 inizio, termine, stop = None, monotonic(), 'budget_esaurito'
             eventi = _leggi_eventi(cartella / 'eventi.jsonl')
@@ -119,6 +149,8 @@ class SolverConScadenza(cp_model.CpSolver):
                             self.diagnostica_stop['candidato_usato'] = numero
                             break
                 self._pubblicati = []
+                registra_tempo(self.log, 'supervisione_risposta', solve=cartella.name,
+                               stato=self._risposta.status.name, arresto=self.diagnostica_stop['arresto'])
                 return self._risposta.status
         if self._pubblicati:
             self._seleziona(len(self._pubblicati))
@@ -126,6 +158,8 @@ class SolverConScadenza(cp_model.CpSolver):
             self._risposta = cp_model_helper.CpSolverResponse()
             self._risposta.status = cp_model.UNKNOWN
             self._risposta.wall_time = self.diagnostica_stop['solve_s']
+        registra_tempo(self.log, 'supervisione_risposta', solve=cartella.name,
+                       stato=self._risposta.status.name, arresto=self.diagnostica_stop['arresto'])
         return self._risposta.status
 
 
@@ -137,8 +171,11 @@ def _leggi_eventi(file):
     return [json.loads(riga) for riga in dati.split(b'\n')[:-1]]
 
 
-def _supervisiona(cartella, scadenza):
+def _supervisiona(cartella, scadenza, log):
     ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
+    if log is not None:
+        ambiente.update({ENV_LOG_TEMPI: log[0], _ENV_GRADINO: str(log[1])})
+        registra_tempo(log, 'processo_lancio', solve=cartella.name)
     comando = [sys.executable, '-B', '-m', __name__, str(cartella), str(scadenza)]
     with subprocess.Popen(comando, cwd=Path(__file__).resolve().parents[1], env=ambiente,
                           stdout=subprocess.PIPE) as figlio:
@@ -153,6 +190,7 @@ def _supervisiona(cartella, scadenza):
         except subprocess.TimeoutExpired:
             figlio.kill()
             termine = monotonic()
+            registra_tempo(log, 'solve_arresto', istante=termine, solve=cartella.name)
             figlio.wait()
             return inizio, termine, 'rigido'
         except BaseException:
@@ -174,14 +212,20 @@ class _Pubblica(cp_model.CpSolverSolutionCallback):
 
 
 def _lavoratore(cartella, scadenza):
+    file = os.environ.get(ENV_LOG_TEMPI)
+    gradino = os.environ.get(_ENV_GRADINO, '')
+    log = (file, int(gradino)) if file and gradino.isdecimal() else None
+    registra_tempo(log, 'processo_avvio', istante=_AVVIO_PROCESSO, solve=cartella.name)
     from .main import blocca_rete
     blocca_rete()
     modello = cp_model.CpModel()
     solver = cp_model.CpSolver()
+    registra_tempo(log, 'lettura_inizio', solve=cartella.name)
     if not modello.proto.parse_text_format((cartella / 'modello.pbtxt').read_text()):
         raise ValueError('Modello CP-SAT non leggibile')
     if not solver.parameters.parse_text_format((cartella / 'parametri').read_text()):
         raise ValueError('Parametri CP-SAT non leggibili')
+    registra_tempo(log, 'lettura_fine', solve=cartella.name)
     with (cartella / 'eventi.jsonl').open('w', buffering=1) as eventi:
         scrittura = Lock()
         def scrivi(tipo, **dati):
@@ -201,11 +245,15 @@ def _lavoratore(cartella, scadenza):
         timer = Timer(residuo - margine, ferma)
         timer.start()
         try:
-            solver.solve(modello, _Pubblica(scrivi))
+            registra_tempo(log, 'solve_inizio', solve=cartella.name)
+            stato = solver.solve(modello, _Pubblica(scrivi))
+            registra_tempo(log, 'solve_fine', solve=cartella.name,
+                           stato=stato.name, wall_s=solver.wall_time)
         finally:
             timer.cancel()
             timer.join()
         scrivi('fine', risposta=str(solver.response_proto))
+        registra_tempo(log, 'risposta_scritta', solve=cartella.name)
 
 
 if __name__ == '__main__':
