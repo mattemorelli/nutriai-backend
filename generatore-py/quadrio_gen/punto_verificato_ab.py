@@ -5,6 +5,7 @@ concessioni,impossibilità o esclusioni di altre scelte dal modello originale.
 """
 import time
 from ortools.sat.python import cp_model
+from .solve_scadenza import nuovo_solver
 
 
 def verifica(w,hint,deadline,budget=.8):
@@ -21,7 +22,7 @@ def verifica(w,hint,deadline,budget=.8):
     remaining=deadline-time.monotonic()
     if remaining<.05:
         return None,{'status':'NON_TENTATO'}
-    solver=cp_model.CpSolver()
+    solver=nuovo_solver()
     solver.parameters.num_search_workers=1
     solver.parameters.random_seed=w.seme%2147483648
     solver.parameters.max_time_in_seconds=min(budget,remaining)

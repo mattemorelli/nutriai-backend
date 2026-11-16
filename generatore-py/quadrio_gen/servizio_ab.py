@@ -55,6 +55,12 @@ def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integ
    days,status,solver=w.risolvi_ab(scadenza)
   else:
    days,status,solver=w.risolvi_ab(scadenza,seme_solver=seme_solver,hint_integrale=hint_integrale)
+  if getattr(solver,'recupero_necessario',False):
+   from .due_fasi_calcio import _recupera_punto
+   for candidato in solver.candidati_recuperati():
+    out=_recupera_punto(request,w,start,scadenza,(candidato,cp_model.FEASIBLE))
+    if out is not None:return out
+   return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'I candidati precedenti all’arresto non hanno superato il ricontrollo esatto.')
   if days is not None and duplicati_colazioni(w,days,aggiungi_tagli=hint_integrale is None):
    if hint_integrale is not None:
     return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Varietà della colazione da verificare in una nuova ricerca.')

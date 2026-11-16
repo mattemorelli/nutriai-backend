@@ -7,6 +7,7 @@ from collections import Counter,defaultdict
 from fractions import Fraction as F
 from math import ceil,lcm
 from ortools.sat.python import cp_model
+from .solve_scadenza import nuovo_solver
 from . import regole as R
 from .ab import contesto,dichiarazioni,target_micro,MICRO,AI,metadati_nutrizionali
 from .alimenti_ab import frutta_verdura
@@ -134,7 +135,7 @@ def ottimizza(w,original,base,deadline,budget=2.5):
             x=w.m.get_int_var_from_proto_index(i);m.add_hint(m.get_int_var_from_proto_index(i),original.value(x))
         remaining=deadline-time.monotonic()
         if remaining<.15:return finish(base,original,'NON_TENTATO_COSTRUZIONE')
-        solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=w.seme%2147483648
+        solver=nuovo_solver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=w.seme%2147483648
         solver.parameters.max_time_in_seconds=max(.01,remaining-.12);solver.parameters.max_deterministic_time=2
         solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0;solver.parameters.repair_hint=False
         status=solver.solve(m)

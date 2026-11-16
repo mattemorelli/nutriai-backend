@@ -7,6 +7,7 @@ suo obiettivo restano intatti per l'eventuale ricerca successiva.
 """
 import time
 from ortools.sat.python import cp_model
+from .solve_scadenza import nuovo_solver
 
 
 def cerca(w, hint, deadline, budget=4):
@@ -27,7 +28,7 @@ def cerca(w, hint, deadline, budget=4):
     remaining = deadline - time.monotonic()
     if remaining < .05:
         return None, {'status': 'NON_TENTATO'}
-    solver = cp_model.CpSolver()
+    solver = nuovo_solver()
     solver.parameters.num_search_workers = 1
     solver.parameters.random_seed = w.seme % 2147483648
     solver.parameters.max_time_in_seconds = min(budget, remaining)

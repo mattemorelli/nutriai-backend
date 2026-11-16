@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import time
 
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
@@ -20,6 +21,7 @@ from . import ab, capacita_ab, servizio_ab
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
+from .solve_scadenza import entro
 
 CALCIO = 'calcium_mg_100g'
 TOT_S = 60.0
@@ -242,7 +244,9 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False):
     if cat0 is not None:
         dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
     gradini = GRADINI_CON_D if request['kcal']>=ab.SOGLIA_ALTA else GRADINI_PARALLELI
-    risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S)
+    with TemporaryDirectory(prefix='quadrio-gradini-') as scambio:
+        dati['scambio_solve'] = scambio
+        risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S)
     piani = {step: out for step, (out, _) in risultati.items() if out and out['esito'] == 'piano'}
     errori = {step: errore for step, (_, errore) in risultati.items() if errore is not None}
     if piani:
@@ -284,6 +288,9 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False):
                if step in risultati and step not in errori
                and 'rilassamento_lineare' in risultati[step][0]['diagnostica'].get('due_fasi_tempi', {})
                else {}),
+            **({'arresti_cp_sat': risultati[step][0]['diagnostica']['arresti_cp_sat']}
+               if step in risultati and step not in errori
+               and 'arresti_cp_sat' in risultati[step][0]['diagnostica'] else {}),
             'status': ('ERRORE' if step in errori else risultati[step][0].get('motivo', {}).get('status')
                        if step in risultati and risultati[step][0]['esito'] != 'piano'
                        else 'PIANO' if step in risultati else 'INTERROTTO'),
@@ -348,6 +355,7 @@ def _attendi_gradini(dati, gradini, scadenza):
             for step, workers in gradini:
                 figlio = subprocess.Popen(
                     comando, cwd=cartella, env=ambiente, text=True,
+                    start_new_session=True,
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 )
                 figli[step] = figlio
@@ -374,7 +382,7 @@ def _attendi_gradini(dati, gradini, scadenza):
         finally:
             for figlio in figli.values():
                 if figlio is not conservato:
-                    interrompi(figlio)
+                    interrompi(figlio, gruppo=True)
     fuori_tempo = any(fine > scadenza for fine, _, _ in conclusi.values())
     return ricevuti, (bool(pendenti) or fuori_tempo) and time.monotonic() >= scadenza
 
@@ -385,8 +393,11 @@ def _lavoratore(dati):
         catalogo = Catalogo(*dati['catalogo'])
     else:
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
-    return _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'],
-                         dati.get('variante', ''), lineare=dati.get('lineare', False))
+    with entro(dati['deadline'] - RISERVA_USCITA_S, dati.get('scambio_solve')) as traccia:
+        out = _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'],
+                            dati.get('variante', ''), lineare=dati.get('lineare', False))
+    out['diagnostica']['arresti_cp_sat'] = traccia
+    return out
 
 
 def main():

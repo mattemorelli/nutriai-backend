@@ -11,7 +11,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
-from . import regole as R
+from . import regole as R, solve_scadenza
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
@@ -294,7 +294,7 @@ class ModelloAB(Settimana):
   remaining=deadline-time.monotonic()
   if remaining<=.05:return None,cp_model.UNKNOWN,None
   checked=None
-  solver=cp_model.CpSolver();solver.parameters.num_workers=getattr(self,'num_workers_ricerca',R.WORKERS_RICERCA_PRINCIPALE)
+  solver=solve_scadenza.nuovo_solver();solver.parameters.num_workers=getattr(self,'num_workers_ricerca',R.WORKERS_RICERCA_PRINCIPALE)
   solver.parameters.random_seed=(self.seme if seme_solver is None else seme_solver)%2147483648
   solver.parameters.interleave_search=True;solver.parameters.share_binary_clauses=False  # deterministico indipendentemente da num_workers, sat_parameters.proto; disattiva la condivisione clausole non necessaria con la ricerca interallacciata e non garantita deterministica dallo stesso commento.
   solver.parameters.log_to_stdout=False;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0
@@ -329,7 +329,7 @@ class ModelloAB(Settimana):
     if (len(self.m.proto.variables)<=20000 and self.profilo['kcal']<=2800)or self.profilo.get('principali_recenti')or self.profilo.get('storico_esiti'):preferenze_hint(self,pm,idx)
     remaining=deadline-time.monotonic()
     if remaining<=0:return None
-    ps=cp_model.CpSolver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
+    ps=solve_scadenza.nuovo_solver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648
     ps.parameters.max_time_in_seconds=min(3,max(.01,remaining-2));ps.parameters.max_deterministic_time=2;ps.parameters.cp_model_probing_level=0;ps.parameters.symmetry_level=0
     pst=ps.solve(pm);self.proiezione_ab={'status':ps.status_name(pst),'tempo_deterministico':round(ps.deterministic_time,3),'variabili':len(pm.proto.variables)}
     if pst in (cp_model.FEASIBLE,cp_model.OPTIMAL):return {v.scelta.index:ps.value(idx[v.scelta.index])for v in self.voci}
@@ -392,7 +392,7 @@ def minimo(cat,p,seme,target,step,deadline):
  def check(groups):
   remaining=deadline-time.monotonic()
   if remaining<=.05:return cp_model.UNKNOWN,None
-  d.m.clear_assumptions();d.m.add_assumptions([v if g in groups else v.Not()for g,v in d.assunzioni.items()]);s=cp_model.CpSolver();s.parameters.num_search_workers=1;s.parameters.random_seed=seme%2147483648;s.parameters.max_time_in_seconds=min(1.5,remaining);s.parameters.cp_model_probing_level=0;s.parameters.symmetry_level=0
+  d.m.clear_assumptions();d.m.add_assumptions([v if g in groups else v.Not()for g,v in d.assunzioni.items()]);s=solve_scadenza.nuovo_solver();s.parameters.num_search_workers=1;s.parameters.random_seed=seme%2147483648;s.parameters.max_time_in_seconds=min(1.5,remaining);s.parameters.cp_model_probing_level=0;s.parameters.symmetry_level=0
   st=s.solve(d.m);return st,s
  st,s=check(set(d.assunzioni))
  if st!=cp_model.INFEASIBLE:return {'status':s.status_name(st)if s else'UNKNOWN','minimo_dimostrato':False,'nucleo':[],'passo':step}

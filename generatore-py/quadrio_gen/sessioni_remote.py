@@ -3,6 +3,8 @@ import atexit
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 import json
+import os
+import signal
 import time
 
 
@@ -10,9 +12,11 @@ _processi = OrderedDict()
 _sessioni = {}
 
 
-def interrompi(figlio):
+def interrompi(figlio, *, gruppo=False):
     try:
-        if figlio.poll() is None:
+        if gruppo:
+            os.killpg(figlio.pid, signal.SIGKILL)
+        elif figlio.poll() is None:
             figlio.kill()
     except ProcessLookupError:
         pass

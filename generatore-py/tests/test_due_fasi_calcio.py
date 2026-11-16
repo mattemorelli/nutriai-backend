@@ -394,15 +394,14 @@ def test_generazione_bloccata_termina_entro_il_limite_esterno(monkeypatch, tmp_p
 import sys
 import time
 from pathlib import Path
-from ortools.sat.python import cp_model
-from quadrio_gen import due_fasi_calcio
+from quadrio_gen import due_fasi_calcio, solve_scadenza
 
 marcatore = Path(sys.argv[1])
 def blocca_solver(*args, **kwargs):
     marcatore.touch()
     time.sleep(70)
 
-cp_model.CpSolver.solve = blocca_solver
+solve_scadenza.SolverConScadenza.solve = blocca_solver
 sys.argv[1:] = ['--lavoratore']
 raise SystemExit(due_fasi_calcio.main())
 '''

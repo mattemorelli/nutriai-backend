@@ -1,0 +1,212 @@
+"""Scadenza esterna per CP-SAT e conservazione dei candidati pubblicati."""
+
+from contextlib import contextmanager
+from contextvars import ContextVar
+import json
+import os
+from pathlib import Path
+import select
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from threading import Lock, Timer
+from time import monotonic
+
+from ortools.sat.python import cp_model, cp_model_helper
+
+MAX_SOLVE_S = 30.0
+MARGINE_STOP_S = 3.0
+MARGINE_SEGNALE_S = .05
+_contesto = ContextVar('scadenza_cp_sat', default=None)
+
+
+@contextmanager
+def entro(scadenza, scambio=None):
+    traccia = []
+    token = _contesto.set((scadenza, traccia, scambio))
+    try:
+        yield traccia
+    finally:
+        _contesto.reset(token)
+
+
+def nuovo_solver():
+    contesto = _contesto.get()
+    return cp_model.CpSolver() if contesto is None else SolverConScadenza(*contesto)
+
+
+def _risposta(testo):
+    risposta = cp_model_helper.CpSolverResponse()
+    if not risposta.parse_text_format(testo):
+        raise ValueError('Risposta CP-SAT non valida')
+    return risposta
+
+
+class SolverConScadenza(cp_model.CpSolver):
+    def __init__(self, scadenza, traccia, scambio):
+        super().__init__()
+        self.scadenza = scadenza
+        self.traccia = traccia
+        self.scambio = scambio
+        self.diagnostica_stop = None
+        self._risposta = None
+        self._pubblicati = []
+
+    @property
+    def _checked_response(self):
+        if self._risposta is None:
+            raise RuntimeError('Solve non ancora eseguito')
+        return self._risposta
+
+    def status_name(self, status=None):
+        return (self.response_proto.status if status is None else status).name
+
+    @property
+    def recupero_necessario(self):
+        return bool(self._pubblicati)
+
+    def candidati_recuperati(self):
+        """Prova dal candidato più recente al primo, aggiornando la scelta in traccia."""
+        for numero in range(len(self._pubblicati), 0, -1):
+            self._seleziona(numero)
+            yield self
+        self.diagnostica_stop['candidato_usato'] = None
+
+    def _seleziona(self, numero):
+        self._risposta = _risposta(self._pubblicati[numero - 1]['risposta'])
+        self._risposta.status = cp_model.FEASIBLE
+        self._risposta.wall_time = self.diagnostica_stop['solve_s']
+        self.diagnostica_stop['candidato_usato'] = numero
+
+    def solve(self, model):
+        self._pubblicati = []
+        with TemporaryDirectory(prefix='solve-', dir=self.scambio) as temp:
+            cartella = Path(temp)
+            if monotonic() < self.scadenza:
+                if not model.export_to_file(str(cartella / 'modello.pbtxt')):
+                    raise ValueError('Esportazione del modello CP-SAT fallita')
+                (cartella / 'parametri').write_text(str(self.parameters))
+            if monotonic() < self.scadenza:
+                inizio, termine, stop = _supervisiona(cartella, self.scadenza)
+            else:
+                inizio, termine, stop = None, monotonic(), 'budget_esaurito'
+            eventi = _leggi_eventi(cartella / 'eventi.jsonl')
+
+        finale = next((e for e in eventi if e['tipo'] == 'fine'), None)
+        if stop == 'naturale' and finale is None:
+            raise RuntimeError('Risposta finale del processo CP-SAT mancante')
+        self._pubblicati = [e for e in eventi if e['tipo'] == 'candidato'
+                            and inizio is not None and e['istante'] <= min(termine, inizio + MAX_SOLVE_S)]
+        morbido = next((e for e in eventi if e['tipo'] == 'stop_morbido'), None)
+        self.diagnostica_stop = {
+            'arresto': 'morbido' if stop == 'naturale' and morbido else stop,
+            'stop_morbido_s': morbido['istante'] - inizio if morbido and inizio is not None else None,
+            'solve_s': max(0., termine - inizio) if inizio is not None else 0.,
+            'candidati_s': [e['istante'] - inizio for e in self._pubblicati],
+            'candidato_usato': None,
+        }
+        self.traccia.append(self.diagnostica_stop)
+        if finale is not None and inizio is not None and finale['istante'] <= min(termine, inizio + MAX_SOLVE_S):
+            self._risposta = _risposta(finale['risposta'])
+            if self._risposta.status != cp_model.UNKNOWN or not self._pubblicati:
+                self.diagnostica_stop['solve_s'] = self._risposta.wall_time
+                if self._risposta.status in (cp_model.FEASIBLE, cp_model.OPTIMAL):
+                    valori = list(self._risposta.solution)
+                    self.diagnostica_stop['candidato_usato'] = 'risposta_finale'
+                    for numero, evento in reversed(list(enumerate(self._pubblicati, 1))):
+                        candidato = _risposta(evento['risposta'])
+                        if list(candidato.solution) == valori:
+                            self.diagnostica_stop['candidato_usato'] = numero
+                            break
+                self._pubblicati = []
+                return self._risposta.status
+        if self._pubblicati:
+            self._seleziona(len(self._pubblicati))
+        else:
+            self._risposta = cp_model_helper.CpSolverResponse()
+            self._risposta.status = cp_model.UNKNOWN
+            self._risposta.wall_time = self.diagnostica_stop['solve_s']
+        return self._risposta.status
+
+
+def _leggi_eventi(file):
+    if not file.exists():
+        return []
+    # SIGKILL può lasciare incompleto solo l'ultimo record. I precedenti sono già fuori dal solver.
+    dati = file.read_bytes()
+    return [json.loads(riga) for riga in dati.split(b'\n')[:-1]]
+
+
+def _supervisiona(cartella, scadenza):
+    ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
+    comando = [sys.executable, '-B', '-m', __name__, str(cartella), str(scadenza)]
+    with subprocess.Popen(comando, cwd=Path(__file__).resolve().parents[1], env=ambiente,
+                          stdout=subprocess.PIPE) as figlio:
+        inizio = None
+        try:
+            if select.select([figlio.stdout], [], [], max(0., scadenza - monotonic()))[0]:
+                riga = os.read(figlio.stdout.fileno(), 128)
+                if riga:
+                    inizio = float(riga)
+            limite = scadenza if inizio is None else min(scadenza, inizio + MAX_SOLVE_S)
+            figlio.wait(timeout=max(0., limite - MARGINE_SEGNALE_S - monotonic()))
+        except subprocess.TimeoutExpired:
+            figlio.kill()
+            termine = monotonic()
+            figlio.wait()
+            return inizio, termine, 'rigido'
+        except BaseException:
+            figlio.kill()
+            raise
+        if figlio.returncode != 0:
+            raise RuntimeError(f'Processo CP-SAT terminato ({figlio.returncode})')
+        termine = monotonic()
+        return inizio, termine, 'naturale' if inizio is not None else 'budget_esaurito'
+
+
+class _Pubblica(cp_model.CpSolverSolutionCallback):
+    def __init__(self, scrivi):
+        super().__init__()
+        self.scrivi = scrivi
+
+    def on_solution_callback(self):
+        self.scrivi('candidato', risposta=str(self.response_proto))
+
+
+def _lavoratore(cartella, scadenza):
+    from .main import blocca_rete
+    blocca_rete()
+    modello = cp_model.CpModel()
+    solver = cp_model.CpSolver()
+    if not modello.proto.parse_text_format((cartella / 'modello.pbtxt').read_text()):
+        raise ValueError('Modello CP-SAT non leggibile')
+    if not solver.parameters.parse_text_format((cartella / 'parametri').read_text()):
+        raise ValueError('Parametri CP-SAT non leggibili')
+    with (cartella / 'eventi.jsonl').open('w', buffering=1) as eventi:
+        scrittura = Lock()
+        def scrivi(tipo, **dati):
+            with scrittura:
+                eventi.write(json.dumps({'tipo': tipo, 'istante': monotonic(), **dati}) + '\n')
+
+        def ferma():
+            solver.stop_search()
+            scrivi('stop_morbido')
+
+        inizio = monotonic()
+        residuo = min(scadenza - inizio, MAX_SOLVE_S)
+        if residuo <= 2 * MARGINE_SEGNALE_S:
+            return
+        print(inizio, flush=True)
+        margine = min(MARGINE_STOP_S, residuo / 10)
+        timer = Timer(residuo - margine, ferma)
+        timer.start()
+        try:
+            solver.solve(modello, _Pubblica(scrivi))
+        finally:
+            timer.cancel()
+            timer.join()
+        scrivi('fine', risposta=str(solver.response_proto))
+
+
+if __name__ == '__main__':
+    _lavoratore(Path(sys.argv[1]), float(sys.argv[2]))
