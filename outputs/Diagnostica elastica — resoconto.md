@@ -1,10 +1,151 @@
 # Diagnostica elastica A–B
 
-**Verifica aritmetica superata. Serie con sorveglianza esterna completata.** Il margine del sale giornaliero è esattamente 0,001 g con `m = 0,000200` e un tetto A–B di 5 g.
+Serie da 300 s con candidato iniziale salvato prima di ogni avvio, seme 101 e 10 worker.
+Nove casi, 260 candidati pubblicati dal callback, oltre ai nove candidati iniziali.
+Classificazioni ANCORA INDECISO 9.
+La classe IMPOSSIBILE DIMOSTRATO si riferisce al modello diagnostico a zero scarti, con i margini proporzionali documentati sotto.
+CP-SAT ha ricevuto un hint completo e verificato contro ogni vincolo del proto. I tempi reali includono l’avvio e la rilettura del modello già preparato.
 
-Nove corse, tutte `INTERROTTO_ESTERNO`, cinque con arresto rigido e quattro con arresto morbido. Sono stati salvati e recuperati 42 candidati in quattro casi. Cinque casi sono terminati con zero candidati. Nessun candidato recuperato è a zero scarti. Non sono scattati rilanci con hint né giudizi sul piano finito. Tutti i casi restano indecisi. Generazioni in serie, alla corrente, con coperchio aperto e carico a un minuto inferiore a 4 ad ogni avvio.
+In tutti i nove log CP-SAT riconosce esplicitamente l’hint come completo e fattibile entro 0,147 s dall’inizio del solve.
 
-Perimetro `0100b69`, fotografia 2H, seme 101. Ho inventariato otto modelli D e il modello C di BR-E06. Il proto tracciato è stato confrontato con quello costruito senza tracciamento per BR-A09/D e BR-E06/C. I proto coincidono. Gli esiti precedenti `UNKNOWN` rimangono inconclusivi.
+La serie unica è durata circa 66 minuti, incluse le attese del carico sotto 4 fra le corse. Tutti gli avvii sono avvenuti alla corrente e con coperchio aperto. Sette processi hanno restituito dopo StopSearch e due hanno richiesto la terminazione rigida. I due arresti rigidi riguardano BR-A11 ed E05.
+
+## Parte A, candidati della serie precedente
+
+La selezione minimizza il primo obiettivo, cioè il numero di famiglie con scarto. A parità usa la somma degli scarti normalizzati. Il controllo ha letto tutti i 42 candidati della serie a 90 s, senza nuove corse.
+
+| Caso | Candidato | Primo obiettivo |
+| --- | --- | ---: |
+| BR-A11/101 | candidato-00005.json | 14 |
+| BR-A13/101 | candidato-00017.json | 10 |
+| E05/101 | candidato-00005.json | 13 |
+| BR-E06/101 | candidato-00015.json | 7 |
+
+Per BR-A09 il miglior limite inferiore leggibile nel log è **0**.
+
+Le tabelle aggregano le righe con la stessa famiglia, origine e unità. Gli scarti e le percentuali sono sommati sulle righe indicate. Il CSV dei vincoli conserva ogni riga individuale con giorno, pasto e piatto. Tutti gli sforamenti osservati sono di tipo b. Le scelte utente di tipo a restano rigide.
+
+### BR-A11/101
+
+| Famiglia | File e riga | Tipo | Righe | Scarto assoluto | Scarto percentuale |
+| --- | --- | --- | ---: | ---: | ---: |
+| calorie | modello.py:230 | b | 7 | 28084,088400 kcal | 697,306485% |
+| calorie_media | modello.py:249 | b | 1 | 29650,338400 kcal | 99,635464% |
+| fibra | ab.py:254 | b | 7 | 169,355490 g | 677,421960% |
+| frutta_verdura | ab.py:255 | b | 7 | 2568,657000 g | 642,162645% |
+| micronutrienti | ab.py:265 | b | 3 | 5264,713603 mg | 297,318421% |
+| modelli | modello.py:189 | b | 14 | 14,000000 portate | 1400,000000% |
+| modelli | modello.py:209 | b | 1 | 1,000000 portate | 100,000000% |
+| olio_minimo | olio_minimo.py:10 | b | 13 | 0,130000 g | 1,413043% |
+| porzioni | modello.py:143 | b | 40 | 3323,470000 g | 3992,123810% |
+| porzioni | modello.py:96 | b | 40 | 3323,340000 g | 3992,000000% |
+| proteine_minime | modello.py:233 | b | 7 | 552,218936 g | 697,246131% |
+| quote | vincoli_settimana.py:76 | b | 2 | 2,000000 volte | 200,000000% |
+| ripetizioni | vincoli_settimana.py:64 | b | 1 | 9,000000 volte | 300,000000% |
+| spuntini | modello.py:180 | b | 2 | 2,000000 portate | 200,000000% |
+| varieta_giornaliera | varieta.py:14 | b | 12 | 14,000000 volte | 1400,000000% |
+| varieta_settimanale | varieta.py:13 | b | 3 | 20,000000 volte | 666,666667% |
+
+### BR-A13/101
+
+| Famiglia | File e riga | Tipo | Righe | Scarto assoluto | Scarto percentuale |
+| --- | --- | --- | ---: | ---: | ---: |
+| calorie | modello.py:230 | b | 7 | 23787,951550 kcal | 589,582685% |
+| calorie_media | modello.py:249 | b | 1 | 25357,001550 kcal | 85,056301% |
+| micronutrienti | ab.py:265 | b | 2 | 1666,583390 mg | 95,120003% |
+| modelli | modello.py:189 | b | 14 | 14,000000 portate | 1400,000000% |
+| modelli | modello.py:209 | b | 2 | 2,000000 portate | 200,000000% |
+| olio_minimo | olio_minimo.py:10 | b | 12 | 36,000000 g | 391,304348% |
+| proteine_minime | modello.py:233 | b | 7 | 471,954124 g | 529,690375% |
+| quote | vincoli_settimana.py:76 | b | 2 | 2,000000 volte | 200,000000% |
+| spuntini | ab.py:259 | b | 3 | 3,000000 portate | 150,000000% |
+| varieta_giornaliera | varieta.py:14 | b | 5 | 5,000000 volte | 500,000000% |
+| varieta_settimanale | varieta.py:13 | b | 2 | 10,000000 volte | 333,333333% |
+
+### E05/101
+
+| Famiglia | File e riga | Tipo | Righe | Scarto assoluto | Scarto percentuale |
+| --- | --- | --- | ---: | ---: | ---: |
+| calorie | modello.py:230 | b | 7 | 25198,104500 kcal | 699,945403% |
+| calorie_media | modello.py:249 | b | 1 | 26598,104500 kcal | 99,992611% |
+| fibra | ab.py:254 | b | 7 | 174,841300 g | 699,365200% |
+| frutta_verdura | ab.py:255 | b | 7 | 2794,357000 g | 698,587504% |
+| micronutrienti | ab.py:265 | b | 3 | 5355,372185 mg | 299,861347% |
+| modelli | modello.py:155 | b | 9 | 9,000000 portate | 900,000000% |
+| modelli | modello.py:187 | b | 3 | 3,000000 portate | 300,000000% |
+| modelli | modello.py:189 | b | 14 | 14,000000 portate | 1400,000000% |
+| modelli | modello.py:203 | b | 1 | 1,000000 portate | 100,000000% |
+| modelli | modello.py:210 | b | 3 | 3,000000 portate | 300,000000% |
+| olio_minimo | olio_minimo.py:10 | b | 14 | 0,140000 g | 1,521739% |
+| porzioni | modello.py:143 | b | 21 | 1989,350000 g | 2093,533333% |
+| porzioni | modello.py:96 | b | 21 | 1989,210000 g | 2093,400000% |
+| proteine_minime | modello.py:233 | b | 7 | 472,453998 g | 699,931848% |
+| quote | vincoli_settimana.py:76 | b | 2 | 2,000000 volte | 200,000000% |
+| spuntini | ab.py:259 | b | 7 | 14,000000 portate | 700,000000% |
+| varieta_giornaliera | varieta.py:14 | b | 7 | 7,000000 volte | 700,000000% |
+| varieta_settimanale | varieta.py:13 | b | 2 | 12,000000 volte | 400,000000% |
+
+### BR-E06/101
+
+| Famiglia | File e riga | Tipo | Righe | Scarto assoluto | Scarto percentuale |
+| --- | --- | --- | ---: | ---: | ---: |
+| amido_unico | vincoli_settimana.py:56 | b | 2 | 3,000000 portate | 300,000000% |
+| avanzi_giorni_senza_cucina | modello.py:221 | b | 4 | 4,000000 portate | 400,000000% |
+| modelli | modello.py:186 | b | 1 | 1,000000 portate | 100,000000% |
+| modelli | modello.py:187 | b | 2 | 3,000000 portate | 300,000000% |
+| modelli | modello.py:188 | b | 1 | 1,000000 portate | 100,000000% |
+| modelli | modello.py:189 | b | 9 | 9,000000 portate | 900,000000% |
+| modelli | modello.py:203 | b | 1 | 1,000000 portate | 100,000000% |
+| modelli | modello.py:209 | b | 4 | 4,000000 portate | 400,000000% |
+| porzioni | modello.py:113 | b | 6 | 4434,386000 g | 1426,152727% |
+| porzioni | modello.py:135 | b | 5 | 1095,680000 g | 1095,680000% |
+| porzioni | modello.py:143 | b | 25 | 939,417500 g | 1374,856338% |
+| porzioni | modello.py:144 | b | 11 | 12224,442700 g | 3429,113062% |
+| porzioni | modello.py:96 | b | 25 | 937,542500 g | 1373,800000% |
+| porzioni | modello.py:97 | b | 11 | 14400,426700 g | 5423,537150% |
+| ripetizioni | vincoli_settimana.py:74 | b | 3 | 3,000000 volte | 300,000000% |
+| tempo | ab.py:248 | b | 2 | 50,000000 min | 125,000000% |
+| tempo | modello.py:211 | b | 2 | 50,000000 min | 125,000000% |
+| zuccheri_liberi | ab.py:240 | b | 1 | 1,000000 portate | 100,000000% |
+
+## Parte B, serie con candidato iniziale
+
+| Caso | Gradino | Classificazione | Esito | Tempo reale (s) | Candidato 0 | Nuovi candidati | Famiglie iniziali → migliori | Miglior obiettivo | Miglior bound |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BR-A09/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (morbido) | 301,723 | 1 | 5 | 9 → 9 | 763400700919439 | 0 |
+| BR-A11/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (rigido) | 310,207 | 1 | 25 | 14 → 8 | 586749508343233 | 0 |
+| BR-A13/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (morbido) | 301,138 | 1 | 26 | 10 → 8 | 539460295705043 | 0 |
+| BR-A17/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (morbido) | 301,173 | 1 | 28 | 8 → 3 | 219968477388745 | 0 |
+| BR-A19/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (morbido) | 301,386 | 1 | 25 | 8 → 3 | 220043153870863 | 0 |
+| BR-C17/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (morbido) | 301,166 | 1 | 24 | 8 → 8 | 679127973291893 | 0 |
+| E05/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (rigido) | 310,202 | 1 | 4 | 13 → 13 | 953321809560907 | 0 |
+| E06/101 | D | ANCORA INDECISO | INTERROTTO_ESTERNO (morbido) | 302,273 | 1 | 32 | 8 → 3 | 219966541308408 | 0 |
+| BR-E06/101 | C | ANCORA INDECISO | INTERROTTO_ESTERNO (morbido) | 300,759 | 1 | 91 | 7 → 3 | 143909924572478 | 0 |
+
+I nove candidati zero sono disponibili dall’avvio. Per i cinque casi senza candidati precedenti, il punto iniziale usa un piatto ammesso per casella e fattore di porzione 1 rispetto alla ricetta. Gli spuntini rispettano il numero effettivo imposto dalle scelte del profilo nel modello. Il punto è verificato contro tutte le righe elastiche prima di diventare hint. Nella verifica finale tutti gli obiettivi sono ricalcolati dal vettore restituito. Il candidato iniziale e il candidato migliore sono inoltre ricontrollati integralmente contro ogni dominio e ogni vincolo del proto. Ogni candidato migliorativo è salvato con il vettore completo e il suo obiettivo ricalcolato. I bound sono salvati durante la ricerca, anche se occorre terminare il processo.
+
+Il limite interno della diagnostica è 300 s. Il supervisore richiede StopSearch a 300 s reali e termina a 310 s il processo ancora vivo. Una ricerca interrotta con bound zero resta ANCORA INDECISO.
+
+La preparazione dei modelli e dei candidati iniziali è stata completata prima del timer delle corse. Per i quattro candidati importati, il campo `secondi` nel file originale conserva il tempo della precedente pubblicazione. Nella nuova serie questi candidati sono disponibili dall’avvio come candidato 0. Il CSV distingue il candidato iniziale dalle nuove pubblicazioni del callback e riporta anche l’istante effettivo di StopSearch misurato dall’inizio del solve.
+
+## Problemi aperti
+
+- CP-SAT può superare il proprio limite di tempo (153 s su 90 s); da verificare nel generatore vero rispetto al tetto di 45-60 s della prima settimana.
+- In 5 corse su 9 CP-SAT non si è fermato entro 10 s dalla richiesta di arresto (fino a 100,3 s con limite a 90 s).
+
+## Dati e riproduzione
+
+`Diagnostica elastica — risultati.csv` contiene una riga per corsa. `Diagnostica elastica — vincoli.csv` conserva ogni vincolo sforato dei candidati migliori delle parti A e B, con tipo, famiglia, file e riga, giorno, pasto, piatto, unità e scarti. L’archivio `Diagnostica elastica — candidati e log.zip` conserva le due serie, i vettori dei candidati, i log dettagliati, i bound pubblicati e gli hash dei proto preparati.
+
+Le verifiche finali hanno ricalcolato gli obiettivi dei 269 candidati della nuova serie, inclusi i nove iniziali, e hanno controllato integralmente il candidato iniziale e il migliore di ciascun caso contro ogni dominio e vincolo del modello. La prova aritmetica del verificatore comprende divisione intera negativa, prodotti, massimi e guardie booleane.
+
+Comandi dalla radice del repository, dopo aver estratto le richieste e la serie precedente dall’archivio.
+
+```sh
+generatore-py/.venv/bin/python -B diagnostica/prepara_serie_300.py richieste.json corse serie-300
+caffeinate -dimsu generatore-py/.venv/bin/python -B diagnostica/serie_elastica_300.py serie serie-300
+generatore-py/.venv/bin/python -B diagnostica/report_serie_300.py serie-300 outputs
+```
 
 ## Famiglie del gradino D
 
@@ -85,43 +226,5 @@ Ho verificato con frazioni esatte che `5 × (200 / 1.000.000) = 1 / 1.000 g`. La
 
 La prova aritmetica con limite zero restituisce un margine di zero senza eseguire divisioni. Le esclusioni dell’utente sono rigide e fuori dall’obiettivo. Le portate vietate da una regola conservano il denominatore di una portata per calcolare lo scarto percentuale. Ho verificato nei nove modelli che, per ogni termine dei tre vincoli energetici, un coefficiente energetico zero implica anche un coefficiente zero per il nutriente. Quando l’energia effettiva è zero lo scarto è quindi zero e la percentuale si può assegnare direttamente a zero.
 
-## BR-A09/D e i 153 secondi
 
-Nella corsa precedente la preparazione è stata misurata a **10,604 s** e la chiamata a CP-SAT a **153,288 s** a parete, di cui **153,210 s** riportati dal risolutore. I 153 s sono quindi interni a CP-SAT. La corsa precedente non aveva `log_search_progress`, perciò il tempo storico esatto per presolve e ricerca è indisponibile.
-
-Nella ripetizione strumentata la preparazione ha richiesto **10,673 s**. Il log colloca l'inizio del presolve a **0,100 s** dall'ingresso nel risolutore e l'inizio della ricerca a **7,470 s**, quindi circa **7,370 s** di presolve. Dall'inizio della ricerca alla chiamata a `StopSearch` sono trascorsi circa **71,497 s**. Il supervisore ha registrato **INTERROTTO_ESTERNO** dopo **100,068 s** reali con arresto rigido e **0** candidati.
-
-## Esiti della misura richiesta
-
-I tempi reali partono dall’avvio di ogni processo e includono la preparazione. CP-SAT mantiene il limite interno di 90 s, il seme 101 e 10 worker. Il supervisore chiede `StopSearch` a 90 s a parete e termina a 100 s un processo che non ha restituito. L’esito `INTERROTTO_ESTERNO` indica un arresto del supervisore. Il CSV riporta anche lo stato CP-SAT se restituito. Per ciascun candidato completo il callback ha scritto il vettore su disco prima di proseguire. Il conteggio zero è un dato valido.
-
-L’obiettivo minimizza il numero di famiglie con scarto e poi gli scarti normalizzati per riga, arrotondati per eccesso a 0,0001 punti percentuali. I candidati del modello diagnostico mantengono i filtri precedenti al proto. Solo un candidato a zero scarti attiva il rilancio del modello originale con hint e l’eventuale giudizio. Una soluzione positiva senza prova del minimo e qualunque ricerca interrotta restano indecise sulla fattibilità a zero scarti.
-
-| Caso | Gradino | Fase | Esito | Tempo reale (s) | Candidati | Primo (s da CP-SAT) | Famiglie e scarti | Giudice |
-| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
-| BR-A09/101 | D | elastico | INTERROTTO_ESTERNO (rigido) | 100,068 | 0 | — | — | — |
-| BR-A11/101 | D | elastico | INTERROTTO_ESTERNO (rigido) | 100,123 | 5 | 25,875 | 14<br>calorie: 28084,0884 kcal (697,3065% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>calorie_media: 29650,3384 kcal (99,6355% su 1 righe, settimana)<br>fibra: 169,3555 g (677,4220% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>frutta_verdura: 2568,6570 g (642,1626% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>micronutrienti: 5264,7136 mg (297,3184% su 3 righe, settimana)<br>modelli: 15,0000 portate (1500,0000% su 15 righe, g1/cena, g1/pranzo, g2/cena, g2/pranzo, g3/cena, g3/pranzo, g4/cena, g4/pranzo, g5/cena, g5/pranzo, g6/cena, g6/pranzo, g7/cena, g7/pranzo)<br>olio_minimo: 0,1300 g (1,4130% su 13 righe, g1/cena, g2/cena, g2/pranzo, g3/cena, g3/pranzo, g4/cena, g4/pranzo, g5/cena, g5/pranzo, g6/cena, g6/pranzo, g7/cena, g7/pranzo)<br>porzioni: 6646,8100 g (7984,1238% su 80 righe, g1/cena, g1/spuntino_2, g1/spuntino_3, g2/cena, g2/colazione, g2/pranzo, g2/spuntino_1, g2/spuntino_3, g3/cena, g3/colazione, g3/pranzo, g3/spuntino_1, g3/spuntino_2, g3/spuntino_3, g4/cena, g4/colazione, g4/pranzo, g4/spuntino_1, g4/spuntino_2, g4/spuntino_3, g5/cena, g5/colazione, g5/pranzo, g5/spuntino_1, g5/spuntino_2, g5/spuntino_3, g6/cena, g6/colazione, g6/pranzo, g6/spuntino_1, g6/spuntino_2, g6/spuntino_3, g7/cena, g7/colazione, g7/pranzo, g7/spuntino_1, g7/spuntino_2, g7/spuntino_3)<br>proteine_minime: 552,2189 g (697,2461% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>quote: 2,0000 volte (200,0000% su 2 righe, settimana)<br>ripetizioni: 9,0000 volte (300,0000% su 1 righe, settimana)<br>spuntini: 2,0000 portate (200,0000% su 2 righe, g1/spuntino_2, g2/spuntino_3)<br>varieta_giornaliera: 14,0000 volte (1400,0000% su 12 righe, settimana)<br>varieta_settimanale: 20,0000 volte (666,6667% su 3 righe, settimana) | — |
-| BR-A13/101 | D | elastico | INTERROTTO_ESTERNO (rigido) | 100,266 | 17 | 15,344 | 10<br>calorie: 23787,9516 kcal (589,5827% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>calorie_media: 25357,0016 kcal (85,0563% su 1 righe, settimana)<br>micronutrienti: 1666,5834 mg (95,1200% su 2 righe, settimana)<br>modelli: 16,0000 portate (1600,0000% su 16 righe, g1/cena, g1/pranzo, g2/cena, g2/pranzo, g3/cena, g3/pranzo, g4/cena, g4/pranzo, g5/cena, g5/pranzo, g6/cena, g6/pranzo, g7/cena, g7/pranzo)<br>olio_minimo: 36,0000 g (391,3043% su 12 righe, g1/cena, g1/pranzo, g2/cena, g2/pranzo, g3/cena, g3/pranzo, g4/cena, g4/pranzo, g5/cena, g5/pranzo, g6/cena, g7/cena)<br>proteine_minime: 471,9541 g (529,6904% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>quote: 2,0000 volte (200,0000% su 2 righe, settimana)<br>spuntini: 3,0000 portate (150,0000% su 3 righe, g3, g4, g6)<br>varieta_giornaliera: 5,0000 volte (500,0000% su 5 righe, settimana)<br>varieta_settimanale: 10,0000 volte (333,3333% su 2 righe, settimana) | — |
-| BR-A17/101 | D | elastico | INTERROTTO_ESTERNO (morbido) | 92,135 | 0 | — | — | — |
-| BR-A19/101 | D | elastico | INTERROTTO_ESTERNO (morbido) | 92,989 | 0 | — | — | — |
-| BR-C17/101 | D | elastico | INTERROTTO_ESTERNO (morbido) | 93,111 | 0 | — | — | — |
-| E05/101 | D | elastico | INTERROTTO_ESTERNO (rigido) | 100,091 | 5 | 27,704 | 13<br>calorie: 25198,1045 kcal (699,9454% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>calorie_media: 26598,1045 kcal (99,9926% su 1 righe, settimana)<br>fibra: 174,8413 g (699,3652% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>frutta_verdura: 2794,3570 g (698,5875% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>micronutrienti: 5355,3722 mg (299,8613% su 3 righe, settimana)<br>modelli: 30,0000 portate (3000,0000% su 30 righe, g1/cena, g1/pranzo, g2/cena, g2/pranzo, g3/cena, g3/pranzo, g4/cena, g4/pranzo, g5/cena, g5/pranzo, g6/cena, g6/pranzo, g7/cena, g7/pranzo)<br>olio_minimo: 0,1400 g (1,5217% su 14 righe, g1/cena, g1/pranzo, g2/cena, g2/pranzo, g3/cena, g3/pranzo, g4/cena, g4/pranzo, g5/cena, g5/pranzo, g6/cena, g6/pranzo, g7/cena, g7/pranzo)<br>porzioni: 3978,5600 g (4186,9333% su 42 righe, g1/cena, g1/colazione, g1/pranzo, g2/cena, g2/colazione, g2/pranzo, g3/cena, g3/colazione, g3/pranzo, g4/cena, g4/colazione, g4/pranzo, g5/cena, g5/colazione, g5/pranzo, g6/cena, g6/colazione, g6/pranzo, g7/cena, g7/colazione, g7/pranzo)<br>proteine_minime: 472,4540 g (699,9318% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>quote: 2,0000 volte (200,0000% su 2 righe, settimana)<br>spuntini: 14,0000 portate (700,0000% su 7 righe, g1, g2, g3, g4, g5, g6, g7)<br>varieta_giornaliera: 7,0000 volte (700,0000% su 7 righe, settimana)<br>varieta_settimanale: 12,0000 volte (400,0000% su 2 righe, settimana) | — |
-| E06/101 | D | elastico | INTERROTTO_ESTERNO (morbido) | 94,902 | 0 | — | — | — |
-| BR-E06/101 | C | elastico | INTERROTTO_ESTERNO (rigido) | 100,064 | 15 | 52,676 | 7<br>amido_unico: 3,0000 portate (300,0000% su 2 righe, g6/cena, g7/pranzo)<br>avanzi_giorni_senza_cucina: 4,0000 portate (400,0000% su 4 righe, g3/cena, g3/pranzo, g5/pranzo)<br>modelli: 19,0000 portate (1900,0000% su 18 righe, g1/cena, g1/pranzo, g3/cena, g3/pranzo, g4/cena, g4/pranzo, g5/cena, g5/pranzo, g6/cena, g6/pranzo, g7/cena, g7/pranzo)<br>porzioni: 34031,8954 g (14123,1393% su 83 righe, g1/colazione, g1/spuntino_2, g2/cena, g2/colazione, g2/pranzo, g2/spuntino_2, g3/cena, g3/colazione, g3/pranzo, g3/spuntino_1, g4/colazione, g4/spuntino_1, g5/colazione, g5/pranzo, g5/spuntino_2, g6/cena, g6/colazione, g6/pranzo, g6/spuntino_2, g7/cena, g7/colazione, g7/pranzo, g7/spuntino_1)<br>ripetizioni: 3,0000 volte (300,0000% su 3 righe, g7/spuntino_2)<br>tempo: 100,0000 min (250,0000% su 4 righe, g6/cena, g7/pranzo)<br>zuccheri_liberi: 1,0000 portate (100,0000% su 1 righe, g2/colazione) | — |
-
-## Problemi aperti
-
-- CP-SAT può superare il proprio limite di tempo (153 s su 90 s); da verificare nel generatore vero rispetto al tetto di 45-60 s della prima settimana.
-
-## Riproduzione e dati conservati
-
-Gli script sono in `diagnostica/corse_elastiche.cjs`, `diagnostica/corse_elastiche.py`, `diagnostica/modello_elastico.py` e `diagnostica/resoconto_elastico.py`. L’archivio `Diagnostica elastica — candidati e log.zip` conserva le richieste, i 42 vettori pubblicati, il log dettagliato di BR-A09, gli istanti di avvio e di stop e i risultati grezzi. Conserva anche la precedente misura fuori protocollo di BR-A09. L’avvio precedente di BR-A11 è escluso dalla nuova serie.
-
-Comandi dalla radice del repository, con le richieste e le porzioni nei percorsi indicati.
-
-```sh
-caffeinate -dimsu node diagnostica/corse_elastiche.cjs richieste.json cartella-corse
-python3 diagnostica/resoconto_elastico.py cartella-corse outputs
-```
-
-**Sintesi.** 9 indeciso per interruzione esterna.
+**Sintesi.** 9 ANCORA INDECISO.

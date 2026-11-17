@@ -47,6 +47,10 @@ class Elastico:
         self.scores = []
         self.massimo = 0
         self.righe = []
+        self.derivazioni = []
+        self.preferenze = PREFERENZE
+        self.ausiliari_preferenze = {j for i,o in traccia.items() if (o.file,o.linea) in PREFERENZE
+                                     for j in self._ausiliario(self.orig.constraints[i],o.linea)}
         self.slack_famiglia = defaultdict(list)
         famiglie = {f for o in traccia.values() for f in o.famiglie} - RIGIDI - {DEFINIZIONI}
         self.fam = {f: self.m.new_bool_var('viola_' + f) for f in sorted(famiglie)}
@@ -69,6 +73,20 @@ class Elastico:
         self.m.minimize(self.peso * sum(self.fam.values()) + sum(self.scores))
         if errore := self.m.validate():
             raise ValueError(errore)
+
+    def _deriva(self, target, calcolo):
+        def assegna(punti):
+            valore = calcolo(punti)
+            if type(valore) is not int:
+                raise ValueError(f'Ausiliario diagnostico non intero: {target.name}: {valore}')
+            punti[target.index] = valore
+        self.derivazioni.append(assegna)
+
+    def _valuta(self, expr):
+        flat = cp.FlatIntExpr(expr)
+        termini = [(v.index,a) for v,a in zip(flat.vars,flat.coeffs,strict=True)]
+        offset = flat.offset
+        return lambda p: offset + sum(p[j]*a for j,a in termini)
 
     def _domini_quantita(self):
         for v in self.w.voci:
@@ -131,6 +149,10 @@ class Elastico:
             self.m.add(e == grezzo).only_enforce_if(guardie)
         else:
             self.m.add_max_equality(e, [0, diff])
+        val = self._valuta(diff)
+        if guardie:
+            self._deriva(grezzo, lambda p: max(0,val(p)))
+        self._deriva(e, lambda p: max(0,val(p)) if all(letterale(g.index,p) for g in guardie) else 0)
         self.slack_famiglia[attivo.index].append(e)
         self.m.add(e == 0).only_enforce_if(attivo.Not())
         for g in guardie:
@@ -143,6 +165,7 @@ class Elastico:
         g = gcd(SCALA, ref)
         a, b = SCALA // g, ref // g
         s = self._score(ceil(F(a * massimo, b)))
+        self._deriva(s, lambda p: ceil(F(a*p[e.index],b)))
         if 2 * a * massimo + b < LIMITE_INTERO:
             self.m.add_linear_constraint(s * b - a * e, 0, b - 1)
             return
@@ -150,6 +173,9 @@ class Elastico:
         q = self._variabile(massimo // b, 'quoziente')
         r = self._variabile(b - 1, 'resto')
         t = self._variabile(a, 'percentuale_resto')
+        self._deriva(q, lambda p: p[e.index]//b)
+        self._deriva(r, lambda p: p[e.index]%b)
+        self._deriva(t, lambda p: ceil(F(a*p[r.index],b)))
         self.m.add(e == b * q + r)
         self.m.add_linear_constraint(t * b - a * r, 0, b - 1)
         self.m.add(s == a * q + t)
@@ -163,11 +189,15 @@ class Elastico:
             cap_r = max(rmin, self._max(ref))
             denom = self._variabile(cap_r, 'riferimento')
             self.m.add_max_equality(denom, [rmin, self._expr(ref)])
+            val_ref = self._valuta(self._expr(ref))
+            self._deriva(denom, lambda p: max(rmin,val_ref(p)))
             cap_s = ceil(F(SCALA * massimo, rmin))
             if cap_s * cap_r >= LIMITE_INTERO:
                 raise ValueError('Denominatore dinamico oltre la precisione intera')
             s = self._score(cap_s)
             prodotto = self._variabile(cap_s * cap_r, 'scarto_normalizzato')
+            self._deriva(s, lambda p: ceil(F(SCALA*p[e.index],p[denom.index])))
+            self._deriva(prodotto, lambda p: p[s.index]*p[denom.index])
             self.m.add_multiplication_equality(prodotto, [s, denom])
             self.m.add(prodotto >= SCALA * e)
             self.m.add(prodotto < SCALA * e + denom)
@@ -326,6 +356,21 @@ class Elastico:
         prev_r = self._variabile(SCALA-1, 'prodotto_precedente_resto')
         self.m.add(prod_lo - lo == SCALA*prev_q + prev_r)
         self.m.add(prod_hi - hi + prev_q < quota).only_enforce_if(scarto)
+        ev = self._valuta(self._expr(e))
+        xv = self._valuta(self._expr(x))
+        # La derivazione dello slack, già registrata, richiede quota/hi/lo.
+        self.derivazioni.insert(len(self.derivazioni)-1, lambda p: p.__setitem__(quota.index,xv(p)))
+        self.derivazioni.insert(len(self.derivazioni)-1, lambda p: p.__setitem__(hi.index,ev(p)//SCALA))
+        self.derivazioni.insert(len(self.derivazioni)-1, lambda p: p.__setitem__(lo.index,ev(p)%SCALA))
+        self.derivazioni.insert(len(self.derivazioni)-1, lambda p: p.__setitem__(quota_lo.index,limite*p[lo.index]//SCALA))
+        self._deriva(punteggio, lambda p: max(0,ceil(F(SCALA*xv(p),ev(p)))-limite) if ev(p)>0 else 0)
+        self._deriva(rapporto, lambda p: limite+p[punteggio.index])
+        self._deriva(prod_hi, lambda p: p[rapporto.index]*p[hi.index])
+        self._deriva(prod_lo, lambda p: p[rapporto.index]*p[lo.index])
+        self._deriva(prod_lo_q, lambda p: p[prod_lo.index]//SCALA)
+        self._deriva(scarto, lambda p: int(p[punteggio.index]>0))
+        self._deriva(prev_q, lambda p: (p[prod_lo.index]-p[lo.index])//SCALA)
+        self._deriva(prev_r, lambda p: (p[prod_lo.index]-p[lo.index])%SCALA)
         # Con E=0 anche X=0 e il ramo scarto positivo non può attivarsi.
         diff = {j: x.get(j, 0) * margine.denominator - e.get(j, 0) * margine.numerator for j in x.keys() | e.keys()}
         self.righe.append(Scarto(i, (), diff, 0, {j:a*margine.denominator for j,a in e.items()}, 1,
@@ -342,7 +387,7 @@ class Elastico:
                 continue
             ref = max(r.riferimento_min, val(r.riferimento)) if isinstance(r.riferimento, dict) else r.riferimento
             o = self.traccia[r.indice]
-            gruppi[o.famiglie[0]].append({'fonte': f'{o.file}:{o.linea}', 'regola': list(o.regole),
+            gruppi[o.famiglie[0]].append({'fonte': f'{o.file}:{o.linea}', 'tipo': 'b', 'indice_proto': r.indice, 'regola': list(o.regole),
                                          'giorno': o.giorno, 'pasto': o.pasto, 'piatto': o.piatto,
                                          'unita': r.unita, 'assoluto': float(F(e)/r.divisore),
                                          'percento': float(F(100*e, ref))})
