@@ -1,3 +1,74 @@
+# Diagnostica A–B, scala rigida per gruppi
+
+Nove casi, 112 solve rigidi, seme 101, 10 worker, prima soluzione e 60 s per solve.
+Il registro contiene 79 passi di scala e 33 controprove. Tutte le 33 coppie sono TROVATO.
+Esiti 4 RISOLVIBILE, 5 NON TROVATO in 60 s.
+I 4 piani completi sono salvati e approvati dal giudice con zero violazioni.
+La serie è stata eseguita da un unico script in background. Tutte le partenze sono alla corrente, con coperchio aperto e carico a un minuto sotto 4.
+Il supervisore richiede StopSearch a 60 s reali e termina a 70 s un processo ancora vivo. I candidati pubblicati sono salvati e ricontrollati integralmente prima di segnare TROVATO.
+
+## Gruppi e famiglie
+
+| Gruppo | Famiglie di tipo b |
+| --- | --- |
+| energia — Calorie e media settimanale | calorie, calorie_media |
+| struttura — Struttura dei pasti e piatti ammessi | modelli, spuntini, amido_unico, avanzi_giorni_senza_cucina, solo_italia |
+| porzioni — Porzioni, pane e olio | porzioni, pane, olio, olio_minimo |
+| quote — Quote proteiche | quote |
+| minimi — Minimi nutrizionali e qualità | fibra, frutta_verdura, micronutrienti, proteine_minime, voto_salute |
+| massimi — Tetti nutrizionali e sicurezza | sale, saturi, zuccheri_liberi, carni_trasformate, sicurezza_lino |
+| varieta — Varietà, ripetizioni e occasioni | ingrediente_giornaliero, ripetizioni, varieta_giornaliera, varieta_settimanale, piatti_occasionali |
+| tempo — Tempo e tecnica | tempo, tecnica_feriali |
+
+Ogni famiglia appartiene a un solo gruppo. L’ordine della tabella è comune; per ogni caso i gruppi sospetti sono spostati in fondo mantenendo l’ordine relativo. I sospetti provengono dai vincoli del candidato migliore della serie del commit 53c39a8, fase B del CSV.
+
+## Tabella finale
+
+| Caso | Ultimo gradino trovato | Gruppo che blocca | Esito | Coppie in conflitto | Gruppi sospetti |
+| --- | --- | --- | --- | --- | --- |
+| BR-A09/101 | 08-varieta | — | RISOLVIBILE | — | energia, quote, minimi, varieta |
+| BR-A11/101 | 08-varieta | — | RISOLVIBILE | — | energia, struttura, porzioni, minimi, varieta |
+| BR-A13/101 | 07-minimi | varieta | NON TROVATO in 60 s | Il conflitto osservato coinvolge più di due gruppi; tutte le coppie provate sono TROVATO. | energia, struttura, porzioni, minimi, varieta |
+| BR-A17/101 | 06-struttura | porzioni | NON TROVATO in 60 s | Il conflitto osservato coinvolge più di due gruppi; tutte le coppie provate sono TROVATO. | struttura, porzioni, massimi |
+| BR-A19/101 | 08-massimi | — | RISOLVIBILE | — | struttura, porzioni, massimi |
+| BR-C17/101 | 07-minimi | varieta | NON TROVATO in 60 s | Il conflitto osservato coinvolge più di due gruppi; tutte le coppie provate sono TROVATO. | energia, quote, minimi, varieta |
+| E05/101 | 08-varieta | — | RISOLVIBILE | — | energia, struttura, porzioni, quote, minimi, varieta |
+| E06/101 | 06-struttura | porzioni | NON TROVATO in 60 s | Il conflitto osservato coinvolge più di due gruppi; tutte le coppie provate sono TROVATO. | struttura, porzioni, massimi |
+| BR-E06/101 | 07-porzioni | varieta | NON TROVATO in 60 s | Il conflitto osservato coinvolge più di due gruppi; tutte le coppie provate sono TROVATO. | struttura, porzioni, varieta |
+
+Le chiusure NON TROVATO in 60 s restano inconclusive. La dicitura IMPOSSIBILE DIMOSTRATO richiede INFEASIBLE sul modello rigido della prova. L’annotazione sul conflitto fra più di due gruppi descrive il risultato della scala e delle coppie provate.
+
+## Modelli e tempi
+
+Ogni caso costruisce una volta il modello con gli stessi limiti e concessioni del suo gradino D, oppure C per BR-E06. Le copie mantengono rigidi dieta, allergie, esclusioni, strumenti e trasportabilità. Il tipo a del numero di spuntini è quello effettivo del generatore, compresa la correzione già prevista alle calorie alte. La base usa il candidato 0 esistente come hint, proiettato per nome delle variabili. Ogni passo successivo usa la soluzione del precedente. Le coppie usano la soluzione dell’ultimo passo trovato.
+
+I filtri originali su cucina italiana, voto salute e piatti occasionali sono vincoli espliciti dei gruppi indicati. Lo stesso vale per i filtri iniziali sul tempo e sul pane a colazione. Le definizioni dei conteggi di colazione sono associate alla struttura, quelle delle quote alle quote e i codici delle colazioni alla varietà. Le definizioni algebriche restano nel modello. Le righe di propagazione dipendono da tutte le loro premesse. I domini che incorporano i tetti di porzione vengono liberati quando quel gruppo è spento e ripristinati all’attivazione. Si usano i limiti originali rigidi e i margini del generatore.
+
+Costruzione, clonazione ed esportazione precedono il timer del processo di solve. Il CSV delle prove registra tempi reali, tempi CP-SAT, arrivo del primo candidato, stato nativo e arresto esterno per ogni passo e coppia. Se tutti gli otto gruppi vengono trovati, il piano del solve finale passa dal controllo esatto e dal giudice esistente, con il tempo di quel solve e del ricontrollo. Il tempo cumulato della scala è nel riepilogo CSV.
+
+## Piani completi verificati
+
+| Caso | Gradino del piano | Tempo reale del solve finale (s) | Primo candidato CP-SAT (s) | Giudice | Violazioni |
+| --- | --- | ---: | ---: | --- | ---: |
+| BR-A09/101 | AB_7 | 48.951 | 47.873 | PASSA | 0 |
+| BR-A11/101 | AB_7 | 56.384 | 55.219 | PASSA | 0 |
+| BR-A19/101 | AB_7 | 54.536 | 53.361 | PASSA | 0 |
+| E05/101 | AB_7 | 48.477 | 47.348 | PASSA | 0 |
+
+Per i modelli con porzioni spente il dominio tecnico è quello già definito in `regole.DIAGNOSI_FATTORE_DOMINIO`, 100.000 millesimi di fattore, pari a 100 volte la ricetta. Con porzioni attive sono ripristinati i domini originali.
+
+## Script e dati
+
+Gli script sono `diagnostica/gruppi_rigidi.py`, `diagnostica/scala_gruppi.py`, `diagnostica/report_gruppi.py` e `diagnostica/giudica_gruppi.cjs`. Il CSV principale riporta i nove casi. `Diagnostica gruppi — prove.csv` contiene ogni solve e ogni coppia. L’archivio dei candidati e log conserva anche configurazione, risultati e candidati di questa serie.
+
+```sh
+generatore-py/.venv/bin/python -B diagnostica/scala_gruppi.py setup cartella-gruppi --precedente serie-300 --vincoli "outputs/Diagnostica elastica — vincoli.csv"
+caffeinate -dimsu generatore-py/.venv/bin/python -B diagnostica/scala_gruppi.py serie cartella-gruppi
+generatore-py/.venv/bin/python -B diagnostica/report_gruppi.py cartella-gruppi outputs
+```
+
+## Resoconto delle misure precedenti
+
 # Diagnostica elastica A–B
 
 Serie da 300 s con candidato iniziale salvato prima di ogni avvio, seme 101 e 10 worker.
@@ -228,3 +299,32 @@ La prova aritmetica con limite zero restituisce un margine di zero senza eseguir
 
 
 **Sintesi.** 9 ANCORA INDECISO.
+
+## Scala rigida a gruppi, preparazione senza corse
+
+Le famiglie sono assegnate una sola volta. L’ordine comune è quello della tabella. Ogni caso conserva questo ordine relativo e sposta in fondo i suoi gruppi sospetti, ricavati dalla fase B del CSV del commit 53c39a8.
+
+| Gruppo | Famiglie di tipo b |
+| --- | --- |
+| energia — Calorie e media settimanale | calorie, calorie_media |
+| struttura — Struttura dei pasti e piatti ammessi | modelli, spuntini, amido_unico, avanzi_giorni_senza_cucina, solo_italia |
+| porzioni — Porzioni, pane e olio | porzioni, pane, olio, olio_minimo |
+| quote — Quote proteiche | quote |
+| minimi — Minimi nutrizionali e qualità | fibra, frutta_verdura, micronutrienti, proteine_minime, voto_salute |
+| massimi — Tetti nutrizionali e sicurezza | sale, saturi, zuccheri_liberi, carni_trasformate, sicurezza_lino |
+| varieta — Varietà, ripetizioni e occasioni | ingrediente_giornaliero, ripetizioni, varieta_giornaliera, varieta_settimanale, piatti_occasionali |
+| tempo — Tempo e tecnica | tempo, tecnica_feriali |
+
+I filtri su Italia, voto salute e piatti occasionali diventano vincoli espliciti della copia diagnostica. Il filtro sul tempo e il divieto del pane a colazione sono associati ai rispettivi gruppi. La costruzione conserva dieta, esclusioni, allergie, trasportabilità e strumenti dell’utente. I conteggi di colazione e componenti entrano con struttura, i codici di varietà con varietà e le definizioni delle quote con quote. Le altre definizioni algebriche della rappresentazione rimangono presenti.
+
+| Caso | Famiglie sforate dal candidato migliore | Gruppi sospetti | Ordine della scala |
+| --- | --- | --- | --- |
+| BR-A09/101 | calorie, calorie_media, fibra, micronutrienti, proteine_minime, quote, ripetizioni, varieta_giornaliera, varieta_settimanale | energia, quote, minimi, varieta | struttura → porzioni → massimi → tempo → energia → quote → minimi → varieta |
+| BR-A11/101 | calorie, calorie_media, modelli, olio_minimo, porzioni, proteine_minime, varieta_giornaliera, varieta_settimanale | energia, struttura, porzioni, minimi, varieta | quote → massimi → tempo → energia → struttura → porzioni → minimi → varieta |
+| BR-A13/101 | calorie, calorie_media, micronutrienti, modelli, olio_minimo, proteine_minime, varieta_giornaliera, varieta_settimanale | energia, struttura, porzioni, minimi, varieta | quote → massimi → tempo → energia → struttura → porzioni → minimi → varieta |
+| BR-A17/101 | modelli, porzioni, saturi | struttura, porzioni, massimi | energia → quote → minimi → varieta → tempo → struttura → porzioni → massimi |
+| BR-A19/101 | modelli, porzioni, saturi | struttura, porzioni, massimi | energia → quote → minimi → varieta → tempo → struttura → porzioni → massimi |
+| BR-C17/101 | calorie, calorie_media, fibra, micronutrienti, quote, ripetizioni, varieta_giornaliera, varieta_settimanale | energia, quote, minimi, varieta | struttura → porzioni → massimi → tempo → energia → quote → minimi → varieta |
+| E05/101 | calorie, calorie_media, fibra, frutta_verdura, micronutrienti, modelli, olio_minimo, porzioni, proteine_minime, quote, spuntini, varieta_giornaliera, varieta_settimanale | energia, struttura, porzioni, quote, minimi, varieta | massimi → tempo → energia → struttura → porzioni → quote → minimi → varieta |
+| E06/101 | porzioni, saturi, spuntini | struttura, porzioni, massimi | energia → quote → minimi → varieta → tempo → struttura → porzioni → massimi |
+| BR-E06/101 | modelli, porzioni, ripetizioni | struttura, porzioni, varieta | energia → quote → minimi → massimi → tempo → struttura → porzioni → varieta |
