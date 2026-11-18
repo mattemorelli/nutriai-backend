@@ -44,7 +44,7 @@ def aggiungi(w):
                         if not gr.intersection(R.GRUPPI_PANE+R.GRUPPI_PATATE) or gr.intersection(R.ALTRI_GRUPPI_AMIDACEI):w.regola('amido_unico',v.scelta==0)
             # Una sola occorrenza per food_id nella portata, anche con righe doppie.
             presenti={i['food_id'] for i in r.ingredienti if i['food_id'] not in esclusi and classi[i['food_id']]['gruppo'] not in R.INGREDIENTE_GRUPPI_ESCLUSI}
-            for food in presenti:ingredienti[g,food].append(v.scelta)
+            for food in sorted(presenti):ingredienti[g,food].append(v.scelta)  # ordine fisso: un set di stringhe cambia ordine a ogni processo
             if r.oli and (w.gruppi_attivi is None or 'olio_minimo' in w.gruppi_attivi):
                 from .olio_minimo import aggiungi as minimo_olio
                 minimo_olio(w,v,g,p,fid)
