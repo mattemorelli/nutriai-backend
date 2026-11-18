@@ -1,0 +1,13 @@
+caso,prova,budget_settimana_s,fase2_s,piano,gradino,tempo_parete_s,tempo_interno_s,arrivo_D_s,giudice,violazioni,carico,corrente_prima,corrente_dopo,nota
+BR-A09,"produzione ordinaria, riferimento f43ebb1",60,5,False,,57.301056917,57.2260174999974,,non applicabile,,2.470703125,True,True,"Dato precedente, non rifatto; sorgenti di produzione identici a 75b0ccb."
+BR-A11,"produzione ordinaria, riferimento f43ebb1",60,5,False,,57.05515829200001,56.97504116600612,,non applicabile,,3.982421875,True,True,"Dato precedente, non rifatto; sorgenti di produzione identici a 75b0ccb."
+BR-A19,"produzione ordinaria, riferimento f43ebb1",60,5,False,,57.31490375,57.22895587499079,,non applicabile,,3.7607421875,True,True,"Dato precedente, non rifatto; sorgenti di produzione identici a 75b0ccb."
+E05,"produzione ordinaria, riferimento f43ebb1",60,5,False,,57.31611049999995,57.23035791699658,,non applicabile,,3.98583984375,True,True,"Dato precedente, non rifatto; sorgenti di produzione identici a 75b0ccb."
+BR-A09,solo tempi,180,60,False,,177.3127969590132,177.25585054099793,,non applicabile,,2.32763671875,True,True,
+BR-A11,solo tempi,180,60,False,,177.30832941600238,177.24631154202507,,non applicabile,,3.890625,True,True,
+BR-A19,solo tempi,180,60,False,,177.2262836250011,177.16488224998466,,non applicabile,,3.89306640625,True,True,
+E05,solo tempi,180,60,False,,177.31200458301464,177.2335781249858,,non applicabile,,3.98974609375,True,True,
+BR-A09,stessi tempi + hint del penultimo passo in D,180,60,False,,177.3309910829994,177.26541670798906,,non applicabile,,2.68310546875,True,True,
+BR-A11,stessi tempi + hint del penultimo passo in D,180,60,False,,177.3632205419999,177.29475224998896,,non applicabile,,3.84716796875,True,True,
+BR-A19,stessi tempi + hint del penultimo passo in D,180,60,True,AB_7,,177.22633308399236,70.32331045900355,FALLISCE,"[{""profilo"": ""BR-A19"", ""seme"": 101, ""criterio"": ""tempo"", ""messaggio"": ""Generazione oltre 60 s"", ""valore"": 177226.33308399236, ""limite"": 60000}]",,True,True,"Errore solo nella scrittura del riepilogo dopo giudizio: motivo=None nel piano. Parete del supervisore e valore numerico del carico non conservati; tempo interno e piano originali conservati, nessuna replica."
+E05,stessi tempi + hint del penultimo passo in D,180,60,False,,177.331360665994,177.26686924998648,,non applicabile,,2.40234375,True,True,
