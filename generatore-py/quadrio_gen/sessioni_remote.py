@@ -5,11 +5,21 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError
 import json
 import os
 import signal
+import subprocess
 import time
 
 
 _processi = OrderedDict()
 _sessioni = {}
+
+
+def _raccogli(figlio):
+    """Raccoglie un figlio considerato già terminato, senza mai bloccarsi."""
+    try:
+        figlio.wait(timeout=1)
+    except subprocess.TimeoutExpired:
+        figlio.kill()
+        figlio.wait()
 
 
 def interrompi(figlio, *, gruppo=False):
@@ -19,7 +29,14 @@ def interrompi(figlio, *, gruppo=False):
         elif figlio.poll() is None:
             figlio.kill()
     except ProcessLookupError:
-        pass
+        if gruppo:
+            _raccogli(figlio)
+    except PermissionError:
+        # macOS risponde EPERM a killpg quando il gruppo contiene solo il
+        # processo guida già terminato (zombie): il gradino è già finito.
+        if not gruppo:
+            raise
+        _raccogli(figlio)
 
 
 def chiudi(figlio):
