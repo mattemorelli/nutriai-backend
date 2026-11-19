@@ -188,7 +188,7 @@ print(json.dumps({'esito': 'piano', 'gradino': {'id': 'AB_'+str(dati['passo'])},
 
     monkeypatch.setattr(subprocess, 'Popen', avvia_finto)
     monkeypatch.setattr(due_fasi_calcio, 'TOT_S', due_fasi_calcio.MARGINE_COORDINATORE_S + .90)
-    out = due_fasi_calcio.genera_due_fasi(richiesta, None)
+    out = due_fasi_calcio.genera_due_fasi(richiesta, None, schema_gradini='tutti_insieme')
     assert out['gradino']['id'] == f'AB_{atteso}'
     assert len(processi) == 3 and all(p.poll() is not None for p in processi)
     assert [x['worker'] for x in out['diagnostica']['gradini_paralleli']] == [4, 3, 3]
@@ -353,13 +353,13 @@ print(json.dumps({'esito':'piano' if ok else 'impossibile','gradino':{'id':f'AB_
     (('INFEASIBLE', 'UNKNOWN', None), 'INTERROTTO', 'processo_interrotto'),
 ])
 def test_chiusura_distingue_prova_timeout_e_interruzione(monkeypatch, richiesta, stati, status, chiusura):
-    def attendi(dati, gradini, scadenza):
+    def attendi(dati, gradini, scadenza, partenze=None):
         risultati = {step: (due_fasi_calcio._senza_piano(richiesta, dati['inizio'], stato), None)
                      for (step, _), stato in zip(gradini, stati) if stato is not None}
         return risultati, None in stati
 
     monkeypatch.setattr(due_fasi_calcio, '_attendi_gradini', attendi)
-    out = due_fasi_calcio.genera_due_fasi(richiesta, None)
+    out = due_fasi_calcio.genera_due_fasi(richiesta, None, schema_gradini='tutti_insieme')
     assert out['motivo']['status'] == status
     assert out['motivo']['chiusura'] == chiusura
     assert out['motivo']['minimo_dimostrato'] is False
@@ -414,7 +414,7 @@ raise SystemExit(due_fasi_calcio.main())
     monkeypatch.setattr(subprocess, 'Popen', lavoratore_bloccato)
     monkeypatch.setattr(due_fasi_calcio, 'TOT_S', 9.0)
     inizio = time.monotonic()
-    out = due_fasi_calcio.genera_due_fasi(richiesta, None)
+    out = due_fasi_calcio.genera_due_fasi(richiesta, None, schema_gradini='tutti_insieme')
     assert time.monotonic() - inizio <= due_fasi_calcio.TOT_S - 2
     assert marcatore.exists()
     assert len(processi) == 3 and all(p.poll() is not None for p in processi)

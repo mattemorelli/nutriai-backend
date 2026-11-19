@@ -36,6 +36,50 @@ RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
 GRADINI_PARALLELI = ((0, 4), (2, 3), (ab.PASSO_C, 3))
 GRADINI_CON_D = ((0, 3), (2, 2), (ab.PASSO_C, 3), (ab.ULTIMO_PASSO, 2))
+WORKER_TOTALI = 10
+# Ordine di partenza dei gradini.
+# 'tutti_insieme' (default): tutti i gradini subito.
+# 'AB_prima' (F1, prova F): A e B subito, C (e D) a 25 s solo se né A né B hanno
+#   un piano. Adozione sospesa, vedi la nota del 19/11/2026.
+# 'A_solo': A da solo con 4 worker, gli altri a 20 s solo se A non ha un piano.
+SCHEMI_GRADINI = ('tutti_insieme', 'AB_prima', 'A_solo')
+SCHEMA_GRADINI_DEFAULT = 'tutti_insieme'
+PARTENZA_AB_PRIMA_S = 25.0
+PARTENZA_A_SOLO_S = 20.0
+WORKER_A_SOLO = 4
+
+
+def _scala_worker(gradini, totale):
+    """Riparte i worker su un totale diverso, in proporzione; A tiene il resto."""
+    if totale == WORKER_TOTALI:
+        return tuple(gradini)
+    altri = [(step, max(1, w * totale // WORKER_TOTALI)) for step, w in gradini[1:]]
+    a = totale - sum(w for _, w in altri)
+    if a < 1 or any(w >= a for _, w in altri):
+        raise ValueError(f'worker_totali={totale} non lascia ad A più worker degli altri gradini')
+    return ((gradini[0][0], a), *altri)
+
+
+def gradini_e_partenze(kcal, schema=SCHEMA_GRADINI_DEFAULT, worker_totali=WORKER_TOTALI):
+    """Gradini con i loro worker e gruppi di partenza (secondi, gradini, gradini da controllare)."""
+    if schema not in SCHEMI_GRADINI:
+        raise ValueError(f'schema_gradini deve essere uno di {SCHEMI_GRADINI}')
+    if isinstance(worker_totali, bool) or not isinstance(worker_totali, int) or worker_totali < 1:
+        raise ValueError('worker_totali deve essere un intero positivo')
+    base = GRADINI_CON_D if kcal >= ab.SOGLIA_ALTA else GRADINI_PARALLELI
+    if schema == 'A_solo':
+        a = WORKER_A_SOLO * worker_totali // WORKER_TOTALI
+        resto = (worker_totali - a) // (len(base) - 1)
+        if resto < 1 or resto >= a:
+            raise ValueError(f'worker_totali={worker_totali} non lascia ad A più worker degli altri gradini')
+        gradini = ((base[0][0], a), *((step, resto) for step, _ in base[1:]))
+        return gradini, ((0.0, gradini[:1], ()), (PARTENZA_A_SOLO_S, gradini[1:], (gradini[0][0],)))
+    gradini = _scala_worker(base, worker_totali)
+    if schema == 'AB_prima':
+        primi = tuple(g for g in gradini if g[0] in (0, 2))
+        return gradini, ((0.0, primi, ()),
+                         (PARTENZA_AB_PRIMA_S, tuple(g for g in gradini if g not in primi), tuple(s for s, _ in primi)))
+    return gradini, ((0.0, gradini, ()),)
 
 
 def _deriva_seme(seme, k):
@@ -233,7 +277,8 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
     return _diagnostica(out, t0, tentativi, tempi)
 
 
-def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, log_tempi=None):
+def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, log_tempi=None,
+                    schema_gradini=SCHEMA_GRADINI_DEFAULT, worker_totali=WORKER_TOTALI):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
@@ -248,10 +293,14 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
         dati['lineare'] = True
     if cat0 is not None:
         dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
-    gradini = GRADINI_CON_D if request['kcal']>=ab.SOGLIA_ALTA else GRADINI_PARALLELI
+    gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
+    partenze = {'gruppi': gruppi, 'non_avviati': set()} if len(gruppi) > 1 else None
     with TemporaryDirectory(prefix='quadrio-gradini-') as scambio:
         dati['scambio_solve'] = scambio
-        risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S)
+        if partenze is None:
+            risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S)
+        else:
+            risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S, partenze)
     piani = {step: out for step, (out, _) in risultati.items() if out and out['esito'] == 'piano'}
     errori = {step: errore for step, (_, errore) in risultati.items() if errore is not None}
     if piani:
@@ -305,6 +354,13 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
         }
         for step, workers in gradini
     ]
+    if partenze is not None:
+        out['diagnostica']['schema_gradini'] = schema_gradini
+        for g, (step, _) in zip(out['diagnostica']['gradini_paralleli'], gradini):
+            if step in partenze['non_avviati']:
+                g['esito'] = g['status'] = 'non_avviato'
+    if worker_totali != WORKER_TOTALI:
+        out['diagnostica']['worker_totali'] = worker_totali
     if variante:
         out['diagnostica']['esperimento_ricerca_lunga'] = variante
     if lineare:
@@ -337,9 +393,12 @@ def _leggi_gradino(figlio, ingresso, conserva):
         return fine, None, f'Risposta del lavoratore non valida: {errore}'
 
 
-def _attendi_gradini(dati, gradini, scadenza):
+def _attendi_gradini(dati, gradini, scadenza, partenze=None):
     if time.monotonic() >= scadenza:
         return {}, True
+    # Senza partenze differite tutti i gradini partono subito, come in produzione.
+    gruppi = list(partenze['gruppi']) if partenze else [(0.0, tuple(gradini), ())]
+    non_avviati = partenze['non_avviati'] if partenze else set()
     ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
     file_log = dati.get('log_tempi')
     conserva = dati['richiesta'].get('prepara_sostituzioni') is True
@@ -357,32 +416,54 @@ def _attendi_gradini(dati, gradini, scadenza):
             chiudi(figlio)
 
     with ExitStack() as stack, ThreadPoolExecutor(max_workers=len(gradini)) as lettori:
+        def lancia(step, workers):
+            if file_log:
+                registra_tempo((file_log, step), 'gradino_lancio')
+            figlio = subprocess.Popen(
+                comando, cwd=cartella, env=ambiente, text=True,
+                start_new_session=True,
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+            figli[step] = figlio
+            stack.callback(chiudi_se_non_conservato, figlio)
+            ingresso = json.dumps({**dati, 'passo': step, 'worker': workers})
+            pendenti[lettori.submit(_leggi_gradino, figlio, ingresso, conserva)] = step
+
+        def con_piano(step):
+            fine, out, _ = conclusi.get(step, (0, None, None))
+            return fine <= scadenza and out is not None and out['esito'] == 'piano'
+
         try:
-            for step, workers in gradini:
-                if file_log:
-                    registra_tempo((file_log, step), 'gradino_lancio')
-                figlio = subprocess.Popen(
-                    comando, cwd=cartella, env=ambiente, text=True,
-                    start_new_session=True,
-                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                )
-                figli[step] = figlio
-                stack.callback(chiudi_se_non_conservato, figlio)
-                ingresso = json.dumps({**dati, 'passo': step, 'worker': workers})
-                pendenti[lettori.submit(_leggi_gradino, figlio, ingresso, conserva)] = step
-            while pendenti:
-                pronti, _ = wait(pendenti, timeout=max(0, scadenza - time.monotonic()), return_when=FIRST_COMPLETED)
-                if not pronti:
-                    break
+            for step, workers in gruppi.pop(0)[1]:
+                lancia(step, workers)
+            while pendenti or gruppi:
+                prossimo = dati['inizio'] + gruppi[0][0] if gruppi else scadenza
+                attesa = max(0, min(scadenza, prossimo) - time.monotonic())
+                if pendenti:
+                    pronti, _ = wait(pendenti, timeout=attesa, return_when=FIRST_COMPLETED)
+                else:
+                    pronti = ()
+                    time.sleep(attesa)
                 for futuro in pronti:
                     risultato = futuro.result()
                     step = pendenti.pop(futuro)
                     conclusi[step] = risultato
                     if file_log:
                         registra_tempo((file_log, step), 'gradino_ricevuto', istante=conclusi[step][0])
-                fine_a, piano_a, _ = conclusi.get(0, (0, None, None))
-                if fine_a <= scadenza and piano_a and piano_a['esito'] == 'piano':
+                if con_piano(0):
                     break
+                if gruppi and time.monotonic() >= prossimo:
+                    _, membri, controllati = gruppi.pop(0)
+                    if time.monotonic() < scadenza and not any(con_piano(s) for s in controllati):
+                        for step, workers in membri:
+                            lancia(step, workers)
+                    else:
+                        non_avviati.update(step for step, _ in membri)
+                    continue
+                if not pronti:
+                    break
+            for _, membri, _ in gruppi:
+                non_avviati.update(step for step, _ in membri)
             ricevuti = {step: (out, errore) for step, (fine, out, errore) in conclusi.items() if fine <= scadenza}
             if conserva:
                 piani = [step for step, (out, _) in ricevuti.items() if out and out['esito']=='piano']
@@ -437,6 +518,10 @@ def main():
             if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
                 raise ValueError('Seme fuori intervallo uint32 del formato v1')
             opzioni = {'lineare': True} if lineare else {}
+            if os.environ.get('QUADRIO_SCHEMA_GRADINI'):
+                opzioni['schema_gradini'] = os.environ['QUADRIO_SCHEMA_GRADINI']
+            if os.environ.get('QUADRIO_WORKER_TOTALI'):
+                opzioni['worker_totali'] = int(os.environ['QUADRIO_WORKER_TOTALI'])
             if file_log:
                 log = (file_log, None)
                 opzioni['log_tempi'] = file_log
