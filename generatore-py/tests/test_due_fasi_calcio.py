@@ -229,7 +229,7 @@ def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, 
     assert out['stato_ricerca'] == 'ricerca_inconclusa'
     assert len(modelli) == 1
     assert [s for s, _ in limiti] == [due_fasi_calcio._deriva_seme(101, k) for k in range(3)]
-    assert [s for _, s in limiti] == pytest.approx([3.85, 1.35, 3.85])
+    assert [s for _, s in limiti] == pytest.approx([5.85, 1.35, 5.3])
 
 
 @pytest.mark.parametrize(('variante', 'step', 'lungo'), [
@@ -258,11 +258,11 @@ def test_esperimento_solve_lungo_dopo_due_tentativi(monkeypatch, richiesta, cata
     monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: (hint, None))
     monkeypatch.setattr(servizio_ab, 'esegui_modello', fase2)
     out = due_fasi_calcio._cerca_gradino(richiesta, catalogo, 100., 130., step, 3, variante)
-    assert fasi1[:2] == pytest.approx([3.85, 1.35])
+    assert fasi1[:2] == pytest.approx([5.85, 1.35])
     assert [durata for durata, _ in fasi2[:2]] == pytest.approx([4.85, 4.85])
     if lungo:
         assert len(fasi1) == 2 and len(fasi2) == 3
-        assert fasi2[2][0] == pytest.approx(22.45)
+        assert fasi2[2][0] == pytest.approx(20.45)
         assert fasi2[2][1] == {0: 1, 1: 1}
         assert out['diagnostica']['due_fasi_tempi']['tentativo_integrale_lungo'] is True
     else:

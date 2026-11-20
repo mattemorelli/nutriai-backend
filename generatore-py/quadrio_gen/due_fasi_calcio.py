@@ -26,7 +26,7 @@ from .solve_scadenza import ENV_LOG_TEMPI, entro, registra_tempo, tempo_gradino
 CALCIO = 'calcium_mg_100g'
 TOT_S = 60.0
 MARGINE_COORDINATORE_S = 2.5
-FASE1_S = (4.0, 1.5)
+FASE1_S = (6.0, 1.5)  # finestre lunghe a 6 s: con più di 5 s residui si apre il ramo della proiezione (decisione D1, 20/11/2026)
 FASE2_S = 5.0
 RILASSAMENTO_S = 8.0
 MINIMO_TENTATIVO_S = 4.0
