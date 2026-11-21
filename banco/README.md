@@ -50,6 +50,24 @@ seme viola il criterio, ✓ se tutti i semi eseguiti lo rispettano, N/V se
 manca un piano; la colonna esito distingue le prove parziali. Nessun profilo
 non eseguito viene contato come passato o fallito.
 
+## Telemetria del banco
+
+Il banco registra ogni 1,5 s CPU complessiva, memoria libera e totale in byte
+e numero di processi in `stato-sistema.csv`, accanto ai risultati. Il CSV
+riporta l’istante e il profilo/seme in corso. La prima riga stabilisce il
+riferimento per la CPU. Se `ps` non è disponibile, la colonna dei processi
+resta vuota e il CSV riporta l’errore.
+
+Con `--adattatore python-due-fasi`, `risultati.json` e `riassunto.md`
+distinguono il tempo dal marcatore di avvio del generatore al primo solve
+CP-SAT dal tempo successivo, che comprende ricerca e chiusura. Se il
+generatore risponde prima di avviare un solve, l’intera durata tracciata
+viene attribuita all’avvio. Il tempo a parete misura la chiamata completa
+all’adattatore. Le medie per profilo includono i semi con fasi misurabili.
+
+`--senza-telemetria` disattiva campioni e traccia delle fasi per un confronto
+a parità di profili, semi e catalogo. Il tempo a parete resta disponibile.
+
 ## Decisioni PARTE 2C — 2 novembre 2026
 
 Il banco riconosce piatto_unico come una portata principale con proteina e
