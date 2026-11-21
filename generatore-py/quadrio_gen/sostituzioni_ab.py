@@ -39,7 +39,8 @@ class Sessione:
         target=[v for v in w.pasti[day,meal]if v.ricetta.riga['id']==old['dish_id']]
         if not composed and len(target)!=1:raise ValueError('Piatto della sessione non riconosciuto')
         if any(r['giorno']==day and r['pasto']==meal and r['posizione']==pos for r in w.blocchi_applicati):
-            return {'esito':'casella_bloccata','proposte':[],'tempo_ms':(time.monotonic()-start)*1000,'completo':False}
+            return {'esito':'casella_bloccata','proposte':[],'tempo_ms':(time.monotonic()-start)*1000,'completo':False,
+                    'messaggio':'Questo piatto è bloccato. Sbloccalo per cercare alternative.'}
         others={x['dish_id']for i,x in enumerate(srcmeal['piatti'])if i!=pos}
         breakfast=meal=='colazione'
         if breakfast:pool=[v for v in w.pasti[day,meal]if v.ricetta.riga['id']not in others]
@@ -95,7 +96,13 @@ class Sessione:
                 else:
                     for v in pool:
                         if v.ricetta.riga['id']==newdish['dish_id']:m.add(v.scelta==0)
-        return {'esito':'alternative','proposte':suggestions,'completo':len(suggestions)==3,'tempo_ms':(time.monotonic()-start)*1000,'stati_ricerca':statuses,'altre_ricette_fisse':True,'riequilibrio_solo_giorno':day}
+        risposta = {'esito':'alternative','proposte':suggestions,'completo':len(suggestions)==3,'tempo_ms':(time.monotonic()-start)*1000,'stati_ricerca':statuses,'altre_ricette_fisse':True,'riequilibrio_solo_giorno':day}
+        if len(suggestions) < 3:
+            if statuses and statuses[-1] == 'INFEASIBLE':
+                risposta['messaggio'] = 'Non ci sono abbastanza alternative che rispettano le regole della settimana mantenendo gli altri piatti.'
+            else:
+                risposta['messaggio'] = 'Nel tempo disponibile non ho potuto confermare tre alternative che rispettano le regole della settimana.'
+        return risposta
 
 
 # Cache soltanto in memoria: fino a otto settimane/proposte recenti. I modelli

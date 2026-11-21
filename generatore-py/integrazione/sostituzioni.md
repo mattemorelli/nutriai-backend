@@ -16,6 +16,11 @@ I piatti già bloccati mantengono i propri grammi. Una casella bloccata restitui
 
 La ricerca ha un budget di1,85s, con un margine prima dei2s per la risposta. Se non ci sono tre alternative confermate, `completo` è falso e vengono restituite soltanto quelle verificate. `INFEASIBLE` in questa ricerca riguarda la sostituzione richiesta con le altre ricette fisse, non l’impossibilità della persona. `UNKNOWN` non autorizza allentamenti.
 
+Se le alternative sono meno di tre, `messaggio` spiega all’utente se la ricerca
+ha esaurito le alternative compatibili con i piatti fissi oppure se il tempo
+è finito prima della conferma. Una casella bloccata ha il proprio messaggio.
+`stati_ricerca` conserva gli stati tecnici quando la ricerca parte.
+
 Il servizio mantiene fino a otto piani o proposte recenti, con identificativi opachi diversi. Un piano modificato dal chiamante non può usare la sessione di un altro piano. Alla scadenza risponde `sessione_scaduta`. Dopo una scelta il chiamante deve usare piano e sessione della proposta selezionata.
 
 Per ricaricare un piano salvato dopo il riavvio del processo esiste `operazione: "prepara_sostituzioni"`. Richiede `piano` e gli stessi campi di profilo, fabbisogno e fotografia della generazione. Verifica i grammi in una copia del modello, senza rigenerarli e senza bloccarli nella sessione finale. Restituisce il piano ricostruito e la nuova sessione: il chiamante usa questi due valori. Questa preparazione va effettuata quando si carica il piano, prima della sostituzione interattiva.
