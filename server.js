@@ -663,6 +663,8 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
   let sessioniValide, massaGrassaValida;
   try {
     sessioniValide = allenamenti(b.training_sessions);
+    const minutiSettimanali = sessioniValide.reduce((totale, sessione) => totale + sessione.minutes_per_week, 0);
+    if (minutiSettimanali > 840) throw new Error('Il totale degli allenamenti può essere al massimo di 14 ore a settimana');
     massaGrassaValida = massaGrassa(b.body_fat_pct);
   } catch (e) { return res.status(400).json({ errore: e.message }); }
 

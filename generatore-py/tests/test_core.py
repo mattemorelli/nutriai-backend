@@ -35,6 +35,8 @@ def test_olio_ridotto_solo_olio_e_nutrienti_reali():
     cat=Catalogo(fotografia_piccola(),CLASSI);r=cat.ricette[0]
     d,esatti=ricostruisci(r,360,cat,{'olio_test':Fraction(10)})
     assert [i['grammi'] for i in d['ingredienti']]==[150,10,180]
+    assert d['ingredienti'][1]['cucchiai'] == float(Fraction(10) / Fraction('9.2'))
+    assert all('cucchiai' not in i for i in (d['ingredienti'][0], d['ingredienti'][2]))
     assert d['porzione_g']==340
     assert esatti['kcal']==Fraction('442.4')
     assert d['totali']['kcal']==pytest.approx(442.4,abs=1e-10)

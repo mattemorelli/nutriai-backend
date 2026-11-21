@@ -73,6 +73,28 @@ function contesto(percorso, opzioni = {}) {
   }};
 }
 const onboarding={sex:'M',birth_year:new Date().getFullYear()-30,height_cm:175,weight_kg:78,goal:'mantenimento',occupation_level:'sedentario',cuisines:['europea'],training_sessions:[]};
+test('onboarding rifiuta più di 14 ore complessive prima di salvare',async()=>{
+ const c=contesto('/onboarding');
+ const training_sessions=[
+  {activity:'pesi',intensity:'moderata',minutes_per_week:420},
+  {activity:'nuoto',intensity:'leggera',minutes_per_week:421},
+ ];
+ const r=await c.chiama({...onboarding,training_sessions});
+ assert.equal(r.statusCode,400);
+ assert.match(r.body.errore,/14 ore a settimana/);
+ assert.equal(c.dati.training_sessions.length,0);
+ assert.equal(c.generazioni(),0);
+});
+test('onboarding accetta 14 ore complessive su più attività',async()=>{
+ const c=contesto('/onboarding');
+ const training_sessions=[
+  {activity:'pesi',intensity:'moderata',minutes_per_week:420},
+  {activity:'nuoto',intensity:'leggera',minutes_per_week:420},
+ ];
+ const r=await c.chiama({...onboarding,training_sessions});
+ assert.equal(r.statusCode,200);
+ assert.equal(c.dati.training_sessions.length,2);
+});
 test('onboarding: sport sconosciuto rifiutato prima di ogni scrittura',async()=>{
  const c=contesto('/onboarding');const r=await c.chiama({...onboarding,training_sessions:[{activity:'xxx',intensity:'moderata',minutes_per_week:60}]});
  assert.equal(r.statusCode,400);assert.equal(c.scritture.length,0);
