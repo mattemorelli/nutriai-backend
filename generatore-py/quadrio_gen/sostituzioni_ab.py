@@ -6,7 +6,7 @@ import time
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
 from . import regole as R
-from .ab import RELAX,concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali
+from .ab import concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali,scarto_quota_minima,ultimo_passo
 from .formato import piano as formato
 from .servizio_ab import duplicati_colazioni
 from .blocchi_ab import riordina,verifica_piano
@@ -160,12 +160,18 @@ def prepara_da_piano(request):
     dichiarate=base.get('concessioni',[])
     altre=[c['regola']for c in dichiarate if c['regola']!='quota_minima']
     concesse=frozenset(altre)
-    if len(concesse)!=len(altre) or not concesse<=concessioni_attive(p,len(RELAX)):
+    gradino = base.get('gradino')
+    gradini = {f'AB_{passo}': passo for passo in range(ultimo_passo(p) + 1)}
+    identificativo = gradino.get('id') if isinstance(gradino, dict) else None
+    if not isinstance(identificativo, str) or identificativo not in gradini:
+        raise ValueError('Gradino originale del piano non valido')
+    step = gradini[identificativo]
+    if len(concesse)!=len(altre) or not concesse<=concessioni_attive(p,step):
         raise ValueError('Concessioni del piano non ammesse per il profilo')
     quote_dichiarate=[(c.get('gruppo'),c.get('porzioni_mancanti'))for c in dichiarate if c['regola']=='quota_minima']
-    if any(not isinstance(gr,str)or type(n)is not int or n!=1 for gr,n in quote_dichiarate):
+    if any(not isinstance(gr,str) or type(n) is not int or n != 1
+           or n > scarto_quota_minima(step) for gr,n in quote_dichiarate):
         raise ValueError('Concessione quota minima non valida')
-    step=max((i for i,k in enumerate(RELAX,1) if k in concesse and k!='spuntini'),default=0)
     with contesto(p,step,ids,concesse=concesse):
         w=ModelloAB(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse)
         view=copy.copy(w);view.m=w.m.clone();view.m.clear_hints();view.m.clear_objective()
