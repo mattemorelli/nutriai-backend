@@ -44,8 +44,8 @@ def nuovo_solver():
     return cp_model.CpSolver() if contesto is None else SolverConScadenza(*contesto)
 
 
-def registra_tempo(log, evento, *, istante=None, **dati):
-    """Traccia facoltativa, esterna al formato del piano e al protocollo del solve."""
+def registra_tempo(log, evento, *, istante=None, obbligatorio=False, **dati):
+    """Traccia esterna al formato del piano. I marcatori d'audit non possono fallire in silenzio."""
     if log is None:
         return
     file, gradino = log
@@ -55,8 +55,8 @@ def registra_tempo(log, evento, *, istante=None, **dati):
         with open(file, 'ab', buffering=0) as flusso:
             flusso.write((json.dumps(riga, separators=(',', ':')) + '\n').encode())
     except OSError:
-        # Un errore di diagnostica non modifica l'esito della generazione.
-        pass
+        if obbligatorio:
+            raise
 
 
 def tempo_gradino(evento):
@@ -250,14 +250,22 @@ def _lavoratore(cartella, scadenza):
             riga = messaggio.strip()
             riscontro = _LEGGI_WORKER.match(riga)
             if riscontro is None:
+                if riga.startswith(('Starting CP-SAT solver v', 'Starting presolve at ')):
+                    registra_tempo(log, 'prima_ricerca_cp_sat', solve=cartella.name,
+                                   riga=riga, obbligatorio=True)
+                elif riga.startswith(('Stopped after presolve', 'Problem closed by presolve')):
+                    registra_tempo(log, 'chiusura_presolve_cp_sat', solve=cartella.name,
+                                   riga=riga, obbligatorio=True)
                 return
             thread = int(riscontro[1])
             verifica = 'valida' if thread == THREAD_CP_SAT else 'non_valida'
             if verifica == 'non_valida':
                 (cartella.parent / (PREFISSO_PROVA_NON_VALIDA + cartella.name)).write_text(riga)
-            scrivi('thread_cp_sat', thread=thread, riga=riga, verifica=verifica)
+            # OR-Tools 9.15 invoca il callback sincrono prima di avviare i worker.
+            # La riga di audit va scritta prima di ritornare al risolutore.
             registra_tempo(log, 'thread_cp_sat', solve=cartella.name,
-                           thread=thread, riga=riga, verifica=verifica)
+                           thread=thread, riga=riga, verifica=verifica, obbligatorio=True)
+            scrivi('thread_cp_sat', thread=thread, riga=riga, verifica=verifica)
 
         solver.log_callback = verifica_thread
 
