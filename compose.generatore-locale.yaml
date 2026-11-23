@@ -1,0 +1,8 @@
+services:
+  generatore:
+    build:
+      context: .
+      dockerfile: Dockerfile.generatore-locale
+    cpus: 2.0
+    ports:
+      - "127.0.0.1:8080:8080"

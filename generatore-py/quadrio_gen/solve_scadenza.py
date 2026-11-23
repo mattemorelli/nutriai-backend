@@ -5,6 +5,7 @@ from contextvars import ContextVar
 import json
 import os
 from pathlib import Path
+import re
 import select
 import subprocess
 import sys
@@ -22,6 +23,9 @@ MARGINE_STOP_S = 3.0
 MARGINE_SEGNALE_S = .05
 ENV_LOG_TEMPI = 'QUADRIO_LOG_TEMPI_CP_SAT'
 _ENV_GRADINO = 'QUADRIO_LOG_GRADINO_CP_SAT'
+THREAD_CP_SAT = 2
+PREFISSO_PROVA_NON_VALIDA = 'cp-sat-non-valida-'
+_LEGGI_WORKER = re.compile(r'^Starting (?:deterministic )?search at .*? with (\d+) workers?\b')
 _contesto = ContextVar('scadenza_cp_sat', default=None)
 
 
@@ -128,12 +132,18 @@ class SolverConScadenza(cp_model.CpSolver):
         self._pubblicati = [e for e in eventi if e['tipo'] == 'candidato'
                             and inizio is not None and e['istante'] <= min(termine, inizio + MAX_SOLVE_S)]
         morbido = next((e for e in eventi if e['tipo'] == 'stop_morbido'), None)
+        ricerca = next((e for e in eventi if e['tipo'] == 'thread_cp_sat'), None)
+        if ricerca and ricerca['verifica'] == 'non_valida':
+            raise RuntimeError(f"PROVA_NON_VALIDA: {ricerca['riga']}")
         self.diagnostica_stop = {
             'arresto': 'morbido' if stop == 'naturale' and morbido else stop,
             'stop_morbido_s': morbido['istante'] - inizio if morbido and inizio is not None else None,
             'solve_s': max(0., termine - inizio) if inizio is not None else 0.,
             'candidati_s': [e['istante'] - inizio for e in self._pubblicati],
             'candidato_usato': None,
+            'thread_cp_sat': ricerca['thread'] if ricerca else None,
+            'log_thread_cp_sat': ricerca['riga'] if ricerca else None,
+            'verifica_thread_cp_sat': ricerca['verifica'] if ricerca else 'ricerca_non_avviata_o_non_osservata',
         }
         self.traccia.append(self.diagnostica_stop)
         if finale is not None and inizio is not None and finale['istante'] <= min(termine, inizio + MAX_SOLVE_S):
@@ -225,12 +235,31 @@ def _lavoratore(cartella, scadenza):
         raise ValueError('Modello CP-SAT non leggibile')
     if not solver.parameters.parse_text_format((cartella / 'parametri').read_text()):
         raise ValueError('Parametri CP-SAT non leggibili')
+    solver.parameters.num_search_workers = 0
+    solver.parameters.num_workers = THREAD_CP_SAT
+    solver.parameters.log_search_progress = True
+    solver.parameters.log_to_stdout = False
     registra_tempo(log, 'lettura_fine', solve=cartella.name)
     with (cartella / 'eventi.jsonl').open('w', buffering=1) as eventi:
         scrittura = Lock()
         def scrivi(tipo, **dati):
             with scrittura:
                 eventi.write(json.dumps({'tipo': tipo, 'istante': monotonic(), **dati}) + '\n')
+
+        def verifica_thread(messaggio):
+            riga = messaggio.strip()
+            riscontro = _LEGGI_WORKER.match(riga)
+            if riscontro is None:
+                return
+            thread = int(riscontro[1])
+            verifica = 'valida' if thread == THREAD_CP_SAT else 'non_valida'
+            if verifica == 'non_valida':
+                (cartella.parent / (PREFISSO_PROVA_NON_VALIDA + cartella.name)).write_text(riga)
+            scrivi('thread_cp_sat', thread=thread, riga=riga, verifica=verifica)
+            registra_tempo(log, 'thread_cp_sat', solve=cartella.name,
+                           thread=thread, riga=riga, verifica=verifica)
+
+        solver.log_callback = verifica_thread
 
         def ferma():
             solver.stop_search()

@@ -21,7 +21,7 @@ from . import ab, capacita_ab, servizio_ab
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
-from .solve_scadenza import ENV_LOG_TEMPI, entro, registra_tempo, tempo_gradino
+from .solve_scadenza import ENV_LOG_TEMPI, PREFISSO_PROVA_NON_VALIDA, entro, registra_tempo, tempo_gradino
 
 CALCIO = 'calcium_mg_100g'
 TOT_S = 60.0
@@ -301,6 +301,10 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
             risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S)
         else:
             risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S, partenze)
+        prove_non_valide = sorted(Path(scambio).glob(f'{PREFISSO_PROVA_NON_VALIDA}*'))
+        if prove_non_valide:
+            dettagli = ' / '.join(p.read_text() for p in prove_non_valide)
+            raise RuntimeError(f'PROVA_NON_VALIDA: thread CP-SAT diversi da quelli previsti. {dettagli}')
     piani = {step: out for step, (out, _) in risultati.items() if out and out['esito'] == 'piano'}
     errori = {step: errore for step, (_, errore) in risultati.items() if errore is not None}
     if piani:

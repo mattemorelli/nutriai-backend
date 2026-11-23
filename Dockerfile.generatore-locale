@@ -15,26 +15,6 @@ COPY generatore-py/dati/ generatore-py/dati/
 COPY banco/catalogo/2026-11-06-2H.json banco/catalogo/2026-11-06-2H.json
 COPY fabbisogno.js validazione-fabbisogno.js validazione-profilo.js servizio-python-locale.js server-python-locale.js ./
 
-# Passare il numero approvato dalla serie. Un valore assente non avvia una build.
-ARG QUADRIO_NUM_WORKERS
-RUN QUADRIO_NUM_WORKERS="$QUADRIO_NUM_WORKERS" python - <<'PY'
-import os
-from pathlib import Path
-
-valore = os.environ['QUADRIO_NUM_WORKERS']
-if valore not in {'2', '4'}:
-    raise SystemExit('Indicare in QUADRIO_NUM_WORKERS il numero verificato nel realistico.')
-file = Path('generatore-py/quadrio_gen/solve_scadenza.py')
-testo = file.read_text()
-prima, dopo = testo.split('def _lavoratore(', 1)
-ancora = "    registra_tempo(log, 'lettura_fine', solve=cartella.name)\n"
-if dopo.count(ancora) != 1:
-    raise SystemExit('Il punto di configurazione dei worker è cambiato.')
-parametri = '    solver.parameters.num_search_workers = 0\n'
-parametri += f'    solver.parameters.num_workers = {valore}\n'
-file.write_text(prima + 'def _lavoratore(' + dopo.replace(ancora, parametri + ancora, 1))
-PY
-
 ENV PORT=8080 QUADRIO_HOST=0.0.0.0
 EXPOSE 8080
 USER nobody
