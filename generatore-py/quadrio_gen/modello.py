@@ -5,7 +5,7 @@ from math import floor,ceil,lcm
 import random
 from ortools.sat.python import cp_model
 from . import regole as R
-from .catalogo import CAMPI
+from .catalogo import CAMPI,ricette_riservate
 from .modello_cp import ModelloCP
 from .metadati import minuti_pasto,pranzo_fuori_il
 
@@ -42,8 +42,9 @@ class Settimana:
         self.assunzioni={g:self.m.new_bool_var("assunzione_"+g) for g in R.GRUPPI_CONFLITTO} if diagnostica else {}
         self.objective=[];self.ammessi=catalogo.ricette if diagnostica else catalogo.ammesse(profilo)
         self.vietati=catalogo.vietati(profilo)
+        self.riservate=ricette_riservate(profilo)
         if gruppi_attivi is not None:
-            if 'scelte_utente' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if not any(i['food_id'] in self.vietati for i in r.ingredienti)]
+            if 'scelte_utente' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if r.riga['id'] not in self.riservate and not any(i['food_id'] in self.vietati for i in r.ingredienti)]
             if 'solo_italia' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro')]
         from .quote import gruppo,assetto,sgraditi
         self.protein_target=F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
@@ -170,7 +171,7 @@ class Settimana:
             if (not self.diagnostica or self.gruppi_attivi is not None and 'tempo' in self.gruppi_attivi) and (0 if r.pronto else d['prep_min'])>budget:continue
             v=self.aggiungi(g,pasto,r,unico_reale);vv.append(v)
             if self.diagnostica:
-                if any(i['food_id'] in self.vietati for i in r.ingredienti):self.regola('scelte_utente',v.scelta==0)
+                if d['id'] in self.riservate or any(i['food_id'] in self.vietati for i in r.ingredienti):self.regola('scelte_utente',v.scelta==0)
                 if not ('it' in (d.get('mercati') or []) and (d['paese']=='italia' or d['paese'] in R.GENERICI and d['profilo']=='neutro')):self.regola('solo_italia',v.scelta==0)
                 if tipo=='colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):self.regola('pane',v.scelta==0)
                 if tipo=='pranzo' and pranzo_fuori_il(self.profilo,g) and d.get('trasportabile') is not True:self.regola('trasportabili',v.scelta==0)

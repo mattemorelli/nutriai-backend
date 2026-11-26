@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const soglie=require('./soglie.json');
 const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
+const PANE_SENZA_GLUTINE_CONTORNO='950107bb-00a2-4b6b-9983-b01e4f8c779e';
 const EPS=1e-7;
 const MICRO=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g'];
 const AI={vitamin_b12_ug_100g:4,iodine_ug_100g:150,vitamin_d_ug_100g:15,epa_dha_mg_100g:250};
@@ -118,6 +119,7 @@ async function valuta(piano,p,foto){
    for(const d of meal.piatti){
     const base=idx.piatti.get(d.dish_id),compound=meal.tipo==='colazione'&&d.componenti_colazione;
     if(!base&&!compound)throw Error('Piatto sconosciuto: '+d.dish_id);
+    if(d.dish_id===PANE_SENZA_GLUTINE_CONTORNO&&!bannedCats.has('glutine'))err('scelte_utente','Pane senza glutine riservato a chi esclude il glutine',d.dish_id,null,ctx);
     if(!Array.isArray(d.ingredienti)||!d.ingredienti.length)throw Error('Ingredienti assenti');
     const synthetic=compound&&composizioneColazione(d,idx);if(compound&&!synthetic)err('modelli','Colazione componibile non ammessa',null,null,ctx);
     const src=base||{meal_slot:'colazione',ruoli_coperti:['latticino','frutta','base_amidacea'],paese:'italia',profilo:'neutro',mercati:['it'],attrezzi:[],freddo:true,prep_min:10,health_score:8,occasione:'quotidiano',tecnica:'semplice',trasportabile:true};

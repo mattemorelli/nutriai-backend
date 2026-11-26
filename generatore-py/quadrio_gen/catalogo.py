@@ -6,6 +6,18 @@ from pathlib import Path
 from . import regole as R
 
 CAMPI={'kcal':'kcal_100g','proteine_g':'protein_100g','saturi_g':'sat_fat_100g','sale_g':'salt_100g','fibra_g':'fibre_100g'}
+PANE_SENZA_GLUTINE_CONTORNO = '950107bb-00a2-4b6b-9983-b01e4f8c779e'
+
+
+def ricette_riservate(profilo):
+    esclude_glutine = any(
+        v.get('categoria') == 'glutine'
+        and (v.get('tipo'), v.get('severita')) != ('non_gradito', 'preferibile')
+        for v in profilo.get('vincoli', [])
+    )
+    return set() if esclude_glutine else {PANE_SENZA_GLUTINE_CONTORNO}
+
+
 def numero(x,contesto):
     if isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) or x<0:raise ValueError('Numero mancante o non valido: '+contesto)
     return Fraction(str(x))
@@ -79,7 +91,8 @@ class Catalogo:
 
     def ammesse(self,profilo):
         vietati=self.vietati(profilo)
-        return [r for r in self.ricette if 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro') and not any(i['food_id'] in vietati for i in r.ingredienti)]
+        riservate=ricette_riservate(profilo)
+        return [r for r in self.ricette if r.riga['id'] not in riservate and 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro') and not any(i['food_id'] in vietati for i in r.ingredienti)]
 
 def carica(percorso,sha256):
     if not isinstance(sha256,str) or len(sha256)!=64:raise ValueError('SHA-256 obbligatorio')

@@ -7,6 +7,18 @@ const foto=JSON.parse(fs.readFileSync(path.join(root,'banco/catalogo/2026-11-05-
 const profili=require('../profili.json'),ext=require('../profili-estremi.json'),S=require('../soglie.json');
 const archivio=JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'banco/risultati/2026-11-04-1744/risultati.json.gz'))));
 const p=profili[0],g=archivio.generazioni.find(x=>x.profilo===p.id&&x.piano.esito==='piano');
+test('A-B: il contorno senza glutine richiede un’esclusione assoluta del glutine',async()=>{
+ const id='950107bb-00a2-4b6b-9983-b01e4f8c779e';
+ const occorrenze=g.piano.giorni.flatMap(d=>d.pasti.flatMap(m=>m.piatti)).filter(d=>d.dish_id===id).length;
+ assert(occorrenze>0);
+ const allergia={categoria:'glutine',tipo:'allergia',severita:'assoluto'};
+ const preferenza={categoria:'glutine',tipo:'non_gradito',severita:'preferibile'};
+ for(const [vincoli,attese] of [[[],occorrenze],[[preferenza],occorrenze],[[allergia],0]]){
+  const r=await valuta(g.piano,{...p,vincoli},foto);
+  const segnalazioni=r.violazioni.filter(v=>v.criterio==='scelte_utente'&&v.valore===id);
+  assert.equal(segnalazioni.length,attese);
+ }
+});
 test('A-B: ogni criterio ha livello,fonte e tipo;allentamenti ordinati congelati',()=>{
  for(const c of Object.values(S.criteri)){assert([1,2,3].includes(c.livello));assert(c.fonte);assert(['rigido','registrato'].includes(c.tipo));}
  assert.deepEqual(S.allentamenti.map(x=>x.criterio),['calorie_media','varieta_settimanale','spuntini','amido_unico','olio_minimo','modelli','ingrediente_giornaliero']);
