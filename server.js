@@ -591,7 +591,7 @@ app.get('/', (req, res) => {
 app.get('/profilo', richiedeAuth, async (req, res) => {
   const { data, error } = await supabase
     .from('users')
-    .select('sex, birth_year, height_cm, city, region_zone, goal, cook_days, lunch_away, pasti_casa, household_size, evening_minutes, paesi, is_pro, avatar_path, display_name, calendario_regola')
+    .select('sex, birth_year, height_cm, city, region_zone, goal, cook_days, lunch_away, pasti_casa, household_size, evening_minutes, paesi, attrezzi, is_pro, avatar_path, display_name, calendario_regola')
     .eq('id', req.utente.id)
     .maybeSingle();
 
@@ -737,6 +737,10 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
         diet: ['onnivoro','vegetariano','vegano','pescetariano'].includes(b.diet) ? b.diet : 'onnivoro',
         paesi: Array.isArray(b.paesi) ? b.paesi : [],
         occupation_level: b.occupation_level,
+        // Solo se l'app li manda (gia' validati e senza doppioni da
+        // validaScelte): un'app vecchia che non li manda lascia il valore
+        // com'e' (NULL = non ha risposto).
+        ...(Array.isArray(b.attrezzi) ? { attrezzi: b.attrezzi } : {}),
       };
     const target = await salvaDatiOnboarding(supabase,utenteId,{
       profilo,
@@ -910,11 +914,23 @@ app.post('/profilo', richiedeAuth, async (req, res) => {
     // Anche una modifica della sola altezza puo' rendere inadatto il goal
     // gia' salvato. Letture fallite o dati incompleti non superano il controllo.
     const cambiaTarget = ['goal', 'height_cm', 'birth_year'].some(k => k in aggiornamento);
+    // attrezzi (validati da validaScelte) non riguardano il fabbisogno: se
+    // arrivano insieme a goal/altezza/anno si scrivono a parte, perche'
+    // quadrio_salva_fabbisogno_v1 non li conosce.
+    let attrezziAParte;
+    if (cambiaTarget && 'attrezzi' in aggiornamento) {
+      attrezziAParte = aggiornamento.attrezzi;
+      delete aggiornamento.attrezzi;
+    }
     const preparato = cambiaTarget ? await preparaTarget(supabase, req.utente.id, { profilo: aggiornamento, conSnapshot:true }) : null;
     let target=null;
     if(preparato)target=await salvaAggiornamentoFabbisogno(supabase,req.utente.id,preparato,{profilo:aggiornamento});
     else {
       const {error}=await supabase.from('users').update(aggiornamento).eq('id',req.utente.id);
+      if(error)throw new Error(error.message);
+    }
+    if (attrezziAParte !== undefined) {
+      const {error}=await supabase.from('users').update({ attrezzi: attrezziAParte }).eq('id',req.utente.id);
       if(error)throw new Error(error.message);
     }
     res.json({ ok: true, ...(target ? { target } : {}) });
