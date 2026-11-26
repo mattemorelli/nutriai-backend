@@ -167,7 +167,8 @@ async function valuta(piano,p,foto){
     if(!cucina.has(g)&&!verifiedReady&&!ready&&!d.avanzo)err('avanzi_giorni_senza_cucina','Preparazione nuova in giorno senza cucina',d.dish_id,null,ctx);
     if(!d.avanzo&&cucina.has(g))preparati.set(d.dish_id,[...(preparati.get(d.dish_id)||[]),g]);
     const minutes=d.avanzo||verifiedReady?0:src.prep_min;if(!valid(minutes))throw Error('Minuti non verificabili');minuti+=minutes;
-    if(!esentiPane.has(d.dish_id)){dailyDishes.set(d.dish_id,(dailyDishes.get(d.dish_id)||0)+1);if(!d.avanzo)usiSet.set(d.dish_id,(usiSet.get(d.dish_id)||0)+1);}
+    const idVarieta=src.id_varieta?'\0'+src.id_varieta:d.dish_id;
+    if(!esentiPane.has(idVarieta)){dailyDishes.set(idVarieta,(dailyDishes.get(idVarieta)||0)+1);if(!d.avanzo)usiSet.set(idVarieta,(usiSet.get(idVarieta)||0)+1);}
     if(['primo','secondo'].includes(src.meal_slot)&&!d.avanzo)usiMain.set(d.dish_id,(usiMain.get(d.dish_id)||0)+1);
     if(meal.tipo==='spuntino')usiSnack.set(d.dish_id,(usiSnack.get(d.dish_id)||0)+1);
     if(groups.has('pane')||src.ruoli_coperti?.includes('base_amidacea')){amidi.push({slot:src.meal_slot,gruppi:groups,pasta:d.ingredienti.some(i=>gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])==='pasta_riso'&&ePasta(idx.alimenti.get(i.food_id)))});if(meal.tipo==='cena'&&(src.meal_slot==='contorno'||groups.has('pane'))&&!groups.has('pane')&&!groups.has('patate'))err('amido_unico','Accompagnamento cena non pane/patate',d.dish_id,null,ctx);}
@@ -201,7 +202,7 @@ async function valuta(piano,p,foto){
   weekGrams+=grammi;
  }
  min('calorie_media',weekKcal/7,p.kcal*(1-eff.media),'Media calorica sotto limite');max('calorie_media',weekKcal/7,p.kcal*(1+eff.media),'Media calorica sopra limite');max('modelli',completi,eff.completi,'Troppi pasti completi');max('carni_trasformate',processati,1,'Carni trasformate oltre1pasto');
- for(const n of usiSet.values())max('varieta_settimanale',n,eff.varieta,'Troppe preparazioni');for(const n of usiMain.values())max('ripetizioni',n,1,'Principale ripetuta');for(const n of usiSnack.values())max('ripetizioni',n,3,'Spuntino ripetuto oltre3');
+ for(const [id,n] of usiSet)max('varieta_settimanale',n,id.startsWith('\0')?Math.min(2,eff.varieta):eff.varieta,'Troppe preparazioni');for(const n of usiMain.values())max('ripetizioni',n,1,'Principale ripetuta');for(const n of usiSnack.values())max('ripetizioni',n,3,'Spuntino ripetuto oltre3');
  const {assettoQuote}=require('./criteri');
  for(const [gr,q]of Object.entries(assettoQuote(p).limiti)){
   const frequenza=frequenze[gr]||0,mancanti=Math.max(0,q.min-frequenza);
