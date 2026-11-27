@@ -27,6 +27,9 @@ const { risolviSubject, caricaCatalogoPerRisoluzione, CATEGORIA_ALLERGENE, norma
 const CONTEGGIO_REGISTRATO = {
   glutine: 59, lattosio: 60, frutta_guscio: 14,
   crostacei: 11, molluschi: 6, uova: 9, soia: 17,
+  // Registrati il 2026-11-27 (migrazione 20261127180000_allergeni_ue).
+  pesce: 42, arachidi: 3, proteine_latte: 63,
+  sedano: 6, senape: 9, sesamo: 7, solfiti: 20, lupini: 2,
 };
 
 (async () => {
@@ -39,7 +42,9 @@ const CONTEGGIO_REGISTRATO = {
   // di per se'). Se l'onboarding ne aggiunge uno nuovo in futuro, va
   // aggiunto anche qui E a CATEGORIA_ALLERGENE in genera.js - altrimenti
   // questo controllo non lo saprebbe mai.
-  const ALLERGENI_ONBOARDING = ['glutine', 'lattosio', 'frutta_guscio', 'crostacei', 'molluschi', 'uova', 'soia'];
+  // Dal 2026-11-27 i 14 allergeni UE piu' le proteine del latte.
+  const ALLERGENI_ONBOARDING = ['glutine', 'lattosio', 'proteine_latte', 'frutta_guscio', 'arachidi', 'crostacei',
+    'molluschi', 'pesce', 'uova', 'soia', 'sedano', 'senape', 'sesamo', 'solfiti', 'lupini'];
 
   for (const subject of ALLERGENI_ONBOARDING) {
     if (!CATEGORIA_ALLERGENE[normalizza(subject)]) {

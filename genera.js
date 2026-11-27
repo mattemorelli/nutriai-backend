@@ -766,14 +766,28 @@ function baseAlimento(s) {
 // allergico alle uova continuava a vedere piatti con uova di gallina. 'soia'
 // trovava 10 dei 17 alimenti con soia per nome (mancavano gli altri 7,
 // quelli il cui nome non contiene "soia" alla lettera).
+// I 14 allergeni del Regolamento UE 1169/2011 (allegato II) piu' le
+// proteine del latte (allergia, diversa dall'intolleranza al lattosio).
+// Pesce, arachidi e i sei sotto sono stati aggiunti il 2026-11-27 insieme
+// alle categorie nel database (migrazione 20261127180000_allergeni_ue):
+// prima "sedano" o "arachidi" scelti nell'app venivano cercati come un
+// singolo alimento per nome, non come la categoria intera.
 const CATEGORIA_ALLERGENE = {
   glutine: 'glutine',
   lattosio: 'lattosio',
+  'proteine latte': 'proteine_latte',
   'frutta guscio': 'frutta_guscio',
+  arachidi: 'arachidi',
   crostacei: 'crostacei',
   molluschi: 'molluschi',
+  pesce: 'pesce',
   uova: 'uova',
   soia: 'soia',
+  sedano: 'sedano',
+  senape: 'senape',
+  sesamo: 'sesamo',
+  solfiti: 'solfiti',
+  lupini: 'lupini',
 };
 
 // Risolve un subject dichiarato da un utente (allergia, non_gradito, ...) a

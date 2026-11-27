@@ -9,6 +9,7 @@ console.log('[server] avviato', new Date().toISOString());
 const { preparaTarget, salvaTarget, salvaAggiornamentoFabbisogno } = require('./fabbisogno');
 const { allenamenti, massaGrassa } = require('./validazione-fabbisogno');
 const { risolviSubject, caricaCatalogoPerRisoluzione } = require('./genera');
+const { interpretaVincolo, caricaCatalogo: caricaCatalogoInterpretazione } = require('./interpreta-vincolo');
 const {generaESalvaSeparato:generaESalva}=require('./generazione-coda');
 const { calibra } = require('./calibra');
 const { riepilogoNutrizionale } = require('./modifiche-piano');
@@ -122,6 +123,29 @@ const TIPO_CONSENSO = 'dati_sanitari';
 // /onboarding vede gia' tutto, senza aspettare un passaggio manuale. Una
 // dichiarazione che matcha piu' alimenti (es. "funghi") diventa piu' righe,
 // una per alimento, come fa gia' migra-vincoli.js.
+// { categorie: ['sesamo'], food_ids: ['kiwi_it'] } -> righe di vincolo.
+// Ogni codice e ogni id devono esistere davvero: niente si salva "a fiducia"
+// da cio' che manda l'app.
+function righeDaRiferimenti(rif, catalogo, nomi) {
+  const categorie = Array.isArray(rif?.categorie) ? [...new Set(rif.categorie)] : [];
+  const foodIds = Array.isArray(rif?.food_ids) ? [...new Set(rif.food_ids)] : [];
+  const nonValido = () => Object.assign(new Error('Check your food exclusions and try again.'), { status: 400, code: 'vincoli_non_validi' });
+  if (!categorie.length && !foodIds.length) throw nonValido();
+  if (categorie.length + foodIds.length > 80) throw nonValido();
+  const righe = [];
+  for (const codice of categorie) {
+    if (typeof codice !== 'string' || !(catalogo.foodIdPerCategoria.get(codice) || []).length) throw nonValido();
+    const cat = nomi.catPerCodice.get(codice);
+    righe.push({ subject: String(cat?.nome_it || codice).slice(0, 80), food_id: null, categoria: codice });
+  }
+  for (const id of foodIds) {
+    const f = typeof id === 'string' ? nomi.foodPerId.get(id) : null;
+    if (!f) throw nonValido();
+    righe.push({ subject: String(f.name_it || f.name).slice(0, 80), food_id: id, categoria: null });
+  }
+  return righe;
+}
+
 async function risolviERighe(dichiarati, utenteId, supabase) {
   const catalogo = await caricaCatalogoPerRisoluzione(supabase);
   const oraDichiarato = new Date().toISOString();
@@ -134,6 +158,15 @@ async function risolviERighe(dichiarati, utenteId, supabase) {
       severity: c.severity || 'preferibile',
       declared_at: oraDichiarato,
     };
+    // Testo del campo "Other" gia' interpretato (POST /vincoli/interpreta):
+    // si salvano gli alimenti e le categorie capiti, uno per riga, col loro
+    // nome come subject - non il testo scritto.
+    if (c.riferimenti) {
+      for (const r of righeDaRiferimenti(c.riferimenti, catalogo, await caricaCatalogoInterpretazione(supabase))) {
+        righe.push({ ...base, ...r });
+      }
+      continue;
+    }
     const risolto = risolviSubject(base.subject, catalogo);
     if (risolto.tipo === 'alimenti' && risolto.foodIds.length) {
       for (const foodId of risolto.foodIds) righe.push({ ...base, food_id: foodId, categoria: null });
@@ -949,7 +982,7 @@ app.get('/vincoli', richiedeAuth, async (req, res) => {
 });
 
 app.post('/vincoli', richiedeAuth, async (req, res) => {
-  const { kind, subject, severity } = req.body || {};
+  const { kind, subject, severity, riferimenti } = req.body || {};
   const testo = String(subject || '').trim().slice(0, 80);
   if (!testo) return res.status(400).json({ errore: 'manca cosa evitare' });
   if (!KIND_VALIDI.includes(kind)) return res.status(400).json({ errore: 'kind_mancante' });
@@ -971,10 +1004,23 @@ app.post('/vincoli', richiedeAuth, async (req, res) => {
   // (vedi aggiungiVincolo in Profilo.js).
   try{
     const contesto=await caricaContestoGenerazione(supabase,req.utente.id);
-    const righe=await risolviERighe([{kind,subject:testo,severity:s}],req.utente.id,supabase);
+    const righe=await risolviERighe([{kind,subject:testo,severity:s,...(riferimenti?{riferimenti}:{})}],req.utente.id,supabase);
     res.json(await salvaVincoli(supabase,req.utente.id,contesto,righe));
   }catch(e){res.status(e.status||500).json({errore:e.code||e.message,...(e.code?{messaggio:e.message}:{})});}
 
+});
+
+// Il campo "Other": un testo libero -> alimenti e categorie del catalogo
+// (vedi interpreta-vincolo.js). Non salva nessun vincolo: l'app mostra cosa
+// ha capito e lo salva poi con POST /vincoli o /onboarding (riferimenti).
+app.post('/vincoli/interpreta', richiedeAuth, async (req, res) => {
+  const testo = String(req.body?.testo || '').trim();
+  if (!testo || testo.length > 80) return res.status(400).json({ errore: 'testo_non_valido', messaggio: 'Write what to avoid (up to 80 characters).' });
+  try {
+    res.json(await interpretaVincolo(supabase, req.utente.id, testo));
+  } catch (e) {
+    res.status(e.status || 500).json({ errore: e.code || e.message, ...(e.code ? { messaggio: e.message } : {}) });
+  }
 });
 
 app.delete('/vincoli/:id', richiedeAuth, async (req, res) => {
