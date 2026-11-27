@@ -4,7 +4,8 @@ const fs=require('node:fs'),path=require('node:path');
 const {gruppoIngrediente,ricostruisci,indici}=require('../catalogo');
 const {valuta,verificaFonti}=require('../criteri');
 const soglie=require('../soglie.json'),profili=require('../profili.json');
-const fonte=JSON.parse(fs.readFileSync(path.join(__dirname,'../risultati/2026-11-02-2022/risultati.json')));
+const {leggiArchivio,confrontaCriterio}=require('./supporto/archivio.cjs');
+const fonte=leggiArchivio('2026-11-02-2022/risultati.json.gz');
 const foto=JSON.parse(fs.readFileSync(path.join(__dirname,'../catalogo/2026-11-02-2C.json'))),idx=indici(foto);
 const caps={frutta_essiccata:30,farina_legumi:50,farine_cereali:80,olive:30,marmellata:10,cioccolato:10,miele:5,zucchero:5};
 const ids={frutta_essiccata:'datteri_it',farina_legumi:'farina_ceci_it',farine_cereali:'farina_00_it',olive:'169094',marmellata:'marmellata_it',cioccolato:'cioccolato_fondente_it',miele:'miele_it',zucchero:'zucchero_it'};
@@ -56,7 +57,7 @@ test('2D: cacao registrato senza tetto e fonte esatta per tutti i nuovi tetti',a
  verificaFonti();
 });
 test('2D: tutte le altre soglie, tempi, modelli e profili restano quelli della 2C',()=>{
- for(const [k,v]of Object.entries(fonte.soglie.criteri))if(!['porzioni','quote','calorie'].includes(k))assert.deepEqual(soglie.criteri[k],v,k);
+ for(const [k,v]of Object.entries(fonte.soglie.criteri))if(!['porzioni','quote','calorie'].includes(k))confrontaCriterio(k,soglie.criteri[k],v);
  const attuali={...soglie.criteri.porzioni.valore.gruppi};for(const k of Object.keys(caps))delete attuali[k];
  assert.deepEqual(attuali,fonte.soglie.criteri.porzioni.valore.gruppi);
  assert.deepEqual(soglie.criteri.porzioni.valore.pasta_riso,fonte.soglie.criteri.porzioni.valore.pasta_riso);

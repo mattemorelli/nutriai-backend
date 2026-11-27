@@ -2,6 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {assettoQuote,gruppoQuota,valuta}=require('../criteri'),soglie=require('../soglie.json'),{indici,ricostruisci}=require('../catalogo');
 const profili=require('../profili.json'),foto=JSON.parse(fs.readFileSync(path.join(__dirname,'../catalogo/2026-11-03-2F.json')));
+const {leggiArchivio,confrontaCriterio}=require('./supporto/archivio.cjs');
 test('3b: limiti interamente congelati e fonte CREA, senza dipendere da QUOTE JS',()=>{
  assert.deepEqual(soglie.criteri.quote.valore,{carne_rossa:{min:0,max:1},carne_bianca:{min:1,max:3},pesce:{min:2,max:4},legumi:{min:2,max:null},uova:{min:1,max:2},formaggi:{min:0,max:3}});
  assert.equal(soglie.criteri.quote.fonte,'CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026');
@@ -49,8 +50,8 @@ test('3b: minimo non gradito verificato anche nella valutazione del piano',async
  const b=await valuta(x,profili[0],foto);assert.ok(b.violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='legumi'));
 });
 test('3b: gli altri sedici criteri restano integralmente congelati dopo la parte 1',()=>{
- const prima=JSON.parse(fs.readFileSync(path.join(__dirname,'../risultati/2026-11-03-1516-rivalutazione3/python-blocco2-rivalutato.json'))).soglie;
- let n=0;for(const [k,v]of Object.entries(prima.criteri))if(!['quote','calorie'].includes(k)){assert.deepEqual(soglie.criteri[k],v,k);if(v.tipo==='rigido')n++;}assert.equal(n,15);
+ const prima=leggiArchivio('2026-11-03-1516-rivalutazione3/python-blocco2-rivalutato.json').soglie;
+ let n=0;for(const [k,v]of Object.entries(prima.criteri))if(!['quote','calorie'].includes(k)){confrontaCriterio(k,soglie.criteri[k],v);if(v.tipo==='rigido')n++;}assert.equal(n,15);
 });
 test('3b: quarto pasto di formaggi viola 3; tre passano; dieta esclusa viola sopra zero',async()=>{
  const idx=indici(foto),base=[...idx.piatti.values()].find(d=>['primo','secondo'].includes(d.meal_slot)&&d.ruoli_coperti?.includes('proteina_principale')&&gruppoQuota({dish_id:d.id,gruppo_proteico:null},idx)==='formaggi');assert.ok(base);

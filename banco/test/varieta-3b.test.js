@@ -1,6 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {valutaVarieta,valuta}=require('../criteri'),s=require('../soglie.json'),profili=require('../profili.json'),foto=JSON.parse(fs.readFileSync(path.join(__dirname,'../catalogo/2026-11-03-2F.json')));
+const {leggiArchivio,confrontaCriterio}=require('./supporto/archivio.cjs');
 function x(id,avanzo=false){return {dish_id:id,nome:id,avanzo};}
 function schema(giorni){return {seme:101,giorni:giorni.map((dd,i)=>({giorno:i+1,pasti:dd.map((piatti,j)=>({id:j?'cena':'pranzo',piatti}))}))};}
 const v=(p,k)=>valutaVarieta(p,profili[0]).filter(x=>x.criterio===k);
@@ -27,8 +28,8 @@ test('3b-varietà: media ±3% inclusa, ±4% viola solo la media e non il giorno'
  for(const kcal of [1440,1560]){const vv=(await valuta(piano(kcal),profili[0],foto)).violazioni.filter(v=>v.criterio==='calorie');assert.equal(vv.length,1);assert.equal(vv[0].giorno,null);}
 });
 test('3b-varietà: i sedici criteri non autorizzati e il resto delle calorie rimangono congelati',()=>{
- const prima=JSON.parse(fs.readFileSync(path.join(__dirname,'../risultati/2026-11-03-2204/risultati.json'))).soglie;let n=0;
- for(const [k,v] of Object.entries(prima.criteri))if(k!=='calorie'){assert.deepEqual(s.criteri[k],v,k);if(v.tipo==='rigido')n++;}
+ const prima=leggiArchivio('2026-11-03-2204/risultati.json.gz').soglie;let n=0;
+ for(const [k,v] of Object.entries(prima.criteri))if(k!=='calorie'){confrontaCriterio(k,s.criteri[k],v);if(v.tipo==='rigido')n++;}
  assert.equal(n,16);assert.equal(s.criteri.calorie.valore.giorno_tolleranza,prima.criteri.calorie.valore.giorno_tolleranza);assert.equal(s.criteri.calorie.valore.media_tolleranza,0.03);
  for(const k of ['varieta_settimanale','varieta_giornaliera'])assert.equal(s.criteri[k].fonte,'decisione di progetto, 3 novembre 2026');
 });
