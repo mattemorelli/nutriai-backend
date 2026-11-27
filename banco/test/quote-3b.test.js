@@ -1,8 +1,9 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {assettoQuote,gruppoQuota,valuta}=require('../criteri'),soglie=require('../soglie.json'),{indici,ricostruisci}=require('../catalogo');
+const {assettoQuote,gruppoQuota,valuta}=require('../criteri'),soglie=require('../soglie.json'),{indici}=require('../catalogo');
 const profili=require('../profili.json'),foto=JSON.parse(fs.readFileSync(path.join(__dirname,'../catalogo/2026-11-03-2F.json')));
 const {leggiArchivio,confrontaCriterio}=require('./supporto/archivio.cjs');
+const {menuDaCatalogo,piattoDaCatalogo}=require('./supporto/menu-catalogo.cjs');
 test('3b: limiti interamente congelati e fonte CREA, senza dipendere da QUOTE JS',()=>{
  assert.deepEqual(soglie.criteri.quote.valore,{carne_rossa:{min:0,max:1},carne_bianca:{min:1,max:3},pesce:{min:2,max:4},legumi:{min:2,max:null},uova:{min:1,max:2},formaggi:{min:0,max:3}});
  assert.equal(soglie.criteri.quote.fonte,'CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026');
@@ -37,28 +38,44 @@ test('3b: formaggi richiede ancora di formaggio, latte/yogurt esclusi; quantità
  assert.equal(gruppoQuota({dish_id:'cheese',gruppo_proteico:'formaggio'},idx),'formaggi');
  for(const dish_id of ['milk','yogurt'])assert.equal(gruppoQuota({dish_id,gruppo_proteico:'formaggio'},idx),null);
 });
-function piatto(id,gr){const n={kcal:500,proteine_g:50,saturi_g:1,sale_g:0,fibra_g:10};return{dish_id:id,nome:id,slot:'secondo',porzione_g:100,minuti:1,avanzo:false,paese:'italia',profilo:'neutro',ruoli_coperti:['proteina_principale','verdura'],gruppo_proteico:gr,ingredienti:[{food_id:'test-'+id,nome:'sintetico',grammi:100,gruppo:null,categorie:[],nutrienti_100g:n}],totali:n};}
-function piano(gr){return{versione_formato:1,esito:'piano',ricerca_esaurita:false,tempo_ms:0,seme:101,gradino:{id:'0'},concessioni:[],giorni:Array.from({length:7},(_,i)=>({giorno:i+1,pasti:['colazione','pranzo','cena'].map(tipo=>({id:tipo,tipo,modello:tipo==='colazione'?tipo:'secondo_contorno',piatti:[piatto(tipo+i,gr)]})),totali:{kcal:1500,proteine_g:150,saturi_g:3,sale_g:0,fibra_g:30}}))};}
+function pianoQuote(gruppo, frequenza){
+ const idx=indici(foto);
+ const principali=[...idx.piatti.values()].filter(d=>['primo','secondo'].includes(d.meal_slot)&&
+  d.mercati?.includes('it')&&d.ruoli_coperti?.includes('proteina_principale'));
+ const classificati=principali.map(d=>[d,gruppoQuota(piattoDaCatalogo(idx,d),idx)]);
+ const richiesti=classificati.filter(([,g])=>g===gruppo).map(([d])=>d);
+ const neutri=classificati.filter(([,g])=>g==='carne_bianca').map(([d])=>d);
+ assert.ok((frequenza===0||richiesti.length>0)&&neutri.length>=14-frequenza);
+ // Distribuisce prima sui pranzi, anche quando il catalogo ha un solo piatto del gruppo.
+ const posti=[0,2,4,6,8,10,12,1,3,5,7,9,11,13];
+ const scelti=Array(14);
+ posti.forEach((posto,i)=>{
+  scelti[posto]=i<frequenza?richiesti[i%richiesti.length]:neutri[i-frequenza];
+ });
+ return menuDaCatalogo(idx,i=>scelti.slice(2*i,2*i+2));
+}
+const violazioniQuota=(r,gruppo)=>r.violazioni.filter(v=>v.criterio==='quote'&&v.gruppo===gruppo);
 test('3b: 14 pasti di legumi non violano un massimo; sotto due pasti viola',async()=>{
- const x=piano('legumi'),a=await valuta(x,profili[0],foto);assert.equal(a.registrati.frequenze_proteiche.legumi,14);assert.ok(!a.violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='legumi'));
- for(const g of x.giorni)for(const m of g.pasti)m.piatti[0].gruppo_proteico=null;
- const b=await valuta(x,profili[0],foto);assert.ok(b.violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='legumi'&&v.valore===0&&v.limite===2));
+ for(const frequenza of [2,14])assert.deepEqual(violazioniQuota(await valuta(pianoQuote('legumi',frequenza),profili[0],foto),'legumi'),[]);
+ for(const frequenza of [0,1]){
+  const violazioni=violazioniQuota(await valuta(pianoQuote('legumi',frequenza),profili[0],foto),'legumi');
+  assert.deepEqual(violazioni.map(v=>[v.valore,v.limite]),[[frequenza,2]]);
+ }
 });
 test('3b: minimo non gradito verificato anche nella valutazione del piano',async()=>{
- const x=piano(null),a=await valuta(x,profili.find(p=>p.id==='P31'),foto);
- assert.ok(!a.violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='legumi'));
- const b=await valuta(x,profili[0],foto);assert.ok(b.violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='legumi'));
+ const x=pianoQuote('legumi',0),a=await valuta(x,profili.find(p=>p.id==='P31'),foto);
+ assert.deepEqual(violazioniQuota(a,'legumi'),[]);
+ const b=await valuta(x,profili[0],foto);
+ assert.deepEqual(violazioniQuota(b,'legumi').map(v=>[v.valore,v.limite]),[[0,2]]);
 });
 test('3b: gli altri sedici criteri restano integralmente congelati dopo la parte 1',()=>{
  const prima=leggiArchivio('2026-11-03-1516-rivalutazione3/python-blocco2-rivalutato.json').soglie;
  let n=0;for(const [k,v]of Object.entries(prima.criteri))if(!['quote','calorie'].includes(k)){confrontaCriterio(k,soglie.criteri[k],v);if(v.tipo==='rigido')n++;}assert.equal(n,15);
 });
 test('3b: quarto pasto di formaggi viola 3; tre passano; dieta esclusa viola sopra zero',async()=>{
- const idx=indici(foto),base=[...idx.piatti.values()].find(d=>['primo','secondo'].includes(d.meal_slot)&&d.ruoli_coperti?.includes('proteina_principale')&&gruppoQuota({dish_id:d.id,gruppo_proteico:null},idx)==='formaggi');assert.ok(base);
- const peso=idx.ingredienti.get(base.id).reduce((s,i)=>s+i.grams,0),d=ricostruisci({dish_id:base.id,portion_g:peso,slot:base.meal_slot},idx);
- function ricalcola(x){for(const g of x.giorni)for(const k of Object.keys(g.totali))g.totali[k]=g.pasti.flatMap(m=>m.piatti).reduce((s,d)=>s+d.totali[k],0);return x;}
- const x=piano(null);for(let i=0;i<3;i++)x.giorni[i].pasti[1].piatti=[structuredClone(d)];
- assert.ok(!(await valuta(ricalcola(x),profili[0],foto)).violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='formaggi'));
- x.giorni[3].pasti[1].piatti=[structuredClone(d)];assert.ok((await valuta(ricalcola(x),profili[0],foto)).violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='formaggi'&&v.valore===4&&v.limite===3));
- const y=piano('pesce');assert.ok((await valuta(y,profili.find(p=>p.id==='P08'),foto)).violazioni.some(v=>v.criterio==='quote'&&v.gruppo==='pesce'&&v.limite===0));
+ assert.deepEqual(violazioniQuota(await valuta(pianoQuote('formaggi',3),profili[0],foto),'formaggi'),[]);
+ const a=await valuta(pianoQuote('formaggi',4),profili[0],foto);
+ assert.deepEqual(violazioniQuota(a,'formaggi').map(v=>[v.valore,v.limite]),[[4,3]]);
+ const b=await valuta(pianoQuote('pesce',1),profili.find(p=>p.id==='P08'),foto);
+ assert.deepEqual(violazioniQuota(b,'pesce').map(v=>[v.valore,v.limite]),[[1,0]]);
 });
