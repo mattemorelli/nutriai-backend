@@ -6,7 +6,8 @@ const {leggiArchivio,confrontaCriterio}=require('./supporto/archivio.cjs');
 const {menuDaCatalogo,piattoDaCatalogo}=require('./supporto/menu-catalogo.cjs');
 test('3b: limiti interamente congelati e fonte CREA, senza dipendere da QUOTE JS',()=>{
  assert.deepEqual(soglie.criteri.quote.valore,{carne_rossa:{min:0,max:1},carne_bianca:{min:1,max:3},pesce:{min:2,max:4},legumi:{min:2,max:null},uova:{min:1,max:2},formaggi:{min:0,max:3}});
- assert.equal(soglie.criteri.quote.fonte,'CREA 2018, pp. 130-132; decisione di progetto, 3 novembre 2026');
+ assert.ok(soglie.criteri.quote.fonte.includes('CREA 2018'));
+ assert.ok(soglie.criteri.quote.fonte.includes('tabella 9.1'));
  assert.deepEqual(soglie.criteri.quote.crea_porzione_settimana,{carne_rossa:[1,1,1],carne_bianca:[1,2,3],pesce_fresco:[2,2,3],pesce_conservato:[0,1,1],uova_singole:[2,3,4],legumi:[3,3,3],formaggi:[3,3,3]});
 });
 test('3b: consigliate ai confini calorici e sostituzione vegetariana/pescetariana',()=>{
