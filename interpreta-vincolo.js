@@ -72,9 +72,12 @@ async function caricaCatalogo(supabase) {
   for (const c of cat) for (const s of c.sinonimi || []) aggiungiAlias(s, c.codice);
   for (const a of alias) aggiungiAlias(a.alias, a.codice);
   const legamiPerCategoria = new Map();
+  const categoriePerFood = new Map();
   for (const r of legami) {
     if (!legamiPerCategoria.has(r.categoria)) legamiPerCategoria.set(r.categoria, []);
     legamiPerCategoria.get(r.categoria).push(r.food_id);
+    if (!categoriePerFood.has(r.food_id)) categoriePerFood.set(r.food_id, new Set());
+    categoriePerFood.get(r.food_id).add(r.categoria);
   }
 
   const nomiAlimento = new Map();
@@ -90,7 +93,7 @@ async function caricaCatalogo(supabase) {
     for (const s of f.sinonimi || []) aggiungiFood(s, f.id);
   }
 
-  cache = { letto: Date.now(), foods, cat, catPerCodice, foodPerId, nomiCategoria, aliasCategoria, nomiAlimento, legamiPerCategoria, testoPerAi: null };
+  cache = { letto: Date.now(), foods, cat, catPerCodice, foodPerId, nomiCategoria, aliasCategoria, nomiAlimento, legamiPerCategoria, categoriePerFood, testoPerAi: null };
   return cache;
 }
 
@@ -149,46 +152,79 @@ function distanza(a, b) {
 // "Funghi champignon" e "Funghi porcini" (il nome comincia con quelle parole),
 // "vino" prende "Vino bianco" e "Vino rosso" - ma non "Aceto di vino", e
 // nemmeno "Latte di mandorla" per "latte": "X di Y" e' un'altra cosa.
+// E un fratello deve essere della stessa natura: se "yogurt" e' lo yogurt di
+// latte (categorie latticini, proteine del latte...), "yogurt soia" - che sta
+// solo nella soia - non e' suo fratello.
+function categorieDi(id, catalogo) {
+  return catalogo.categoriePerFood.get(id) || new Set();
+}
+
 function conFratelli(chiave, ids, catalogo) {
   const tutti = new Set(ids);
+  let comuni = null;
+  for (const id of ids) {
+    const c = categorieDi(id, catalogo);
+    comuni = comuni === null ? new Set(c) : new Set([...comuni].filter((x) => c.has(x)));
+  }
   for (const [nome, altri] of catalogo.nomiAlimento) {
     if (!nome.startsWith(chiave + ' ')) continue;
     const resto = nome.slice(chiave.length + 1);
     if (/^(di|d|del|della|dei|delle|al|alla|allo|ai|alle|con|in|e|ed)\b/.test(resto)) continue;
-    for (const id of altri) tutti.add(id);
+    for (const id of altri) {
+      if (comuni && comuni.size && ![...categorieDi(id, catalogo)].some((x) => comuni.has(x))) continue;
+      tutti.add(id);
+    }
   }
   return tutti;
 }
 
-const LIVELLI = ['categoria', 'alimento', 'alias'];
+// Alimenti "della stessa natura": tutti senza categorie, oppure con almeno
+// una categoria in comune. "formaggio" -> 20 formaggi, tutti latticini: si'.
+// "latte" -> latte vaccino, latte di soia, latte d'avena: no, sono mischiati.
+function coerenti(ids, catalogo) {
+  const insiemi = [...ids].map((id) => categorieDi(id, catalogo));
+  if (insiemi.every((c) => c.size === 0)) return true;
+  const [primo, ...altri] = insiemi;
+  return [...primo].some((x) => altri.every((c) => c.has(x)));
+}
+
+// I livelli, in ordine:
+//   categoria - il nome di una categoria ("sesamo");
+//   alimento  - il nome esatto di un alimento o un suo sinonimo ("kiwi");
+//   inizio    - i nomi che cominciano cosi' ("funghi" -> "Funghi porcini"),
+//               ma solo se sono tutti della stessa natura;
+//   alias     - un alias di categoria ("latte" -> latte animale e derivati);
+//   misto     - di nuovo i nomi che cominciano cosi', anche mischiati.
+// Cosi' "latte" non diventa anche "latte soia" e "latte avena", e
+// "formaggio" resta i formaggi invece di tutti i latticini.
+const LIVELLI = ['categoria', 'alimento', 'inizio', 'alias', 'misto'];
 
 function cercaEsatto(chiave, catalogo, livello) {
   if (livello === 'categoria' || livello === 'alias') {
     const codice = (livello === 'categoria' ? catalogo.nomiCategoria : catalogo.aliasCategoria).get(chiave);
     return codice ? { categorie: [codice], foodIds: [] } : null;
   }
-  const ids = catalogo.nomiAlimento.get(chiave);
-  if (ids) {
-    // Un alimento che si chiama come una categoria porta alla categoria:
-    // "noccioline" e' un sinonimo dell'alimento "Arachidi", ma chi lo scrive
-    // vuole fuori anche il burro e l'olio di arachidi.
-    const categorie = new Set();
-    for (const id of ids) {
-      const f = catalogo.foodPerId.get(id);
-      for (const nome of [f.name_it, f.name]) {
-        const codice = catalogo.nomiCategoria.get(pulisci(nome));
-        if (codice) categorie.add(codice);
-      }
-    }
-    return { categorie: [...categorie], foodIds: [...conFratelli(chiave, ids, catalogo)] };
-  }
-  // Nessun alimento si chiama cosi', ma qualcuno comincia cosi'
-  // ("funghi" -> "Funghi porcini"): vale lo stesso.
-  if (chiave.length >= 3) {
+  if (livello === 'inizio' || livello === 'misto') {
+    if (chiave.length < 3) return null;
     const fratelli = conFratelli(chiave, [], catalogo);
-    if (fratelli.size) return { categorie: [], foodIds: [...fratelli] };
+    if (!fratelli.size) return null;
+    if (livello === 'inizio' && !coerenti(fratelli, catalogo)) return null;
+    return { categorie: [], foodIds: [...fratelli] };
   }
-  return null;
+  const ids = catalogo.nomiAlimento.get(chiave);
+  if (!ids) return null;
+  // Un alimento che si chiama come una categoria porta alla categoria:
+  // "noccioline" e' un sinonimo dell'alimento "Arachidi", ma chi lo scrive
+  // vuole fuori anche il burro e l'olio di arachidi.
+  const categorie = new Set();
+  for (const id of ids) {
+    const f = catalogo.foodPerId.get(id);
+    for (const nome of [f.name_it, f.name]) {
+      const codice = catalogo.nomiCategoria.get(pulisci(nome));
+      if (codice) categorie.add(codice);
+    }
+  }
+  return { categorie: [...categorie], foodIds: [...conFratelli(chiave, ids, catalogo)] };
 }
 
 function cercaOvunque(chiave, catalogo) {
@@ -199,11 +235,34 @@ function cercaOvunque(chiave, catalogo) {
   return null;
 }
 
+// Parole col significato deciso a mano (richiesta 2026-11-27): "latte" e
+// "milk" sono il latte animale e i suoi derivati, mai i latti vegetali.
+// Valgono prima di ogni altra ricerca.
+const SIGNIFICATI_FISSI = {
+  latte: 'proteine_latte',
+  milk: 'proteine_latte',
+};
+
 function cercaNelCatalogo(testo, catalogo) {
   const base = pulisci(testo);
   if (!base) return null;
+  const fisso = SIGNIFICATI_FISSI[base];
+  if (fisso && catalogo.catPerCodice.has(fisso)) return { categorie: [fisso], foodIds: [] };
   const tutte = variantiFrase(base);
   for (const livello of LIVELLI) {
+    if (livello === 'alimento') {
+      // Qui si uniscono tutte le varianti: "cipolla" trova "Cipolle" (il
+      // plurale) e anche "Cipolla rossa" (comincia con "cipolla").
+      // Il nome esatto viene dalla prima variante che lo trova (prima il
+      // testo com'e'): "olive" resta le olive, non "oliva" dell'olio di
+      // oliva. I fratelli invece si cercano con tutte le varianti.
+      let r = null;
+      for (const chiave of tutte) { r = cercaEsatto(chiave, catalogo, livello); if (r) break; }
+      if (!r) continue;
+      const foodIds = new Set(r.foodIds);
+      for (const chiave of tutte) for (const id of conFratelli(chiave, r.foodIds, catalogo)) foodIds.add(id);
+      return { categorie: r.categorie, foodIds: [...foodIds] };
+    }
     for (const chiave of tutte) {
       const r = cercaEsatto(chiave, catalogo, livello);
       if (r) return r;
@@ -250,6 +309,7 @@ Regole:
 - Se una categoria copre tutto quello che il testo indica, scegli la categoria invece dei singoli alimenti.
 - Se il testo indica un gruppo (es. "frutti di bosco", "frutta col nocciolo", "piccante"), elenca tutti gli alimenti del catalogo che ne fanno parte, anche quelli secchi o trasformati.
 - Se il testo e' un ingrediente che nel catalogo esiste solo dentro altri alimenti, scegli quelli.
+- "Latte" (o "milk") vuol dire latte animale e i suoi derivati: i latti e gli yogurt vegetali (soia, avena, riso, mandorla, cocco) solo se il testo li nomina.
 - Se il testo non e' un cibo, e' senza senso, o nel catalogo non c'e' niente di corrispondente, restituisci due elenchi vuoti. Non indovinare.
 
 ${'{CATALOGO}'}`;
