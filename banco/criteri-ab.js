@@ -2,6 +2,7 @@
 // Giudice A-B: ricalcola dai grammi e dalla fotografia, mai dai totali promessi.
 const fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
+const {proteineTarget}=require('../fabbisogno');
 const soglie=require('./soglie.json');
 const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
 const PANE_SENZA_GLUTINE_CONTORNO='950107bb-00a2-4b6b-9983-b01e4f8c779e';
@@ -82,7 +83,7 @@ function provaRisolutore(piano,profilo,foto){
  }catch(e){return {ok:false,motivo:'Replay fallito: '+String(e.message).slice(0,250)};}
 }
 async function valuta(piano,p,foto){
- const idx=indici(foto),violazioni=[],registrati={micronutrienti:[],avvisi_attesi:[],non_graditi:[]};
+ const idx=indici(foto),violazioni=[],registrati={micronutrienti:[],avvisi_attesi:[],non_graditi:[],proteine_obiettivo:[]};
  const rigid=Object.keys(soglie.criteri).filter(k=>soglie.criteri[k].tipo==='rigido');
  const err=(criterio,messaggio,valore=null,limite=null,extra={})=>violazioni.push({profilo:p.id,seme:piano?.seme,criterio,messaggio,valore,limite,...extra});
  const max=(k,v,l,msg,e)=>{if(v>l+EPS)err(k,msg,v,l,e);};const min=(k,v,l,msg,e)=>{if(v+EPS<l)err(k,msg,v,l,e);};
@@ -98,9 +99,21 @@ async function valuta(piano,p,foto){
  const spuntiniRichiesti=spuntiniCorretto?2:p.numero_spuntini;
  if(spuntiniCorretto)registrati.avvisi_attesi.push('spuntini_minimi');
  const dieta={vegano:['carne_rossa','maiale','carne_bianca','pesce','crostacei','molluschi','uova','latticini','lattosio'],vegetariano:['carne_rossa','maiale','carne_bianca','pesce','crostacei','molluschi'],pescetariano:['carne_rossa','maiale','carne_bianca']}[p.dieta]||[];
- const bannedCats=new Set(dieta),bannedFood=new Set();for(const v of p.vincoli||[]){if(v.tipo==='non_gradito'&&v.severita==='preferibile')continue;if(v.alimento)bannedFood.add(v.alimento);if(v.categoria)bannedCats.add(v.categoria);}
- if(bannedCats.has('latticini'))bannedCats.add('lattosio');if(bannedCats.has('carne_rossa'))bannedCats.add('maiale');
- const ban=fid=>bannedFood.has(fid)||[...(idx.categorie[fid]||[])].some(c=>bannedCats.has(c));
+ const bannedCats=new Set(dieta),bannedFood=new Set();
+ const categorieNonGradite=new Set(),alimentiNonGraditi=new Set();
+ for(const v of p.vincoli||[]){
+  const preferenza=v.tipo==='non_gradito'&&v.severita==='preferibile';
+  if(v.alimento)(preferenza?alimentiNonGraditi:bannedFood).add(v.alimento);
+  if(v.categoria)(preferenza?categorieNonGradite:bannedCats).add(v.categoria);
+ }
+ for(const categorie of [bannedCats,categorieNonGradite]){
+  if(categorie.has('latticini'))categorie.add('lattosio');
+  if(categorie.has('carne_rossa'))categorie.add('maiale');
+ }
+ const corrisponde=(fid,alimenti,categorie)=>alimenti.has(fid)||[...(idx.categorie[fid]||[])].some(c=>categorie.has(c));
+ const nonGradito=fid=>corrisponde(fid,alimentiNonGraditi,categorieNonGradite);
+ const targetProteico=proteineTarget({peso:p.peso_kg,altezzaCm:p.altezza_cm,minutiForza:p.forza_min_settimana});
+ const ban=fid=>corrisponde(fid,bannedFood,bannedCats);
  const opt=attrezziUtente(p),cucina=new Set(p.giorni_cucina||[]),preparati=new Map(),usiSet=new Map(),usiMain=new Map(),usiSnack=new Map(),frequenze={};
  const esentiPane=new Set(soglie.criteri.varieta_settimanale.valore.dish_id_esclusi),excludeIng=new Set(soglie.criteri.ingrediente_giornaliero.valore.food_id_esclusi);
  const wk={},unknown={},ar=soglieMicro(p),coverage=foto.origine_offline?.copertura_micronutrienti||{};let weekKcal=0,completi=0,processati=0,weekGrams=0;
@@ -139,6 +152,9 @@ async function valuta(piano,p,foto){
      const food=idx.alimenti.get(i.food_id);if(!food||!valid(i.grammi))throw Error('Ingrediente o quantità non validi');
      const gr=gruppoIngrediente(food,idx.categorie[i.food_id]);groups.add(gr);mass+=i.grammi;grammi+=i.grammi;
      if(i.grammi>EPS&&ban(i.food_id))err('scelte_utente','Ingrediente escluso',i.food_id,0,ctx);
+     if(i.grammi>EPS&&nonGradito(i.food_id)){
+      registrati.non_graditi.push({...ctx,dish_id:d.dish_id,food_id:i.food_id,alimento:nomeCibo(food),grammi:i.grammi});
+     }
      for(const [k,col]of Object.entries(CAMPI)){if(!valid(food[col]))throw Error('Nutriente base non verificabile');actualTotals[k]+=i.grammi*food[col]/100;}
      if(baseIng){const nominal=baseIng.find(x=>x.food_id===i.food_id).grams;if(gr==='olio'){actualOlio+=i.grammi;}else if(nominal>0){const f=i.grammi/nominal;if(factor===null)factor=f;else if(Math.abs(f-factor)>EPS*Math.max(1,factor))err('porzioni','Ingredienti non olio non proporzionali',i.food_id,null,ctx);}else if(i.grammi>EPS)err('porzioni','Ingrediente base0 aumentato',i.food_id,0,ctx);}
      if(gr==='pasta_riso'&&fasciaAlta&&['pranzo','cena'].includes(meal.tipo))pastaDaVerificare.push([gr,food,i.grammi,i.food_id]);
@@ -194,6 +210,9 @@ async function valuta(piano,p,foto){
   min('calorie',total.kcal,p.kcal*.9,'Calorie sotto90%',{giorno:g});max('calorie',total.kcal,p.kcal*1.1,'Calorie sopra110%',{giorno:g});weekKcal+=total.kcal;
   let peso=p.peso_kg;if(peso/(p.altezza_cm/100)**2>30)peso=25*(p.altezza_cm/100)**2;
   min('proteine_minime',total.proteine_g,peso*(p.eta>=65?1.1:.9),'Proteine sotto riferimento',{giorno:g});
+  if(targetProteico>0){
+   registrati.proteine_obiettivo.push({giorno:g,valore:total.proteine_g,obiettivo:targetProteico,rapporto:total.proteine_g/targetProteico});
+  }
   if(total.sale_g>=5-EPS)err('sale','Sale deve essere strettamente sotto5g',total.sale_g,5,{giorno:g});
   max('saturi',9*total.saturi_g,total.kcal*.1,'Saturi sopra10% energia',{giorno:g});min('fibra',total.fibra_g,25,'Fibra sotto25g',{giorno:g});min('frutta_verdura',fv,400,'Frutta/verdura sotto400g',{giorno:g});
   if(sugar*4>=total.kcal*.1-EPS)err('zuccheri_liberi','Zuccheri liberi devono restare sotto10%',sugar*4/total.kcal,.1,{giorno:g});

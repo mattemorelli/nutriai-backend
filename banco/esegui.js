@@ -61,7 +61,8 @@ function markdown(r){
   }
   out.push('','## Misure senza bocciatura','');
   for(const g of r.generazioni){const a=g.valutazione.registrati;
-    out.push(`- ${g.profilo}/${g.seme}: ingredienti non classificati ${a.ingredienti_non_classificati?.length??'N/V'}, non graditi ${a.non_graditi?.length??'N/V'}, generici ${a.generici?.length??'N/V'}, giorni sotto fibra ${a.fibra?.filter(x=>x.valore<x.minimo).length??'N/V'}. ${r.soglie.versione>=4?'Attrezzi verificati dalla fotografia.':'Attrezzi dichiarati, controllo disattivato.'}`);
+    const target=a.proteine_obiettivo?.[0]?.obiettivo;
+    out.push(`- ${g.profilo}/${g.seme}: ingredienti non classificati ${a.ingredienti_non_classificati?.length??'N/V'}, non graditi ${a.non_graditi?.length??'N/V'}, generici ${a.generici?.length??'N/V'}, giorni sotto fibra ${a.fibra?.filter(x=>x.valore<x.minimo).length??'N/V'}${target==null?'':`, target proteico ${target} g/giorno`}. ${r.soglie.versione>=4?'Attrezzi verificati dalla fotografia.':'Attrezzi dichiarati, controllo disattivato.'}`);
   }
   out.push('','Il JSON conserva tutti i grammi senza arrotondamento, nutrienti, valori/limiti, ingredienti non classificati, generici, concessioni e log. Le cifre delle tabelle sono solo arrotondate per lettura.','','## Convenzioni e limiti','',...r.note.map(n=>'- '+n),'');
   return out.join('\n');
