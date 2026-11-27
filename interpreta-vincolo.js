@@ -235,19 +235,33 @@ function cercaOvunque(chiave, catalogo) {
   return null;
 }
 
-// Parole col significato deciso a mano (richiesta 2026-11-27): "latte" e
-// "milk" sono il latte animale e i suoi derivati, mai i latti vegetali.
-// Valgono prima di ogni altra ricerca.
+// Parole col significato deciso a mano (richiesta 2026-11-27). Valgono
+// prima di ogni altra ricerca.
+//   "latte" / "milk": il latte animale e i suoi derivati, mai i latti
+//     vegetali (la categoria proteine_latte non ne contiene).
+//   "frutti di bosco": il mix e le singole bacche. Prima stava come
+//     sinonimo sugli alimenti, ma la Spesa legge i sinonimi e per le fragole
+//     proponeva una composta di frutti di bosco: ora sta solo qui.
+const FRUTTI_DI_BOSCO = { alimenti: ['frutti_bosco_it', 'fragole_it', '167762', 'lamponi_it', '167755', 'mirtilli_it', 'more_it', '171723'] };
 const SIGNIFICATI_FISSI = {
-  latte: 'proteine_latte',
-  milk: 'proteine_latte',
+  latte: { categorie: ['proteine_latte'] },
+  milk: { categorie: ['proteine_latte'] },
+  'frutti di bosco': FRUTTI_DI_BOSCO,
+  'frutto di bosco': FRUTTI_DI_BOSCO,
+  berries: FRUTTI_DI_BOSCO,
+  'mixed berries': FRUTTI_DI_BOSCO,
 };
 
 function cercaNelCatalogo(testo, catalogo) {
   const base = pulisci(testo);
   if (!base) return null;
   const fisso = SIGNIFICATI_FISSI[base];
-  if (fisso && catalogo.catPerCodice.has(fisso)) return { categorie: [fisso], foodIds: [] };
+  if (fisso) {
+    // Solo cio' che esiste ancora nel catalogo.
+    const categorie = (fisso.categorie || []).filter((c) => catalogo.catPerCodice.has(c));
+    const foodIds = (fisso.alimenti || []).filter((id) => catalogo.foodPerId.has(id));
+    if (categorie.length || foodIds.length) return { categorie, foodIds };
+  }
   const tutte = variantiFrase(base);
   for (const livello of LIVELLI) {
     if (livello === 'alimento') {

@@ -739,6 +739,51 @@ function radiceAlimento(s) {
   const n = normalizza(s);
   return n.replace(/[aeio]$/, '').replace(/[aeio]$/, '');
 }
+// Le parole di un nome, normalizzate: "Olio di sesamo" -> [olio, di, sesamo].
+function paroleDi(s) {
+  return normalizza(s).split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+// Il nome comincia con le parole del subject, ognuna uguale a meno di
+// singolare/plurale ("lenticchia" = "lenticchie"): "lenticchie" -> "Lenticchie
+// cotte" si', "latte" -> "Lattuga" no.
+function radiceParola(w) {
+  // anche il plurale inglese: "onions" = "onion", "lentils" = "lentil"
+  return radiceAlimento(w.length > 3 ? w.replace(/s$/, '') : w);
+}
+
+// Stessa parola, a meno di singolare/plurale - o il suo diminutivo
+// ("gamberi" -> "gamberetti", "pomodori" -> "pomodorini", "cipolla" ->
+// "cipollotto"), come prima. Una parola diversa che comincia allo stesso
+// modo no: "latte" non e' "lattuga".
+function stessaParola(w, n, diminutivo = false) {
+  const a = radiceParola(w);
+  const b = radiceParola(n);
+  if (a === b) return true;
+  return diminutivo && b.startsWith(a) && /^(ett|in|ott|ell|cin)$/.test(b.slice(a.length));
+}
+
+function cominciaConParole(nome, subject) {
+  const n = paroleDi(nome);
+  const p = paroleDi(subject);
+  if (!p.length || n.length < p.length) return false;
+  return p.every((w, i) => stessaParola(w, n[i], true));
+}
+
+// Il nome contiene le parole del subject, intere, identiche e di seguito:
+// "sesamo" -> "Olio di sesamo" si', "riso" -> "Risotto" no. Identiche (non
+// "a meno del plurale") come la ricerca di prima: "eggs" non deve fermarsi
+// sul cornetto "with egg" invece di arrivare all'alias -> tutte le uova.
+function contieneParole(nome, subject) {
+  const n = paroleDi(nome);
+  const p = paroleDi(subject);
+  if (!p.length || n.length < p.length) return false;
+  for (let i = 0; i + p.length <= n.length; i += 1) {
+    if (p.every((w, j) => w === n[i + j])) return true;
+  }
+  return false;
+}
+
 function baseAlimento(s) {
   return normalizza(s)
     .replace(/\b(cotti|cotte|cotto|cotta|crudi|crude|crudo|cruda|secchi|secche|secco|secca|in scatola|surgelati|surgelate)\b/g, '')
@@ -788,6 +833,14 @@ const CATEGORIA_ALLERGENE = {
   sesamo: 'sesamo',
   solfiti: 'solfiti',
   lupini: 'lupini',
+  // "latte" e "milk", in qualunque modo arrivino (Other, Allergic, ...):
+  // il latte animale e TUTTO cio' che lo contiene (formaggi, yogurt, burro,
+  // panna...), cioe' le proteine del latte. Prima "latte" era cercato per
+  // nome ed escludeva solo i latti - compresi quelli vegetali e, per l'inizio
+  // "latt", anche la lattuga - lasciando nel piano yogurt e formaggi.
+  // Richiesta 2026-11-27. I latti vegetali non sono in proteine_latte.
+  latte: 'proteine_latte',
+  milk: 'proteine_latte',
 };
 
 // Risolve un subject dichiarato da un utente (allergia, non_gradito, ...) a
@@ -828,18 +881,19 @@ function risolviSubject(subject, { mappaAlias, foods, foodIdPerCategoria }) {
     (f) => normalizza(f.name_it) === normalizza(s) || normalizza(f.name) === normalizza(s)
   );
 
-  if (!trovati.length) {
-    const r = radiceAlimento(s);
-    if (r.length >= 4) {
-      trovati = (foods || []).filter(
-        (f) => radiceAlimento(f.name_it).startsWith(r) || radiceAlimento(f.name).startsWith(r)
-      );
-    }
+  // Inizio del nome e "contiene" a PAROLA INTERA (2026-11-27): prima si
+  // confrontavano pezzi di parola, e "latte" (radice "latt") prendeva anche
+  // "Lattuga". Ora "lenticchie" trova "Lenticchie cotte" (stessa parola,
+  // singolare o plurale) ma "latte" non trova "Lattuga".
+  if (!trovati.length && radiceAlimento(s).length >= 4) {
+    trovati = (foods || []).filter(
+      (f) => cominciaConParole(f.name_it, s) || cominciaConParole(f.name, s)
+    );
   }
 
   if (!trovati.length) {
     trovati = (foods || []).filter(
-      (f) => normalizza(f.name_it).includes(normalizza(s)) || normalizza(f.name).includes(normalizza(s))
+      (f) => contieneParole(f.name_it, s) || contieneParole(f.name, s)
     );
   }
 
