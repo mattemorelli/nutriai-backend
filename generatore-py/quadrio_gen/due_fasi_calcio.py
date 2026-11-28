@@ -28,6 +28,8 @@ TOT_S = 60.0
 MARGINE_COORDINATORE_S = 2.5
 FASE1_S = (6.0, 1.5)  # finestre lunghe a 6 s: con più di 5 s residui si apre il ramo della proiezione (decisione D1, 20/11/2026)
 FASE2_S = 5.0
+INTEGRALE_INIZIALE_S = 28.0
+SOGLIA_INTEGRALE_INIZIALE_KCAL = 1800
 RILASSAMENTO_S = 8.0
 MINIMO_TENTATIVO_S = 4.0
 MINIMO_ULTIMO_SOLVE_S = 0.75
@@ -42,10 +44,12 @@ WORKER_TOTALI = 10
 # 'AB_prima' (F1, prova F): A e B subito, C (e D) a 25 s solo se né A né B hanno
 #   un piano. Adozione sospesa, vedi la nota del 19/11/2026.
 # 'A_solo': A da solo con 4 worker, gli altri a 20 s solo se A non ha un piano.
-SCHEMI_GRADINI = ('tutti_insieme', 'AB_prima', 'A_solo')
+# 'B_prima': B da solo per 8 s, poi partono anche gli altri gradini.
+SCHEMI_GRADINI = ('tutti_insieme', 'AB_prima', 'A_solo', 'B_prima')
 SCHEMA_GRADINI_DEFAULT = 'tutti_insieme'
 PARTENZA_AB_PRIMA_S = 25.0
 PARTENZA_A_SOLO_S = 20.0
+PARTENZA_B_PRIMA_S = 8.0
 WORKER_A_SOLO = 4
 
 
@@ -79,6 +83,10 @@ def gradini_e_partenze(kcal, schema=SCHEMA_GRADINI_DEFAULT, worker_totali=WORKER
         primi = tuple(g for g in gradini if g[0] in (0, 2))
         return gradini, ((0.0, primi, ()),
                          (PARTENZA_AB_PRIMA_S, tuple(g for g in gradini if g not in primi), tuple(s for s, _ in primi)))
+    if schema == 'B_prima':
+        primi = tuple(g for g in gradini if g[0] == 2)
+        altri = tuple(g for g in gradini if g[0] != 2)
+        return gradini, ((0.0, primi, ()), (PARTENZA_B_PRIMA_S, altri, ()))
     return gradini, ((0.0, gradini, ()),)
 
 
@@ -225,6 +233,24 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
                     out['motivo']['capacita'] = prova_lp
                     return _diagnostica(out, t0, tentativi, tempi)
 
+        if not variante and not lineare and step in (0, ab.PASSO_C) and profilo['kcal'] < SOGLIA_INTEGRALE_INIZIALE_KCAL:
+            inizio_integrale = time.monotonic()
+            budget = min(INTEGRALE_INIZIALE_S, (fine_ricerca - inizio_integrale) / 2)
+            if budget >= MINIMO_TENTATIVO_S:
+                tempo_gradino('integrale_iniziale_avvio')
+                out = servizio_ab.esegui_modello(
+                    request, w, t0, inizio_integrale + budget, [],
+                    seme_solver=seme, hint_integrale={},
+                )
+                fine = time.monotonic()
+                piano_valido = (out is not None and out['esito'] == 'piano' and fine < deadline
+                                and _rispetta_ar_calcio(out, cat, profilo))
+                tempi['integrale_iniziale'] = {'tempo_ms': (fine - inizio_integrale) * 1000,
+                                               'esito': 'piano' if piano_valido else 'percorso_due_fasi'}
+                tempo_gradino('integrale_iniziale_fine')
+                if piano_valido:
+                    return _diagnostica(out, t0, tentativi, tempi)
+
         while fine_ricerca - (inizio1 := time.monotonic()) >= MINIMO_ULTIMO_SOLVE_S:
             k = len(tentativi)
             seme_solver = _deriva_seme(seme, k)
@@ -278,7 +304,7 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
 
 
 def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, log_tempi=None,
-                    schema_gradini=SCHEMA_GRADINI_DEFAULT, worker_totali=WORKER_TOTALI):
+                    schema_gradini=None, worker_totali=WORKER_TOTALI):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
@@ -293,6 +319,13 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
         dati['lineare'] = True
     if cat0 is not None:
         dati['catalogo'] = [cat0.fotografia, cat0.classificazione]
+    if schema_gradini is None:
+        schema_gradini = SCHEMA_GRADINI_DEFAULT
+        if not variante and not lineare and worker_totali == WORKER_TOTALI:
+            if request['kcal'] < SOGLIA_INTEGRALE_INIZIALE_KCAL:
+                schema_gradini = 'A_solo'
+            elif request['kcal'] >= ab.SOGLIA_ALTA:
+                schema_gradini = 'B_prima'
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
     partenze = {'gruppi': gruppi, 'non_avviati': set()} if len(gruppi) > 1 else None
     with TemporaryDirectory(prefix='quadrio-gradini-') as scambio:
