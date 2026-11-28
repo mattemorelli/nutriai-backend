@@ -84,7 +84,7 @@ def verifica_e_formatta(request,w,start,proofs,days,solver,status):
  out['diagnostica']['blocchi']=[{'giorno':r['giorno'],'pasto':r['pasto'],'posizione':r['posizione'],'dish_id':r['piatto']['dish_id']}for r in w.blocchi_applicati]
  from .storico_ab import riepilogo as riepilogo_storico
  out['diagnostica']['storico_esiti']=riepilogo_storico(out,w.storico_pesi);out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
- out['concessioni']=dichiarazioni(w.concesse,step,out['quote_minimi']);out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
+ out['concessioni']=dichiarazioni(w.concesse,step,out,cat,w.sgraditi);out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=proofs;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
  return out
 
 def completa_piano(request,w,start,scadenza,out,solver):

@@ -146,7 +146,7 @@ def ottimizza(w,original,base,deadline,budget=2.5):
         view=copy.copy(w);view.m=m
         if duplicati_colazioni(view,days):return finish(base,original,'SCARTATO_VARIETA_COLAZIONI')
         out=formato(w.catalogo,days,w.seme,base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal']);out=metadati_nutrizionali(out,w.catalogo,w.profilo);out=riordina(out,w.blocchi_applicati);verifica_piano(out,w.profilo.get('bloccati',[]))
-        out['concessioni']=dichiarazioni(w.concesse,w.step,out['quote_minimi']);out['gradino']=copy.deepcopy(base['gradino']);out['diagnostica']=copy.deepcopy(base['diagnostica']);out['inizio_settimana']=base['inizio_settimana'];out['tempo_ms']=base['tempo_ms']
+        out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi);out['gradino']=copy.deepcopy(base['gradino']);out['diagnostica']=copy.deepcopy(base['diagnostica']);out['inizio_settimana']=base['inizio_settimana'];out['tempo_ms']=base['tempo_ms']
         after=misure(out,w.catalogo,people)
         key=lambda x:(x['ingredienti_diversi'],round(x['resto_nominale_pezzi_g'],3))
         if key(after)>=key(before):return finish(base,original,'NESSUN_MIGLIORAMENTO')

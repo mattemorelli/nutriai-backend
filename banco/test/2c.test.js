@@ -4,7 +4,8 @@ const fs=require('node:fs'),path=require('node:path');
 const {modello,gruppoIngrediente,ASSEGNAZIONI_2C,FONTE_DECISIONI_2C}=require('../catalogo');
 const {budgetTempo}=require('../criteri');
 const soglie=require('../soglie.json');
-const prima=JSON.parse(fs.readFileSync(path.join(__dirname,'../risultati/2026-11-02-1929/risultati.json'))).soglie;
+const {leggiArchivio,confrontaCriterio}=require('./supporto/archivio.cjs');
+const prima=leggiArchivio('2026-11-02-1929/risultati.json.gz').soglie;
 const P='proteina_principale',A='base_amidacea',V='verdura';
 const d=(slot,...ruoli_coperti)=>({slot,ruoli_coperti});
 test('2C: piatto unico a pranzo/cena con verdura dentro o in contorno facoltativo',()=>{
@@ -44,10 +45,10 @@ test('2C: tempi esatti, compresi i tre esempi approvati del weekend',()=>{
  }
 });
 test('2C: tutte le soglie non approvate per modifica restano identiche alla 2B',()=>{
- for(const k of Object.keys(prima.criteri))if(!['tempo','modelli','porzioni','quote','calorie'].includes(k))assert.deepEqual(soglie.criteri[k],prima.criteri[k],k);
+ for(const k of Object.keys(prima.criteri))if(!['tempo','modelli','porzioni','quote','calorie'].includes(k))confrontaCriterio(k,soglie.criteri[k],prima.criteri[k]);
  for(const [k,v]of Object.entries(prima.criteri.porzioni.valore.gruppi))assert.equal(soglie.criteri.porzioni.valore.gruppi[k],v,k);
  assert.deepEqual(soglie.criteri.porzioni.valore.pasta_riso,prima.criteri.porzioni.valore.pasta_riso);
- assert.deepEqual(soglie.criteri.modelli.valore,prima.criteri.modelli.valore);
+ confrontaCriterio('modelli',soglie.criteri.modelli,prima.criteri.modelli);
  assert.deepEqual(soglie.semi,prima.semi);
 });
 

@@ -1,7 +1,7 @@
 """Formato v1 con eccezione olio approvata da Matteo; metadati tutti Python."""
 from fractions import Fraction as F
 from .alimenti_ab import frutta_fresca
-from .catalogo import CAMPI
+from .catalogo import CAMPI,ricette_riservate
 from .nutrienti import ricostruisci
 from .metadati import modello,minuti_pasto,pranzo_fuori_il
 from .modello import proteine_minime
@@ -13,9 +13,12 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
     if scelte is None:
         out['motivo']=motivo.get('conflitto',{'codice':motivo['status'],'dettaglio':motivo['status']});return out
     completi=0;week={k:F(0) for k in CAMPI};preparati={};cucina=set(profilo['giorni_cucina']);vietati=catalogo.vietati(profilo)
+    riservate=ricette_riservate(profilo)
     for n,righe in enumerate(scelte,1):
         pasti={};tot={k:0. for k in CAMPI};exact={k:F(0) for k in CAMPI};olio_g=F(0);pane_g=F(0)
         for id_pasto,r,fattore,oli,avanzo in righe:
+            if r.riga['id'] in riservate:
+                raise ValueError('Ricontrollo esatto: pane senza glutine riservato a chi esclude il glutine')
             tipo='spuntino' if id_pasto.startswith('spuntino_') else id_pasto
             m=pasti.setdefault(id_pasto,{'id':id_pasto,'tipo':tipo,'modello':None,'piatti':[]})
             d,ns=ricostruisci(r,r.peso*fattore,catalogo,oli,avanzo)

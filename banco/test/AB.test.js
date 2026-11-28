@@ -2,11 +2,87 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {gunzipSync}=require('node:zlib');
 const {valuta,soglieMicro,attrezziUtente,provaRisolutore}=require('../criteri-ab');
+const {markdown}=require('../esegui');
 const root=path.resolve(__dirname,'../..');
 const foto=JSON.parse(fs.readFileSync(path.join(root,'banco/catalogo/2026-11-05-2G.json')));
 const profili=require('../profili.json'),ext=require('../profili-estremi.json'),S=require('../soglie.json');
 const archivio=JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'banco/risultati/2026-11-04-1744/risultati.json.gz'))));
 const p=profili[0],g=archivio.generazioni.find(x=>x.profilo===p.id&&x.piano.esito==='piano');
+test('A-B: registra il target proteico come misura e non come soglia',async()=>{
+ const profilo=profili.find(p=>p.id==='P04');
+ const piano=archivio.generazioni.find(x=>x.profilo===profilo.id&&x.piano.esito==='piano').piano;
+ const esito=await valuta(piano,profilo,foto);
+ const misure=esito.registrati.proteine_obiettivo;
+ assert.equal(misure.length,7);
+ for(const m of misure){
+  assert.equal(m.obiettivo,90);
+  assert.ok(Math.abs(m.valore-piano.giorni.find(d=>d.giorno===m.giorno).totali.proteine_g)<1e-7);
+ }
+ assert.ok(misure.some(m=>m.valore>67.5&&m.valore<m.obiettivo));
+ assert.deepEqual(esito.violazioni.filter(v=>v.criterio==='proteine_minime'),[]);
+});
+test('A-B: il riepilogo mostra il target proteico del profilo',()=>{
+ const riepilogo=markdown({
+  data:'2026-11-04T17:44:00Z',riepilogo:{eseguiti:1,non_eseguiti:0},
+  adattatore:'python',catalogo:{sha256:'test'},profili:[],soglie:S,note:[],
+  generazioni:[{profilo:'P04',seme:101,valutazione:{esito:'PASSA',violazioni:[],
+   registrati:{proteine_obiettivo:[{obiettivo:90}]}}}],
+ });
+ assert.match(riepilogo,/P04\/101: .*target proteico 90 g\/giorno/);
+});
+test('A-B: registra i non graditi serviti una volta per ingrediente e portata',async()=>{
+ const categoria='glutine';
+ const ids=new Set(foto.tabelle.categorie_alimenti.righe.filter(r=>r.categoria===categoria).map(r=>r.food_id));
+ const attesi=g.piano.giorni.flatMap(giorno=>giorno.pasti.flatMap(pasto=>pasto.piatti.flatMap(d=>
+  d.ingredienti.filter(i=>i.grammi>1e-7&&ids.has(i.food_id)).map(i=>
+   [giorno.giorno,pasto.id,d.dish_id,i.food_id,i.grammi]))));
+ assert.ok(attesi.length>0);
+ const preferenze=[
+  {tipo:'non_gradito',severita:'preferibile',categoria},
+  {tipo:'non_gradito',severita:'preferibile',alimento:attesi[0][3]},
+ ];
+ for(const [vincoli,presenze] of [[preferenze,attesi],[[preferenze[1]],attesi.filter(i=>i[3]===attesi[0][3])]]){
+  const esito=await valuta(g.piano,{...p,vincoli},foto);
+  assert.deepEqual(esito.registrati.non_graditi.map(i=>[i.giorno,i.pasto,i.dish_id,i.food_id,i.grammi]),presenze);
+ }
+});
+test('A-B: un non gradito passa soltanto dopo A e con nome e frequenza verificati',async()=>{
+ const alimenti=new Map(foto.tabelle.foods.righe.map(f=>[f.id,f]));
+ const piatti=g.piano.giorni.flatMap(d=>d.pasti.flatMap(m=>m.piatti));
+ const fid=piatti.flatMap(d=>d.ingredienti).find(i=>i.grammi>0).food_id;
+ const food=alimenti.get(fid);
+ const profilo={...p,vincoli:[{tipo:'non_gradito',severita:'preferibile',alimento:fid}]};
+ const volte=g.piano.giorni.reduce((tot,d)=>tot+d.pasti.filter(m=>
+  m.piatti.some(x=>x.ingredienti.some(i=>i.food_id===fid&&i.grammi>0))).length,0);
+ const dichiarazione={regola:'non_gradito',food_id:fid,alimento:food.name_it||food.name,volte,frase:'Preferenza non rispettata.'};
+ const errori=async(id,concessioni,profiloCaso=profilo)=>(await valuta({...g.piano,gradino:{id},concessioni},profiloCaso,foto))
+  .violazioni.filter(v=>v.criterio==='concessioni');
+ assert.ok((await errori('AB_0',[])).some(v=>/vietato nel gradino A/.test(v.messaggio)));
+ assert.ok((await errori('AB_0',[dichiarazione])).length);
+ assert.ok((await errori('AB_2',[])).length);
+ assert.ok((await errori('AB_2',[{...dichiarazione,volte:volte+1}])).length);
+ assert.ok((await errori('AB_2',[{...dichiarazione,alimento:'Nome errato'}])).length);
+ assert.ok((await errori('AB_2',[dichiarazione,dichiarazione])).length);
+ assert.ok((await errori('AB_2',[dichiarazione],{...p,vincoli:[]})).length);
+ const consentito=await valuta({...g.piano,gradino:{id:'AB_2'},concessioni:[dichiarazione]},profilo,foto);
+ assert.ok(!consentito.violazioni.some(v=>['concessioni','scelte_utente'].includes(v.criterio)&&
+  (v.criterio==='concessioni'||v.valore===fid)));
+ const assoluto={...profilo,vincoli:[...profilo.vincoli,{tipo:'allergia',severita:'assoluto',alimento:fid}]};
+ const vietato=await valuta({...g.piano,gradino:{id:'AB_2'},concessioni:[dichiarazione]},assoluto,foto);
+ assert.ok(vietato.violazioni.some(v=>v.criterio==='scelte_utente'&&v.valore===fid));
+});
+test('A-B: il contorno senza glutine richiede un’esclusione assoluta del glutine',async()=>{
+ const id='950107bb-00a2-4b6b-9983-b01e4f8c779e';
+ const occorrenze=g.piano.giorni.flatMap(d=>d.pasti.flatMap(m=>m.piatti)).filter(d=>d.dish_id===id).length;
+ assert(occorrenze>0);
+ const allergia={categoria:'glutine',tipo:'allergia',severita:'assoluto'};
+ const preferenza={categoria:'glutine',tipo:'non_gradito',severita:'preferibile'};
+ for(const [vincoli,attese] of [[[],occorrenze],[[preferenza],occorrenze],[[allergia],0]]){
+  const r=await valuta(g.piano,{...p,vincoli},foto);
+  const segnalazioni=r.violazioni.filter(v=>v.criterio==='scelte_utente'&&v.valore===id);
+  assert.equal(segnalazioni.length,attese);
+ }
+});
 test('A-B: ogni criterio ha livello,fonte e tipo;allentamenti ordinati congelati',()=>{
  for(const c of Object.values(S.criteri)){assert([1,2,3].includes(c.livello));assert(c.fonte);assert(['rigido','registrato'].includes(c.tipo));}
  assert.deepEqual(S.allentamenti.map(x=>x.criterio),['calorie_media','varieta_settimanale','spuntini','amido_unico','olio_minimo','modelli','ingrediente_giornaliero']);

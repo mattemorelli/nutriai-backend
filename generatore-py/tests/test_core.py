@@ -3,6 +3,7 @@ from fractions import Fraction
 from pathlib import Path
 import pytest
 from quadrio_gen.catalogo import Catalogo,carica
+from quadrio_gen.formato import piano
 from quadrio_gen.nutrienti import ricostruisci
 from quadrio_gen import regole
 
@@ -14,6 +15,28 @@ def fotografia_piccola():
     return {'tabelle':{k:{'righe':v} for k,v in {'foods':foods,'dishes':[d],'dish_ingredients':ii,'categorie_alimenti':[]}.items()}}
 
 CLASSI={f:{'gruppo':g,'gruppo_regex':None} for f,g in [('base_test','pasta_riso'),('olio_test','olio'),('verdura_test','verdura')]}
+
+
+def test_contorno_senza_glutine_solo_con_esclusione_assoluta():
+    foto = Path(__file__).parents[2] / 'banco/catalogo/2026-11-06-2H.json'
+    cat = carica(foto, hashlib.sha256(foto.read_bytes()).hexdigest())
+    comune = '40cc7014-35fb-4703-8e72-dd0a67d7488e'
+    senza_glutine = '950107bb-00a2-4b6b-9983-b01e4f8c779e'
+    toast = '878be54a-1e56-4a00-bc43-cc1691ae550c'
+    allergia = {'categoria': 'glutine', 'tipo': 'allergia', 'severita': 'assoluto'}
+    preferenza = {'categoria': 'glutine', 'tipo': 'non_gradito', 'severita': 'preferibile'}
+    for vincoli in ([], [preferenza], [allergia]):
+        profilo = {'vincoli': vincoli, 'giorni_cucina': list(range(1, 8))}
+        ammessi = {r.riga['id'] for r in cat.ammesse(profilo)}
+        assert (senza_glutine in ammessi) == (vincoli == [allergia])
+        assert (comune in ammessi) == (vincoli != [allergia])
+        assert toast in ammessi  # Il filtro del pane a colazione vive nel modello.
+        if vincoli != [allergia]:
+            ricetta = next(r for r in cat.ricette if r.riga['id'] == senza_glutine)
+            scelte = [[('cena', ricetta, Fraction(1), {}, False)]]
+            with pytest.raises(ValueError, match='pane senza glutine riservato'):
+                piano(cat, scelte, 101, 60, False, None, {}, profilo, 2000)
+
 
 def test_hash_fotografia_e_dati_mancanti(tmp_path):
     data=(Path(__file__).parents[2]/'banco/catalogo/2026-11-03-2F.json').read_bytes();p=tmp_path/'foto.json';p.write_bytes(data)

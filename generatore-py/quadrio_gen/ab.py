@@ -68,15 +68,31 @@ def concessioni_attive(p,step):
 def scarto_quota_minima(step):
  return int(step in (2,PASSO_C,ULTIMO_PASSO))
 
-def dichiarazioni(concesse,step,quote_minimi):
+def dichiarazioni(concesse,step,piano,catalogo,sgraditi):
  out=[{'regola':k,'frase':frase} for k,frase in RELAX.items() if k in concesse]
- for gruppo,quota in quote_minimi.items():
+ for gruppo,quota in piano['quote_minimi'].items():
   mancanti=quota['atteso']-quota['nel_piano']
   if mancanti<=0:continue
   if mancanti>scarto_quota_minima(step):raise ValueError('Ricontrollo esatto: quota minima '+gruppo)
   nome=gruppo.replace('_',' ')
   out.append({'regola':'quota_minima','gruppo':gruppo,'porzioni_mancanti':mancanti,
               'frase':f'Nella settimana manca una porzione di {nome} rispetto alla quota minima.'})
+ if not sgraditi:
+  return out
+ frequenze=Counter()
+ for giorno in piano['giorni']:
+  for pasto in giorno['pasti']:
+   presenti={i['food_id'] for piatto in pasto['piatti'] for i in piatto['ingredienti']
+             if i['grammi']>0 and i['food_id'] in sgraditi}
+   frequenze.update(presenti)
+ if step==0 and frequenze:
+  raise ValueError('Ricontrollo esatto: alimento non gradito nel gradino A')
+ for fid,volte in sorted(frequenze.items()):
+  food=catalogo.foods[fid]
+  nome=food.get('name_it') or food['name']
+  frequenza='1 pasto' if volte==1 else f'{volte} pasti'
+  out.append({'regola':'non_gradito','food_id':fid,'alimento':nome,'volte':volte,
+              'frase':f'{nome}, indicato come non gradito, compare in {frequenza} della settimana.'})
  return out
 
 @contextmanager
@@ -164,7 +180,7 @@ class ModelloAB(Settimana):
   if scarto:
    limiti,_,_,_=assetto(p)
    quote_limiti={gr:(max(0,lo-scarto),hi)for gr,(lo,hi)in limiti.items()}
-  super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti)
+  super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti,escludi_non_graditi=step==0)
   self.aggiungi_ab()
   if not diagnostica:
    self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
@@ -187,14 +203,14 @@ class ModelloAB(Settimana):
   choices={'latte':[],'base':[],'frutta':[]}
   if g==1:self._componenti_disponibili=list(ricette_colazione_componenti(self.catalogo))
   for fid,kind,ricetta in self._componenti_disponibili:
-   if not self.diagnostica and fid in vietati:continue
+   if not self.diagnostica and (fid in vietati or fid in self.sgraditi_esclusi):continue
    rid=ricetta.riga['id']
    if rid not in self.ricette_componenti:
     self.ricette_componenti[rid]=ricetta
     self.ammessi.append(self.ricette_componenti[rid])
    self.gruppi_quote[rid]=None
    v=self.aggiungi(g,pasto,self.ricette_componenti[rid],None);vv.append(v);choices[kind].append(v.scelta);self.componenti.append(v)
-   if self.diagnostica and fid in vietati:self.regola('scelte_utente',v.scelta==0)
+   if self.diagnostica and (fid in vietati or fid in self.sgraditi_esclusi):self.regola('scelte_utente',v.scelta==0)
   for xs in choices.values():m.add(sum(xs)==1-normal)
   self.pasti[g,pasto]=vv
   self.regola('tempo',sum(v.ricetta.riga['prep_min']*v.scelta for v in vv)<=15)

@@ -6,7 +6,10 @@ from .quote import assetto,gruppo
 
 
 def verifica(catalogo,out,scelte,profilo):
+    from .varieta import chiave, verifica as verifica_varieta
+
     principali=Counter();snack=Counter();freq=Counter()
+    id_condivisi={}
     for giorno,righe in zip(out['giorni'],scelte):
         fonti={(p,r.riga['id']):(r,fattore,oli,avanzo) for p,r,fattore,oli,avanzo in righe}
         usi=Counter()
@@ -14,6 +17,8 @@ def verifica(catalogo,out,scelte,profilo):
             amidi=0;gruppi=set();pane_lato=False;pasta=False
             for d in m['piatti']:
                 r,fattore,oli,avanzo=fonti[m['id'],d['dish_id']]
+                if r.riga.get('id_varieta'):
+                    id_condivisi[d['dish_id']]=chiave(r.riga)
                 if len(d['ingredienti'])!=len(r.ingredienti):raise ValueError('Ricontrollo esatto: elenco ingredienti')
                 gruppi_ricetta=set();presenti=set();olio=F(0);nominale=F(0)
                 for i,base in zip(d['ingredienti'],r.ingredienti):
@@ -63,6 +68,5 @@ def verifica(catalogo,out,scelte,profilo):
         # (vedi il valore di ritorno, sotto), non un ValueError.
         if hi is not None and freq[gr]>hi:raise ValueError('Ricontrollo esatto: quote '+gr)
 
-    from .varieta import verifica as verifica_varieta
-    verifica_varieta(out)
+    verifica_varieta(out,id_condivisi)
     return {gr:{'atteso':lo,'nel_piano':freq[gr]} for gr,(lo,hi) in limiti.items() if lo>0}

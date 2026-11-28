@@ -70,7 +70,7 @@ class Sessione:
                 if duplicati_colazioni(view,days):continue
                 out=formato(w.catalogo,days,w.seme,self.base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal'])
                 out=metadati_nutrizionali(out,w.catalogo,w.profilo);out=riordina(out,w.blocchi_applicati)
-                out['concessioni']=dichiarazioni(w.concesse,w.step,out['quote_minimi']);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
+                out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
                 out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi);out['inizio_settimana']=self.base['inizio_settimana']
                 out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
                 out['diagnostica']['ricette_escluse_dati_non_verificabili']=w.catalogo.ricette_non_verificabili
@@ -158,7 +158,7 @@ def prepara_da_piano(request):
     cat=prepara_catalogo(carica(request['fotografia'],request['fotografia_sha256']))
     ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
     dichiarate=base.get('concessioni',[])
-    altre=[c['regola']for c in dichiarate if c['regola']!='quota_minima']
+    altre=[c['regola']for c in dichiarate if c['regola'] not in ('quota_minima','non_gradito')]
     concesse=frozenset(altre)
     gradino = base.get('gradino')
     gradini = {f'AB_{passo}': passo for passo in range(ultimo_passo(p) + 1)}
@@ -172,6 +172,16 @@ def prepara_da_piano(request):
     if any(not isinstance(gr,str) or type(n) is not int or n != 1
            or n > scarto_quota_minima(step) for gr,n in quote_dichiarate):
         raise ValueError('Concessione quota minima non valida')
+    def non_graditi(concessioni):
+        return sorted((c.get('food_id'),c.get('alimento'),c.get('volte'))
+                      for c in concessioni if c['regola']=='non_gradito')
+    if any(not isinstance(c.get('food_id'),str) or not isinstance(c.get('alimento'),str) or
+           type(c.get('volte')) is not int or c['volte']<=0
+           for c in dichiarate if c['regola']=='non_gradito'):
+        raise ValueError('Concessione non gradito non valida')
+    non_graditi_dichiarati=non_graditi(dichiarate)
+    if step==0 and non_graditi_dichiarati:
+        raise ValueError('Concessione non gradito vietata nel gradino A')
     with contesto(p,step,ids,concesse=concesse):
         w=ModelloAB(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse)
         view=copy.copy(w);view.m=w.m.clone();view.m.clear_hints();view.m.clear_objective()
@@ -190,9 +200,11 @@ def prepara_da_piano(request):
             return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Le ripetizioni della colazione non rispettano la regola originale.'}
         out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal']);out=metadati_nutrizionali(out,cat,p)
         out=riordina(out,view.blocchi_applicati);verifica_piano(out,full)
-        out['concessioni']=dichiarazioni(concesse,step,out['quote_minimi'])
+        out['concessioni']=dichiarazioni(concesse,step,out,cat,w.sgraditi)
         quote_effettive=[(c['gruppo'],c['porzioni_mancanti'])for c in out['concessioni']if c['regola']=='quota_minima']
         if sorted(quote_dichiarate)!=sorted(quote_effettive):raise ValueError('Quote minime dichiarate diverse dal ricontrollo')
+        if non_graditi_dichiarati!=non_graditi(out['concessioni']):
+            raise ValueError('Non graditi dichiarati diversi dal ricontrollo')
         out['gradino']={'id':'AB_'+str(step),'soglia_salute':6};out['diagnostica']['prove_allentamenti']=[]
         out['diagnostica']['preparato_da_piano']=True;out['inizio_settimana']=p['inizio_settimana'];out['tempo_ms']=(time.monotonic()-start)*1000
         out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
