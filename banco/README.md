@@ -128,3 +128,13 @@ Il banco può selezionare una raccolta senza cambiare profili.json:
 La2Gèsolooffline;non usa il database. Le concessioni e le impossibilità richiedono proveINFEASIBLE con nucleo minimo e replay del verificatorePython;un verificatore assente non consente promozioni. La PARTE3deve fornire quel verificatore prima delle esecuzioni definitive.
 
 TestA-B:`node --test banco/test/AB.test.js`. I test storici2B–3b contengono soglie e fixture anteriori alla revisione autorizzata;non sono prove di conformitàA-B. I loro25fallimenti dopo la revisione sono registrati per la migrazione,non nascosti modificando i criteri.
+
+### Realistico con preferenze facoltative
+
+`profili-realistici-non-graditi.json` conserva gli 80 profili D1 con la settimana congelata e aggiunge i 12 casi BR-N01–BR-N12. Ogni nuovo caso indica il profilo di partenza e mantiene le sue esclusioni assolute. La serie completa usa i tre semi 101, 202 e 303 per 276 generazioni.
+
+```sh
+npm run banco -- --adattatore python-due-fasi --file-profili banco/profili-realistici-non-graditi.json --catalogo banco/catalogo/2026-11-06-2H.json
+```
+
+In A gli ingredienti non graditi sono esclusi. Nei gradini successivi il giudice esige una concessione `non_gradito` per ogni alimento servito, con ID, nome del catalogo e numero di pasti della settimana in cui compare. Una presenza in due portate dello stesso pasto conta una volta. Diete, allergie e altre esclusioni assolute restano vincolanti in tutti i gradini.

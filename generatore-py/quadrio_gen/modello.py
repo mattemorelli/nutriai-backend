@@ -34,7 +34,7 @@ class Voce:
 
 
 class Settimana:
-    def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None,*,diagnostica=False,quote_limiti=None,gruppi_attivi=None):
+    def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None,*,diagnostica=False,quote_limiti=None,gruppi_attivi=None,escludi_non_graditi=False):
         self.diagnostica=diagnostica;self.gruppi_attivi=gruppi_attivi
         self._limiti_cache={};self._massa_cache={};self._coefficienti_base={};self._coefficienti_olio={};self._grammi_cache={}
         self.catalogo=catalogo;self.profilo=profilo;self.kcal=F(str(kcal));self.seme=seme
@@ -47,11 +47,20 @@ class Settimana:
             if 'scelte_utente' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if r.riga['id'] not in self.riservate and not any(i['food_id'] in self.vietati for i in r.ingredienti)]
             if 'solo_italia' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro')]
         from .quote import gruppo,assetto,sgraditi
+        self.sgraditi=sgraditi(catalogo,profilo)
+        self.sgraditi_esclusi=self.sgraditi if escludi_non_graditi else set()
+        self.ricette_sgradite=set()
+        if self.sgraditi_esclusi:
+            self.ricette_sgradite={r.riga['id'] for r in self.ammessi if any(
+                i['food_id'] in self.sgraditi_esclusi and i['grams']>0 and
+                catalogo.classificazione[i['food_id']]['gruppo']!='olio' for i in r.ingredienti)}
+            if not diagnostica:
+                self.ammessi=[r for r in self.ammessi if r.riga['id'] not in self.ricette_sgradite]
         self.protein_target=F(str(protein_g_min)) if protein_g_min is not None else proteine_minime(profilo)
         self.gruppi_quote={r.riga['id']:gruppo(r,catalogo) for r in self.ammessi}
         self.quote_limiti,self.quote_consigliate,_,self.gruppi_non_graditi=assetto({**profilo,'kcal':kcal})
         if quote_limiti is not None:self.quote_limiti=dict(quote_limiti)
-        self.sgraditi=sgraditi(catalogo,profilo);self.modelli={};self.unici_reali={}
+        self.modelli={};self.unici_reali={}
         self.cucina=set(profilo['giorni_cucina'])
         for g in range(1,R.GIORNI+1):
             self.pasto(g,'colazione')
@@ -83,6 +92,8 @@ class Settimana:
     def aggiungi(self,g,pasto,r,unico):
         m=self.m;d=r.riga;ruoli=set(d.get('ruoli_coperti') or [])
         s=m.new_bool_var(f's_{g}_{pasto}_{d["id"]}')
+        if self.diagnostica and d['id'] in self.ricette_sgradite:
+            self.regola('scelte_utente',s==0)
         chiave=(d['id'],unico is None)
         if chiave not in self._limiti_cache:
             massimo=R.PORZIONE_MAX
@@ -127,6 +138,8 @@ class Settimana:
                 m.add(o*grammi.denominator<=grammi.numerator*q)
                 oli[fid]=o;olio.append((o,1))
                 self.regola('porzioni',o<=R.TETTI['olio']*R.SCALA_OLIO)
+                if fid in self.sgraditi_esclusi:
+                    self.regola('scelte_utente',o==0)
                 for k,c in CAMPI.items():
                     if (fid,k) not in self._coefficienti_olio:self._coefficienti_olio[fid,k]=round(F(str(self.catalogo.foods[fid][c]))*R.SCALA_NUTRIENTI/(100*R.SCALA_OLIO))
                     nut[k].append((o,self._coefficienti_olio[fid,k]))

@@ -46,8 +46,17 @@ function composizioneColazione(d,idx){
 }
 function provaRisolutore(piano,profilo,foto){
  const passi=piano.concessioni||[];
- const regole=new Set(),quoteMinime=new Map();
+ const regole=new Set(),quoteMinime=new Map(),nonGraditi=new Map();
  for(const c of passi){
+  if(c?.regola==='non_gradito'){
+   if(piano.esito!=='piano'||!/^AB_[1-7]$/.test(piano.gradino?.id)||
+      typeof c.food_id!=='string'||!c.food_id.trim()||nonGraditi.has(c.food_id)||
+      typeof c.alimento!=='string'||!c.alimento.trim()||
+      !Number.isInteger(c.volte)||c.volte<=0||typeof c.frase!=='string'||!c.frase.trim())
+    return {ok:false,motivo:'Concessione non gradito non valida per il gradino o per l’alimento'};
+   nonGraditi.set(c.food_id,c);
+   continue;
+  }
   if(c?.regola==='quota_minima'){
    if(piano.esito!=='piano'||!GRADINI_QUOTA_MINIMA.has(piano.gradino?.id)||
       !Object.hasOwn(soglie.criteri.quote.valore,c.gruppo)||quoteMinime.has(c.gruppo)||
@@ -65,7 +74,7 @@ function provaRisolutore(piano,profilo,foto){
  }
  if(piano.esito!=='impossibile'){
   if(piano.gradino?.id==='AB_7'&&!regole.has('amido_unico'))return {ok:false,motivo:'Il gradino D deve dichiarare la concessione del pane'};
-  return {ok:true,quoteMinime};
+  return {ok:true,quoteMinime,nonGraditi};
  }
  if(piano.stato_ricerca==='ricerca_inconclusa'&&piano.ricerca_esaurita===false&&piano.motivo?.minimo_dimostrato===false&&regole.size===0)
   return {ok:true,inconclusa:true};
@@ -111,7 +120,8 @@ async function valuta(piano,p,foto){
   if(categorie.has('carne_rossa'))categorie.add('maiale');
  }
  const corrisponde=(fid,alimenti,categorie)=>alimenti.has(fid)||[...(idx.categorie[fid]||[])].some(c=>categorie.has(c));
- const nonGradito=fid=>corrisponde(fid,alimentiNonGraditi,categorieNonGradite);
+ const nonGradito=fid=>corrisponde(fid,alimentiNonGraditi,categorieNonGradite)||
+  fid==='farina_ceci_it'&&categorieNonGradite.has('legumi')&&/ceci/i.test(idx.alimenti.get(fid)?.name_it||'');
  const targetProteico=proteineTarget({peso:p.peso_kg,altezzaCm:p.altezza_cm,minutiForza:p.forza_min_settimana});
  const ban=fid=>corrisponde(fid,bannedFood,bannedCats);
  const opt=attrezziUtente(p),cucina=new Set(p.giorni_cucina||[]),preparati=new Map(),usiSet=new Map(),usiMain=new Map(),usiSnack=new Map(),frequenze={};
@@ -224,6 +234,20 @@ async function valuta(piano,p,foto){
  }
  min('calorie_media',weekKcal/7,p.kcal*(1-eff.media),'Media calorica sotto limite');max('calorie_media',weekKcal/7,p.kcal*(1+eff.media),'Media calorica sopra limite');max('modelli',completi,eff.completi,'Troppi pasti completi');max('carni_trasformate',processati,1,'Carni trasformate oltre1pasto');
  for(const [id,n] of usiSet)max('varieta_settimanale',n,id.startsWith('\0')?Math.min(2,eff.varieta):eff.varieta,'Troppe preparazioni');for(const n of usiMain.values())max('ripetizioni',n,1,'Principale ripetuta');for(const n of usiSnack.values())max('ripetizioni',n,3,'Spuntino ripetuto oltre3');
+ const pastiNonGraditi=new Map();
+ for(const i of registrati.non_graditi){
+  if(!pastiNonGraditi.has(i.food_id))pastiNonGraditi.set(i.food_id,new Set());
+  pastiNonGraditi.get(i.food_id).add(JSON.stringify([i.giorno,i.pasto]));
+ }
+ const dichiaratiNonGraditi=proof.nonGraditi||new Map();
+ for(const [fid,pasti] of pastiNonGraditi){
+  const dichiarazione=dichiaratiNonGraditi.get(fid);
+  if(piano.gradino?.id==='AB_0')err('concessioni','Alimento non gradito vietato nel gradino A',pasti.size,0,{food_id:fid});
+  else if(!dichiarazione||dichiarazione.volte!==pasti.size||dichiarazione.alimento!==nomeCibo(idx.alimenti.get(fid)))
+   err('concessioni','Alimento non gradito servito senza dichiarazione corrispondente',pasti.size,dichiarazione?.volte??null,{food_id:fid});
+ }
+ for(const [fid,dichiarazione] of dichiaratiNonGraditi)
+  if(!pastiNonGraditi.has(fid))err('concessioni','Alimento non gradito dichiarato ma non servito',dichiarazione.volte,0,{food_id:fid});
  const {assettoQuote}=require('./criteri');
  for(const [gr,q]of Object.entries(assettoQuote(p).limiti)){
   const frequenza=frequenze[gr]||0,mancanti=Math.max(0,q.min-frequenza);

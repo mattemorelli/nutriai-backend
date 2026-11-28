@@ -46,6 +46,31 @@ test('A-B: registra i non graditi serviti una volta per ingrediente e portata',a
   assert.deepEqual(esito.registrati.non_graditi.map(i=>[i.giorno,i.pasto,i.dish_id,i.food_id,i.grammi]),presenze);
  }
 });
+test('A-B: un non gradito passa soltanto dopo A e con nome e frequenza verificati',async()=>{
+ const alimenti=new Map(foto.tabelle.foods.righe.map(f=>[f.id,f]));
+ const piatti=g.piano.giorni.flatMap(d=>d.pasti.flatMap(m=>m.piatti));
+ const fid=piatti.flatMap(d=>d.ingredienti).find(i=>i.grammi>0).food_id;
+ const food=alimenti.get(fid);
+ const profilo={...p,vincoli:[{tipo:'non_gradito',severita:'preferibile',alimento:fid}]};
+ const volte=g.piano.giorni.reduce((tot,d)=>tot+d.pasti.filter(m=>
+  m.piatti.some(x=>x.ingredienti.some(i=>i.food_id===fid&&i.grammi>0))).length,0);
+ const dichiarazione={regola:'non_gradito',food_id:fid,alimento:food.name_it||food.name,volte,frase:'Preferenza non rispettata.'};
+ const errori=async(id,concessioni,profiloCaso=profilo)=>(await valuta({...g.piano,gradino:{id},concessioni},profiloCaso,foto))
+  .violazioni.filter(v=>v.criterio==='concessioni');
+ assert.ok((await errori('AB_0',[])).some(v=>/vietato nel gradino A/.test(v.messaggio)));
+ assert.ok((await errori('AB_0',[dichiarazione])).length);
+ assert.ok((await errori('AB_2',[])).length);
+ assert.ok((await errori('AB_2',[{...dichiarazione,volte:volte+1}])).length);
+ assert.ok((await errori('AB_2',[{...dichiarazione,alimento:'Nome errato'}])).length);
+ assert.ok((await errori('AB_2',[dichiarazione,dichiarazione])).length);
+ assert.ok((await errori('AB_2',[dichiarazione],{...p,vincoli:[]})).length);
+ const consentito=await valuta({...g.piano,gradino:{id:'AB_2'},concessioni:[dichiarazione]},profilo,foto);
+ assert.ok(!consentito.violazioni.some(v=>['concessioni','scelte_utente'].includes(v.criterio)&&
+  (v.criterio==='concessioni'||v.valore===fid)));
+ const assoluto={...profilo,vincoli:[...profilo.vincoli,{tipo:'allergia',severita:'assoluto',alimento:fid}]};
+ const vietato=await valuta({...g.piano,gradino:{id:'AB_2'},concessioni:[dichiarazione]},assoluto,foto);
+ assert.ok(vietato.violazioni.some(v=>v.criterio==='scelte_utente'&&v.valore===fid));
+});
 test('A-B: il contorno senza glutine richiede un’esclusione assoluta del glutine',async()=>{
  const id='950107bb-00a2-4b6b-9983-b01e4f8c779e';
  const occorrenze=g.piano.giorni.flatMap(d=>d.pasti.flatMap(m=>m.piatti)).filter(d=>d.dish_id===id).length;

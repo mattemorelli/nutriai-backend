@@ -220,10 +220,11 @@ test('scelte: l’esclusione assoluta del glutine blocca una ricetta che lo cont
     v.giorno===1&&v.pasto==='colazione'&&v.valore===glutine.food_id));
 });
 
-test('scelte: un non gradito preferibile non è un divieto',async()=>{
+test('scelte: un non gradito nei gradini successivi resta distinto da una scelta assoluta',async()=>{
   const x=piano();
   const ingrediente=x.giorni[0].pasti[0].piatti[0].ingredienti[0];
   const profilo={...p,vincoli:[{tipo:'non_gradito',severita:'preferibile',alimento:ingrediente.food_id}]};
+  x.gradino={id:'AB_2'};
   assert.ok(!(await violazioni(x,'scelte_utente',profilo)).some(v=>v.valore===ingrediente.food_id));
 });
 
