@@ -1,9 +1,11 @@
 from types import SimpleNamespace as NS
 from fractions import Fraction as F
+import pytest
 from ortools.sat.python import cp_model
-from quadrio_gen.alimenti_ab import succo,frutta_verdura
-from quadrio_gen.ab import prepara_catalogo,ModelloAB
-from quadrio_gen.catalogo import Ricetta
+from quadrio_gen.alimenti_ab import aggiungi_tetto_frutta,succo,frutta_verdura
+from quadrio_gen.ab import contesto,prepara_catalogo,ModelloAB
+from quadrio_gen.catalogo import Catalogo,Ricetta
+from quadrio_gen.formato import piano
 from quadrio_gen.modello import Voce
 
 def test_succo_non_diventa_frutta_fresca_e_pelati_restano_verdura():
@@ -26,6 +28,38 @@ def test_coefficiente_fv_da_grammi_di_frutta_intera_non_succo():
  assert ModelloAB.quantita(w,v,'frutta_verdura_g')==[]
  w.catalogo.foods['x']['name_it']='Mela';w._ab_coefficients={}
  tt=ModelloAB.quantita(w,v,'frutta_verdura_g');assert len(tt)==1 and tt[0][0].index==f.index and tt[0][1]>0
+
+
+@pytest.mark.parametrize(('grammi_pera','esito'), [(74.95, cp_model.OPTIMAL), (74.96, cp_model.INFEASIBLE)])
+def test_tetto_frutta_somma_le_portate_con_grammi_esatti(grammi_pera, esito):
+ m=cp_model.CpModel()
+ foods={'mela':{'name_it':'Mela'}, 'pera':{'name_it':'Pera'}, 'succo':{'name_it':'Succo di mela'}}
+ classi={fid:{'gruppo':'frutta_fresca'} for fid in foods}
+ def voce(fid,grammi):
+  return NS(ricetta=NS(riga={'id':fid},ingredienti=[{'food_id':fid,'grams':grammi}]),
+            fattore=m.new_int_var(1000,1000,fid))
+ pasti={(1,'colazione'):[voce('mela',75.05),voce('pera',grammi_pera),voce('succo',160)],
+        (1,'spuntino_1'):[voce('mela',75.05)]}
+ w=NS(pasti=pasti,catalogo=NS(foods=foods,classificazione=classi),regola=lambda _,expr:m.add(expr))
+ with contesto({'kcal':3401,'eta':30},0):
+  aggiungi_tetto_frutta(w)
+ assert cp_model.CpSolver().solve(m)==esito
+
+
+def test_ricontrollo_esatto_rifiuta_due_portate_di_frutta_oltre_la_porzione():
+ foods=[{'id':fid,'name_it':fid,'name':fid,'stato':'crudo','kcal_100g':50,
+         'protein_100g':1,'sat_fat_100g':0,'salt_100g':0,'fibre_100g':2} for fid in ('mela','pera')]
+ dishes=[{'id':f['id'],'name':f['name'],'meal_slot':'colazione','prep_min':0,
+          'paese':'italia','profilo':'neutro','mercati':['it']} for f in foods]
+ ingredients=[{'dish_id':f['id'],'food_id':f['id'],'grams':76} for f in foods]
+ foto={'tabelle':{k:{'righe':righe} for k,righe in {
+  'foods':foods,'dishes':dishes,'dish_ingredients':ingredients,'categorie_alimenti':[],
+ }.items()}}
+ cat=Catalogo(foto,{f['id']:{'gruppo':'frutta_fresca','gruppo_regex':None} for f in foods})
+ profilo={'kcal':3401,'eta':30,'dieta':'onnivoro','giorni_cucina':[1]}
+ scelte=[[('colazione',r,F(1),{},False) for r in cat.ricette]]
+ with contesto(profilo,0),pytest.raises(ValueError,match='frutta fresca pasto'):
+  piano(cat,scelte,101,90,False,None,[],profilo,3401)
 
 def test_categoria_legumi_della_farina_di_ceci_protegge_vincoli_assoluti():
  from pathlib import Path

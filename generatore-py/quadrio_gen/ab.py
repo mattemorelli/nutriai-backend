@@ -15,7 +15,7 @@ from . import regole as R, solve_scadenza
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
-from .alimenti_ab import succo,frutta_verdura
+from .alimenti_ab import aggiungi_tetto_frutta,frutta_verdura,succo
 from .metadati import minuti_pasto
 
 MICRO={'calcium_mg_100g':'calcio','iron_mg_100g':'ferro','zinc_mg_100g':'zinco','folate_ug_dfe_100g':'folati'}
@@ -40,7 +40,7 @@ PROTEINE_ALTE={'carne_rossa':125,'carne_bianca':185,'pesce_fresco':225,'pesce_co
  'legumi':250,'crostacei_molluschi':225,'formaggio_leggero':125,'formaggio_grasso':60}
 AVVISO_SPUNTINI={'campo':'spuntini_minimi','frase':'Da 3300 kcal il piano prevede almeno due spuntini al giorno. Abbiamo portato a due il numero che avevi scelto.'}
 SOGLIA_TERZO_SPUNTINO=3200
-EXTRA=['sicurezza_lino','attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
+EXTRA=['sicurezza_lino','attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','frutta_pasto','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
 
 def target_micro(p,pri=False):
  female=p['sesso']=='F';young=p['eta']<25;veg=p['dieta']in ('vegano','vegetariano')
@@ -84,6 +84,8 @@ def contesto(p,step,component_ids=(),*,concesse=None):
  if concesse is None:concesse=concessioni_attive(p,step)
  changes={
   'SALE_GIORNO':5,'SALE_MEDIA':5,'SATURI_GIORNO':F(1,10),'SATURI_MEDIA':F(1,10),
+  # CREA, Linee guida 2018, tabella 9.1: una porzione di frutta fresca.
+  'FRUTTA_FRESCA_PASTO':150,
   'PANE_GIORNO':125 if p['kcal']<1750 else 175 if p['kcal']<=2250 else 225,
   'TOLLERANZA_MEDIA':F(5 if 'calorie_media' in concesse else 3,100),
   'VARIETA_SETTIMANALE':3 if 'varieta_settimanale' in concesse else 2,
@@ -217,6 +219,8 @@ class ModelloAB(Settimana):
  def aggiungi_ab(self):
   from .sicurezza_alimenti_ab import aggiungi as sicurezza_alimenti
   sicurezza_alimenti(self)
+  if R.FRUTTA_FRESCA_PASTO is not None:
+   aggiungi_tetto_frutta(self)
   from .disponibilita_ab import aggiungi as disponibilita
   self.capacita_pronti_ab=disponibilita(self)
   from .varieta_colazioni import aggiungi as varieta_colazioni
@@ -380,6 +384,7 @@ def scelte_risolte(w,solver):
 
 def frase(group,p):
  if group.startswith('micronutriente_'):return 'Il minimo settimanale del nutriente '+MICRO[group[len('micronutriente_'):]]+' è incompatibile con le altre regole indicate.'
+ if group=='frutta_pasto':return 'Ogni pasto contiene al massimo una porzione di frutta fresca.'
  names={'sicurezza_lino':'I semi di lino restano entro15g complessivi al giorno,scelta prudente basata sulla raccomandazioneBfR15–20g.','attrezzi':'Gli attrezzi richiesti devono essere posseduti.','voto_salute':'Tutti i piatti devono avere un voto salute di almeno6.','piatti_occasionali':'I piatti occasionali non entrano nella rotazione.','tecnica_feriali':'Nei feriali è richiesta una tecnica semplice.','fibra':'Ogni giorno servono almeno25g di fibra.','frutta_verdura':'Ogni giorno servono almeno400g di frutta e verdura,patate escluse.','zuccheri_liberi':'Gli zuccheri liberi devono restare sotto il10% dell’energia ogni giorno.','carni_trasformate':'È ammesso al massimo un pasto settimanale con carni trasformate.'}
  return names.get(group,'La regola «'+group.replace('_',' ')+'» è incompatibile con le altre regole indicate.')
 

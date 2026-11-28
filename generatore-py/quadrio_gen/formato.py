@@ -1,5 +1,6 @@
 """Formato v1 con eccezione olio approvata da Matteo; metadati tutti Python."""
 from fractions import Fraction as F
+from .alimenti_ab import frutta_fresca
 from .catalogo import CAMPI
 from .nutrienti import ricostruisci
 from .metadati import modello,minuti_pasto,pranzo_fuori_il
@@ -43,13 +44,15 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             if m['tipo'] in ('pranzo','cena') and m['modello'] not in ('piatto_unico','completo','secondo_contorno'):raise ValueError('Ricontrollo esatto: modello')
             completi+=m['modello']=='completo'
             if sum(d['minuti'] for d in m['piatti'])>minuti_pasto(m['tipo'],n,profilo):raise ValueError('Ricontrollo esatto: minuti')
-            olio_p=F(0);pane_p=F(0)
+            olio_p=F(0);pane_p=F(0);frutta_p=F(0)
             for d in m['piatti']:
                 fattore=F(d['fattore_scala']['numeratore'],d['fattore_scala']['denominatore'])
                 r=next(r for _,r,_,_,_ in righe if r.riga['id']==d['dish_id'])
                 for i,originale in zip(d['ingredienti'],r.ingredienti):
                     g=F(str(i['grammi'])) if i['gruppo']=='olio' else F(str(originale['grams']))*fattore
                     gr=i['gruppo']
+                    if R.FRUTTA_FRESCA_PASTO is not None and frutta_fresca(catalogo.foods[i['food_id']],gr):
+                        frutta_p+=g
                     if gr is not None:
                         tetto=R.tetto_porzione(gr,catalogo.foods[i['food_id']],m['modello']=='piatto_unico')
                         if g>tetto:raise ValueError('Ricontrollo esatto: tetto '+gr)
@@ -57,6 +60,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
                     if gr=='pane':
                         pane_p+=g
                         if m['tipo']=='colazione' and g>0:raise ValueError('Ricontrollo esatto: pane colazione')
+            if R.FRUTTA_FRESCA_PASTO is not None and frutta_p>R.FRUTTA_FRESCA_PASTO:raise ValueError('Ricontrollo esatto: frutta fresca pasto')
             if R.PANE_PASTO is not None and pane_p>R.PANE_PASTO:raise ValueError('Ricontrollo esatto: pane pasto')
             if olio_p>R.OLIO_PASTO:raise ValueError('Ricontrollo esatto: olio pasto')
         if olio_g>R.OLIO_GIORNO or pane_g>R.PANE_GIORNO:raise ValueError('Ricontrollo esatto: olio/pane giorno')

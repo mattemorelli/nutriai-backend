@@ -4,6 +4,7 @@ import re
 
 GIORNI=7  # brief/blocco-2.md, 1.A.
 FATTORE_SCALA=1000  # precisione tecnica del fattore unico: 0,001.
+FRUTTA_FRESCA_PASTO=None  # Attivato dal contesto A-B.
 SCALA_NUTRIENTI=100_000_000  # coefficienti interi arrotondati, brief 1.C.
 SCALA_OLIO=1000  # olio in milligrammi: precisione tecnica 0,001 g.
 PORZIONE_MIN=F(1,2)  # minimo 0,5 provvisorio: manca la fonte; brief 2.3.
