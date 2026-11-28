@@ -68,9 +68,11 @@ def concessioni_attive(p,step):
 def scarto_quota_minima(step):
  return int(step in (2,PASSO_C,ULTIMO_PASSO))
 
-def dichiarazioni(concesse,step,piano,catalogo,sgraditi):
+def dichiarazioni(concesse,step,piano,catalogo=None,sgraditi=None):
+ # La chiamata storica passa direttamente le quote minime.
+ quote_minimi=piano.get('quote_minimi',piano) if catalogo is None and sgraditi is None else piano['quote_minimi']
  out=[{'regola':k,'frase':frase} for k,frase in RELAX.items() if k in concesse]
- for gruppo,quota in piano['quote_minimi'].items():
+ for gruppo,quota in quote_minimi.items():
   mancanti=quota['atteso']-quota['nel_piano']
   if mancanti<=0:continue
   if mancanti>scarto_quota_minima(step):raise ValueError('Ricontrollo esatto: quota minima '+gruppo)
