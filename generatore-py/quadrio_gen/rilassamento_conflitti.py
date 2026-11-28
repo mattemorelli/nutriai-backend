@@ -5,12 +5,14 @@ con tutte le scelte e quantità libere. INFEASIBLE qui prova impossibilità.
 Nelle controprove si sostituiscono soltanto gli zeri già imposti dai filtri
 attivi, come Italia e allergie; nessuna scelta ammissibile viene eliminata.
 """
+from random import Random
+
 from ortools.sat.python import cp_model
 from . import regole as R
 from .metadati import minuti_pasto,pranzo_fuori_il
 
 
-def modello(w,gruppi=None):
+def modello(w,gruppi=None,*,seme_ordine=None):
     m=cp_model.CpModel();idx={};costanti={};zeri=set();nomi_zeri=set()
     if gruppi is not None:
         for g,a in w.assunzioni.items():costanti[a.index]=int(g in gruppi)
@@ -27,6 +29,9 @@ def modello(w,gruppi=None):
                 zeri.add(v.scelta.index);costanti[v.scelta.index]=0
                 nomi_zeri.update([f'principale_{g}_{p}_{d["id"]}',f'porzione_unico_{g}_{p}_{d["id"]}'])
     variabili,vincoli=descrizione(w)
+    if seme_ordine is not None:
+        variabili=list(variabili)
+        Random(seme_ordine).shuffle(variabili)
     for i,nome,dom in variabili:
         if dom[0]==dom[-1]:costanti[i]=dom[0]
         if nome in nomi_zeri:costanti[i]=0

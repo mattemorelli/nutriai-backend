@@ -9,13 +9,16 @@ from .rilassamento_conflitti import modello
 
 
 def prepara(w,maggiorazione):
-    m,idx=modello(w)
-    ee=[m.get_int_var_from_proto_index(i) for i,v in enumerate(m.proto.variables) if v.name.startswith('energia_disponibile_')]
     target=round(w.kcal*R.GIORNI*1000)
     # Con un limite dell'energia reale sotto il 100%, massimizzare la sua
     # maggiorazione guida la ricerca verso il target, senza provare un ottimo.
     errore=R.GIORNI+1+(R.OLIO_GIORNO*R.SCALA_OLIO*R.GIORNI+999)//1000
     cap=maggiorazione+errore if maggiorazione is not None else target+errore
+    # Con poca energia disponibile, l'ordine di visita del suggerimento
+    # dipende dal seme e usa soltanto le variabili del modello già filtrato.
+    seme_ordine=w.seme if cap<target and w.riservate else None
+    m,idx=modello(w,seme_ordine=seme_ordine)
+    ee=[m.get_int_var_from_proto_index(i) for i,v in enumerate(m.proto.variables) if v.name.startswith('energia_disponibile_')]
     if cap<target:m.maximize(sum(ee))
     else:
         d=m.new_int_var(0,3*target,'distanza_target_settimanale');m.add_abs_equality(d,sum(ee)-target);m.minimize(d)
