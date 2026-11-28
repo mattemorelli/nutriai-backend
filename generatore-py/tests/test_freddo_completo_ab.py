@@ -9,7 +9,7 @@ def prova(con_pane):
         recipes.append(NS(riga={'id':'pane','freddo':True,'prep_min':0,'_ab_pronto_originale':True}))
     out={'giorni':[{'pasti':[{'tipo':'pranzo','modello':'secondo_contorno','piatti':dishes}]}]}
     cat=NS(ricette=recipes,foods={'f':{}},fotografia={})
-    return metadati_nutrizionali(out,cat,{'dieta':'onnivoro'})['giorni'][0]['pasti'][0]
+    return metadati_nutrizionali(out,cat,{'dieta':'onnivoro','kcal':2000})['giorni'][0]['pasti'][0]
 
 def test_freddo_veloce_ha_anche_amido_oltre_a_proteina_e_verdura():
     assert prova(True)['modello']=='freddo_veloce'
