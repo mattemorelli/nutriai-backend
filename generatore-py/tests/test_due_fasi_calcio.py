@@ -232,11 +232,11 @@ def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, 
     assert [s for _, s in limiti] == pytest.approx([5.85, 1.35, 5.3])
 
 
-@pytest.mark.parametrize(('variante', 'step', 'lungo'), [
-    ('', 0, False), ('X', 0, True), ('Y', 0, False), ('Y', 2, False),
-    ('Y', ab.PASSO_C, True), ('Y', ab.ULTIMO_PASSO, True),
+@pytest.mark.parametrize(('variante', 'step', 'lungo', 'budget_iniziale'), [
+    ('', 0, False, 14.825), ('X', 0, True, None), ('Y', 0, False, None), ('Y', 2, False, None),
+    ('Y', ab.PASSO_C, True, None), ('Y', ab.ULTIMO_PASSO, True, None),
 ])
-def test_esperimento_solve_lungo_dopo_due_tentativi(monkeypatch, richiesta, catalogo, variante, step, lungo):
+def test_esperimento_solve_lungo_dopo_due_tentativi(monkeypatch, richiesta, catalogo, variante, step, lungo, budget_iniziale):
     istante = 100.
     fasi1, fasi2 = [], []
 
@@ -258,6 +258,14 @@ def test_esperimento_solve_lungo_dopo_due_tentativi(monkeypatch, richiesta, cata
     monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: (hint, None))
     monkeypatch.setattr(servizio_ab, 'esegui_modello', fase2)
     out = due_fasi_calcio._cerca_gradino(richiesta, catalogo, 100., 130., step, 3, variante)
+    tempi = out['diagnostica']['due_fasi_tempi']
+    if budget_iniziale is not None:
+        durata, suggerimento = fasi2.pop(0)
+        assert durata == pytest.approx(budget_iniziale)
+        assert suggerimento == {}
+        assert tempi['integrale_iniziale']['esito'] == 'percorso_due_fasi'
+    else:
+        assert 'integrale_iniziale' not in tempi
     assert fasi1[:2] == pytest.approx([5.85, 1.35])
     assert [durata for durata, _ in fasi2[:2]] == pytest.approx([4.85, 4.85])
     if lungo:
