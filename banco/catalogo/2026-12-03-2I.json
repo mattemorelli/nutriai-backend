@@ -28126,7 +28126,7 @@
             "metodo": "100%zuccheri totali come limite prudente per composti dolci;frutta intera,latte e yogurt bianco0;altri senza zuccheri aggiunti dichiarati0.",
             "precisazione": "Stima di zuccheri liberi,non analisi degli ingredienti di ogni prodotto."
           },
-          "componente_colazione": true
+          "componente_colazione": false
         },
         {
           "id": "halibut_it",
@@ -120162,39 +120162,33 @@
         },
         {
           "id": "c0000001-0000-0000-0000-000000000015",
-          "name": "Salmone selvaggio al forno con okra e salvia",
+          "name": "Salmone selvaggio al forno con fagiolini e salvia",
           "paese": "italia",
           "steps": [
-            "Cuoci salmone selvaggio al forno con salvia.",
-            "Servi con okra."
+            "Spunta i fagiolini e condiscili con metà dell’olio e l’aglio tritato.",
+            "Metti i fagiolini in teglia e cuocili a 200 °C per circa 12 minuti.",
+            "Aggiungi il salmone, la salvia tritata e il resto dell’olio. Cuoci per altri 10–12 minuti, finché il salmone è cotto e i fagiolini sono teneri."
           ],
           "cucina": "usa",
           "mercati": [
             "it"
           ],
-          "name_en": "Wild salmon baked with okra and sage",
+          "name_en": "Baked wild salmon with green beans and sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
           "famiglia": "mediterranea",
           "ha_amido": false,
           "prep_min": 30,
           "steps_en": [
-            "Heat the oven to 200C.",
-            "Trim 150g okra, cutting off the stalk cap without opening the pod. Cutting into it releases the sap that makes okra slimy.",
-            "Toss the okra whole with half the 10g olive oil, the finely chopped 5g garlic and a pinch of salt.",
-            "Spread it in a baking dish in a single layer and roast 12 minutes. Dry high heat is the other half of the anti-slime technique.",
-            "Meanwhile pat the 150g salmon dry and season the flesh side with salt.",
-            "Chop the 2g sage leaves finely. Sage is assertive and should be cut small so it distributes rather than dominating.",
-            "Take the dish out, push the okra to the sides, and lay the salmon in the middle.",
-            "Drizzle with the remaining oil and scatter the sage over.",
-            "Roast 12 minutes, until the flesh turns opaque with the centre just translucent.",
-            "Rest 2 minutes and serve from the dish."
+            "Trim the green beans and toss with half the olive oil and the chopped garlic.",
+            "Spread the green beans in a baking dish and roast at 200°C for about 12 minutes.",
+            "Add the salmon, chopped sage and remaining olive oil. Roast for another 10–12 minutes until the salmon is cooked through and the beans are tender."
           ],
           "meal_slot": "secondo",
           "occasione": "quotidiano",
           "alt_dish_id": null,
           "ha_proteina": true,
-          "health_score": 8.9,
+          "health_score": 10,
           "base_amidacea": false,
           "ruoli_coperti": [
             "verdura",
@@ -120203,8 +120197,9 @@
           "trasportabile": true,
           "ruolo_primario": "verdura",
           "steps_en_backup": [
-            "Bake wild salmon in the oven with sage.",
-            "Serve with okra."
+            "Trim the green beans and toss with half the olive oil and the chopped garlic.",
+            "Spread the green beans in a baking dish and roast at 200°C for about 12 minutes.",
+            "Add the salmon, chopped sage and remaining olive oil. Roast for another 10–12 minutes until the salmon is cooked through and the beans are tender."
           ],
           "contiene_glutine": false,
           "contiene_lattosio": false,
@@ -122913,18 +122908,18 @@
         },
         {
           "id": "c1000001-0000-0000-0000-000000000016",
-          "name": "Farro con pastinaca",
+          "name": "Farro con topinambur",
           "paese": "italia",
           "steps": [
             "Cuoci il farro.",
-            "Salta la pastinaca a cubetti.",
-            "Unisci."
+            "Salta il topinambur a cubetti nell’olio fino a renderlo tenero.",
+            "Unisci il farro al topinambur."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Spelt with Parsnip",
+          "name_en": "Spelt with Jerusalem artichokes",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -122932,14 +122927,14 @@
           "prep_min": 30,
           "steps_en": [
             "Cook the spelt.",
-            "Pan-toss the diced parsnip.",
-            "Combine."
+            "Pan-toss the diced Jerusalem artichokes in the olive oil until tender.",
+            "Combine the spelt and Jerusalem artichokes."
           ],
           "meal_slot": "primo",
           "occasione": "quotidiano",
           "alt_dish_id": null,
           "ha_proteina": false,
-          "health_score": 9.5,
+          "health_score": 10,
           "base_amidacea": false,
           "ruoli_coperti": [
             "base_amidacea",
@@ -122949,8 +122944,8 @@
           "ruolo_primario": "verdura",
           "steps_en_backup": [
             "Cook the spelt.",
-            "Pan-toss the diced parsnip.",
-            "Combine."
+            "Pan-toss the diced Jerusalem artichokes in the olive oil until tender.",
+            "Combine the spelt and Jerusalem artichokes."
           ],
           "contiene_glutine": true,
           "contiene_lattosio": false,
@@ -126244,29 +126239,33 @@
         },
         {
           "id": "c3000001-0000-0000-0000-000000000007",
-          "name": "Pastinaca al forno",
+          "name": "Topinambur al forno",
           "paese": "mediterraneo_generico",
           "steps": [
-            "Prepara a crudo o con cottura leggera, condendo con olio."
+            "Taglia il topinambur a fettine sottili.",
+            "Condisci con l’olio e distribuisci le fettine in un solo strato.",
+            "Cuoci a 220 °C in forno già caldo finché le fettine sono tenere e dorate."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Roasted Parsnip",
+          "name_en": "Roasted Jerusalem artichokes",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
           "ha_amido": false,
           "prep_min": 12,
           "steps_en": [
-            "Prepare raw or with light cooking, seasoning with oil."
+            "Cut the Jerusalem artichokes into thin slices.",
+            "Toss with the olive oil and spread in a single layer.",
+            "Roast in a preheated oven at 220°C until the slices are tender and golden."
           ],
           "meal_slot": "contorno",
           "occasione": "quotidiano",
           "alt_dish_id": null,
           "ha_proteina": false,
-          "health_score": 9.3,
+          "health_score": 10,
           "base_amidacea": false,
           "ruoli_coperti": [
             "verdura"
@@ -126274,7 +126273,9 @@
           "trasportabile": true,
           "ruolo_primario": "verdura",
           "steps_en_backup": [
-            "Prepare raw or with light cooking, seasoning with oil."
+            "Cut the Jerusalem artichokes into thin slices.",
+            "Toss with the olive oil and spread in a single layer.",
+            "Roast in a preheated oven at 220°C until the slices are tender and golden."
           ],
           "contiene_glutine": false,
           "contiene_lattosio": false,
@@ -187980,7 +187981,7 @@
         {
           "grams": 150,
           "dish_id": "c0000001-0000-0000-0000-000000000015",
-          "food_id": "okra_it"
+          "food_id": "fagiolini_it"
         },
         {
           "grams": 150,
@@ -188945,7 +188946,7 @@
         {
           "grams": 150,
           "dish_id": "c1000001-0000-0000-0000-000000000016",
-          "food_id": "pastinaca_it"
+          "food_id": "topinambur_it"
         },
         {
           "grams": 100,
@@ -190130,7 +190131,7 @@
         {
           "grams": 200,
           "dish_id": "c3000001-0000-0000-0000-000000000007",
-          "food_id": "pastinaca_it"
+          "food_id": "topinambur_it"
         },
         {
           "grams": 10,
@@ -204623,8 +204624,8 @@
         "grammi_totali": 144395.8,
         "grammi_noti": 144365.8,
         "percentuale_grammi": 99.97922377243658,
-        "alimenti_noti": 214,
-        "alimenti_totali": 215,
+        "alimenti_noti": 212,
+        "alimenti_totali": 213,
         "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [],
         "stato": "obbligatorio",
@@ -204636,8 +204637,8 @@
         "grammi_totali": 144395.8,
         "grammi_noti": 144365.8,
         "percentuale_grammi": 99.97922377243658,
-        "alimenti_noti": 214,
-        "alimenti_totali": 215,
+        "alimenti_noti": 212,
+        "alimenti_totali": 213,
         "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [],
         "stato": "obbligatorio",
@@ -204649,8 +204650,8 @@
         "grammi_totali": 144395.8,
         "grammi_noti": 144365.8,
         "percentuale_grammi": 99.97922377243658,
-        "alimenti_noti": 214,
-        "alimenti_totali": 215,
+        "alimenti_noti": 212,
+        "alimenti_totali": 213,
         "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [],
         "stato": "obbligatorio",
@@ -204662,8 +204663,8 @@
         "grammi_totali": 144395.8,
         "grammi_noti": 143756.8,
         "percentuale_grammi": 99.55746635289945,
-        "alimenti_noti": 208,
-        "alimenti_totali": 215,
+        "alimenti_noti": 206,
+        "alimenti_totali": 213,
         "alimenti_obbligatori": 127,
         "obbligatori_mancanti": [
           "cornflakes_it",

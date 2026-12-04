@@ -1,0 +1,1843 @@
+{
+  "Acciughe": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "acciughe_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Aglio": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "169230"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Aglio Fresco": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "169230"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Albicocche": {
+    "mesi": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "food_id": [
+      "albicocche_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Ananas": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "ananas_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Anguria": {
+    "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "food_id": [
+      "anguria_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Arancia": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "arancia_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Banana": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "banana_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Barbabietole": {
+    "mesi": [
+      1,
+      2,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "barbabietola_australiana_it",
+      "barbabietola_cotta_it",
+      "barbabietola_it",
+      "barbabietole_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Basilico fresco": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "basilico_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Bietola": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "169991",
+      "bietola_it",
+      "bietole_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Branzino": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "branzino_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Broccoli": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "170379"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cachi": {
+    "mesi": [
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cachi_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Carciofo": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "169205"
+    ],
+    "origine": "unione approvata"
+  },
+  "Carota": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "170393"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cavolfiore": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cavolfiore_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cavolini di Bruxelles": {
+    "mesi": [
+      1,
+      2,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "170383",
+      "cavolini_bruxelles_it",
+      "cavolini_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Cavolo": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "169975"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cavolo rapa": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cavolo_rapa_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Cavolo riccio": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "168421",
+      "kale_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cavolo verza": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cavolo_verza_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cetrioli": {
+    "mesi": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cetrioli_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cicoria": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cicoria_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cipolla rossa": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cipolla_rossa_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Cipolle": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "170000"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Cipollotto": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "food_id": [
+      "cipollotto_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Clementine": {
+    "mesi": [
+      1,
+      2,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "clementine_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Cozze": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "cozze_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Crescione": {
+    "mesi": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "food_id": [
+      "crescione_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Fagiolini": {
+    "mesi": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "fagiolini_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Fave": {
+    "mesi": [
+      4,
+      5,
+      6
+    ],
+    "food_id": [
+      "fave_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Finocchi": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "finocchi_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Fragole": {
+    "mesi": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "food_id": [
+      "fragole_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Frutti di bosco": {
+    "mesi": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "frutti_bosco_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Funghi champignon": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "funghi_champignon_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Funghi cremini": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "168434"
+    ],
+    "origine": "unione approvata"
+  },
+  "Funghi porcini": {
+    "mesi": [
+      1,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "funghi_porcini_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Gamberetti": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "gamberetti_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Granchio": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "174204",
+      "granchio_it",
+      "granchio_polpa_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Indivia": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "indivia_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Kiwi": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "kiwi_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Lamponi": {
+    "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "food_id": [
+      "lamponi_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Limone": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "limone_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Maggiorana": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "maggiorana_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Mango": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "mango_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Mela": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "mela_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Melanzane": {
+    "mesi": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "melanzana_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Melograno": {
+    "mesi": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "melagrana_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Melone": {
+    "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "food_id": [
+      "melone_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Menta fresca": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "173475",
+      "menta_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Merluzzo": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "171955"
+    ],
+    "origine": "unione approvata"
+  },
+  "Mirtilli": {
+    "mesi": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "mirtilli_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "More": {
+    "mesi": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "more_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Nasello": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "nasello_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Orata": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "orata_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Pastinaca": {
+    "mesi": [
+      1,
+      2,
+      3,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "pastinaca_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Patate": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "170028"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Patate bianche": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "170028"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Peperoncino fresco": {
+    "mesi": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "food_id": [
+      "peperoncino_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Peperone giallo": {
+    "mesi": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "food_id": [
+      "peperone_giallo_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Peperone rosso": {
+    "mesi": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "food_id": [
+      "peperone_rosso_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Peperoni": {
+    "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "peperone_verde_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Pera": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "pera_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Pesche": {
+    "mesi": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "food_id": [
+      "pesche_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Piselli": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "170419"
+    ],
+    "origine": "unione approvata"
+  },
+  "Platessa": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "platessa_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Polpo": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "polpo_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Pomodori Da Mensa": {
+    "mesi": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "170457",
+      "pomodorini_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Pomodorini": {
+    "mesi": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "pomodorini_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Pomodoro": {
+    "mesi": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "170457"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Pompelmo": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+    ],
+    "food_id": [
+      "pompelmo_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Porri": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "porri_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Prezzemolo": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "prezzemolo_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Prugna": {
+    "mesi": [
+      7,
+      8,
+      9
+    ],
+    "food_id": [
+      "prugne_it"
+    ],
+    "origine": "correzione approvata"
+  },
+  "Radicchio": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "radicchio_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Rapa": {
+    "mesi": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "rapa_it",
+      "rape_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Rape rosse": {
+    "mesi": [
+      1,
+      2,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "rape_rosse_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Ravanello": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "ravanelli_it",
+      "ravanello_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Rombo": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "rombo_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Rosmarino": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "rosmarino_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Rucola": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "rucola_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Salmone": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "169813",
+      "173686",
+      "salmone_affumicato_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Salmone selvaggio": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "salmone_selvaggio_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Salvia": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "salvia_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Scalogno": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "scalogno_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Scampi": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "scampi_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Scarola": {
+    "mesi": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "scarola_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Scorza di limone": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "scorza_limone_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Sedano": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "sedano_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Seppia": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "seppie_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Sgombro": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "sgombro_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Spinaci": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "spinaci_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Succo di limone": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "succo_limone_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Taccole": {
+    "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "food_id": [
+      "taccole_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Timo fresco": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "timo_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Tonno fresco": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "tonno_fresco_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Topinambur": {
+    "mesi": [
+      1,
+      2,
+      3,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "topinambur_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Trota": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "175154"
+    ],
+    "origine": "unione approvata"
+  },
+  "Uva": {
+    "mesi": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "food_id": [
+      "uva_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Valeriana": {
+    "mesi": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "valeriana_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Vongole": {
+    "mesi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "vongole_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Zucca": {
+    "mesi": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "168448"
+    ],
+    "origine": "unione approvata"
+  },
+  "Zucca delicata": {
+    "mesi": [
+      9,
+      10
+    ],
+    "food_id": [
+      "zucca_delicata_it"
+    ],
+    "origine": "unione approvata"
+  },
+  "Zucchina": {
+    "mesi": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "food_id": [
+      "169291"
+    ],
+    "origine": "unione approvata"
+  }
+}
