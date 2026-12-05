@@ -20,6 +20,7 @@ def _portata(cat, ricetta, unico):
     fattore = R.PORZIONE_MAX * R.FATTORE_SCALA
     kcal = Fraction()
     olio = []
+    gruppo_colazione = ricetta.riga.get('_ab_gruppo_colazione')
     for ingrediente in ricetta.ingredienti:
         fid = ingrediente['food_id']
         alimento = cat.foods[fid]
@@ -31,8 +32,8 @@ def _portata(cat, ricetta, unico):
             olio.append((g, ceil(coeff)))
         else:
             kcal += g * densita
-            if gruppo is not None and g:
-                fattore = min(fattore, floor(R.tetto_porzione(gruppo, alimento, unico) * R.FATTORE_SCALA / g))
+            if (gruppo is not None or gruppo_colazione) and g:
+                fattore = min(fattore, floor(R.tetto_porzione(gruppo, alimento, unico, gruppo_colazione=gruppo_colazione) * R.FATTORE_SCALA / g))
     if fattore < R.PORZIONE_MIN * R.FATTORE_SCALA:
         return 0, 0
     coeff = ceil(kcal * scala / R.FATTORE_SCALA)

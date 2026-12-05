@@ -26,8 +26,9 @@ def completa(w,scelte,attivi):
             hi=R.PORZIONE_MAX if attivo('porzioni') else F(R.DIAGNOSI_FATTORE_DOMINIO,R.FATTORE_SCALA)
             for i in v.ricetta.ingredienti:
                 gr=w.catalogo.classificazione[i['food_id']]['gruppo'];raw=F(str(i['grams']))
-                if not attivo('porzioni') or gr in (None,'olio') or not raw:continue
-                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],unici.get((g,v.pasto),False))
+                gruppo_colazione=v.ricetta.riga.get('_ab_gruppo_colazione')
+                if not attivo('porzioni') or (gr is None and not gruppo_colazione) or gr=='olio' or not raw:continue
+                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],unici.get((g,v.pasto),False),gruppo_colazione=gruppo_colazione)
                 hi=min(hi,F(str(cap))/raw)
             raw=sum((F(str(i['grams'])) for i in v.ricetta.oli),F(0));dati[v.scelta.index]=(500 if attivo('porzioni') else 1,floor(hi*R.FATTORE_SCALA),raw,v.ricetta.peso-raw)
     def punto(vv,t):

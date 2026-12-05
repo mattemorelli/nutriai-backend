@@ -56,8 +56,9 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
                     gr=i['gruppo']
                     if R.FRUTTA_FRESCA_PASTO is not None and frutta_fresca(catalogo.foods[i['food_id']],gr):
                         frutta_p+=g
-                    if gr is not None:
-                        tetto=R.tetto_porzione(gr,catalogo.foods[i['food_id']],m['modello']=='piatto_unico')
+                    gruppo_colazione=r.riga.get('_ab_gruppo_colazione')
+                    if gr is not None or gruppo_colazione:
+                        tetto=R.tetto_porzione(gr,catalogo.foods[i['food_id']],m['modello']=='piatto_unico',gruppo_colazione=gruppo_colazione)
                         if g>tetto:raise ValueError('Ricontrollo esatto: tetto '+gr)
                     if gr=='olio':olio_p+=g
                     if gr=='pane':

@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
 from . import regole as R, solve_scadenza
 from .catalogo import Catalogo,Ricetta,CAMPI
-from .modello import Settimana,lin, RUOLI_COLAZIONE
+from .modello import Settimana,lin
 from .quote import assetto
 from .alimenti_ab import aggiungi_tetto_frutta,frutta_verdura,succo
 from .metadati import minuti_pasto
@@ -166,7 +166,7 @@ def prepara_catalogo(cat):
 def ricette_colazione_componenti(cat):
  for fid,f in cat.foods.items():
   if not f.get('componente_colazione'):continue
-  gr=RUOLI_COLAZIONE['gruppi'].get(fid);kind='latte'if gr in ('latte','yogurt')else'base'if gr in ('cereali_colazione','fette_biscottate','biscotti_secchi')else'frutta'if gr=='frutta_fresca'else None
+  gr=R.RUOLI_COLAZIONE['gruppi'].get(fid);kind='latte'if gr in ('latte','yogurt')else'base'if gr in ('cereali_colazione','fette_biscottate','biscotti_secchi')else'frutta'if gr=='frutta_fresca'else None
   if kind is None or not all(isinstance(f.get(c),(int,float))for c in CAMPI.values()):continue
   mass=F(125 if kind=='latte'else 30 if kind=='base'else 150);ns={k:mass*F(str(f[c]))/100 for k,c in CAMPI.items()}
   d={'id':'componente:'+fid,'name':f.get('name_it')or f['name'],'meal_slot':'colazione','prep_min':0,'paese':'italia','profilo':'neutro','mercati':['it'],'attrezzi':[],'freddo':True,'tecnica':'semplice','occasione':'quotidiano','health_score':8.5,'trasportabile':True,'ruoli_coperti':['latticino'if kind=='latte'else'base_amidacea'if kind=='base'else'frutta'],'_ab_componente':fid,'_ab_gruppo_colazione':gr,'_ab_pronto_originale':True}

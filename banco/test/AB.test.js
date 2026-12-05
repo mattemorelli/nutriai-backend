@@ -195,7 +195,7 @@ for(const [nome,gradino,mancanti,dichiarata,violazione] of [
  else{assert.equal(quota,undefined);assert(!r.violazioni.some(v=>v.criterio==='concessioni'));}
 });
 
-test('A-B: il giudice ammette biscotti secchi e yogurt di soia come componenti di colazione',()=>{
+test('A-B: il giudice ammette il latte di soia nel ruolo latte/yogurt',()=>{
  const {indici}=require('../catalogo');
  const catalogo=require('../catalogo/2026-12-03-2I.json');
  const idx=indici(catalogo);
@@ -203,8 +203,17 @@ test('A-B: il giudice ammette biscotti secchi e yogurt di soia come componenti d
   componenti_colazione:ids,
   ingredienti:ids.map(food_id=>({food_id})),
  });
- assert.equal(composizioneColazione(composizione('latte_ps_it','biscotti_secchi_it','mela_it'),idx),true);
- assert.equal(composizioneColazione(composizione('yogurt_soia_it','avena_it','mela_it'),idx),true);
  assert.equal(composizioneColazione(composizione('latte_soia_it','avena_it','mela_it'),idx),true);
  assert.equal(composizioneColazione(composizione('latte_ps_it','yogurt_soia_it','mela_it'),idx),false);
 });
+
+const casiColazione=JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'supporto/colazioni-composte-2i.json.gz'))));
+for (const [i,nome] of ['latte, biscotti secchi e frutta','yogurt di soia, avena e frutta'].entries()){
+ test('A-B: il giudice promuove il piano con '+nome,async()=>{
+  const {profilo,piano,giorno,ingredienti}=casiColazione[i];
+  const pasto=piano.giorni.find(g=>g.giorno===giorno).pasti.find(m=>m.tipo==='colazione');
+  assert.deepEqual(new Set(pasto.piatti[0].componenti_colazione),new Set(ingredienti));
+  const esito=await valuta(piano,profilo,require('../catalogo/2026-12-03-2I.json'));
+  assert.equal(esito.esito,'PASSA',JSON.stringify(esito.violazioni));
+ });
+}

@@ -24,9 +24,11 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
             hi=R.PORZIONE_MAX;hn=R.PORZIONE_MAX;main=v.pasto in ('pranzo','cena')
             for i in r.ingredienti:
                 gr=w.catalogo.classificazione[i['food_id']]['gruppo'];g=F(str(i['grams']))
-                if gr in (None,'olio') or not g:continue
-                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],main)
-                hi=min(hi,F(str(cap))/g);hn=min(hn,F(str(R.tetto_porzione(gr,w.catalogo.foods[i['food_id']])))/g)
+                gruppo_colazione=d.get('_ab_gruppo_colazione')
+                if (gr is None and not gruppo_colazione) or gr=='olio' or not g:continue
+                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],main,gruppo_colazione=gruppo_colazione)
+                cap_non_unico=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],gruppo_colazione=gruppo_colazione)
+                hi=min(hi,F(str(cap))/g);hn=min(hn,F(str(cap_non_unico))/g)
             hi=floor(hi*R.FATTORE_SCALA)
             hn=min(hi,floor(hn*R.FATTORE_SCALA)) if d['meal_slot']=='primo' and 'proteina_principale' not in (d.get('ruoli_coperti') or []) or d['meal_slot']=='contorno' and r.gruppo_contorno=='base' else hi
             raw=sum((F(str(i['grams'])) for i in r.oli),F(0));dati[rid]=(hi,hn,raw,r.peso-raw)

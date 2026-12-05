@@ -1,6 +1,10 @@
 """Regole e fonti offline del generatore; nessun import del giudice."""
 from fractions import Fraction as F
+import json
+from pathlib import Path
 import re
+
+RUOLI_COLAZIONE = json.loads((Path(__file__).parents[1] / "dati/ruoli-colazione.json").read_text())
 
 GIORNI=7  # brief/blocco-2.md, 1.A.
 FATTORE_SCALA=1000  # precisione tecnica del fattore unico: 0,001.
@@ -75,7 +79,10 @@ def nome_alimento(alimento):
 def e_pasta(alimento):
     return bool(re.search(r'\b(past[ae]|spaghett\w*|penne|fusill\w*|farfalle|tagliatell\w*|lasagn\w*|noodle\w*|soba|raviol\w*|tortellin\w*)\b',nome_alimento(alimento),re.I))
 
-def tetto_porzione(gruppo,alimento,unico=False):
+def tetto_porzione(gruppo,alimento,unico=False,*,gruppo_colazione=None):
+    if gruppo_colazione in ('latte', 'yogurt'):
+        return RUOLI_COLAZIONE['tetto_latte_yogurt_g']
+    gruppo = gruppo_colazione or gruppo
     if gruppo=='pasta_riso':
         aumentato=PASTA_RISO_ALTA is not None and (e_pasta(alimento) or re.search(r'\briso\b',nome_alimento(alimento),re.I))
         return (PASTA_RISO_ALTA if aumentato else PASTA_RISO)['piatto_unico' if unico else 'primo_con_secondo']

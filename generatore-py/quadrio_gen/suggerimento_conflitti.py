@@ -27,8 +27,9 @@ def prepara(w,attivi):
             massimo=R.PORZIONE_MAX
             for i in r.ingredienti:
                 gr=w.catalogo.classificazione[i['food_id']]['gruppo'];grammi=F(str(i['grams']))
-                if gr in (None,'olio') or not grammi:continue
-                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],p in ('pranzo','cena'))
+                gruppo_colazione=d.get('_ab_gruppo_colazione')
+                if (gr is None and not gruppo_colazione) or gr=='olio' or not grammi:continue
+                cap=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],p in ('pranzo','cena'),gruppo_colazione=gruppo_colazione)
                 massimo=min(massimo,F(str(cap))/grammi)
             h.hint_hi[v.scelta.index]=floor(massimo*R.FATTORE_SCALA) if 'porzioni' in attivi else R.DIAGNOSI_FATTORE_DOMINIO
             h.voci.append(v);h.pasti[g,p].append(v)
