@@ -192,10 +192,11 @@ async function valuta(piano,p,foto){
      }
      for(const [k,col]of Object.entries(CAMPI)){if(!valid(food[col]))throw Error('Nutriente base non verificabile');actualTotals[k]+=i.grammi*food[col]/100;}
      if(baseIng){const nominal=baseIng.find(x=>x.food_id===i.food_id).grams;if(gr==='olio'){actualOlio+=i.grammi;}else if(nominal>0){const f=i.grammi/nominal;if(factor===null)factor=f;else if(Math.abs(f-factor)>EPS*Math.max(1,factor))err('porzioni','Ingredienti non olio non proporzionali',i.food_id,null,ctx);}else if(i.grammi>EPS)err('porzioni','Ingrediente base0 aumentato',i.food_id,0,ctx);}
-     const gruppoPorzione=(compound?gruppoColazione(food):null)??gr;
+     const soiaAColazione=meal.tipo==='colazione'&&['latte_soia_it','yogurt_soia_it'].includes(food.id);
+     const gruppoPorzione=(compound?gruppoColazione(food):null)??(soiaAColazione?'latte':gr);
      if(gr==='pasta_riso'&&fasciaAlta&&['pranzo','cena'].includes(meal.tipo))pastaDaVerificare.push([gr,food,i.grammi,i.food_id]);
      else if(gruppoPorzione!=null){
-      const cap=compound&&['latte','yogurt'].includes(gruppoPorzione)?TETTO_LATTE_COLAZIONE:tettoPorzione(gruppoPorzione,food,meal.modello==='piatto_unico',p.kcal);
+      const cap=soiaAColazione||compound&&['latte','yogurt'].includes(gruppoPorzione)?TETTO_LATTE_COLAZIONE:tettoPorzione(gruppoPorzione,food,meal.modello==='piatto_unico',p.kcal);
       if(!valid(cap))throw Error('Gruppo senza tetto: '+gruppoPorzione);
       max('porzioni',i.grammi,cap,'Porzione ingrediente sopra tetto',{...ctx,food_id:i.food_id});
      }
