@@ -6,6 +6,16 @@ const {proteineTarget}=require('../fabbisogno');
 const soglie=require('./soglie.json');
 const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
 const PANE_SENZA_GLUTINE_CONTORNO='950107bb-00a2-4b6b-9983-b01e4f8c779e';
+const MESI_ESCLUSI_STAGIONE_PIATTO=soglie.criteri.stagione_piatto.valore;
+
+function inizioPasti(profilo,piano){
+ const inizio=profilo.inizio_settimana||piano.inizio_settimana;
+ if(inizio)return new Date(inizio+'T00:00:00Z');
+ const oggiRoma=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date())+'T00:00:00Z');
+ oggiRoma.setUTCDate(oggiRoma.getUTCDate()-(oggiRoma.getUTCDay()+6)%7);
+ return oggiRoma;
+}
+
 const EPS=1e-7;
 const MICRO=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g'];
 const AI={vitamin_b12_ug_100g:4,iodine_ug_100g:150,vitamin_d_ug_100g:15,epa_dha_mg_100g:250};
@@ -127,8 +137,11 @@ async function valuta(piano,p,foto){
  const opt=attrezziUtente(p),cucina=new Set(p.giorni_cucina||[]),preparati=new Map(),usiSet=new Map(),usiMain=new Map(),usiSnack=new Map(),frequenze={};
  const esentiPane=new Set(soglie.criteri.varieta_settimanale.valore.dish_id_esclusi),excludeIng=new Set(soglie.criteri.ingrediente_giornaliero.valore.food_id_esclusi);
  const wk={},unknown={},ar=soglieMicro(p),coverage=foto.origine_offline?.copertura_micronutrienti||{};let weekKcal=0,completi=0,processati=0,weekGrams=0;
+ const inizio=inizioPasti(p,piano);
  for(const day of [...piano.giorni].sort((a,b)=>a.giorno-b.giorno)){
   const g=day.giorno;if(!Number.isInteger(g)||g<1||g>7||!Array.isArray(day.pasti)||new Set(day.pasti.map(m=>m.id)).size!==day.pasti.length)throw Error('Giorno/pasti non validi');
+  const dataPasto=new Date(inizio);dataPasto.setUTCDate(dataPasto.getUTCDate()+g-1);
+  const mesePasto=dataPasto.getUTCMonth()+1;
   const total=Object.fromEntries(Object.keys(CAMPI).map(k=>[k,0])),micro={},unk={},dailyDishes=new Map(),ingredienti=new Map();let olio=0,pane=0,fv=0,sugar=0,grammi=0;
   for(const required of ['colazione','pranzo','cena'])if(!day.pasti.some(m=>m.tipo===required))err('modelli','Pasto obbligatorio assente',required,null,{giorno:g});
   const spuntini=day.pasti.filter(m=>m.tipo==='spuntino').length;
@@ -142,6 +155,10 @@ async function valuta(piano,p,foto){
    for(const d of meal.piatti){
     const base=idx.piatti.get(d.dish_id),compound=meal.tipo==='colazione'&&d.componenti_colazione;
     if(!base&&!compound)throw Error('Piatto sconosciuto: '+d.dish_id);
+    const stagione=base?.stagione_piatto??'sempre';
+    if(Object.hasOwn(MESI_ESCLUSI_STAGIONE_PIATTO,stagione)&&MESI_ESCLUSI_STAGIONE_PIATTO[stagione].includes(mesePasto)){
+     err('stagione_piatto','Piatto fuori stagione',stagione,mesePasto,{...ctx,dish_id:d.dish_id,piatto:base.name});
+    }
     if(d.dish_id===PANE_SENZA_GLUTINE_CONTORNO&&!bannedCats.has('glutine'))err('scelte_utente','Pane senza glutine riservato a chi esclude il glutine',d.dish_id,null,ctx);
     if(!Array.isArray(d.ingredienti)||!d.ingredienti.length)throw Error('Ingredienti assenti');
     const synthetic=compound&&composizioneColazione(d,idx);if(compound&&!synthetic)err('modelli','Colazione componibile non ammessa',null,null,ctx);

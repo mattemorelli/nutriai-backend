@@ -196,6 +196,7 @@ class ModelloAB(Settimana):
   m=self.m;vv=[];normal=m.new_bool_var(f'colazione_catalogo_{g}');self.colazione_catalogo[g]=normal;vietati=self.vietati
   for r in self.ammessi:
    if r.riga['meal_slot']!='colazione'or r.riga.get('_ab_componente'):continue
+   if not self.piatto_in_stagione(r, g):continue
    if any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane'for i in r.ingredienti):continue
    v=self.aggiungi(g,pasto,r,None);vv.append(v)
    if self.diagnostica:

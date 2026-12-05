@@ -1,6 +1,8 @@
 """Un unico CP-SAT settimanale: coefficienti interi e controlli esatti a valle."""
 from fractions import Fraction as F
 from dataclasses import dataclass
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from math import floor,ceil,lcm
 import random
 from ortools.sat.python import cp_model
@@ -8,6 +10,22 @@ from . import regole as R
 from .catalogo import CAMPI,ricette_riservate
 from .modello_cp import ModelloCP
 from .metadati import minuti_pasto,pranzo_fuori_il
+
+
+MESI_ESCLUSI_STAGIONE_PIATTO = {
+    'inverno': frozenset((6, 7, 8, 9)),
+    'estate': frozenset((11, 12, 1, 2, 3)),
+}
+
+
+def mesi_pasti(profilo):
+    inizio = profilo.get('inizio_settimana')
+    if inizio:
+        lunedi = date.fromisoformat(inizio)
+    else:
+        oggi = datetime.now(ZoneInfo('Europe/Rome')).date()
+        lunedi = oggi - timedelta(days=oggi.weekday())
+    return tuple((lunedi + timedelta(days=g)).month for g in range(R.GIORNI))
 
 
 def proteine_minime(profilo):
@@ -62,6 +80,7 @@ class Settimana:
         if quote_limiti is not None:self.quote_limiti=dict(quote_limiti)
         self.modelli={};self.unici_reali={}
         self.cucina=set(profilo['giorni_cucina'])
+        self.mesi_pasti = mesi_pasti(profilo)
         for g in range(1,R.GIORNI+1):
             self.pasto(g,'colazione')
             self.pasto(g,'pranzo');self.pasto(g,'cena')
@@ -160,6 +179,10 @@ class Settimana:
         self.objective.append(-self.rng.random()*R.PESO_CASUALE*s)
         return v
 
+    def piatto_in_stagione(self, ricetta, giorno):
+        esclusi = MESI_ESCLUSI_STAGIONE_PIATTO.get(ricetta.riga.get('stagione_piatto'), ())
+        return self.mesi_pasti[giorno - 1] not in esclusi
+
     def pasto(self,g,pasto):
         m=self.m;tipo='spuntino' if pasto.startswith('spuntino') else pasto
         main=tipo in ('pranzo','cena');u=m.new_bool_var(f'unico_{g}_{pasto}') if main else None
@@ -179,6 +202,7 @@ class Settimana:
                 if slot=='primo' and 'proteina_principale' in ruoli and 'base_amidacea' not in ruoli:continue
                 if slot=='contorno' and r.gruppo_contorno is None:continue
             elif slot!=tipo:continue
+            if not self.piatto_in_stagione(r, g):continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'pane' in self.gruppi_attivi) and tipo=='colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'trasportabili' in self.gruppi_attivi) and tipo=='pranzo' and pranzo_fuori_il(self.profilo,g) and d.get('trasportabile') is not True:continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'tempo' in self.gruppi_attivi) and (0 if r.pronto else d['prep_min'])>budget:continue
