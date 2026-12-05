@@ -28,6 +28,20 @@ Misura Monte Carlo del solo AB_6: 5 casi × 4 semi di base (101-104), budget 57,
 - **V1**: miglioramento dentro il rumore (screening sui 10 casi: 1/5 contro 1-2/5 della baseline). Non tenuta senza altre prove.
 - **V3 è la candidata più promettente** (12/20 contro 6/20), usa core oggi inattivi e non cambia regole, banco, catalogo o giudice. **Non è ancora validata** sull'intero banco: va controllato che nessun caso oggi promosso peggiori, che la media non peggiori oltre il 10% e che il massimo resti sotto 60 s (con 9 thread attivi la macchina da 10 core è quasi satura).
 
+## Prove di screening sui 10 casi (5 lenti + 5 controlli), seconda sessione
+| Prova | Lenti che passano | Controlli |
+|---|---:|---|
+| Baseline (3 corse) | 1-2/5 | tutti a AB_0 (tranne P19/P20-01 ecc. invariati) |
+| A: riparazione ≤ 1 s | 1/5 | invariati |
+| **V3: 3 thread su tutti i gradini** | **4/5** | **P06-01 peggiora: AB_0 → AB_2** (vietato dal criterio b) |
+| 3 thread solo su AB_6 | 1/5 | identici alla baseline |
+| 3 thread su AB_2 e AB_6, AB_0 invariato | 2/5 | identici alla baseline |
+
+Lettura: il guadagno di V3 viene da AB_0/AB_2 con 3 thread, ma cambiare la ricerca di AB_0 sposta anche casi oggi vinti da AB_0 (P06-01). Senza toccare AB_0 il guadagno rientra nel rumore. **Nessuna correzione è tenuta.** Un solo campione per caso non basta a decidere: serve più ripetizioni o semi diversi sui controlli (mi aspetto che il banco intero mostri altri casi che cambiano gradino con V3).
+
+## Push
+Il commit `6d896a5` non è pubblicato: il pre-push (`npm run verifica`) fallisce per 38 discrepanze fra flag allergeni e ingredienti nei dati del database (identiche sul repo principale, non causate da questo lavoro). Sistemarle significa toccare il catalogo; non ho usato `--no-verify`.
+
 ## Cosa resta da fare
 1. Fissare `THREAD_CP_SAT = 3` (o provare 4 per AB_6/AB_2), eventualmente con V1; ripetere Monte Carlo sui controlli per escludere regressioni.
 2. Eseguire il banco intero (144 casi) una volta sulla combinazione finale, scrivendo i risultati su file; verificare le tre condizioni (promossi ≥ 139, nessun peggioramento, media +10% al massimo, massimo < 60 s).
