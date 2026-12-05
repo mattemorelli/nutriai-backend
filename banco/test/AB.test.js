@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {gunzipSync}=require('node:zlib');
-const {valuta,soglieMicro,attrezziUtente,provaRisolutore}=require('../criteri-ab');
+const {valuta,soglieMicro,attrezziUtente,provaRisolutore,composizioneColazione}=require('../criteri-ab');
 const {markdown}=require('../esegui');
 const root=path.resolve(__dirname,'../..');
 const foto=JSON.parse(fs.readFileSync(path.join(root,'banco/catalogo/2026-11-05-2G.json')));
@@ -193,4 +193,18 @@ for(const [nome,gradino,mancanti,dichiarata,violazione] of [
  const quota=r.violazioni.find(v=>v.criterio==='quote'&&v.gruppo==='pesce');
  if(violazione){assert.equal(quota?.messaggio,'Quota sotto minimo');assert.equal(quota.valore,2-mancanti);}
  else{assert.equal(quota,undefined);assert(!r.violazioni.some(v=>v.criterio==='concessioni'));}
+});
+
+test('A-B: il giudice ammette biscotti secchi e yogurt di soia come componenti di colazione',()=>{
+ const {indici}=require('../catalogo');
+ const catalogo=require('../catalogo/2026-12-03-2I.json');
+ const idx=indici(catalogo);
+ const composizione=(...ids)=>({
+  componenti_colazione:ids,
+  ingredienti:ids.map(food_id=>({food_id})),
+ });
+ assert.equal(composizioneColazione(composizione('latte_ps_it','biscotti_secchi_it','mela_it'),idx),true);
+ assert.equal(composizioneColazione(composizione('yogurt_soia_it','avena_it','mela_it'),idx),true);
+ assert.equal(composizioneColazione(composizione('latte_soia_it','avena_it','mela_it'),idx),true);
+ assert.equal(composizioneColazione(composizione('latte_ps_it','yogurt_soia_it','mela_it'),idx),false);
 });

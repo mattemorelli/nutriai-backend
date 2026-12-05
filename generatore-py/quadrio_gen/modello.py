@@ -2,6 +2,8 @@
 from fractions import Fraction as F
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+import json
+from pathlib import Path
 from zoneinfo import ZoneInfo
 from math import floor,ceil,lcm
 import random
@@ -10,6 +12,9 @@ from . import regole as R
 from .catalogo import CAMPI,ricette_riservate
 from .modello_cp import ModelloCP
 from .metadati import minuti_pasto,pranzo_fuori_il
+
+
+RUOLI_COLAZIONE = json.loads((Path(__file__).parents[1] / 'dati/ruoli-colazione.json').read_text())
 
 
 MESI_ESCLUSI_STAGIONE_PIATTO = {
@@ -117,9 +122,13 @@ class Settimana:
         if chiave not in self._limiti_cache:
             massimo=R.PORZIONE_MAX
             for i in r.ingredienti:
-                gr=self.catalogo.classificazione[i['food_id']]['gruppo']
+                gruppo_colazione = d.get('_ab_gruppo_colazione')
+                gr = gruppo_colazione or self.catalogo.classificazione[i['food_id']]['gruppo']
                 if gr is None or gr=='olio' or i['grams']==0:continue
-                tetto=R.tetto_porzione(gr,self.catalogo.foods[i['food_id']],unico is not None)
+                if gruppo_colazione in ('latte', 'yogurt'):
+                    tetto = RUOLI_COLAZIONE['tetto_latte_yogurt_g']
+                else:
+                    tetto = R.tetto_porzione(gr, self.catalogo.foods[i['food_id']], unico is not None)
                 massimo=min(massimo,F(str(tetto))/F(str(i['grams'])))
             self._limiti_cache[chiave]=floor(massimo*R.FATTORE_SCALA)
         hi=self._limiti_cache[chiave]

@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const {proteineTarget}=require('../fabbisogno');
 const soglie=require('./soglie.json');
+const {gruppi:GRUPPI_COLAZIONE,tetto_latte_yogurt_g:TETTO_LATTE_COLAZIONE}=require('../generatore-py/dati/ruoli-colazione.json');
 const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
 const PANE_SENZA_GLUTINE_CONTORNO='950107bb-00a2-4b6b-9983-b01e4f8c779e';
 const MESI_ESCLUSI_STAGIONE_PIATTO=soglie.criteri.stagione_piatto.valore;
@@ -52,10 +53,13 @@ const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 function attrezziUtente(p){return new Set((p.attrezzi||[]).filter(x=>!['piano cottura','piano_cottura','padella','pentola'].includes(x)));}
 function soglieMicro(p){const female=p.sesso==='F',young=p.eta<25,veg=['vegano','vegetariano'].includes(p.dieta);return {calcium_mg_100g:young?860:750,iron_mg_100g:female&&p.eta<50?7:6,zinc_mg_100g:female?(veg?8.9:7.6):(veg?11:9.3),folate_ug_dfe_100g:250};}
 function budget(tipo,g,p){if(tipo==='colazione')return 15;if(tipo==='spuntino')return 10;const t=p.tempi_pasti?.[String(g)]?.[tipo];if(t!==undefined)return t;if(g>5)return Math.max(40,Math.min(60,p.cena_min+15));return tipo==='pranzo'?40:p.cena_min;}
+function gruppoColazione(food){
+ return food?.componente_colazione===true&&Object.hasOwn(GRUPPI_COLAZIONE,food.id)?GRUPPI_COLAZIONE[food.id]:null;
+}
 function composizioneColazione(d,idx){
  if(!Array.isArray(d.componenti_colazione)||!d.componenti_colazione.length)return false;
  if(d.componenti_colazione.length!==d.ingredienti.length)return false;
- const gr=d.ingredienti.map(i=>gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id]));
+ const gr=d.ingredienti.map(i=>gruppoColazione(idx.alimenti.get(i.food_id)));
  return d.ingredienti.every(i=>idx.alimenti.get(i.food_id)?.componente_colazione===true||['miele','marmellata'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])))&&gr.filter(x=>['latte','yogurt'].includes(x)).length===1&&gr.filter(x=>['cereali_colazione','fette_biscottate','biscotti_secchi'].includes(x)).length===1&&gr.includes('frutta_fresca')&&!gr.includes('pane');
 }
 function provaRisolutore(piano,profilo,foto){
@@ -188,10 +192,11 @@ async function valuta(piano,p,foto){
      }
      for(const [k,col]of Object.entries(CAMPI)){if(!valid(food[col]))throw Error('Nutriente base non verificabile');actualTotals[k]+=i.grammi*food[col]/100;}
      if(baseIng){const nominal=baseIng.find(x=>x.food_id===i.food_id).grams;if(gr==='olio'){actualOlio+=i.grammi;}else if(nominal>0){const f=i.grammi/nominal;if(factor===null)factor=f;else if(Math.abs(f-factor)>EPS*Math.max(1,factor))err('porzioni','Ingredienti non olio non proporzionali',i.food_id,null,ctx);}else if(i.grammi>EPS)err('porzioni','Ingrediente base0 aumentato',i.food_id,0,ctx);}
+     const gruppoPorzione=(compound?gruppoColazione(food):null)??gr;
      if(gr==='pasta_riso'&&fasciaAlta&&['pranzo','cena'].includes(meal.tipo))pastaDaVerificare.push([gr,food,i.grammi,i.food_id]);
-     else if(gr!=null){
-      const cap=tettoPorzione(gr,food,meal.modello==='piatto_unico',p.kcal);
-      if(!valid(cap))throw Error('Gruppo senza tetto: '+gr);
+     else if(gruppoPorzione!=null){
+      const cap=compound&&['latte','yogurt'].includes(gruppoPorzione)?TETTO_LATTE_COLAZIONE:tettoPorzione(gruppoPorzione,food,meal.modello==='piatto_unico',p.kcal);
+      if(!valid(cap))throw Error('Gruppo senza tetto: '+gruppoPorzione);
       max('porzioni',i.grammi,cap,'Porzione ingrediente sopra tetto',{...ctx,food_id:i.food_id});
      }
      if(gr==='olio')olioP+=i.grammi;
