@@ -10,7 +10,11 @@ const MESI_ESCLUSI_STAGIONE_PIATTO=soglie.criteri.stagione_piatto.valore;
 
 function inizioPasti(profilo,piano){
  const inizio=profilo.inizio_settimana||piano.inizio_settimana;
- if(inizio)return new Date(inizio+'T00:00:00Z');
+ if(inizio){
+  const data=new Date(inizio+'T00:00:00Z');
+  if(!Number.isFinite(data.getTime())||data.toISOString().slice(0,10)!==inizio)throw Error('Data di inizio settimana non valida');
+  return data;
+ }
  const oggiRoma=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date())+'T00:00:00Z');
  oggiRoma.setUTCDate(oggiRoma.getUTCDate()-(oggiRoma.getUTCDay()+6)%7);
  return oggiRoma;
