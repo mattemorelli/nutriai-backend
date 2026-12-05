@@ -1,0 +1,44 @@
+# Velocità della ricerca: P25 (gen/apr/lug/ott) e P20 (lug) — LAVORO INCOMPLETO
+
+Stato: **Parte 1 (misura) fatta. Parte 2 solo avviata: nessuna correzione è ancora tenuta. Il banco da 144 casi NON è stato eseguito.** Nessun codice del generatore è stato modificato in modo definitivo.
+
+## Passo 0 (fatto)
+Le cartelle di Codex esistevano. Il repo temporaneo aveva solo `RESOCONTO-P25-P20.md` modificato (documentazione, nessun codice non salvato). Il ramo `quadrio/stagione-piatti` (e082638) è anche su GitHub. Tracce, profili, log, risultati e il diff sono copiati in `banco/tracce-velocita/` del repo principale (non tracciato, 228 MB). Lavoro in un worktree stabile: `/Users/matte/Progetti/nutriai-backend-velocita`.
+
+## Causa trovata (Parte 1)
+Misurata a caldo, 5 casi lenti + 5 controlli, doppia corsa (`misure/base-60s`, `base2-60s`):
+1. **Il modello non è il collo di bottiglia**: costruzione 2,5-3,5 s, primo solve a ~4-5 s su tutti i casi.
+2. **Il tempo di un gradino nei casi lenti (57 s)**: fase 1 ≈ 23 s, **riparazione del punto ≈ 13 s (sempre fallita, `punto=False`)**, fase 2 (l'unica che trova i piani) ≈ 17 s. Nei tentativi pari la fase 2 riceve solo ~1,1 s.
+3. **L'ipotesi di Codex è vera solo per la durata, non per le bocciature.** `_attendi_gradini` esce subito solo se AB_0 ha un piano: se arriva da AB_2/AB_6 aspetta fino alla scadenza (attesa 10-28 s nei casi che passano; spiega i molti casi "a 57 s"). Per regola non si può restituire prima senza rischiare di dare un gradino più alto del dovuto. Ma i 5 casi falliscono perché **nessun gradino trova un piano**, non perché il piano arriva e viene scartato.
+4. **Il successo dipende molto dal seme del tentativo**: sullo stesso caso, semi di base diversi danno piano o non piano. Per questo una sola corsa non distingue una correzione dal rumore (P25-07 e P20-07 passano o falliscono da una corsa all'altra).
+5. **Vincolo che rende difficili AB_0/AB_2**: capacità e limiti calorici non c'entrano (limite 4.586 kcal contro minimo 3.104). P06-01 ha le stesse 3.200 kcal di P25 e passa AB_0 in 28 s, quindi per P25 pesa la **cena da 20 min** insieme ai limiti di media calorica, ripetizioni e spuntini. P20-01 (gennaio) passa AB_0 in 27 s, P20-07 no: pesa la **stagionalità di luglio** insieme a pescetariano e senza glutine. Non ho fatto prove di rilassamento vincolo per vincolo: è la parte non dimostrata.
+6. Nel sottoprocesso `THREAD_CP_SAT = 2` sovrascrive i 4/3/3 worker nominali: si usano ~6 core su 10.
+
+## Correzioni provate
+Misura Monte Carlo del solo AB_6: 5 casi × 4 semi di base (101-104), budget 57,5 s, 3 corse in parallelo (`strumenti/velocita/mc.py`). Piani trovati su 20:
+
+| Variante | Piani | Mediana tempo piano | Tentativi medi |
+|---|---:|---:|---:|
+| V0 attuale | 6/20 | 29 s | 5,1 |
+| V1 riparazione ≤ 1 s | 8/20 | 14 s | 4,5 |
+| V2 tentativi corti (fase 1 a 1,5 s, fase 2 a 3 s, riparazione ≤ 1 s) | 3/20 | 9 s | 9,2 |
+| **V3 3 thread per solve invece di 2** | **12/20** | 29 s | 4,1 |
+
+- **V2 scartata**: più semi ma meno successi; fase 1 e fase 2 corte peggiorano.
+- **V1**: miglioramento dentro il rumore (screening sui 10 casi: 1/5 contro 1-2/5 della baseline). Non tenuta senza altre prove.
+- **V3 è la candidata più promettente** (12/20 contro 6/20), usa core oggi inattivi e non cambia regole, banco, catalogo o giudice. **Non è ancora validata** sull'intero banco: va controllato che nessun caso oggi promosso peggiori, che la media non peggiori oltre il 10% e che il massimo resti sotto 60 s (con 9 thread attivi la macchina da 10 core è quasi satura).
+
+## Cosa resta da fare
+1. Fissare `THREAD_CP_SAT = 3` (o provare 4 per AB_6/AB_2), eventualmente con V1; ripetere Monte Carlo sui controlli per escludere regressioni.
+2. Eseguire il banco intero (144 casi) una volta sulla combinazione finale, scrivendo i risultati su file; verificare le tre condizioni (promossi ≥ 139, nessun peggioramento, media +10% al massimo, massimo < 60 s).
+3. Tabella finale dei 144 casi e commit per ogni correzione tenuta.
+
+## Stato del codice (non committato)
+Nel worktree restano modifiche locali non committate: eventi di traccia per tentativo (solo log) e un file temporaneo `quadrio_gen/sperimento.py` con manopole di prova. **Non vanno committati così.** Gli strumenti (`strumenti/velocita/`: corri.sh, schermo.sh, mc.py, riassumi.py, fasi.py, valida.cjs) sono committati con questo resoconto.
+
+## Riassunto in 5 righe
+- Le cartelle di Codex esistevano e il lavoro è al sicuro; non c'era codice non salvato.
+- I 5 casi non falliscono per il tempo perso in attesa, ma perché nessun gradino trova un piano in 60 s.
+- Nei tentativi pari oltre un terzo del tempo va in una riparazione che fallisce sempre.
+- Usare 3 thread per solve invece di 2 ha raddoppiato i piani trovati nelle prove (12 su 20 contro 6).
+- Manca la verifica sull'intero banco da 144 casi: finché non è fatta, nessuna correzione è da considerare tenuta.
