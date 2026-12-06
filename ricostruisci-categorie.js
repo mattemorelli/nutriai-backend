@@ -290,7 +290,7 @@ set('capperi_it', []);
 set('caprino_it', ['latticini', 'lattosio']);
 set('carciofi_it', []);
 set('cardamomo_it', []);
-set('carta_riso_it', [], ['glutine']);
+set('carta_riso_it', []); // riso puro: niente glutine (decisione 2026-12-06)
 set('castagne_it', []); // castagne NON nella lista UE frutta a guscio
 set('cavolfiore_it', []);
 set('cavolini_bruxelles_it', []);
@@ -306,7 +306,7 @@ set('cetrioli_it', []);
 set('cicoria_it', []);
 set('ciliegie_it', []);
 set('cinghiale_it', ['maiale']); // stessa specie del maiale, rilevante per halal/kosher
-set('cioccolato_fondente_it', [], ['latticini', 'lattosio']); // possibili tracce di latte
+set('cioccolato_fondente_it', [], ['latticini', 'proteine_latte']); // possibili tracce di latte: contano per l'allergia al latte, NON per l'intolleranza al lattosio (decisione 2026-12-06)
 set('cipolla_rossa_it', []);
 set('cipollotto_it', []);
 set('clementine_it', []);
@@ -321,7 +321,7 @@ set('cranberry_sauce_us', []);
 set('crescenza_it', ['latticini', 'lattosio']);
 set('crescione_it', []);
 set('curcuma_it', []);
-set('curry_it', []);
+set('curry_it', [], ['glutine']); // prudenziale: miscele con farina (2026-12-06)
 set('curry_rosso_it', [], ['pesce', 'crostacei']); // pasta di gamberetti/salsa di pesce tradizionale
 set('daikon_it', []);
 set('datteri_it', []);
@@ -418,7 +418,7 @@ set('menta_it', []);
 set('miele_it', []);
 set('miglio_it', []);
 set('mirtilli_it', []);
-set('miso_it', ['soia', 'legumi']);
+set('miso_it', ['soia', 'legumi'], ['glutine']); // prudenziale: spesso contiene orzo (2026-12-06)
 set('more_it', []);
 set('mortadella_it', ['maiale'], ['frutta_guscio', 'latticini']); // pistacchi molto comuni, latte in polvere possibile
 set('nasello_it', ['pesce']);
@@ -530,7 +530,7 @@ set('sgombro_it', ['pesce']);
 set('sharp_cheddar_us', ['latticini', 'lattosio']);
 set('sogliola_it', ['pesce']);
 set('soia_it', ['soia', 'legumi']);
-set('spaghetti_riso_it', [], ['glutine']);
+set('spaghetti_riso_it', []); // riso puro: niente glutine (decisione 2026-12-06)
 set('speck_it', ['maiale']);
 set('spinaci_it', []);
 set('stracchino_it', ['latticini', 'lattosio']);
