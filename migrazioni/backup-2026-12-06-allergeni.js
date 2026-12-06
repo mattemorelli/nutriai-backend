@@ -1,11 +1,17 @@
 // Backup prima delle correzioni allergeni del 2026-12-06 -> backup/allergeni-2026-12-06.json
 // Salva: righe di categorie_alimenti dei 6 alimenti toccati (con nome) e, per OGNI
 // piatto, i tre flag allergeni. Lettura via SQL diretto (nessun limite PostgREST).
+// Si ferma se il file esiste gia', a meno di --sovrascrivi (un backup si fa una sola volta, prima della modifica).
 require('dotenv').config({ quiet: true });
 const fs = require('fs');
 const path = require('path');
 const { Client } = require('pg');
 (async () => {
+  const dest = path.join(__dirname, '..', 'backup', 'allergeni-2026-12-06.json');
+  if (fs.existsSync(dest) && !process.argv.includes('--sovrascrivi')) {
+    console.error(`ERRORE: ${dest} esiste gia'. Non lo sovrascrivo (il backup deve restare quello preso prima delle correzioni). Usa --sovrascrivi solo se sei sicuro.`);
+    process.exit(2);
+  }
   const c = new Client({ connectionString: process.env.DATABASE_URL });
   await c.connect();
   try {
