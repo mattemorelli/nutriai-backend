@@ -1,0 +1,2101 @@
+{
+ "generato_il": "2026-12-06T13:29:54.381Z",
+ "fase": "catalogo-italia-fase1",
+ "data": "2026-12-06",
+ "nota": "Da applicare alla prossima copia del catalogo (banco/catalogo/*.json): per ogni id i campi di dishes da sovrascrivere e le righe di dish_ingredients da togliere. I 28 piatti solo-offline sono in solo_offline.",
+ "piatti": {
+  "a3900001-0000-0000-0000-000000000001": {
+   "nome_prima": "Cavoletti saltati",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000002": {
+   "nome_prima": "Porri stufati",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000003": {
+   "nome_prima": "Sedano e carote",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000004": {
+   "nome_prima": "Finocchi al forno",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000005": {
+   "nome_prima": "Rucola e pomodorini",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000007": {
+   "nome_prima": "Cetrioli in insalata",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000009": {
+   "nome_prima": "Zucchine e menta",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000011": {
+   "nome_prima": "Cavolo e mele",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000012": {
+   "nome_prima": "Peperoni e cipolle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a3900001-0000-0000-0000-000000000013": {
+   "nome_prima": "Broccoli e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a4900001-0000-0000-0000-000000000001": {
+   "nome_prima": "Yogurt con fragole",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a4900001-0000-0000-0000-000000000003": {
+   "nome_prima": "Cornflakes con uva",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a4900001-0000-0000-0000-000000000008": {
+   "nome_prima": "Yogurt con ciliegie",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a4900001-0000-0000-0000-000000000012": {
+   "nome_prima": "Yogurt con cachi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000001": {
+   "nome_prima": "Fragole e yogurt",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000002": {
+   "nome_prima": "Uva e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000003": {
+   "nome_prima": "Ananas fresco",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000005": {
+   "nome_prima": "Ciliegie fresche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000006": {
+   "nome_prima": "Cachi e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000007": {
+   "nome_prima": "Yogurt con cioccolato e fragole",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000009": {
+   "nome_prima": "Uva e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000011": {
+   "nome_prima": "Ananas con mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000012": {
+   "nome_prima": "Ciliegie e yogurt",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a5900001-0000-0000-0000-000000000013": {
+   "nome_prima": "Cachi e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a6900001-0000-0000-0000-000000000004": {
+   "nome_prima": "Macedonia con uva e ananas",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a6900001-0000-0000-0000-000000000005": {
+   "nome_prima": "Ciliegie al forno",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a6900001-0000-0000-0000-000000000007": {
+   "nome_prima": "Coppa gelato con frutta",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a6900001-0000-0000-0000-000000000008": {
+   "nome_prima": "Cachi con mascarpone",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "a6900001-0000-0000-0000-000000000013": {
+   "nome_prima": "Gelato alla fragola",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000001": {
+   "nome_prima": "Cavolo verza saltato",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000002": {
+   "nome_prima": "Barbabietole in insalata",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000003": {
+   "nome_prima": "Rape saltate",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000006": {
+   "nome_prima": "Zucca al forno con rosmarino",
+   "punti": [
+    1,
+    6
+   ],
+   "campi": {
+    "paese": "italia",
+    "name": "Zucca all'olio",
+    "name_en": "Squash with olive oil"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000007": {
+   "nome_prima": "Insalata di barbabietole e rucola",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000008": {
+   "nome_prima": "Verdure miste al vapore",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000009": {
+   "nome_prima": "Insalata di scarola e finocchi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000011": {
+   "nome_prima": "Cavolo verza e carote",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b3a00001-0000-0000-0000-000000000012": {
+   "nome_prima": "Rape e finocchi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b4a00001-0000-0000-0000-000000000004": {
+   "nome_prima": "Cornflakes con pesche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b4a00001-0000-0000-0000-000000000005": {
+   "nome_prima": "Pane con marmellata e albicocche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b4a00001-0000-0000-0000-000000000007": {
+   "nome_prima": "Yogurt con cereali e pesche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000001": {
+   "nome_prima": "Pesche fresche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000002": {
+   "nome_prima": "Albicocche e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000003": {
+   "nome_prima": "Prugne fresche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000004": {
+   "nome_prima": "Yogurt con pesche e miele",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000007": {
+   "nome_prima": "Albicocche e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000008": {
+   "nome_prima": "Prugne e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000010": {
+   "nome_prima": "Yogurt con prugne e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000011": {
+   "nome_prima": "Pesche e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b5a00001-0000-0000-0000-000000000012": {
+   "nome_prima": "Frutta secca mista (mandorle e noci)",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b6a00001-0000-0000-0000-000000000001": {
+   "nome_prima": "Composta di prugne",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b6a00001-0000-0000-0000-000000000002": {
+   "nome_prima": "Pesche con zucchero",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b6a00001-0000-0000-0000-000000000003": {
+   "nome_prima": "Crostatina di albicocche (base savoiardi)",
+   "punti": [
+    1,
+    7
+   ],
+   "campi": {
+    "paese": "italia",
+    "mercati": [
+     "it"
+    ],
+    "name": "Savoiardi con albicocche",
+    "name_en": "Ladyfingers with apricots",
+    "prep_min": 10,
+    "steps": [
+     "Lava le albicocche, tagliale a metà ed elimina il nocciolo.",
+     "Taglia ogni metà a cubetti piccoli, perché con i pezzi piccoli lo zucchero tira fuori il succo più in fretta.",
+     "Mescola i cubetti con lo zucchero in una ciotola.",
+     "Lascia riposare 5 min, perché lo zucchero fa uscire il succo che ammorbidirà i savoiardi.",
+     "Disponi i savoiardi in una coppetta.",
+     "Versa sopra le albicocche con il loro succo e servi subito, perché i savoiardi si inzuppano in pochi minuti."
+    ],
+    "steps_en": [
+     "Wash the apricots, halve them and remove the stones.",
+     "Cut each half into small cubes, because small pieces let the sugar draw out the juice faster.",
+     "Mix the cubes with the sugar in a bowl.",
+     "Let it rest for 5 min, because the sugar draws out the juice that will soften the ladyfingers.",
+     "Arrange the ladyfingers in a small bowl.",
+     "Pour the apricots with their juice over them and serve right away, because the ladyfingers soak up the liquid within minutes."
+    ]
+   },
+   "ingredienti_tolti": []
+  },
+  "b6a00001-0000-0000-0000-000000000004": {
+   "nome_prima": "Yogurt con composta di prugne",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b6a00001-0000-0000-0000-000000000005": {
+   "nome_prima": "Macedonia con pesche e albicocche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b6a00001-0000-0000-0000-000000000007": {
+   "nome_prima": "Torta di mele veloce (base savoiardi)",
+   "punti": [
+    1,
+    7
+   ],
+   "campi": {
+    "paese": "italia",
+    "mercati": [
+     "it"
+    ],
+    "name": "Savoiardi con mele",
+    "name_en": "Ladyfingers with apple",
+    "prep_min": 10,
+    "steps": [
+     "Lava la mela e tagliala a dadini piccoli, perché così si ammorbidisce prima.",
+     "Metti i dadini in un pentolino con lo zucchero e due cucchiai d'acqua, perché lo zucchero sciolto fa un po' di sciroppo.",
+     "Cuoci a fuoco medio per 5 min, mescolando, finché la mela è tenera.",
+     "Spegni il fuoco e lascia intiepidire 2 min, perché la frutta troppo calda ammollerebbe subito i savoiardi.",
+     "Disponi i savoiardi in una coppetta.",
+     "Versa sopra la mela tiepida con il suo sciroppo e servi subito, perché i savoiardi si inzuppano in pochi minuti."
+    ],
+    "steps_en": [
+     "Wash the apple and cut it into small cubes, because small pieces soften faster.",
+     "Put the cubes in a small pan with the sugar and two tablespoons of water, because the dissolved sugar makes a little syrup.",
+     "Cook over medium heat for 5 min, stirring, until the apple is tender.",
+     "Turn off the heat and let it cool for 2 min, because fruit that is too hot would soak the ladyfingers at once.",
+     "Arrange the ladyfingers in a small bowl.",
+     "Pour the warm apple with its syrup over them and serve right away, because the ladyfingers soak up the liquid within minutes."
+    ]
+   },
+   "ingredienti_tolti": []
+  },
+  "b6a00001-0000-0000-0000-000000000008": {
+   "nome_prima": "Budino di pesche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia",
+    "mercati": [
+     "it"
+    ]
+   },
+   "ingredienti_tolti": []
+  },
+  "bbbbbbbb-0000-0000-0000-000000000001": {
+   "nome_prima": "Pane comune",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000001-0000-0000-0000-000000000004": {
+   "nome_prima": "Uova strapazzate con pane",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000001-0000-0000-0000-000000000005": {
+   "nome_prima": "Yogurt con mandorle e miele",
+   "punti": [
+    1,
+    4
+   ],
+   "campi": {
+    "paese": "italia",
+    "ruoli_coperti": [
+     "latticino"
+    ]
+   },
+   "ingredienti_tolti": [
+    {
+     "food_id": "171413",
+     "nome": "Olio di oliva",
+     "grams": 10
+    }
+   ]
+  },
+  "c0000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Cereali con latte e kiwi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000001": {
+   "nome_prima": "Insalata di pomodori",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000002": {
+   "nome_prima": "Carote julienne",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000003": {
+   "nome_prima": "Zucchine grigliate",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000004": {
+   "nome_prima": "Spinaci saltati",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000005": {
+   "nome_prima": "Broccoli al vapore",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000006": {
+   "nome_prima": "Melanzane grigliate",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000007": {
+   "nome_prima": "Cavolfiore al forno",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000002-0000-0000-0000-000000000008": {
+   "nome_prima": "Peperoni saltati",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000003-0000-0000-0000-000000000001": {
+   "nome_prima": "Banana e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000003-0000-0000-0000-000000000002": {
+   "nome_prima": "Pera e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000003-0000-0000-0000-000000000004": {
+   "nome_prima": "Mela e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000003-0000-0000-0000-000000000006": {
+   "nome_prima": "Kiwi e yogurt",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000003-0000-0000-0000-000000000007": {
+   "nome_prima": "Arancia e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000004-0000-0000-0000-000000000002": {
+   "nome_prima": "Cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000004-0000-0000-0000-000000000003": {
+   "nome_prima": "Mela cotta con cannella",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000004-0000-0000-0000-000000000004": {
+   "nome_prima": "Yogurt con miele e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000004-0000-0000-0000-000000000005": {
+   "nome_prima": "Macedonia di frutta",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000004-0000-0000-0000-000000000006": {
+   "nome_prima": "Budino al cacao",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000004-0000-0000-0000-000000000007": {
+   "nome_prima": "Pere al forno",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000004-0000-0000-0000-000000000009": {
+   "nome_prima": "Crema al cioccolato",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000001": {
+   "nome_prima": "Cavolo rapa saltato",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Valeriana con noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Taccole saltate",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Pastinaca al forno",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000008": {
+   "nome_prima": "Topinambur saltato",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000009": {
+   "nome_prima": "Ravanelli in insalata",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000010": {
+   "nome_prima": "Scalogno stufato",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000015": {
+   "nome_prima": "Melagrana e finocchi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c4000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Yogurt magro con lamponi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c4000001-0000-0000-0000-000000000005": {
+   "nome_prima": "Avena con mirtilli",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c4000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Pane con miele e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c4000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Yogurt con more",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c4000001-0000-0000-0000-000000000012": {
+   "nome_prima": "Yogurt con uvetta e nocciole",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000001": {
+   "nome_prima": "Anguria fresca",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000002": {
+   "nome_prima": "Melone fresco",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Lamponi freschi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000004": {
+   "nome_prima": "Mirtilli freschi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000005": {
+   "nome_prima": "More fresche",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Pistacchi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Anacardi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000008": {
+   "nome_prima": "Nocciole",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000009": {
+   "nome_prima": "Datteri",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000010": {
+   "nome_prima": "Fichi secchi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000011": {
+   "nome_prima": "Albicocche secche e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000012": {
+   "nome_prima": "Uvetta e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000014": {
+   "nome_prima": "Clementine",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c5000001-0000-0000-0000-000000000015": {
+   "nome_prima": "Melagrana",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000002": {
+   "nome_prima": "Macedonia di anguria e melone",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Coppa di mirtilli e yogurt",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000004": {
+   "nome_prima": "Datteri ripieni di mascarpone",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Composta di more",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Yogurt con fichi secchi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000009": {
+   "nome_prima": "Budino al miele e cannella",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia",
+    "mercati": [
+     "it"
+    ]
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000010": {
+   "nome_prima": "Macedonia con melagrana",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "c6000001-0000-0000-0000-000000000015": {
+   "nome_prima": "Composta di prugne e cannella",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "cccccccc-0000-0000-0000-000000000001": {
+   "nome_prima": "Yogurt e mela",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "cccccccc-0000-0000-0000-000000000002": {
+   "nome_prima": "Yogurt e arancia",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "cccccccc-0000-0000-0000-000000000003": {
+   "nome_prima": "Yogurt e kiwi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "d1000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Cereali con latte di mandorla",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "d1000001-0000-0000-0000-000000000008": {
+   "nome_prima": "Cereali con latte di soia",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "d1000001-0000-0000-0000-000000000010": {
+   "nome_prima": "Yogurt di soia con frutta",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "d1000001-0000-0000-0000-000000000014": {
+   "nome_prima": "Hummus con verdure",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia",
+    "mercati": [
+     "it"
+    ]
+   },
+   "ingredienti_tolti": []
+  },
+  "dddddddd-0000-0000-0000-000000000001": {
+   "nome_prima": "Insalata mista",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f3000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Cavolo saltato",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f3000001-0000-0000-0000-000000000004": {
+   "nome_prima": "Zucca al forno",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f3000001-0000-0000-0000-000000000005": {
+   "nome_prima": "Cipolle stufate",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f3000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Patate al forno",
+   "punti": [
+    1,
+    6
+   ],
+   "campi": {
+    "paese": "italia",
+    "name": "Patate al forno veloci",
+    "name_en": "Quick roasted potatoes"
+   },
+   "ingredienti_tolti": []
+  },
+  "f3000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Insalata di carote e arance",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f3000001-0000-0000-0000-000000000008": {
+   "nome_prima": "Melanzane al forno",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f3000001-0000-0000-0000-000000000010": {
+   "nome_prima": "Zucchine e carote julienne",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f4000001-0000-0000-0000-000000000002": {
+   "nome_prima": "Yogurt con banana e cacao",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f4000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Cornflakes con latte e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f4000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Yogurt con pera e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f4000001-0000-0000-0000-000000000009": {
+   "nome_prima": "Cornflakes con yogurt e kiwi",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000001": {
+   "nome_prima": "Banana e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000002": {
+   "nome_prima": "Yogurt e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Pera e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000005": {
+   "nome_prima": "Mela e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Banana e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Yogurt con banana e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000008": {
+   "nome_prima": "Arancia e cioccolato fondente",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f5000001-0000-0000-0000-000000000010": {
+   "nome_prima": "Pera e yogurt",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f6000001-0000-0000-0000-000000000001": {
+   "nome_prima": "Yogurt con cioccolato fondente e noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f6000001-0000-0000-0000-000000000002": {
+   "nome_prima": "Banana con cioccolato fondente fuso",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f6000001-0000-0000-0000-000000000003": {
+   "nome_prima": "Macedonia con mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f6000001-0000-0000-0000-000000000004": {
+   "nome_prima": "Mele al forno con noci",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f6000001-0000-0000-0000-000000000007": {
+   "nome_prima": "Budino di banana",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f6000001-0000-0000-0000-000000000009": {
+   "nome_prima": "Frittelle di banana",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "f6000001-0000-0000-0000-000000000010": {
+   "nome_prima": "Kiwi con miele e mandorle",
+   "punti": [
+    1
+   ],
+   "campi": {
+    "paese": "italia"
+   },
+   "ingredienti_tolti": []
+  },
+  "b4a00001-0000-0000-0000-000000000002": {
+   "nome_prima": "Pane con albicocche",
+   "punti": [
+    3
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "b4a00001-0000-0000-0000-000000000012": {
+   "nome_prima": "Pane tostato con prugne e mandorle",
+   "punti": [
+    3
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000001-0000-0000-0000-000000000008": {
+   "nome_prima": "Pane con mela e cannella",
+   "punti": [
+    3
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "c4000001-0000-0000-0000-000000000015": {
+   "nome_prima": "Succo darancia con pane",
+   "punti": [
+    3
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "f4000001-0000-0000-0000-000000000008": {
+   "nome_prima": "Pane tostato con mandorle e banana",
+   "punti": [
+    3
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "09624782-535f-445a-836c-a34338a2b427": {
+   "nome_prima": "Pasta integrale",
+   "punti": [
+    5
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "65e3b8ed-d956-4944-bdc7-f5d98051d2a2": {
+   "nome_prima": "Riso integrale",
+   "punti": [
+    5
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "5c26e1c4-ebd3-4777-841a-21c6d4dd66f2": {
+   "nome_prima": "Couscous integrale",
+   "punti": [
+    5
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "2d0adf98-0670-486e-985d-ddc3b11bc6b9": {
+   "nome_prima": "Farro perlato",
+   "punti": [
+    5
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "f7126097-76f3-4155-a0f1-cc2faf3119b5": {
+   "nome_prima": "Orzo perlato",
+   "punti": [
+    5
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "3831a467-9568-4f68-9a3d-0dd610a80ab3": {
+   "nome_prima": "Pane integrale",
+   "punti": [
+    6
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "43cb8d0c-4fbd-4874-ac50-9e9b371a1f1f": {
+   "nome_prima": "Patate lesse",
+   "punti": [
+    6
+   ],
+   "campi": {
+    "mercati": []
+   },
+   "ingredienti_tolti": []
+  },
+  "b1a00001-0000-0000-0000-000000000001": {
+   "nome_prima": "Miglio con verdure",
+   "punti": [
+    2
+   ],
+   "campi": {
+    "occasione": "occasionale"
+   },
+   "ingredienti_tolti": []
+  },
+  "b1a00001-0000-0000-0000-000000000002": {
+   "nome_prima": "Grano saraceno con funghi",
+   "punti": [
+    2
+   ],
+   "campi": {
+    "occasione": "occasionale"
+   },
+   "ingredienti_tolti": []
+  },
+  "b1a00001-0000-0000-0000-000000000010": {
+   "nome_prima": "Grano saraceno con zucca",
+   "punti": [
+    2
+   ],
+   "campi": {
+    "occasione": "occasionale"
+   },
+   "ingredienti_tolti": []
+  },
+  "b1a00001-0000-0000-0000-000000000012": {
+   "nome_prima": "Miglio con cavolo verza",
+   "punti": [
+    2
+   ],
+   "campi": {
+    "occasione": "occasionale"
+   },
+   "ingredienti_tolti": []
+  },
+  "b1a00001-0000-0000-0000-000000000018": {
+   "nome_prima": "Grano saraceno con carciofi",
+   "punti": [
+    2
+   ],
+   "campi": {
+    "occasione": "occasionale"
+   },
+   "ingredienti_tolti": []
+  },
+  "d1000001-0000-0000-0000-000000000012": {
+   "nome_prima": "Pane carasau con pomodoro",
+   "punti": [
+    3
+   ],
+   "campi": {
+    "meal_slot": "spuntino"
+   },
+   "ingredienti_tolti": []
+  },
+  "d1000001-0000-0000-0000-000000000013": {
+   "nome_prima": "Friselle con pomodoro e origano",
+   "punti": [
+    3
+   ],
+   "campi": {
+    "meal_slot": "spuntino"
+   },
+   "ingredienti_tolti": []
+  },
+  "c0000001-0000-0000-0000-000000000001": {
+   "nome_prima": "Yogurt con cereali e banana",
+   "punti": [
+    4
+   ],
+   "campi": {},
+   "ingredienti_tolti": [
+    {
+     "food_id": "171413",
+     "nome": "Olio di oliva",
+     "grams": 10
+    }
+   ]
+  },
+  "c0000001-0000-0000-0000-000000000006": {
+   "nome_prima": "Pane con ricotta e miele",
+   "punti": [
+    4
+   ],
+   "campi": {},
+   "ingredienti_tolti": [
+    {
+     "food_id": "171413",
+     "nome": "Olio di oliva",
+     "grams": 10
+    }
+   ]
+  },
+  "c0000001-0000-0000-0000-000000000009": {
+   "nome_prima": "Fette biscottate con ricotta e pera",
+   "punti": [
+    4
+   ],
+   "campi": {},
+   "ingredienti_tolti": [
+    {
+     "food_id": "171413",
+     "nome": "Olio di oliva",
+     "grams": 10
+    }
+   ]
+  },
+  "c43dcafd-8ef9-4a47-b42f-9caaaa27b1a7": {
+   "nome_prima": "Cavolfiore al forno",
+   "punti": [
+    6
+   ],
+   "campi": {
+    "name": "Cavolfiore al forno con limone e aglio",
+    "name_en": "Roasted cauliflower with lemon and garlic"
+   },
+   "ingredienti_tolti": []
+  },
+  "c3000001-0000-0000-0000-000000000005": {
+   "nome_prima": "Cicoria ripassata",
+   "punti": [
+    6
+   ],
+   "campi": {
+    "name": "Cicoria all'olio",
+    "name_en": "Chicory with olive oil"
+   },
+   "ingredienti_tolti": []
+  }
+ },
+ "ricetta_passi_tolti": [
+  {
+   "id": "c0000001-0000-0000-0000-000000000001",
+   "ordine": 3,
+   "testo_it": "Completa con un filo d'olio."
+  },
+  {
+   "id": "c0000001-0000-0000-0000-000000000009",
+   "ordine": 4,
+   "testo_it": "Completa con un filo d'olio."
+  }
+ ],
+ "ricetta_passi_riscritti": [
+  {
+   "id": "c0000001-0000-0000-0000-000000000006",
+   "ordine": 2,
+   "prima": {
+    "testo_it": "Completa con un filo d'olio e un filo di miele.",
+    "testo_en": "Finish with a drizzle of oil and a drizzle of honey.",
+    "ingredienti": [
+     {
+      "quota": 1,
+      "food_id": "171413"
+     },
+     {
+      "quota": 1,
+      "food_id": "miele_it"
+     }
+    ]
+   },
+   "dopo": {
+    "testo_it": "Completa con un filo di miele.",
+    "testo_en": "Finish with a drizzle of honey.",
+    "ingredienti": [
+     {
+      "quota": 1,
+      "food_id": "miele_it"
+     }
+    ]
+   }
+  }
+ ],
+ "solo_offline": {
+  "03c98967-79eb-5c75-b686-dcf32772733d": {
+   "nome": "Lenticchie con finocchi e limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "07d79ebf-e90c-556c-8ff6-3e2839fff7dd": {
+   "nome": "Borlotti con sedano e carota",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342": {
+   "nome": "Borlotti con finocchi e arancia",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "16fabb03-24c1-55fe-91fe-d548a24afacf": {
+   "nome": "Lenticchie con peperoni e carota",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "1dbe9517-95de-562e-ae71-e535232e6609": {
+   "nome": "Ceci con peperoni e cipolla",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "21ed6e16-02f4-5a4b-934d-89f2703f71ba": {
+   "nome": "Lenticchie con radicchio e cipollotto",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "25090ed6-64bc-5835-b8ec-4bb6ac3a28f7": {
+   "nome": "Borlotti con bietole al limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "2581df2c-ab43-5500-93e1-1a962458d058": {
+   "nome": "Lenticchie con rucola e pomodorini",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "2676ab65-e230-5829-a926-6b5ab9cf5545": {
+   "nome": "Cannellini con spinaci al limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "277cb04a-db25-54e4-aa65-14c177edb782": {
+   "nome": "Ceci con bietole al limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "29f55974-6a71-5e6f-b98c-76a221f043d4": {
+   "nome": "Ceci con sedano e pomodorini",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "2a4cfa17-e918-5a8b-82e0-f16c53971081": {
+   "nome": "Lenticchie con pomodori e cetrioli",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "3a48e2a3-5fd5-565c-a356-efefd91adda1": {
+   "nome": "Lenticchie con bietole al limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "3ce62e8f-078b-542b-8a43-9a5daae2ccab": {
+   "nome": "Cannellini con finocchi al limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "53931b19-74ef-5559-b39f-02b6af4c7421": {
+   "nome": "Ceci con finocchi e pomodorini",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "79120e7a-0493-50fa-b63b-a60ed9206467": {
+   "nome": "Gallette di riso con mela, uvetta e lino",
+   "paese": "italia",
+   "slot": "colazione",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "7ad22269-5009-54f1-8c67-fc390161da07": {
+   "nome": "Cannellini con passata e basilico",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "7f1b5bda-3d18-52de-85f8-2956ac4084f9": {
+   "nome": "Borlotti con radicchio e cipolla",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "85d7d656-873f-50e3-b55a-bec7127f66fb": {
+   "nome": "Gallette di riso con pera, uvetta e lino",
+   "paese": "italia",
+   "slot": "colazione",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "8c20c785-e710-5d92-b5bf-784b23a1f7ec": {
+   "nome": "Ceci con zucchine al limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "9c337cb4-b869-5428-b6b0-0e37d50581ff": {
+   "nome": "Cannellini con radicchio e cipollotto",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "b6fb688e-1bd0-5679-b7a3-f81518b2ea05": {
+   "nome": "Ceci con rucola e carota",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "c3651460-72ee-514a-88b9-42231a834d98": {
+   "nome": "Cannellini con zucchine e pomodorini",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "d2a82b52-0fc6-5677-a327-d975d476ec41": {
+   "nome": "Cannellini con sedano e carota",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "d72178e0-a482-57ce-88b5-edf623c8ab57": {
+   "nome": "Borlotti con verza e pomodorini",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "da0e0123-c172-594d-9817-429b1fc2c0bb": {
+   "nome": "Borlotti con zucchine al limone",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "e0f92d55-1242-5f4a-a086-ddb085650e81": {
+   "nome": "Cannellini con pomodorini e cipolla",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  },
+  "e9706ae9-28b8-5dbe-9fa6-d6a3ac61830f": {
+   "nome": "Lenticchie con carote al rosmarino",
+   "paese": "italia",
+   "slot": "secondo",
+   "campi": {},
+   "ingredienti_tolti": [],
+   "nota": "nessun cambio: gia italia, mercati [it], nessun olio, non grano saraceno/miglio, non pane a colazione, non contorno amido, non doppio, non savoiardi"
+  }
+ }
+}

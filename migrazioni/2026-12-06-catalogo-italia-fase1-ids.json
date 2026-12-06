@@ -1,0 +1,3218 @@
+[
+{
+"id": "032c3a28-343c-40d6-b89b-a96eb0ba45b3",
+"name": "Orata e zucchine in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "03c98967-79eb-5c75-b686-dcf32772733d",
+"name": "Lenticchie con finocchi e limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "04cf1610-3f4d-4dae-8ab1-aefffb9a8486",
+"name": "Tacchino alla pizzaiola",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "066def34-6d5d-473c-a4a7-b5c65c6b1d4f",
+"name": "Sarde in padella con finocchietto",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "072c19c7-f72b-4d60-ac47-3378c2ff9ed8",
+"name": "Pollo e funghi in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "07d79ebf-e90c-556c-8ff6-3e2839fff7dd",
+"name": "Borlotti con sedano e carota",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "09624782-535f-445a-836c-a34338a2b427",
+"name": "Pasta integrale",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "0a141969-42b0-4997-9d3d-ed96e0f9252d",
+"name": "Tacchino e melanzane in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
+"name": "Borlotti con finocchi e arancia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "0bfe0d19-e5c6-4eef-8bfe-7fbea4f9d7d4",
+"name": "Orata al forno con finocchi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "0e1b7e2e-769e-4dbb-aded-fee28989712f",
+"name": "Polenta",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "0ef5df81-a692-4f0c-b2b2-b4976236c57f",
+"name": "Sardine e finocchi in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "11111111-0001-0001-0001-000000000001",
+"name": "Pasta e ceci",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "11111111-0001-0002-0001-000000000002",
+"name": "Pollo con due contorni",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "1376803e-3490-44de-a3be-6b05360ff0ce",
+"name": "Merluzzo e finocchi in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "15aaf1a1-f640-49d1-8978-a3c4879d55fb",
+"name": "Pollo e zucchine alla griglia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "16fabb03-24c1-55fe-91fe-d548a24afacf",
+"name": "Lenticchie con peperoni e carota",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "1701f535-9e7e-4263-820e-c9c63f547f7c",
+"name": "Farinata di ceci",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "1927a7c6-1b30-4d74-bde0-cd29d2800d50",
+"name": "Sgombro in agrodolce",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "19b48973-4dac-4d7a-afd4-093ceb98cb1c",
+"name": "Melanzane al forno con mozzarella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "1c286654-4cf5-4781-b115-bb12687bf91a",
+"name": "Insalata di rucola e pomodorini",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "1c6cc988-b2a1-44f3-8786-de630e7e34cc",
+"name": "Crema di riso con frutta",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "1c7fce71-8b53-4e58-83aa-3ac4d12e7317",
+"name": "Lenticchie in umido veloci",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "1dbe9517-95de-562e-ae71-e535232e6609",
+"name": "Ceci con peperoni e cipolla",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "1ea88888-90e2-4b78-9e89-6c7982e21a4e",
+"name": "Pane di segale",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "21ed6e16-02f4-5a4b-934d-89f2703f71ba",
+"name": "Lenticchie con radicchio e cipollotto",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "22222222-0001-0001-0001-000000000001",
+"name": "Riso con verdure",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "22222222-0001-0002-0001-000000000002",
+"name": "Merluzzo con due contorni",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "223fd071-939b-407c-b153-cfa246edd72b",
+"name": "Pollo e pomodori in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "24da2bba-e00c-45ea-82f1-b9ab5d621a19",
+"name": "Lenticchie in umido con verdure",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "25090ed6-64bc-5835-b8ec-4bb6ac3a28f7",
+"name": "Borlotti con bietole al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2581df2c-ab43-5500-93e1-1a962458d058",
+"name": "Lenticchie con rucola e pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "25cf34b5-2e46-443f-86ca-0fe618f9e463",
+"name": "Cicoria ripassata",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "25e5dcfa-90a5-4c1c-9d6d-e363fd60d659",
+"name": "Torta pasqualina",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2676ab65-e230-5829-a926-6b5ab9cf5545",
+"name": "Cannellini con spinaci al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2738af3f-62ed-46fa-930f-885b985d2a0c",
+"name": "Uova in purgatorio",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "277cb04a-db25-54e4-aa65-14c177edb782",
+"name": "Ceci con bietole al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "290dd7e9-353e-4a51-b9de-03d03c9cb299",
+"name": "Carote al limone e prezzemolo",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "2945e33c-a52f-42e4-b11a-846aa53a46c3",
+"name": "Insalata di uova e verdure",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "29f55974-6a71-5e6f-b98c-76a221f043d4",
+"name": "Ceci con sedano e pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2a4cfa17-e918-5a8b-82e0-f16c53971081",
+"name": "Lenticchie con pomodori e cetrioli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2aaba05e-e850-41f3-a9ab-c1c2fb959ad4",
+"name": "Spinaci al limone",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "2b32550a-6d31-497f-a92c-89138f66f491",
+"name": "Fagioli e cavolo riccio in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2ba80bbb-b009-4fbf-ac95-91a7ef12ec3c",
+"name": "Scaloppine di pollo al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2bff380e-430e-4315-b04e-39cef7d60997",
+"name": "Insalata di tonno e fagioli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "2d0adf98-0670-486e-985d-ddc3b11bc6b9",
+"name": "Farro perlato",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "2f64e569-94d4-42b6-bdfc-731bd6c9dae6",
+"name": "Branzino all'acqua pazza",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "310c3710-c4ed-44eb-930d-e9de7413d218",
+"name": "Pane integrale",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "321c9301-ed8a-4417-81c3-1aa7a3bc3601",
+"name": "Frittata di cavolfiore",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "32835875-5e29-4af0-a225-955bbb142e0c",
+"name": "Carciofi in padella",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "3287d056-ea11-46ab-9070-ca393673de95",
+"name": "Arancia",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "3297b9b6-da87-4a73-927d-b88107d232af",
+"name": "Fettine di maiale in padella con salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "33333333-0001-0001-0001-000000000001",
+"name": "Pasta al pomodoro e parmigiano",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "33333333-0001-0002-0001-000000000002",
+"name": "Fagioli con verdure",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "33713408-da18-409f-a88a-af40a256efba",
+"name": "Melanzane a funghetto",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "33a16ffd-8333-4672-90e4-75718b384269",
+"name": "Merluzzo con cavolo riccio",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "33fd4b58-0cb4-4695-a423-657371896880",
+"name": "Orata al forno con pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "37fa37d2-1706-42bf-b2a4-c071e6e777aa",
+"name": "Patate lesse",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "3831a467-9568-4f68-9a3d-0dd610a80ab3",
+"name": "Pane integrale",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "3a48e2a3-5fd5-565c-a356-efefd91adda1",
+"name": "Lenticchie con bietole al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "3b9de306-bf43-4412-8c2a-99252ad9125f",
+"name": "Cipolle al forno",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "3c249556-1ef7-46b7-9222-e6b217a8073a",
+"name": "Banana",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "3cd21c4e-760a-423d-b81d-1fd9704bbec5",
+"name": "Sardine e pomodori in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "3ce62e8f-078b-542b-8a43-9a5daae2ccab",
+"name": "Cannellini con finocchi al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "3ed55924-781c-4a5d-bf44-8fd77b7555e0",
+"name": "Yogurt di soia",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "40780324-d1f0-4803-ab46-b145d6fcaf7b",
+"name": "Parmigiana di melanzane",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "40cc7014-35fb-4703-8e72-dd0a67d7488e",
+"name": "Pane",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "43cb8d0c-4fbd-4874-ac50-9e9b371a1f1f",
+"name": "Patate lesse",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "44444444-0001-0001-0001-000000000001",
+"name": "Uova con patate e verdura",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "44444444-0001-0002-0001-000000000002",
+"name": "Salmone con due contorni",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "44696d5f-4a56-4e1a-a5b3-f7fdd98dddd9",
+"name": "Kiwi",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "45754750-9c4f-4d16-a590-460258cbb5a5",
+"name": "Insalata di lenticchie con sedano e carote",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "46c211d5-aabf-4b97-a428-453441e8337c",
+"name": "Salmone e cavolo verza",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "46fc23bb-330b-41aa-ac62-65ebca6f01a7",
+"name": "Sgombro e rucola",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "48c9f7e6-654b-45a7-bff2-3ee7d5bd9eaf",
+"name": "Vitello ai funghi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "49049b50-9e12-4f3f-96be-40144163943b",
+"name": "Salmone alla piastra con rucola",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "4d4581d4-1903-453a-a460-941ba99f4b3b",
+"name": "Uova e peperoni in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "4d8e9437-84b1-4022-8b7e-9820ed3a95c9",
+"name": "Verza stufata",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "4de053b4-3d63-4c45-89e0-9cc193bb1b28",
+"name": "Patate e fagiolini lessi",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "53299885-d661-410b-836f-615f4ab3891d",
+"name": "Branzino e zucchine in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "53931b19-74ef-5559-b39f-02b6af4c7421",
+"name": "Ceci con finocchi e pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "53a4eb0d-3695-48fd-97c9-c92f640f64c7",
+"name": "Insalata tiepida di borlotti con cipolla rossa",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "53ac22fe-96b3-4b5e-b628-20c67cb77d4d",
+"name": "Peperonata con uova",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "53fa0f8f-8079-4ba0-b64a-9ba3aa3f18d9",
+"name": "Petto di tacchino al timo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "53fafcd9-8d17-425c-95f8-e3c09a04cd8a",
+"name": "Uova e cavolo verza",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "55555555-0001-0001-0001-000000000001",
+"name": "Pasta con tonno e pomodoro",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "55817889-0e8f-430a-88e0-267f93e672ed",
+"name": "Vitello e zucchine in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "5838689e-bf1d-4cee-a001-ceabaf80d6f1",
+"name": "Patate al forno al rosmarino",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "584e1323-3315-4db9-87c5-5e57dd0c4765",
+"name": "Borlotti con peperoni arrostiti, aneto e senape",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "5a7b2d90-c4b0-4c1e-85e1-8676c9412e37",
+"name": "Insalata di ceci e verdure",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "5c26e1c4-ebd3-4777-841a-21c6d4dd66f2",
+"name": "Couscous integrale",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "5ec9b0d2-d57e-4ab7-8c95-6fd94bd0541f",
+"name": "Merluzzo e broccoli al forno",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "5f5092c7-e4e5-4cea-865d-6884ad3a6af8",
+"name": "Lenticchie saltate con pomodorini e aglio",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "5fc9770b-ffc8-4ce7-b162-afbac08ead7e",
+"name": "Fagiolini all'agro",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "64be79c2-797d-45be-b728-cc9896e46c73",
+"name": "Pane carasau",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "652bc760-3ee0-4fef-9a3d-68f554861ca3",
+"name": "Zucca al forno con rosmarino",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "6532246c-6d12-45d7-921c-60be6975a4a8",
+"name": "Coniglio alle erbe",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "65e3b8ed-d956-4944-bdc7-f5d98051d2a2",
+"name": "Riso integrale",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "66666666-0001-0001-0001-000000000001",
+"name": "Riso con carote e cipolla",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "6897442b-0df6-439a-93d2-fffcc45850ce",
+"name": "Patate in tegame al pomodoro",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "69f80bbd-ae77-4348-822c-310bd9285ca9",
+"name": "Gamberi aglio e prezzemolo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "6da03221-009a-4e78-a520-127849513f7e",
+"name": "Melanzane ripiene al forno",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "6e54ba5c-88d9-49a5-b84a-a7b06f2bac09",
+"name": "Polpette di lenticchie al forno con farina di ceci",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "6f18108c-9cc6-4c35-b144-6c71fe64f0b6",
+"name": "Frittata di patate",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "717cdd9a-654b-4e7f-a7bc-74215dd84f3f",
+"name": "Finocchi gratinati al forno",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "73c7002a-06e5-4b00-851c-896758095572",
+"name": "Vitello al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "74cc6128-5d99-425e-9bc6-2c919686ffac",
+"name": "Pollo e peperoni in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "756dfc24-796e-43d0-afe2-f6258bae08c1",
+"name": "Zucca in umido con pomodoro e salvia",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "77777777-0001-0002-0001-000000000002",
+"name": "Salmone con cavolfiore",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "77eff15b-f845-4093-9209-4e5dc20d8476",
+"name": "Fagioli all'uccelletto",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "79120e7a-0493-50fa-b63b-a60ed9206467",
+"name": "Gallette di riso con mela, uvetta e lino",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "79e3717f-7c58-4b0b-ab72-9da12a5b3e9a",
+"name": "Pollo alla cacciatora",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7a7fdbe0-9e8e-4d6d-88de-e27a69d5b686",
+"name": "Ceci e spinaci in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7accdf5b-94f6-4a02-aa00-479e294d0704",
+"name": "Seppie in umido",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7ad22269-5009-54f1-8c67-fc390161da07",
+"name": "Cannellini con passata e basilico",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7b13a60b-59b2-49ba-8abe-dd5c6444b399",
+"name": "Tonno e fagioli con rucola",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7c2eee64-043b-459d-bdaa-85f6e4da55e5",
+"name": "Tacchino e verza in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7dfa226d-40fc-42c8-9714-09b45641a0bf",
+"name": "Fettine di tacchino ai ferri",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7ec6212f-a46a-4361-a375-4cf5fab03e67",
+"name": "Ceci arrostiti al timo con zucca e balsamico",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7f1b5bda-3d18-52de-85f8-2956ac4084f9",
+"name": "Borlotti con radicchio e cipolla",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "7ff5dc67-c16d-4fb4-abab-97038fd1cf89",
+"name": "Frittata di zucchine",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "80a59d9d-562c-4d32-b939-4432b02393ea",
+"name": "Yogurt di soia con frutta e semi",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "81690e67-d20a-43c4-8ce9-8f6c35c59c66",
+"name": "Involtini di verza ripieni di riso e fagioli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "81fd1437-0752-45d0-ac30-599c699859e9",
+"name": "Lenticchie alla senape con carote e prezzemolo",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "82196ad1-441e-451d-9326-e2603423016f",
+"name": "Tacchino e carciofi in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "83f81c90-18d0-4f32-970f-d754fd7aad08",
+"name": "Zucca e ceci in umido",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "85d7d656-873f-50e3-b55a-bec7127f66fb",
+"name": "Gallette di riso con pera, uvetta e lino",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa",
+"name": "Lupini con finocchi, arancia e aceto",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "874c343d-ca14-4d9e-bdd9-c95f002c7666",
+"name": "Merluzzo al cartoccio con pomodorini e olive",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "878be54a-1e56-4a00-bc43-cc1691ae550c",
+"name": "Pane senza glutine tostato con marmellata",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "8aff5843-2bf3-4f78-acc3-49d05945d35d",
+"name": "Spinaci e uova in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "8b168db5-ea79-4fda-83b6-806d773462c5",
+"name": "Patate al forno",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "8bb74269-17fc-4e3a-9676-0944eefdfdf3",
+"name": "Sgombro e patate al forno",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "8c20c785-e710-5d92-b5bf-784b23a1f7ec",
+"name": "Ceci con zucchine al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "8d57b79e-34d4-40e6-80a3-581f86bc4dac",
+"name": "Pollo alle erbe con broccoli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "93f5f274-c625-4e6c-af34-ec0bc074c7e8",
+"name": "Scaloppine di pollo al limone (senza glutine)",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "950107bb-00a2-4b6b-9983-b01e4f8c779e",
+"name": "Pane senza glutine",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "95167b59-8550-4b85-95b9-0b3d34a437ea",
+"name": "Pollo alla griglia con rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "9560b1b7-e1d6-40f2-9331-788dee9b6208",
+"name": "Gallette di riso",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "96bbdb2f-9380-41ca-b8a3-252208449af7",
+"name": "Maiale al finocchio in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "96de5354-7b07-4f5c-8f1e-2f9a2231cc14",
+"name": "Fiocchi d'avena",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "9c2d00ff-af93-414c-9cc5-47e5715db659",
+"name": "Gamberi e pomodorini in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "9c337cb4-b869-5428-b6b0-0e37d50581ff",
+"name": "Cannellini con radicchio e cipollotto",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "9fd0677e-228e-4b27-a33a-f96c4247cae6",
+"name": "Patate in padella",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "9ffec7b2-e67d-4434-91d5-83b7b8506431",
+"name": "Orata e verdure al forno",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a070a043-a86b-4f04-a723-19f3e89cf47b",
+"name": "Merluzzo in padella al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a0828146-c98c-4990-9b5d-79756ed53c4f",
+"name": "Caprese con mozzarella e basilico",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000002",
+"name": "Orzo con funghi e piselli",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000003",
+"name": "Pasta con vongole",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000004",
+"name": "Risotto ai frutti di mare",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000005",
+"name": "Farro con radicchio e noci",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000006",
+"name": "Pasta con seppie",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000007",
+"name": "Riso con finocchi e arancia",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000008",
+"name": "Orzo con pomodorini e rucola",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000009",
+"name": "Pasta con polpo e pomodoro",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000011",
+"name": "Riso con cavoletti",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000012",
+"name": "Pasta con porri e pecorino",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a1900001-0000-0000-0000-000000000013",
+"name": "Farro con sedano e carote",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "a25f97bf-7c9c-4d07-8330-ef0226cac052",
+"name": "Sformato di zucca",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a27106fb-e60f-44c7-86f8-faa8ac121ce4",
+"name": "Gallette di riso al sesamo",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "a2900001-0000-0000-0000-000000000003",
+"name": "Seppie con piselli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a2900001-0000-0000-0000-000000000004",
+"name": "Polpo con patate",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a2900001-0000-0000-0000-000000000011",
+"name": "Tacchino con porri",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a2900001-0000-0000-0000-000000000012",
+"name": "Pecorino con fave",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a2900001-0000-0000-0000-000000000013",
+"name": "Trota con finocchi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a2900001-0000-0000-0000-000000000014",
+"name": "Manzo con cavoletti",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a2977fa2-197b-49e1-a2db-47544245a32d",
+"name": "Scaloppine al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a3485427-647e-46dc-97b4-2e0df4960bf1",
+"name": "Frittata ai funghi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000001",
+"name": "Cavoletti saltati",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000002",
+"name": "Porri stufati",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000003",
+"name": "Sedano e carote",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000004",
+"name": "Finocchi al forno",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000005",
+"name": "Rucola e pomodorini",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000006",
+"name": "Radicchio grigliato",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000007",
+"name": "Cetrioli in insalata",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000008",
+"name": "Insalata di finocchi e arance",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000009",
+"name": "Zucchine e menta",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000010",
+"name": "Carote e cumino",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000011",
+"name": "Cavolo e mele",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000012",
+"name": "Peperoni e cipolle",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3900001-0000-0000-0000-000000000013",
+"name": "Broccoli e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "a3ff8f9c-c434-410b-83aa-e41490f5acfa",
+"name": "Branzino e finocchi al forno",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a4900001-0000-0000-0000-000000000001",
+"name": "Yogurt con fragole",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "a4900001-0000-0000-0000-000000000003",
+"name": "Cornflakes con uva",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "a4900001-0000-0000-0000-000000000007",
+"name": "Caffè con pane e marmellata",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "a4900001-0000-0000-0000-000000000008",
+"name": "Yogurt con ciliegie",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "a4900001-0000-0000-0000-000000000012",
+"name": "Yogurt con cachi",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000001",
+"name": "Fragole e yogurt",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000002",
+"name": "Uva e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000003",
+"name": "Ananas fresco",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000005",
+"name": "Ciliegie fresche",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000006",
+"name": "Cachi e noci",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000007",
+"name": "Yogurt con cioccolato e fragole",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000008",
+"name": "Savoiardi con caffè",
+"paese": "italia",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000009",
+"name": "Uva e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000011",
+"name": "Ananas con mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000012",
+"name": "Ciliegie e yogurt",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5900001-0000-0000-0000-000000000013",
+"name": "Cachi e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "a5c0c0a3-4a90-4d0a-93dc-59e60075b189",
+"name": "Fette biscottate",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "a6900001-0000-0000-0000-000000000004",
+"name": "Macedonia con uva e ananas",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "a6900001-0000-0000-0000-000000000005",
+"name": "Ciliegie al forno",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "a6900001-0000-0000-0000-000000000007",
+"name": "Coppa gelato con frutta",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "a6900001-0000-0000-0000-000000000008",
+"name": "Cachi con mascarpone",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "a6900001-0000-0000-0000-000000000013",
+"name": "Gelato alla fragola",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "a6b6b3b3-f7a1-49fe-9f46-7b90cda5eb9b",
+"name": "Hamburger di manzo in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a72417f4-86e3-45c9-871d-fdd5d9e22aa2",
+"name": "Tonno fresco alla siciliana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a84fc16e-cfe9-42b7-9758-433bc86b8945",
+"name": "Involtini di tacchino leggeri",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "a9488b47-aeb1-4985-a084-fb4eb8247c14",
+"name": "Insalata di finocchi",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "ab40e566-ce8f-4332-a8c8-4a7014b79254",
+"name": "Tonno fresco e pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "ab81068c-9cb5-443b-b43e-cbc2a39d33d0",
+"name": "Yogurt bianco",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "ad2810df-f481-42e1-96d6-511df9c18416",
+"name": "Verza e fagioli in umido",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "ae6cec5d-7cab-4030-b956-cdd0bc49e8c4",
+"name": "Patate schiacciate all'olio e prezzemolo",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000001",
+"name": "Miglio con verdure",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000002",
+"name": "Grano saraceno con funghi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000003",
+"name": "Couscous con verdure miste",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000004",
+"name": "Pasta integrale con broccoli",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000005",
+"name": "Riso venere con gamberi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000006",
+"name": "Riso basmati con verdure",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000007",
+"name": "Farro perlato con pomodoro",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000008",
+"name": "Pasta integrale con melanzane",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000009",
+"name": "Couscous con ceci",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000010",
+"name": "Grano saraceno con zucca",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000012",
+"name": "Miglio con cavolo verza",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000013",
+"name": "Pasta integrale con tonno e olive",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000014",
+"name": "Basmati con pollo e verdure",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000015",
+"name": "Farro con barbabietole",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000016",
+"name": "Orzo con rape",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000017",
+"name": "Couscous con verdure e mandorle",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b1a00001-0000-0000-0000-000000000018",
+"name": "Grano saraceno con carciofi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "b29d57e7-db25-4cdf-8329-e275de84c7eb",
+"name": "Ceci e patate in umido",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000001",
+"name": "Branzino al forno con limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000002",
+"name": "Orata alla griglia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000004",
+"name": "Acciughe marinate",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000006",
+"name": "Lonza di maiale con verdure",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000007",
+"name": "Vitello con funghi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000008",
+"name": "Pollo coscia al forno con patate",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000014",
+"name": "Branzino con carciofi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000015",
+"name": "Sgombro con finocchi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b2a00001-0000-0000-0000-000000000016",
+"name": "Pollo coscia con cavolo verza",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000001",
+"name": "Cavolo verza saltato",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000002",
+"name": "Barbabietole in insalata",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000003",
+"name": "Rape saltate",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000004",
+"name": "Scarola ripassata",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000005",
+"name": "Bieta saltata",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000006",
+"name": "Zucca al forno con rosmarino",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000007",
+"name": "Insalata di barbabietole e rucola",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000008",
+"name": "Verdure miste al vapore",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000009",
+"name": "Insalata di scarola e finocchi",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000010",
+"name": "Bieta e patate",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000011",
+"name": "Cavolo verza e carote",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b3a00001-0000-0000-0000-000000000012",
+"name": "Rape e finocchi",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "b4a00001-0000-0000-0000-000000000002",
+"name": "Pane con albicocche",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "b4a00001-0000-0000-0000-000000000004",
+"name": "Cornflakes con pesche",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "b4a00001-0000-0000-0000-000000000005",
+"name": "Pane con marmellata e albicocche",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "b4a00001-0000-0000-0000-000000000006",
+"name": "Fette biscottate con prugne",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "b4a00001-0000-0000-0000-000000000007",
+"name": "Yogurt con cereali e pesche",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "b4a00001-0000-0000-0000-000000000009",
+"name": "Latte con savoiardi e albicocche",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "b4a00001-0000-0000-0000-000000000012",
+"name": "Pane tostato con prugne e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000001",
+"name": "Pesche fresche",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000002",
+"name": "Albicocche e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000003",
+"name": "Prugne fresche",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000004",
+"name": "Yogurt con pesche e miele",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000007",
+"name": "Albicocche e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000008",
+"name": "Prugne e noci",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000010",
+"name": "Yogurt con prugne e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000011",
+"name": "Pesche e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5a00001-0000-0000-0000-000000000012",
+"name": "Frutta secca mista (mandorle e noci)",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "b5ba0c0b-9fd0-4405-8fbe-2891ae05cc17",
+"name": "Cavolo nero saltato",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "b6a00001-0000-0000-0000-000000000001",
+"name": "Composta di prugne",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "b6a00001-0000-0000-0000-000000000002",
+"name": "Pesche con zucchero",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "b6a00001-0000-0000-0000-000000000003",
+"name": "Crostatina di albicocche (base savoiardi)",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "b6a00001-0000-0000-0000-000000000004",
+"name": "Yogurt con composta di prugne",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "b6a00001-0000-0000-0000-000000000005",
+"name": "Macedonia con pesche e albicocche",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "b6a00001-0000-0000-0000-000000000007",
+"name": "Torta di mele veloce (base savoiardi)",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "b6a00001-0000-0000-0000-000000000008",
+"name": "Budino di pesche",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "b6d7fce8-3d7b-4c07-b88a-bb6bf3eaa8a3",
+"name": "Pollo e broccoli al forno",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b6fb688e-1bd0-5679-b7a3-f81518b2ea05",
+"name": "Ceci con rucola e carota",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b7e7d64c-3767-4ea1-8435-db3a760d2e14",
+"name": "Salmone e finocchi in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b80d2db0-0ddd-48d4-8fa5-a702efeee666",
+"name": "Frittata di cipolle",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "b94fa855-31e7-4fc2-b2eb-36565484417b",
+"name": "Radicchio alla griglia",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "b959174c-7d47-4492-bb93-cf365ec662ad",
+"name": "Gallette di riso con marmellata e frutta",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "baa6fe68-63d7-471a-8d68-a50c78c2adc3",
+"name": "Patate al rosmarino",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "bbb81e98-489c-4a2a-a821-9239c68e3a26",
+"name": "Pollo e carciofi in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "bbbbbbbb-0000-0000-0000-000000000001",
+"name": "Pane comune",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "bbde6b6d-af1c-4385-ab79-35858f9cca25",
+"name": "Polpette di lenticchie in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "be1f3dbc-88b4-420e-8d41-8827fd93a4ce",
+"name": "Baccalà con patate",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000001",
+"name": "Yogurt con cereali e banana",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000002",
+"name": "Fette biscottate con marmellata",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000003",
+"name": "Latte e cacao con pane",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000004",
+"name": "Uova strapazzate con pane",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000005",
+"name": "Yogurt con mandorle e miele",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000006",
+"name": "Pane con ricotta e miele",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000007",
+"name": "Cereali con latte e kiwi",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000008",
+"name": "Pane con mela e cannella",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000009",
+"name": "Fette biscottate con ricotta e pera",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000015",
+"name": "Salmone selvaggio al forno con fagiolini e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000023",
+"name": "Petto di tacchino al forno con peperone rosso e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000029",
+"name": "Pollo al forno con rapa e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c0000001-0000-0000-0000-000000000030",
+"name": "Manzo magro al forno con zucca delicata e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000001",
+"name": "Insalata di pomodori",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000002",
+"name": "Carote julienne",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000003",
+"name": "Zucchine grigliate",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000004",
+"name": "Spinaci saltati",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000005",
+"name": "Broccoli al vapore",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000006",
+"name": "Melanzane grigliate",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000007",
+"name": "Cavolfiore al forno",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000002-0000-0000-0000-000000000008",
+"name": "Peperoni saltati",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c0000003-0000-0000-0000-000000000001",
+"name": "Banana e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c0000003-0000-0000-0000-000000000002",
+"name": "Pera e noci",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c0000003-0000-0000-0000-000000000004",
+"name": "Mela e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c0000003-0000-0000-0000-000000000005",
+"name": "2 fette biscottate con marmellata",
+"paese": "italia",
+"slot": "spuntino"
+},
+{
+"id": "c0000003-0000-0000-0000-000000000006",
+"name": "Kiwi e yogurt",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c0000003-0000-0000-0000-000000000007",
+"name": "Arancia e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000002",
+"name": "Cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000003",
+"name": "Mela cotta con cannella",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000004",
+"name": "Yogurt con miele e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000005",
+"name": "Macedonia di frutta",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000006",
+"name": "Budino al cacao",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000007",
+"name": "Pere al forno",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000008",
+"name": "Frittelle di mele",
+"paese": "italia",
+"slot": "dolce"
+},
+{
+"id": "c0000004-0000-0000-0000-000000000009",
+"name": "Crema al cioccolato",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c0013da8-5988-4dbf-9b3b-e6be89ffe149",
+"name": "Sgombro al limone in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000001",
+"name": "Avena salata con verdure",
+"paese": "mediterraneo_generico",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000003",
+"name": "Polenta con funghi champignon",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000004",
+"name": "Pasta con fave e pecorino",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000005",
+"name": "Riso con lupini e verdure",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000010",
+"name": "Orzo con cavolo rapa",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000011",
+"name": "Pasta con scampi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000012",
+"name": "Risotto agli scampi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000013",
+"name": "Pasta con granchio",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000014",
+"name": "Grano saraceno con astice",
+"paese": "mediterraneo_generico",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000015",
+"name": "Riso con topinambur",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000016",
+"name": "Farro con topinambur",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000017",
+"name": "Pasta con crescione e limone",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000018",
+"name": "Riso con valeriana e noci",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000019",
+"name": "Couscous con cicoria",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000020",
+"name": "Orzo con taccole",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c1000001-0000-0000-0000-000000000036",
+"name": "Polenta con verdure al forno",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000003",
+"name": "Nasello al forno",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000005",
+"name": "Rombo al cartoccio",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000006",
+"name": "Halibut con verdure",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000007",
+"name": "Aringa marinata",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000008",
+"name": "Anguilla alla griglia",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000009",
+"name": "Gamberetti in insalata",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000017",
+"name": "Cinghiale in umido",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000018",
+"name": "Fegato di vitello con cipolle",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000041",
+"name": "Vitello magro con crescione e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000042",
+"name": "Platessa con crescione e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000043",
+"name": "Halibut con scarola e rosmarino",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000044",
+"name": "Petto di anatra con scarola e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000045",
+"name": "Merluzzo con rape rosse e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000046",
+"name": "Platessa con scarola e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000047",
+"name": "Quaglia con rape rosse e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000048",
+"name": "Halibut con porro e maggiorana",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000049",
+"name": "Platessa con porro e timo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000050",
+"name": "Quaglia con rape rosse e rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000051",
+"name": "Vitello magro con rape rosse e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000052",
+"name": "Petto di anatra con cavolini di Bruxelles e rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000054",
+"name": "Capesante con cavolini di Bruxelles e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000055",
+"name": "Vitello magro con indivia e timo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000056",
+"name": "Halibut con porro e timo",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000057",
+"name": "Quaglia con porro e timo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000058",
+"name": "Merluzzo con indivia e timo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000059",
+"name": "Vitello magro con scarola e salvia",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000060",
+"name": "Petto di anatra con rape rosse e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000061",
+"name": "Platessa con rape rosse e rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000062",
+"name": "Platessa con porro e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000064",
+"name": "Vitello magro con cavolini di Bruxelles e rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000065",
+"name": "Vitello magro con crescione e rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000066",
+"name": "Halibut con indivia e rosmarino",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000067",
+"name": "Merluzzo con scarola e timo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000068",
+"name": "Quaglia con scarola e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000069",
+"name": "Aringa con cavolini di Bruxelles e timo",
+"paese": "mediterraneo_generico",
+"slot": "secondo"
+},
+{
+"id": "c2000001-0000-0000-0000-000000000070",
+"name": "Platessa con rape rosse e maggiorana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c2f735ae-fa17-43f1-99e1-1bb3d8c096ef",
+"name": "Mela",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000001",
+"name": "Cavolo rapa saltato",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000002",
+"name": "Crescione in insalata",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000003",
+"name": "Valeriana con noci",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000004",
+"name": "Indivia ripassata",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000005",
+"name": "Cicoria ripassata",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000006",
+"name": "Taccole saltate",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000007",
+"name": "Topinambur al forno",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000008",
+"name": "Topinambur saltato",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000009",
+"name": "Ravanelli in insalata",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000010",
+"name": "Scalogno stufato",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000011",
+"name": "Funghi porcini trifolati",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000012",
+"name": "Funghi champignon trifolati",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "c3000001-0000-0000-0000-000000000015",
+"name": "Melagrana e finocchi",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "c3651460-72ee-514a-88b9-42231a834d98",
+"name": "Cannellini con zucchine e pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c4000001-0000-0000-0000-000000000003",
+"name": "Yogurt magro con lamponi",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c4000001-0000-0000-0000-000000000005",
+"name": "Avena con mirtilli",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c4000001-0000-0000-0000-000000000006",
+"name": "Pane con miele e noci",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c4000001-0000-0000-0000-000000000007",
+"name": "Yogurt con more",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c4000001-0000-0000-0000-000000000008",
+"name": "Pane integrale con marmellata",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c4000001-0000-0000-0000-000000000012",
+"name": "Yogurt con uvetta e nocciole",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c4000001-0000-0000-0000-000000000015",
+"name": "Succo darancia con pane",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "c43dcafd-8ef9-4a47-b42f-9caaaa27b1a7",
+"name": "Cavolfiore al forno",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000001",
+"name": "Anguria fresca",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000002",
+"name": "Melone fresco",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000003",
+"name": "Lamponi freschi",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000004",
+"name": "Mirtilli freschi",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000005",
+"name": "More fresche",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000006",
+"name": "Pistacchi",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000007",
+"name": "Anacardi",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000008",
+"name": "Nocciole",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000009",
+"name": "Datteri",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000010",
+"name": "Fichi secchi",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000011",
+"name": "Albicocche secche e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000012",
+"name": "Uvetta e noci",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000013",
+"name": "Cocco fresco",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000014",
+"name": "Clementine",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c5000001-0000-0000-0000-000000000015",
+"name": "Melagrana",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000002",
+"name": "Macedonia di anguria e melone",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000003",
+"name": "Coppa di mirtilli e yogurt",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000004",
+"name": "Datteri ripieni di mascarpone",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000005",
+"name": "Torta di nocciole (base savoiardi)",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000006",
+"name": "Composta di more",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000007",
+"name": "Yogurt con fichi secchi",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000009",
+"name": "Budino al miele e cannella",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000010",
+"name": "Macedonia con melagrana",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000013",
+"name": "Crostata alle albicocche secche",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6000001-0000-0000-0000-000000000015",
+"name": "Composta di prugne e cannella",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "c6059f08-b918-4137-9e01-d167c0d66e42",
+"name": "Macedonia con yogurt di soia",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "c860e56f-6d76-4154-b1bd-bcd399ae30f4",
+"name": "Polpette di ceci",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "c9311f2b-1808-49b4-b040-7fbe8b3fce5f",
+"name": "Latte",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "cccccccc-0000-0000-0000-000000000001",
+"name": "Yogurt e mela",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "cccccccc-0000-0000-0000-000000000002",
+"name": "Yogurt e arancia",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "cccccccc-0000-0000-0000-000000000003",
+"name": "Yogurt e kiwi",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "cf307144-3424-4119-9082-e5294ea95cfe",
+"name": "Insalata di ceci pomodori e cetrioli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d08437a4-b1fb-45eb-bc97-ccf8c9460f82",
+"name": "Broccoli aglio e peperoncino",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "d09cc220-65b4-4e13-8c06-81200150b6b7",
+"name": "Polpo e patate",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000001",
+"name": "Pasta con lenticchie rosse",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000006",
+"name": "Polenta di mais con funghi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000007",
+"name": "Cereali con latte di mandorla",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000008",
+"name": "Cereali con latte di soia",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000010",
+"name": "Yogurt di soia con frutta",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000011",
+"name": "Crepes di farina di riso",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000012",
+"name": "Pane carasau con pomodoro",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000013",
+"name": "Friselle con pomodoro e origano",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000014",
+"name": "Hummus con verdure",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000017",
+"name": "Farro con hummus e verdure",
+"paese": "mediterraneo_generico",
+"slot": "primo"
+},
+{
+"id": "d1000001-0000-0000-0000-000000000020",
+"name": "Tonno fresco con friselle",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d2a82b52-0fc6-5677-a327-d975d476ec41",
+"name": "Cannellini con sedano e carota",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d3000001-0000-0000-0000-000000000047",
+"name": "Pasta integrale con tacchino macinato e broccoli",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "d3000001-0000-0000-0000-000000000050",
+"name": "Pasta integrale con pollo e zucchine",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "d3000001-0000-0000-0000-000000000056",
+"name": "Pasta integrale con pollo e pomodoro",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "d3000001-0000-0000-0000-000000000071",
+"name": "Pasta integrale con salmone e cavolo",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "d3000001-0000-0000-0000-000000000072",
+"name": "Pasta integrale con petto di tacchino e broccoli",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "d3c6cf5e-69e5-4683-abd3-85d86d8f830a",
+"name": "Zuppa di lenticchie",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d458356c-24b6-4175-b4d4-b0677ca05fe8",
+"name": "Branzino al limone in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d4a4ccda-9773-4393-a4a4-5d9225a0258c",
+"name": "Gamberi e zucchine in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d5e61b0e-efec-4602-bd1b-26dbeb087076",
+"name": "Filetti di nasello in padella al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d60d204e-35a1-4d24-98d5-fd3c18cf9dcd",
+"name": "Zucchine trifolate",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "d6a402c0-978c-4327-a687-d908b4a98ecf",
+"name": "Pera",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "d72178e0-a482-57ce-88b5-edf623c8ab57",
+"name": "Borlotti con verza e pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "d8d806b9-aa31-4653-9122-3a7bed583cba",
+"name": "Maiale e mele in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
+"name": "Borlotti con zucchine al limone",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "dbe51147-6b61-4fad-bee3-f0ac86821226",
+"name": "Cozze al pomodoro",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "dddddddd-0000-0000-0000-000000000001",
+"name": "Insalata mista",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "de2f6424-ebba-48df-b0f2-fb0fbaf8bb4a",
+"name": "Trancio di platessa al cartoccio veloce",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e0d04f92-2280-4eaf-9704-027b1f50d34e",
+"name": "Bevanda vegetale con fiocchi di mais senza glutine",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "e0f92d55-1242-5f4a-a086-ddb085650e81",
+"name": "Cannellini con pomodorini e cipolla",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e1111111-0000-0000-0000-000000000001",
+"name": "Farro con verdure e carciofi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "e1111111-0000-0000-0000-000000000002",
+"name": "Riso con zucca e funghi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "e1111111-0000-0000-0000-000000000003",
+"name": "Pasta con melanzane e pomodoro",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "e1111111-0000-0000-0000-000000000004",
+"name": "Lenticchie in umido con carote",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "e1111111-0000-0000-0000-000000000005",
+"name": "Pasta con broccoli e peperoncino",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "e2222222-0000-0000-0000-000000000001",
+"name": "Gamberi con zucchine",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e2222222-0000-0000-0000-000000000002",
+"name": "Trota al forno con asparagi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e2222222-0000-0000-0000-000000000004",
+"name": "Petto di tacchino con cavolo",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e45adac9-002d-497e-88a9-172e175373e6",
+"name": "Frittata di broccoli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e47bf4f2-ef8d-41f2-b22f-85096a8ad5ed",
+"name": "Pomodori al forno",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "e58925ab-a8f7-43c3-8363-7ae436c3a878",
+"name": "Purè di patate leggero",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "e61a45ed-8bab-4bfb-a367-c6fe0f635e8d",
+"name": "Sardine gratinate veloci",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e63b3c63-6e30-483b-b1c4-52a0c26bd687",
+"name": "Cannellini all'aceto rosso con cipolla e pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e6b06e0c-bc5d-4d3a-a09e-9eb3d2a5ae20",
+"name": "Gamberi e finocchi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "e9706ae9-28b8-5dbe-9fa6-d6a3ac61830f",
+"name": "Lenticchie con carote al rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "eb83768a-b432-4e0b-a924-cb68c857d1ac",
+"name": "Caponata leggera",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "eb96b3a3-655b-40ae-9c4c-b3910936bf93",
+"name": "Latte di soia",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "ebd4c848-3fd5-42f1-8fb2-2beeb71f7118",
+"name": "Cavolfiore gratinato al forno",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "ecddb9b8-6aaf-44de-aebc-fee009e7a509",
+"name": "Lenticchie e spinaci in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "ecea7040-3068-44f2-b4f6-ead15fe4b5d5",
+"name": "Cereali da colazione",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "eef92929-8545-46bb-8525-6b4d1fe05850",
+"name": "Fagioli rossi al rosmarino",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f1000001-0000-0000-0000-000000000001",
+"name": "Farro con zucca e funghi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "f1000001-0000-0000-0000-000000000002",
+"name": "Ceci e patate al forno",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "f1000001-0000-0000-0000-000000000003",
+"name": "Riso con carciofi",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "f1000001-0000-0000-0000-000000000004",
+"name": "Pasta con zucchine e mandorle",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "f1000001-0000-0000-0000-000000000005",
+"name": "Lenticchie con pomodoro",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "f1000001-0000-0000-0000-000000000006",
+"name": "Pasta con melanzane e peperoni",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "f1000001-0000-0000-0000-000000000008",
+"name": "Riso con spinaci e parmigiano",
+"paese": "italia",
+"slot": "primo"
+},
+{
+"id": "f2000001-0000-0000-0000-000000000001",
+"name": "Merluzzo con carciofi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f2000001-0000-0000-0000-000000000002",
+"name": "Pollo con funghi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f2000001-0000-0000-0000-000000000003",
+"name": "Tonno con fagioli",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f2000001-0000-0000-0000-000000000004",
+"name": "Salmone con zucca",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f2000001-0000-0000-0000-000000000006",
+"name": "Gamberi con pomodorini",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f24ba93b-9419-46ec-b099-bed3a3572125",
+"name": "Biscotti secchi",
+"paese": "italia",
+"slot": "colazione"
+},
+{
+"id": "f27a67f4-1547-4455-8e6d-07b33f2ed596",
+"name": "Pollo al limone e spinaci",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000001",
+"name": "Carciofi trifolati",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000002",
+"name": "Funghi trifolati",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000003",
+"name": "Cavolo saltato",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000004",
+"name": "Zucca al forno",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000005",
+"name": "Cipolle stufate",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000006",
+"name": "Patate al forno",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000007",
+"name": "Insalata di carote e arance",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000008",
+"name": "Melanzane al forno",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f3000001-0000-0000-0000-000000000010",
+"name": "Zucchine e carote julienne",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f32a0ec0-bd0b-431a-8bcb-850d44a659f7",
+"name": "Piselli e uova alla romana",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "f4000001-0000-0000-0000-000000000002",
+"name": "Yogurt con banana e cacao",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "f4000001-0000-0000-0000-000000000003",
+"name": "Cornflakes con latte e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "f4000001-0000-0000-0000-000000000006",
+"name": "Yogurt con pera e noci",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "f4000001-0000-0000-0000-000000000008",
+"name": "Pane tostato con mandorle e banana",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "f4000001-0000-0000-0000-000000000009",
+"name": "Cornflakes con yogurt e kiwi",
+"paese": "mediterraneo_generico",
+"slot": "colazione"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000001",
+"name": "Banana e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000002",
+"name": "Yogurt e noci",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000003",
+"name": "Pera e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000005",
+"name": "Mela e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000006",
+"name": "Banana e noci",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000007",
+"name": "Yogurt con banana e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000008",
+"name": "Arancia e cioccolato fondente",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f5000001-0000-0000-0000-000000000010",
+"name": "Pera e yogurt",
+"paese": "mediterraneo_generico",
+"slot": "spuntino"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000001",
+"name": "Yogurt con cioccolato fondente e noci",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000002",
+"name": "Banana con cioccolato fondente fuso",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000003",
+"name": "Macedonia con mandorle",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000004",
+"name": "Mele al forno con noci",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000005",
+"name": "Crema di ricotta e cacao",
+"paese": "italia",
+"slot": "dolce"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000007",
+"name": "Budino di banana",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000009",
+"name": "Frittelle di banana",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "f6000001-0000-0000-0000-000000000010",
+"name": "Kiwi con miele e mandorle",
+"paese": "mediterraneo_generico",
+"slot": "dolce"
+},
+{
+"id": "f7126097-76f3-4155-a0f1-cc2faf3119b5",
+"name": "Orzo perlato",
+"paese": "mediterraneo_generico",
+"slot": "contorno"
+},
+{
+"id": "f7eaa72a-08b3-4124-b0a6-11519288465a",
+"name": "Tacchino ai funghi",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
+"name": "Fave e piselli alla menta con aceto bianco",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "fdc0cd6b-53f1-4fb0-966f-8728c33fa23b",
+"name": "Frittata di spinaci e cipolla",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "fe51cad8-5beb-4cfc-8a69-12974154ddc7",
+"name": "Uova e broccoli in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "ff6d9cd1-4649-4f6b-9a8d-98174c1d69ef",
+"name": "Peperoni in padella",
+"paese": "italia",
+"slot": "contorno"
+},
+{
+"id": "ffaeafc7-a2fa-4d78-8ca9-93c8ec7a4c1a",
+"name": "Merluzzo e pomodorini in padella",
+"paese": "italia",
+"slot": "secondo"
+},
+{
+"id": "ffbc14cd-3e91-459c-b35c-2a1fd4ef9cc3",
+"name": "Uova sode con insalata di pomodori",
+"paese": "italia",
+"slot": "secondo"
+}
+]
