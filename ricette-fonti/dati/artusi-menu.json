@@ -1,0 +1,3792 @@
+[
+{
+"gruppo": "GENNAIO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Tortellini alla bolognese N. 9.",
+"canonica": "minestra in brodo",
+"ricette": [
+9
+],
+"ricette_titoli": [
+"Tortellini alla bolognese"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Cappone con contorno di riso N. 245.",
+"canonica": "lesso",
+"ricette": [
+245
+],
+"ricette_titoli": [
+"Riso per contorno"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Pasta siringa N. 183. — Crocchette di animelle N. 197.",
+"canonica": "fritto",
+"ricette": [
+183,
+197
+],
+"ricette_titoli": [
+"Bombe e pasta siringa",
+"Crocchette di animelle"
+],
+"ricette_categorie": [
+"fritto",
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Zampone o coteghino con Tortino di patate N. 446 o N. 447.",
+"canonica": "tramesso",
+"ricette": [
+446,
+447
+],
+"ricette_titoli": [
+"Tortino di patate I",
+"Tortino di patate II"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Sedani al sugo N. 412.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+412
+],
+"ricette_titoli": [
+"Sedani per contorno"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Tordi N. 528, e insalata.",
+"canonica": "arrosto",
+"ricette": [
+528
+],
+"ricette_titoli": [
+"Uccelli arrosto"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Torta ricciolina N. 579. — Pudding Cesarino N. 671.",
+"canonica": "dolce",
+"ricette": [
+579,
+671
+],
+"ricette_titoli": [
+"Torta ricciolina II",
+"Pudding Cesarino"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele, aranci e frutta secca.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-01"
+},
+{
+"gruppo": "GENNAIO",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Nocciuole di semolino N. 23 o Bomboline di patate N. 29.",
+"canonica": "minestra in brodo",
+"ricette": [
+23,
+29
+],
+"ricette_titoli": [
+"Minestra di nocciuole di semolino",
+"Minestra di bomboline di patate"
+],
+"ricette_categorie": [
+"minestra in brodo",
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Un pesce con contorno N. 459.",
+"canonica": "lesso",
+"ricette": [
+459
+],
+"ricette_titoli": [
+"Pesce lesso"
+],
+"ricette_categorie": [
+"pesce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Cignale dolce-forte o Lepre dolce-forte N. 285.",
+"canonica": "umido",
+"ricette": [
+285
+],
+"ricette_titoli": [
+"Cignale dolce-forte"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Pasticcini di pasta sfoglia ripieni di carne N. 161.",
+"canonica": "tramesso",
+"ricette": [
+161
+],
+"ricette_titoli": [
+"Ripieno di carne per pasticcini di pasta sfoglia"
+],
+"ricette_categorie": [
+"ripieno"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Rosbiffe allo spiede, con patate e insalata N. 521 o 522.",
+"canonica": "arrosto",
+"ricette": [
+521,
+522
+],
+"ricette_titoli": [
+"Roast-beef I",
+"Roast-beef II"
+],
+"ricette_categorie": [
+"arrosto",
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Pasta Margherita N. 576. — Bianco mangiare N. 681.",
+"canonica": "dolce",
+"ricette": [
+576,
+681
+],
+"ricette_titoli": [
+"Pasta Margherita",
+"Bianco mangiare"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele, mandarini e frutte secche diverse.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-02"
+},
+{
+"gruppo": "FEBBRAIO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Agnellotti N. 8.",
+"canonica": "minestra in brodo",
+"ricette": [
+8
+],
+"ricette_titoli": [
+"Tortellini all'italiana (Agnellotti)"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Pollo e vitella con Spinaci al sugo N. 448.",
+"canonica": "lesso",
+"ricette": [
+448
+],
+"ricette_titoli": [
+"Spinaci per contorno"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Rifreddo",
+"testo": "Pane di lepre N. 373.",
+"canonica": "rifreddo",
+"ricette": [
+373
+],
+"ricette_titoli": [
+"Pane di lepre"
+],
+"ricette_categorie": [
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Telline o arselle in salsa d'uovo N. 498.",
+"canonica": "tramesso",
+"ricette": [
+498
+],
+"ricette_titoli": [
+"Telline o arselle in salsa d'uovo"
+],
+"ricette_categorie": [
+"pesce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Cotolette di vitella di latte coi tartufi alla bolognese N. 312.",
+"canonica": "umido",
+"ricette": [
+312
+],
+"ricette_titoli": [
+"Cotolette di vitella di latte coi tartufi alla bolognese"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Uccelli e beccacce N. 528, con insalata.",
+"canonica": "arrosto",
+"ricette": [
+528
+],
+"ricette_titoli": [
+"Uccelli arrosto"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Savarin N. 563. — Crema alla francese N. 688.",
+"canonica": "dolce",
+"ricette": [
+563,
+688
+],
+"ricette_titoli": [
+"Savarin",
+"Crema alla francese"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele e frutte secche diverse.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-03"
+},
+{
+"gruppo": "FEBBRAIO",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Zuppa ripiena N. 32.",
+"canonica": "minestra in brodo",
+"ricette": [
+32
+],
+"ricette_titoli": [
+"Zuppa ripiena"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Crostini diversi N. 113.",
+"canonica": "antipasto",
+"ricette": [
+113
+],
+"ricette_titoli": [
+"Crostini diversi"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Pollastra con Passato di patate N. 443 o Cavolo verzotto N. 453.",
+"canonica": "lesso",
+"ricette": [
+443,
+453
+],
+"ricette_titoli": [
+"Passato di patate",
+"Cavolo verzotto per contorno"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Pasticcio di maccheroni N. 349.",
+"canonica": "umido",
+"ricette": [
+349
+],
+"ricette_titoli": [
+"Pasticcio di maccheroni"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Gallina di Faraone N. 546 e piccioni.",
+"canonica": "arrosto",
+"ricette": [
+546
+],
+"ricette_titoli": [
+"Gallina di Faraone"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Pizza alla napoletana N. 609. — Pezzo in gelo (_Biscuit_) N. 753.",
+"canonica": "dolce",
+"ricette": [
+609,
+753
+],
+"ricette_titoli": [
+"Pizza alla napoletana",
+"Pezzo in gelo (Biscuit)"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele, mandarini e frutta secca.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-04"
+},
+{
+"gruppo": "MARZO",
+"numero": 1,
+"titolo": "PRANZO DI MAGRO",
+"portate": [
+{
+"portata": "Minestra",
+"testo": "Zuppa di ranocchi N. 64 o Zuppa alla certosina N. 66.",
+"canonica": "minestra",
+"ricette": [
+64,
+66
+],
+"ricette_titoli": [
+"Zuppa di ranocchi",
+"Zuppa alla certosina"
+],
+"ricette_categorie": [
+"minestra asciutta",
+"minestra asciutta"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Crostini di caviale e acciughe N. 113.",
+"canonica": "antipasto",
+"ricette": [
+113
+],
+"ricette_titoli": [
+"Crostini diversi"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Pasticcio di magro N. 502 o Rotelle di palombo N. 464.",
+"canonica": "tramesso",
+"ricette": [
+502,
+464
+],
+"ricette_titoli": [
+"Pasticcio di magro",
+"Rotelle di palombo in salsa"
+],
+"ricette_categorie": [
+"pesce",
+"pesce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Sformato di spinaci N. 390.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+390
+],
+"ricette_titoli": [
+"Sformato di spinaci"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Pesce in gratella, con Salsa N. 131.",
+"canonica": "arrosto",
+"ricette": [
+131
+],
+"ricette_titoli": [
+"Salsa per pesce in gratella"
+],
+"ricette_categorie": [
+"salsa"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Tortelli di ceci N. 624. — Crema montata N. 689.",
+"canonica": "dolce",
+"ricette": [
+624,
+689
+],
+"ricette_titoli": [
+"Tortelli di ceci",
+"Crema montata"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta",
+"testo": "Pere, mele e frutta secca.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-05"
+},
+{
+"gruppo": "MARZO",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Passatelli all'uso di Romagna N. 20.",
+"canonica": "minestra in brodo",
+"ricette": [
+20
+],
+"ricette_titoli": [
+"Minestra di passatelli"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Un pesce grosso, con Salsa maionese N. 126.",
+"canonica": "lesso",
+"ricette": [
+126
+],
+"ricette_titoli": [
+"Salsa maionese"
+],
+"ricette_categorie": [
+"salsa"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Filetto alla finanziera N. 338.",
+"canonica": "umido",
+"ricette": [
+338
+],
+"ricette_titoli": [
+"Braciuole di castrato e filetto di vitella alla finanziera"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Crostini di capperi N. 108.",
+"canonica": "tramesso",
+"ricette": [
+108
+],
+"ricette_titoli": [
+"Crostini di capperi"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Braciuola di manzo ripiena N. 537.",
+"canonica": "arrosto",
+"ricette": [
+537
+],
+"ricette_titoli": [
+"Braciuola di manzo ripiena arrosto"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Torta mantovana N. 577. — Gelato di crema N. 759 o Gelato di torrone N. 768.",
+"canonica": "dolce",
+"ricette": [
+577,
+759,
+768
+],
+"ricette_titoli": [
+"Torta mantovana",
+"Gelato di crema",
+"Gelato di torrone"
+],
+"ricette_categorie": [
+"dolce",
+"gelato",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutte diverse e Biscotti N. 571.",
+"canonica": "frutta e formaggio",
+"ricette": [
+571
+],
+"ricette_titoli": [
+"Biscotti teneri"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-06"
+},
+{
+"gruppo": "APRILE",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Mattoncini di ricotta N. 25.",
+"canonica": "minestra in brodo",
+"ricette": [
+25
+],
+"ricette_titoli": [
+"Minestra di mattoncini di ricotta"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Vitella con sparagi in Salsa bianca N. 124.",
+"canonica": "lesso",
+"ricette": [
+124
+],
+"ricette_titoli": [
+"Salsa bianca"
+],
+"ricette_categorie": [
+"salsa"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Pagnottelle ripiene N. 239.",
+"canonica": "tramesso",
+"ricette": [
+239
+],
+"ricette_titoli": [
+"Pagnottelle ripiene"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Sformato di carciofi N. 391.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+391
+],
+"ricette_titoli": [
+"Sformato di carciofi"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Vitella di latte con insalata.",
+"canonica": "arrosto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Panettone Marietta N. 604. — Latte _brûlé_ N. 692, con Cialdoni N. 621.",
+"canonica": "dolce",
+"ricette": [
+604,
+692,
+621
+],
+"ricette_titoli": [
+"Panettone Marietta",
+"Latte brûlé",
+"Cialdoni"
+],
+"ricette_categorie": [
+"dolce",
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Baccelli, càtere ossia mandorle tenere col guscio, e Pasta Maddalena N. 608.",
+"canonica": "frutta e formaggio",
+"ricette": [
+608
+],
+"ricette_titoli": [
+"Pasta Maddalena"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-07"
+},
+{
+"gruppo": "APRILE",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Panata N. 11.",
+"canonica": "minestra in brodo",
+"ricette": [
+11
+],
+"ricette_titoli": [
+"Panata"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Krapfen N. 182.",
+"canonica": "fritto",
+"ricette": [
+182
+],
+"ricette_titoli": [
+"Krapfen I"
+],
+"ricette_categorie": [
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Pollo disossato ripieno N. 258, con piselli.",
+"canonica": "umido",
+"ricette": [
+258
+],
+"ricette_titoli": [
+"Pollo disossato ripieno"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Gnocchi alla romana N. 231.",
+"canonica": "tramesso",
+"ricette": [
+231
+],
+"ricette_titoli": [
+"Gnocchi alla romana"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Agnello pasquale con insalata e uova sode.",
+"canonica": "arrosto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Dolce alla napoletana N. 586. — Gelato di cioccolata N. 761.",
+"canonica": "dolce",
+"ricette": [
+586,
+761
+],
+"ricette_titoli": [
+"Dolce alla napoletana",
+"Gelato di cioccolata"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutta fresca di stagione e Stiacciata alla livornese N. 598.",
+"canonica": "frutta e formaggio",
+"ricette": [
+598
+],
+"ricette_titoli": [
+"Stiacciata alla livornese"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-08"
+},
+{
+"gruppo": "MAGGIO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Zuppa alla spagnuola N. 40.",
+"canonica": "minestra in brodo",
+"ricette": [
+40
+],
+"ricette_titoli": [
+"Zuppa alla spagnuola"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Crostini di fegatini di pollo N. 110.",
+"canonica": "antipasto",
+"ricette": [
+110
+],
+"ricette_titoli": [
+"Crostini di fegatini di pollo"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Umido incassato N. 350.",
+"canonica": "umido",
+"ricette": [
+350
+],
+"ricette_titoli": [
+"Umido incassato"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Piselli alla francese N. 424 o 425.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+424,
+425
+],
+"ricette_titoli": [
+"Piselli alla francese I",
+"Piselli alla francese II"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Braciuola di manzo ripiena N. 537, con patate novelline e insalata.",
+"canonica": "arrosto",
+"ricette": [
+537
+],
+"ricette_titoli": [
+"Braciuola di manzo ripiena arrosto"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Torta alla marengo N. 581. — Gelato di limone N. 754.",
+"canonica": "dolce",
+"ricette": [
+581,
+754
+],
+"ricette_titoli": [
+"Torta alla marengo",
+"Gelato di limone"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutte diverse e fragole lavate col Chianti o vino rosso e aggraziate con zucchero a velo e marsala.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-09"
+},
+{
+"gruppo": "MAGGIO",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Zuppa santé N. 36.",
+"canonica": "minestra in brodo",
+"ricette": [
+36
+],
+"ricette_titoli": [
+"Zuppa santé"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Composto alla bolognese N. 175. — Carciofi N. 186. — Zucchini N. 188.",
+"canonica": "fritto",
+"ricette": [
+175,
+186,
+188
+],
+"ricette_titoli": [
+"Fritto composto alla bolognese",
+"Carciofi fritti",
+"Zucchini fritti I"
+],
+"ricette_categorie": [
+"fritto",
+"fritto",
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Timballo di piccioni N. 279.",
+"canonica": "umido",
+"ricette": [
+279
+],
+"ricette_titoli": [
+"Timballo di piccioni"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Sparagi al burro N. 450.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+450
+],
+"ricette_titoli": [
+"Sparagi"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Vitella di latte, con contorno di Carciofi ritti N. 418.",
+"canonica": "arrosto",
+"ricette": [
+418
+],
+"ricette_titoli": [
+"Carciofi ritti"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Offelle di marzapane N. 615. — Gelato di fragole N. 755.",
+"canonica": "dolce",
+"ricette": [
+615,
+755
+],
+"ricette_titoli": [
+"Offelle di marzapane",
+"Gelato di fragole"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutta di stagione, e Amaretti N. 626 o N. 627.",
+"canonica": "frutta e formaggio",
+"ricette": [
+626,
+627
+],
+"ricette_titoli": [
+"Amaretti I",
+"Amaretti II"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-10"
+},
+{
+"gruppo": "GIUGNO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Strichetti alla bolognese N. 51.",
+"canonica": "minestra in brodo",
+"ricette": [
+51
+],
+"ricette_titoli": [
+"Strichetti alla bolognese"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Fegato di vitella di latte, animelle, cervello e funghi.",
+"canonica": "fritto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Piccioni coi piselli N. 354.",
+"canonica": "umido",
+"ricette": [
+354
+],
+"ricette_titoli": [
+"Piccione coi piselli"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Zucchini ripieni N. 377.",
+"canonica": "tramesso",
+"ricette": [
+377
+],
+"ricette_titoli": [
+"Zucchini ripieni"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Galletti di primo canto e insalata.",
+"canonica": "arrosto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Bocca di dama N. 585. — Gelato di visciole N. 762.",
+"canonica": "dolce",
+"ricette": [
+585,
+762
+],
+"ricette_titoli": [
+"Bocca di dama II",
+"Gelato di ciliege visciole"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutta di stagione e pasticcini di pasta _beignet_ N. 631.",
+"canonica": "frutta e formaggio",
+"ricette": [
+631
+],
+"ricette_titoli": [
+"Pasticcini di pasta beignet"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-11"
+},
+{
+"gruppo": "GIUGNO",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Zuppa di purè di piselli N. 35.",
+"canonica": "minestra in brodo",
+"ricette": [
+35
+],
+"ricette_titoli": [
+"Zuppa di purè di piselli, di grasso"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Cotolette di vitella di latte. — Crema N. 214. — Zucchini N. 188.",
+"canonica": "fritto",
+"ricette": [
+214,
+188
+],
+"ricette_titoli": [
+"Crema fritta I",
+"Zucchini fritti I"
+],
+"ricette_categorie": [
+"fritto",
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Di vitella rifatto N. 355, con contorno di funghi.",
+"canonica": "lesso",
+"ricette": [
+355
+],
+"ricette_titoli": [
+"Lesso rifatto"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Sformato di fagiolini N. 386.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+386
+],
+"ricette_titoli": [
+"Sformato di fagiuolini"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Galletti con Insalata maionese N. 251.",
+"canonica": "arrosto",
+"ricette": [
+251
+],
+"ricette_titoli": [
+"Insalata maionese"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Quattro quarti all'italiana N. 612. — Zuppa di visciole N. 678.",
+"canonica": "dolce",
+"ricette": [
+612,
+678
+],
+"ricette_titoli": [
+"Quattro quarti all'italiana",
+"Zuppa di visciole"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutta fresca di stagione.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-12"
+},
+{
+"gruppo": "LUGLIO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Bomboline di farina N. 24.",
+"canonica": "minestra in brodo",
+"ricette": [
+24
+],
+"ricette_titoli": [
+"Minestra di bomboline di farina"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Pollastra ripiena N. 160.",
+"canonica": "lesso",
+"ricette": [
+160
+],
+"ricette_titoli": [
+"Ripieno pei polli"
+],
+"ricette_categorie": [
+"ripieno"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Sformato di zucchini N. 451, ripieno di rigaglie e di bracioline di vitella di latte.",
+"canonica": "umido",
+"ricette": [
+451
+],
+"ricette_titoli": [
+"Sformato di zucchini passati"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "_Soufflet_ di Luisetta N. 704.",
+"canonica": "tramesso",
+"ricette": [
+704
+],
+"ricette_titoli": [
+"Soufflet di Luisetta"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Vitella di latte, con Insalata russa N. 454.",
+"canonica": "arrosto",
+"ricette": [
+454
+],
+"ricette_titoli": [
+"Insalata russa"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Biscotto alla sultana N. 574. — Gelatina di lampone in gelo N. 718.",
+"canonica": "dolce",
+"ricette": [
+574,
+718
+],
+"ricette_titoli": [
+"Biscotto alla sultana",
+"Gelatina di lampone in gelo"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pesche, albicocche ed altre di stagione.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-13"
+},
+{
+"gruppo": "LUGLIO",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Minestra di carne passata N. 19.",
+"canonica": "minestra in brodo",
+"ricette": [
+19
+],
+"ricette_titoli": [
+"Minestra di carne passata"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Fichi col prosciutto.",
+"canonica": "antipasto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Pollo disossato ripieno N. 258.",
+"canonica": "umido",
+"ricette": [
+258
+],
+"ricette_titoli": [
+"Pollo disossato ripieno"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Rifreddo",
+"testo": "Vitello tonnato N. 363.",
+"canonica": "rifreddo",
+"ricette": [
+363
+],
+"ricette_titoli": [
+"Vitello tonnato"
+],
+"ricette_categorie": [
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Pan di fegato N. 374.",
+"canonica": "tramesso",
+"ricette": [
+374
+],
+"ricette_titoli": [
+"Pan di fegato"
+],
+"ricette_categorie": [
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Piccioni e pollastri, con Insalata maionese N. 251.",
+"canonica": "arrosto",
+"ricette": [
+251
+],
+"ricette_titoli": [
+"Insalata maionese"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Plum-cake N. 673. — Croccante a bagno-maria in gelo N. 690.",
+"canonica": "dolce",
+"ricette": [
+673,
+690
+],
+"ricette_titoli": [
+"Plum-cake",
+"Croccante a bagno-maria"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutte diverse di stagione.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-14"
+},
+{
+"gruppo": "AGOSTO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Taglierini.",
+"canonica": "minestra in brodo",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Popone col prosciutto e vino generoso perchè giusta il proverbio: _Quando sole est in leone_ _Pone muliem in cantone_ _Bibe vinum cum sifone._",
+"canonica": "antipasto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Vitella, con Fagiuolini dall'occhio all'aretina N. 383, o con Fagiuolini con la balsamella N. 381.",
+"canonica": "lesso",
+"ricette": [
+383,
+381
+],
+"ricette_titoli": [
+"Fagiuolini dall'occhio in erba all'aretina",
+"Fagiuolini colla balsamella"
+],
+"ricette_categorie": [
+"erbaggi",
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "_Vol-au-vent_ ripieno di rigaglie N. 161.",
+"canonica": "tramesso",
+"ricette": [
+161
+],
+"ricette_titoli": [
+"Ripieno di carne per pasticcini di pasta sfoglia"
+],
+"ricette_categorie": [
+"ripieno"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Cotolette di vitella di latte col prosciutto N. 311.",
+"canonica": "umido",
+"ricette": [
+311
+],
+"ricette_titoli": [
+"Cotolette di vitella di latte in salsa d'uovo"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Tacchinotto N. 549, con insalata.",
+"canonica": "arrosto",
+"ricette": [
+549
+],
+"ricette_titoli": [
+"Tacchino"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Pere in composta N. 709. — Crema montata in gelo N. 689, oppure Bavarese lombarda N. 674.",
+"canonica": "dolce",
+"ricette": [
+709,
+689,
+674
+],
+"ricette_titoli": [
+"Pere in composta I",
+"Crema montata",
+"Bavarese lombarda"
+],
+"ricette_categorie": [
+"dolce",
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutte diverse di stagione.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-15"
+},
+{
+"gruppo": "AGOSTO",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Zuppa regina N. 39.",
+"canonica": "minestra in brodo",
+"ricette": [
+39
+],
+"ricette_titoli": [
+"Zuppa regina"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Arigusta con salsa maionese N. 476.",
+"canonica": "lesso",
+"ricette": [
+476
+],
+"ricette_titoli": [
+"Arigusta"
+],
+"ricette_categorie": [
+"pesce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Petti di pollo alla sauté N. 269.",
+"canonica": "umido",
+"ricette": [
+269
+],
+"ricette_titoli": [
+"Petti di pollo alla sautè"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Sformato di zucchini N. 451.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+451
+],
+"ricette_titoli": [
+"Sformato di zucchini passati"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Anatra domestica, piccioni e insalata.",
+"canonica": "arrosto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Pesche ripiene N. 697. — Gelato di lampone N. 756.",
+"canonica": "dolce",
+"ricette": [
+697,
+756
+],
+"ricette_titoli": [
+"Pesche ripiene",
+"Gelato di lampone"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Popone, fichi ed altre frutte di stagione.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-16"
+},
+{
+"gruppo": "SETTEMBRE",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Zuppa di ovoli N. 33.",
+"canonica": "minestra in brodo",
+"ricette": [
+33
+],
+"ricette_titoli": [
+"Zuppa di ovoli"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Fichi con prosciutto e acciughe salate.",
+"canonica": "antipasto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Bocconi di pane N. 223, ripieni di animelle e cervello.",
+"canonica": "fritto",
+"ricette": [
+223
+],
+"ricette_titoli": [
+"Bocconi di pane ripieni"
+],
+"ricette_categorie": [
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Sformato di funghi N. 452, ripieno di rigaglie.",
+"canonica": "tramesso",
+"ricette": [
+452
+],
+"ricette_titoli": [
+"Sformato di funghi"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Tacchinotto N. 549, con insalata, o Pollo alla Rudinì N. 544.",
+"canonica": "arrosto",
+"ricette": [
+549,
+544
+],
+"ricette_titoli": [
+"Tacchino",
+"Pollo alla Rudinì"
+],
+"ricette_categorie": [
+"arrosto",
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Babà N. 565. Gelato di latte di mandorle N. 773, o Zorama N. 774.",
+"canonica": "dolce",
+"ricette": [
+565,
+773,
+774
+],
+"ricette_titoli": [
+"Babà",
+"Gelato di latte di mandorle",
+"Zorama"
+],
+"ricette_categorie": [
+"dolce",
+"gelato",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pesche, uva ed altre frutte di stagione.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-17"
+},
+{
+"gruppo": "SETTEMBRE",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Minestra di semolino composta N. 15 o 16.",
+"canonica": "minestra in brodo",
+"ricette": [
+15,
+16
+],
+"ricette_titoli": [
+"Minestra di semolino composta I",
+"Minestra di semolino composta II"
+],
+"ricette_categorie": [
+"minestra in brodo",
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Sogliole, totani e funghi fritti.",
+"canonica": "fritto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Anatra domestica con Pappardelle all'aretina N. 91.",
+"canonica": "umido",
+"ricette": [
+91
+],
+"ricette_titoli": [
+"Pappardelle all'aretina"
+],
+"ricette_categorie": [
+"minestra asciutta"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Rosbiffe allo spiede con patate N. 521, e insalata.",
+"canonica": "arrosto",
+"ricette": [
+521
+],
+"ricette_titoli": [
+"Roast-beef I"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Crostata di conserva di frutta N. 616. — Budino di mandorle tostate N. 669.",
+"canonica": "dolce",
+"ricette": [
+616,
+669
+],
+"ricette_titoli": [
+"Crostate",
+"Budino di mandorle tostate"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutte diverse di stagione e cialdoni N. 621.",
+"canonica": "frutta e formaggio",
+"ricette": [
+621
+],
+"ricette_titoli": [
+"Cialdoni"
+],
+"ricette_categorie": [
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-18"
+},
+{
+"gruppo": "OTTOBRE",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Gnocchi N. 14.",
+"canonica": "minestra in brodo",
+"ricette": [
+14
+],
+"ricette_titoli": [
+"Gnocchi"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Cappone con spinaci.",
+"canonica": "lesso",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Rifreddo",
+"testo": "Lingua alla scarlatta N. 360, con Gelatina N. 3.",
+"canonica": "rifreddo",
+"ricette": [
+360,
+3
+],
+"ricette_titoli": [
+"Lingua alla scarlatta",
+"Gelatina"
+],
+"ricette_categorie": [
+"rifreddo",
+"brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Pasticcini di pasta sfoglia ripieni di carne N. 161.",
+"canonica": "tramesso",
+"ricette": [
+161
+],
+"ricette_titoli": [
+"Ripieno di carne per pasticcini di pasta sfoglia"
+],
+"ricette_categorie": [
+"ripieno"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Tordi con crostini N. 528 e insalata.",
+"canonica": "arrosto",
+"ricette": [
+528
+],
+"ricette_titoli": [
+"Uccelli arrosto"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Torta di zucca gialla N. 640. — Sformato di conserve N. 680.",
+"canonica": "dolce",
+"ricette": [
+640,
+680
+],
+"ricette_titoli": [
+"Torta di zucca gialla",
+"Sformato di conserve"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Frutte diverse e mandarini.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-19"
+},
+{
+"gruppo": "OTTOBRE",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Bomboline di riso N. 30.",
+"canonica": "minestra in brodo",
+"ricette": [
+30
+],
+"ricette_titoli": [
+"Minestra di bomboline di riso"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Costolette di agnello vestite N. 236.",
+"canonica": "fritto",
+"ricette": [
+236
+],
+"ricette_titoli": [
+"Costolette d'agnello vestite"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Triglie col prosciutto N. 468.",
+"canonica": "tramesso",
+"ricette": [
+468
+],
+"ricette_titoli": [
+"Triglie col prosciutto"
+],
+"ricette_categorie": [
+"pesce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Uccelli in salmì N. 283.",
+"canonica": "umido",
+"ricette": [
+283
+],
+"ricette_titoli": [
+"Uccelli in salmì"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Gallina di Faraone N. 546, e piccioni.",
+"canonica": "arrosto",
+"ricette": [
+546
+],
+"ricette_titoli": [
+"Gallina di Faraone"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Zuppa tartara N. 676. — Strudel N. 559, o Dolce alla napoletana N. 586.",
+"canonica": "dolce",
+"ricette": [
+676,
+559,
+586
+],
+"ricette_titoli": [
+"Zuppa tartara",
+"Strudel",
+"Dolce alla napoletana"
+],
+"ricette_categorie": [
+"dolce",
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele, nespole, sorbe, uva.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-20"
+},
+{
+"gruppo": "NOVEMBRE",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra",
+"testo": "Maccheroni alla francese N. 84, o Zuppa col sugo di carne N. 38.",
+"canonica": "minestra",
+"ricette": [
+84,
+38
+],
+"ricette_titoli": [
+"Maccheroni alla francese",
+"Zuppa sul sugo di carne"
+],
+"ricette_categorie": [
+"minestra asciutta",
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Germano con contorno di lenticchie intere o cavolo nero N. 270.",
+"canonica": "umido",
+"ricette": [
+270
+],
+"ricette_titoli": [
+"Germano ossia anatra selvatica I"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Pane di lepre N. 373.",
+"canonica": "tramesso",
+"ricette": [
+373
+],
+"ricette_titoli": [
+"Pane di lepre"
+],
+"ricette_categorie": [
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Cavolfiore colla _balsamella_ N. 431, o Sformato di cavolfiore N. 387.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+431,
+387
+],
+"ricette_titoli": [
+"Cavolfiore colla balsamella",
+"Sformato di cavolfiore"
+],
+"ricette_categorie": [
+"dolce",
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Sfilettato tartufato N. 523.",
+"canonica": "arrosto",
+"ricette": [
+523
+],
+"ricette_titoli": [
+"Sfilettato tartufato"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Sformato di savoiardi N. 684. — Gelatina di arancio in gelo N. 714.",
+"canonica": "dolce",
+"ricette": [
+684,
+714
+],
+"ricette_titoli": [
+"Sformato di savoiardi con lo zabaione",
+"Gelatina di arancio in gelo"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele, aranci e frutta secca.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-21"
+},
+{
+"gruppo": "NOVEMBRE",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Tortellini di carne di piccione N. 10, o Zuppa di zucca gialla N. 34.",
+"canonica": "minestra in brodo",
+"ricette": [
+10,
+34
+],
+"ricette_titoli": [
+"Tortellini di carne di piccione",
+"Zuppa di zucca gialla"
+],
+"ricette_categorie": [
+"minestra in brodo",
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Crostini di tartufi N. 109.",
+"canonica": "antipasto",
+"ricette": [
+109
+],
+"ricette_titoli": [
+"Crostini di tartufi"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Pollastra ripiena N. 160.",
+"canonica": "lesso",
+"ricette": [
+160
+],
+"ricette_titoli": [
+"Ripieno pei polli"
+],
+"ricette_categorie": [
+"ripieno"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Coteghino fasciato N. 322.",
+"canonica": "umido",
+"ricette": [
+322
+],
+"ricette_titoli": [
+"Coteghino fasciato"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Sformato di spinaci N. 390, o di finocchi N. 392.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+390,
+392
+],
+"ricette_titoli": [
+"Sformato di spinaci",
+"Sformato di finocchi"
+],
+"ricette_categorie": [
+"erbaggi",
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Pesce di maiale N. 552, e Uccelli N. 528.",
+"canonica": "arrosto",
+"ricette": [
+552,
+528
+],
+"ricette_titoli": [
+"Pesce di maiale arrosto",
+"Uccelli arrosto"
+],
+"ricette_categorie": [
+"arrosto",
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Presnitz N. 560. — Pasticcio a sorpresa N. 713, o Sformato di savoiardi con lo zabaione N. 684.",
+"canonica": "dolce",
+"ricette": [
+560,
+713,
+684
+],
+"ricette_titoli": [
+"Presnitz",
+"Pasticcio a sorpresa",
+"Sformato di savoiardi con lo zabaione"
+],
+"ricette_categorie": [
+"dolce",
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele, mandarini e frutta secca.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-22"
+},
+{
+"gruppo": "DICEMBRE",
+"numero": 1,
+"titolo": "PRANZO DI MAGRO",
+"portate": [
+{
+"portata": "Minestra",
+"testo": "Tortelli N. 55, o Risotto colle telline N. 72.",
+"canonica": "minestra",
+"ricette": [
+55,
+72
+],
+"ricette_titoli": [
+"Tortelli",
+"Risotto colle telline"
+],
+"ricette_categorie": [
+"minestra asciutta",
+"minestra asciutta"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Crostini col caviale, con acciughe, olio e agro di limone N. 113.",
+"canonica": "antipasto",
+"ricette": [
+113
+],
+"ricette_titoli": [
+"Crostini diversi"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Sogliole, totani e triglie.",
+"canonica": "fritto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Cardoni colla _balsamella_ N. 407, o Crescioni N. 195.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+407,
+195
+],
+"ricette_titoli": [
+"Cardoni con la balsamella",
+"Crescioni"
+],
+"ricette_categorie": [
+"erbaggi",
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Anguilla od altro pesce.",
+"canonica": "arrosto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Croccante N. 617. — Mele in gelatina N. 696. — Aranci a fette, aggraziati con zucchero a velo e alkermes.",
+"canonica": "dolce",
+"ricette": [
+617,
+696
+],
+"ricette_titoli": [
+"Croccante",
+"Mele in gelatina"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta",
+"testo": "Pere, mele e frutta secca.",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-23"
+},
+{
+"gruppo": "DICEMBRE",
+"numero": 2,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra",
+"testo": "Cappelletti all'uso di Romagna N. 7.",
+"canonica": "minestra",
+"ricette": [
+7
+],
+"ricette_titoli": [
+"Cappelletti all'uso di Romagna"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Sformato della signora Adele N. 346.",
+"canonica": "umido",
+"ricette": [
+346
+],
+"ricette_titoli": [
+"Sformato della signora Adele"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Rifreddo",
+"testo": "Cappone in galantina N. 366, o Tordi disossati in gelatina N. 368.",
+"canonica": "rifreddo",
+"ricette": [
+366,
+368
+],
+"ricette_titoli": [
+"Cappone in galantina",
+"Tordi disossati in gelatina"
+],
+"ricette_categorie": [
+"rifreddo",
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Di lepre N. 531, o di beccaccia N. 112, e insalata.",
+"canonica": "arrosto",
+"ricette": [
+531,
+112
+],
+"ricette_titoli": [
+"Arrosto di lepre I",
+"Crostini di beccaccia"
+],
+"ricette_categorie": [
+"arrosto",
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Panforte. — Torta di pane bruno alla tedesca N. 644. — Plum-pudding N. 672.",
+"canonica": "dolce",
+"ricette": [
+644,
+672
+],
+"ricette_titoli": [
+"Torta di pane bruno alla tedesca",
+"Plum-pudding"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Frutta e formaggio",
+"testo": "Pere, mele, mandarini e datteri. CAPO D'ANNO",
+"canonica": "frutta e formaggio",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Minestra in brodo",
+"testo": "Composto dei cappelletti di Romagna N. 7, senza sfoglia.",
+"canonica": "minestra in brodo",
+"ricette": [
+7
+],
+"ricette_titoli": [
+"Cappelletti all'uso di Romagna"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Cotolette imbottite N. 220.",
+"canonica": "fritto",
+"ricette": [
+220
+],
+"ricette_titoli": [
+"Cotolette imbottite"
+],
+"ricette_categorie": [
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Bue alla brace N. 298, con carote, o Cotolette coi tartufi N. 312.",
+"canonica": "umido",
+"ricette": [
+298,
+312
+],
+"ricette_titoli": [
+"Bue alla brace",
+"Cotolette di vitella di latte coi tartufi alla bolognese"
+],
+"ricette_categorie": [
+"umido",
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Rifreddo",
+"testo": "Pasticcio di cacciagione N. 370.",
+"canonica": "rifreddo",
+"ricette": [
+370
+],
+"ricette_titoli": [
+"Pasticcio freddo di cacciagione"
+],
+"ricette_categorie": [
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Anatra domestica e Piccioni N. 528, con insalata.",
+"canonica": "arrosto",
+"ricette": [
+528
+],
+"ricette_titoli": [
+"Uccelli arrosto"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "_Gâteau à la noisette_ N. 564. — Dolce Torino N. 649.",
+"canonica": "dolce",
+"ricette": [
+564,
+649
+],
+"ricette_titoli": [
+"Gâteau à la noisette",
+"Dolce Torino"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-24"
+},
+{
+"gruppo": "FESTA DELLA BEFANA",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Zuppa alla spagnola N. 40.",
+"canonica": "minestra in brodo",
+"ricette": [
+40
+],
+"ricette_titoli": [
+"Zuppa alla spagnuola"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Animelle o cervello misto col Fritto alla Garisenda N. 224.",
+"canonica": "fritto",
+"ricette": [
+224
+],
+"ricette_titoli": [
+"Fritto alla garisenda"
+],
+"ricette_categorie": [
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Cappone, con sedani al sugo N. 412.",
+"canonica": "lesso",
+"ricette": [
+412
+],
+"ricette_titoli": [
+"Sedani per contorno"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Sformato di riso col sugo guarnito di rigaglie N. 345.",
+"canonica": "umido",
+"ricette": [
+345
+],
+"ricette_titoli": [
+"Sformato di riso col sugo guarnito di rigaglie"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Tordi N. 528, o Beccacce coi crostini N. 112.",
+"canonica": "arrosto",
+"ricette": [
+528,
+112
+],
+"ricette_titoli": [
+"Uccelli arrosto",
+"Crostini di beccaccia"
+],
+"ricette_categorie": [
+"arrosto",
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Sfogliata di marzapane N. 566. — Pasticcini di pasta _beignet_ coperti di cioccolata N. 647 o Dolce Roma N. 648.",
+"canonica": "dolce",
+"ricette": [
+566,
+647,
+648
+],
+"ricette_titoli": [
+"Sfogliata di marzapane",
+"Pasticcini di pasta beignet coperti di cioccolata",
+"Dolce Roma"
+],
+"ricette_categorie": [
+"dolce",
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-25"
+},
+{
+"gruppo": "BERLINGACCIO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra asciutta",
+"testo": "Pappardelle con la lepre N. 95, o Maccheroni alla bolognese N. 87.",
+"canonica": "minestra asciutta",
+"ricette": [
+95,
+87
+],
+"ricette_titoli": [
+"Pappardelle colla lepre I",
+"Maccheroni alla bolognese"
+],
+"ricette_categorie": [
+"minestra asciutta",
+"minestra asciutta"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Crostini di tartufi N. 109.",
+"canonica": "antipasto",
+"ricette": [
+109
+],
+"ricette_titoli": [
+"Crostini di tartufi"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umidi",
+"testo": "Budino alla genovese N. 347.",
+"canonica": "umido",
+"ricette": [
+347
+],
+"ricette_titoli": [
+"Budino alla genovese"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Zampone o Salame dal sugo di Ferrara N. 238, con _Sauer-kraut_ N. 433.",
+"canonica": "tramesso",
+"ricette": [
+238,
+433
+],
+"ricette_titoli": [
+"Salami dal sugo di Ferrara",
+"Sauer-kraut II"
+],
+"ricette_categorie": [
+"tramesso",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Cappone con insalata, o Cappone tartufato N. 540.",
+"canonica": "arrosto",
+"ricette": [
+540
+],
+"ricette_titoli": [
+"Cappone arrosto tartufato"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Dolce Torino N. 649, e Gelato di aranci N. 763.",
+"canonica": "dolce",
+"ricette": [
+649,
+763
+],
+"ricette_titoli": [
+"Dolce Torino",
+"Gelato di aranci"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-26"
+},
+{
+"gruppo": "PRANZO DI QUARESIMA",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra",
+"testo": "Zuppa nel brodo di pesce N. 65, o Zuppa alla certosina N. 66.",
+"canonica": "minestra",
+"ricette": [
+65,
+66
+],
+"ricette_titoli": [
+"Zuppa col brodo di muggine",
+"Zuppa alla certosina"
+],
+"ricette_categorie": [
+"minestra asciutta",
+"minestra asciutta"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Baccalà montebianco N. 118, con Crostini di caviale N. 113.",
+"canonica": "antipasto",
+"ricette": [
+118,
+113
+],
+"ricette_titoli": [
+"Baccalà montebianco",
+"Crostini diversi"
+],
+"ricette_categorie": [
+"antipasto",
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Pesce con Salsa genovese N. 134.",
+"canonica": "lesso",
+"ricette": [
+134
+],
+"ricette_titoli": [
+"Salsa genovese per pesce lesso"
+],
+"ricette_categorie": [
+"salsa"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Gnocchi alla romana N. 231.",
+"canonica": "tramesso",
+"ricette": [
+231
+],
+"ricette_titoli": [
+"Gnocchi alla romana"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Pesce a taglio in umido N. 461.",
+"canonica": "umido",
+"ricette": [
+461
+],
+"ricette_titoli": [
+"Pesce a taglio in umido"
+],
+"ricette_categorie": [
+"pesce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Anguilla N. 491.",
+"canonica": "arrosto",
+"ricette": [
+491
+],
+"ricette_titoli": [
+"Anguilla arrosto"
+],
+"ricette_categorie": [
+"pesce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Pasticcini di marzapane N. 628, e Gelato di pistacchi N. 767. PASQUA D'UOVO",
+"canonica": "dolce",
+"ricette": [
+628,
+767
+],
+"ricette_titoli": [
+"Pasticcini di marzapane",
+"Gelato di pistacchi"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Minestra in brodo",
+"testo": "Panata N. 11, o Minestra del Paradiso N. 18.",
+"canonica": "minestra in brodo",
+"ricette": [
+11,
+18
+],
+"ricette_titoli": [
+"Panata",
+"Minestra del paradiso"
+],
+"ricette_categorie": [
+"minestra in brodo",
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Carciofi, animelle e Bocconi di pane ripieni N. 223.",
+"canonica": "fritto",
+"ricette": [
+223
+],
+"ricette_titoli": [
+"Bocconi di pane ripieni"
+],
+"ricette_categorie": [
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Manicaretto di piccioni N. 278.",
+"canonica": "umido",
+"ricette": [
+278
+],
+"ricette_titoli": [
+"Manicaretto di piccioni"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "_Soufflet_ di farina di patate N. 705, o Gnocchi alla romana N. 231.",
+"canonica": "tramesso",
+"ricette": [
+705,
+231
+],
+"ricette_titoli": [
+"Soufflet di farina di patate",
+"Gnocchi alla romana"
+],
+"ricette_categorie": [
+"dolce",
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Agnello e insalata.",
+"canonica": "arrosto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Latte alla portoghese N. 693. — Stiacciata alla livornese N. 598.",
+"canonica": "dolce",
+"ricette": [
+693,
+598
+],
+"ricette_titoli": [
+"Latte alla portoghese",
+"Stiacciata alla livornese"
+],
+"ricette_categorie": [
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-27"
+},
+{
+"gruppo": "PASQUA DI ROSE",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Minestra di semolino composta N. 16, o di carne passata N. 19.",
+"canonica": "minestra in brodo",
+"ricette": [
+16,
+19
+],
+"ricette_titoli": [
+"Minestra di semolino composta II",
+"Minestra di carne passata"
+],
+"ricette_categorie": [
+"minestra in brodo",
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Pollastra ingrassata, con Sparagi in salsa N. 124.",
+"canonica": "lesso",
+"ricette": [
+124
+],
+"ricette_titoli": [
+"Salsa bianca"
+],
+"ricette_categorie": [
+"salsa"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Vitella di latte in guazzetto N. 325, con Zucchini ripieni N. 377, o Umido incassato N. 350.",
+"canonica": "umido",
+"ricette": [
+325,
+377,
+350
+],
+"ricette_titoli": [
+"Vitella di latte in guazzetto",
+"Zucchini ripieni",
+"Umido incassato"
+],
+"ricette_categorie": [
+"umido",
+"erbaggi",
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Sformato di fagiuolini N. 386.",
+"canonica": "tramesso",
+"ricette": [
+386
+],
+"ricette_titoli": [
+"Sformato di fagiuolini"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Quagliette N. 536, con Insalata maionese N. 251.",
+"canonica": "arrosto",
+"ricette": [
+536,
+251
+],
+"ricette_titoli": [
+"Quagliette",
+"Insalata maionese"
+],
+"ricette_categorie": [
+"arrosto",
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Zuppa inglese N. 675, e Macedonia N. 772.",
+"canonica": "dolce",
+"ricette": [
+675,
+772
+],
+"ricette_titoli": [
+"Zuppa inglese",
+"Macedonia"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-28"
+},
+{
+"gruppo": "FESTA DELLO STATUTO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Passatelli di semolino N. 48.",
+"canonica": "minestra in brodo",
+"ricette": [
+48
+],
+"ricette_titoli": [
+"Passatelli di semolino"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Pollo dorato N. 205 o 206, con Perine di riso N. 202.",
+"canonica": "fritto",
+"ricette": [
+205,
+206,
+202
+],
+"ricette_titoli": [
+"Pollo dorato I",
+"Pollo dorato II",
+"Perine di riso"
+],
+"ricette_categorie": [
+"fritto",
+"fritto",
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Timballo di piccioni N. 279.",
+"canonica": "umido",
+"ricette": [
+279
+],
+"ricette_titoli": [
+"Timballo di piccioni"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Erbaggi",
+"testo": "Fagiuolini con la _balsamella_ N. 381.",
+"canonica": "contorno (erbaggi)",
+"ricette": [
+381
+],
+"ricette_titoli": [
+"Fagiuolini colla balsamella"
+],
+"ricette_categorie": [
+"erbaggi"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Lombata di vitella di latte N. 524, con patate e insalata.",
+"canonica": "arrosto",
+"ricette": [
+524
+],
+"ricette_titoli": [
+"Arrosto di vitella di latte"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Torta alla marengo N. 581. — Gelato di ribes N. 764.",
+"canonica": "dolce",
+"ricette": [
+581,
+764
+],
+"ricette_titoli": [
+"Torta alla marengo",
+"Gelato di ribes"
+],
+"ricette_categorie": [
+"dolce",
+"gelato"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-29"
+},
+{
+"gruppo": "QUINDICI AGOSTO",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Riso con le quaglie N. 44, o Minestra di semolino composta N. 16.",
+"canonica": "minestra in brodo",
+"ricette": [
+44,
+16
+],
+"ricette_titoli": [
+"Quaglie col riso",
+"Minestra di semolino composta II"
+],
+"ricette_categorie": [
+"minestra in brodo",
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Pasta siringa N. 183. — Fritto alla romana N. 176.",
+"canonica": "fritto",
+"ricette": [
+183,
+176
+],
+"ricette_titoli": [
+"Bombe e pasta siringa",
+"Fritto alla romana I"
+],
+"ricette_categorie": [
+"fritto",
+"fritto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Bue alla moda N. 297, con Tortino di zucchini N. 445.",
+"canonica": "umido",
+"ricette": [
+297,
+445
+],
+"ricette_titoli": [
+"Bue alla moda",
+"Tortino di zucchini"
+],
+"ricette_categorie": [
+"umido",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Pollo in salsa tonnata N. 365.",
+"canonica": "tramesso",
+"ricette": [
+365
+],
+"ricette_titoli": [
+"Pollo in salsa tonnata"
+],
+"ricette_categorie": [
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Pollastri giovani con insalata.",
+"canonica": "arrosto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Babà N. 565, o Dolce alla napoletana N. 586. — Spumone di the N. 771, o Gelato di cioccolata N. 761.",
+"canonica": "dolce",
+"ricette": [
+565,
+586,
+771,
+761
+],
+"ricette_titoli": [
+"Babà",
+"Dolce alla napoletana",
+"Spumone di the",
+"Gelato di cioccolata"
+],
+"ricette_categorie": [
+"dolce",
+"dolce",
+"gelato",
+"gelato"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-30"
+},
+{
+"gruppo": "OTTO SETTEMBRE",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Risotto alla milanese III N. 80.",
+"canonica": "minestra in brodo",
+"ricette": [
+80
+],
+"ricette_titoli": [
+"Risotto alla milanese III"
+],
+"ricette_categorie": [
+"minestra asciutta"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Fritto",
+"testo": "Sogliole, totani e funghi.",
+"canonica": "fritto",
+"ricette": [],
+"ricette_titoli": [],
+"ricette_categorie": [],
+"ricette_non_trovate": []
+},
+{
+"portata": "Umido",
+"testo": "Fricassea di muscolo di vitella di latte N. 256.",
+"canonica": "umido",
+"ricette": [
+256
+],
+"ricette_titoli": [
+"Fricassea"
+],
+"ricette_categorie": [
+"umido"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Tramesso",
+"testo": "Crostini di capperi N. 108, o Soufflet di farina di patate N. 705.",
+"canonica": "tramesso",
+"ricette": [
+108,
+705
+],
+"ricette_titoli": [
+"Crostini di capperi",
+"Soufflet di farina di patate"
+],
+"ricette_categorie": [
+"antipasto",
+"dolce"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Cosciotto di castrato N. 530.",
+"canonica": "arrosto",
+"ricette": [
+530
+],
+"ricette_titoli": [
+"Cosciotto di castrato arrosto"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Torta coi pinoli N. 582. — Biscotto da servirsi con lo zabaione N. 683, o Budino di cioccolata N. 667, coperto di panna montata.",
+"canonica": "dolce",
+"ricette": [
+582,
+683,
+667
+],
+"ricette_titoli": [
+"Torta coi pinoli",
+"Biscotto da servirsi con lo zabaione",
+"Budino di cioccolata"
+],
+"ricette_categorie": [
+"dolce",
+"dolce",
+"dolce"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-31"
+},
+{
+"gruppo": "FESTA DI NATALE",
+"numero": 1,
+"titolo": null,
+"portate": [
+{
+"portata": "Minestra in brodo",
+"testo": "Cappelletti all'uso di Romagna N. 7.",
+"canonica": "minestra in brodo",
+"ricette": [
+7
+],
+"ricette_titoli": [
+"Cappelletti all'uso di Romagna"
+],
+"ricette_categorie": [
+"minestra in brodo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Principii",
+"testo": "Crostini di fegatini di pollo N. 110.",
+"canonica": "antipasto",
+"ricette": [
+110
+],
+"ricette_titoli": [
+"Crostini di fegatini di pollo"
+],
+"ricette_categorie": [
+"antipasto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Lesso",
+"testo": "Cappone, con uno Sformato di riso verde N. 245.",
+"canonica": "lesso",
+"ricette": [
+245
+],
+"ricette_titoli": [
+"Riso per contorno"
+],
+"ricette_categorie": [
+"tramesso"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Rifreddo",
+"testo": "Pasticcio di lepre N. 372.",
+"canonica": "rifreddo",
+"ricette": [
+372
+],
+"ricette_titoli": [
+"Pasticcio di lepre"
+],
+"ricette_categorie": [
+"rifreddo"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Arrosto",
+"testo": "Gallina di Faraone N. 546, e uccelli.",
+"canonica": "arrosto",
+"ricette": [
+546
+],
+"ricette_titoli": [
+"Gallina di Faraone"
+],
+"ricette_categorie": [
+"arrosto"
+],
+"ricette_non_trovate": []
+},
+{
+"portata": "Dolci",
+"testo": "Panforte di Siena. — Pane certosino di Bologna. — Gelato di mandorle tostate N. 759.",
+"canonica": "dolce",
+"ricette": [
+759
+],
+"ricette_titoli": [
+"Gelato di crema"
+],
+"ricette_categorie": [
+"gelato"
+],
+"ricette_non_trovate": []
+}
+],
+"id": "menu-32"
+}
+]

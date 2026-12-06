@@ -1,0 +1,174 @@
+food_id,food_nome,usato_nelle_coppie,n_totale,n_granita,n_artusi,n_focolare,n_genovese
+173468,Sale,no (sale),1043,0,446,244,353
+acqua_it,Acqua,no (acqua),980,0,380,295,305
+burro_it,Burro,no (grasso da cottura),950,17,472,245,216
+171413,Olio di oliva,no (grasso da cottura),697,85,248,127,237
+uovo_grande_it,Uovo,si,642,30,379,60,173
+pepe_nero_it,Pepe nero,no (pepe),631,70,317,143,101
+zucchero_it,Zucchero,no (dolcificante),523,1,264,181,77
+farina_00_it,Farina 00,si,496,18,228,142,108
+170000,Cipolle,si,439,28,144,122,145
+limone_it,Limone,si,398,9,204,88,97
+parmigiano_it,Parmigiano,si,386,36,205,22,123
+latte_ps_it,Latte parzialmente scremato,si,371,5,160,154,52
+prezzemolo_it,Prezzemolo,no (erba),364,28,140,64,132
+pane_comune_crea,Pane,si,322,18,135,89,80
+169230,Aglio,no (aglio),298,37,101,58,102
+170457,Pomodoro,si,296,33,123,71,69
+167811,Lardo di maiale,no (grasso da cottura),280,4,116,143,17
+vitello_it,Vitello,si,235,5,90,54,86
+sedano_it,Sedano,si,195,13,88,32,62
+pasta_it,Pasta di semola,si,194,35,70,22,67
+manzo_magro_arg_it,Manzo magro,si,185,12,54,55,64
+pangrattato_it,Pangrattato,si,171,0,68,53,50
+170393,Carota,si,166,15,75,32,44
+aceto_vino_it,Aceto di vino,no (aceto),160,2,48,61,49
+171077,Petto di pollo,si,156,6,84,19,47
+funghi_it,Funghi,si,148,3,52,5,88
+167871,Prosciutto extra magro,si,136,9,103,2,22
+170028,Patate bianche,si,131,14,44,40,33
+cannella_it,Cannella,no (spezia),123,3,41,50,29
+168877,Riso bianco,si,121,10,56,23,32
+vino_bianco_it,Vino bianco,no (vino/liquore),103,0,30,27,46
+mandorle_it,Mandorle,si,99,1,58,29,11
+maiale_lonza_it,Lonza di maiale,si,98,3,29,51,15
+noce_moscata_it,Noce moscata,no (spezia),93,8,62,14,9
+polenta_cruda_it,Polenta,si,93,0,18,64,11
+acciughe_it,Acciughe,si,89,4,38,16,31
+formaggio_stagionato_it,Formaggio stagionato,si,84,3,23,45,13
+agnello_it,Spalla di agnello,si,83,0,34,31,18
+vaniglia_it,Vaniglia,no (aroma),82,0,59,15,8
+170419,Piselli,si,78,7,31,12,28
+169975,Cavolo,si,70,3,22,27,18
+rosmarino_it,Rosmarino,no (erba),68,14,18,10,26
+171321,Chiodi di garofano,no (spezia),68,2,18,28,20
+pinoli_it,Pinoli,si,68,1,23,14,30
+salvia_it,Salvia,no (erba),60,3,23,18,16
+noci_it,Noci,si,59,0,22,31,6
+uva_it,Uva,si,58,0,40,12,6
+fegato_vitello_it,Fegato di vitello,si,58,0,16,23,19
+lattuga_it,Lattuga,si,57,0,8,30,19
+cioccolato_fondente_it,Cioccolato fondente,si,56,0,31,17,8
+171631,Salsiccia italiana di maiale,si,55,6,13,22,14
+basilico_it,Basilico fresco,no (erba),54,9,19,8,18
+semola_it,Semola di grano duro,si,52,5,23,16,8
+carciofi_it,Carciofi,si,51,1,17,2,31
+panna_it,Panna fresca,si,50,4,26,1,19
+mela_it,Mela,si,48,0,18,22,8
+170917,Alloro,no (erba),47,6,13,11,17
+lievito_birra_it,Lievito di birra,no (lievito),47,0,15,25,7
+spinaci_it,Spinaci,si,47,0,22,7,18
+marmellata_it,Marmellata,si,46,0,17,15,14
+169291,Zucchina,si,45,9,16,3,17
+170196,Lingua di manzo,si,44,0,33,7,4
+168448,Zucca,si,42,3,8,11,20
+uvetta_it,Uvetta,si,41,0,29,6,6
+biscotti_secchi_it,Biscotti secchi,si,41,0,18,11,12
+171060,Fegato di pollo,si,39,0,33,2,4
+capperi_it,Capperi,si,38,5,19,0,14
+fagiolini_it,Fagiolini,si,38,0,13,8,17
+fagioli_cannellini_it,Fagioli cannellini,si,37,1,12,12,12
+pesche_it,Pesche,si,35,0,12,11,12
+salame_it,Salame Milano,si,33,1,13,15,4
+169698,Amido di mais,si,33,2,24,2,5
+finocchi_it,Finocchi,si,33,0,13,5,15
+castagne_it,Castagne,si,33,0,11,8,14
+ricotta_it,Ricotta,si,32,4,15,7,6
+maggiorana_it,Maggiorana,no (erba),31,1,0,14,16
+bietola_it,Bietola,si,31,0,15,3,13
+baccala_it,Baccalà,si,30,0,11,5,14
+melanzana_it,Melanzane,si,29,6,5,1,17
+pera_it,Pera,si,29,0,7,16,6
+timo_it,Timo fresco,no (erba),28,15,3,9,1
+171328,Origano secco,no (erba),27,6,1,1,19
+169905,Piccione,si,27,0,10,5,12
+tonno_fresco_it,Tonno fresco,si,26,6,8,2,10
+caffe_it,Caffè espresso,si,26,0,16,6,4
+rapa_it,Rapa,si,24,0,5,14,5
+albicocche_it,Albicocche,si,24,0,14,4,6
+prugne_it,Prugna,si,24,0,7,13,4
+169094,Olive,si,23,6,8,0,9
+pancetta_it,Pancetta,si,21,14,1,2,4
+vino_rosso_it,Vino rosso,no (vino/liquore),21,0,12,9,0
+175040,Bicarbonato di sodio,no (lievito),21,0,15,6,0
+172803,Lievito chimico (per dolci),no (lievito),21,0,8,13,0
+anguilla_it,Anguilla,si,20,0,12,3,5
+171098,Petto di tacchino senza pelle,si,18,0,12,2,4
+nasello_it,Nasello,si,18,0,7,1,10
+arancia_it,Arancia,si,18,0,8,3,7
+ciliegie_it,Ciliegie,si,18,0,8,4,6
+lamponi_it,Lamponi,si,18,0,10,4,4
+peperone_rosso_it,Peperone rosso,si,17,2,4,8,3
+cavolo_verza_it,Cavolo verza,si,17,0,9,8,0
+cetrioli_it,Cetrioli,si,16,1,2,7,6
+erba_cipollina_it,Erba cipollina,no (erba),16,3,4,8,1
+porri_it,Porri,si,16,1,0,15,0
+coniglio_it,Coniglio,si,16,0,5,8,3
+pistacchi_it,Pistacchio,si,16,0,5,0,11
+savoiardi_it,Savoiardi,si,16,0,16,0,0
+fragole_it,Fragole,si,16,0,7,1,8
+scalogno_it,Scalogno,si,15,6,7,1,1
+172420,Lenticchie,si,15,1,4,4,6
+quaglia_it,Quaglia,si,15,0,2,1,12
+cavolfiore_it,Cavolfiore,si,15,0,6,3,6
+vongole_it,Vongole,si,14,3,5,1,5
+175206,Ceci,si,14,1,3,5,5
+anatra_it,Anatra con pelle,si,14,0,9,2,3
+gamberetti_it,Gamberetti,si,13,3,4,4,2
+peperoncino_it,Peperoncino fresco,no (spezia),12,10,0,2,0
+menta_it,Menta fresca,no (erba),12,2,4,3,3
+calamari_it,Calamari,si,11,5,1,1,4
+seppie_it,Seppia,si,11,1,3,1,6
+funghi_porcini_it,Funghi porcini,si,11,0,9,0,2
+barbabietola_it,Barbabietole,si,11,0,3,5,3
+sogliola_it,Sogliola,si,11,0,7,0,4
+175142,Spigola,si,10,0,5,1,4
+nocciole_it,Nocciole,si,10,0,2,8,0
+cinghiale_it,Cinghiale,si,9,0,5,0,4
+indivia_it,Indivia,si,9,0,4,4,1
+farina_ceci_it,Farina di ceci,si,9,0,0,3,6
+pecorino_it,Pecorino,si,8,8,0,0,0
+fichi_it,Fichi freschi,si,8,0,3,5,0
+174208,Aragosta,si,8,0,4,0,4
+172413,Oca,si,8,0,3,3,2
+cicoria_it,Cicoria,si,8,0,1,4,3
+fave_it,Fave,si,7,0,2,2,3
+170845,Mozzarella,si,6,6,0,0,0
+scamorza_it,Scamorza,si,6,6,0,0,0
+171955,Merluzzo,si,6,1,3,2,0
+mortadella_it,Mortadella,si,6,0,6,0,0
+172417,Fagiano,si,6,0,3,0,3
+miele_it,Miele,si,6,0,2,4,0
+173686,Salmone,si,5,4,0,0,1
+asparagi_it,Asparagi,si,5,2,0,2,1
+radicchio_it,Radicchio,si,5,0,2,1,2
+172738,Sfoglia,si,4,4,0,0,0
+cozze_it,Cozze,si,4,3,1,0,0
+173698,Dentice,si,4,0,2,0,2
+175154,Trota,si,4,0,1,2,1
+salsa_soia_it,Salsa di soia,no (salsa),3,3,0,0,0
+zenzero_it,Zenzero fresco,no (spezia),3,3,0,0,0
+fichi_secchi_it,Fichi secchi,si,3,0,0,3,0
+scampi_it,Scampi,si,2,2,0,0,0
+caciocavallo_it,Caciocavallo,si,2,2,0,0,0
+sardine_it,Sardine,si,2,1,1,0,0
+173703,Pesce spada,si,2,2,0,0,0
+fontina_it,Fontina,si,2,1,1,0,0
+capesante_it,Capesante,si,2,2,0,0,0
+rombo_it,Rombo,si,2,0,1,0,1
+senape_it,Senape,no (spezia),2,0,0,0,2
+polpo_it,Polpo,si,2,0,0,0,2
+avocado_it,Avocado,si,1,1,0,0,0
+alghe_nori_it,Alghe nori,si,1,1,0,0,0
+granchio_polpa_it,Polpa di granchio,si,1,1,0,0,0
+stracchino_it,Stracchino,si,1,1,0,0,0
+rucola_it,Rucola,si,1,1,0,0,0
+171284,Yogurt bianco,si,1,1,0,0,0
+arachidi_crude_it,Arachidi,si,1,1,0,0,0
+gorgonzola_it,Gorgonzola,si,1,1,0,0,0
+emmental_it,Emmental,si,1,0,1,0,0
+cavolini_bruxelles_it,Cavolini di Bruxelles,si,1,0,1,0,0
+banana_it,Banana,si,1,0,1,0,0
+169998,Mais dolce,si,1,0,0,1,0
+orata_it,Orata,si,1,0,0,0,1
+ananas_it,Ananas,si,1,0,0,0,1

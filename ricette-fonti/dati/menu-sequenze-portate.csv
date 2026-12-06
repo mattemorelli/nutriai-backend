@@ -1,0 +1,34 @@
+portata_prima,portata_dopo,n_menu_adiacenti,n_menu_insieme
+arrosto,dolce,34,32
+dolce,frutta e formaggio,24,24
+tramesso,arrosto,13,20
+minestra in brodo,fritto,12,14
+contorno (erbaggi),arrosto,11,11
+umido,tramesso,11,15
+minestra in brodo,lesso,9,16
+fritto,umido,9,11
+lesso,umido,8,11
+umido,arrosto,7,24
+minestra in brodo,antipasto,7,8
+antipasto,lesso,5,5
+umido,contorno (erbaggi),5,6
+tramesso,contorno (erbaggi),4,4
+tramesso,umido,4,15
+fritto,tramesso,3,8
+lesso,rifreddo,3,3
+rifreddo,tramesso,3,3
+minestra,antipasto,3,3
+lesso,tramesso,3,10
+antipasto,umido,3,7
+umido,rifreddo,3,3
+rifreddo,arrosto,3,5
+fritto,lesso,2,4
+antipasto,fritto,2,3
+minestra,umido,2,3
+lesso,fritto,1,4
+antipasto,tramesso,1,6
+lesso,contorno (erbaggi),1,5
+fritto,contorno (erbaggi),1,5
+frutta e formaggio,minestra in brodo,1,21
+minestra asciutta,antipasto,1,1
+dolce,minestra in brodo,1,28

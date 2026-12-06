@@ -1,0 +1,1121 @@
+portata_secondo,food_secondo,food_contorno,nome_secondo,nome_contorno,n_menu
+lesso,uovo_grande_it,parmigiano_it,Uovo,Parmigiano,4
+tramesso,uovo_grande_it,parmigiano_it,Uovo,Parmigiano,4
+tramesso,farina_00_it,uovo_grande_it,Farina 00,Uovo,4
+tramesso,farina_00_it,parmigiano_it,Farina 00,Parmigiano,4
+arrosto,limone_it,uovo_grande_it,Limone,Uovo,4
+arrosto,limone_it,parmigiano_it,Limone,Parmigiano,4
+fritto,limone_it,parmigiano_it,Limone,Parmigiano,3
+fritto,uovo_grande_it,parmigiano_it,Uovo,Parmigiano,3
+fritto,farina_00_it,parmigiano_it,Farina 00,Parmigiano,3
+fritto,pangrattato_it,parmigiano_it,Pangrattato,Parmigiano,3
+tramesso,parmigiano_it,uovo_grande_it,Parmigiano,Uovo,3
+tramesso,latte_ps_it,uovo_grande_it,Latte parzialmente scremato,Uovo,3
+tramesso,latte_ps_it,parmigiano_it,Latte parzialmente scremato,Parmigiano,3
+arrosto,169905,uovo_grande_it,Piccione,Uovo,3
+arrosto,169905,parmigiano_it,Piccione,Parmigiano,3
+arrosto,pane_comune_crea,uovo_grande_it,Pane,Uovo,3
+arrosto,anatra_it,uovo_grande_it,Anatra con pelle,Uovo,3
+arrosto,anatra_it,parmigiano_it,Anatra con pelle,Parmigiano,3
+arrosto,vitello_it,uovo_grande_it,Vitello,Uovo,3
+arrosto,lattuga_it,uovo_grande_it,Lattuga,Uovo,3
+arrosto,lattuga_it,parmigiano_it,Lattuga,Parmigiano,3
+umido,funghi_it,farina_00_it,Funghi,Farina 00,3
+umido,funghi_it,uovo_grande_it,Funghi,Uovo,3
+umido,parmigiano_it,farina_00_it,Parmigiano,Farina 00,3
+umido,171077,farina_00_it,Petto di pollo,Farina 00,3
+arrosto,vitello_it,farina_00_it,Vitello,Farina 00,3
+umido,167871,parmigiano_it,Prosciutto extra magro,Parmigiano,3
+umido,170393,parmigiano_it,Carota,Parmigiano,3
+umido,funghi_it,parmigiano_it,Funghi,Parmigiano,3
+umido,sedano_it,parmigiano_it,Sedano,Parmigiano,3
+umido,pasta_it,parmigiano_it,Pasta di semola,Parmigiano,3
+umido,170000,parmigiano_it,Cipolle,Parmigiano,3
+lesso,170393,uovo_grande_it,Carota,Uovo,3
+lesso,170393,parmigiano_it,Carota,Parmigiano,3
+lesso,170393,latte_ps_it,Carota,Latte parzialmente scremato,3
+lesso,170000,uovo_grande_it,Cipolle,Uovo,3
+lesso,170000,parmigiano_it,Cipolle,Parmigiano,3
+lesso,170000,latte_ps_it,Cipolle,Latte parzialmente scremato,3
+lesso,171077,uovo_grande_it,Petto di pollo,Uovo,2
+lesso,171077,parmigiano_it,Petto di pollo,Parmigiano,2
+lesso,uovo_grande_it,sedano_it,Uovo,Sedano,2
+lesso,uovo_grande_it,170000,Uovo,Cipolle,2
+lesso,parmigiano_it,uovo_grande_it,Parmigiano,Uovo,2
+lesso,vitello_it,uovo_grande_it,Vitello,Uovo,2
+lesso,vitello_it,parmigiano_it,Vitello,Parmigiano,2
+fritto,167871,parmigiano_it,Prosciutto extra magro,Parmigiano,2
+fritto,limone_it,sedano_it,Limone,Sedano,2
+fritto,limone_it,uovo_grande_it,Limone,Uovo,2
+fritto,limone_it,170000,Limone,Cipolle,2
+fritto,uovo_grande_it,sedano_it,Uovo,Sedano,2
+fritto,uovo_grande_it,170000,Uovo,Cipolle,2
+fritto,farina_00_it,sedano_it,Farina 00,Sedano,2
+fritto,farina_00_it,uovo_grande_it,Farina 00,Uovo,2
+fritto,farina_00_it,170000,Farina 00,Cipolle,2
+fritto,pangrattato_it,sedano_it,Pangrattato,Sedano,2
+fritto,pangrattato_it,uovo_grande_it,Pangrattato,Uovo,2
+fritto,pangrattato_it,170000,Pangrattato,Cipolle,2
+tramesso,pangrattato_it,uovo_grande_it,Pangrattato,Uovo,2
+tramesso,pangrattato_it,parmigiano_it,Pangrattato,Parmigiano,2
+arrosto,170457,uovo_grande_it,Pomodoro,Uovo,2
+arrosto,170457,parmigiano_it,Pomodoro,Parmigiano,2
+arrosto,172417,uovo_grande_it,Fagiano,Uovo,2
+arrosto,172417,parmigiano_it,Fagiano,Parmigiano,2
+arrosto,limone_it,sedano_it,Limone,Sedano,2
+arrosto,limone_it,170000,Limone,Cipolle,2
+arrosto,169905,sedano_it,Piccione,Sedano,2
+arrosto,169905,170000,Piccione,Cipolle,2
+arrosto,pane_comune_crea,parmigiano_it,Pane,Parmigiano,2
+arrosto,pane_comune_crea,170000,Pane,Cipolle,2
+arrosto,anatra_it,sedano_it,Anatra con pelle,Sedano,2
+arrosto,anatra_it,170000,Anatra con pelle,Cipolle,2
+tramesso,parmigiano_it,171077,Parmigiano,Petto di pollo,2
+tramesso,170000,parmigiano_it,Cipolle,Parmigiano,2
+tramesso,170000,171077,Cipolle,Petto di pollo,2
+tramesso,170000,uovo_grande_it,Cipolle,Uovo,2
+tramesso,uovo_grande_it,171077,Uovo,Petto di pollo,2
+tramesso,farina_00_it,171077,Farina 00,Petto di pollo,2
+arrosto,limone_it,funghi_it,Limone,Funghi,2
+arrosto,limone_it,uvetta_it,Limone,Uvetta,2
+arrosto,limone_it,uva_it,Limone,Uva,2
+arrosto,limone_it,spinaci_it,Limone,Spinaci,2
+arrosto,limone_it,171077,Limone,Petto di pollo,2
+arrosto,limone_it,vitello_it,Limone,Vitello,2
+arrosto,acciughe_it,parmigiano_it,Acciughe,Parmigiano,2
+arrosto,acciughe_it,uovo_grande_it,Acciughe,Uovo,2
+tramesso,pane_comune_crea,uovo_grande_it,Pane,Uovo,2
+tramesso,pane_comune_crea,parmigiano_it,Pane,Parmigiano,2
+arrosto,vitello_it,parmigiano_it,Vitello,Parmigiano,2
+umido,funghi_it,170000,Funghi,Cipolle,2
+umido,parmigiano_it,uovo_grande_it,Parmigiano,Uovo,2
+umido,parmigiano_it,170000,Parmigiano,Cipolle,2
+umido,171077,uovo_grande_it,Petto di pollo,Uovo,2
+umido,171077,170000,Petto di pollo,Cipolle,2
+umido,uovo_grande_it,farina_00_it,Uovo,Farina 00,2
+umido,uovo_grande_it,170000,Uovo,Cipolle,2
+umido,farina_00_it,uovo_grande_it,Farina 00,Uovo,2
+umido,vitello_it,uovo_grande_it,Vitello,Uovo,2
+arrosto,manzo_magro_arg_it,farina_00_it,Manzo magro,Farina 00,2
+arrosto,manzo_magro_arg_it,uovo_grande_it,Manzo magro,Uovo,2
+arrosto,171077,farina_00_it,Petto di pollo,Farina 00,2
+arrosto,171077,uovo_grande_it,Petto di pollo,Uovo,2
+arrosto,171077,170000,Petto di pollo,Cipolle,2
+fritto,169291,parmigiano_it,Zucchina,Parmigiano,2
+fritto,carciofi_it,parmigiano_it,Carciofi,Parmigiano,2
+umido,171077,parmigiano_it,Petto di pollo,Parmigiano,2
+fritto,pangrattato_it,fagiolini_it,Pangrattato,Fagiolini,2
+fritto,pangrattato_it,farina_00_it,Pangrattato,Farina 00,2
+fritto,limone_it,fagiolini_it,Limone,Fagiolini,2
+fritto,limone_it,farina_00_it,Limone,Farina 00,2
+fritto,uovo_grande_it,fagiolini_it,Uovo,Fagiolini,2
+fritto,uovo_grande_it,farina_00_it,Uovo,Farina 00,2
+fritto,latte_ps_it,fagiolini_it,Latte parzialmente scremato,Fagiolini,2
+fritto,latte_ps_it,farina_00_it,Latte parzialmente scremato,Farina 00,2
+lesso,funghi_it,uovo_grande_it,Funghi,Uovo,2
+lesso,funghi_it,parmigiano_it,Funghi,Parmigiano,2
+lesso,funghi_it,latte_ps_it,Funghi,Latte parzialmente scremato,2
+lesso,170393,sedano_it,Carota,Sedano,2
+lesso,170393,farina_00_it,Carota,Farina 00,2
+lesso,170393,170000,Carota,Cipolle,2
+lesso,sedano_it,uovo_grande_it,Sedano,Uovo,2
+lesso,sedano_it,parmigiano_it,Sedano,Parmigiano,2
+lesso,sedano_it,latte_ps_it,Sedano,Latte parzialmente scremato,2
+lesso,170000,sedano_it,Cipolle,Sedano,2
+lesso,170000,farina_00_it,Cipolle,Farina 00,2
+arrosto,limone_it,latte_ps_it,Limone,Latte parzialmente scremato,2
+arrosto,lattuga_it,sedano_it,Lattuga,Sedano,2
+arrosto,lattuga_it,farina_00_it,Lattuga,Farina 00,2
+arrosto,lattuga_it,170000,Lattuga,Cipolle,2
+arrosto,lattuga_it,latte_ps_it,Lattuga,Latte parzialmente scremato,2
+lesso,uovo_grande_it,latte_ps_it,Uovo,Latte parzialmente scremato,2
+umido,funghi_it,latte_ps_it,Funghi,Latte parzialmente scremato,2
+arrosto,anatra_it,latte_ps_it,Anatra con pelle,Latte parzialmente scremato,2
+arrosto,169905,latte_ps_it,Piccione,Latte parzialmente scremato,2
+umido,167871,171077,Prosciutto extra magro,Petto di pollo,2
+umido,167871,uovo_grande_it,Prosciutto extra magro,Uovo,2
+umido,167871,fagiolini_it,Prosciutto extra magro,Fagiolini,2
+umido,167871,farina_00_it,Prosciutto extra magro,Farina 00,2
+umido,167871,latte_ps_it,Prosciutto extra magro,Latte parzialmente scremato,2
+umido,170393,171077,Carota,Petto di pollo,2
+umido,170393,uovo_grande_it,Carota,Uovo,2
+umido,170393,fagiolini_it,Carota,Fagiolini,2
+umido,170393,farina_00_it,Carota,Farina 00,2
+umido,170393,latte_ps_it,Carota,Latte parzialmente scremato,2
+umido,sedano_it,171077,Sedano,Petto di pollo,2
+umido,sedano_it,uovo_grande_it,Sedano,Uovo,2
+umido,sedano_it,fagiolini_it,Sedano,Fagiolini,2
+umido,sedano_it,farina_00_it,Sedano,Farina 00,2
+umido,sedano_it,latte_ps_it,Sedano,Latte parzialmente scremato,2
+umido,pasta_it,171077,Pasta di semola,Petto di pollo,2
+umido,pasta_it,uovo_grande_it,Pasta di semola,Uovo,2
+umido,pasta_it,fagiolini_it,Pasta di semola,Fagiolini,2
+umido,pasta_it,farina_00_it,Pasta di semola,Farina 00,2
+umido,pasta_it,latte_ps_it,Pasta di semola,Latte parzialmente scremato,2
+umido,170000,171077,Cipolle,Petto di pollo,2
+umido,170000,uovo_grande_it,Cipolle,Uovo,2
+umido,170000,fagiolini_it,Cipolle,Fagiolini,2
+umido,170000,farina_00_it,Cipolle,Farina 00,2
+umido,170000,latte_ps_it,Cipolle,Latte parzialmente scremato,2
+arrosto,vitello_it,fagiolini_it,Vitello,Fagiolini,2
+lesso,171077,167871,Petto di pollo,Prosciutto extra magro,1
+lesso,171077,sedano_it,Petto di pollo,Sedano,1
+lesso,171077,170000,Petto di pollo,Cipolle,1
+lesso,168877,167871,Riso bianco,Prosciutto extra magro,1
+lesso,168877,sedano_it,Riso bianco,Sedano,1
+lesso,168877,uovo_grande_it,Riso bianco,Uovo,1
+lesso,168877,parmigiano_it,Riso bianco,Parmigiano,1
+lesso,168877,170000,Riso bianco,Cipolle,1
+lesso,uovo_grande_it,167871,Uovo,Prosciutto extra magro,1
+lesso,parmigiano_it,167871,Parmigiano,Prosciutto extra magro,1
+lesso,parmigiano_it,sedano_it,Parmigiano,Sedano,1
+lesso,parmigiano_it,170000,Parmigiano,Cipolle,1
+lesso,spinaci_it,167871,Spinaci,Prosciutto extra magro,1
+lesso,spinaci_it,sedano_it,Spinaci,Sedano,1
+lesso,spinaci_it,uovo_grande_it,Spinaci,Uovo,1
+lesso,spinaci_it,parmigiano_it,Spinaci,Parmigiano,1
+lesso,spinaci_it,170000,Spinaci,Cipolle,1
+lesso,vitello_it,167871,Vitello,Prosciutto extra magro,1
+lesso,vitello_it,sedano_it,Vitello,Sedano,1
+lesso,vitello_it,170000,Vitello,Cipolle,1
+fritto,167871,sedano_it,Prosciutto extra magro,Sedano,1
+fritto,167871,uovo_grande_it,Prosciutto extra magro,Uovo,1
+fritto,167871,170000,Prosciutto extra magro,Cipolle,1
+fritto,parmigiano_it,167871,Parmigiano,Prosciutto extra magro,1
+fritto,parmigiano_it,sedano_it,Parmigiano,Sedano,1
+fritto,parmigiano_it,uovo_grande_it,Parmigiano,Uovo,1
+fritto,parmigiano_it,170000,Parmigiano,Cipolle,1
+fritto,170196,167871,Lingua di manzo,Prosciutto extra magro,1
+fritto,170196,sedano_it,Lingua di manzo,Sedano,1
+fritto,170196,uovo_grande_it,Lingua di manzo,Uovo,1
+fritto,170196,parmigiano_it,Lingua di manzo,Parmigiano,1
+fritto,170196,170000,Lingua di manzo,Cipolle,1
+fritto,limone_it,167871,Limone,Prosciutto extra magro,1
+fritto,170000,167871,Cipolle,Prosciutto extra magro,1
+fritto,170000,sedano_it,Cipolle,Sedano,1
+fritto,170000,uovo_grande_it,Cipolle,Uovo,1
+fritto,170000,parmigiano_it,Cipolle,Parmigiano,1
+fritto,uovo_grande_it,167871,Uovo,Prosciutto extra magro,1
+fritto,farina_00_it,167871,Farina 00,Prosciutto extra magro,1
+fritto,pangrattato_it,167871,Pangrattato,Prosciutto extra magro,1
+tramesso,170028,167871,Patate bianche,Prosciutto extra magro,1
+tramesso,170028,sedano_it,Patate bianche,Sedano,1
+tramesso,170028,uovo_grande_it,Patate bianche,Uovo,1
+tramesso,170028,parmigiano_it,Patate bianche,Parmigiano,1
+tramesso,170028,170000,Patate bianche,Cipolle,1
+tramesso,pangrattato_it,167871,Pangrattato,Prosciutto extra magro,1
+tramesso,pangrattato_it,sedano_it,Pangrattato,Sedano,1
+tramesso,pangrattato_it,170000,Pangrattato,Cipolle,1
+tramesso,parmigiano_it,167871,Parmigiano,Prosciutto extra magro,1
+tramesso,parmigiano_it,sedano_it,Parmigiano,Sedano,1
+tramesso,parmigiano_it,170000,Parmigiano,Cipolle,1
+tramesso,panna_it,167871,Panna fresca,Prosciutto extra magro,1
+tramesso,panna_it,sedano_it,Panna fresca,Sedano,1
+tramesso,panna_it,uovo_grande_it,Panna fresca,Uovo,1
+tramesso,panna_it,parmigiano_it,Panna fresca,Parmigiano,1
+tramesso,panna_it,170000,Panna fresca,Cipolle,1
+tramesso,uovo_grande_it,167871,Uovo,Prosciutto extra magro,1
+tramesso,uovo_grande_it,sedano_it,Uovo,Sedano,1
+tramesso,uovo_grande_it,170000,Uovo,Cipolle,1
+tramesso,farina_00_it,167871,Farina 00,Prosciutto extra magro,1
+tramesso,farina_00_it,sedano_it,Farina 00,Sedano,1
+tramesso,farina_00_it,170000,Farina 00,Cipolle,1
+tramesso,latte_ps_it,167871,Latte parzialmente scremato,Prosciutto extra magro,1
+tramesso,latte_ps_it,sedano_it,Latte parzialmente scremato,Sedano,1
+tramesso,latte_ps_it,170000,Latte parzialmente scremato,Cipolle,1
+arrosto,170457,167871,Pomodoro,Prosciutto extra magro,1
+arrosto,170457,sedano_it,Pomodoro,Sedano,1
+arrosto,170457,170000,Pomodoro,Cipolle,1
+arrosto,172417,167871,Fagiano,Prosciutto extra magro,1
+arrosto,172417,sedano_it,Fagiano,Sedano,1
+arrosto,172417,170000,Fagiano,Cipolle,1
+arrosto,limone_it,167871,Limone,Prosciutto extra magro,1
+arrosto,169905,167871,Piccione,Prosciutto extra magro,1
+arrosto,pane_comune_crea,167871,Pane,Prosciutto extra magro,1
+arrosto,pane_comune_crea,sedano_it,Pane,Sedano,1
+arrosto,anatra_it,167871,Anatra con pelle,Prosciutto extra magro,1
+tramesso,170457,funghi_it,Pomodoro,Funghi,1
+tramesso,170457,uvetta_it,Pomodoro,Uvetta,1
+tramesso,170457,uva_it,Pomodoro,Uva,1
+tramesso,170457,parmigiano_it,Pomodoro,Parmigiano,1
+tramesso,170457,spinaci_it,Pomodoro,Spinaci,1
+tramesso,170457,171077,Pomodoro,Petto di pollo,1
+tramesso,170457,uovo_grande_it,Pomodoro,Uovo,1
+tramesso,170457,vitello_it,Pomodoro,Vitello,1
+tramesso,funghi_it,uvetta_it,Funghi,Uvetta,1
+tramesso,funghi_it,uva_it,Funghi,Uva,1
+tramesso,funghi_it,parmigiano_it,Funghi,Parmigiano,1
+tramesso,funghi_it,spinaci_it,Funghi,Spinaci,1
+tramesso,funghi_it,171077,Funghi,Petto di pollo,1
+tramesso,funghi_it,uovo_grande_it,Funghi,Uovo,1
+tramesso,funghi_it,vitello_it,Funghi,Vitello,1
+tramesso,170393,funghi_it,Carota,Funghi,1
+tramesso,170393,uvetta_it,Carota,Uvetta,1
+tramesso,170393,uva_it,Carota,Uva,1
+tramesso,170393,parmigiano_it,Carota,Parmigiano,1
+tramesso,170393,spinaci_it,Carota,Spinaci,1
+tramesso,170393,171077,Carota,Petto di pollo,1
+tramesso,170393,uovo_grande_it,Carota,Uovo,1
+tramesso,170393,vitello_it,Carota,Vitello,1
+tramesso,pangrattato_it,funghi_it,Pangrattato,Funghi,1
+tramesso,pangrattato_it,uvetta_it,Pangrattato,Uvetta,1
+tramesso,pangrattato_it,uva_it,Pangrattato,Uva,1
+tramesso,pangrattato_it,spinaci_it,Pangrattato,Spinaci,1
+tramesso,pangrattato_it,171077,Pangrattato,Petto di pollo,1
+tramesso,pangrattato_it,vitello_it,Pangrattato,Vitello,1
+tramesso,sedano_it,funghi_it,Sedano,Funghi,1
+tramesso,sedano_it,uvetta_it,Sedano,Uvetta,1
+tramesso,sedano_it,uva_it,Sedano,Uva,1
+tramesso,sedano_it,parmigiano_it,Sedano,Parmigiano,1
+tramesso,sedano_it,spinaci_it,Sedano,Spinaci,1
+tramesso,sedano_it,171077,Sedano,Petto di pollo,1
+tramesso,sedano_it,uovo_grande_it,Sedano,Uovo,1
+tramesso,sedano_it,vitello_it,Sedano,Vitello,1
+tramesso,175142,funghi_it,Spigola,Funghi,1
+tramesso,175142,uvetta_it,Spigola,Uvetta,1
+tramesso,175142,uva_it,Spigola,Uva,1
+tramesso,175142,parmigiano_it,Spigola,Parmigiano,1
+tramesso,175142,spinaci_it,Spigola,Spinaci,1
+tramesso,175142,171077,Spigola,Petto di pollo,1
+tramesso,175142,uovo_grande_it,Spigola,Uovo,1
+tramesso,175142,vitello_it,Spigola,Vitello,1
+tramesso,parmigiano_it,funghi_it,Parmigiano,Funghi,1
+tramesso,parmigiano_it,uvetta_it,Parmigiano,Uvetta,1
+tramesso,parmigiano_it,uva_it,Parmigiano,Uva,1
+tramesso,parmigiano_it,spinaci_it,Parmigiano,Spinaci,1
+tramesso,parmigiano_it,vitello_it,Parmigiano,Vitello,1
+tramesso,168877,funghi_it,Riso bianco,Funghi,1
+tramesso,168877,uvetta_it,Riso bianco,Uvetta,1
+tramesso,168877,uva_it,Riso bianco,Uva,1
+tramesso,168877,parmigiano_it,Riso bianco,Parmigiano,1
+tramesso,168877,spinaci_it,Riso bianco,Spinaci,1
+tramesso,168877,171077,Riso bianco,Petto di pollo,1
+tramesso,168877,uovo_grande_it,Riso bianco,Uovo,1
+tramesso,168877,vitello_it,Riso bianco,Vitello,1
+tramesso,pinoli_it,funghi_it,Pinoli,Funghi,1
+tramesso,pinoli_it,uvetta_it,Pinoli,Uvetta,1
+tramesso,pinoli_it,uva_it,Pinoli,Uva,1
+tramesso,pinoli_it,parmigiano_it,Pinoli,Parmigiano,1
+tramesso,pinoli_it,spinaci_it,Pinoli,Spinaci,1
+tramesso,pinoli_it,171077,Pinoli,Petto di pollo,1
+tramesso,pinoli_it,uovo_grande_it,Pinoli,Uovo,1
+tramesso,pinoli_it,vitello_it,Pinoli,Vitello,1
+tramesso,170000,funghi_it,Cipolle,Funghi,1
+tramesso,170000,uvetta_it,Cipolle,Uvetta,1
+tramesso,170000,uva_it,Cipolle,Uva,1
+tramesso,170000,spinaci_it,Cipolle,Spinaci,1
+tramesso,170000,vitello_it,Cipolle,Vitello,1
+tramesso,uovo_grande_it,funghi_it,Uovo,Funghi,1
+tramesso,uovo_grande_it,uvetta_it,Uovo,Uvetta,1
+tramesso,uovo_grande_it,uva_it,Uovo,Uva,1
+tramesso,uovo_grande_it,spinaci_it,Uovo,Spinaci,1
+tramesso,uovo_grande_it,vitello_it,Uovo,Vitello,1
+tramesso,farina_00_it,funghi_it,Farina 00,Funghi,1
+tramesso,farina_00_it,uvetta_it,Farina 00,Uvetta,1
+tramesso,farina_00_it,uva_it,Farina 00,Uva,1
+tramesso,farina_00_it,spinaci_it,Farina 00,Spinaci,1
+tramesso,farina_00_it,vitello_it,Farina 00,Vitello,1
+tramesso,170419,funghi_it,Piselli,Funghi,1
+tramesso,170419,uvetta_it,Piselli,Uvetta,1
+tramesso,170419,uva_it,Piselli,Uva,1
+tramesso,170419,parmigiano_it,Piselli,Parmigiano,1
+tramesso,170419,spinaci_it,Piselli,Spinaci,1
+tramesso,170419,171077,Piselli,Petto di pollo,1
+tramesso,170419,uovo_grande_it,Piselli,Uovo,1
+tramesso,170419,vitello_it,Piselli,Vitello,1
+tramesso,carciofi_it,funghi_it,Carciofi,Funghi,1
+tramesso,carciofi_it,uvetta_it,Carciofi,Uvetta,1
+tramesso,carciofi_it,uva_it,Carciofi,Uva,1
+tramesso,carciofi_it,parmigiano_it,Carciofi,Parmigiano,1
+tramesso,carciofi_it,spinaci_it,Carciofi,Spinaci,1
+tramesso,carciofi_it,171077,Carciofi,Petto di pollo,1
+tramesso,carciofi_it,uovo_grande_it,Carciofi,Uovo,1
+tramesso,carciofi_it,vitello_it,Carciofi,Vitello,1
+arrosto,uovo_grande_it,funghi_it,Uovo,Funghi,1
+arrosto,uovo_grande_it,uvetta_it,Uovo,Uvetta,1
+arrosto,uovo_grande_it,uva_it,Uovo,Uva,1
+arrosto,uovo_grande_it,parmigiano_it,Uovo,Parmigiano,1
+arrosto,uovo_grande_it,spinaci_it,Uovo,Spinaci,1
+arrosto,uovo_grande_it,171077,Uovo,Petto di pollo,1
+arrosto,uovo_grande_it,vitello_it,Uovo,Vitello,1
+arrosto,acciughe_it,funghi_it,Acciughe,Funghi,1
+arrosto,acciughe_it,uvetta_it,Acciughe,Uvetta,1
+arrosto,acciughe_it,uva_it,Acciughe,Uva,1
+arrosto,acciughe_it,spinaci_it,Acciughe,Spinaci,1
+arrosto,acciughe_it,171077,Acciughe,Petto di pollo,1
+arrosto,acciughe_it,vitello_it,Acciughe,Vitello,1
+lesso,uovo_grande_it,carciofi_it,Uovo,Carciofi,1
+lesso,cavolfiore_it,uovo_grande_it,Cavolfiore,Uovo,1
+lesso,cavolfiore_it,parmigiano_it,Cavolfiore,Parmigiano,1
+lesso,cavolfiore_it,carciofi_it,Cavolfiore,Carciofi,1
+lesso,farina_00_it,uovo_grande_it,Farina 00,Uovo,1
+lesso,farina_00_it,parmigiano_it,Farina 00,Parmigiano,1
+lesso,farina_00_it,carciofi_it,Farina 00,Carciofi,1
+tramesso,171077,uovo_grande_it,Petto di pollo,Uovo,1
+tramesso,171077,parmigiano_it,Petto di pollo,Parmigiano,1
+tramesso,171077,carciofi_it,Petto di pollo,Carciofi,1
+tramesso,mela_it,uovo_grande_it,Mela,Uovo,1
+tramesso,mela_it,parmigiano_it,Mela,Parmigiano,1
+tramesso,mela_it,carciofi_it,Mela,Carciofi,1
+tramesso,pane_comune_crea,carciofi_it,Pane,Carciofi,1
+tramesso,uovo_grande_it,carciofi_it,Uovo,Carciofi,1
+tramesso,171060,uovo_grande_it,Fegato di pollo,Uovo,1
+tramesso,171060,parmigiano_it,Fegato di pollo,Parmigiano,1
+tramesso,171060,carciofi_it,Fegato di pollo,Carciofi,1
+tramesso,farina_00_it,carciofi_it,Farina 00,Carciofi,1
+tramesso,latte_ps_it,carciofi_it,Latte parzialmente scremato,Carciofi,1
+arrosto,vitello_it,carciofi_it,Vitello,Carciofi,1
+arrosto,lattuga_it,carciofi_it,Lattuga,Carciofi,1
+umido,funghi_it,lattuga_it,Funghi,Lattuga,1
+umido,funghi_it,170419,Funghi,Piselli,1
+umido,parmigiano_it,lattuga_it,Parmigiano,Lattuga,1
+umido,parmigiano_it,170419,Parmigiano,Piselli,1
+umido,spinaci_it,farina_00_it,Spinaci,Farina 00,1
+umido,spinaci_it,uovo_grande_it,Spinaci,Uovo,1
+umido,spinaci_it,lattuga_it,Spinaci,Lattuga,1
+umido,spinaci_it,170000,Spinaci,Cipolle,1
+umido,spinaci_it,170419,Spinaci,Piselli,1
+umido,171077,lattuga_it,Petto di pollo,Lattuga,1
+umido,171077,170419,Petto di pollo,Piselli,1
+umido,uovo_grande_it,lattuga_it,Uovo,Lattuga,1
+umido,uovo_grande_it,170419,Uovo,Piselli,1
+umido,farina_00_it,lattuga_it,Farina 00,Lattuga,1
+umido,farina_00_it,170000,Farina 00,Cipolle,1
+umido,farina_00_it,170419,Farina 00,Piselli,1
+umido,vitello_it,farina_00_it,Vitello,Farina 00,1
+umido,vitello_it,lattuga_it,Vitello,Lattuga,1
+umido,vitello_it,170000,Vitello,Cipolle,1
+umido,vitello_it,170419,Vitello,Piselli,1
+umido,latte_ps_it,farina_00_it,Latte parzialmente scremato,Farina 00,1
+umido,latte_ps_it,uovo_grande_it,Latte parzialmente scremato,Uovo,1
+umido,latte_ps_it,lattuga_it,Latte parzialmente scremato,Lattuga,1
+umido,latte_ps_it,170000,Latte parzialmente scremato,Cipolle,1
+umido,latte_ps_it,170419,Latte parzialmente scremato,Piselli,1
+arrosto,manzo_magro_arg_it,lattuga_it,Manzo magro,Lattuga,1
+arrosto,manzo_magro_arg_it,170000,Manzo magro,Cipolle,1
+arrosto,manzo_magro_arg_it,170419,Manzo magro,Piselli,1
+arrosto,167871,farina_00_it,Prosciutto extra magro,Farina 00,1
+arrosto,167871,uovo_grande_it,Prosciutto extra magro,Uovo,1
+arrosto,167871,lattuga_it,Prosciutto extra magro,Lattuga,1
+arrosto,167871,170000,Prosciutto extra magro,Cipolle,1
+arrosto,167871,170419,Prosciutto extra magro,Piselli,1
+arrosto,170393,farina_00_it,Carota,Farina 00,1
+arrosto,170393,uovo_grande_it,Carota,Uovo,1
+arrosto,170393,lattuga_it,Carota,Lattuga,1
+arrosto,170393,170000,Carota,Cipolle,1
+arrosto,170393,170419,Carota,Piselli,1
+arrosto,sedano_it,farina_00_it,Sedano,Farina 00,1
+arrosto,sedano_it,uovo_grande_it,Sedano,Uovo,1
+arrosto,sedano_it,lattuga_it,Sedano,Lattuga,1
+arrosto,sedano_it,170000,Sedano,Cipolle,1
+arrosto,sedano_it,170419,Sedano,Piselli,1
+arrosto,pane_comune_crea,farina_00_it,Pane,Farina 00,1
+arrosto,pane_comune_crea,lattuga_it,Pane,Lattuga,1
+arrosto,pane_comune_crea,170419,Pane,Piselli,1
+arrosto,parmigiano_it,farina_00_it,Parmigiano,Farina 00,1
+arrosto,parmigiano_it,uovo_grande_it,Parmigiano,Uovo,1
+arrosto,parmigiano_it,lattuga_it,Parmigiano,Lattuga,1
+arrosto,parmigiano_it,170000,Parmigiano,Cipolle,1
+arrosto,parmigiano_it,170419,Parmigiano,Piselli,1
+arrosto,171077,lattuga_it,Petto di pollo,Lattuga,1
+arrosto,171077,170419,Petto di pollo,Piselli,1
+arrosto,170196,farina_00_it,Lingua di manzo,Farina 00,1
+arrosto,170196,uovo_grande_it,Lingua di manzo,Uovo,1
+arrosto,170196,lattuga_it,Lingua di manzo,Lattuga,1
+arrosto,170196,170000,Lingua di manzo,Cipolle,1
+arrosto,170196,170419,Lingua di manzo,Piselli,1
+arrosto,salame_it,farina_00_it,Salame Milano,Farina 00,1
+arrosto,salame_it,uovo_grande_it,Salame Milano,Uovo,1
+arrosto,salame_it,lattuga_it,Salame Milano,Lattuga,1
+arrosto,salame_it,170000,Salame Milano,Cipolle,1
+arrosto,salame_it,170419,Salame Milano,Piselli,1
+arrosto,170000,farina_00_it,Cipolle,Farina 00,1
+arrosto,170000,uovo_grande_it,Cipolle,Uovo,1
+arrosto,170000,lattuga_it,Cipolle,Lattuga,1
+arrosto,170000,170419,Cipolle,Piselli,1
+arrosto,uovo_grande_it,farina_00_it,Uovo,Farina 00,1
+arrosto,uovo_grande_it,lattuga_it,Uovo,Lattuga,1
+arrosto,uovo_grande_it,170000,Uovo,Cipolle,1
+arrosto,uovo_grande_it,170419,Uovo,Piselli,1
+arrosto,171060,farina_00_it,Fegato di pollo,Farina 00,1
+arrosto,171060,uovo_grande_it,Fegato di pollo,Uovo,1
+arrosto,171060,lattuga_it,Fegato di pollo,Lattuga,1
+arrosto,171060,170000,Fegato di pollo,Cipolle,1
+arrosto,171060,170419,Fegato di pollo,Piselli,1
+arrosto,vitello_it,lattuga_it,Vitello,Lattuga,1
+arrosto,vitello_it,170000,Vitello,Cipolle,1
+arrosto,vitello_it,170419,Vitello,Piselli,1
+fritto,167871,limone_it,Prosciutto extra magro,Limone,1
+fritto,167871,carciofi_it,Prosciutto extra magro,Carciofi,1
+fritto,noci_it,parmigiano_it,Noci,Parmigiano,1
+fritto,noci_it,limone_it,Noci,Limone,1
+fritto,noci_it,carciofi_it,Noci,Carciofi,1
+fritto,parmigiano_it,limone_it,Parmigiano,Limone,1
+fritto,parmigiano_it,carciofi_it,Parmigiano,Carciofi,1
+fritto,169291,limone_it,Zucchina,Limone,1
+fritto,169291,carciofi_it,Zucchina,Carciofi,1
+fritto,limone_it,carciofi_it,Limone,Carciofi,1
+fritto,uovo_grande_it,limone_it,Uovo,Limone,1
+fritto,uovo_grande_it,carciofi_it,Uovo,Carciofi,1
+fritto,carciofi_it,limone_it,Carciofi,Limone,1
+fritto,farina_00_it,limone_it,Farina 00,Limone,1
+fritto,farina_00_it,carciofi_it,Farina 00,Carciofi,1
+fritto,vitello_it,parmigiano_it,Vitello,Parmigiano,1
+fritto,vitello_it,limone_it,Vitello,Limone,1
+fritto,vitello_it,carciofi_it,Vitello,Carciofi,1
+fritto,pangrattato_it,limone_it,Pangrattato,Limone,1
+fritto,pangrattato_it,carciofi_it,Pangrattato,Carciofi,1
+umido,167871,limone_it,Prosciutto extra magro,Limone,1
+umido,167871,carciofi_it,Prosciutto extra magro,Carciofi,1
+umido,170393,limone_it,Carota,Limone,1
+umido,170393,carciofi_it,Carota,Carciofi,1
+umido,funghi_it,limone_it,Funghi,Limone,1
+umido,funghi_it,carciofi_it,Funghi,Carciofi,1
+umido,sedano_it,limone_it,Sedano,Limone,1
+umido,sedano_it,carciofi_it,Sedano,Carciofi,1
+umido,pasta_it,limone_it,Pasta di semola,Limone,1
+umido,pasta_it,carciofi_it,Pasta di semola,Carciofi,1
+umido,parmigiano_it,limone_it,Parmigiano,Limone,1
+umido,parmigiano_it,carciofi_it,Parmigiano,Carciofi,1
+umido,171077,limone_it,Petto di pollo,Limone,1
+umido,171077,carciofi_it,Petto di pollo,Carciofi,1
+umido,169905,parmigiano_it,Piccione,Parmigiano,1
+umido,169905,limone_it,Piccione,Limone,1
+umido,169905,carciofi_it,Piccione,Carciofi,1
+umido,170000,limone_it,Cipolle,Limone,1
+umido,170000,carciofi_it,Cipolle,Carciofi,1
+arrosto,carciofi_it,parmigiano_it,Carciofi,Parmigiano,1
+arrosto,carciofi_it,limone_it,Carciofi,Limone,1
+fritto,169698,fagiolini_it,Amido di mais,Fagiolini,1
+fritto,169698,sedano_it,Amido di mais,Sedano,1
+fritto,169698,farina_00_it,Amido di mais,Farina 00,1
+fritto,169698,uovo_grande_it,Amido di mais,Uovo,1
+fritto,169698,parmigiano_it,Amido di mais,Parmigiano,1
+fritto,169698,170000,Amido di mais,Cipolle,1
+fritto,169698,latte_ps_it,Amido di mais,Latte parzialmente scremato,1
+fritto,pangrattato_it,latte_ps_it,Pangrattato,Latte parzialmente scremato,1
+fritto,limone_it,latte_ps_it,Limone,Latte parzialmente scremato,1
+fritto,169291,fagiolini_it,Zucchina,Fagiolini,1
+fritto,169291,sedano_it,Zucchina,Sedano,1
+fritto,169291,farina_00_it,Zucchina,Farina 00,1
+fritto,169291,uovo_grande_it,Zucchina,Uovo,1
+fritto,169291,170000,Zucchina,Cipolle,1
+fritto,169291,latte_ps_it,Zucchina,Latte parzialmente scremato,1
+fritto,uovo_grande_it,latte_ps_it,Uovo,Latte parzialmente scremato,1
+fritto,carciofi_it,fagiolini_it,Carciofi,Fagiolini,1
+fritto,carciofi_it,sedano_it,Carciofi,Sedano,1
+fritto,carciofi_it,farina_00_it,Carciofi,Farina 00,1
+fritto,carciofi_it,uovo_grande_it,Carciofi,Uovo,1
+fritto,carciofi_it,170000,Carciofi,Cipolle,1
+fritto,carciofi_it,latte_ps_it,Carciofi,Latte parzialmente scremato,1
+fritto,farina_00_it,fagiolini_it,Farina 00,Fagiolini,1
+fritto,farina_00_it,latte_ps_it,Farina 00,Latte parzialmente scremato,1
+fritto,latte_ps_it,sedano_it,Latte parzialmente scremato,Sedano,1
+fritto,latte_ps_it,uovo_grande_it,Latte parzialmente scremato,Uovo,1
+fritto,latte_ps_it,parmigiano_it,Latte parzialmente scremato,Parmigiano,1
+fritto,latte_ps_it,170000,Latte parzialmente scremato,Cipolle,1
+lesso,170457,fagiolini_it,Pomodoro,Fagiolini,1
+lesso,170457,sedano_it,Pomodoro,Sedano,1
+lesso,170457,farina_00_it,Pomodoro,Farina 00,1
+lesso,170457,uovo_grande_it,Pomodoro,Uovo,1
+lesso,170457,parmigiano_it,Pomodoro,Parmigiano,1
+lesso,170457,170000,Pomodoro,Cipolle,1
+lesso,170457,latte_ps_it,Pomodoro,Latte parzialmente scremato,1
+lesso,funghi_it,fagiolini_it,Funghi,Fagiolini,1
+lesso,funghi_it,sedano_it,Funghi,Sedano,1
+lesso,funghi_it,farina_00_it,Funghi,Farina 00,1
+lesso,funghi_it,170000,Funghi,Cipolle,1
+lesso,170393,fagiolini_it,Carota,Fagiolini,1
+lesso,sedano_it,fagiolini_it,Sedano,Fagiolini,1
+lesso,sedano_it,farina_00_it,Sedano,Farina 00,1
+lesso,sedano_it,170000,Sedano,Cipolle,1
+lesso,170000,fagiolini_it,Cipolle,Fagiolini,1
+arrosto,170028,fagiolini_it,Patate bianche,Fagiolini,1
+arrosto,170028,sedano_it,Patate bianche,Sedano,1
+arrosto,170028,farina_00_it,Patate bianche,Farina 00,1
+arrosto,170028,uovo_grande_it,Patate bianche,Uovo,1
+arrosto,170028,parmigiano_it,Patate bianche,Parmigiano,1
+arrosto,170028,170000,Patate bianche,Cipolle,1
+arrosto,170028,latte_ps_it,Patate bianche,Latte parzialmente scremato,1
+arrosto,175142,fagiolini_it,Spigola,Fagiolini,1
+arrosto,175142,sedano_it,Spigola,Sedano,1
+arrosto,175142,farina_00_it,Spigola,Farina 00,1
+arrosto,175142,uovo_grande_it,Spigola,Uovo,1
+arrosto,175142,parmigiano_it,Spigola,Parmigiano,1
+arrosto,175142,170000,Spigola,Cipolle,1
+arrosto,175142,latte_ps_it,Spigola,Latte parzialmente scremato,1
+arrosto,capperi_it,fagiolini_it,Capperi,Fagiolini,1
+arrosto,capperi_it,sedano_it,Capperi,Sedano,1
+arrosto,capperi_it,farina_00_it,Capperi,Farina 00,1
+arrosto,capperi_it,uovo_grande_it,Capperi,Uovo,1
+arrosto,capperi_it,parmigiano_it,Capperi,Parmigiano,1
+arrosto,capperi_it,170000,Capperi,Cipolle,1
+arrosto,capperi_it,latte_ps_it,Capperi,Latte parzialmente scremato,1
+arrosto,171077,fagiolini_it,Petto di pollo,Fagiolini,1
+arrosto,171077,sedano_it,Petto di pollo,Sedano,1
+arrosto,171077,parmigiano_it,Petto di pollo,Parmigiano,1
+arrosto,171077,latte_ps_it,Petto di pollo,Latte parzialmente scremato,1
+arrosto,169094,fagiolini_it,Olive,Fagiolini,1
+arrosto,169094,sedano_it,Olive,Sedano,1
+arrosto,169094,farina_00_it,Olive,Farina 00,1
+arrosto,169094,uovo_grande_it,Olive,Uovo,1
+arrosto,169094,parmigiano_it,Olive,Parmigiano,1
+arrosto,169094,170000,Olive,Cipolle,1
+arrosto,169094,latte_ps_it,Olive,Latte parzialmente scremato,1
+arrosto,gamberetti_it,fagiolini_it,Gamberetti,Fagiolini,1
+arrosto,gamberetti_it,sedano_it,Gamberetti,Sedano,1
+arrosto,gamberetti_it,farina_00_it,Gamberetti,Farina 00,1
+arrosto,gamberetti_it,uovo_grande_it,Gamberetti,Uovo,1
+arrosto,gamberetti_it,parmigiano_it,Gamberetti,Parmigiano,1
+arrosto,gamberetti_it,170000,Gamberetti,Cipolle,1
+arrosto,gamberetti_it,latte_ps_it,Gamberetti,Latte parzialmente scremato,1
+arrosto,radicchio_it,fagiolini_it,Radicchio,Fagiolini,1
+arrosto,radicchio_it,sedano_it,Radicchio,Sedano,1
+arrosto,radicchio_it,farina_00_it,Radicchio,Farina 00,1
+arrosto,radicchio_it,uovo_grande_it,Radicchio,Uovo,1
+arrosto,radicchio_it,parmigiano_it,Radicchio,Parmigiano,1
+arrosto,radicchio_it,170000,Radicchio,Cipolle,1
+arrosto,radicchio_it,latte_ps_it,Radicchio,Latte parzialmente scremato,1
+arrosto,limone_it,fagiolini_it,Limone,Fagiolini,1
+arrosto,limone_it,farina_00_it,Limone,Farina 00,1
+arrosto,174208,fagiolini_it,Aragosta,Fagiolini,1
+arrosto,174208,sedano_it,Aragosta,Sedano,1
+arrosto,174208,farina_00_it,Aragosta,Farina 00,1
+arrosto,174208,uovo_grande_it,Aragosta,Uovo,1
+arrosto,174208,parmigiano_it,Aragosta,Parmigiano,1
+arrosto,174208,170000,Aragosta,Cipolle,1
+arrosto,174208,latte_ps_it,Aragosta,Latte parzialmente scremato,1
+arrosto,barbabietola_it,fagiolini_it,Barbabietole,Fagiolini,1
+arrosto,barbabietola_it,sedano_it,Barbabietole,Sedano,1
+arrosto,barbabietola_it,farina_00_it,Barbabietole,Farina 00,1
+arrosto,barbabietola_it,uovo_grande_it,Barbabietole,Uovo,1
+arrosto,barbabietola_it,parmigiano_it,Barbabietole,Parmigiano,1
+arrosto,barbabietola_it,170000,Barbabietole,Cipolle,1
+arrosto,barbabietola_it,latte_ps_it,Barbabietole,Latte parzialmente scremato,1
+arrosto,173698,fagiolini_it,Dentice,Fagiolini,1
+arrosto,173698,sedano_it,Dentice,Sedano,1
+arrosto,173698,farina_00_it,Dentice,Farina 00,1
+arrosto,173698,uovo_grande_it,Dentice,Uovo,1
+arrosto,173698,parmigiano_it,Dentice,Parmigiano,1
+arrosto,173698,170000,Dentice,Cipolle,1
+arrosto,173698,latte_ps_it,Dentice,Latte parzialmente scremato,1
+arrosto,lattuga_it,fagiolini_it,Lattuga,Fagiolini,1
+arrosto,acciughe_it,fagiolini_it,Acciughe,Fagiolini,1
+arrosto,acciughe_it,sedano_it,Acciughe,Sedano,1
+arrosto,acciughe_it,farina_00_it,Acciughe,Farina 00,1
+arrosto,acciughe_it,170000,Acciughe,Cipolle,1
+arrosto,acciughe_it,latte_ps_it,Acciughe,Latte parzialmente scremato,1
+lesso,170393,169291,Carota,Zucchina,1
+lesso,limone_it,170393,Limone,Carota,1
+lesso,limone_it,sedano_it,Limone,Sedano,1
+lesso,limone_it,parmigiano_it,Limone,Parmigiano,1
+lesso,limone_it,169291,Limone,Zucchina,1
+lesso,limone_it,170000,Limone,Cipolle,1
+lesso,limone_it,uovo_grande_it,Limone,Uovo,1
+lesso,limone_it,farina_00_it,Limone,Farina 00,1
+lesso,limone_it,latte_ps_it,Limone,Latte parzialmente scremato,1
+lesso,bietola_it,170393,Bietola,Carota,1
+lesso,bietola_it,sedano_it,Bietola,Sedano,1
+lesso,bietola_it,parmigiano_it,Bietola,Parmigiano,1
+lesso,bietola_it,169291,Bietola,Zucchina,1
+lesso,bietola_it,170000,Bietola,Cipolle,1
+lesso,bietola_it,uovo_grande_it,Bietola,Uovo,1
+lesso,bietola_it,farina_00_it,Bietola,Farina 00,1
+lesso,bietola_it,latte_ps_it,Bietola,Latte parzialmente scremato,1
+lesso,174208,170393,Aragosta,Carota,1
+lesso,174208,sedano_it,Aragosta,Sedano,1
+lesso,174208,parmigiano_it,Aragosta,Parmigiano,1
+lesso,174208,169291,Aragosta,Zucchina,1
+lesso,174208,170000,Aragosta,Cipolle,1
+lesso,174208,uovo_grande_it,Aragosta,Uovo,1
+lesso,174208,farina_00_it,Aragosta,Farina 00,1
+lesso,174208,latte_ps_it,Aragosta,Latte parzialmente scremato,1
+lesso,uovo_grande_it,170393,Uovo,Carota,1
+lesso,uovo_grande_it,169291,Uovo,Zucchina,1
+lesso,uovo_grande_it,farina_00_it,Uovo,Farina 00,1
+lesso,170000,170393,Cipolle,Carota,1
+lesso,170000,169291,Cipolle,Zucchina,1
+umido,170457,170393,Pomodoro,Carota,1
+umido,170457,sedano_it,Pomodoro,Sedano,1
+umido,170457,parmigiano_it,Pomodoro,Parmigiano,1
+umido,170457,169291,Pomodoro,Zucchina,1
+umido,170457,170000,Pomodoro,Cipolle,1
+umido,170457,uovo_grande_it,Pomodoro,Uovo,1
+umido,170457,farina_00_it,Pomodoro,Farina 00,1
+umido,170457,latte_ps_it,Pomodoro,Latte parzialmente scremato,1
+umido,funghi_it,170393,Funghi,Carota,1
+umido,funghi_it,sedano_it,Funghi,Sedano,1
+umido,funghi_it,169291,Funghi,Zucchina,1
+umido,171077,170393,Petto di pollo,Carota,1
+umido,171077,sedano_it,Petto di pollo,Sedano,1
+umido,171077,169291,Petto di pollo,Zucchina,1
+umido,171077,latte_ps_it,Petto di pollo,Latte parzialmente scremato,1
+umido,limone_it,170393,Limone,Carota,1
+umido,limone_it,sedano_it,Limone,Sedano,1
+umido,limone_it,parmigiano_it,Limone,Parmigiano,1
+umido,limone_it,169291,Limone,Zucchina,1
+umido,limone_it,170000,Limone,Cipolle,1
+umido,limone_it,uovo_grande_it,Limone,Uovo,1
+umido,limone_it,farina_00_it,Limone,Farina 00,1
+umido,limone_it,latte_ps_it,Limone,Latte parzialmente scremato,1
+umido,uovo_grande_it,170393,Uovo,Carota,1
+umido,uovo_grande_it,sedano_it,Uovo,Sedano,1
+umido,uovo_grande_it,parmigiano_it,Uovo,Parmigiano,1
+umido,uovo_grande_it,169291,Uovo,Zucchina,1
+umido,uovo_grande_it,latte_ps_it,Uovo,Latte parzialmente scremato,1
+umido,parmigiano_it,170393,Parmigiano,Carota,1
+umido,parmigiano_it,sedano_it,Parmigiano,Sedano,1
+umido,parmigiano_it,169291,Parmigiano,Zucchina,1
+umido,parmigiano_it,latte_ps_it,Parmigiano,Latte parzialmente scremato,1
+umido,pangrattato_it,170393,Pangrattato,Carota,1
+umido,pangrattato_it,sedano_it,Pangrattato,Sedano,1
+umido,pangrattato_it,parmigiano_it,Pangrattato,Parmigiano,1
+umido,pangrattato_it,169291,Pangrattato,Zucchina,1
+umido,pangrattato_it,170000,Pangrattato,Cipolle,1
+umido,pangrattato_it,uovo_grande_it,Pangrattato,Uovo,1
+umido,pangrattato_it,farina_00_it,Pangrattato,Farina 00,1
+umido,pangrattato_it,latte_ps_it,Pangrattato,Latte parzialmente scremato,1
+arrosto,anatra_it,170393,Anatra con pelle,Carota,1
+arrosto,anatra_it,169291,Anatra con pelle,Zucchina,1
+arrosto,anatra_it,farina_00_it,Anatra con pelle,Farina 00,1
+arrosto,lattuga_it,170393,Lattuga,Carota,1
+arrosto,lattuga_it,169291,Lattuga,Zucchina,1
+arrosto,169905,170393,Piccione,Carota,1
+arrosto,169905,169291,Piccione,Zucchina,1
+arrosto,169905,farina_00_it,Piccione,Farina 00,1
+umido,167871,cavolfiore_it,Prosciutto extra magro,Cavolfiore,1
+umido,167871,169975,Prosciutto extra magro,Cavolo,1
+umido,170393,cavolfiore_it,Carota,Cavolfiore,1
+umido,170393,169975,Carota,Cavolo,1
+umido,sedano_it,cavolfiore_it,Sedano,Cavolfiore,1
+umido,sedano_it,169975,Sedano,Cavolo,1
+umido,pasta_it,cavolfiore_it,Pasta di semola,Cavolfiore,1
+umido,pasta_it,169975,Pasta di semola,Cavolo,1
+umido,anatra_it,cavolfiore_it,Anatra con pelle,Cavolfiore,1
+umido,anatra_it,parmigiano_it,Anatra con pelle,Parmigiano,1
+umido,anatra_it,171077,Anatra con pelle,Petto di pollo,1
+umido,anatra_it,uovo_grande_it,Anatra con pelle,Uovo,1
+umido,anatra_it,fagiolini_it,Anatra con pelle,Fagiolini,1
+umido,anatra_it,farina_00_it,Anatra con pelle,Farina 00,1
+umido,anatra_it,latte_ps_it,Anatra con pelle,Latte parzialmente scremato,1
+umido,anatra_it,169975,Anatra con pelle,Cavolo,1
+umido,170196,cavolfiore_it,Lingua di manzo,Cavolfiore,1
+umido,170196,parmigiano_it,Lingua di manzo,Parmigiano,1
+umido,170196,171077,Lingua di manzo,Petto di pollo,1
+umido,170196,uovo_grande_it,Lingua di manzo,Uovo,1
+umido,170196,fagiolini_it,Lingua di manzo,Fagiolini,1
+umido,170196,farina_00_it,Lingua di manzo,Farina 00,1
+umido,170196,latte_ps_it,Lingua di manzo,Latte parzialmente scremato,1
+umido,170196,169975,Lingua di manzo,Cavolo,1
+umido,172420,cavolfiore_it,Lenticchie,Cavolfiore,1
+umido,172420,parmigiano_it,Lenticchie,Parmigiano,1
+umido,172420,171077,Lenticchie,Petto di pollo,1
+umido,172420,uovo_grande_it,Lenticchie,Uovo,1
+umido,172420,fagiolini_it,Lenticchie,Fagiolini,1
+umido,172420,farina_00_it,Lenticchie,Farina 00,1
+umido,172420,latte_ps_it,Lenticchie,Latte parzialmente scremato,1
+umido,172420,169975,Lenticchie,Cavolo,1
+umido,170000,cavolfiore_it,Cipolle,Cavolfiore,1
+umido,170000,169975,Cipolle,Cavolo,1
+umido,171060,cavolfiore_it,Fegato di pollo,Cavolfiore,1
+umido,171060,parmigiano_it,Fegato di pollo,Parmigiano,1
+umido,171060,171077,Fegato di pollo,Petto di pollo,1
+umido,171060,uovo_grande_it,Fegato di pollo,Uovo,1
+umido,171060,fagiolini_it,Fegato di pollo,Fagiolini,1
+umido,171060,farina_00_it,Fegato di pollo,Farina 00,1
+umido,171060,latte_ps_it,Fegato di pollo,Latte parzialmente scremato,1
+umido,171060,169975,Fegato di pollo,Cavolo,1
+umido,169975,cavolfiore_it,Cavolo,Cavolfiore,1
+umido,169975,parmigiano_it,Cavolo,Parmigiano,1
+umido,169975,171077,Cavolo,Petto di pollo,1
+umido,169975,uovo_grande_it,Cavolo,Uovo,1
+umido,169975,fagiolini_it,Cavolo,Fagiolini,1
+umido,169975,farina_00_it,Cavolo,Farina 00,1
+umido,169975,latte_ps_it,Cavolo,Latte parzialmente scremato,1
+tramesso,167871,cavolfiore_it,Prosciutto extra magro,Cavolfiore,1
+tramesso,167871,parmigiano_it,Prosciutto extra magro,Parmigiano,1
+tramesso,167871,171077,Prosciutto extra magro,Petto di pollo,1
+tramesso,167871,uovo_grande_it,Prosciutto extra magro,Uovo,1
+tramesso,167871,fagiolini_it,Prosciutto extra magro,Fagiolini,1
+tramesso,167871,farina_00_it,Prosciutto extra magro,Farina 00,1
+tramesso,167871,latte_ps_it,Prosciutto extra magro,Latte parzialmente scremato,1
+tramesso,167871,169975,Prosciutto extra magro,Cavolo,1
+tramesso,farina_00_it,cavolfiore_it,Farina 00,Cavolfiore,1
+tramesso,farina_00_it,fagiolini_it,Farina 00,Fagiolini,1
+tramesso,farina_00_it,latte_ps_it,Farina 00,Latte parzialmente scremato,1
+tramesso,farina_00_it,169975,Farina 00,Cavolo,1
+tramesso,pane_comune_crea,cavolfiore_it,Pane,Cavolfiore,1
+tramesso,pane_comune_crea,171077,Pane,Petto di pollo,1
+tramesso,pane_comune_crea,fagiolini_it,Pane,Fagiolini,1
+tramesso,pane_comune_crea,farina_00_it,Pane,Farina 00,1
+tramesso,pane_comune_crea,latte_ps_it,Pane,Latte parzialmente scremato,1
+tramesso,pane_comune_crea,169975,Pane,Cavolo,1
+tramesso,uovo_grande_it,cavolfiore_it,Uovo,Cavolfiore,1
+tramesso,uovo_grande_it,fagiolini_it,Uovo,Fagiolini,1
+tramesso,uovo_grande_it,farina_00_it,Uovo,Farina 00,1
+tramesso,uovo_grande_it,latte_ps_it,Uovo,Latte parzialmente scremato,1
+tramesso,uovo_grande_it,169975,Uovo,Cavolo,1
+tramesso,parmigiano_it,cavolfiore_it,Parmigiano,Cavolfiore,1
+tramesso,parmigiano_it,fagiolini_it,Parmigiano,Fagiolini,1
+tramesso,parmigiano_it,farina_00_it,Parmigiano,Farina 00,1
+tramesso,parmigiano_it,latte_ps_it,Parmigiano,Latte parzialmente scremato,1
+tramesso,parmigiano_it,169975,Parmigiano,Cavolo,1
+tramesso,170000,cavolfiore_it,Cipolle,Cavolfiore,1
+tramesso,170000,fagiolini_it,Cipolle,Fagiolini,1
+tramesso,170000,farina_00_it,Cipolle,Farina 00,1
+tramesso,170000,latte_ps_it,Cipolle,Latte parzialmente scremato,1
+tramesso,170000,169975,Cipolle,Cavolo,1
+tramesso,latte_ps_it,cavolfiore_it,Latte parzialmente scremato,Cavolfiore,1
+tramesso,latte_ps_it,171077,Latte parzialmente scremato,Petto di pollo,1
+tramesso,latte_ps_it,fagiolini_it,Latte parzialmente scremato,Fagiolini,1
+tramesso,latte_ps_it,farina_00_it,Latte parzialmente scremato,Farina 00,1
+tramesso,latte_ps_it,169975,Latte parzialmente scremato,Cavolo,1
+arrosto,vitello_it,cavolfiore_it,Vitello,Cavolfiore,1
+arrosto,vitello_it,171077,Vitello,Petto di pollo,1
+arrosto,vitello_it,latte_ps_it,Vitello,Latte parzialmente scremato,1
+arrosto,vitello_it,169975,Vitello,Cavolo,1
+arrosto,manzo_magro_arg_it,cavolfiore_it,Manzo magro,Cavolfiore,1
+arrosto,manzo_magro_arg_it,parmigiano_it,Manzo magro,Parmigiano,1
+arrosto,manzo_magro_arg_it,171077,Manzo magro,Petto di pollo,1
+arrosto,manzo_magro_arg_it,fagiolini_it,Manzo magro,Fagiolini,1
+arrosto,manzo_magro_arg_it,latte_ps_it,Manzo magro,Latte parzialmente scremato,1
+arrosto,manzo_magro_arg_it,169975,Manzo magro,Cavolo,1
+lesso,167871,funghi_it,Prosciutto extra magro,Funghi,1
+lesso,167871,uvetta_it,Prosciutto extra magro,Uvetta,1
+lesso,167871,uva_it,Prosciutto extra magro,Uva,1
+lesso,167871,parmigiano_it,Prosciutto extra magro,Parmigiano,1
+lesso,167871,spinaci_it,Prosciutto extra magro,Spinaci,1
+lesso,167871,171077,Prosciutto extra magro,Petto di pollo,1
+lesso,167871,finocchi_it,Prosciutto extra magro,Finocchi,1
+lesso,167871,uovo_grande_it,Prosciutto extra magro,Uovo,1
+lesso,167871,vitello_it,Prosciutto extra magro,Vitello,1
+lesso,167871,latte_ps_it,Prosciutto extra magro,Latte parzialmente scremato,1
+lesso,170393,funghi_it,Carota,Funghi,1
+lesso,170393,uvetta_it,Carota,Uvetta,1
+lesso,170393,uva_it,Carota,Uva,1
+lesso,170393,spinaci_it,Carota,Spinaci,1
+lesso,170393,171077,Carota,Petto di pollo,1
+lesso,170393,finocchi_it,Carota,Finocchi,1
+lesso,170393,vitello_it,Carota,Vitello,1
+lesso,funghi_it,uvetta_it,Funghi,Uvetta,1
+lesso,funghi_it,uva_it,Funghi,Uva,1
+lesso,funghi_it,spinaci_it,Funghi,Spinaci,1
+lesso,funghi_it,171077,Funghi,Petto di pollo,1
+lesso,funghi_it,finocchi_it,Funghi,Finocchi,1
+lesso,funghi_it,vitello_it,Funghi,Vitello,1
+lesso,sedano_it,funghi_it,Sedano,Funghi,1
+lesso,sedano_it,uvetta_it,Sedano,Uvetta,1
+lesso,sedano_it,uva_it,Sedano,Uva,1
+lesso,sedano_it,spinaci_it,Sedano,Spinaci,1
+lesso,sedano_it,171077,Sedano,Petto di pollo,1
+lesso,sedano_it,finocchi_it,Sedano,Finocchi,1
+lesso,sedano_it,vitello_it,Sedano,Vitello,1
+lesso,171098,funghi_it,Petto di tacchino senza pelle,Funghi,1
+lesso,171098,uvetta_it,Petto di tacchino senza pelle,Uvetta,1
+lesso,171098,uva_it,Petto di tacchino senza pelle,Uva,1
+lesso,171098,parmigiano_it,Petto di tacchino senza pelle,Parmigiano,1
+lesso,171098,spinaci_it,Petto di tacchino senza pelle,Spinaci,1
+lesso,171098,171077,Petto di tacchino senza pelle,Petto di pollo,1
+lesso,171098,finocchi_it,Petto di tacchino senza pelle,Finocchi,1
+lesso,171098,uovo_grande_it,Petto di tacchino senza pelle,Uovo,1
+lesso,171098,vitello_it,Petto di tacchino senza pelle,Vitello,1
+lesso,171098,latte_ps_it,Petto di tacchino senza pelle,Latte parzialmente scremato,1
+lesso,pane_comune_crea,funghi_it,Pane,Funghi,1
+lesso,pane_comune_crea,uvetta_it,Pane,Uvetta,1
+lesso,pane_comune_crea,uva_it,Pane,Uva,1
+lesso,pane_comune_crea,parmigiano_it,Pane,Parmigiano,1
+lesso,pane_comune_crea,spinaci_it,Pane,Spinaci,1
+lesso,pane_comune_crea,171077,Pane,Petto di pollo,1
+lesso,pane_comune_crea,finocchi_it,Pane,Finocchi,1
+lesso,pane_comune_crea,uovo_grande_it,Pane,Uovo,1
+lesso,pane_comune_crea,vitello_it,Pane,Vitello,1
+lesso,pane_comune_crea,latte_ps_it,Pane,Latte parzialmente scremato,1
+lesso,parmigiano_it,funghi_it,Parmigiano,Funghi,1
+lesso,parmigiano_it,uvetta_it,Parmigiano,Uvetta,1
+lesso,parmigiano_it,uva_it,Parmigiano,Uva,1
+lesso,parmigiano_it,spinaci_it,Parmigiano,Spinaci,1
+lesso,parmigiano_it,171077,Parmigiano,Petto di pollo,1
+lesso,parmigiano_it,finocchi_it,Parmigiano,Finocchi,1
+lesso,parmigiano_it,vitello_it,Parmigiano,Vitello,1
+lesso,parmigiano_it,latte_ps_it,Parmigiano,Latte parzialmente scremato,1
+lesso,scalogno_it,funghi_it,Scalogno,Funghi,1
+lesso,scalogno_it,uvetta_it,Scalogno,Uvetta,1
+lesso,scalogno_it,uva_it,Scalogno,Uva,1
+lesso,scalogno_it,parmigiano_it,Scalogno,Parmigiano,1
+lesso,scalogno_it,spinaci_it,Scalogno,Spinaci,1
+lesso,scalogno_it,171077,Scalogno,Petto di pollo,1
+lesso,scalogno_it,finocchi_it,Scalogno,Finocchi,1
+lesso,scalogno_it,uovo_grande_it,Scalogno,Uovo,1
+lesso,scalogno_it,vitello_it,Scalogno,Vitello,1
+lesso,scalogno_it,latte_ps_it,Scalogno,Latte parzialmente scremato,1
+lesso,171077,funghi_it,Petto di pollo,Funghi,1
+lesso,171077,uvetta_it,Petto di pollo,Uvetta,1
+lesso,171077,uva_it,Petto di pollo,Uva,1
+lesso,171077,spinaci_it,Petto di pollo,Spinaci,1
+lesso,171077,finocchi_it,Petto di pollo,Finocchi,1
+lesso,171077,vitello_it,Petto di pollo,Vitello,1
+lesso,171077,latte_ps_it,Petto di pollo,Latte parzialmente scremato,1
+lesso,maiale_lonza_it,funghi_it,Lonza di maiale,Funghi,1
+lesso,maiale_lonza_it,uvetta_it,Lonza di maiale,Uvetta,1
+lesso,maiale_lonza_it,uva_it,Lonza di maiale,Uva,1
+lesso,maiale_lonza_it,parmigiano_it,Lonza di maiale,Parmigiano,1
+lesso,maiale_lonza_it,spinaci_it,Lonza di maiale,Spinaci,1
+lesso,maiale_lonza_it,171077,Lonza di maiale,Petto di pollo,1
+lesso,maiale_lonza_it,finocchi_it,Lonza di maiale,Finocchi,1
+lesso,maiale_lonza_it,uovo_grande_it,Lonza di maiale,Uovo,1
+lesso,maiale_lonza_it,vitello_it,Lonza di maiale,Vitello,1
+lesso,maiale_lonza_it,latte_ps_it,Lonza di maiale,Latte parzialmente scremato,1
+lesso,uovo_grande_it,funghi_it,Uovo,Funghi,1
+lesso,uovo_grande_it,uvetta_it,Uovo,Uvetta,1
+lesso,uovo_grande_it,uva_it,Uovo,Uva,1
+lesso,uovo_grande_it,spinaci_it,Uovo,Spinaci,1
+lesso,uovo_grande_it,171077,Uovo,Petto di pollo,1
+lesso,uovo_grande_it,finocchi_it,Uovo,Finocchi,1
+lesso,uovo_grande_it,vitello_it,Uovo,Vitello,1
+lesso,170000,funghi_it,Cipolle,Funghi,1
+lesso,170000,uvetta_it,Cipolle,Uvetta,1
+lesso,170000,uva_it,Cipolle,Uva,1
+lesso,170000,spinaci_it,Cipolle,Spinaci,1
+lesso,170000,171077,Cipolle,Petto di pollo,1
+lesso,170000,finocchi_it,Cipolle,Finocchi,1
+lesso,170000,vitello_it,Cipolle,Vitello,1
+lesso,vitello_it,funghi_it,Vitello,Funghi,1
+lesso,vitello_it,uvetta_it,Vitello,Uvetta,1
+lesso,vitello_it,uva_it,Vitello,Uva,1
+lesso,vitello_it,spinaci_it,Vitello,Spinaci,1
+lesso,vitello_it,171077,Vitello,Petto di pollo,1
+lesso,vitello_it,finocchi_it,Vitello,Finocchi,1
+lesso,vitello_it,latte_ps_it,Vitello,Latte parzialmente scremato,1
+umido,167871,funghi_it,Prosciutto extra magro,Funghi,1
+umido,167871,uvetta_it,Prosciutto extra magro,Uvetta,1
+umido,167871,uva_it,Prosciutto extra magro,Uva,1
+umido,167871,spinaci_it,Prosciutto extra magro,Spinaci,1
+umido,167871,finocchi_it,Prosciutto extra magro,Finocchi,1
+umido,167871,vitello_it,Prosciutto extra magro,Vitello,1
+umido,formaggio_stagionato_it,funghi_it,Formaggio stagionato,Funghi,1
+umido,formaggio_stagionato_it,uvetta_it,Formaggio stagionato,Uvetta,1
+umido,formaggio_stagionato_it,uva_it,Formaggio stagionato,Uva,1
+umido,formaggio_stagionato_it,parmigiano_it,Formaggio stagionato,Parmigiano,1
+umido,formaggio_stagionato_it,spinaci_it,Formaggio stagionato,Spinaci,1
+umido,formaggio_stagionato_it,171077,Formaggio stagionato,Petto di pollo,1
+umido,formaggio_stagionato_it,finocchi_it,Formaggio stagionato,Finocchi,1
+umido,formaggio_stagionato_it,uovo_grande_it,Formaggio stagionato,Uovo,1
+umido,formaggio_stagionato_it,vitello_it,Formaggio stagionato,Vitello,1
+umido,formaggio_stagionato_it,latte_ps_it,Formaggio stagionato,Latte parzialmente scremato,1
+umido,manzo_magro_arg_it,funghi_it,Manzo magro,Funghi,1
+umido,manzo_magro_arg_it,uvetta_it,Manzo magro,Uvetta,1
+umido,manzo_magro_arg_it,uva_it,Manzo magro,Uva,1
+umido,manzo_magro_arg_it,parmigiano_it,Manzo magro,Parmigiano,1
+umido,manzo_magro_arg_it,spinaci_it,Manzo magro,Spinaci,1
+umido,manzo_magro_arg_it,171077,Manzo magro,Petto di pollo,1
+umido,manzo_magro_arg_it,finocchi_it,Manzo magro,Finocchi,1
+umido,manzo_magro_arg_it,uovo_grande_it,Manzo magro,Uovo,1
+umido,manzo_magro_arg_it,vitello_it,Manzo magro,Vitello,1
+umido,manzo_magro_arg_it,latte_ps_it,Manzo magro,Latte parzialmente scremato,1
+umido,170393,funghi_it,Carota,Funghi,1
+umido,170393,uvetta_it,Carota,Uvetta,1
+umido,170393,uva_it,Carota,Uva,1
+umido,170393,spinaci_it,Carota,Spinaci,1
+umido,170393,finocchi_it,Carota,Finocchi,1
+umido,170393,vitello_it,Carota,Vitello,1
+umido,pasta_it,funghi_it,Pasta di semola,Funghi,1
+umido,pasta_it,uvetta_it,Pasta di semola,Uvetta,1
+umido,pasta_it,uva_it,Pasta di semola,Uva,1
+umido,pasta_it,spinaci_it,Pasta di semola,Spinaci,1
+umido,pasta_it,finocchi_it,Pasta di semola,Finocchi,1
+umido,pasta_it,vitello_it,Pasta di semola,Vitello,1
+umido,sedano_it,funghi_it,Sedano,Funghi,1
+umido,sedano_it,uvetta_it,Sedano,Uvetta,1
+umido,sedano_it,uva_it,Sedano,Uva,1
+umido,sedano_it,spinaci_it,Sedano,Spinaci,1
+umido,sedano_it,finocchi_it,Sedano,Finocchi,1
+umido,sedano_it,vitello_it,Sedano,Vitello,1
+umido,funghi_it,uvetta_it,Funghi,Uvetta,1
+umido,funghi_it,uva_it,Funghi,Uva,1
+umido,funghi_it,spinaci_it,Funghi,Spinaci,1
+umido,funghi_it,171077,Funghi,Petto di pollo,1
+umido,funghi_it,finocchi_it,Funghi,Finocchi,1
+umido,funghi_it,vitello_it,Funghi,Vitello,1
+umido,170000,funghi_it,Cipolle,Funghi,1
+umido,170000,uvetta_it,Cipolle,Uvetta,1
+umido,170000,uva_it,Cipolle,Uva,1
+umido,170000,spinaci_it,Cipolle,Spinaci,1
+umido,170000,finocchi_it,Cipolle,Finocchi,1
+umido,170000,vitello_it,Cipolle,Vitello,1
+umido,vitello_it,funghi_it,Vitello,Funghi,1
+umido,vitello_it,uvetta_it,Vitello,Uvetta,1
+umido,vitello_it,uva_it,Vitello,Uva,1
+umido,vitello_it,parmigiano_it,Vitello,Parmigiano,1
+umido,vitello_it,spinaci_it,Vitello,Spinaci,1
+umido,vitello_it,171077,Vitello,Petto di pollo,1
+umido,vitello_it,finocchi_it,Vitello,Finocchi,1
+umido,vitello_it,latte_ps_it,Vitello,Latte parzialmente scremato,1
+umido,farina_00_it,funghi_it,Farina 00,Funghi,1
+umido,farina_00_it,uvetta_it,Farina 00,Uvetta,1
+umido,farina_00_it,uva_it,Farina 00,Uva,1
+umido,farina_00_it,parmigiano_it,Farina 00,Parmigiano,1
+umido,farina_00_it,spinaci_it,Farina 00,Spinaci,1
+umido,farina_00_it,171077,Farina 00,Petto di pollo,1
+umido,farina_00_it,finocchi_it,Farina 00,Finocchi,1
+umido,farina_00_it,vitello_it,Farina 00,Vitello,1
+umido,farina_00_it,latte_ps_it,Farina 00,Latte parzialmente scremato,1
+arrosto,170457,funghi_it,Pomodoro,Funghi,1
+arrosto,170457,uvetta_it,Pomodoro,Uvetta,1
+arrosto,170457,uva_it,Pomodoro,Uva,1
+arrosto,170457,spinaci_it,Pomodoro,Spinaci,1
+arrosto,170457,171077,Pomodoro,Petto di pollo,1
+arrosto,170457,finocchi_it,Pomodoro,Finocchi,1
+arrosto,170457,vitello_it,Pomodoro,Vitello,1
+arrosto,170457,latte_ps_it,Pomodoro,Latte parzialmente scremato,1
+arrosto,172417,funghi_it,Fagiano,Funghi,1
+arrosto,172417,uvetta_it,Fagiano,Uvetta,1
+arrosto,172417,uva_it,Fagiano,Uva,1
+arrosto,172417,spinaci_it,Fagiano,Spinaci,1
+arrosto,172417,171077,Fagiano,Petto di pollo,1
+arrosto,172417,finocchi_it,Fagiano,Finocchi,1
+arrosto,172417,vitello_it,Fagiano,Vitello,1
+arrosto,172417,latte_ps_it,Fagiano,Latte parzialmente scremato,1
+arrosto,pane_comune_crea,funghi_it,Pane,Funghi,1
+arrosto,pane_comune_crea,uvetta_it,Pane,Uvetta,1
+arrosto,pane_comune_crea,uva_it,Pane,Uva,1
+arrosto,pane_comune_crea,spinaci_it,Pane,Spinaci,1
+arrosto,pane_comune_crea,171077,Pane,Petto di pollo,1
+arrosto,pane_comune_crea,finocchi_it,Pane,Finocchi,1
+arrosto,pane_comune_crea,vitello_it,Pane,Vitello,1
+arrosto,pane_comune_crea,latte_ps_it,Pane,Latte parzialmente scremato,1
+arrosto,anatra_it,funghi_it,Anatra con pelle,Funghi,1
+arrosto,anatra_it,uvetta_it,Anatra con pelle,Uvetta,1
+arrosto,anatra_it,uva_it,Anatra con pelle,Uva,1
+arrosto,anatra_it,spinaci_it,Anatra con pelle,Spinaci,1
+arrosto,anatra_it,171077,Anatra con pelle,Petto di pollo,1
+arrosto,anatra_it,finocchi_it,Anatra con pelle,Finocchi,1
+arrosto,anatra_it,vitello_it,Anatra con pelle,Vitello,1
+arrosto,limone_it,finocchi_it,Limone,Finocchi,1
+arrosto,maiale_lonza_it,funghi_it,Lonza di maiale,Funghi,1
+arrosto,maiale_lonza_it,uvetta_it,Lonza di maiale,Uvetta,1
+arrosto,maiale_lonza_it,uva_it,Lonza di maiale,Uva,1
+arrosto,maiale_lonza_it,parmigiano_it,Lonza di maiale,Parmigiano,1
+arrosto,maiale_lonza_it,spinaci_it,Lonza di maiale,Spinaci,1
+arrosto,maiale_lonza_it,171077,Lonza di maiale,Petto di pollo,1
+arrosto,maiale_lonza_it,finocchi_it,Lonza di maiale,Finocchi,1
+arrosto,maiale_lonza_it,uovo_grande_it,Lonza di maiale,Uovo,1
+arrosto,maiale_lonza_it,vitello_it,Lonza di maiale,Vitello,1
+arrosto,maiale_lonza_it,latte_ps_it,Lonza di maiale,Latte parzialmente scremato,1
+arrosto,169905,funghi_it,Piccione,Funghi,1
+arrosto,169905,uvetta_it,Piccione,Uvetta,1
+arrosto,169905,uva_it,Piccione,Uva,1
+arrosto,169905,spinaci_it,Piccione,Spinaci,1
+arrosto,169905,171077,Piccione,Petto di pollo,1
+arrosto,169905,finocchi_it,Piccione,Finocchi,1
+arrosto,169905,vitello_it,Piccione,Vitello,1
+fritto,calamari_it,170028,Calamari,Patate bianche,1
+fritto,calamari_it,uvetta_it,Calamari,Uvetta,1
+fritto,calamari_it,pasta_it,Calamari,Pasta di semola,1
+fritto,calamari_it,uva_it,Calamari,Uva,1
+fritto,calamari_it,parmigiano_it,Calamari,Parmigiano,1
+fritto,calamari_it,spinaci_it,Calamari,Spinaci,1
+fritto,calamari_it,169291,Calamari,Zucchina,1
+fritto,calamari_it,panna_it,Calamari,Panna fresca,1
+fritto,calamari_it,rapa_it,Calamari,Rapa,1
+fritto,calamari_it,latte_ps_it,Calamari,Latte parzialmente scremato,1
+fritto,sogliola_it,170028,Sogliola,Patate bianche,1
+fritto,sogliola_it,uvetta_it,Sogliola,Uvetta,1
+fritto,sogliola_it,pasta_it,Sogliola,Pasta di semola,1
+fritto,sogliola_it,uva_it,Sogliola,Uva,1
+fritto,sogliola_it,parmigiano_it,Sogliola,Parmigiano,1
+fritto,sogliola_it,spinaci_it,Sogliola,Spinaci,1
+fritto,sogliola_it,169291,Sogliola,Zucchina,1
+fritto,sogliola_it,panna_it,Sogliola,Panna fresca,1
+fritto,sogliola_it,rapa_it,Sogliola,Rapa,1
+fritto,sogliola_it,latte_ps_it,Sogliola,Latte parzialmente scremato,1
+arrosto,anguilla_it,170028,Anguilla,Patate bianche,1
+arrosto,anguilla_it,uvetta_it,Anguilla,Uvetta,1
+arrosto,anguilla_it,pasta_it,Anguilla,Pasta di semola,1
+arrosto,anguilla_it,uva_it,Anguilla,Uva,1
+arrosto,anguilla_it,parmigiano_it,Anguilla,Parmigiano,1
+arrosto,anguilla_it,spinaci_it,Anguilla,Spinaci,1
+arrosto,anguilla_it,169291,Anguilla,Zucchina,1
+arrosto,anguilla_it,panna_it,Anguilla,Panna fresca,1
+arrosto,anguilla_it,rapa_it,Anguilla,Rapa,1
+arrosto,anguilla_it,latte_ps_it,Anguilla,Latte parzialmente scremato,1
+fritto,167871,pane_comune_crea,Prosciutto extra magro,Pane,1
+fritto,167871,fagiolini_it,Prosciutto extra magro,Fagiolini,1
+fritto,167871,farina_00_it,Prosciutto extra magro,Farina 00,1
+fritto,167871,panna_it,Prosciutto extra magro,Panna fresca,1
+fritto,171098,pane_comune_crea,Petto di tacchino senza pelle,Pane,1
+fritto,171098,fagiolini_it,Petto di tacchino senza pelle,Fagiolini,1
+fritto,171098,farina_00_it,Petto di tacchino senza pelle,Farina 00,1
+fritto,171098,panna_it,Petto di tacchino senza pelle,Panna fresca,1
+fritto,parmigiano_it,pane_comune_crea,Parmigiano,Pane,1
+fritto,parmigiano_it,fagiolini_it,Parmigiano,Fagiolini,1
+fritto,parmigiano_it,farina_00_it,Parmigiano,Farina 00,1
+fritto,parmigiano_it,panna_it,Parmigiano,Panna fresca,1
+fritto,pera_it,pane_comune_crea,Pera,Pane,1
+fritto,pera_it,fagiolini_it,Pera,Fagiolini,1
+fritto,pera_it,farina_00_it,Pera,Farina 00,1
+fritto,pera_it,panna_it,Pera,Panna fresca,1
+fritto,171077,pane_comune_crea,Petto di pollo,Pane,1
+fritto,171077,fagiolini_it,Petto di pollo,Fagiolini,1
+fritto,171077,farina_00_it,Petto di pollo,Farina 00,1
+fritto,171077,panna_it,Petto di pollo,Panna fresca,1
+fritto,171060,pane_comune_crea,Fegato di pollo,Pane,1
+fritto,171060,fagiolini_it,Fegato di pollo,Fagiolini,1
+fritto,171060,farina_00_it,Fegato di pollo,Farina 00,1
+fritto,171060,panna_it,Fegato di pollo,Panna fresca,1
+fritto,latte_ps_it,pane_comune_crea,Latte parzialmente scremato,Pane,1
+fritto,latte_ps_it,panna_it,Latte parzialmente scremato,Panna fresca,1
+fritto,funghi_it,pane_comune_crea,Funghi,Pane,1
+fritto,funghi_it,fagiolini_it,Funghi,Fagiolini,1
+fritto,funghi_it,farina_00_it,Funghi,Farina 00,1
+fritto,funghi_it,panna_it,Funghi,Panna fresca,1
+fritto,noci_it,pane_comune_crea,Noci,Pane,1
+fritto,noci_it,fagiolini_it,Noci,Fagiolini,1
+fritto,noci_it,farina_00_it,Noci,Farina 00,1
+fritto,noci_it,panna_it,Noci,Panna fresca,1
+fritto,168877,pane_comune_crea,Riso bianco,Pane,1
+fritto,168877,fagiolini_it,Riso bianco,Fagiolini,1
+fritto,168877,farina_00_it,Riso bianco,Farina 00,1
+fritto,168877,panna_it,Riso bianco,Panna fresca,1
+fritto,limone_it,pane_comune_crea,Limone,Pane,1
+fritto,limone_it,panna_it,Limone,Panna fresca,1
+fritto,uovo_grande_it,pane_comune_crea,Uovo,Pane,1
+fritto,uovo_grande_it,panna_it,Uovo,Panna fresca,1
+fritto,agnello_it,pane_comune_crea,Spalla di agnello,Pane,1
+fritto,agnello_it,fagiolini_it,Spalla di agnello,Fagiolini,1
+fritto,agnello_it,farina_00_it,Spalla di agnello,Farina 00,1
+fritto,agnello_it,panna_it,Spalla di agnello,Panna fresca,1
+fritto,pangrattato_it,pane_comune_crea,Pangrattato,Pane,1
+fritto,pangrattato_it,panna_it,Pangrattato,Panna fresca,1
+umido,167871,pane_comune_crea,Prosciutto extra magro,Pane,1
+umido,167871,panna_it,Prosciutto extra magro,Panna fresca,1
+umido,170393,pane_comune_crea,Carota,Pane,1
+umido,170393,panna_it,Carota,Panna fresca,1
+umido,funghi_it,pane_comune_crea,Funghi,Pane,1
+umido,funghi_it,fagiolini_it,Funghi,Fagiolini,1
+umido,funghi_it,panna_it,Funghi,Panna fresca,1
+umido,sedano_it,pane_comune_crea,Sedano,Pane,1
+umido,sedano_it,panna_it,Sedano,Panna fresca,1
+umido,pasta_it,pane_comune_crea,Pasta di semola,Pane,1
+umido,pasta_it,panna_it,Pasta di semola,Panna fresca,1
+umido,parmigiano_it,pane_comune_crea,Parmigiano,Pane,1
+umido,parmigiano_it,fagiolini_it,Parmigiano,Fagiolini,1
+umido,parmigiano_it,panna_it,Parmigiano,Panna fresca,1
+umido,171077,pane_comune_crea,Petto di pollo,Pane,1
+umido,171077,fagiolini_it,Petto di pollo,Fagiolini,1
+umido,171077,panna_it,Petto di pollo,Panna fresca,1
+umido,169905,pane_comune_crea,Piccione,Pane,1
+umido,169905,fagiolini_it,Piccione,Fagiolini,1
+umido,169905,farina_00_it,Piccione,Farina 00,1
+umido,169905,panna_it,Piccione,Panna fresca,1
+umido,170000,pane_comune_crea,Cipolle,Pane,1
+umido,170000,panna_it,Cipolle,Panna fresca,1
+arrosto,170457,pane_comune_crea,Pomodoro,Pane,1
+arrosto,170457,fagiolini_it,Pomodoro,Fagiolini,1
+arrosto,170457,farina_00_it,Pomodoro,Farina 00,1
+arrosto,170457,panna_it,Pomodoro,Panna fresca,1
+arrosto,vitello_it,pane_comune_crea,Vitello,Pane,1
+arrosto,vitello_it,panna_it,Vitello,Panna fresca,1
+arrosto,170419,pane_comune_crea,Piselli,Pane,1
+arrosto,170419,fagiolini_it,Piselli,Fagiolini,1
+arrosto,170419,farina_00_it,Piselli,Farina 00,1
+arrosto,170419,panna_it,Piselli,Panna fresca,1

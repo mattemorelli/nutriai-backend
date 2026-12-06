@@ -1,0 +1,90 @@
+categoria_a,categoria_b,n_menu
+dolce,minestra in brodo,26
+dolce,umido,23
+minestra in brodo,umido,20
+arrosto,dolce,19
+arrosto,minestra in brodo,17
+arrosto,umido,15
+dolce,erbaggi,13
+gelato,minestra in brodo,13
+gelato,umido,12
+dolce,fritto,11
+antipasto,dolce,11
+dolce,gelato,11
+fritto,minestra in brodo,10
+erbaggi,minestra in brodo,10
+minestra in brodo,tramesso,9
+dolce,tramesso,9
+antipasto,umido,9
+erbaggi,umido,9
+antipasto,minestra in brodo,8
+arrosto,gelato,8
+antipasto,arrosto,8
+fritto,umido,8
+arrosto,erbaggi,7
+minestra in brodo,rifreddo,7
+dolce,minestra asciutta,7
+tramesso,umido,7
+dolce,pesce,6
+dolce,rifreddo,6
+antipasto,gelato,6
+fritto,gelato,6
+arrosto,fritto,5
+erbaggi,fritto,5
+dolce,ripieno,5
+pesce,umido,5
+minestra in brodo,pesce,5
+rifreddo,umido,5
+arrosto,rifreddo,5
+antipasto,minestra asciutta,5
+dolce,salsa,5
+gelato,tramesso,5
+erbaggi,tramesso,4
+arrosto,tramesso,4
+fritto,tramesso,4
+minestra in brodo,ripieno,4
+arrosto,ripieno,4
+antipasto,erbaggi,4
+minestra in brodo,salsa,4
+erbaggi,gelato,4
+arrosto,minestra asciutta,4
+minestra asciutta,umido,4
+antipasto,fritto,4
+ripieno,umido,3
+arrosto,pesce,3
+erbaggi,minestra asciutta,3
+antipasto,salsa,3
+erbaggi,salsa,3
+gelato,salsa,3
+salsa,umido,3
+salsa,tramesso,3
+antipasto,tramesso,3
+minestra asciutta,salsa,2
+minestra asciutta,pesce,2
+antipasto,pesce,2
+pesce,salsa,2
+arrosto,salsa,2
+rifreddo,tramesso,2
+erbaggi,ripieno,2
+gelato,pesce,2
+minestra asciutta,minestra in brodo,2
+pesce,tramesso,2
+fritto,minestra asciutta,2
+fritto,rifreddo,2
+antipasto,rifreddo,2
+minestra asciutta,tramesso,2
+gelato,minestra asciutta,2
+gelato,rifreddo,2
+pesce,ripieno,1
+pesce,rifreddo,1
+erbaggi,pesce,1
+arrosto,brodo,1
+brodo,minestra in brodo,1
+rifreddo,ripieno,1
+brodo,dolce,1
+brodo,ripieno,1
+minestra asciutta,rifreddo,1
+erbaggi,rifreddo,1
+antipasto,ripieno,1
+fritto,salsa,1
+fritto,pesce,1

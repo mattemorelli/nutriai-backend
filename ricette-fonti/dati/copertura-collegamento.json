@@ -1,0 +1,42 @@
+{
+ "granita": {
+  "occorrenze": 864,
+  "collegate": 802,
+  "copertura_%": 92.8,
+  "occorrenze_principali": 471,
+  "principali_collegate": 470,
+  "copertura_principali_%": 99.8
+ },
+ "artusi": {
+  "occorrenze": 7290,
+  "collegate": 6368,
+  "copertura_%": 87.4,
+  "occorrenze_principali": 3794,
+  "principali_collegate": 3491,
+  "copertura_principali_%": 92.0
+ },
+ "focolare": {
+  "occorrenze": 4090,
+  "collegate": 3720,
+  "copertura_%": 91.0,
+  "occorrenze_principali": 2004,
+  "principali_collegate": 1888,
+  "copertura_principali_%": 94.2
+ },
+ "genovese": {
+  "occorrenze": 4466,
+  "collegate": 4050,
+  "copertura_%": 90.7,
+  "occorrenze_principali": 2405,
+  "principali_collegate": 2223,
+  "copertura_principali_%": 92.4
+ },
+ "TOTALE": {
+  "occorrenze": 16710,
+  "collegate": 14940,
+  "copertura_%": 89.4,
+  "occorrenze_principali": 8674,
+  "principali_collegate": 8072,
+  "copertura_principali_%": 93.1
+ }
+}

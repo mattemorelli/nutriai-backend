@@ -1,0 +1,3355 @@
+food_a,food_b,nome_a,nome_b,n_menu
+limone_it,uovo_grande_it,Limone,Uovo,32
+parmigiano_it,uovo_grande_it,Parmigiano,Uovo,32
+limone_it,parmigiano_it,Limone,Parmigiano,32
+farina_00_it,uovo_grande_it,Farina 00,Uovo,31
+farina_00_it,parmigiano_it,Farina 00,Parmigiano,31
+farina_00_it,limone_it,Farina 00,Limone,31
+pane_comune_crea,uovo_grande_it,Pane,Uovo,30
+pane_comune_crea,parmigiano_it,Pane,Parmigiano,30
+farina_00_it,pane_comune_crea,Farina 00,Pane,29
+latte_ps_it,parmigiano_it,Latte parzialmente scremato,Parmigiano,29
+limone_it,pane_comune_crea,Limone,Pane,29
+latte_ps_it,uovo_grande_it,Latte parzialmente scremato,Uovo,29
+latte_ps_it,limone_it,Latte parzialmente scremato,Limone,29
+170000,parmigiano_it,Cipolle,Parmigiano,28
+171077,parmigiano_it,Petto di pollo,Parmigiano,28
+171077,uovo_grande_it,Petto di pollo,Uovo,28
+171077,limone_it,Petto di pollo,Limone,28
+171077,farina_00_it,Petto di pollo,Farina 00,28
+170000,limone_it,Cipolle,Limone,28
+farina_00_it,latte_ps_it,Farina 00,Latte parzialmente scremato,27
+167871,uovo_grande_it,Prosciutto extra magro,Uovo,27
+170000,uovo_grande_it,Cipolle,Uovo,27
+167871,parmigiano_it,Prosciutto extra magro,Parmigiano,27
+167871,limone_it,Prosciutto extra magro,Limone,27
+167871,farina_00_it,Prosciutto extra magro,Farina 00,27
+170000,farina_00_it,Cipolle,Farina 00,27
+170000,latte_ps_it,Cipolle,Latte parzialmente scremato,26
+170000,pane_comune_crea,Cipolle,Pane,26
+171077,pane_comune_crea,Petto di pollo,Pane,26
+latte_ps_it,pane_comune_crea,Latte parzialmente scremato,Pane,25
+167871,latte_ps_it,Prosciutto extra magro,Latte parzialmente scremato,25
+limone_it,sedano_it,Limone,Sedano,25
+171077,latte_ps_it,Petto di pollo,Latte parzialmente scremato,25
+parmigiano_it,sedano_it,Parmigiano,Sedano,25
+parmigiano_it,vitello_it,Parmigiano,Vitello,24
+farina_00_it,vitello_it,Farina 00,Vitello,24
+sedano_it,uovo_grande_it,Sedano,Uovo,24
+uovo_grande_it,vitello_it,Uovo,Vitello,24
+limone_it,vitello_it,Limone,Vitello,24
+mandorle_it,uovo_grande_it,Mandorle,Uovo,23
+mandorle_it,parmigiano_it,Mandorle,Parmigiano,23
+167871,171077,Prosciutto extra magro,Petto di pollo,23
+167871,pane_comune_crea,Prosciutto extra magro,Pane,23
+167871,170000,Prosciutto extra magro,Cipolle,23
+170393,parmigiano_it,Carota,Parmigiano,23
+170393,limone_it,Carota,Limone,23
+latte_ps_it,sedano_it,Latte parzialmente scremato,Sedano,22
+farina_00_it,sedano_it,Farina 00,Sedano,22
+170000,171077,Cipolle,Petto di pollo,22
+pane_comune_crea,sedano_it,Pane,Sedano,22
+170393,uovo_grande_it,Carota,Uovo,22
+funghi_it,limone_it,Funghi,Limone,22
+funghi_it,parmigiano_it,Funghi,Parmigiano,22
+pane_comune_crea,vitello_it,Pane,Vitello,21
+latte_ps_it,vitello_it,Latte parzialmente scremato,Vitello,21
+limone_it,mandorle_it,Limone,Mandorle,21
+170393,farina_00_it,Carota,Farina 00,21
+funghi_it,uovo_grande_it,Funghi,Uovo,21
+170000,mandorle_it,Cipolle,Mandorle,20
+171077,sedano_it,Petto di pollo,Sedano,20
+167871,sedano_it,Prosciutto extra magro,Sedano,20
+170000,sedano_it,Cipolle,Sedano,20
+farina_00_it,mandorle_it,Farina 00,Mandorle,20
+167871,vitello_it,Prosciutto extra magro,Vitello,20
+170000,vitello_it,Cipolle,Vitello,20
+mandorle_it,pane_comune_crea,Mandorle,Pane,20
+170393,latte_ps_it,Carota,Latte parzialmente scremato,20
+farina_00_it,funghi_it,Farina 00,Funghi,20
+funghi_it,latte_ps_it,Funghi,Latte parzialmente scremato,20
+170393,pane_comune_crea,Carota,Pane,20
+171077,mandorle_it,Petto di pollo,Mandorle,19
+167871,mandorle_it,Prosciutto extra magro,Mandorle,19
+170000,170393,Cipolle,Carota,19
+funghi_it,pane_comune_crea,Funghi,Pane,19
+latte_ps_it,mandorle_it,Latte parzialmente scremato,Mandorle,18
+170457,parmigiano_it,Pomodoro,Parmigiano,18
+167871,170393,Prosciutto extra magro,Carota,18
+170393,171077,Carota,Petto di pollo,18
+170000,funghi_it,Cipolle,Funghi,18
+sedano_it,vitello_it,Sedano,Vitello,17
+mandorle_it,sedano_it,Mandorle,Sedano,17
+limone_it,pangrattato_it,Limone,Pangrattato,17
+170457,uovo_grande_it,Pomodoro,Uovo,17
+pangrattato_it,parmigiano_it,Pangrattato,Parmigiano,17
+farina_00_it,pangrattato_it,Farina 00,Pangrattato,17
+pangrattato_it,uovo_grande_it,Pangrattato,Uovo,17
+170457,farina_00_it,Pomodoro,Farina 00,17
+171060,farina_00_it,Fegato di pollo,Farina 00,17
+171060,parmigiano_it,Fegato di pollo,Parmigiano,17
+171060,uovo_grande_it,Fegato di pollo,Uovo,17
+171060,limone_it,Fegato di pollo,Limone,17
+167871,funghi_it,Prosciutto extra magro,Funghi,17
+171077,funghi_it,Petto di pollo,Funghi,17
+funghi_it,sedano_it,Funghi,Sedano,17
+mandorle_it,vitello_it,Mandorle,Vitello,16
+parmigiano_it,pasta_it,Parmigiano,Pasta di semola,16
+170000,170457,Cipolle,Pomodoro,16
+limone_it,pasta_it,Limone,Pasta di semola,16
+pasta_it,uovo_grande_it,Pasta di semola,Uovo,16
+pane_comune_crea,pangrattato_it,Pane,Pangrattato,16
+170000,pangrattato_it,Cipolle,Pangrattato,16
+171077,pangrattato_it,Petto di pollo,Pangrattato,16
+171060,latte_ps_it,Fegato di pollo,Latte parzialmente scremato,16
+170393,mandorle_it,Carota,Mandorle,16
+170393,vitello_it,Carota,Vitello,16
+171077,vitello_it,Petto di pollo,Vitello,16
+limone_it,panna_it,Limone,Panna fresca,15
+uovo_grande_it,uva_it,Uovo,Uva,15
+panna_it,parmigiano_it,Panna fresca,Parmigiano,15
+170457,latte_ps_it,Pomodoro,Latte parzialmente scremato,15
+170028,uovo_grande_it,Patate bianche,Uovo,15
+pane_comune_crea,pasta_it,Pane,Pasta di semola,15
+170028,parmigiano_it,Patate bianche,Parmigiano,15
+panna_it,uovo_grande_it,Panna fresca,Uovo,15
+170457,limone_it,Pomodoro,Limone,15
+parmigiano_it,uva_it,Parmigiano,Uva,15
+170393,sedano_it,Carota,Sedano,15
+funghi_it,mandorle_it,Funghi,Mandorle,15
+170393,funghi_it,Carota,Funghi,15
+170457,pane_comune_crea,Pomodoro,Pane,14
+170196,farina_00_it,Lingua di manzo,Farina 00,14
+167871,170457,Prosciutto extra magro,Pomodoro,14
+limone_it,uva_it,Limone,Uva,14
+latte_ps_it,pangrattato_it,Latte parzialmente scremato,Pangrattato,14
+167871,pangrattato_it,Prosciutto extra magro,Pangrattato,14
+170457,171077,Pomodoro,Petto di pollo,14
+167871,170196,Prosciutto extra magro,Lingua di manzo,14
+170028,limone_it,Patate bianche,Limone,14
+171077,uva_it,Petto di pollo,Uva,14
+pangrattato_it,sedano_it,Pangrattato,Sedano,14
+170196,uovo_grande_it,Lingua di manzo,Uovo,14
+170196,limone_it,Lingua di manzo,Limone,14
+170028,farina_00_it,Patate bianche,Farina 00,14
+167871,171060,Prosciutto extra magro,Fegato di pollo,14
+170000,171060,Cipolle,Fegato di pollo,14
+171060,pane_comune_crea,Fegato di pollo,Pane,14
+171060,171077,Fegato di pollo,Petto di pollo,14
+170000,uva_it,Cipolle,Uva,13
+168877,pane_comune_crea,Riso bianco,Pane,13
+farina_00_it,uva_it,Farina 00,Uva,13
+170028,latte_ps_it,Patate bianche,Latte parzialmente scremato,13
+parmigiano_it,pera_it,Parmigiano,Pera,13
+170028,pane_comune_crea,Patate bianche,Pane,13
+170196,latte_ps_it,Lingua di manzo,Latte parzialmente scremato,13
+170196,pane_comune_crea,Lingua di manzo,Pane,13
+167871,panna_it,Prosciutto extra magro,Panna fresca,13
+170457,mandorle_it,Pomodoro,Mandorle,13
+168877,parmigiano_it,Riso bianco,Parmigiano,13
+farina_00_it,panna_it,Farina 00,Panna fresca,13
+pera_it,uovo_grande_it,Pera,Uovo,13
+167871,pasta_it,Prosciutto extra magro,Pasta di semola,13
+170196,parmigiano_it,Lingua di manzo,Parmigiano,13
+farina_00_it,pasta_it,Farina 00,Pasta di semola,13
+171077,pasta_it,Petto di pollo,Pasta di semola,13
+latte_ps_it,pasta_it,Latte parzialmente scremato,Pasta di semola,13
+167871,170028,Prosciutto extra magro,Patate bianche,13
+limone_it,pera_it,Limone,Pera,13
+170196,171077,Lingua di manzo,Petto di pollo,13
+acciughe_it,uovo_grande_it,Acciughe,Uovo,13
+acciughe_it,parmigiano_it,Acciughe,Parmigiano,13
+savoiardi_it,uovo_grande_it,Savoiardi,Uovo,13
+funghi_it,vitello_it,Funghi,Vitello,13
+parmigiano_it,savoiardi_it,Parmigiano,Savoiardi,13
+171060,vitello_it,Fegato di pollo,Vitello,13
+manzo_magro_arg_it,parmigiano_it,Manzo magro,Parmigiano,12
+mela_it,uovo_grande_it,Mela,Uovo,12
+mela_it,parmigiano_it,Mela,Parmigiano,12
+170457,sedano_it,Pomodoro,Sedano,12
+168877,uovo_grande_it,Riso bianco,Uovo,12
+limone_it,manzo_magro_arg_it,Limone,Manzo magro,12
+parmigiano_it,uvetta_it,Parmigiano,Uvetta,12
+manzo_magro_arg_it,uovo_grande_it,Manzo magro,Uovo,12
+170000,panna_it,Cipolle,Panna fresca,12
+171077,panna_it,Petto di pollo,Panna fresca,12
+170028,mandorle_it,Patate bianche,Mandorle,12
+mandorle_it,pangrattato_it,Mandorle,Pangrattato,12
+sedano_it,uva_it,Sedano,Uva,12
+manzo_magro_arg_it,vitello_it,Manzo magro,Vitello,12
+farina_00_it,pera_it,Farina 00,Pera,12
+pasta_it,vitello_it,Pasta di semola,Vitello,12
+170000,pasta_it,Cipolle,Pasta di semola,12
+uovo_grande_it,uvetta_it,Uovo,Uvetta,12
+168877,limone_it,Riso bianco,Limone,12
+latte_ps_it,manzo_magro_arg_it,Latte parzialmente scremato,Manzo magro,12
+pane_comune_crea,uva_it,Pane,Uva,12
+170028,171077,Patate bianche,Petto di pollo,12
+167871,manzo_magro_arg_it,Prosciutto extra magro,Manzo magro,12
+168877,farina_00_it,Riso bianco,Farina 00,12
+limone_it,mela_it,Limone,Mela,12
+pane_comune_crea,pera_it,Pane,Pera,12
+farina_00_it,manzo_magro_arg_it,Farina 00,Manzo magro,12
+170000,170028,Cipolle,Patate bianche,12
+170393,171060,Carota,Fegato di pollo,12
+acciughe_it,latte_ps_it,Acciughe,Latte parzialmente scremato,12
+170000,acciughe_it,Cipolle,Acciughe,12
+cioccolato_fondente_it,parmigiano_it,Cioccolato fondente,Parmigiano,12
+171060,sedano_it,Fegato di pollo,Sedano,12
+cioccolato_fondente_it,uovo_grande_it,Cioccolato fondente,Uovo,12
+171060,mandorle_it,Fegato di pollo,Mandorle,12
+acciughe_it,limone_it,Acciughe,Limone,12
+cioccolato_fondente_it,farina_00_it,Cioccolato fondente,Farina 00,12
+acciughe_it,farina_00_it,Acciughe,Farina 00,12
+171098,uovo_grande_it,Petto di tacchino senza pelle,Uovo,12
+171098,limone_it,Petto di tacchino senza pelle,Limone,12
+171098,farina_00_it,Petto di tacchino senza pelle,Farina 00,12
+171098,parmigiano_it,Petto di tacchino senza pelle,Parmigiano,12
+pane_comune_crea,savoiardi_it,Pane,Savoiardi,12
+170393,pangrattato_it,Carota,Pangrattato,12
+farina_00_it,savoiardi_it,Farina 00,Savoiardi,12
+171077,savoiardi_it,Petto di pollo,Savoiardi,12
+168877,latte_ps_it,Riso bianco,Latte parzialmente scremato,11
+limone_it,uvetta_it,Limone,Uvetta,11
+pane_comune_crea,uvetta_it,Pane,Uvetta,11
+pasta_it,pera_it,Pasta di semola,Pera,11
+171077,pera_it,Petto di pollo,Pera,11
+latte_ps_it,mela_it,Latte parzialmente scremato,Mela,11
+latte_ps_it,pera_it,Latte parzialmente scremato,Pera,11
+171077,uvetta_it,Petto di pollo,Uvetta,11
+169905,parmigiano_it,Piccione,Parmigiano,11
+167871,pera_it,Prosciutto extra magro,Pera,11
+farina_00_it,mela_it,Farina 00,Mela,11
+170000,manzo_magro_arg_it,Cipolle,Manzo magro,11
+latte_ps_it,panna_it,Latte parzialmente scremato,Panna fresca,11
+170196,mandorle_it,Lingua di manzo,Mandorle,11
+170457,panna_it,Pomodoro,Panna fresca,11
+uva_it,vitello_it,Uva,Vitello,11
+mela_it,pane_comune_crea,Mela,Pane,11
+169905,uovo_grande_it,Piccione,Uovo,11
+170457,vitello_it,Pomodoro,Vitello,11
+latte_ps_it,uva_it,Latte parzialmente scremato,Uva,11
+169905,farina_00_it,Piccione,Farina 00,11
+171077,acciughe_it,Petto di pollo,Acciughe,11
+marmellata_it,uovo_grande_it,Marmellata,Uovo,11
+167871,cioccolato_fondente_it,Prosciutto extra magro,Cioccolato fondente,11
+marmellata_it,parmigiano_it,Marmellata,Parmigiano,11
+acciughe_it,sedano_it,Acciughe,Sedano,11
+171077,cioccolato_fondente_it,Petto di pollo,Cioccolato fondente,11
+limone_it,marmellata_it,Limone,Marmellata,11
+170393,uva_it,Carota,Uva,11
+167871,171098,Prosciutto extra magro,Petto di tacchino senza pelle,11
+171098,latte_ps_it,Petto di tacchino senza pelle,Latte parzialmente scremato,11
+171098,pane_comune_crea,Petto di tacchino senza pelle,Pane,11
+acciughe_it,pane_comune_crea,Acciughe,Pane,11
+168877,171077,Riso bianco,Petto di pollo,11
+170000,savoiardi_it,Cipolle,Savoiardi,11
+170196,171060,Lingua di manzo,Fegato di pollo,11
+latte_ps_it,lattuga_it,Latte parzialmente scremato,Lattuga,11
+lattuga_it,uovo_grande_it,Lattuga,Uovo,11
+lattuga_it,parmigiano_it,Lattuga,Parmigiano,11
+lattuga_it,limone_it,Lattuga,Limone,11
+farina_00_it,lattuga_it,Farina 00,Lattuga,11
+lattuga_it,pane_comune_crea,Lattuga,Pane,11
+170196,vitello_it,Lingua di manzo,Vitello,10
+pangrattato_it,vitello_it,Pangrattato,Vitello,10
+169905,latte_ps_it,Piccione,Latte parzialmente scremato,10
+pane_comune_crea,panna_it,Pane,Panna fresca,10
+169905,pane_comune_crea,Piccione,Pane,10
+170000,pera_it,Cipolle,Pera,10
+arancia_it,farina_00_it,Arancia,Farina 00,10
+167871,arancia_it,Prosciutto extra magro,Arancia,10
+limone_it,spinaci_it,Limone,Spinaci,10
+pane_comune_crea,spinaci_it,Pane,Spinaci,10
+spinaci_it,uovo_grande_it,Spinaci,Uovo,10
+170000,uvetta_it,Cipolle,Uvetta,10
+arancia_it,latte_ps_it,Arancia,Latte parzialmente scremato,10
+171077,arancia_it,Petto di pollo,Arancia,10
+170028,sedano_it,Patate bianche,Sedano,10
+pasta_it,sedano_it,Pasta di semola,Sedano,10
+arancia_it,parmigiano_it,Arancia,Parmigiano,10
+mandorle_it,pasta_it,Mandorle,Pasta di semola,10
+170457,pera_it,Pomodoro,Pera,10
+panna_it,vitello_it,Panna fresca,Vitello,10
+170196,sedano_it,Lingua di manzo,Sedano,10
+parmigiano_it,spinaci_it,Parmigiano,Spinaci,10
+170028,vitello_it,Patate bianche,Vitello,10
+arancia_it,uovo_grande_it,Arancia,Uovo,10
+171077,manzo_magro_arg_it,Petto di pollo,Manzo magro,10
+168877,170000,Riso bianco,Cipolle,10
+pera_it,vitello_it,Pera,Vitello,10
+manzo_magro_arg_it,pane_comune_crea,Manzo magro,Pane,10
+170000,spinaci_it,Cipolle,Spinaci,10
+167871,168877,Prosciutto extra magro,Riso bianco,10
+167871,uva_it,Prosciutto extra magro,Uva,10
+farina_00_it,marmellata_it,Farina 00,Marmellata,10
+170393,acciughe_it,Carota,Acciughe,10
+167871,acciughe_it,Prosciutto extra magro,Acciughe,10
+170000,cioccolato_fondente_it,Cipolle,Cioccolato fondente,10
+acciughe_it,mandorle_it,Acciughe,Mandorle,10
+agnello_it,parmigiano_it,Spalla di agnello,Parmigiano,10
+agnello_it,uovo_grande_it,Spalla di agnello,Uovo,10
+agnello_it,limone_it,Spalla di agnello,Limone,10
+agnello_it,farina_00_it,Spalla di agnello,Farina 00,10
+agnello_it,pane_comune_crea,Spalla di agnello,Pane,10
+savoiardi_it,sedano_it,Savoiardi,Sedano,10
+171077,marmellata_it,Petto di pollo,Marmellata,10
+limone_it,savoiardi_it,Limone,Savoiardi,10
+savoiardi_it,vitello_it,Savoiardi,Vitello,10
+funghi_it,pangrattato_it,Funghi,Pangrattato,10
+170393,savoiardi_it,Carota,Savoiardi,10
+170393,lattuga_it,Carota,Lattuga,10
+170000,lattuga_it,Cipolle,Lattuga,10
+lattuga_it,sedano_it,Lattuga,Sedano,10
+latte_ps_it,savoiardi_it,Latte parzialmente scremato,Savoiardi,10
+167871,savoiardi_it,Prosciutto extra magro,Savoiardi,10
+arancia_it,limone_it,Arancia,Limone,9
+170028,uva_it,Patate bianche,Uva,9
+arancia_it,pane_comune_crea,Arancia,Pane,9
+anatra_it,latte_ps_it,Anatra con pelle,Latte parzialmente scremato,9
+pangrattato_it,pasta_it,Pangrattato,Pasta di semola,9
+uvetta_it,vitello_it,Uvetta,Vitello,9
+mandorle_it,mela_it,Mandorle,Mela,9
+panna_it,sedano_it,Panna fresca,Sedano,9
+171077,mela_it,Petto di pollo,Mela,9
+pera_it,sedano_it,Pera,Sedano,9
+168877,sedano_it,Riso bianco,Sedano,9
+170000,arancia_it,Cipolle,Arancia,9
+167871,uvetta_it,Prosciutto extra magro,Uvetta,9
+manzo_magro_arg_it,sedano_it,Manzo magro,Sedano,9
+169905,mandorle_it,Piccione,Mandorle,9
+167871,mela_it,Prosciutto extra magro,Mela,9
+170000,mela_it,Cipolle,Mela,9
+mela_it,pasta_it,Mela,Pasta di semola,9
+anatra_it,parmigiano_it,Anatra con pelle,Parmigiano,9
+168877,pasta_it,Riso bianco,Pasta di semola,9
+mandorle_it,manzo_magro_arg_it,Mandorle,Manzo magro,9
+169905,pangrattato_it,Piccione,Pangrattato,9
+anatra_it,uovo_grande_it,Anatra con pelle,Uovo,9
+farina_00_it,uvetta_it,Farina 00,Uvetta,9
+167871,169905,Prosciutto extra magro,Piccione,9
+169905,limone_it,Piccione,Limone,9
+mandorle_it,uva_it,Mandorle,Uva,9
+sedano_it,uvetta_it,Sedano,Uvetta,9
+170000,170196,Cipolle,Lingua di manzo,9
+169905,170000,Piccione,Cipolle,9
+170196,pangrattato_it,Lingua di manzo,Pangrattato,9
+170457,pasta_it,Pomodoro,Pasta di semola,9
+farina_00_it,spinaci_it,Farina 00,Spinaci,9
+170457,pangrattato_it,Pomodoro,Pangrattato,9
+anatra_it,farina_00_it,Anatra con pelle,Farina 00,9
+170393,capperi_it,Carota,Capperi,9
+170000,capperi_it,Cipolle,Capperi,9
+170457,171060,Pomodoro,Fegato di pollo,9
+capperi_it,latte_ps_it,Capperi,Latte parzialmente scremato,9
+167871,marmellata_it,Prosciutto extra magro,Marmellata,9
+limone_it,maiale_lonza_it,Limone,Lonza di maiale,9
+170000,marmellata_it,Cipolle,Marmellata,9
+170393,170457,Carota,Pomodoro,9
+capperi_it,sedano_it,Capperi,Sedano,9
+capperi_it,uovo_grande_it,Capperi,Uovo,9
+170028,170393,Patate bianche,Carota,9
+capperi_it,parmigiano_it,Capperi,Parmigiano,9
+cioccolato_fondente_it,sedano_it,Cioccolato fondente,Sedano,9
+cioccolato_fondente_it,limone_it,Cioccolato fondente,Limone,9
+capperi_it,limone_it,Capperi,Limone,9
+maiale_lonza_it,uovo_grande_it,Lonza di maiale,Uovo,9
+cioccolato_fondente_it,vitello_it,Cioccolato fondente,Vitello,9
+170000,maiale_lonza_it,Cipolle,Lonza di maiale,9
+170196,170393,Lingua di manzo,Carota,9
+farina_00_it,maiale_lonza_it,Farina 00,Lonza di maiale,9
+maiale_lonza_it,parmigiano_it,Lonza di maiale,Parmigiano,9
+171060,panna_it,Fegato di pollo,Panna fresca,9
+capperi_it,farina_00_it,Capperi,Farina 00,9
+167871,agnello_it,Prosciutto extra magro,Spalla di agnello,9
+170000,171098,Cipolle,Petto di tacchino senza pelle,9
+agnello_it,latte_ps_it,Spalla di agnello,Latte parzialmente scremato,9
+171098,mandorle_it,Petto di tacchino senza pelle,Mandorle,9
+cioccolato_fondente_it,pane_comune_crea,Cioccolato fondente,Pane,9
+171077,171098,Petto di pollo,Petto di tacchino senza pelle,9
+acciughe_it,funghi_it,Acciughe,Funghi,9
+170419,limone_it,Piselli,Limone,9
+170419,farina_00_it,Piselli,Farina 00,9
+171077,agnello_it,Petto di pollo,Spalla di agnello,9
+170419,pane_comune_crea,Piselli,Pane,9
+funghi_it,pasta_it,Funghi,Pasta di semola,9
+funghi_it,savoiardi_it,Funghi,Savoiardi,9
+170393,pasta_it,Carota,Pasta di semola,9
+170419,sedano_it,Piselli,Sedano,9
+marmellata_it,pane_comune_crea,Marmellata,Pane,9
+170393,170419,Carota,Piselli,9
+170419,parmigiano_it,Piselli,Parmigiano,9
+170000,170419,Cipolle,Piselli,9
+funghi_it,uva_it,Funghi,Uva,9
+170457,savoiardi_it,Pomodoro,Savoiardi,9
+170419,uovo_grande_it,Piselli,Uovo,9
+lattuga_it,mandorle_it,Lattuga,Mandorle,9
+171077,lattuga_it,Petto di pollo,Lattuga,9
+169291,uovo_grande_it,Zucchina,Uovo,9
+169291,parmigiano_it,Zucchina,Parmigiano,9
+169291,limone_it,Zucchina,Limone,9
+169291,170000,Zucchina,Cipolle,9
+172417,parmigiano_it,Fagiano,Parmigiano,8
+sedano_it,spinaci_it,Sedano,Spinaci,8
+mandorle_it,panna_it,Mandorle,Panna fresca,8
+mela_it,sedano_it,Mela,Sedano,8
+mela_it,uvetta_it,Mela,Uvetta,8
+mandorle_it,pera_it,Mandorle,Pera,8
+170000,172417,Cipolle,Fagiano,8
+168877,panna_it,Riso bianco,Panna fresca,8
+169905,sedano_it,Piccione,Sedano,8
+mela_it,vitello_it,Mela,Vitello,8
+panna_it,pera_it,Panna fresca,Pera,8
+170457,mela_it,Pomodoro,Mela,8
+170028,170457,Patate bianche,Pomodoro,8
+170028,pera_it,Patate bianche,Pera,8
+172417,farina_00_it,Fagiano,Farina 00,8
+169905,vitello_it,Piccione,Vitello,8
+panna_it,pasta_it,Panna fresca,Pasta di semola,8
+168877,uvetta_it,Riso bianco,Uvetta,8
+arancia_it,sedano_it,Arancia,Sedano,8
+arancia_it,mandorle_it,Arancia,Mandorle,8
+170000,anatra_it,Cipolle,Anatra con pelle,8
+169905,171077,Piccione,Petto di pollo,8
+latte_ps_it,spinaci_it,Latte parzialmente scremato,Spinaci,8
+arancia_it,vitello_it,Arancia,Vitello,8
+167871,spinaci_it,Prosciutto extra magro,Spinaci,8
+170028,170196,Patate bianche,Lingua di manzo,8
+mela_it,uva_it,Mela,Uva,8
+168877,uva_it,Riso bianco,Uva,8
+172417,uovo_grande_it,Fagiano,Uovo,8
+acciughe_it,uva_it,Acciughe,Uva,8
+171060,manzo_magro_arg_it,Fegato di pollo,Manzo magro,8
+171077,capperi_it,Petto di pollo,Capperi,8
+marmellata_it,sedano_it,Marmellata,Sedano,8
+169698,uovo_grande_it,Amido di mais,Uovo,8
+170393,cioccolato_fondente_it,Carota,Cioccolato fondente,8
+169698,171077,Amido di mais,Petto di pollo,8
+169698,parmigiano_it,Amido di mais,Parmigiano,8
+170457,acciughe_it,Pomodoro,Acciughe,8
+cioccolato_fondente_it,latte_ps_it,Cioccolato fondente,Latte parzialmente scremato,8
+170393,pera_it,Carota,Pera,8
+169698,limone_it,Amido di mais,Limone,8
+latte_ps_it,maiale_lonza_it,Latte parzialmente scremato,Lonza di maiale,8
+169698,170000,Amido di mais,Cipolle,8
+170393,maiale_lonza_it,Carota,Lonza di maiale,8
+maiale_lonza_it,sedano_it,Lonza di maiale,Sedano,8
+171060,arancia_it,Fegato di pollo,Arancia,8
+170393,manzo_magro_arg_it,Carota,Manzo magro,8
+maiale_lonza_it,mandorle_it,Lonza di maiale,Mandorle,8
+169698,latte_ps_it,Amido di mais,Latte parzialmente scremato,8
+171098,panna_it,Petto di tacchino senza pelle,Panna fresca,8
+limone_it,noci_it,Limone,Noci,8
+170000,agnello_it,Cipolle,Spalla di agnello,8
+noci_it,pane_comune_crea,Noci,Pane,8
+spinaci_it,vitello_it,Spinaci,Vitello,8
+167871,noci_it,Prosciutto extra magro,Noci,8
+noci_it,uovo_grande_it,Noci,Uovo,8
+noci_it,parmigiano_it,Noci,Parmigiano,8
+farina_00_it,noci_it,Farina 00,Noci,8
+171098,pasta_it,Petto di tacchino senza pelle,Pasta di semola,8
+167871,169975,Prosciutto extra magro,Cavolo,8
+169975,uovo_grande_it,Cavolo,Uovo,8
+169975,farina_00_it,Cavolo,Farina 00,8
+169975,parmigiano_it,Cavolo,Parmigiano,8
+170028,funghi_it,Patate bianche,Funghi,8
+169975,171077,Cavolo,Petto di pollo,8
+171098,funghi_it,Petto di tacchino senza pelle,Funghi,8
+170419,171077,Piselli,Petto di pollo,8
+marmellata_it,vitello_it,Marmellata,Vitello,8
+168877,vitello_it,Riso bianco,Vitello,8
+170457,funghi_it,Pomodoro,Funghi,8
+marmellata_it,pangrattato_it,Marmellata,Pangrattato,8
+170393,uvetta_it,Carota,Uvetta,8
+171060,funghi_it,Fegato di pollo,Funghi,8
+170419,latte_ps_it,Piselli,Latte parzialmente scremato,8
+171060,pasta_it,Fegato di pollo,Pasta di semola,8
+formaggio_stagionato_it,parmigiano_it,Formaggio stagionato,Parmigiano,8
+funghi_it,lattuga_it,Funghi,Lattuga,8
+formaggio_stagionato_it,limone_it,Formaggio stagionato,Limone,8
+167871,lattuga_it,Prosciutto extra magro,Lattuga,8
+formaggio_stagionato_it,latte_ps_it,Formaggio stagionato,Latte parzialmente scremato,8
+formaggio_stagionato_it,pane_comune_crea,Formaggio stagionato,Pane,8
+169291,pane_comune_crea,Zucchina,Pane,8
+pangrattato_it,spinaci_it,Pangrattato,Spinaci,7
+pasta_it,uva_it,Pasta di semola,Uva,7
+170196,pasta_it,Lingua di manzo,Pasta di semola,7
+172417,vitello_it,Fagiano,Vitello,7
+anatra_it,pane_comune_crea,Anatra con pelle,Pane,7
+mela_it,panna_it,Mela,Panna fresca,7
+170196,uva_it,Lingua di manzo,Uva,7
+167871,172417,Prosciutto extra magro,Fagiano,7
+168877,170457,Riso bianco,Pomodoro,7
+168877,mandorle_it,Riso bianco,Mandorle,7
+171077,172417,Petto di pollo,Fagiano,7
+168877,mela_it,Riso bianco,Mela,7
+168877,pera_it,Riso bianco,Pera,7
+172417,pane_comune_crea,Fagiano,Pane,7
+anatra_it,mandorle_it,Anatra con pelle,Mandorle,7
+171077,anatra_it,Petto di pollo,Anatra con pelle,7
+manzo_magro_arg_it,pera_it,Manzo magro,Pera,7
+latte_ps_it,uvetta_it,Latte parzialmente scremato,Uvetta,7
+170196,170457,Lingua di manzo,Pomodoro,7
+pera_it,uvetta_it,Pera,Uvetta,7
+pasta_it,spinaci_it,Pasta di semola,Spinaci,7
+mandorle_it,spinaci_it,Mandorle,Spinaci,7
+167871,anatra_it,Prosciutto extra magro,Anatra con pelle,7
+170028,pasta_it,Patate bianche,Pasta di semola,7
+manzo_magro_arg_it,pangrattato_it,Manzo magro,Pangrattato,7
+172417,latte_ps_it,Fagiano,Latte parzialmente scremato,7
+170028,uvetta_it,Patate bianche,Uvetta,7
+170196,arancia_it,Lingua di manzo,Arancia,7
+pera_it,spinaci_it,Pera,Spinaci,7
+anatra_it,limone_it,Anatra con pelle,Limone,7
+170457,manzo_magro_arg_it,Pomodoro,Manzo magro,7
+170457,spinaci_it,Pomodoro,Spinaci,7
+pangrattato_it,panna_it,Pangrattato,Panna fresca,7
+anatra_it,manzo_magro_arg_it,Anatra con pelle,Manzo magro,7
+pera_it,uva_it,Pera,Uva,7
+170457,uva_it,Pomodoro,Uva,7
+167871,capperi_it,Prosciutto extra magro,Capperi,7
+170028,171060,Patate bianche,Fegato di pollo,7
+169698,sedano_it,Amido di mais,Sedano,7
+170393,marmellata_it,Carota,Marmellata,7
+170393,arancia_it,Carota,Arancia,7
+169698,170393,Amido di mais,Carota,7
+171060,uva_it,Fegato di pollo,Uva,7
+167871,169698,Prosciutto extra magro,Amido di mais,7
+170393,panna_it,Carota,Panna fresca,7
+acciughe_it,panna_it,Acciughe,Panna fresca,7
+acciughe_it,cioccolato_fondente_it,Acciughe,Cioccolato fondente,7
+capperi_it,mandorle_it,Capperi,Mandorle,7
+latte_ps_it,marmellata_it,Latte parzialmente scremato,Marmellata,7
+capperi_it,vitello_it,Capperi,Vitello,7
+acciughe_it,vitello_it,Acciughe,Vitello,7
+171077,maiale_lonza_it,Petto di pollo,Lonza di maiale,7
+171060,cioccolato_fondente_it,Fegato di pollo,Cioccolato fondente,7
+170457,cioccolato_fondente_it,Pomodoro,Cioccolato fondente,7
+167871,maiale_lonza_it,Prosciutto extra magro,Lonza di maiale,7
+169698,farina_00_it,Amido di mais,Farina 00,7
+169698,capperi_it,Amido di mais,Capperi,7
+maiale_lonza_it,vitello_it,Lonza di maiale,Vitello,7
+170457,171098,Pomodoro,Petto di tacchino senza pelle,7
+agnello_it,mandorle_it,Spalla di agnello,Mandorle,7
+maiale_lonza_it,pane_comune_crea,Lonza di maiale,Pane,7
+agnello_it,vitello_it,Spalla di agnello,Vitello,7
+171098,vitello_it,Petto di tacchino senza pelle,Vitello,7
+agnello_it,pangrattato_it,Spalla di agnello,Pangrattato,7
+170000,noci_it,Cipolle,Noci,7
+latte_ps_it,noci_it,Latte parzialmente scremato,Noci,7
+169975,pane_comune_crea,Cavolo,Pane,7
+funghi_it,pera_it,Funghi,Pera,7
+parmigiano_it,ricotta_it,Parmigiano,Ricotta,7
+limone_it,ricotta_it,Limone,Ricotta,7
+pane_comune_crea,ricotta_it,Pane,Ricotta,7
+169975,limone_it,Cavolo,Limone,7
+171077,noci_it,Petto di pollo,Noci,7
+funghi_it,panna_it,Funghi,Panna fresca,7
+caffe_it,limone_it,Caffè espresso,Limone,7
+agnello_it,sedano_it,Spalla di agnello,Sedano,7
+funghi_it,marmellata_it,Funghi,Marmellata,7
+caffe_it,farina_00_it,Caffè espresso,Farina 00,7
+168877,funghi_it,Riso bianco,Funghi,7
+168877,cioccolato_fondente_it,Riso bianco,Cioccolato fondente,7
+168877,170393,Riso bianco,Carota,7
+170393,agnello_it,Carota,Spalla di agnello,7
+cioccolato_fondente_it,funghi_it,Cioccolato fondente,Funghi,7
+171077,spinaci_it,Petto di pollo,Spinaci,7
+acciughe_it,uvetta_it,Acciughe,Uvetta,7
+caffe_it,parmigiano_it,Caffè espresso,Parmigiano,7
+171077,caffe_it,Petto di pollo,Caffè espresso,7
+170419,funghi_it,Piselli,Funghi,7
+caffe_it,uovo_grande_it,Caffè espresso,Uovo,7
+169698,pane_comune_crea,Amido di mais,Pane,7
+capperi_it,pane_comune_crea,Capperi,Pane,7
+formaggio_stagionato_it,sedano_it,Formaggio stagionato,Sedano,7
+171077,formaggio_stagionato_it,Petto di pollo,Formaggio stagionato,7
+lattuga_it,vitello_it,Lattuga,Vitello,7
+167871,formaggio_stagionato_it,Prosciutto extra magro,Formaggio stagionato,7
+170000,formaggio_stagionato_it,Cipolle,Formaggio stagionato,7
+farina_00_it,formaggio_stagionato_it,Farina 00,Formaggio stagionato,7
+formaggio_stagionato_it,uovo_grande_it,Formaggio stagionato,Uovo,7
+169291,mandorle_it,Zucchina,Mandorle,7
+169291,farina_00_it,Zucchina,Farina 00,7
+169291,171077,Zucchina,Petto di pollo,7
+170028,savoiardi_it,Patate bianche,Savoiardi,7
+170393,171098,Carota,Petto di tacchino senza pelle,7
+171098,sedano_it,Petto di tacchino senza pelle,Sedano,7
+171060,savoiardi_it,Fegato di pollo,Savoiardi,7
+manzo_magro_arg_it,uva_it,Manzo magro,Uva,6
+170196,manzo_magro_arg_it,Lingua di manzo,Manzo magro,6
+172417,mela_it,Fagiano,Mela,6
+arancia_it,manzo_magro_arg_it,Arancia,Manzo magro,6
+172417,pasta_it,Fagiano,Pasta di semola,6
+172417,pangrattato_it,Fagiano,Pangrattato,6
+manzo_magro_arg_it,panna_it,Manzo magro,Panna fresca,6
+169905,panna_it,Piccione,Panna fresca,6
+172417,limone_it,Fagiano,Limone,6
+anatra_it,sedano_it,Anatra con pelle,Sedano,6
+pasta_it,uvetta_it,Pasta di semola,Uvetta,6
+manzo_magro_arg_it,mela_it,Manzo magro,Mela,6
+172417,spinaci_it,Fagiano,Spinaci,6
+170028,mela_it,Patate bianche,Mela,6
+anatra_it,mela_it,Anatra con pelle,Mela,6
+mela_it,pangrattato_it,Mela,Pangrattato,6
+170457,arancia_it,Pomodoro,Arancia,6
+pangrattato_it,uva_it,Pangrattato,Uva,6
+170457,uvetta_it,Pomodoro,Uvetta,6
+arancia_it,panna_it,Arancia,Panna fresca,6
+168877,pangrattato_it,Riso bianco,Pangrattato,6
+manzo_magro_arg_it,pasta_it,Manzo magro,Pasta di semola,6
+169905,pasta_it,Piccione,Pasta di semola,6
+170196,pera_it,Lingua di manzo,Pera,6
+mela_it,spinaci_it,Mela,Spinaci,6
+168877,170196,Riso bianco,Lingua di manzo,6
+anatra_it,pangrattato_it,Anatra con pelle,Pangrattato,6
+170196,uvetta_it,Lingua di manzo,Uvetta,6
+170196,panna_it,Lingua di manzo,Panna fresca,6
+manzo_magro_arg_it,spinaci_it,Manzo magro,Spinaci,6
+anatra_it,vitello_it,Anatra con pelle,Vitello,6
+arancia_it,pasta_it,Arancia,Pasta di semola,6
+170028,manzo_magro_arg_it,Patate bianche,Manzo magro,6
+172417,sedano_it,Fagiano,Sedano,6
+171077,pinoli_it,Petto di pollo,Pinoli,6
+171060,maiale_lonza_it,Fegato di pollo,Lonza di maiale,6
+parmigiano_it,semola_it,Parmigiano,Semola di grano duro,6
+170393,pinoli_it,Carota,Pinoli,6
+170000,pinoli_it,Cipolle,Pinoli,6
+farina_00_it,pinoli_it,Farina 00,Pinoli,6
+170028,marmellata_it,Patate bianche,Marmellata,6
+semola_it,vitello_it,Semola di grano duro,Vitello,6
+170028,panna_it,Patate bianche,Panna fresca,6
+170028,cioccolato_fondente_it,Patate bianche,Cioccolato fondente,6
+latte_ps_it,semola_it,Latte parzialmente scremato,Semola di grano duro,6
+169698,vitello_it,Amido di mais,Vitello,6
+170393,mela_it,Carota,Mela,6
+semola_it,uovo_grande_it,Semola di grano duro,Uovo,6
+170393,semola_it,Carota,Semola di grano duro,6
+170000,semola_it,Cipolle,Semola di grano duro,6
+acciughe_it,mela_it,Acciughe,Mela,6
+170457,marmellata_it,Pomodoro,Marmellata,6
+acciughe_it,pera_it,Acciughe,Pera,6
+farina_00_it,semola_it,Farina 00,Semola di grano duro,6
+cioccolato_fondente_it,panna_it,Cioccolato fondente,Panna fresca,6
+limone_it,pinoli_it,Limone,Pinoli,6
+pinoli_it,sedano_it,Pinoli,Sedano,6
+pinoli_it,uovo_grande_it,Pinoli,Uovo,6
+170457,maiale_lonza_it,Pomodoro,Lonza di maiale,6
+parmigiano_it,pinoli_it,Parmigiano,Pinoli,6
+limone_it,semola_it,Limone,Semola di grano duro,6
+sedano_it,semola_it,Sedano,Semola di grano duro,6
+171098,pera_it,Petto di tacchino senza pelle,Pera,6
+mandorle_it,noci_it,Mandorle,Noci,6
+169905,170457,Piccione,Pomodoro,6
+agnello_it,pasta_it,Spalla di agnello,Pasta di semola,6
+170457,agnello_it,Pomodoro,Spalla di agnello,6
+169975,latte_ps_it,Cavolo,Latte parzialmente scremato,6
+funghi_it,mela_it,Funghi,Mela,6
+169975,funghi_it,Cavolo,Funghi,6
+biscotti_secchi_it,limone_it,Biscotti secchi,Limone,6
+latte_ps_it,ricotta_it,Latte parzialmente scremato,Ricotta,6
+167871,biscotti_secchi_it,Prosciutto extra magro,Biscotti secchi,6
+ricotta_it,uovo_grande_it,Ricotta,Uovo,6
+biscotti_secchi_it,uovo_grande_it,Biscotti secchi,Uovo,6
+171077,biscotti_secchi_it,Petto di pollo,Biscotti secchi,6
+171077,ricotta_it,Petto di pollo,Ricotta,6
+biscotti_secchi_it,farina_00_it,Biscotti secchi,Farina 00,6
+biscotti_secchi_it,parmigiano_it,Biscotti secchi,Parmigiano,6
+pane_comune_crea,salame_it,Pane,Salame Milano,6
+agnello_it,funghi_it,Spalla di agnello,Funghi,6
+170419,vitello_it,Piselli,Vitello,6
+funghi_it,uvetta_it,Funghi,Uvetta,6
+168877,acciughe_it,Riso bianco,Acciughe,6
+farina_00_it,salame_it,Farina 00,Salame Milano,6
+salame_it,uovo_grande_it,Salame Milano,Uovo,6
+171077,salame_it,Petto di pollo,Salame Milano,6
+caffe_it,pane_comune_crea,Caffè espresso,Pane,6
+caffe_it,sedano_it,Caffè espresso,Sedano,6
+limone_it,salame_it,Limone,Salame Milano,6
+170393,caffe_it,Carota,Caffè espresso,6
+170000,caffe_it,Cipolle,Caffè espresso,6
+acciughe_it,pangrattato_it,Acciughe,Pangrattato,6
+caffe_it,vitello_it,Caffè espresso,Vitello,6
+170393,spinaci_it,Carota,Spinaci,6
+parmigiano_it,salame_it,Parmigiano,Salame Milano,6
+169698,funghi_it,Amido di mais,Funghi,6
+capperi_it,funghi_it,Capperi,Funghi,6
+170419,171060,Piselli,Fegato di pollo,6
+167871,caffe_it,Prosciutto extra magro,Caffè espresso,6
+167871,170419,Prosciutto extra magro,Piselli,6
+170196,funghi_it,Lingua di manzo,Funghi,6
+171060,pangrattato_it,Fegato di pollo,Pangrattato,6
+171060,uvetta_it,Fegato di pollo,Uvetta,6
+169975,171060,Cavolo,Fegato di pollo,6
+formaggio_stagionato_it,mandorle_it,Formaggio stagionato,Mandorle,6
+170393,formaggio_stagionato_it,Carota,Formaggio stagionato,6
+lattuga_it,pangrattato_it,Lattuga,Pangrattato,6
+170393,noci_it,Carota,Noci,6
+171060,formaggio_stagionato_it,Fegato di pollo,Formaggio stagionato,6
+noci_it,sedano_it,Noci,Sedano,6
+169975,170000,Cavolo,Cipolle,6
+noci_it,vitello_it,Noci,Vitello,6
+parmigiano_it,scalogno_it,Parmigiano,Scalogno,6
+limone_it,scalogno_it,Limone,Scalogno,6
+farina_00_it,scalogno_it,Farina 00,Scalogno,6
+scalogno_it,uovo_grande_it,Scalogno,Uovo,6
+latte_ps_it,scalogno_it,Latte parzialmente scremato,Scalogno,6
+169291,170393,Zucchina,Carota,6
+169905,170393,Piccione,Carota,6
+169291,funghi_it,Zucchina,Funghi,6
+169291,sedano_it,Zucchina,Sedano,6
+167871,169291,Prosciutto extra magro,Zucchina,6
+169905,funghi_it,Piccione,Funghi,6
+169291,lattuga_it,Zucchina,Lattuga,6
+fagiolini_it,uovo_grande_it,Fagiolini,Uovo,6
+169291,latte_ps_it,Zucchina,Latte parzialmente scremato,6
+fagiolini_it,limone_it,Fagiolini,Limone,6
+fagiolini_it,farina_00_it,Fagiolini,Farina 00,6
+171077,fagiolini_it,Petto di pollo,Fagiolini,6
+170196,171098,Lingua di manzo,Petto di tacchino senza pelle,6
+171060,171098,Fegato di pollo,Petto di tacchino senza pelle,6
+pasta_it,savoiardi_it,Pasta di semola,Savoiardi,6
+anatra_it,savoiardi_it,Anatra con pelle,Savoiardi,6
+manzo_magro_arg_it,savoiardi_it,Manzo magro,Savoiardi,6
+172417,mandorle_it,Fagiano,Mandorle,5
+168877,169905,Riso bianco,Piccione,5
+anatra_it,pasta_it,Anatra con pelle,Pasta di semola,5
+170196,spinaci_it,Lingua di manzo,Spinaci,5
+172417,pera_it,Fagiano,Pera,5
+manzo_magro_arg_it,uvetta_it,Manzo magro,Uvetta,5
+169905,mela_it,Piccione,Mela,5
+172417,manzo_magro_arg_it,Fagiano,Manzo magro,5
+169905,pera_it,Piccione,Pera,5
+168877,172417,Riso bianco,Fagiano,5
+anatra_it,pera_it,Anatra con pelle,Pera,5
+169905,arancia_it,Piccione,Arancia,5
+170028,arancia_it,Patate bianche,Arancia,5
+anatra_it,arancia_it,Anatra con pelle,Arancia,5
+170196,mela_it,Lingua di manzo,Mela,5
+pangrattato_it,pera_it,Pangrattato,Pera,5
+anatra_it,panna_it,Anatra con pelle,Panna fresca,5
+170028,pangrattato_it,Patate bianche,Pangrattato,5
+pangrattato_it,uvetta_it,Pangrattato,Uvetta,5
+169905,manzo_magro_arg_it,Piccione,Manzo magro,5
+172417,arancia_it,Fagiano,Arancia,5
+169905,spinaci_it,Piccione,Spinaci,5
+anatra_it,spinaci_it,Anatra con pelle,Spinaci,5
+172417,panna_it,Fagiano,Panna fresca,5
+arancia_it,pangrattato_it,Arancia,Pangrattato,5
+170196,maiale_lonza_it,Lingua di manzo,Lonza di maiale,5
+mandorle_it,marmellata_it,Mandorle,Marmellata,5
+capperi_it,uva_it,Capperi,Uva,5
+arancia_it,maiale_lonza_it,Arancia,Lonza di maiale,5
+latte_ps_it,pinoli_it,Latte parzialmente scremato,Pinoli,5
+167871,pinoli_it,Prosciutto extra magro,Pinoli,5
+barbabietola_it,sedano_it,Barbabietole,Sedano,5
+manzo_magro_arg_it,marmellata_it,Manzo magro,Marmellata,5
+169698,acciughe_it,Amido di mais,Acciughe,5
+barbabietola_it,latte_ps_it,Barbabietole,Latte parzialmente scremato,5
+barbabietola_it,parmigiano_it,Barbabietole,Parmigiano,5
+acciughe_it,marmellata_it,Acciughe,Marmellata,5
+170028,acciughe_it,Patate bianche,Acciughe,5
+barbabietola_it,uovo_grande_it,Barbabietole,Uovo,5
+170196,acciughe_it,Lingua di manzo,Acciughe,5
+171077,semola_it,Petto di pollo,Semola di grano duro,5
+barbabietola_it,limone_it,Barbabietole,Limone,5
+171060,acciughe_it,Fegato di pollo,Acciughe,5
+171060,pera_it,Fegato di pollo,Pera,5
+barbabietola_it,farina_00_it,Barbabietole,Farina 00,5
+170393,barbabietola_it,Carota,Barbabietole,5
+170196,cioccolato_fondente_it,Lingua di manzo,Cioccolato fondente,5
+acciughe_it,maiale_lonza_it,Acciughe,Lonza di maiale,5
+pinoli_it,vitello_it,Pinoli,Vitello,5
+170000,barbabietola_it,Cipolle,Barbabietole,5
+maiale_lonza_it,mela_it,Lonza di maiale,Mela,5
+maiale_lonza_it,pera_it,Lonza di maiale,Pera,5
+171098,mela_it,Petto di tacchino senza pelle,Mela,5
+169905,171098,Piccione,Petto di tacchino senza pelle,5
+171098,agnello_it,Petto di tacchino senza pelle,Spalla di agnello,5
+maiale_lonza_it,spinaci_it,Lonza di maiale,Spinaci,5
+agnello_it,panna_it,Spalla di agnello,Panna fresca,5
+171098,pangrattato_it,Petto di tacchino senza pelle,Pangrattato,5
+noci_it,panna_it,Noci,Panna fresca,5
+169905,noci_it,Piccione,Noci,5
+noci_it,pasta_it,Noci,Pasta di semola,5
+169975,arancia_it,Cavolo,Arancia,5
+169975,mandorle_it,Cavolo,Mandorle,5
+arancia_it,funghi_it,Arancia,Funghi,5
+169975,panna_it,Cavolo,Panna fresca,5
+169975,cioccolato_fondente_it,Cavolo,Cioccolato fondente,5
+167871,ricotta_it,Prosciutto extra magro,Ricotta,5
+biscotti_secchi_it,funghi_it,Biscotti secchi,Funghi,5
+biscotti_secchi_it,pane_comune_crea,Biscotti secchi,Pane,5
+169975,pasta_it,Cavolo,Pasta di semola,5
+171098,arancia_it,Petto di tacchino senza pelle,Arancia,5
+farina_00_it,ricotta_it,Farina 00,Ricotta,5
+171098,acciughe_it,Petto di tacchino senza pelle,Acciughe,5
+mela_it,ricotta_it,Mela,Ricotta,5
+171098,cioccolato_fondente_it,Petto di tacchino senza pelle,Cioccolato fondente,5
+salame_it,sedano_it,Salame Milano,Sedano,5
+agnello_it,cioccolato_fondente_it,Spalla di agnello,Cioccolato fondente,5
+funghi_it,salame_it,Funghi,Salame Milano,5
+168877,marmellata_it,Riso bianco,Marmellata,5
+pangrattato_it,savoiardi_it,Pangrattato,Savoiardi,5
+salame_it,vitello_it,Salame Milano,Vitello,5
+170393,salame_it,Carota,Salame Milano,5
+170393,175142,Carota,Spigola,5
+170000,175142,Cipolle,Spigola,5
+172417,savoiardi_it,Fagiano,Savoiardi,5
+170419,pangrattato_it,Piselli,Pangrattato,5
+funghi_it,maiale_lonza_it,Funghi,Lonza di maiale,5
+175142,limone_it,Spigola,Limone,5
+funghi_it,spinaci_it,Funghi,Spinaci,5
+175142,pane_comune_crea,Spigola,Pane,5
+mela_it,savoiardi_it,Mela,Savoiardi,5
+175142,farina_00_it,Spigola,Farina 00,5
+168877,agnello_it,Riso bianco,Spalla di agnello,5
+caffe_it,funghi_it,Caffè espresso,Funghi,5
+pane_comune_crea,pinoli_it,Pane,Pinoli,5
+175142,parmigiano_it,Spigola,Parmigiano,5
+pangrattato_it,salame_it,Pangrattato,Salame Milano,5
+funghi_it,pinoli_it,Funghi,Pinoli,5
+agnello_it,uva_it,Spalla di agnello,Uva,5
+savoiardi_it,spinaci_it,Savoiardi,Spinaci,5
+pera_it,savoiardi_it,Pera,Savoiardi,5
+175142,sedano_it,Spigola,Sedano,5
+cioccolato_fondente_it,pangrattato_it,Cioccolato fondente,Pangrattato,5
+175142,uovo_grande_it,Spigola,Uovo,5
+caffe_it,pangrattato_it,Caffè espresso,Pangrattato,5
+169094,170000,Olive,Cipolle,5
+biscotti_secchi_it,vitello_it,Biscotti secchi,Vitello,5
+latte_ps_it,salame_it,Latte parzialmente scremato,Salame Milano,5
+167871,salame_it,Prosciutto extra magro,Salame Milano,5
+169094,latte_ps_it,Olive,Latte parzialmente scremato,5
+169094,parmigiano_it,Olive,Parmigiano,5
+funghi_it,manzo_magro_arg_it,Funghi,Manzo magro,5
+169094,sedano_it,Olive,Sedano,5
+171060,salame_it,Fegato di pollo,Salame Milano,5
+169094,uovo_grande_it,Olive,Uovo,5
+169094,170393,Olive,Carota,5
+170393,biscotti_secchi_it,Carota,Biscotti secchi,5
+170000,biscotti_secchi_it,Cipolle,Biscotti secchi,5
+170419,mandorle_it,Piselli,Mandorle,5
+170196,marmellata_it,Lingua di manzo,Marmellata,5
+169094,farina_00_it,Olive,Farina 00,5
+biscotti_secchi_it,sedano_it,Biscotti secchi,Sedano,5
+171060,agnello_it,Fegato di pollo,Spalla di agnello,5
+169094,limone_it,Olive,Limone,5
+170196,170419,Lingua di manzo,Piselli,5
+169094,pane_comune_crea,Olive,Pane,5
+171060,lattuga_it,Fegato di pollo,Lattuga,5
+mandorle_it,uvetta_it,Mandorle,Uvetta,5
+lattuga_it,uva_it,Lattuga,Uva,5
+169975,sedano_it,Cavolo,Sedano,5
+formaggio_stagionato_it,vitello_it,Formaggio stagionato,Vitello,5
+formaggio_stagionato_it,funghi_it,Formaggio stagionato,Funghi,5
+170196,formaggio_stagionato_it,Lingua di manzo,Formaggio stagionato,5
+169975,170393,Cavolo,Carota,5
+arancia_it,formaggio_stagionato_it,Arancia,Formaggio stagionato,5
+169975,170196,Cavolo,Lingua di manzo,5
+169975,vitello_it,Cavolo,Vitello,5
+fragole_it,funghi_it,Fragole,Funghi,5
+fragole_it,pane_comune_crea,Fragole,Pane,5
+170000,scalogno_it,Cipolle,Scalogno,5
+farina_00_it,fragole_it,Farina 00,Fragole,5
+fragole_it,sedano_it,Fragole,Sedano,5
+171077,fragole_it,Petto di pollo,Fragole,5
+fragole_it,uovo_grande_it,Fragole,Uovo,5
+fragole_it,parmigiano_it,Fragole,Parmigiano,5
+scalogno_it,sedano_it,Scalogno,Sedano,5
+171077,scalogno_it,Petto di pollo,Scalogno,5
+171060,spinaci_it,Fegato di pollo,Spinaci,5
+170393,fragole_it,Carota,Fragole,5
+fragole_it,limone_it,Fragole,Limone,5
+170000,fragole_it,Cipolle,Fragole,5
+170393,scalogno_it,Carota,Scalogno,5
+167871,scalogno_it,Prosciutto extra magro,Scalogno,5
+170457,lattuga_it,Pomodoro,Lattuga,5
+169291,vitello_it,Zucchina,Vitello,5
+170000,fagiolini_it,Cipolle,Fagiolini,5
+169291,acciughe_it,Zucchina,Acciughe,5
+170393,fagiolini_it,Carota,Fagiolini,5
+fagiolini_it,sedano_it,Fagiolini,Sedano,5
+fagiolini_it,latte_ps_it,Fagiolini,Latte parzialmente scremato,5
+limone_it,pesche_it,Limone,Pesche,5
+mandorle_it,scalogno_it,Mandorle,Scalogno,5
+pane_comune_crea,pesche_it,Pane,Pesche,5
+funghi_it,pesche_it,Funghi,Pesche,5
+171098,uvetta_it,Petto di tacchino senza pelle,Uvetta,5
+parmigiano_it,pesche_it,Parmigiano,Pesche,5
+171077,pesche_it,Petto di pollo,Pesche,5
+fagiolini_it,vitello_it,Fagiolini,Vitello,5
+latte_ps_it,pesche_it,Latte parzialmente scremato,Pesche,5
+167871,fagiolini_it,Prosciutto extra magro,Fagiolini,5
+pesche_it,uovo_grande_it,Pesche,Uovo,5
+fagiolini_it,parmigiano_it,Fagiolini,Parmigiano,5
+168877,171060,Riso bianco,Fegato di pollo,5
+170196,savoiardi_it,Lingua di manzo,Savoiardi,5
+171098,savoiardi_it,Petto di tacchino senza pelle,Savoiardi,5
+168877,171098,Riso bianco,Petto di tacchino senza pelle,5
+169905,171060,Piccione,Fegato di pollo,5
+formaggio_stagionato_it,mela_it,Formaggio stagionato,Mela,5
+arancia_it,spinaci_it,Arancia,Spinaci,4
+172417,uvetta_it,Fagiano,Uvetta,4
+arancia_it,uva_it,Arancia,Uva,4
+uva_it,uvetta_it,Uva,Uvetta,4
+arancia_it,uvetta_it,Arancia,Uvetta,4
+168877,anatra_it,Riso bianco,Anatra con pelle,4
+anatra_it,uvetta_it,Anatra con pelle,Uvetta,4
+170028,anatra_it,Patate bianche,Anatra con pelle,4
+168877,manzo_magro_arg_it,Riso bianco,Manzo magro,4
+169905,170196,Piccione,Lingua di manzo,4
+170196,anatra_it,Lingua di manzo,Anatra con pelle,4
+169698,171060,Amido di mais,Fegato di pollo,4
+169698,pinoli_it,Amido di mais,Pinoli,4
+170457,pinoli_it,Pomodoro,Pinoli,4
+169698,170457,Amido di mais,Pomodoro,4
+barbabietola_it,mandorle_it,Barbabietole,Mandorle,4
+capperi_it,marmellata_it,Capperi,Marmellata,4
+171060,capperi_it,Fegato di pollo,Capperi,4
+acciughe_it,arancia_it,Acciughe,Arancia,4
+170457,capperi_it,Pomodoro,Capperi,4
+marmellata_it,pera_it,Marmellata,Pera,4
+panna_it,semola_it,Panna fresca,Semola di grano duro,4
+cioccolato_fondente_it,mela_it,Cioccolato fondente,Mela,4
+cioccolato_fondente_it,pera_it,Cioccolato fondente,Pera,4
+167871,semola_it,Prosciutto extra magro,Semola di grano duro,4
+171060,pinoli_it,Fegato di pollo,Pinoli,4
+manzo_magro_arg_it,semola_it,Manzo magro,Semola di grano duro,4
+capperi_it,semola_it,Capperi,Semola di grano duro,4
+170028,semola_it,Patate bianche,Semola di grano duro,4
+170196,capperi_it,Lingua di manzo,Capperi,4
+arancia_it,cioccolato_fondente_it,Arancia,Cioccolato fondente,4
+171060,mela_it,Fegato di pollo,Mela,4
+barbabietola_it,vitello_it,Barbabietole,Vitello,4
+170457,semola_it,Pomodoro,Semola di grano duro,4
+169698,barbabietola_it,Amido di mais,Barbabietole,4
+maiale_lonza_it,panna_it,Lonza di maiale,Panna fresca,4
+169698,170028,Amido di mais,Patate bianche,4
+cioccolato_fondente_it,manzo_magro_arg_it,Cioccolato fondente,Manzo magro,4
+167871,barbabietola_it,Prosciutto extra magro,Barbabietole,4
+barbabietola_it,uva_it,Barbabietole,Uva,4
+marmellata_it,uva_it,Marmellata,Uva,4
+169698,uva_it,Amido di mais,Uva,4
+171077,barbabietola_it,Petto di pollo,Barbabietole,4
+170000,anguilla_it,Cipolle,Anguilla,4
+maiale_lonza_it,noci_it,Lonza di maiale,Noci,4
+anguilla_it,uovo_grande_it,Anguilla,Uovo,4
+maiale_lonza_it,pangrattato_it,Lonza di maiale,Pangrattato,4
+anguilla_it,limone_it,Anguilla,Limone,4
+agnello_it,mela_it,Spalla di agnello,Mela,4
+agnello_it,pera_it,Spalla di agnello,Pera,4
+170457,anguilla_it,Pomodoro,Anguilla,4
+mela_it,noci_it,Mela,Noci,4
+171098,spinaci_it,Petto di tacchino senza pelle,Spinaci,4
+171098,noci_it,Petto di tacchino senza pelle,Noci,4
+agnello_it,maiale_lonza_it,Spalla di agnello,Lonza di maiale,4
+anguilla_it,pane_comune_crea,Anguilla,Pane,4
+169905,agnello_it,Piccione,Spalla di agnello,4
+noci_it,pera_it,Noci,Pera,4
+169905,maiale_lonza_it,Piccione,Lonza di maiale,4
+170457,noci_it,Pomodoro,Noci,4
+anguilla_it,parmigiano_it,Anguilla,Parmigiano,4
+panna_it,ricotta_it,Panna fresca,Ricotta,4
+pera_it,ricotta_it,Pera,Ricotta,4
+170028,171098,Patate bianche,Petto di tacchino senza pelle,4
+arancia_it,noci_it,Arancia,Noci,4
+biscotti_secchi_it,latte_ps_it,Biscotti secchi,Latte parzialmente scremato,4
+170028,ricotta_it,Patate bianche,Ricotta,4
+acciughe_it,pasta_it,Acciughe,Pasta di semola,4
+169975,171098,Cavolo,Petto di tacchino senza pelle,4
+171098,ricotta_it,Petto di tacchino senza pelle,Ricotta,4
+agnello_it,marmellata_it,Spalla di agnello,Marmellata,4
+savoiardi_it,uva_it,Savoiardi,Uva,4
+170000,fegato_vitello_it,Cipolle,Fegato di vitello,4
+171077,175142,Petto di pollo,Spigola,4
+carciofi_it,pane_comune_crea,Carciofi,Pane,4
+farina_00_it,fegato_vitello_it,Farina 00,Fegato di vitello,4
+fegato_vitello_it,limone_it,Fegato di vitello,Limone,4
+fegato_vitello_it,pane_comune_crea,Fegato di vitello,Pane,4
+170457,175142,Pomodoro,Spigola,4
+170393,172417,Carota,Fagiano,4
+170000,salame_it,Cipolle,Salame Milano,4
+170419,pasta_it,Piselli,Pasta di semola,4
+170419,uva_it,Piselli,Uva,4
+pinoli_it,uva_it,Pinoli,Uva,4
+carciofi_it,parmigiano_it,Carciofi,Parmigiano,4
+acciughe_it,agnello_it,Acciughe,Spalla di agnello,4
+agnello_it,uvetta_it,Spalla di agnello,Uvetta,4
+carciofi_it,uovo_grande_it,Carciofi,Uovo,4
+168877,savoiardi_it,Riso bianco,Savoiardi,4
+168877,caffe_it,Riso bianco,Caffè espresso,4
+170419,170457,Piselli,Pomodoro,4
+carciofi_it,limone_it,Carciofi,Limone,4
+fegato_vitello_it,sedano_it,Fegato di vitello,Sedano,4
+171077,carciofi_it,Petto di pollo,Carciofi,4
+fegato_vitello_it,uovo_grande_it,Fegato di vitello,Uovo,4
+168877,maiale_lonza_it,Riso bianco,Lonza di maiale,4
+acciughe_it,savoiardi_it,Acciughe,Savoiardi,4
+agnello_it,savoiardi_it,Spalla di agnello,Savoiardi,4
+acciughe_it,caffe_it,Acciughe,Caffè espresso,4
+maiale_lonza_it,uvetta_it,Lonza di maiale,Uvetta,4
+168877,spinaci_it,Riso bianco,Spinaci,4
+fegato_vitello_it,parmigiano_it,Fegato di vitello,Parmigiano,4
+carciofi_it,farina_00_it,Carciofi,Farina 00,4
+170419,salame_it,Piselli,Salame Milano,4
+172417,funghi_it,Fagiano,Funghi,4
+fegato_vitello_it,vitello_it,Fegato di vitello,Vitello,4
+acciughe_it,spinaci_it,Acciughe,Spinaci,4
+175142,funghi_it,Spigola,Funghi,4
+172417,cioccolato_fondente_it,Fagiano,Cioccolato fondente,4
+170419,agnello_it,Piselli,Spalla di agnello,4
+agnello_it,pinoli_it,Spalla di agnello,Pinoli,4
+170457,caffe_it,Pomodoro,Caffè espresso,4
+170393,fegato_vitello_it,Carota,Fegato di vitello,4
+170393,pistacchi_it,Carota,Pistacchio,4
+167871,pistacchi_it,Prosciutto extra magro,Pistacchio,4
+170000,pistacchi_it,Cipolle,Pistacchio,4
+167871,168448,Prosciutto extra magro,Zucca,4
+farina_00_it,pistacchi_it,Farina 00,Pistacchio,4
+171077,pistacchi_it,Petto di pollo,Pistacchio,4
+168448,uovo_grande_it,Zucca,Uovo,4
+170196,caffe_it,Lingua di manzo,Caffè espresso,4
+169094,mandorle_it,Olive,Mandorle,4
+169698,mandorle_it,Amido di mais,Mandorle,4
+168448,171077,Zucca,Petto di pollo,4
+171060,caffe_it,Fegato di pollo,Caffè espresso,4
+caffe_it,capperi_it,Caffè espresso,Capperi,4
+171060,pistacchi_it,Fegato di pollo,Pistacchio,4
+168448,vitello_it,Zucca,Vitello,4
+168448,manzo_magro_arg_it,Zucca,Manzo magro,4
+167871,169094,Prosciutto extra magro,Olive,4
+169094,funghi_it,Olive,Funghi,4
+pistacchi_it,sedano_it,Pistacchio,Sedano,4
+169094,169698,Olive,Amido di mais,4
+pistacchi_it,uovo_grande_it,Pistacchio,Uovo,4
+169094,171077,Olive,Petto di pollo,4
+168448,limone_it,Zucca,Limone,4
+biscotti_secchi_it,capperi_it,Biscotti secchi,Capperi,4
+168448,pane_comune_crea,Zucca,Pane,4
+168448,170000,Zucca,Cipolle,4
+capperi_it,pangrattato_it,Capperi,Pangrattato,4
+168448,farina_00_it,Zucca,Farina 00,4
+parmigiano_it,pistacchi_it,Parmigiano,Pistacchio,4
+170196,agnello_it,Lingua di manzo,Spalla di agnello,4
+pane_comune_crea,pistacchi_it,Pane,Pistacchio,4
+168448,parmigiano_it,Zucca,Parmigiano,4
+ricotta_it,vitello_it,Ricotta,Vitello,4
+lattuga_it,uvetta_it,Lattuga,Uvetta,4
+171060,ricotta_it,Fegato di pollo,Ricotta,4
+mandorle_it,ricotta_it,Mandorle,Ricotta,4
+polenta_cruda_it,uovo_grande_it,Polenta,Uovo,4
+167871,polenta_cruda_it,Prosciutto extra magro,Polenta,4
+parmigiano_it,polenta_cruda_it,Parmigiano,Polenta,4
+170419,lattuga_it,Piselli,Lattuga,4
+farina_00_it,polenta_cruda_it,Farina 00,Polenta,4
+171077,polenta_cruda_it,Petto di pollo,Polenta,4
+formaggio_stagionato_it,pangrattato_it,Formaggio stagionato,Pangrattato,4
+formaggio_stagionato_it,maiale_lonza_it,Formaggio stagionato,Lonza di maiale,4
+170196,polenta_cruda_it,Lingua di manzo,Polenta,4
+170196,lattuga_it,Lingua di manzo,Lattuga,4
+171060,polenta_cruda_it,Fegato di pollo,Polenta,4
+pane_comune_crea,polenta_cruda_it,Pane,Polenta,4
+fragole_it,vitello_it,Fragole,Vitello,4
+170196,scalogno_it,Lingua di manzo,Scalogno,4
+fragole_it,latte_ps_it,Fragole,Latte parzialmente scremato,4
+scalogno_it,vitello_it,Scalogno,Vitello,4
+fragole_it,lattuga_it,Fragole,Lattuga,4
+scalogno_it,spinaci_it,Scalogno,Spinaci,4
+167871,fragole_it,Prosciutto extra magro,Fragole,4
+169291,fragole_it,Zucchina,Fragole,4
+173698,uovo_grande_it,Dentice,Uovo,4
+170393,radicchio_it,Carota,Radicchio,4
+170000,radicchio_it,Cipolle,Radicchio,4
+173698,parmigiano_it,Dentice,Parmigiano,4
+174208,sedano_it,Aragosta,Sedano,4
+farina_00_it,radicchio_it,Farina 00,Radicchio,4
+174208,uovo_grande_it,Aragosta,Uovo,4
+fagiolini_it,funghi_it,Fagiolini,Funghi,4
+169291,savoiardi_it,Zucchina,Savoiardi,4
+169291,uva_it,Zucchina,Uva,4
+169291,capperi_it,Zucchina,Capperi,4
+170000,174208,Cipolle,Aragosta,4
+radicchio_it,sedano_it,Radicchio,Sedano,4
+169291,170028,Zucchina,Patate bianche,4
+173698,limone_it,Dentice,Limone,4
+170393,173698,Carota,Dentice,4
+173698,pane_comune_crea,Dentice,Pane,4
+170000,173698,Cipolle,Dentice,4
+limone_it,radicchio_it,Limone,Radicchio,4
+169698,lattuga_it,Amido di mais,Lattuga,4
+174208,limone_it,Aragosta,Limone,4
+fagiolini_it,savoiardi_it,Fagiolini,Savoiardi,4
+174208,pane_comune_crea,Aragosta,Pane,4
+170393,174208,Carota,Aragosta,4
+173698,farina_00_it,Dentice,Farina 00,4
+fagiolini_it,pane_comune_crea,Fagiolini,Pane,4
+170457,fagiolini_it,Pomodoro,Fagiolini,4
+174208,farina_00_it,Aragosta,Farina 00,4
+175142,latte_ps_it,Spigola,Latte parzialmente scremato,4
+radicchio_it,uovo_grande_it,Radicchio,Uovo,4
+parmigiano_it,radicchio_it,Parmigiano,Radicchio,4
+173698,latte_ps_it,Dentice,Latte parzialmente scremato,4
+170028,fagiolini_it,Patate bianche,Fagiolini,4
+pane_comune_crea,radicchio_it,Pane,Radicchio,4
+169291,fagiolini_it,Zucchina,Fagiolini,4
+174208,latte_ps_it,Aragosta,Latte parzialmente scremato,4
+174208,parmigiano_it,Aragosta,Parmigiano,4
+latte_ps_it,radicchio_it,Latte parzialmente scremato,Radicchio,4
+barbabietola_it,pane_comune_crea,Barbabietole,Pane,4
+173698,sedano_it,Dentice,Sedano,4
+167871,albicocche_it,Prosciutto extra magro,Albicocche,4
+albicocche_it,parmigiano_it,Albicocche,Parmigiano,4
+167871,pesche_it,Prosciutto extra magro,Pesche,4
+170028,albicocche_it,Patate bianche,Albicocche,4
+170000,pesche_it,Cipolle,Pesche,4
+170028,pesche_it,Patate bianche,Pesche,4
+farina_00_it,pesche_it,Farina 00,Pesche,4
+albicocche_it,uovo_grande_it,Albicocche,Uovo,4
+albicocche_it,limone_it,Albicocche,Limone,4
+171098,uva_it,Petto di tacchino senza pelle,Uva,4
+albicocche_it,pane_comune_crea,Albicocche,Pane,4
+scalogno_it,uvetta_it,Scalogno,Uvetta,4
+171077,albicocche_it,Petto di pollo,Albicocche,4
+fagiolini_it,pera_it,Fagiolini,Pera,4
+cioccolato_fondente_it,pasta_it,Cioccolato fondente,Pasta di semola,4
+panna_it,savoiardi_it,Panna fresca,Savoiardi,4
+169905,savoiardi_it,Piccione,Savoiardi,4
+170393,anatra_it,Carota,Anatra con pelle,4
+anatra_it,funghi_it,Anatra con pelle,Funghi,4
+funghi_it,semola_it,Funghi,Semola di grano duro,4
+ricotta_it,spinaci_it,Ricotta,Spinaci,4
+170196,ricotta_it,Lingua di manzo,Ricotta,4
+171060,172417,Fegato di pollo,Fagiano,4
+arancia_it,savoiardi_it,Arancia,Savoiardi,4
+168877,scalogno_it,Riso bianco,Scalogno,4
+pasta_it,scalogno_it,Pasta di semola,Scalogno,4
+formaggio_stagionato_it,pera_it,Formaggio stagionato,Pera,4
+anatra_it,formaggio_stagionato_it,Anatra con pelle,Formaggio stagionato,4
+formaggio_stagionato_it,uvetta_it,Formaggio stagionato,Uvetta,4
+formaggio_stagionato_it,pasta_it,Formaggio stagionato,Pasta di semola,4
+168877,formaggio_stagionato_it,Riso bianco,Formaggio stagionato,4
+170457,formaggio_stagionato_it,Pomodoro,Formaggio stagionato,4
+169905,formaggio_stagionato_it,Piccione,Formaggio stagionato,4
+171098,maiale_lonza_it,Petto di tacchino senza pelle,Lonza di maiale,4
+formaggio_stagionato_it,spinaci_it,Formaggio stagionato,Spinaci,4
+171098,formaggio_stagionato_it,Petto di tacchino senza pelle,Formaggio stagionato,4
+acciughe_it,formaggio_stagionato_it,Acciughe,Formaggio stagionato,4
+formaggio_stagionato_it,panna_it,Formaggio stagionato,Panna fresca,4
+pane_comune_crea,semola_it,Pane,Semola di grano duro,4
+anatra_it,uva_it,Anatra con pelle,Uva,3
+spinaci_it,uvetta_it,Spinaci,Uvetta,3
+168877,arancia_it,Riso bianco,Arancia,3
+172417,uva_it,Fagiano,Uva,3
+169905,uvetta_it,Piccione,Uvetta,3
+170196,172417,Lingua di manzo,Fagiano,3
+168877,170028,Riso bianco,Patate bianche,3
+170028,spinaci_it,Patate bianche,Spinaci,3
+panna_it,uva_it,Panna fresca,Uva,3
+mela_it,pinoli_it,Mela,Pinoli,3
+marmellata_it,pinoli_it,Marmellata,Pinoli,3
+pera_it,pinoli_it,Pera,Pinoli,3
+170457,barbabietola_it,Pomodoro,Barbabietole,3
+manzo_magro_arg_it,pinoli_it,Manzo magro,Pinoli,3
+169698,cioccolato_fondente_it,Amido di mais,Cioccolato fondente,3
+mandorle_it,semola_it,Mandorle,Semola di grano duro,3
+capperi_it,pinoli_it,Capperi,Pinoli,3
+acciughe_it,pinoli_it,Acciughe,Pinoli,3
+maiale_lonza_it,manzo_magro_arg_it,Lonza di maiale,Manzo magro,3
+marmellata_it,mela_it,Marmellata,Mela,3
+cioccolato_fondente_it,mandorle_it,Cioccolato fondente,Mandorle,3
+capperi_it,panna_it,Capperi,Panna fresca,3
+capperi_it,cioccolato_fondente_it,Capperi,Cioccolato fondente,3
+marmellata_it,semola_it,Marmellata,Semola di grano duro,3
+169698,semola_it,Amido di mais,Semola di grano duro,3
+170196,pinoli_it,Lingua di manzo,Pinoli,3
+pera_it,semola_it,Pera,Semola di grano duro,3
+169698,arancia_it,Amido di mais,Arancia,3
+arancia_it,pinoli_it,Arancia,Pinoli,3
+arancia_it,marmellata_it,Arancia,Marmellata,3
+cioccolato_fondente_it,marmellata_it,Cioccolato fondente,Marmellata,3
+acciughe_it,semola_it,Acciughe,Semola di grano duro,3
+169698,170196,Amido di mais,Lingua di manzo,3
+169698,maiale_lonza_it,Amido di mais,Lonza di maiale,3
+maiale_lonza_it,marmellata_it,Lonza di maiale,Marmellata,3
+171060,semola_it,Fegato di pollo,Semola di grano duro,3
+169698,manzo_magro_arg_it,Amido di mais,Manzo magro,3
+cioccolato_fondente_it,semola_it,Cioccolato fondente,Semola di grano duro,3
+semola_it,uva_it,Semola di grano duro,Uva,3
+capperi_it,maiale_lonza_it,Capperi,Lonza di maiale,3
+capperi_it,manzo_magro_arg_it,Capperi,Manzo magro,3
+acciughe_it,manzo_magro_arg_it,Acciughe,Manzo magro,3
+mandorle_it,pinoli_it,Mandorle,Pinoli,3
+anguilla_it,pasta_it,Anguilla,Pasta di semola,3
+171098,172417,Petto di tacchino senza pelle,Fagiano,3
+anguilla_it,pangrattato_it,Anguilla,Pangrattato,3
+172417,noci_it,Fagiano,Noci,3
+171098,anatra_it,Petto di tacchino senza pelle,Anatra con pelle,3
+anguilla_it,spinaci_it,Anguilla,Spinaci,3
+anguilla_it,farina_00_it,Anguilla,Farina 00,3
+172417,maiale_lonza_it,Fagiano,Lonza di maiale,3
+anguilla_it,latte_ps_it,Anguilla,Latte parzialmente scremato,3
+manzo_magro_arg_it,noci_it,Manzo magro,Noci,3
+agnello_it,manzo_magro_arg_it,Spalla di agnello,Manzo magro,3
+agnello_it,spinaci_it,Spalla di agnello,Spinaci,3
+agnello_it,noci_it,Spalla di agnello,Noci,3
+anguilla_it,panna_it,Anguilla,Panna fresca,3
+anatra_it,maiale_lonza_it,Anatra con pelle,Lonza di maiale,3
+anguilla_it,mela_it,Anguilla,Mela,3
+170457,anatra_it,Pomodoro,Anatra con pelle,3
+anguilla_it,pera_it,Anguilla,Pera,3
+anatra_it,noci_it,Anatra con pelle,Noci,3
+arancia_it,cavolo_verza_it,Arancia,Cavolo verza,3
+171077,cavolo_verza_it,Petto di pollo,Cavolo verza,3
+cavolo_verza_it,limone_it,Cavolo verza,Limone,3
+169975,acciughe_it,Cavolo,Acciughe,3
+169975,noci_it,Cavolo,Noci,3
+cavolo_verza_it,latte_ps_it,Cavolo verza,Latte parzialmente scremato,3
+arancia_it,ricotta_it,Arancia,Ricotta,3
+cavolo_verza_it,pane_comune_crea,Cavolo verza,Pane,3
+169975,pera_it,Cavolo,Pera,3
+acciughe_it,noci_it,Acciughe,Noci,3
+biscotti_secchi_it,noci_it,Biscotti secchi,Noci,3
+pasta_it,ricotta_it,Pasta di semola,Ricotta,3
+acciughe_it,ricotta_it,Acciughe,Ricotta,3
+cavolo_verza_it,uovo_grande_it,Cavolo verza,Uovo,3
+cavolo_verza_it,farina_00_it,Cavolo verza,Farina 00,3
+167871,cavolo_verza_it,Prosciutto extra magro,Cavolo verza,3
+cavolo_verza_it,parmigiano_it,Cavolo verza,Parmigiano,3
+biscotti_secchi_it,pasta_it,Biscotti secchi,Pasta di semola,3
+170028,biscotti_secchi_it,Patate bianche,Biscotti secchi,3
+acciughe_it,biscotti_secchi_it,Acciughe,Biscotti secchi,3
+cavolo_verza_it,pasta_it,Cavolo verza,Pasta di semola,3
+funghi_it,ricotta_it,Funghi,Ricotta,3
+175142,acciughe_it,Spigola,Acciughe,3
+acciughe_it,anguilla_it,Acciughe,Anguilla,3
+maiale_lonza_it,pasta_it,Lonza di maiale,Pasta di semola,3
+caffe_it,maiale_lonza_it,Caffè espresso,Lonza di maiale,3
+171077,fegato_vitello_it,Petto di pollo,Fegato di vitello,3
+marmellata_it,salame_it,Marmellata,Salame Milano,3
+maiale_lonza_it,savoiardi_it,Lonza di maiale,Savoiardi,3
+175142,vitello_it,Spigola,Vitello,3
+caffe_it,spinaci_it,Caffè espresso,Spinaci,3
+carciofi_it,sedano_it,Carciofi,Sedano,3
+carciofi_it,uva_it,Carciofi,Uva,3
+170457,fegato_vitello_it,Pomodoro,Fegato di vitello,3
+cioccolato_fondente_it,uva_it,Cioccolato fondente,Uva,3
+pasta_it,salame_it,Pasta di semola,Salame Milano,3
+170419,savoiardi_it,Piselli,Savoiardi,3
+175142,savoiardi_it,Spigola,Savoiardi,3
+170419,caffe_it,Piselli,Caffè espresso,3
+175142,caffe_it,Spigola,Caffè espresso,3
+maiale_lonza_it,uva_it,Lonza di maiale,Uva,3
+170457,salame_it,Pomodoro,Salame Milano,3
+caffe_it,pinoli_it,Caffè espresso,Pinoli,3
+170419,pinoli_it,Piselli,Pinoli,3
+salame_it,spinaci_it,Salame Milano,Spinaci,3
+caffe_it,salame_it,Caffè espresso,Salame Milano,3
+carciofi_it,funghi_it,Carciofi,Funghi,3
+170419,175142,Piselli,Spigola,3
+170393,carciofi_it,Carota,Carciofi,3
+170000,carciofi_it,Cipolle,Carciofi,3
+savoiardi_it,uvetta_it,Savoiardi,Uvetta,3
+175142,uva_it,Spigola,Uva,3
+maiale_lonza_it,pinoli_it,Lonza di maiale,Pinoli,3
+salame_it,savoiardi_it,Salame Milano,Savoiardi,3
+170419,acciughe_it,Piselli,Acciughe,3
+fegato_vitello_it,uvetta_it,Fegato di vitello,Uvetta,3
+marmellata_it,spinaci_it,Marmellata,Spinaci,3
+anguilla_it,funghi_it,Anguilla,Funghi,3
+cioccolato_fondente_it,maiale_lonza_it,Cioccolato fondente,Lonza di maiale,3
+anguilla_it,sedano_it,Anguilla,Sedano,3
+carciofi_it,vitello_it,Carciofi,Vitello,3
+170419,pera_it,Piselli,Pera,3
+agnello_it,caffe_it,Spalla di agnello,Caffè espresso,3
+172417,marmellata_it,Fagiano,Marmellata,3
+170419,marmellata_it,Piselli,Marmellata,3
+pasta_it,pinoli_it,Pasta di semola,Pinoli,3
+170393,anguilla_it,Carota,Anguilla,3
+169094,171060,Olive,Fegato di pollo,3
+funghi_it,pistacchi_it,Funghi,Pistacchio,3
+mandorle_it,salame_it,Mandorle,Salame Milano,3
+169698,pistacchi_it,Amido di mais,Pistacchio,3
+169698,salame_it,Amido di mais,Salame Milano,3
+caffe_it,manzo_magro_arg_it,Caffè espresso,Manzo magro,3
+168448,funghi_it,Zucca,Funghi,3
+pasta_it,pistacchi_it,Pasta di semola,Pistacchio,3
+168448,sedano_it,Zucca,Sedano,3
+170419,manzo_magro_arg_it,Piselli,Manzo magro,3
+169094,uva_it,Olive,Uva,3
+168448,170393,Zucca,Carota,3
+biscotti_secchi_it,pangrattato_it,Biscotti secchi,Pangrattato,3
+pistacchi_it,salame_it,Pistacchio,Salame Milano,3
+171060,marmellata_it,Fegato di pollo,Marmellata,3
+marmellata_it,pasta_it,Marmellata,Pasta di semola,3
+169698,agnello_it,Amido di mais,Spalla di agnello,3
+limone_it,pistacchi_it,Limone,Pistacchio,3
+pangrattato_it,pistacchi_it,Pangrattato,Pistacchio,3
+170196,pistacchi_it,Lingua di manzo,Pistacchio,3
+169698,170419,Amido di mais,Piselli,3
+pistacchi_it,vitello_it,Pistacchio,Vitello,3
+170419,capperi_it,Piselli,Capperi,3
+169094,vitello_it,Olive,Vitello,3
+agnello_it,capperi_it,Spalla di agnello,Capperi,3
+169094,pangrattato_it,Olive,Pangrattato,3
+agnello_it,pistacchi_it,Spalla di agnello,Pistacchio,3
+169094,caffe_it,Olive,Caffè espresso,3
+caffe_it,pasta_it,Caffè espresso,Pasta di semola,3
+169094,170419,Olive,Piselli,3
+169094,170196,Olive,Lingua di manzo,3
+cavolfiore_it,latte_ps_it,Cavolfiore,Latte parzialmente scremato,3
+lattuga_it,panna_it,Lattuga,Panna fresca,3
+cavolfiore_it,uovo_grande_it,Cavolfiore,Uovo,3
+cavolfiore_it,farina_00_it,Cavolfiore,Farina 00,3
+cavolfiore_it,parmigiano_it,Cavolfiore,Parmigiano,3
+carciofi_it,mandorle_it,Carciofi,Mandorle,3
+cavolfiore_it,limone_it,Cavolfiore,Limone,3
+ricotta_it,uvetta_it,Ricotta,Uvetta,3
+171077,cavolfiore_it,Petto di pollo,Cavolfiore,3
+cavolfiore_it,vitello_it,Cavolfiore,Vitello,3
+cavolfiore_it,pane_comune_crea,Cavolfiore,Pane,3
+ricotta_it,uva_it,Ricotta,Uva,3
+noci_it,pangrattato_it,Noci,Pangrattato,3
+agnello_it,formaggio_stagionato_it,Spalla di agnello,Formaggio stagionato,3
+funghi_it,polenta_cruda_it,Funghi,Polenta,3
+170000,polenta_cruda_it,Cipolle,Polenta,3
+169975,formaggio_stagionato_it,Cavolo,Formaggio stagionato,3
+cioccolato_fondente_it,formaggio_stagionato_it,Cioccolato fondente,Formaggio stagionato,3
+agnello_it,polenta_cruda_it,Spalla di agnello,Polenta,3
+agnello_it,arancia_it,Spalla di agnello,Arancia,3
+latte_ps_it,polenta_cruda_it,Latte parzialmente scremato,Polenta,3
+marmellata_it,noci_it,Marmellata,Noci,3
+lattuga_it,maiale_lonza_it,Lattuga,Lonza di maiale,3
+169975,marmellata_it,Cavolo,Marmellata,3
+cioccolato_fondente_it,polenta_cruda_it,Cioccolato fondente,Polenta,3
+169975,agnello_it,Cavolo,Spalla di agnello,3
+formaggio_stagionato_it,noci_it,Formaggio stagionato,Noci,3
+169975,170419,Cavolo,Piselli,3
+cioccolato_fondente_it,noci_it,Cioccolato fondente,Noci,3
+170419,arancia_it,Piselli,Arancia,3
+169975,pangrattato_it,Cavolo,Pangrattato,3
+lattuga_it,marmellata_it,Lattuga,Marmellata,3
+limone_it,polenta_cruda_it,Limone,Polenta,3
+mandorle_it,polenta_cruda_it,Mandorle,Polenta,3
+manzo_magro_arg_it,scalogno_it,Manzo magro,Scalogno,3
+pane_comune_crea,scalogno_it,Pane,Scalogno,3
+171060,scalogno_it,Fegato di pollo,Scalogno,3
+funghi_it,scalogno_it,Funghi,Scalogno,3
+fragole_it,pangrattato_it,Fragole,Pangrattato,3
+169905,marmellata_it,Piccione,Marmellata,3
+169291,pasta_it,Zucchina,Pasta di semola,3
+169291,biscotti_secchi_it,Zucchina,Biscotti secchi,3
+fragole_it,mandorle_it,Fragole,Mandorle,3
+169291,marmellata_it,Zucchina,Marmellata,3
+169291,169905,Zucchina,Piccione,3
+funghi_it,noci_it,Funghi,Noci,3
+167871,fegato_vitello_it,Prosciutto extra magro,Fegato di vitello,3
+fegato_vitello_it,mandorle_it,Fegato di vitello,Mandorle,3
+fegato_vitello_it,latte_ps_it,Fegato di vitello,Latte parzialmente scremato,3
+169291,barbabietola_it,Zucchina,Barbabietole,3
+175142,mandorle_it,Spigola,Mandorle,3
+170419,fagiolini_it,Piselli,Fagiolini,3
+173698,mandorle_it,Dentice,Mandorle,3
+gamberetti_it,latte_ps_it,Gamberetti,Latte parzialmente scremato,3
+174208,funghi_it,Aragosta,Funghi,3
+gamberetti_it,parmigiano_it,Gamberetti,Parmigiano,3
+radicchio_it,uva_it,Radicchio,Uva,3
+169698,175142,Amido di mais,Spigola,3
+174208,mandorle_it,Aragosta,Mandorle,3
+169291,radicchio_it,Zucchina,Radicchio,3
+gamberetti_it,sedano_it,Gamberetti,Sedano,3
+gamberetti_it,uovo_grande_it,Gamberetti,Uovo,3
+169698,173698,Amido di mais,Dentice,3
+lattuga_it,savoiardi_it,Lattuga,Savoiardi,3
+170457,173698,Pomodoro,Dentice,3
+174208,savoiardi_it,Aragosta,Savoiardi,3
+barbabietola_it,funghi_it,Barbabietole,Funghi,3
+169291,170457,Zucchina,Pomodoro,3
+fagiolini_it,uva_it,Fagiolini,Uva,3
+169094,170457,Olive,Pomodoro,3
+170457,174208,Pomodoro,Aragosta,3
+169698,savoiardi_it,Amido di mais,Savoiardi,3
+170393,gamberetti_it,Carota,Gamberetti,3
+169698,fagiolini_it,Amido di mais,Fagiolini,3
+170000,gamberetti_it,Cipolle,Gamberetti,3
+farina_00_it,gamberetti_it,Farina 00,Gamberetti,3
+capperi_it,savoiardi_it,Capperi,Savoiardi,3
+gamberetti_it,limone_it,Gamberetti,Limone,3
+169291,174208,Zucchina,Aragosta,3
+gamberetti_it,pane_comune_crea,Gamberetti,Pane,3
+mandorle_it,radicchio_it,Mandorle,Radicchio,3
+funghi_it,radicchio_it,Funghi,Radicchio,3
+169698,radicchio_it,Amido di mais,Radicchio,3
+173698,funghi_it,Dentice,Funghi,3
+169291,lamponi_it,Zucchina,Lamponi,3
+167871,radicchio_it,Prosciutto extra magro,Radicchio,3
+mandorle_it,pesche_it,Mandorle,Pesche,3
+lamponi_it,lattuga_it,Lamponi,Lattuga,3
+171098,pesche_it,Petto di tacchino senza pelle,Pesche,3
+albicocche_it,latte_ps_it,Albicocche,Latte parzialmente scremato,3
+lamponi_it,uovo_grande_it,Lamponi,Uovo,3
+170393,pesche_it,Carota,Pesche,3
+pesche_it,uva_it,Pesche,Uva,3
+171098,fagiolini_it,Petto di tacchino senza pelle,Fagiolini,3
+lamponi_it,limone_it,Lamponi,Limone,3
+scalogno_it,uva_it,Scalogno,Uva,3
+acciughe_it,pesche_it,Acciughe,Pesche,3
+albicocche_it,funghi_it,Albicocche,Funghi,3
+albicocche_it,fagiolini_it,Albicocche,Fagiolini,3
+pesche_it,sedano_it,Pesche,Sedano,3
+radicchio_it,vitello_it,Radicchio,Vitello,3
+lamponi_it,latte_ps_it,Lamponi,Latte parzialmente scremato,3
+albicocche_it,vitello_it,Albicocche,Vitello,3
+lamponi_it,pane_comune_crea,Lamponi,Pane,3
+capperi_it,uvetta_it,Capperi,Uvetta,3
+albicocche_it,farina_00_it,Albicocche,Farina 00,3
+169291,pesche_it,Zucchina,Pesche,3
+funghi_it,lamponi_it,Funghi,Lamponi,3
+171098,albicocche_it,Petto di tacchino senza pelle,Albicocche,3
+169291,uvetta_it,Zucchina,Uvetta,3
+171077,radicchio_it,Petto di pollo,Radicchio,3
+170393,lamponi_it,Carota,Lamponi,3
+lamponi_it,sedano_it,Lamponi,Sedano,3
+170000,lamponi_it,Cipolle,Lamponi,3
+farina_00_it,lamponi_it,Farina 00,Lamponi,3
+169698,171098,Amido di mais,Petto di tacchino senza pelle,3
+lattuga_it,pesche_it,Lattuga,Pesche,3
+lamponi_it,parmigiano_it,Lamponi,Parmigiano,3
+171077,lamponi_it,Petto di pollo,Lamponi,3
+fichi_it,limone_it,Fichi freschi,Limone,3
+tonno_fresco_it,uovo_grande_it,Tonno fresco,Uovo,3
+parmigiano_it,tonno_fresco_it,Parmigiano,Tonno fresco,3
+lattuga_it,tonno_fresco_it,Lattuga,Tonno fresco,3
+170000,tonno_fresco_it,Cipolle,Tonno fresco,3
+167871,175142,Prosciutto extra magro,Spigola,3
+171077,173698,Petto di pollo,Dentice,3
+mandorle_it,tonno_fresco_it,Mandorle,Tonno fresco,3
+171077,tonno_fresco_it,Petto di pollo,Tonno fresco,3
+fichi_it,latte_ps_it,Fichi freschi,Latte parzialmente scremato,3
+171077,174208,Petto di pollo,Aragosta,3
+latte_ps_it,tonno_fresco_it,Latte parzialmente scremato,Tonno fresco,3
+fichi_it,pane_comune_crea,Fichi freschi,Pane,3
+167871,173698,Prosciutto extra magro,Dentice,3
+170393,tonno_fresco_it,Carota,Tonno fresco,3
+167871,tonno_fresco_it,Prosciutto extra magro,Tonno fresco,3
+farina_00_it,tonno_fresco_it,Farina 00,Tonno fresco,3
+170000,fichi_it,Cipolle,Fichi freschi,3
+capperi_it,lattuga_it,Capperi,Lattuga,3
+acciughe_it,lattuga_it,Acciughe,Lattuga,3
+sedano_it,tonno_fresco_it,Sedano,Tonno fresco,3
+171077,fichi_it,Petto di pollo,Fichi freschi,3
+fichi_it,mandorle_it,Fichi freschi,Mandorle,3
+fichi_it,parmigiano_it,Fichi freschi,Parmigiano,3
+limone_it,tonno_fresco_it,Limone,Tonno fresco,3
+pane_comune_crea,tonno_fresco_it,Pane,Tonno fresco,3
+fichi_it,uovo_grande_it,Fichi freschi,Uovo,3
+farina_00_it,fichi_it,Farina 00,Fichi freschi,3
+171631,parmigiano_it,Salsiccia italiana di maiale,Parmigiano,3
+parmigiano_it,rapa_it,Parmigiano,Rapa,3
+panna_it,polenta_cruda_it,Panna fresca,Polenta,3
+171631,uovo_grande_it,Salsiccia italiana di maiale,Uovo,3
+171060,171631,Fegato di pollo,Salsiccia italiana di maiale,3
+fagiolini_it,pasta_it,Fagiolini,Pasta di semola,3
+171631,farina_00_it,Salsiccia italiana di maiale,Farina 00,3
+171098,caffe_it,Petto di tacchino senza pelle,Caffè espresso,3
+171631,pane_comune_crea,Salsiccia italiana di maiale,Pane,3
+170028,caffe_it,Patate bianche,Caffè espresso,3
+pane_comune_crea,rapa_it,Pane,Rapa,3
+rapa_it,uovo_grande_it,Rapa,Uovo,3
+167871,171631,Prosciutto extra magro,Salsiccia italiana di maiale,3
+169975,savoiardi_it,Cavolo,Savoiardi,3
+171060,fagiolini_it,Fegato di pollo,Fagiolini,3
+171077,171631,Petto di pollo,Salsiccia italiana di maiale,3
+170457,pesche_it,Pomodoro,Pesche,3
+calamari_it,sedano_it,Calamari,Sedano,3
+calamari_it,latte_ps_it,Calamari,Latte parzialmente scremato,3
+sogliola_it,uovo_grande_it,Sogliola,Uovo,3
+latte_ps_it,sogliola_it,Latte parzialmente scremato,Sogliola,3
+sedano_it,sogliola_it,Sedano,Sogliola,3
+170393,calamari_it,Carota,Calamari,3
+calamari_it,uovo_grande_it,Calamari,Uovo,3
+parmigiano_it,sogliola_it,Parmigiano,Sogliola,3
+calamari_it,parmigiano_it,Calamari,Parmigiano,3
+limone_it,sogliola_it,Limone,Sogliola,3
+170000,sogliola_it,Cipolle,Sogliola,3
+170000,calamari_it,Cipolle,Calamari,3
+170393,sogliola_it,Carota,Sogliola,3
+anatra_it,cioccolato_fondente_it,Anatra con pelle,Cioccolato fondente,3
+calamari_it,limone_it,Calamari,Limone,3
+168448,170457,Zucca,Pomodoro,3
+arancia_it,salame_it,Arancia,Salame Milano,3
+170000,ricotta_it,Cipolle,Ricotta,3
+168448,spinaci_it,Zucca,Spinaci,3
+171060,anatra_it,Fegato di pollo,Anatra con pelle,3
+mela_it,scalogno_it,Mela,Scalogno,3
+pangrattato_it,ricotta_it,Pangrattato,Ricotta,3
+171098,scalogno_it,Petto di tacchino senza pelle,Scalogno,3
+savoiardi_it,scalogno_it,Savoiardi,Scalogno,3
+ricotta_it,scalogno_it,Ricotta,Scalogno,3
+pera_it,scalogno_it,Pera,Scalogno,3
+168877,ricotta_it,Riso bianco,Ricotta,3
+169291,pera_it,Zucchina,Pera,3
+formaggio_stagionato_it,manzo_magro_arg_it,Formaggio stagionato,Manzo magro,3
+formaggio_stagionato_it,savoiardi_it,Formaggio stagionato,Savoiardi,3
+formaggio_stagionato_it,uva_it,Formaggio stagionato,Uva,3
+formaggio_stagionato_it,scalogno_it,Formaggio stagionato,Scalogno,3
+maiale_lonza_it,scalogno_it,Lonza di maiale,Scalogno,3
+172417,formaggio_stagionato_it,Fagiano,Formaggio stagionato,3
+noci_it,uvetta_it,Noci,Uvetta,3
+panna_it,pistacchi_it,Panna fresca,Pistacchio,3
+latte_ps_it,pistacchi_it,Latte parzialmente scremato,Pistacchio,3
+171098,pistacchi_it,Petto di tacchino senza pelle,Pistacchio,3
+caffe_it,latte_ps_it,Caffè espresso,Latte parzialmente scremato,3
+caffe_it,lattuga_it,Caffè espresso,Lattuga,3
+spinaci_it,uva_it,Spinaci,Uva,2
+169905,uva_it,Piccione,Uva,2
+170028,mortadella_it,Patate bianche,Mortadella,2
+farina_00_it,mortadella_it,Farina 00,Mortadella,2
+mortadella_it,vitello_it,Mortadella,Vitello,2
+mortadella_it,uva_it,Mortadella,Uva,2
+limone_it,mortadella_it,Limone,Mortadella,2
+mortadella_it,pane_comune_crea,Mortadella,Pane,2
+panna_it,uvetta_it,Panna fresca,Uvetta,2
+170028,172417,Patate bianche,Fagiano,2
+mortadella_it,sedano_it,Mortadella,Sedano,2
+mandorle_it,mortadella_it,Mandorle,Mortadella,2
+mortadella_it,parmigiano_it,Mortadella,Parmigiano,2
+171077,mortadella_it,Petto di pollo,Mortadella,2
+panna_it,spinaci_it,Panna fresca,Spinaci,2
+latte_ps_it,mortadella_it,Latte parzialmente scremato,Mortadella,2
+169905,170028,Piccione,Patate bianche,2
+167871,mortadella_it,Prosciutto extra magro,Mortadella,2
+mortadella_it,uvetta_it,Mortadella,Uvetta,2
+mortadella_it,uovo_grande_it,Mortadella,Uovo,2
+170000,mortadella_it,Cipolle,Mortadella,2
+cinghiale_it,mandorle_it,Cinghiale,Mandorle,2
+170393,cinghiale_it,Carota,Cinghiale,2
+cinghiale_it,latte_ps_it,Cinghiale,Latte parzialmente scremato,2
+167871,cinghiale_it,Prosciutto extra magro,Cinghiale,2
+170028,capperi_it,Patate bianche,Capperi,2
+cinghiale_it,parmigiano_it,Cinghiale,Parmigiano,2
+171060,barbabietola_it,Fegato di pollo,Barbabietole,2
+panna_it,pinoli_it,Panna fresca,Pinoli,2
+171077,cinghiale_it,Petto di pollo,Cinghiale,2
+marmellata_it,panna_it,Marmellata,Panna fresca,2
+cinghiale_it,sedano_it,Cinghiale,Sedano,2
+arancia_it,capperi_it,Arancia,Capperi,2
+cinghiale_it,uovo_grande_it,Cinghiale,Uovo,2
+barbabietola_it,pera_it,Barbabietole,Pera,2
+170196,barbabietola_it,Lingua di manzo,Barbabietole,2
+barbabietola_it,marmellata_it,Barbabietole,Marmellata,2
+capperi_it,pera_it,Capperi,Pera,2
+cinghiale_it,vitello_it,Cinghiale,Vitello,2
+cinghiale_it,farina_00_it,Cinghiale,Farina 00,2
+barbabietola_it,semola_it,Barbabietole,Semola di grano duro,2
+171060,cinghiale_it,Fegato di pollo,Cinghiale,2
+barbabietola_it,maiale_lonza_it,Barbabietole,Lonza di maiale,2
+cinghiale_it,limone_it,Cinghiale,Limone,2
+pinoli_it,semola_it,Pinoli,Semola di grano duro,2
+170028,maiale_lonza_it,Patate bianche,Lonza di maiale,2
+anguilla_it,vitello_it,Anguilla,Vitello,2
+169905,anguilla_it,Piccione,Anguilla,2
+limone_it,vongole_it,Limone,Vongole,2
+mandorle_it,vongole_it,Mandorle,Vongole,2
+pane_comune_crea,vongole_it,Pane,Vongole,2
+anguilla_it,vongole_it,Anguilla,Vongole,2
+mela_it,vongole_it,Mela,Vongole,2
+noci_it,spinaci_it,Noci,Spinaci,2
+anguilla_it,maiale_lonza_it,Anguilla,Lonza di maiale,2
+spinaci_it,vongole_it,Spinaci,Vongole,2
+parmigiano_it,vongole_it,Parmigiano,Vongole,2
+pasta_it,vongole_it,Pasta di semola,Vongole,2
+agnello_it,anatra_it,Spalla di agnello,Anatra con pelle,2
+170457,172417,Pomodoro,Fagiano,2
+latte_ps_it,vongole_it,Latte parzialmente scremato,Vongole,2
+panna_it,vongole_it,Panna fresca,Vongole,2
+171098,anguilla_it,Petto di tacchino senza pelle,Anguilla,2
+pera_it,vongole_it,Pera,Vongole,2
+agnello_it,anguilla_it,Spalla di agnello,Anguilla,2
+172417,agnello_it,Fagiano,Spalla di agnello,2
+167871,anguilla_it,Prosciutto extra magro,Anguilla,2
+cavolo_verza_it,pera_it,Cavolo verza,Pera,2
+167871,fagioli_cannellini_it,Prosciutto extra magro,Fagioli cannellini,2
+171098,cavolo_verza_it,Petto di tacchino senza pelle,Cavolo verza,2
+fagioli_cannellini_it,limone_it,Fagioli cannellini,Limone,2
+169975,biscotti_secchi_it,Cavolo,Biscotti secchi,2
+171077,fagioli_cannellini_it,Petto di pollo,Fagioli cannellini,2
+170028,fagioli_cannellini_it,Patate bianche,Fagioli cannellini,2
+acciughe_it,fagioli_cannellini_it,Acciughe,Fagioli cannellini,2
+169975,mela_it,Cavolo,Mela,2
+biscotti_secchi_it,fagioli_cannellini_it,Biscotti secchi,Fagioli cannellini,2
+cavolo_verza_it,funghi_it,Cavolo verza,Funghi,2
+cioccolato_fondente_it,ricotta_it,Cioccolato fondente,Ricotta,2
+fagioli_cannellini_it,pane_comune_crea,Fagioli cannellini,Pane,2
+noci_it,ricotta_it,Noci,Ricotta,2
+cavolo_verza_it,panna_it,Cavolo verza,Panna fresca,2
+fagioli_cannellini_it,mandorle_it,Fagioli cannellini,Mandorle,2
+cavolo_verza_it,cioccolato_fondente_it,Cavolo verza,Cioccolato fondente,2
+fagioli_cannellini_it,latte_ps_it,Fagioli cannellini,Latte parzialmente scremato,2
+fagioli_cannellini_it,panna_it,Fagioli cannellini,Panna fresca,2
+fagioli_cannellini_it,uovo_grande_it,Fagioli cannellini,Uovo,2
+170028,noci_it,Patate bianche,Noci,2
+fagioli_cannellini_it,farina_00_it,Fagioli cannellini,Farina 00,2
+fagioli_cannellini_it,parmigiano_it,Fagioli cannellini,Parmigiano,2
+171098,biscotti_secchi_it,Petto di tacchino senza pelle,Biscotti secchi,2
+cavolo_verza_it,mela_it,Cavolo verza,Mela,2
+baccala_it,pangrattato_it,Baccalà,Pangrattato,2
+fegato_vitello_it,pasta_it,Fegato di vitello,Pasta di semola,2
+pinoli_it,savoiardi_it,Pinoli,Savoiardi,2
+baccala_it,limone_it,Baccalà,Limone,2
+castagne_it,uva_it,Castagne,Uva,2
+175206,uvetta_it,Ceci,Uvetta,2
+acciughe_it,fegato_vitello_it,Acciughe,Fegato di vitello,2
+175206,uovo_grande_it,Ceci,Uovo,2
+fegato_vitello_it,pangrattato_it,Fegato di vitello,Pangrattato,2
+fegato_vitello_it,savoiardi_it,Fegato di vitello,Savoiardi,2
+170419,baccala_it,Piselli,Baccalà,2
+175142,baccala_it,Spigola,Baccalà,2
+baccala_it,pane_comune_crea,Baccalà,Pane,2
+175142,pera_it,Spigola,Pera,2
+anguilla_it,uvetta_it,Anguilla,Uvetta,2
+castagne_it,pane_comune_crea,Castagne,Pane,2
+175206,limone_it,Ceci,Limone,2
+cioccolato_fondente_it,pinoli_it,Cioccolato fondente,Pinoli,2
+170419,spinaci_it,Piselli,Spinaci,2
+anguilla_it,caffe_it,Anguilla,Caffè espresso,2
+pinoli_it,spinaci_it,Pinoli,Spinaci,2
+baccala_it,pinoli_it,Baccalà,Pinoli,2
+175206,maiale_lonza_it,Ceci,Lonza di maiale,2
+anguilla_it,baccala_it,Anguilla,Baccalà,2
+170419,carciofi_it,Piselli,Carciofi,2
+fegato_vitello_it,spinaci_it,Fegato di vitello,Spinaci,2
+acciughe_it,salame_it,Acciughe,Salame Milano,2
+cioccolato_fondente_it,fegato_vitello_it,Cioccolato fondente,Fegato di vitello,2
+caffe_it,uva_it,Caffè espresso,Uva,2
+175206,farina_00_it,Ceci,Farina 00,2
+carciofi_it,mela_it,Carciofi,Mela,2
+fegato_vitello_it,uva_it,Fegato di vitello,Uva,2
+baccala_it,parmigiano_it,Baccalà,Parmigiano,2
+170393,baccala_it,Carota,Baccalà,2
+175206,uva_it,Ceci,Uva,2
+175142,maiale_lonza_it,Spigola,Lonza di maiale,2
+170000,baccala_it,Cipolle,Baccalà,2
+castagne_it,parmigiano_it,Castagne,Parmigiano,2
+anguilla_it,uva_it,Anguilla,Uva,2
+castagne_it,mela_it,Castagne,Mela,2
+175142,spinaci_it,Spigola,Spinaci,2
+acciughe_it,baccala_it,Acciughe,Baccalà,2
+castagne_it,pera_it,Castagne,Pera,2
+carciofi_it,marmellata_it,Carciofi,Marmellata,2
+170393,175206,Carota,Ceci,2
+cioccolato_fondente_it,salame_it,Cioccolato fondente,Salame Milano,2
+175206,pane_comune_crea,Ceci,Pane,2
+agnello_it,baccala_it,Spalla di agnello,Baccalà,2
+171077,baccala_it,Petto di pollo,Baccalà,2
+170000,175206,Cipolle,Ceci,2
+baccala_it,salame_it,Baccalà,Salame Milano,2
+pinoli_it,salame_it,Pinoli,Salame Milano,2
+carciofi_it,uvetta_it,Carciofi,Uvetta,2
+agnello_it,castagne_it,Spalla di agnello,Castagne,2
+baccala_it,funghi_it,Baccalà,Funghi,2
+cioccolato_fondente_it,uvetta_it,Cioccolato fondente,Uvetta,2
+baccala_it,sedano_it,Baccalà,Sedano,2
+170419,anguilla_it,Piselli,Anguilla,2
+175142,anguilla_it,Spigola,Anguilla,2
+171077,175206,Petto di pollo,Ceci,2
+castagne_it,funghi_it,Castagne,Funghi,2
+baccala_it,uovo_grande_it,Baccalà,Uovo,2
+170419,fegato_vitello_it,Piselli,Fegato di vitello,2
+pinoli_it,uvetta_it,Pinoli,Uvetta,2
+175142,fegato_vitello_it,Spigola,Fegato di vitello,2
+acciughe_it,carciofi_it,Acciughe,Carciofi,2
+168877,170419,Riso bianco,Piselli,2
+anguilla_it,pinoli_it,Anguilla,Pinoli,2
+salame_it,uva_it,Salame Milano,Uva,2
+castagne_it,uovo_grande_it,Castagne,Uovo,2
+175206,funghi_it,Ceci,Funghi,2
+170457,baccala_it,Pomodoro,Baccalà,2
+castagne_it,pangrattato_it,Castagne,Pangrattato,2
+175206,sedano_it,Ceci,Sedano,2
+168877,castagne_it,Riso bianco,Castagne,2
+171077,anguilla_it,Petto di pollo,Anguilla,2
+170419,mela_it,Piselli,Mela,2
+castagne_it,limone_it,Castagne,Limone,2
+baccala_it,maiale_lonza_it,Baccalà,Lonza di maiale,2
+172417,pinoli_it,Fagiano,Pinoli,2
+cioccolato_fondente_it,spinaci_it,Cioccolato fondente,Spinaci,2
+175206,parmigiano_it,Ceci,Parmigiano,2
+fegato_vitello_it,mela_it,Fegato di vitello,Mela,2
+fegato_vitello_it,pera_it,Fegato di vitello,Pera,2
+170457,carciofi_it,Pomodoro,Carciofi,2
+175142,marmellata_it,Spigola,Marmellata,2
+175142,salame_it,Spigola,Salame Milano,2
+carciofi_it,pasta_it,Carciofi,Pasta di semola,2
+baccala_it,farina_00_it,Baccalà,Farina 00,2
+168877,anguilla_it,Riso bianco,Anguilla,2
+171077,castagne_it,Petto di pollo,Castagne,2
+175206,vitello_it,Ceci,Vitello,2
+168877,fegato_vitello_it,Riso bianco,Fegato di vitello,2
+carciofi_it,savoiardi_it,Carciofi,Savoiardi,2
+170419,uvetta_it,Piselli,Uvetta,2
+175142,uvetta_it,Spigola,Uvetta,2
+170419,cioccolato_fondente_it,Piselli,Cioccolato fondente,2
+172417,acciughe_it,Fagiano,Acciughe,2
+175142,agnello_it,Spigola,Spalla di agnello,2
+168448,171060,Zucca,Fegato di pollo,2
+agnello_it,salame_it,Spalla di agnello,Salame Milano,2
+168448,pinoli_it,Zucca,Pinoli,2
+manzo_magro_arg_it,pistacchi_it,Manzo magro,Pistacchio,2
+168448,marmellata_it,Zucca,Marmellata,2
+168448,salame_it,Zucca,Salame Milano,2
+capperi_it,pistacchi_it,Capperi,Pistacchio,2
+169094,capperi_it,Olive,Capperi,2
+168448,mandorle_it,Zucca,Mandorle,2
+169094,pistacchi_it,Olive,Pistacchio,2
+168448,169094,Zucca,Olive,2
+pangrattato_it,pinoli_it,Pangrattato,Pinoli,2
+biscotti_secchi_it,manzo_magro_arg_it,Biscotti secchi,Manzo magro,2
+agnello_it,biscotti_secchi_it,Spalla di agnello,Biscotti secchi,2
+169094,marmellata_it,Olive,Marmellata,2
+pinoli_it,pistacchi_it,Pinoli,Pistacchio,2
+168448,pasta_it,Zucca,Pasta di semola,2
+169094,agnello_it,Olive,Spalla di agnello,2
+caffe_it,marmellata_it,Caffè espresso,Marmellata,2
+169698,pangrattato_it,Amido di mais,Pangrattato,2
+biscotti_secchi_it,uva_it,Biscotti secchi,Uva,2
+169698,caffe_it,Amido di mais,Caffè espresso,2
+168448,170196,Zucca,Lingua di manzo,2
+caffe_it,mandorle_it,Caffè espresso,Mandorle,2
+170419,pistacchi_it,Piselli,Pistacchio,2
+biscotti_secchi_it,pinoli_it,Biscotti secchi,Pinoli,2
+mandorle_it,pistacchi_it,Mandorle,Pistacchio,2
+168448,uva_it,Zucca,Uva,2
+168448,capperi_it,Zucca,Capperi,2
+biscotti_secchi_it,mandorle_it,Biscotti secchi,Mandorle,2
+cavolfiore_it,uvetta_it,Cavolfiore,Uvetta,2
+cavolfiore_it,lattuga_it,Cavolfiore,Lattuga,2
+cavolfiore_it,mela_it,Cavolfiore,Mela,2
+carciofi_it,latte_ps_it,Carciofi,Latte parzialmente scremato,2
+carciofi_it,lattuga_it,Carciofi,Lattuga,2
+171060,cavolfiore_it,Fegato di pollo,Cavolfiore,2
+cavolfiore_it,uva_it,Cavolfiore,Uva,2
+formaggio_stagionato_it,marmellata_it,Formaggio stagionato,Marmellata,2
+170196,noci_it,Lingua di manzo,Noci,2
+marmellata_it,polenta_cruda_it,Marmellata,Polenta,2
+170393,polenta_cruda_it,Carota,Polenta,2
+polenta_cruda_it,vitello_it,Polenta,Vitello,2
+170419,noci_it,Piselli,Noci,2
+lattuga_it,noci_it,Lattuga,Noci,2
+formaggio_stagionato_it,polenta_cruda_it,Formaggio stagionato,Polenta,2
+formaggio_stagionato_it,lattuga_it,Formaggio stagionato,Lattuga,2
+arancia_it,polenta_cruda_it,Arancia,Polenta,2
+170419,formaggio_stagionato_it,Piselli,Formaggio stagionato,2
+maiale_lonza_it,polenta_cruda_it,Lonza di maiale,Polenta,2
+169975,maiale_lonza_it,Cavolo,Lonza di maiale,2
+pangrattato_it,polenta_cruda_it,Pangrattato,Polenta,2
+169975,lattuga_it,Cavolo,Lattuga,2
+170419,polenta_cruda_it,Piselli,Polenta,2
+arancia_it,lattuga_it,Arancia,Lattuga,2
+cioccolato_fondente_it,lattuga_it,Cioccolato fondente,Lattuga,2
+lattuga_it,polenta_cruda_it,Lattuga,Polenta,2
+polenta_cruda_it,sedano_it,Polenta,Sedano,2
+fragole_it,manzo_magro_arg_it,Fragole,Manzo magro,2
+lattuga_it,manzo_magro_arg_it,Lattuga,Manzo magro,2
+lattuga_it,spinaci_it,Lattuga,Spinaci,2
+fragole_it,spinaci_it,Fragole,Spinaci,2
+lattuga_it,salame_it,Lattuga,Salame Milano,2
+lattuga_it,scalogno_it,Lattuga,Scalogno,2
+fragole_it,scalogno_it,Fragole,Scalogno,2
+169291,169975,Zucchina,Cavolo,2
+169905,fragole_it,Piccione,Fragole,2
+169291,noci_it,Zucchina,Noci,2
+169905,169975,Piccione,Cavolo,2
+fegato_vitello_it,lattuga_it,Fegato di vitello,Lattuga,2
+ciliegie_it,uovo_grande_it,Ciliegie,Uovo,2
+ciliegie_it,farina_00_it,Ciliegie,Farina 00,2
+ciliegie_it,parmigiano_it,Ciliegie,Parmigiano,2
+169905,fegato_vitello_it,Piccione,Fegato di vitello,2
+170393,ciliegie_it,Carota,Ciliegie,2
+170000,ciliegie_it,Cipolle,Ciliegie,2
+170457,ciliegie_it,Pomodoro,Ciliegie,2
+169905,lattuga_it,Piccione,Lattuga,2
+169291,170419,Zucchina,Piselli,2
+ciliegie_it,funghi_it,Ciliegie,Funghi,2
+ciliegie_it,sedano_it,Ciliegie,Sedano,2
+ciliegie_it,latte_ps_it,Ciliegie,Latte parzialmente scremato,2
+169291,ciliegie_it,Zucchina,Ciliegie,2
+ciliegie_it,lattuga_it,Ciliegie,Lattuga,2
+170419,ciliegie_it,Piselli,Ciliegie,2
+ciliegie_it,pane_comune_crea,Ciliegie,Pane,2
+gamberetti_it,uva_it,Gamberetti,Uva,2
+175142,fagiolini_it,Spigola,Fagiolini,2
+gamberetti_it,mandorle_it,Gamberetti,Mandorle,2
+radicchio_it,savoiardi_it,Radicchio,Savoiardi,2
+169291,gamberetti_it,Zucchina,Gamberetti,2
+174208,fagiolini_it,Aragosta,Fagiolini,2
+170457,radicchio_it,Pomodoro,Radicchio,2
+175142,pangrattato_it,Spigola,Pangrattato,2
+173698,pangrattato_it,Dentice,Pangrattato,2
+173698,savoiardi_it,Dentice,Savoiardi,2
+173698,fagiolini_it,Dentice,Fagiolini,2
+169291,175142,Zucchina,Spigola,2
+fagiolini_it,lattuga_it,Fagiolini,Lattuga,2
+174208,pangrattato_it,Aragosta,Pangrattato,2
+fagiolini_it,gamberetti_it,Fagiolini,Gamberetti,2
+funghi_it,gamberetti_it,Funghi,Gamberetti,2
+169698,174208,Amido di mais,Aragosta,2
+169698,gamberetti_it,Amido di mais,Gamberetti,2
+fagiolini_it,pangrattato_it,Fagiolini,Pangrattato,2
+169094,fagiolini_it,Olive,Fagiolini,2
+barbabietola_it,fagiolini_it,Barbabietole,Fagiolini,2
+169291,173698,Zucchina,Dentice,2
+gamberetti_it,savoiardi_it,Gamberetti,Savoiardi,2
+173698,uva_it,Dentice,Uva,2
+capperi_it,fagiolini_it,Capperi,Fagiolini,2
+acciughe_it,fagiolini_it,Acciughe,Fagiolini,2
+170419,173698,Piselli,Dentice,2
+174208,uva_it,Aragosta,Uva,2
+169094,savoiardi_it,Olive,Savoiardi,2
+barbabietola_it,savoiardi_it,Barbabietole,Savoiardi,2
+169094,169291,Olive,Zucchina,2
+170457,gamberetti_it,Pomodoro,Gamberetti,2
+fagiolini_it,radicchio_it,Fagiolini,Radicchio,2
+fagiolini_it,mandorle_it,Fagiolini,Mandorle,2
+capperi_it,fragole_it,Capperi,Fragole,2
+acciughe_it,fragole_it,Acciughe,Fragole,2
+lamponi_it,vitello_it,Lamponi,Vitello,2
+barbabietola_it,lamponi_it,Barbabietole,Lamponi,2
+albicocche_it,sedano_it,Albicocche,Sedano,2
+fagiolini_it,pesche_it,Fagiolini,Pesche,2
+albicocche_it,radicchio_it,Albicocche,Radicchio,2
+albicocche_it,capperi_it,Albicocche,Capperi,2
+barbabietola_it,fragole_it,Barbabietole,Fragole,2
+170393,albicocche_it,Carota,Albicocche,2
+biscotti_secchi_it,lattuga_it,Biscotti secchi,Lattuga,2
+fagiolini_it,uvetta_it,Fagiolini,Uvetta,2
+170000,albicocche_it,Cipolle,Albicocche,2
+acciughe_it,albicocche_it,Acciughe,Albicocche,2
+pesche_it,radicchio_it,Pesche,Radicchio,2
+capperi_it,pesche_it,Capperi,Pesche,2
+170028,scalogno_it,Patate bianche,Scalogno,2
+170028,fragole_it,Patate bianche,Fragole,2
+169291,albicocche_it,Zucchina,Albicocche,2
+albicocche_it,scalogno_it,Albicocche,Scalogno,2
+barbabietola_it,pesche_it,Barbabietole,Pesche,2
+171098,lattuga_it,Petto di tacchino senza pelle,Lattuga,2
+barbabietola_it,uvetta_it,Barbabietole,Uvetta,2
+fragole_it,radicchio_it,Fragole,Radicchio,2
+lamponi_it,radicchio_it,Lamponi,Radicchio,2
+albicocche_it,lattuga_it,Albicocche,Lattuga,2
+fagiolini_it,lamponi_it,Fagiolini,Lamponi,2
+radicchio_it,uvetta_it,Radicchio,Uvetta,2
+pesche_it,vitello_it,Pesche,Vitello,2
+169291,169698,Zucchina,Amido di mais,2
+albicocche_it,uva_it,Albicocche,Uva,2
+fagiolini_it,fragole_it,Fagiolini,Fragole,2
+pesche_it,scalogno_it,Pesche,Scalogno,2
+167871,lamponi_it,Prosciutto extra magro,Lamponi,2
+pesche_it,uvetta_it,Pesche,Uvetta,2
+capperi_it,lamponi_it,Capperi,Lamponi,2
+lamponi_it,mandorle_it,Lamponi,Mandorle,2
+170028,lamponi_it,Patate bianche,Lamponi,2
+acciughe_it,lamponi_it,Acciughe,Lamponi,2
+171098,capperi_it,Petto di tacchino senza pelle,Capperi,2
+albicocche_it,barbabietola_it,Albicocche,Barbabietole,2
+173698,acciughe_it,Dentice,Acciughe,2
+tonno_fresco_it,uvetta_it,Tonno fresco,Uvetta,2
+acciughe_it,capperi_it,Acciughe,Capperi,2
+170196,fichi_it,Lingua di manzo,Fichi freschi,2
+171060,fichi_it,Fegato di pollo,Fichi freschi,2
+173698,vitello_it,Dentice,Vitello,2
+174208,vitello_it,Aragosta,Vitello,2
+fichi_it,uva_it,Fichi freschi,Uva,2
+174208,fichi_it,Aragosta,Fichi freschi,2
+169094,tonno_fresco_it,Olive,Tonno fresco,2
+170196,175142,Lingua di manzo,Spigola,2
+tonno_fresco_it,uva_it,Tonno fresco,Uva,2
+gamberetti_it,vitello_it,Gamberetti,Vitello,2
+171060,175142,Fegato di pollo,Spigola,2
+170196,fegato_vitello_it,Lingua di manzo,Fegato di vitello,2
+capperi_it,tonno_fresco_it,Capperi,Tonno fresco,2
+169094,acciughe_it,Olive,Acciughe,2
+167871,fichi_it,Prosciutto extra magro,Fichi freschi,2
+acciughe_it,tonno_fresco_it,Acciughe,Tonno fresco,2
+167871,174208,Prosciutto extra magro,Aragosta,2
+167871,gamberetti_it,Prosciutto extra magro,Gamberetti,2
+fichi_it,sedano_it,Fichi freschi,Sedano,2
+170196,173698,Lingua di manzo,Dentice,2
+175142,capperi_it,Spigola,Capperi,2
+170196,tonno_fresco_it,Lingua di manzo,Tonno fresco,2
+171060,173698,Fegato di pollo,Dentice,2
+171077,gamberetti_it,Petto di pollo,Gamberetti,2
+173698,capperi_it,Dentice,Capperi,2
+171060,tonno_fresco_it,Fegato di pollo,Tonno fresco,2
+175142,tonno_fresco_it,Spigola,Tonno fresco,2
+170393,fichi_it,Carota,Fichi freschi,2
+fichi_it,lattuga_it,Fichi freschi,Lattuga,2
+tonno_fresco_it,vitello_it,Tonno fresco,Vitello,2
+fichi_it,uvetta_it,Fichi freschi,Uvetta,2
+170028,fichi_it,Patate bianche,Fichi freschi,2
+caffe_it,fagiolini_it,Caffè espresso,Fagiolini,2
+171631,pera_it,Salsiccia italiana di maiale,Pera,2
+fagiolini_it,marmellata_it,Fagiolini,Marmellata,2
+pasta_it,rapa_it,Pasta di semola,Rapa,2
+171098,marmellata_it,Petto di tacchino senza pelle,Marmellata,2
+168877,albicocche_it,Riso bianco,Albicocche,2
+171631,vitello_it,Salsiccia italiana di maiale,Vitello,2
+170457,albicocche_it,Pomodoro,Albicocche,2
+170457,171631,Pomodoro,Salsiccia italiana di maiale,2
+171077,rapa_it,Petto di pollo,Rapa,2
+171631,pasta_it,Salsiccia italiana di maiale,Pasta di semola,2
+169975,170457,Cavolo,Pomodoro,2
+panna_it,rapa_it,Panna fresca,Rapa,2
+pera_it,rapa_it,Pera,Rapa,2
+170457,rapa_it,Pomodoro,Rapa,2
+cioccolato_fondente_it,rapa_it,Cioccolato fondente,Rapa,2
+167871,rapa_it,Prosciutto extra magro,Rapa,2
+171631,limone_it,Salsiccia italiana di maiale,Limone,2
+170196,albicocche_it,Lingua di manzo,Albicocche,2
+170196,171631,Lingua di manzo,Salsiccia italiana di maiale,2
+farina_00_it,rapa_it,Farina 00,Rapa,2
+170457,polenta_cruda_it,Pomodoro,Polenta,2
+170196,rapa_it,Lingua di manzo,Rapa,2
+marmellata_it,savoiardi_it,Marmellata,Savoiardi,2
+171060,rapa_it,Fegato di pollo,Rapa,2
+169975,fagiolini_it,Cavolo,Fagiolini,2
+caffe_it,panna_it,Caffè espresso,Panna fresca,2
+168877,fagiolini_it,Riso bianco,Fagiolini,2
+limone_it,rapa_it,Limone,Rapa,2
+caffe_it,polenta_cruda_it,Caffè espresso,Polenta,2
+170196,fagiolini_it,Lingua di manzo,Fagiolini,2
+171631,panna_it,Salsiccia italiana di maiale,Panna fresca,2
+171631,cioccolato_fondente_it,Salsiccia italiana di maiale,Cioccolato fondente,2
+169975,caffe_it,Cavolo,Caffè espresso,2
+174208,fragole_it,Aragosta,Fragole,2
+bietola_it,latte_ps_it,Bietola,Latte parzialmente scremato,2
+170000,bietola_it,Cipolle,Bietola,2
+169905,bietola_it,Piccione,Bietola,2
+bietola_it,uovo_grande_it,Bietola,Uovo,2
+pangrattato_it,pesche_it,Pangrattato,Pesche,2
+171077,bietola_it,Petto di pollo,Bietola,2
+bietola_it,lattuga_it,Bietola,Lattuga,2
+bietola_it,pane_comune_crea,Bietola,Pane,2
+174208,pesche_it,Aragosta,Pesche,2
+bietola_it,mandorle_it,Bietola,Mandorle,2
+169291,anatra_it,Zucchina,Anatra con pelle,2
+169291,pangrattato_it,Zucchina,Pangrattato,2
+bietola_it,farina_00_it,Bietola,Farina 00,2
+bietola_it,parmigiano_it,Bietola,Parmigiano,2
+bietola_it,pangrattato_it,Bietola,Pangrattato,2
+fichi_it,funghi_it,Fichi freschi,Funghi,2
+170457,fichi_it,Pomodoro,Fichi freschi,2
+170457,lamponi_it,Pomodoro,Lamponi,2
+174208,lamponi_it,Aragosta,Lamponi,2
+fichi_it,pesche_it,Fichi freschi,Pesche,2
+bietola_it,limone_it,Bietola,Limone,2
+mandorle_it,savoiardi_it,Mandorle,Savoiardi,2
+170457,bietola_it,Pomodoro,Bietola,2
+bietola_it,funghi_it,Bietola,Funghi,2
+170393,bietola_it,Carota,Bietola,2
+170457,fragole_it,Pomodoro,Fragole,2
+bietola_it,sedano_it,Bietola,Sedano,2
+171098,polenta_cruda_it,Petto di tacchino senza pelle,Polenta,2
+mandorle_it,rapa_it,Mandorle,Rapa,2
+168877,pesche_it,Riso bianco,Pesche,2
+171631,uvetta_it,Salsiccia italiana di maiale,Uvetta,2
+acciughe_it,polenta_cruda_it,Acciughe,Polenta,2
+agnello_it,pesche_it,Spalla di agnello,Pesche,2
+170000,rapa_it,Cipolle,Rapa,2
+acciughe_it,rapa_it,Acciughe,Rapa,2
+169975,uvetta_it,Cavolo,Uvetta,2
+171631,uva_it,Salsiccia italiana di maiale,Uva,2
+171631,latte_ps_it,Salsiccia italiana di maiale,Latte parzialmente scremato,2
+170028,agnello_it,Patate bianche,Spalla di agnello,2
+171098,171631,Petto di tacchino senza pelle,Salsiccia italiana di maiale,2
+170196,pesche_it,Lingua di manzo,Pesche,2
+170000,171631,Cipolle,Salsiccia italiana di maiale,2
+171631,funghi_it,Salsiccia italiana di maiale,Funghi,2
+169975,uva_it,Cavolo,Uva,2
+funghi_it,rapa_it,Funghi,Rapa,2
+savoiardi_it,semola_it,Savoiardi,Semola di grano duro,2
+calamari_it,vitello_it,Calamari,Vitello,2
+semola_it,sogliola_it,Semola di grano duro,Sogliola,2
+170028,sogliola_it,Patate bianche,Sogliola,2
+170028,calamari_it,Patate bianche,Calamari,2
+sogliola_it,vitello_it,Sogliola,Vitello,2
+farina_00_it,sogliola_it,Farina 00,Sogliola,2
+pasta_it,semola_it,Pasta di semola,Semola di grano duro,2
+calamari_it,cioccolato_fondente_it,Calamari,Cioccolato fondente,2
+calamari_it,mandorle_it,Calamari,Mandorle,2
+167871,calamari_it,Prosciutto extra magro,Calamari,2
+calamari_it,panna_it,Calamari,Panna fresca,2
+panna_it,sogliola_it,Panna fresca,Sogliola,2
+calamari_it,farina_00_it,Calamari,Farina 00,2
+170457,sogliola_it,Pomodoro,Sogliola,2
+calamari_it,pasta_it,Calamari,Pasta di semola,2
+170457,calamari_it,Pomodoro,Calamari,2
+cioccolato_fondente_it,sogliola_it,Cioccolato fondente,Sogliola,2
+167871,sogliola_it,Prosciutto extra magro,Sogliola,2
+pasta_it,sogliola_it,Pasta di semola,Sogliola,2
+calamari_it,semola_it,Calamari,Semola di grano duro,2
+mandorle_it,sogliola_it,Mandorle,Sogliola,2
+savoiardi_it,sogliola_it,Savoiardi,Sogliola,2
+calamari_it,savoiardi_it,Calamari,Savoiardi,2
+168448,172417,Zucca,Fagiano,2
+168448,arancia_it,Zucca,Arancia,2
+172417,ricotta_it,Fagiano,Ricotta,2
+169905,salame_it,Piccione,Salame Milano,2
+168448,anatra_it,Zucca,Anatra con pelle,2
+manzo_magro_arg_it,ricotta_it,Manzo magro,Ricotta,2
+169905,ricotta_it,Piccione,Ricotta,2
+anatra_it,marmellata_it,Anatra con pelle,Marmellata,2
+168448,169905,Zucca,Piccione,2
+170196,salame_it,Lingua di manzo,Salame Milano,2
+168448,170028,Zucca,Patate bianche,2
+172417,salame_it,Fagiano,Salame Milano,2
+170457,ricotta_it,Pomodoro,Ricotta,2
+anatra_it,ricotta_it,Anatra con pelle,Ricotta,2
+mela_it,pera_it,Mela,Pera,2
+agnello_it,scalogno_it,Spalla di agnello,Scalogno,2
+agnello_it,ricotta_it,Spalla di agnello,Ricotta,2
+pangrattato_it,scalogno_it,Pangrattato,Scalogno,2
+169291,manzo_magro_arg_it,Zucchina,Manzo magro,2
+cavolo_verza_it,savoiardi_it,Cavolo verza,Savoiardi,2
+cavolfiore_it,sedano_it,Cavolfiore,Sedano,2
+170393,cavolo_verza_it,Carota,Cavolo verza,2
+170000,cavolo_verza_it,Cipolle,Cavolo verza,2
+170000,cavolfiore_it,Cipolle,Cavolfiore,2
+cavolfiore_it,pera_it,Cavolfiore,Pera,2
+cavolo_verza_it,sedano_it,Cavolo verza,Sedano,2
+fagiolini_it,manzo_magro_arg_it,Fagiolini,Manzo magro,2
+171060,cavolo_verza_it,Fegato di pollo,Cavolo verza,2
+169291,mela_it,Zucchina,Mela,2
+170393,cavolfiore_it,Carota,Cavolfiore,2
+167871,cavolfiore_it,Prosciutto extra magro,Cavolfiore,2
+170028,cavolfiore_it,Patate bianche,Cavolfiore,2
+cavolfiore_it,manzo_magro_arg_it,Cavolfiore,Manzo magro,2
+169291,cavolfiore_it,Zucchina,Cavolfiore,2
+cavolo_verza_it,vitello_it,Cavolo verza,Vitello,2
+cavolfiore_it,savoiardi_it,Cavolfiore,Savoiardi,2
+171098,finocchi_it,Petto di tacchino senza pelle,Finocchi,2
+finocchi_it,formaggio_stagionato_it,Finocchi,Formaggio stagionato,2
+172417,finocchi_it,Fagiano,Finocchi,2
+171060,noci_it,Fegato di pollo,Noci,2
+finocchi_it,mandorle_it,Finocchi,Mandorle,2
+finocchi_it,latte_ps_it,Finocchi,Latte parzialmente scremato,2
+finocchi_it,parmigiano_it,Finocchi,Parmigiano,2
+169905,pinoli_it,Piccione,Pinoli,2
+finocchi_it,mela_it,Finocchi,Mela,2
+finocchi_it,pera_it,Finocchi,Pera,2
+171077,finocchi_it,Petto di pollo,Finocchi,2
+169905,scalogno_it,Piccione,Scalogno,2
+noci_it,uva_it,Noci,Uva,2
+finocchi_it,scalogno_it,Finocchi,Scalogno,2
+finocchi_it,sedano_it,Finocchi,Sedano,2
+171098,manzo_magro_arg_it,Petto di tacchino senza pelle,Manzo magro,2
+168877,finocchi_it,Riso bianco,Finocchi,2
+finocchi_it,uvetta_it,Finocchi,Uvetta,2
+finocchi_it,uovo_grande_it,Finocchi,Uovo,2
+170457,finocchi_it,Pomodoro,Finocchi,2
+170393,finocchi_it,Carota,Finocchi,2
+167871,finocchi_it,Prosciutto extra magro,Finocchi,2
+170000,finocchi_it,Cipolle,Finocchi,2
+169905,finocchi_it,Piccione,Finocchi,2
+170457,scalogno_it,Pomodoro,Scalogno,2
+arancia_it,scalogno_it,Arancia,Scalogno,2
+anatra_it,finocchi_it,Anatra con pelle,Finocchi,2
+farina_00_it,finocchi_it,Farina 00,Finocchi,2
+noci_it,scalogno_it,Noci,Scalogno,2
+finocchi_it,maiale_lonza_it,Finocchi,Lonza di maiale,2
+finocchi_it,vitello_it,Finocchi,Vitello,2
+anatra_it,scalogno_it,Anatra con pelle,Scalogno,2
+finocchi_it,pasta_it,Finocchi,Pasta di semola,2
+171060,finocchi_it,Fegato di pollo,Finocchi,2
+arancia_it,finocchi_it,Arancia,Finocchi,2
+171098,pinoli_it,Petto di tacchino senza pelle,Pinoli,2
+finocchi_it,savoiardi_it,Finocchi,Savoiardi,2
+finocchi_it,limone_it,Finocchi,Limone,2
+172417,scalogno_it,Fagiano,Scalogno,2
+finocchi_it,pane_comune_crea,Finocchi,Pane,2
+168448,latte_ps_it,Zucca,Latte parzialmente scremato,2
+formaggio_stagionato_it,pinoli_it,Formaggio stagionato,Pinoli,2
+funghi_it,sogliola_it,Funghi,Sogliola,2
+sogliola_it,uva_it,Sogliola,Uva,2
+calamari_it,funghi_it,Calamari,Funghi,2
+168877,sogliola_it,Riso bianco,Sogliola,2
+168877,calamari_it,Riso bianco,Calamari,2
+calamari_it,uva_it,Calamari,Uva,2
+anguilla_it,formaggio_stagionato_it,Anguilla,Formaggio stagionato,2
+calamari_it,pane_comune_crea,Calamari,Pane,2
+anguilla_it,mandorle_it,Anguilla,Mandorle,2
+pane_comune_crea,sogliola_it,Pane,Sogliola,2
+168877,169291,Riso bianco,Zucchina,2
+prugne_it,sedano_it,Prugna,Sedano,2
+prugne_it,vitello_it,Prugna,Vitello,2
+latte_ps_it,prugne_it,Latte parzialmente scremato,Prugna,2
+169905,pistacchi_it,Piccione,Pistacchio,2
+170457,prugne_it,Pomodoro,Prugna,2
+170393,prugne_it,Carota,Prugna,2
+acciughe_it,pistacchi_it,Acciughe,Pistacchio,2
+167871,prugne_it,Prosciutto extra magro,Prugna,2
+formaggio_stagionato_it,pistacchi_it,Formaggio stagionato,Pistacchio,2
+manzo_magro_arg_it,prugne_it,Manzo magro,Prugna,2
+acciughe_it,prugne_it,Acciughe,Prugna,2
+farina_00_it,prugne_it,Farina 00,Prugna,2
+169905,cioccolato_fondente_it,Piccione,Cioccolato fondente,2
+169905,acciughe_it,Piccione,Acciughe,2
+170457,pistacchi_it,Pomodoro,Pistacchio,2
+arancia_it,pistacchi_it,Arancia,Pistacchio,2
+prugne_it,spinaci_it,Prugna,Spinaci,2
+ricotta_it,sedano_it,Ricotta,Sedano,2
+170393,ricotta_it,Carota,Ricotta,2
+maiale_lonza_it,pistacchi_it,Lonza di maiale,Pistacchio,2
+limone_it,prugne_it,Limone,Prugna,2
+pane_comune_crea,prugne_it,Pane,Prugna,2
+172417,pistacchi_it,Fagiano,Pistacchio,2
+168877,noci_it,Riso bianco,Noci,2
+parmigiano_it,prugne_it,Parmigiano,Prugna,2
+170000,prugne_it,Cipolle,Prugna,2
+prugne_it,uovo_grande_it,Prugna,Uovo,2
+171077,prugne_it,Petto di pollo,Prugna,2
+169975,pistacchi_it,Cavolo,Pistacchio,2
+171098,salame_it,Petto di tacchino senza pelle,Salame Milano,2
+panna_it,salame_it,Panna fresca,Salame Milano,2
+169698,169975,Amido di mais,Cavolo,2
+170419,171098,Piselli,Petto di tacchino senza pelle,2
+173698,caffe_it,Dentice,Caffè espresso,2
+panna_it,tonno_fresco_it,Panna fresca,Tonno fresco,2
+caffe_it,formaggio_stagionato_it,Caffè espresso,Formaggio stagionato,2
+pangrattato_it,tonno_fresco_it,Pangrattato,Tonno fresco,2
+169905,170419,Piccione,Piselli,2
+caffe_it,tonno_fresco_it,Caffè espresso,Tonno fresco,2
+170419,panna_it,Piselli,Panna fresca,2
+caffe_it,quaglia_it,Caffè espresso,Quaglia,2
+lattuga_it,semola_it,Lattuga,Semola di grano duro,2
+limone_it,quaglia_it,Limone,Quaglia,2
+fagiolini_it,semola_it,Fagiolini,Semola di grano duro,2
+quaglia_it,sedano_it,Quaglia,Sedano,2
+quaglia_it,uovo_grande_it,Quaglia,Uovo,2
+parmigiano_it,quaglia_it,Parmigiano,Quaglia,2
+pane_comune_crea,quaglia_it,Pane,Quaglia,2
+169291,semola_it,Zucchina,Semola di grano duro,2
+quaglia_it,vitello_it,Quaglia,Vitello,2
+marmellata_it,quaglia_it,Marmellata,Quaglia,2
+latte_ps_it,quaglia_it,Latte parzialmente scremato,Quaglia,2
+170393,quaglia_it,Carota,Quaglia,2
+caffe_it,semola_it,Caffè espresso,Semola di grano duro,2
+170000,quaglia_it,Cipolle,Quaglia,2
+169291,caffe_it,Zucchina,Caffè espresso,2
+farina_00_it,quaglia_it,Farina 00,Quaglia,2
+171077,quaglia_it,Petto di pollo,Quaglia,2
+169291,quaglia_it,Zucchina,Quaglia,2
+pangrattato_it,semola_it,Pangrattato,Semola di grano duro,2
+agnello_it,semola_it,Spalla di agnello,Semola di grano duro,2
+168877,semola_it,Riso bianco,Semola di grano duro,2
+noci_it,semola_it,Noci,Semola di grano duro,2
+168877,biscotti_secchi_it,Riso bianco,Biscotti secchi,2
+168877,capperi_it,Riso bianco,Capperi,2
+mortadella_it,pangrattato_it,Mortadella,Pangrattato,1
+anatra_it,mortadella_it,Anatra con pelle,Mortadella,1
+170196,mortadella_it,Lingua di manzo,Mortadella,1
+mortadella_it,spinaci_it,Mortadella,Spinaci,1
+arancia_it,mortadella_it,Arancia,Mortadella,1
+mortadella_it,pasta_it,Mortadella,Pasta di semola,1
+172417,mortadella_it,Fagiano,Mortadella,1
+mortadella_it,pera_it,Mortadella,Pera,1
+mela_it,mortadella_it,Mela,Mortadella,1
+168877,mortadella_it,Riso bianco,Mortadella,1
+170457,mortadella_it,Pomodoro,Mortadella,1
+mortadella_it,panna_it,Mortadella,Panna fresca,1
+169905,mortadella_it,Piccione,Mortadella,1
+170196,semola_it,Lingua di manzo,Semola di grano duro,1
+barbabietola_it,pinoli_it,Barbabietole,Pinoli,1
+170000,cinghiale_it,Cipolle,Cinghiale,1
+169698,marmellata_it,Amido di mais,Marmellata,1
+capperi_it,cinghiale_it,Capperi,Cinghiale,1
+arancia_it,barbabietola_it,Arancia,Barbabietole,1
+cinghiale_it,pera_it,Cinghiale,Pera,1
+cinghiale_it,marmellata_it,Cinghiale,Marmellata,1
+170028,pinoli_it,Patate bianche,Pinoli,1
+barbabietola_it,cinghiale_it,Barbabietole,Cinghiale,1
+mela_it,semola_it,Mela,Semola di grano duro,1
+169698,cinghiale_it,Amido di mais,Cinghiale,1
+barbabietola_it,mela_it,Barbabietole,Mela,1
+cinghiale_it,panna_it,Cinghiale,Panna fresca,1
+169698,mela_it,Amido di mais,Mela,1
+169698,pera_it,Amido di mais,Pera,1
+170457,cinghiale_it,Pomodoro,Cinghiale,1
+arancia_it,cinghiale_it,Arancia,Cinghiale,1
+cinghiale_it,mela_it,Cinghiale,Mela,1
+170028,cinghiale_it,Patate bianche,Cinghiale,1
+acciughe_it,cinghiale_it,Acciughe,Cinghiale,1
+capperi_it,mela_it,Capperi,Mela,1
+cinghiale_it,semola_it,Cinghiale,Semola di grano duro,1
+barbabietola_it,panna_it,Barbabietole,Panna fresca,1
+barbabietola_it,cioccolato_fondente_it,Barbabietole,Cioccolato fondente,1
+cinghiale_it,manzo_magro_arg_it,Cinghiale,Manzo magro,1
+170196,cinghiale_it,Lingua di manzo,Cinghiale,1
+barbabietola_it,manzo_magro_arg_it,Barbabietole,Manzo magro,1
+arancia_it,semola_it,Arancia,Semola di grano duro,1
+170028,barbabietola_it,Patate bianche,Barbabietole,1
+maiale_lonza_it,semola_it,Lonza di maiale,Semola di grano duro,1
+anatra_it,anguilla_it,Anatra con pelle,Anguilla,1
+171098,vongole_it,Petto di tacchino senza pelle,Vongole,1
+167871,vongole_it,Prosciutto extra magro,Vongole,1
+manzo_magro_arg_it,vongole_it,Manzo magro,Vongole,1
+170000,vongole_it,Cipolle,Vongole,1
+anguilla_it,manzo_magro_arg_it,Anguilla,Manzo magro,1
+anguilla_it,noci_it,Anguilla,Noci,1
+agnello_it,vongole_it,Spalla di agnello,Vongole,1
+170457,vongole_it,Pomodoro,Vongole,1
+172417,anguilla_it,Fagiano,Anguilla,1
+noci_it,vongole_it,Noci,Vongole,1
+uovo_grande_it,vongole_it,Uovo,Vongole,1
+169905,vongole_it,Piccione,Vongole,1
+anatra_it,vongole_it,Anatra con pelle,Vongole,1
+farina_00_it,vongole_it,Farina 00,Vongole,1
+vitello_it,vongole_it,Vitello,Vongole,1
+maiale_lonza_it,vongole_it,Lonza di maiale,Vongole,1
+pangrattato_it,vongole_it,Pangrattato,Vongole,1
+172417,vongole_it,Fagiano,Vongole,1
+fagioli_cannellini_it,mela_it,Fagioli cannellini,Mela,1
+fagioli_cannellini_it,pera_it,Fagioli cannellini,Pera,1
+biscotti_secchi_it,mela_it,Biscotti secchi,Mela,1
+acciughe_it,cavolo_verza_it,Acciughe,Cavolo verza,1
+biscotti_secchi_it,pera_it,Biscotti secchi,Pera,1
+biscotti_secchi_it,cavolo_verza_it,Biscotti secchi,Cavolo verza,1
+arancia_it,fagioli_cannellini_it,Arancia,Fagioli cannellini,1
+cavolo_verza_it,fagioli_cannellini_it,Cavolo verza,Fagioli cannellini,1
+169975,ricotta_it,Cavolo,Ricotta,1
+171098,fagioli_cannellini_it,Petto di tacchino senza pelle,Fagioli cannellini,1
+biscotti_secchi_it,panna_it,Biscotti secchi,Panna fresca,1
+biscotti_secchi_it,cioccolato_fondente_it,Biscotti secchi,Cioccolato fondente,1
+cavolo_verza_it,mandorle_it,Cavolo verza,Mandorle,1
+cavolo_verza_it,noci_it,Cavolo verza,Noci,1
+arancia_it,biscotti_secchi_it,Arancia,Biscotti secchi,1
+cavolo_verza_it,ricotta_it,Cavolo verza,Ricotta,1
+fagioli_cannellini_it,ricotta_it,Fagioli cannellini,Ricotta,1
+169975,fagioli_cannellini_it,Cavolo,Fagioli cannellini,1
+172417,baccala_it,Fagiano,Baccalà,1
+175206,agnello_it,Ceci,Spalla di agnello,1
+mela_it,salame_it,Mela,Salame Milano,1
+175142,mela_it,Spigola,Mela,1
+170457,castagne_it,Pomodoro,Castagne,1
+carciofi_it,castagne_it,Carciofi,Castagne,1
+175206,pangrattato_it,Ceci,Pangrattato,1
+170419,maiale_lonza_it,Piselli,Lonza di maiale,1
+172417,175206,Fagiano,Ceci,1
+168877,salame_it,Riso bianco,Salame Milano,1
+baccala_it,spinaci_it,Baccalà,Spinaci,1
+170419,175206,Piselli,Ceci,1
+175142,175206,Spigola,Ceci,1
+marmellata_it,uvetta_it,Marmellata,Uvetta,1
+172417,carciofi_it,Fagiano,Carciofi,1
+caffe_it,carciofi_it,Caffè espresso,Carciofi,1
+castagne_it,pinoli_it,Castagne,Pinoli,1
+175142,pasta_it,Spigola,Pasta di semola,1
+carciofi_it,fegato_vitello_it,Carciofi,Fegato di vitello,1
+175206,spinaci_it,Ceci,Spinaci,1
+anguilla_it,castagne_it,Anguilla,Castagne,1
+salame_it,uvetta_it,Salame Milano,Uvetta,1
+caffe_it,fegato_vitello_it,Caffè espresso,Fegato di vitello,1
+baccala_it,uva_it,Baccalà,Uva,1
+172417,caffe_it,Fagiano,Caffè espresso,1
+baccala_it,fegato_vitello_it,Baccalà,Fegato di vitello,1
+castagne_it,sedano_it,Castagne,Sedano,1
+175206,carciofi_it,Ceci,Carciofi,1
+castagne_it,fegato_vitello_it,Castagne,Fegato di vitello,1
+168877,baccala_it,Riso bianco,Baccalà,1
+anguilla_it,carciofi_it,Anguilla,Carciofi,1
+carciofi_it,pera_it,Carciofi,Pera,1
+175206,anguilla_it,Ceci,Anguilla,1
+172417,castagne_it,Fagiano,Castagne,1
+175206,fegato_vitello_it,Ceci,Fegato di vitello,1
+baccala_it,mela_it,Baccalà,Mela,1
+baccala_it,pera_it,Baccalà,Pera,1
+anguilla_it,savoiardi_it,Anguilla,Savoiardi,1
+170419,castagne_it,Piselli,Castagne,1
+175142,castagne_it,Spigola,Castagne,1
+168877,175206,Riso bianco,Ceci,1
+pera_it,salame_it,Pera,Salame Milano,1
+carciofi_it,salame_it,Carciofi,Salame Milano,1
+carciofi_it,cioccolato_fondente_it,Carciofi,Cioccolato fondente,1
+fegato_vitello_it,pinoli_it,Fegato di vitello,Pinoli,1
+castagne_it,salame_it,Castagne,Salame Milano,1
+175206,pinoli_it,Ceci,Pinoli,1
+baccala_it,uvetta_it,Baccalà,Uvetta,1
+fegato_vitello_it,marmellata_it,Fegato di vitello,Marmellata,1
+175206,salame_it,Ceci,Salame Milano,1
+fegato_vitello_it,funghi_it,Fegato di vitello,Funghi,1
+castagne_it,uvetta_it,Castagne,Uvetta,1
+agnello_it,carciofi_it,Spalla di agnello,Carciofi,1
+anguilla_it,marmellata_it,Anguilla,Marmellata,1
+caffe_it,mela_it,Caffè espresso,Mela,1
+carciofi_it,maiale_lonza_it,Carciofi,Lonza di maiale,1
+caffe_it,pera_it,Caffè espresso,Pera,1
+175206,acciughe_it,Ceci,Acciughe,1
+170393,castagne_it,Carota,Castagne,1
+anguilla_it,cioccolato_fondente_it,Anguilla,Cioccolato fondente,1
+170457,175206,Pomodoro,Ceci,1
+carciofi_it,spinaci_it,Carciofi,Spinaci,1
+170000,castagne_it,Cipolle,Castagne,1
+baccala_it,vitello_it,Baccalà,Vitello,1
+castagne_it,maiale_lonza_it,Castagne,Lonza di maiale,1
+172417,175142,Fagiano,Spigola,1
+175206,mela_it,Ceci,Mela,1
+castagne_it,vitello_it,Castagne,Vitello,1
+acciughe_it,castagne_it,Acciughe,Castagne,1
+170419,172417,Piselli,Fagiano,1
+175206,pera_it,Ceci,Pera,1
+castagne_it,spinaci_it,Castagne,Spinaci,1
+baccala_it,carciofi_it,Baccalà,Carciofi,1
+caffe_it,uvetta_it,Caffè espresso,Uvetta,1
+castagne_it,farina_00_it,Castagne,Farina 00,1
+175142,cioccolato_fondente_it,Spigola,Cioccolato fondente,1
+marmellata_it,pistacchi_it,Marmellata,Pistacchio,1
+169094,pinoli_it,Olive,Pinoli,1
+pistacchi_it,uva_it,Pistacchio,Uva,1
+168448,169698,Zucca,Amido di mais,1
+168448,agnello_it,Zucca,Spalla di agnello,1
+manzo_magro_arg_it,salame_it,Manzo magro,Salame Milano,1
+capperi_it,salame_it,Capperi,Salame Milano,1
+biscotti_secchi_it,caffe_it,Biscotti secchi,Caffè espresso,1
+169094,salame_it,Olive,Salame Milano,1
+169698,pasta_it,Amido di mais,Pasta di semola,1
+168448,biscotti_secchi_it,Zucca,Biscotti secchi,1
+168448,pangrattato_it,Zucca,Pangrattato,1
+168448,170419,Zucca,Piselli,1
+capperi_it,pasta_it,Capperi,Pasta di semola,1
+biscotti_secchi_it,pistacchi_it,Biscotti secchi,Pistacchio,1
+169094,manzo_magro_arg_it,Olive,Manzo magro,1
+169094,pasta_it,Olive,Pasta di semola,1
+biscotti_secchi_it,salame_it,Biscotti secchi,Salame Milano,1
+169094,biscotti_secchi_it,Olive,Biscotti secchi,1
+170196,biscotti_secchi_it,Lingua di manzo,Biscotti secchi,1
+171060,biscotti_secchi_it,Fegato di pollo,Biscotti secchi,1
+170419,biscotti_secchi_it,Piselli,Biscotti secchi,1
+cavolfiore_it,mandorle_it,Cavolfiore,Mandorle,1
+cavolfiore_it,panna_it,Cavolfiore,Panna fresca,1
+lattuga_it,ricotta_it,Lattuga,Ricotta,1
+cavolfiore_it,ricotta_it,Cavolfiore,Ricotta,1
+carciofi_it,cavolfiore_it,Carciofi,Cavolfiore,1
+carciofi_it,panna_it,Carciofi,Panna fresca,1
+carciofi_it,ricotta_it,Carciofi,Ricotta,1
+lattuga_it,mela_it,Lattuga,Mela,1
+171060,carciofi_it,Fegato di pollo,Carciofi,1
+noci_it,polenta_cruda_it,Noci,Polenta,1
+salame_it,scalogno_it,Salame Milano,Scalogno,1
+171060,fragole_it,Fegato di pollo,Fragole,1
+170419,fragole_it,Piselli,Fragole,1
+170419,scalogno_it,Piselli,Scalogno,1
+170196,fragole_it,Lingua di manzo,Fragole,1
+fragole_it,salame_it,Fragole,Salame Milano,1
+biscotti_secchi_it,fragole_it,Biscotti secchi,Fragole,1
+fragole_it,noci_it,Fragole,Noci,1
+biscotti_secchi_it,marmellata_it,Biscotti secchi,Marmellata,1
+169291,carciofi_it,Zucchina,Carciofi,1
+167871,carciofi_it,Prosciutto extra magro,Carciofi,1
+fragole_it,pasta_it,Fragole,Pasta di semola,1
+169975,carciofi_it,Cavolo,Carciofi,1
+carciofi_it,noci_it,Carciofi,Noci,1
+169905,biscotti_secchi_it,Piccione,Biscotti secchi,1
+biscotti_secchi_it,carciofi_it,Biscotti secchi,Carciofi,1
+169905,carciofi_it,Piccione,Carciofi,1
+169975,fragole_it,Cavolo,Fragole,1
+carciofi_it,pangrattato_it,Carciofi,Pangrattato,1
+carciofi_it,fragole_it,Carciofi,Fragole,1
+167871,ciliegie_it,Prosciutto extra magro,Ciliegie,1
+ciliegie_it,mandorle_it,Ciliegie,Mandorle,1
+169905,ciliegie_it,Piccione,Ciliegie,1
+ciliegie_it,vitello_it,Ciliegie,Vitello,1
+ciliegie_it,fegato_vitello_it,Ciliegie,Fegato di vitello,1
+169291,fegato_vitello_it,Zucchina,Fegato di vitello,1
+173698,ciliegie_it,Dentice,Ciliegie,1
+171077,ciliegie_it,Petto di pollo,Ciliegie,1
+174208,ciliegie_it,Aragosta,Ciliegie,1
+ciliegie_it,radicchio_it,Ciliegie,Radicchio,1
+barbabietola_it,ciliegie_it,Barbabietole,Ciliegie,1
+169698,ciliegie_it,Amido di mais,Ciliegie,1
+175142,carciofi_it,Spigola,Carciofi,1
+170419,gamberetti_it,Piselli,Gamberetti,1
+173698,carciofi_it,Dentice,Carciofi,1
+carciofi_it,radicchio_it,Carciofi,Radicchio,1
+capperi_it,ciliegie_it,Capperi,Ciliegie,1
+170028,ciliegie_it,Patate bianche,Ciliegie,1
+acciughe_it,ciliegie_it,Acciughe,Ciliegie,1
+174208,carciofi_it,Aragosta,Carciofi,1
+169094,ciliegie_it,Olive,Ciliegie,1
+170419,barbabietola_it,Piselli,Barbabietole,1
+pangrattato_it,radicchio_it,Pangrattato,Radicchio,1
+carciofi_it,ciliegie_it,Carciofi,Ciliegie,1
+capperi_it,carciofi_it,Capperi,Carciofi,1
+carciofi_it,fagiolini_it,Carciofi,Fagiolini,1
+gamberetti_it,pangrattato_it,Gamberetti,Pangrattato,1
+170028,carciofi_it,Patate bianche,Carciofi,1
+170419,radicchio_it,Piselli,Radicchio,1
+ciliegie_it,gamberetti_it,Ciliegie,Gamberetti,1
+ciliegie_it,pangrattato_it,Ciliegie,Pangrattato,1
+170028,170419,Patate bianche,Piselli,1
+169094,carciofi_it,Olive,Carciofi,1
+barbabietola_it,carciofi_it,Barbabietole,Carciofi,1
+ciliegie_it,fagiolini_it,Ciliegie,Fagiolini,1
+ciliegie_it,limone_it,Ciliegie,Limone,1
+barbabietola_it,pangrattato_it,Barbabietole,Pangrattato,1
+carciofi_it,gamberetti_it,Carciofi,Gamberetti,1
+170419,174208,Piselli,Aragosta,1
+175142,ciliegie_it,Spigola,Ciliegie,1
+175206,scalogno_it,Ceci,Scalogno,1
+capperi_it,mortadella_it,Capperi,Mortadella,1
+170393,cetrioli_it,Carota,Cetrioli,1
+167871,cetrioli_it,Prosciutto extra magro,Cetrioli,1
+acciughe_it,mortadella_it,Acciughe,Mortadella,1
+albicocche_it,fragole_it,Albicocche,Fragole,1
+170000,cetrioli_it,Cipolle,Cetrioli,1
+175206,biscotti_secchi_it,Ceci,Biscotti secchi,1
+169698,albicocche_it,Amido di mais,Albicocche,1
+cetrioli_it,limone_it,Cetrioli,Limone,1
+fagiolini_it,scalogno_it,Fagiolini,Scalogno,1
+169291,mortadella_it,Zucchina,Mortadella,1
+albicocche_it,cetrioli_it,Albicocche,Cetrioli,1
+171077,cetrioli_it,Petto di pollo,Cetrioli,1
+albicocche_it,mandorle_it,Albicocche,Mandorle,1
+169698,pesche_it,Amido di mais,Pesche,1
+169698,scalogno_it,Amido di mais,Scalogno,1
+cetrioli_it,pane_comune_crea,Cetrioli,Pane,1
+cetrioli_it,maiale_lonza_it,Cetrioli,Lonza di maiale,1
+169291,cetrioli_it,Zucchina,Cetrioli,1
+169291,171098,Zucchina,Petto di tacchino senza pelle,1
+cetrioli_it,lamponi_it,Cetrioli,Lamponi,1
+biscotti_secchi_it,fagiolini_it,Biscotti secchi,Fagiolini,1
+fragole_it,maiale_lonza_it,Fragole,Lonza di maiale,1
+175206,lamponi_it,Ceci,Lamponi,1
+capperi_it,scalogno_it,Capperi,Scalogno,1
+acciughe_it,scalogno_it,Acciughe,Scalogno,1
+cetrioli_it,fragole_it,Cetrioli,Fragole,1
+lamponi_it,maiale_lonza_it,Lamponi,Lonza di maiale,1
+fagiolini_it,maiale_lonza_it,Fagiolini,Lonza di maiale,1
+cetrioli_it,mortadella_it,Cetrioli,Mortadella,1
+biscotti_secchi_it,maiale_lonza_it,Biscotti secchi,Lonza di maiale,1
+mortadella_it,radicchio_it,Mortadella,Radicchio,1
+cetrioli_it,uva_it,Cetrioli,Uva,1
+albicocche_it,uvetta_it,Albicocche,Uvetta,1
+175206,mortadella_it,Ceci,Mortadella,1
+albicocche_it,biscotti_secchi_it,Albicocche,Biscotti secchi,1
+171098,175206,Petto di tacchino senza pelle,Ceci,1
+cetrioli_it,mandorle_it,Cetrioli,Mandorle,1
+cetrioli_it,latte_ps_it,Cetrioli,Latte parzialmente scremato,1
+maiale_lonza_it,mortadella_it,Lonza di maiale,Mortadella,1
+169698,175206,Amido di mais,Ceci,1
+fragole_it,mortadella_it,Fragole,Mortadella,1
+barbabietola_it,scalogno_it,Barbabietole,Scalogno,1
+cetrioli_it,parmigiano_it,Cetrioli,Parmigiano,1
+175206,latte_ps_it,Ceci,Latte parzialmente scremato,1
+lamponi_it,mortadella_it,Lamponi,Mortadella,1
+fagiolini_it,mortadella_it,Fagiolini,Mortadella,1
+maiale_lonza_it,radicchio_it,Lonza di maiale,Radicchio,1
+167871,175206,Prosciutto extra magro,Ceci,1
+barbabietola_it,biscotti_secchi_it,Barbabietole,Biscotti secchi,1
+171098,mortadella_it,Petto di tacchino senza pelle,Mortadella,1
+funghi_it,mortadella_it,Funghi,Mortadella,1
+biscotti_secchi_it,mortadella_it,Biscotti secchi,Mortadella,1
+albicocche_it,maiale_lonza_it,Albicocche,Lonza di maiale,1
+171098,radicchio_it,Petto di tacchino senza pelle,Radicchio,1
+biscotti_secchi_it,cetrioli_it,Biscotti secchi,Cetrioli,1
+biscotti_secchi_it,radicchio_it,Biscotti secchi,Radicchio,1
+175206,albicocche_it,Ceci,Albicocche,1
+cetrioli_it,pesche_it,Cetrioli,Pesche,1
+cetrioli_it,scalogno_it,Cetrioli,Scalogno,1
+radicchio_it,scalogno_it,Radicchio,Scalogno,1
+cetrioli_it,funghi_it,Cetrioli,Funghi,1
+lattuga_it,mortadella_it,Lattuga,Mortadella,1
+cetrioli_it,sedano_it,Cetrioli,Sedano,1
+175206,pesche_it,Ceci,Pesche,1
+cetrioli_it,uvetta_it,Cetrioli,Uvetta,1
+169291,175206,Zucchina,Ceci,1
+cetrioli_it,uovo_grande_it,Cetrioli,Uovo,1
+175206,fragole_it,Ceci,Fragole,1
+169291,scalogno_it,Zucchina,Scalogno,1
+maiale_lonza_it,pesche_it,Lonza di maiale,Pesche,1
+171098,lamponi_it,Petto di tacchino senza pelle,Lamponi,1
+fragole_it,pesche_it,Fragole,Pesche,1
+albicocche_it,mortadella_it,Albicocche,Mortadella,1
+171098,barbabietola_it,Petto di tacchino senza pelle,Barbabietole,1
+lamponi_it,pesche_it,Lamponi,Pesche,1
+lamponi_it,scalogno_it,Lamponi,Scalogno,1
+175206,mandorle_it,Ceci,Mandorle,1
+biscotti_secchi_it,pesche_it,Biscotti secchi,Pesche,1
+biscotti_secchi_it,scalogno_it,Biscotti secchi,Scalogno,1
+171098,fragole_it,Petto di tacchino senza pelle,Fragole,1
+barbabietola_it,mortadella_it,Barbabietole,Mortadella,1
+169698,mortadella_it,Amido di mais,Mortadella,1
+cetrioli_it,vitello_it,Cetrioli,Vitello,1
+mortadella_it,pesche_it,Mortadella,Pesche,1
+mortadella_it,scalogno_it,Mortadella,Scalogno,1
+171098,cetrioli_it,Petto di tacchino senza pelle,Cetrioli,1
+169698,cetrioli_it,Amido di mais,Cetrioli,1
+169291,maiale_lonza_it,Zucchina,Lonza di maiale,1
+170393,mortadella_it,Carota,Mortadella,1
+albicocche_it,lamponi_it,Albicocche,Lamponi,1
+cetrioli_it,farina_00_it,Cetrioli,Farina 00,1
+fegato_vitello_it,fichi_it,Fegato di vitello,Fichi freschi,1
+173698,uvetta_it,Dentice,Uvetta,1
+fegato_vitello_it,gamberetti_it,Fegato di vitello,Gamberetti,1
+capperi_it,fegato_vitello_it,Capperi,Fegato di vitello,1
+170028,fegato_vitello_it,Patate bianche,Fegato di vitello,1
+capperi_it,radicchio_it,Capperi,Radicchio,1
+acciughe_it,radicchio_it,Acciughe,Radicchio,1
+174208,uvetta_it,Aragosta,Uvetta,1
+170196,gamberetti_it,Lingua di manzo,Gamberetti,1
+174208,acciughe_it,Aragosta,Acciughe,1
+gamberetti_it,tonno_fresco_it,Gamberetti,Tonno fresco,1
+171060,gamberetti_it,Fegato di pollo,Gamberetti,1
+173698,tonno_fresco_it,Dentice,Tonno fresco,1
+169094,fegato_vitello_it,Olive,Fegato di vitello,1
+barbabietola_it,fegato_vitello_it,Barbabietole,Fegato di vitello,1
+170196,radicchio_it,Lingua di manzo,Radicchio,1
+barbabietola_it,capperi_it,Barbabietole,Capperi,1
+175142,fichi_it,Spigola,Fichi freschi,1
+fichi_it,gamberetti_it,Fichi freschi,Gamberetti,1
+173698,fichi_it,Dentice,Fichi freschi,1
+171060,radicchio_it,Fegato di pollo,Radicchio,1
+174208,tonno_fresco_it,Aragosta,Tonno fresco,1
+gamberetti_it,uvetta_it,Gamberetti,Uvetta,1
+fichi_it,radicchio_it,Fichi freschi,Radicchio,1
+barbabietola_it,tonno_fresco_it,Barbabietole,Tonno fresco,1
+fegato_vitello_it,radicchio_it,Fegato di vitello,Radicchio,1
+169094,uvetta_it,Olive,Uvetta,1
+170028,tonno_fresco_it,Patate bianche,Tonno fresco,1
+radicchio_it,tonno_fresco_it,Radicchio,Tonno fresco,1
+capperi_it,gamberetti_it,Capperi,Gamberetti,1
+acciughe_it,gamberetti_it,Acciughe,Gamberetti,1
+173698,fegato_vitello_it,Dentice,Fegato di vitello,1
+169094,fichi_it,Olive,Fichi freschi,1
+barbabietola_it,fichi_it,Barbabietole,Fichi freschi,1
+174208,fegato_vitello_it,Aragosta,Fegato di vitello,1
+170196,174208,Lingua di manzo,Aragosta,1
+174208,capperi_it,Aragosta,Capperi,1
+fichi_it,tonno_fresco_it,Fichi freschi,Tonno fresco,1
+fichi_it,vitello_it,Fichi freschi,Vitello,1
+171060,174208,Fegato di pollo,Aragosta,1
+fegato_vitello_it,tonno_fresco_it,Fegato di vitello,Tonno fresco,1
+acciughe_it,barbabietola_it,Acciughe,Barbabietole,1
+capperi_it,fichi_it,Capperi,Fichi freschi,1
+acciughe_it,fichi_it,Acciughe,Fichi freschi,1
+fagiolini_it,polenta_cruda_it,Fagiolini,Polenta,1
+169975,albicocche_it,Cavolo,Albicocche,1
+albicocche_it,rapa_it,Albicocche,Rapa,1
+rapa_it,savoiardi_it,Rapa,Savoiardi,1
+marmellata_it,rapa_it,Marmellata,Rapa,1
+pasta_it,polenta_cruda_it,Pasta di semola,Polenta,1
+albicocche_it,polenta_cruda_it,Albicocche,Polenta,1
+171631,fagiolini_it,Salsiccia italiana di maiale,Fagiolini,1
+albicocche_it,marmellata_it,Albicocche,Marmellata,1
+171631,caffe_it,Salsiccia italiana di maiale,Caffè espresso,1
+polenta_cruda_it,savoiardi_it,Polenta,Savoiardi,1
+albicocche_it,panna_it,Albicocche,Panna fresca,1
+171060,albicocche_it,Fegato di pollo,Albicocche,1
+pera_it,polenta_cruda_it,Pera,Polenta,1
+171631,savoiardi_it,Salsiccia italiana di maiale,Savoiardi,1
+cioccolato_fondente_it,fagiolini_it,Cioccolato fondente,Fagiolini,1
+caffe_it,rapa_it,Caffè espresso,Rapa,1
+rapa_it,vitello_it,Rapa,Vitello,1
+albicocche_it,pasta_it,Albicocche,Pasta di semola,1
+171631,albicocche_it,Salsiccia italiana di maiale,Albicocche,1
+171631,marmellata_it,Salsiccia italiana di maiale,Marmellata,1
+fagiolini_it,rapa_it,Fagiolini,Rapa,1
+fichi_it,pangrattato_it,Fichi freschi,Pangrattato,1
+169905,pesche_it,Piccione,Pesche,1
+bietola_it,lamponi_it,Bietola,Lamponi,1
+169291,fichi_it,Zucchina,Fichi freschi,1
+anatra_it,bietola_it,Anatra con pelle,Bietola,1
+fichi_it,savoiardi_it,Fichi freschi,Savoiardi,1
+anatra_it,fragole_it,Anatra con pelle,Fragole,1
+bietola_it,fichi_it,Bietola,Fichi freschi,1
+fichi_it,fragole_it,Fichi freschi,Fragole,1
+bietola_it,savoiardi_it,Bietola,Savoiardi,1
+169905,lamponi_it,Piccione,Lamponi,1
+169905,174208,Piccione,Aragosta,1
+anatra_it,pesche_it,Anatra con pelle,Pesche,1
+169291,bietola_it,Zucchina,Bietola,1
+174208,lattuga_it,Aragosta,Lattuga,1
+bietola_it,fragole_it,Bietola,Fragole,1
+169905,fichi_it,Piccione,Fichi freschi,1
+fichi_it,lamponi_it,Fichi freschi,Lamponi,1
+bietola_it,pesche_it,Bietola,Pesche,1
+lamponi_it,pangrattato_it,Lamponi,Pangrattato,1
+174208,anatra_it,Aragosta,Anatra con pelle,1
+anatra_it,fichi_it,Anatra con pelle,Fichi freschi,1
+anatra_it,lamponi_it,Anatra con pelle,Lamponi,1
+polenta_cruda_it,uvetta_it,Polenta,Uvetta,1
+funghi_porcini_it,uva_it,Funghi porcini,Uva,1
+171098,funghi_porcini_it,Petto di tacchino senza pelle,Funghi porcini,1
+funghi_it,funghi_porcini_it,Funghi,Funghi porcini,1
+funghi_porcini_it,latte_ps_it,Funghi porcini,Latte parzialmente scremato,1
+171631,funghi_porcini_it,Salsiccia italiana di maiale,Funghi porcini,1
+agnello_it,rapa_it,Spalla di agnello,Rapa,1
+panna_it,pesche_it,Panna fresca,Pesche,1
+171631,pesche_it,Salsiccia italiana di maiale,Pesche,1
+rapa_it,uva_it,Rapa,Uva,1
+funghi_porcini_it,polenta_cruda_it,Funghi porcini,Polenta,1
+agnello_it,funghi_porcini_it,Spalla di agnello,Funghi porcini,1
+171077,funghi_porcini_it,Petto di pollo,Funghi porcini,1
+funghi_porcini_it,pesche_it,Funghi porcini,Pesche,1
+171631,agnello_it,Salsiccia italiana di maiale,Spalla di agnello,1
+latte_ps_it,rapa_it,Latte parzialmente scremato,Rapa,1
+funghi_porcini_it,uvetta_it,Funghi porcini,Uvetta,1
+funghi_porcini_it,panna_it,Funghi porcini,Panna fresca,1
+funghi_porcini_it,uovo_grande_it,Funghi porcini,Uovo,1
+funghi_porcini_it,rapa_it,Funghi porcini,Rapa,1
+funghi_porcini_it,mandorle_it,Funghi porcini,Mandorle,1
+169975,funghi_porcini_it,Cavolo,Funghi porcini,1
+168877,funghi_porcini_it,Riso bianco,Funghi porcini,1
+funghi_porcini_it,parmigiano_it,Funghi porcini,Parmigiano,1
+170457,funghi_porcini_it,Pomodoro,Funghi porcini,1
+cioccolato_fondente_it,funghi_porcini_it,Cioccolato fondente,Funghi porcini,1
+167871,funghi_porcini_it,Prosciutto extra magro,Funghi porcini,1
+171098,fichi_it,Petto di tacchino senza pelle,Fichi freschi,1
+170000,funghi_porcini_it,Cipolle,Funghi porcini,1
+169975,pesche_it,Cavolo,Pesche,1
+170028,funghi_porcini_it,Patate bianche,Funghi porcini,1
+171631,fichi_it,Salsiccia italiana di maiale,Fichi freschi,1
+acciughe_it,funghi_porcini_it,Acciughe,Funghi porcini,1
+cioccolato_fondente_it,pesche_it,Cioccolato fondente,Pesche,1
+farina_00_it,funghi_porcini_it,Farina 00,Funghi porcini,1
+pesche_it,rapa_it,Pesche,Rapa,1
+170196,funghi_porcini_it,Lingua di manzo,Funghi porcini,1
+agnello_it,fichi_it,Spalla di agnello,Fichi freschi,1
+polenta_cruda_it,uva_it,Polenta,Uva,1
+fichi_it,rapa_it,Fichi freschi,Rapa,1
+171060,funghi_porcini_it,Fegato di pollo,Funghi porcini,1
+funghi_porcini_it,limone_it,Funghi porcini,Limone,1
+funghi_porcini_it,pane_comune_crea,Funghi porcini,Pane,1
+pesche_it,polenta_cruda_it,Pesche,Polenta,1
+fichi_it,funghi_porcini_it,Fichi freschi,Funghi porcini,1
+rapa_it,uvetta_it,Rapa,Uvetta,1
+171060,pesche_it,Fegato di pollo,Pesche,1
+169975,fichi_it,Cavolo,Fichi freschi,1
+168877,fichi_it,Riso bianco,Fichi freschi,1
+fichi_it,polenta_cruda_it,Fichi freschi,Polenta,1
+cioccolato_fondente_it,fichi_it,Cioccolato fondente,Fichi freschi,1
+171098,rapa_it,Petto di tacchino senza pelle,Rapa,1
+fichi_it,panna_it,Fichi freschi,Panna fresca,1
+171631,acciughe_it,Salsiccia italiana di maiale,Acciughe,1
+171631,mandorle_it,Salsiccia italiana di maiale,Mandorle,1
+anatra_it,sogliola_it,Anatra con pelle,Sogliola,1
+anatra_it,calamari_it,Anatra con pelle,Calamari,1
+calamari_it,manzo_magro_arg_it,Calamari,Manzo magro,1
+anatra_it,semola_it,Anatra con pelle,Semola di grano duro,1
+manzo_magro_arg_it,sogliola_it,Manzo magro,Sogliola,1
+171060,sogliola_it,Fegato di pollo,Sogliola,1
+171060,calamari_it,Fegato di pollo,Calamari,1
+170028,salame_it,Patate bianche,Salame Milano,1
+ricotta_it,salame_it,Ricotta,Salame Milano,1
+marmellata_it,ricotta_it,Marmellata,Ricotta,1
+anatra_it,salame_it,Anatra con pelle,Salame Milano,1
+mela_it,pesche_it,Mela,Pesche,1
+castagne_it,latte_ps_it,Castagne,Latte parzialmente scremato,1
+marmellata_it,scalogno_it,Marmellata,Scalogno,1
+albicocche_it,mela_it,Albicocche,Mela,1
+albicocche_it,pera_it,Albicocche,Pera,1
+170196,castagne_it,Lingua di manzo,Castagne,1
+pera_it,pesche_it,Pera,Pesche,1
+castagne_it,scalogno_it,Castagne,Scalogno,1
+171098,castagne_it,Petto di tacchino senza pelle,Castagne,1
+albicocche_it,pangrattato_it,Albicocche,Pangrattato,1
+167871,castagne_it,Prosciutto extra magro,Castagne,1
+170028,castagne_it,Patate bianche,Castagne,1
+agnello_it,albicocche_it,Spalla di agnello,Albicocche,1
+cavolo_verza_it,uva_it,Cavolo verza,Uva,1
+170393,emmental_it,Carota,Emmental,1
+167871,emmental_it,Prosciutto extra magro,Emmental,1
+172420,parmigiano_it,Lenticchie,Parmigiano,1
+cavolfiore_it,cavolo_verza_it,Cavolfiore,Cavolo verza,1
+172420,emmental_it,Lenticchie,Emmental,1
+emmental_it,sedano_it,Emmental,Sedano,1
+170000,emmental_it,Cipolle,Emmental,1
+172420,mela_it,Lenticchie,Mela,1
+172420,pera_it,Lenticchie,Pera,1
+169975,cavolo_verza_it,Cavolo,Cavolo verza,1
+169975,170028,Cavolo,Patate bianche,1
+cavolfiore_it,formaggio_stagionato_it,Cavolfiore,Formaggio stagionato,1
+172420,vitello_it,Lenticchie,Vitello,1
+emmental_it,parmigiano_it,Emmental,Parmigiano,1
+171077,emmental_it,Petto di pollo,Emmental,1
+170393,172420,Carota,Lenticchie,1
+167871,172420,Prosciutto extra magro,Lenticchie,1
+emmental_it,mela_it,Emmental,Mela,1
+172420,arancia_it,Lenticchie,Arancia,1
+emmental_it,pera_it,Emmental,Pera,1
+170000,172420,Cipolle,Lenticchie,1
+169291,171060,Zucchina,Fegato di pollo,1
+anatra_it,cavolo_verza_it,Anatra con pelle,Cavolo verza,1
+cavolfiore_it,emmental_it,Cavolfiore,Emmental,1
+172420,pasta_it,Lenticchie,Pasta di semola,1
+172420,cavolfiore_it,Lenticchie,Cavolfiore,1
+emmental_it,vitello_it,Emmental,Vitello,1
+172420,uvetta_it,Lenticchie,Uvetta,1
+172420,uovo_grande_it,Lenticchie,Uovo,1
+170419,anatra_it,Piselli,Anatra con pelle,1
+169975,emmental_it,Cavolo,Emmental,1
+171077,172420,Petto di pollo,Lenticchie,1
+172420,fagiolini_it,Lenticchie,Fagiolini,1
+arancia_it,emmental_it,Arancia,Emmental,1
+172420,limone_it,Lenticchie,Limone,1
+emmental_it,pasta_it,Emmental,Pasta di semola,1
+170196,cavolo_verza_it,Lingua di manzo,Cavolo verza,1
+emmental_it,uvetta_it,Emmental,Uvetta,1
+emmental_it,uovo_grande_it,Emmental,Uovo,1
+anatra_it,emmental_it,Anatra con pelle,Emmental,1
+169975,172420,Cavolo,Lenticchie,1
+emmental_it,fagiolini_it,Emmental,Fagiolini,1
+emmental_it,limone_it,Emmental,Limone,1
+172420,manzo_magro_arg_it,Lenticchie,Manzo magro,1
+169975,cavolfiore_it,Cavolo,Cavolfiore,1
+172420,farina_00_it,Lenticchie,Farina 00,1
+169975,anatra_it,Cavolo,Anatra con pelle,1
+170028,172420,Patate bianche,Lenticchie,1
+170196,emmental_it,Lingua di manzo,Emmental,1
+emmental_it,manzo_magro_arg_it,Emmental,Manzo magro,1
+arancia_it,fagiolini_it,Arancia,Fagiolini,1
+172420,savoiardi_it,Lenticchie,Savoiardi,1
+cavolo_verza_it,uvetta_it,Cavolo verza,Uvetta,1
+171060,emmental_it,Fegato di pollo,Emmental,1
+172420,uva_it,Lenticchie,Uva,1
+anatra_it,cavolfiore_it,Anatra con pelle,Cavolfiore,1
+emmental_it,farina_00_it,Emmental,Farina 00,1
+169291,172420,Zucchina,Lenticchie,1
+169291,arancia_it,Zucchina,Arancia,1
+cavolo_verza_it,fagiolini_it,Cavolo verza,Fagiolini,1
+172420,latte_ps_it,Lenticchie,Latte parzialmente scremato,1
+170196,172420,Lingua di manzo,Lenticchie,1
+anatra_it,fagiolini_it,Anatra con pelle,Fagiolini,1
+172420,pane_comune_crea,Lenticchie,Pane,1
+169975,manzo_magro_arg_it,Cavolo,Manzo magro,1
+emmental_it,savoiardi_it,Emmental,Savoiardi,1
+emmental_it,uva_it,Emmental,Uva,1
+cavolfiore_it,pasta_it,Cavolfiore,Pasta di semola,1
+170196,cavolfiore_it,Lingua di manzo,Cavolfiore,1
+fagiolini_it,formaggio_stagionato_it,Fagiolini,Formaggio stagionato,1
+emmental_it,latte_ps_it,Emmental,Latte parzialmente scremato,1
+cavolo_verza_it,manzo_magro_arg_it,Cavolo verza,Manzo magro,1
+emmental_it,pane_comune_crea,Emmental,Pane,1
+172420,cavolo_verza_it,Lenticchie,Cavolo verza,1
+170419,172420,Piselli,Lenticchie,1
+arancia_it,cavolfiore_it,Arancia,Cavolfiore,1
+169291,170196,Zucchina,Lingua di manzo,1
+170419,cavolfiore_it,Piselli,Cavolfiore,1
+172420,sedano_it,Lenticchie,Sedano,1
+fagiolini_it,mela_it,Fagiolini,Mela,1
+172420,formaggio_stagionato_it,Lenticchie,Formaggio stagionato,1
+171631,mela_it,Salsiccia italiana di maiale,Mela,1
+171631,finocchi_it,Salsiccia italiana di maiale,Finocchi,1
+finocchi_it,uva_it,Finocchi,Uva,1
+168448,scalogno_it,Zucca,Scalogno,1
+171631,172417,Salsiccia italiana di maiale,Fagiano,1
+171631,arancia_it,Salsiccia italiana di maiale,Arancia,1
+171631,scalogno_it,Salsiccia italiana di maiale,Scalogno,1
+168448,formaggio_stagionato_it,Zucca,Formaggio stagionato,1
+168448,uvetta_it,Zucca,Uvetta,1
+anatra_it,pinoli_it,Anatra con pelle,Pinoli,1
+171631,anatra_it,Salsiccia italiana di maiale,Anatra con pelle,1
+168448,mela_it,Zucca,Mela,1
+168448,pera_it,Zucca,Pera,1
+168448,finocchi_it,Zucca,Finocchi,1
+finocchi_it,funghi_it,Finocchi,Funghi,1
+171631,maiale_lonza_it,Salsiccia italiana di maiale,Lonza di maiale,1
+168448,noci_it,Zucca,Noci,1
+171631,manzo_magro_arg_it,Salsiccia italiana di maiale,Manzo magro,1
+171631,spinaci_it,Salsiccia italiana di maiale,Spinaci,1
+168448,savoiardi_it,Zucca,Savoiardi,1
+169905,172417,Piccione,Fagiano,1
+pinoli_it,scalogno_it,Pinoli,Scalogno,1
+168448,171098,Zucca,Petto di tacchino senza pelle,1
+finocchi_it,manzo_magro_arg_it,Finocchi,Manzo magro,1
+finocchi_it,noci_it,Finocchi,Noci,1
+168448,maiale_lonza_it,Zucca,Lonza di maiale,1
+169905,anatra_it,Piccione,Anatra con pelle,1
+168448,171631,Zucca,Salsiccia italiana di maiale,1
+168448,168877,Zucca,Riso bianco,1
+170393,171631,Carota,Salsiccia italiana di maiale,1
+169905,171631,Piccione,Salsiccia italiana di maiale,1
+171631,sedano_it,Salsiccia italiana di maiale,Sedano,1
+171631,formaggio_stagionato_it,Salsiccia italiana di maiale,Formaggio stagionato,1
+finocchi_it,pinoli_it,Finocchi,Pinoli,1
+cozze_it,pane_comune_crea,Cozze,Pane,1
+170028,anguilla_it,Patate bianche,Anguilla,1
+calamari_it,formaggio_stagionato_it,Calamari,Formaggio stagionato,1
+anguilla_it,ricotta_it,Anguilla,Ricotta,1
+calamari_it,rapa_it,Calamari,Rapa,1
+sogliola_it,spinaci_it,Sogliola,Spinaci,1
+formaggio_stagionato_it,rapa_it,Formaggio stagionato,Rapa,1
+169291,anguilla_it,Zucchina,Anguilla,1
+calamari_it,mela_it,Calamari,Mela,1
+calamari_it,pera_it,Calamari,Pera,1
+acciughe_it,calamari_it,Acciughe,Calamari,1
+mela_it,rapa_it,Mela,Rapa,1
+anguilla_it,cozze_it,Anguilla,Cozze,1
+formaggio_stagionato_it,sogliola_it,Formaggio stagionato,Sogliola,1
+cozze_it,uva_it,Cozze,Uva,1
+cozze_it,rapa_it,Cozze,Rapa,1
+cozze_it,mandorle_it,Cozze,Mandorle,1
+cozze_it,latte_ps_it,Cozze,Latte parzialmente scremato,1
+mela_it,sogliola_it,Mela,Sogliola,1
+168877,rapa_it,Riso bianco,Rapa,1
+cozze_it,parmigiano_it,Cozze,Parmigiano,1
+calamari_it,ricotta_it,Calamari,Ricotta,1
+170393,rapa_it,Carota,Rapa,1
+cozze_it,mela_it,Cozze,Mela,1
+cozze_it,sogliola_it,Cozze,Sogliola,1
+calamari_it,vongole_it,Calamari,Vongole,1
+cozze_it,pera_it,Cozze,Pera,1
+acciughe_it,vongole_it,Acciughe,Vongole,1
+170028,formaggio_stagionato_it,Patate bianche,Formaggio stagionato,1
+calamari_it,uvetta_it,Calamari,Uvetta,1
+pera_it,sogliola_it,Pera,Sogliola,1
+uva_it,vongole_it,Uva,Vongole,1
+169291,formaggio_stagionato_it,Zucchina,Formaggio stagionato,1
+calamari_it,cozze_it,Calamari,Cozze,1
+rapa_it,sedano_it,Rapa,Sedano,1
+acciughe_it,sogliola_it,Acciughe,Sogliola,1
+cozze_it,uvetta_it,Cozze,Uvetta,1
+cozze_it,panna_it,Cozze,Panna fresca,1
+sogliola_it,vongole_it,Sogliola,Vongole,1
+sogliola_it,uvetta_it,Sogliola,Uvetta,1
+169291,sogliola_it,Zucchina,Sogliola,1
+calamari_it,spinaci_it,Calamari,Spinaci,1
+169291,calamari_it,Zucchina,Calamari,1
+cozze_it,limone_it,Cozze,Limone,1
+rapa_it,sogliola_it,Rapa,Sogliola,1
+170028,vongole_it,Patate bianche,Vongole,1
+ricotta_it,sogliola_it,Ricotta,Sogliola,1
+169291,ricotta_it,Zucchina,Ricotta,1
+cozze_it,spinaci_it,Cozze,Spinaci,1
+169291,vongole_it,Zucchina,Vongole,1
+rapa_it,ricotta_it,Rapa,Ricotta,1
+170028,cozze_it,Patate bianche,Cozze,1
+acciughe_it,cozze_it,Acciughe,Cozze,1
+rapa_it,vongole_it,Rapa,Vongole,1
+cozze_it,pasta_it,Cozze,Pasta di semola,1
+anguilla_it,rapa_it,Anguilla,Rapa,1
+169291,cozze_it,Zucchina,Cozze,1
+anguilla_it,sogliola_it,Anguilla,Sogliola,1
+anguilla_it,calamari_it,Anguilla,Calamari,1
+uvetta_it,vongole_it,Uvetta,Vongole,1
+noci_it,savoiardi_it,Noci,Savoiardi,1
+fegato_vitello_it,ricotta_it,Fegato di vitello,Ricotta,1
+170000,datteri_it,Cipolle,Datteri,1
+169905,datteri_it,Piccione,Datteri,1
+cavolini_bruxelles_it,mandorle_it,Cavolini di Bruxelles,Mandorle,1
+cavolini_bruxelles_it,latte_ps_it,Cavolini di Bruxelles,Latte parzialmente scremato,1
+datteri_it,maiale_lonza_it,Datteri,Lonza di maiale,1
+mela_it,prugne_it,Mela,Prugna,1
+168877,pistacchi_it,Riso bianco,Pistacchio,1
+171098,cavolini_bruxelles_it,Petto di tacchino senza pelle,Cavolini di Bruxelles,1
+pistacchi_it,prugne_it,Pistacchio,Prugna,1
+acciughe_it,datteri_it,Acciughe,Datteri,1
+cavolini_bruxelles_it,parmigiano_it,Cavolini di Bruxelles,Parmigiano,1
+maiale_lonza_it,ricotta_it,Lonza di maiale,Ricotta,1
+cavolini_bruxelles_it,pistacchi_it,Cavolini di Bruxelles,Pistacchio,1
+datteri_it,manzo_magro_arg_it,Datteri,Manzo magro,1
+171077,datteri_it,Petto di pollo,Datteri,1
+nocciole_it,vitello_it,Nocciole,Vitello,1
+datteri_it,spinaci_it,Datteri,Spinaci,1
+limone_it,nocciole_it,Limone,Nocciole,1
+mandorle_it,nocciole_it,Mandorle,Nocciole,1
+cavolini_bruxelles_it,pera_it,Cavolini di Bruxelles,Pera,1
+panna_it,prugne_it,Panna fresca,Prugna,1
+pera_it,prugne_it,Pera,Prugna,1
+168877,prugne_it,Riso bianco,Prugna,1
+datteri_it,noci_it,Datteri,Noci,1
+nocciole_it,spinaci_it,Nocciole,Spinaci,1
+170393,cavolini_bruxelles_it,Carota,Cavolini di Bruxelles,1
+datteri_it,farina_00_it,Datteri,Farina 00,1
+167871,cavolini_bruxelles_it,Prosciutto extra magro,Cavolini di Bruxelles,1
+arancia_it,prugne_it,Arancia,Prugna,1
+prugne_it,ricotta_it,Prugna,Ricotta,1
+cioccolato_fondente_it,prugne_it,Cioccolato fondente,Prugna,1
+nocciole_it,noci_it,Nocciole,Noci,1
+nocciole_it,ricotta_it,Nocciole,Ricotta,1
+170000,cavolini_bruxelles_it,Cipolle,Cavolini di Bruxelles,1
+mela_it,nocciole_it,Mela,Nocciole,1
+finocchi_it,pistacchi_it,Finocchi,Pistacchio,1
+fegato_vitello_it,maiale_lonza_it,Fegato di vitello,Lonza di maiale,1
+nocciole_it,pasta_it,Nocciole,Pasta di semola,1
+169905,prugne_it,Piccione,Prugna,1
+ricotta_it,savoiardi_it,Ricotta,Savoiardi,1
+cavolini_bruxelles_it,scalogno_it,Cavolini di Bruxelles,Scalogno,1
+171098,nocciole_it,Petto di tacchino senza pelle,Nocciole,1
+acciughe_it,cavolini_bruxelles_it,Acciughe,Cavolini di Bruxelles,1
+datteri_it,savoiardi_it,Datteri,Savoiardi,1
+prugne_it,savoiardi_it,Prugna,Savoiardi,1
+agnello_it,finocchi_it,Spalla di agnello,Finocchi,1
+171060,datteri_it,Fegato di pollo,Datteri,1
+fegato_vitello_it,manzo_magro_arg_it,Fegato di vitello,Manzo magro,1
+datteri_it,fegato_vitello_it,Datteri,Fegato di vitello,1
+anatra_it,prugne_it,Anatra con pelle,Prugna,1
+nocciole_it,pangrattato_it,Nocciole,Pangrattato,1
+agnello_it,cavolini_bruxelles_it,Spalla di agnello,Cavolini di Bruxelles,1
+170457,datteri_it,Pomodoro,Datteri,1
+171060,fegato_vitello_it,Fegato di pollo,Fegato di vitello,1
+171077,cavolini_bruxelles_it,Petto di pollo,Cavolini di Bruxelles,1
+cavolini_bruxelles_it,sedano_it,Cavolini di Bruxelles,Sedano,1
+cavolini_bruxelles_it,formaggio_stagionato_it,Cavolini di Bruxelles,Formaggio stagionato,1
+cioccolato_fondente_it,datteri_it,Cioccolato fondente,Datteri,1
+cavolini_bruxelles_it,uvetta_it,Cavolini di Bruxelles,Uvetta,1
+arancia_it,fegato_vitello_it,Arancia,Fegato di vitello,1
+cavolini_bruxelles_it,panna_it,Cavolini di Bruxelles,Panna fresca,1
+cavolini_bruxelles_it,uovo_grande_it,Cavolini di Bruxelles,Uovo,1
+cavolini_bruxelles_it,cioccolato_fondente_it,Cavolini di Bruxelles,Cioccolato fondente,1
+datteri_it,latte_ps_it,Datteri,Latte parzialmente scremato,1
+170393,nocciole_it,Carota,Nocciole,1
+cavolini_bruxelles_it,nocciole_it,Cavolini di Bruxelles,Nocciole,1
+167871,nocciole_it,Prosciutto extra magro,Nocciole,1
+datteri_it,pane_comune_crea,Datteri,Pane,1
+datteri_it,uvetta_it,Datteri,Uvetta,1
+datteri_it,pistacchi_it,Datteri,Pistacchio,1
+manzo_magro_arg_it,nocciole_it,Manzo magro,Nocciole,1
+pera_it,pistacchi_it,Pera,Pistacchio,1
+formaggio_stagionato_it,ricotta_it,Formaggio stagionato,Ricotta,1
+170000,nocciole_it,Cipolle,Nocciole,1
+nocciole_it,pane_comune_crea,Nocciole,Pane,1
+anatra_it,datteri_it,Anatra con pelle,Datteri,1
+cavolini_bruxelles_it,fegato_vitello_it,Cavolini di Bruxelles,Fegato di vitello,1
+170196,prugne_it,Lingua di manzo,Prugna,1
+pangrattato_it,prugne_it,Pangrattato,Prugna,1
+anatra_it,fegato_vitello_it,Anatra con pelle,Fegato di vitello,1
+cioccolato_fondente_it,pistacchi_it,Cioccolato fondente,Pistacchio,1
+acciughe_it,nocciole_it,Acciughe,Nocciole,1
+cavolini_bruxelles_it,mela_it,Cavolini di Bruxelles,Mela,1
+finocchi_it,panna_it,Finocchi,Panna fresca,1
+noci_it,pistacchi_it,Noci,Pistacchio,1
+farina_00_it,nocciole_it,Farina 00,Nocciole,1
+168877,cavolini_bruxelles_it,Riso bianco,Cavolini di Bruxelles,1
+formaggio_stagionato_it,nocciole_it,Formaggio stagionato,Nocciole,1
+pistacchi_it,scalogno_it,Pistacchio,Scalogno,1
+datteri_it,prugne_it,Datteri,Prugna,1
+agnello_it,nocciole_it,Spalla di agnello,Nocciole,1
+170457,cavolini_bruxelles_it,Pomodoro,Cavolini di Bruxelles,1
+finocchi_it,nocciole_it,Finocchi,Nocciole,1
+171077,nocciole_it,Petto di pollo,Nocciole,1
+cioccolato_fondente_it,finocchi_it,Cioccolato fondente,Finocchi,1
+171060,prugne_it,Fegato di pollo,Prugna,1
+arancia_it,cavolini_bruxelles_it,Arancia,Cavolini di Bruxelles,1
+nocciole_it,prugne_it,Nocciole,Prugna,1
+cavolini_bruxelles_it,vitello_it,Cavolini di Bruxelles,Vitello,1
+anatra_it,pistacchi_it,Anatra con pelle,Pistacchio,1
+pistacchi_it,uvetta_it,Pistacchio,Uvetta,1
+datteri_it,scalogno_it,Datteri,Scalogno,1
+169905,cavolini_bruxelles_it,Piccione,Cavolini di Bruxelles,1
+170196,datteri_it,Lingua di manzo,Datteri,1
+noci_it,prugne_it,Noci,Prugna,1
+fegato_vitello_it,pistacchi_it,Fegato di vitello,Pistacchio,1
+acciughe_it,finocchi_it,Acciughe,Finocchi,1
+datteri_it,sedano_it,Datteri,Sedano,1
+cioccolato_fondente_it,scalogno_it,Cioccolato fondente,Scalogno,1
+anatra_it,cavolini_bruxelles_it,Anatra con pelle,Cavolini di Bruxelles,1
+datteri_it,formaggio_stagionato_it,Datteri,Formaggio stagionato,1
+cavolini_bruxelles_it,farina_00_it,Cavolini di Bruxelles,Farina 00,1
+datteri_it,panna_it,Datteri,Panna fresca,1
+cavolini_bruxelles_it,ricotta_it,Cavolini di Bruxelles,Ricotta,1
+nocciole_it,sedano_it,Nocciole,Sedano,1
+latte_ps_it,nocciole_it,Latte parzialmente scremato,Nocciole,1
+cavolini_bruxelles_it,pasta_it,Cavolini di Bruxelles,Pasta di semola,1
+fegato_vitello_it,prugne_it,Fegato di vitello,Prugna,1
+datteri_it,mandorle_it,Datteri,Mandorle,1
+172417,datteri_it,Fagiano,Datteri,1
+170457,nocciole_it,Pomodoro,Nocciole,1
+arancia_it,nocciole_it,Arancia,Nocciole,1
+172417,fegato_vitello_it,Fagiano,Fegato di vitello,1
+cioccolato_fondente_it,nocciole_it,Cioccolato fondente,Nocciole,1
+cavolini_bruxelles_it,pangrattato_it,Cavolini di Bruxelles,Pangrattato,1
+cavolini_bruxelles_it,savoiardi_it,Cavolini di Bruxelles,Savoiardi,1
+datteri_it,parmigiano_it,Datteri,Parmigiano,1
+maiale_lonza_it,prugne_it,Lonza di maiale,Prugna,1
+170196,finocchi_it,Lingua di manzo,Finocchi,1
+169905,nocciole_it,Piccione,Nocciole,1
+nocciole_it,parmigiano_it,Nocciole,Parmigiano,1
+170196,cavolini_bruxelles_it,Lingua di manzo,Cavolini di Bruxelles,1
+finocchi_it,ricotta_it,Finocchi,Ricotta,1
+nocciole_it,pistacchi_it,Nocciole,Pistacchio,1
+cavolini_bruxelles_it,limone_it,Cavolini di Bruxelles,Limone,1
+datteri_it,finocchi_it,Datteri,Finocchi,1
+fegato_vitello_it,formaggio_stagionato_it,Fegato di vitello,Formaggio stagionato,1
+pistacchi_it,spinaci_it,Pistacchio,Spinaci,1
+anatra_it,nocciole_it,Anatra con pelle,Nocciole,1
+acciughe_it,anatra_it,Acciughe,Anatra con pelle,1
+nocciole_it,pera_it,Nocciole,Pera,1
+171060,cavolini_bruxelles_it,Fegato di pollo,Cavolini di Bruxelles,1
+cavolini_bruxelles_it,pane_comune_crea,Cavolini di Bruxelles,Pane,1
+datteri_it,vitello_it,Datteri,Vitello,1
+fegato_vitello_it,nocciole_it,Fegato di vitello,Nocciole,1
+171098,prugne_it,Petto di tacchino senza pelle,Prugna,1
+cavolini_bruxelles_it,maiale_lonza_it,Cavolini di Bruxelles,Lonza di maiale,1
+pistacchi_it,ricotta_it,Pistacchio,Ricotta,1
+finocchi_it,pangrattato_it,Finocchi,Pangrattato,1
+agnello_it,datteri_it,Spalla di agnello,Datteri,1
+172417,cavolini_bruxelles_it,Fagiano,Cavolini di Bruxelles,1
+agnello_it,fegato_vitello_it,Spalla di agnello,Fegato di vitello,1
+172417,prugne_it,Fagiano,Prugna,1
+maiale_lonza_it,nocciole_it,Lonza di maiale,Nocciole,1
+prugne_it,scalogno_it,Prugna,Scalogno,1
+datteri_it,ricotta_it,Datteri,Ricotta,1
+nocciole_it,scalogno_it,Nocciole,Scalogno,1
+cavolini_bruxelles_it,prugne_it,Cavolini di Bruxelles,Prugna,1
+pistacchi_it,savoiardi_it,Pistacchio,Savoiardi,1
+datteri_it,pasta_it,Datteri,Pasta di semola,1
+170196,nocciole_it,Lingua di manzo,Nocciole,1
+171098,datteri_it,Petto di tacchino senza pelle,Datteri,1
+fegato_vitello_it,finocchi_it,Fegato di vitello,Finocchi,1
+datteri_it,uovo_grande_it,Datteri,Uovo,1
+171098,fegato_vitello_it,Petto di tacchino senza pelle,Fegato di vitello,1
+datteri_it,nocciole_it,Datteri,Nocciole,1
+nocciole_it,uvetta_it,Nocciole,Uvetta,1
+nocciole_it,panna_it,Nocciole,Panna fresca,1
+datteri_it,pangrattato_it,Datteri,Pangrattato,1
+nocciole_it,uovo_grande_it,Nocciole,Uovo,1
+171060,nocciole_it,Fegato di pollo,Nocciole,1
+168877,datteri_it,Riso bianco,Datteri,1
+pasta_it,prugne_it,Pasta di semola,Prugna,1
+mela_it,pistacchi_it,Mela,Pistacchio,1
+mandorle_it,prugne_it,Mandorle,Prugna,1
+formaggio_stagionato_it,prugne_it,Formaggio stagionato,Prugna,1
+cioccolato_fondente_it,savoiardi_it,Cioccolato fondente,Savoiardi,1
+cavolini_bruxelles_it,datteri_it,Cavolini di Bruxelles,Datteri,1
+172417,nocciole_it,Fagiano,Nocciole,1
+170393,datteri_it,Carota,Datteri,1
+agnello_it,prugne_it,Spalla di agnello,Prugna,1
+167871,datteri_it,Prosciutto extra magro,Datteri,1
+datteri_it,limone_it,Datteri,Limone,1
+finocchi_it,prugne_it,Finocchi,Prugna,1
+fegato_vitello_it,noci_it,Fegato di vitello,Noci,1
+172417,cavolo_verza_it,Fagiano,Cavolo verza,1
+169698,cavolo_verza_it,Amido di mais,Cavolo verza,1
+169975,172417,Cavolo,Fagiano,1
+cavolo_verza_it,pistacchi_it,Cavolo verza,Pistacchio,1
+169698,172417,Amido di mais,Fagiano,1
+bietola_it,formaggio_stagionato_it,Bietola,Formaggio stagionato,1
+173698,formaggio_stagionato_it,Dentice,Formaggio stagionato,1
+anguilla_it,tonno_fresco_it,Anguilla,Tonno fresco,1
+173698,panna_it,Dentice,Panna fresca,1
+bietola_it,panna_it,Bietola,Panna fresca,1
+formaggio_stagionato_it,salame_it,Formaggio stagionato,Salame Milano,1
+173698,agnello_it,Dentice,Spalla di agnello,1
+agnello_it,bietola_it,Spalla di agnello,Bietola,1
+anguilla_it,polenta_cruda_it,Anguilla,Polenta,1
+171098,173698,Petto di tacchino senza pelle,Dentice,1
+171060,baccala_it,Fegato di pollo,Baccalà,1
+baccala_it,caffe_it,Baccalà,Caffè espresso,1
+anguilla_it,arancia_it,Anguilla,Arancia,1
+169905,capperi_it,Piccione,Capperi,1
+171098,tonno_fresco_it,Petto di tacchino senza pelle,Tonno fresco,1
+anguilla_it,lattuga_it,Anguilla,Lattuga,1
+funghi_it,tonno_fresco_it,Funghi,Tonno fresco,1
+169698,polenta_cruda_it,Amido di mais,Polenta,1
+169094,175142,Olive,Spigola,1
+169975,pinoli_it,Cavolo,Pinoli,1
+173698,baccala_it,Dentice,Baccalà,1
+169698,bietola_it,Amido di mais,Bietola,1
+169975,bietola_it,Cavolo,Bietola,1
+169975,175142,Cavolo,Spigola,1
+169094,anguilla_it,Olive,Anguilla,1
+170196,anguilla_it,Lingua di manzo,Anguilla,1
+bietola_it,tonno_fresco_it,Bietola,Tonno fresco,1
+polenta_cruda_it,tonno_fresco_it,Polenta,Tonno fresco,1
+salame_it,tonno_fresco_it,Salame Milano,Tonno fresco,1
+169698,formaggio_stagionato_it,Amido di mais,Formaggio stagionato,1
+167871,bietola_it,Prosciutto extra magro,Bietola,1
+169698,panna_it,Amido di mais,Panna fresca,1
+169905,polenta_cruda_it,Piccione,Polenta,1
+171060,anguilla_it,Fegato di pollo,Anguilla,1
+175142,lattuga_it,Spigola,Lattuga,1
+capperi_it,polenta_cruda_it,Capperi,Polenta,1
+169905,175142,Piccione,Spigola,1
+173698,lattuga_it,Dentice,Lattuga,1
+formaggio_stagionato_it,tonno_fresco_it,Formaggio stagionato,Tonno fresco,1
+169975,capperi_it,Cavolo,Capperi,1
+agnello_it,tonno_fresco_it,Spalla di agnello,Tonno fresco,1
+acciughe_it,bietola_it,Acciughe,Bietola,1
+baccala_it,formaggio_stagionato_it,Baccalà,Formaggio stagionato,1
+171098,baccala_it,Petto di tacchino senza pelle,Baccalà,1
+169094,173698,Olive,Dentice,1
+169698,baccala_it,Amido di mais,Baccalà,1
+capperi_it,formaggio_stagionato_it,Capperi,Formaggio stagionato,1
+agnello_it,lattuga_it,Spalla di agnello,Lattuga,1
+baccala_it,capperi_it,Baccalà,Capperi,1
+pistacchi_it,tonno_fresco_it,Pistacchio,Tonno fresco,1
+baccala_it,mandorle_it,Baccalà,Mandorle,1
+169975,173698,Cavolo,Dentice,1
+baccala_it,latte_ps_it,Baccalà,Latte parzialmente scremato,1
+pistacchi_it,polenta_cruda_it,Pistacchio,Polenta,1
+bietola_it,caffe_it,Bietola,Caffè espresso,1
+169698,tonno_fresco_it,Amido di mais,Tonno fresco,1
+169094,polenta_cruda_it,Olive,Polenta,1
+caffe_it,pistacchi_it,Caffè espresso,Pistacchio,1
+167871,baccala_it,Prosciutto extra magro,Baccalà,1
+169094,bietola_it,Olive,Bietola,1
+baccala_it,pistacchi_it,Baccalà,Pistacchio,1
+169975,tonno_fresco_it,Cavolo,Tonno fresco,1
+169094,arancia_it,Olive,Arancia,1
+170196,bietola_it,Lingua di manzo,Bietola,1
+169975,polenta_cruda_it,Cavolo,Polenta,1
+170457,tonno_fresco_it,Pomodoro,Tonno fresco,1
+169905,baccala_it,Piccione,Baccalà,1
+169905,173698,Piccione,Dentice,1
+arancia_it,tonno_fresco_it,Arancia,Tonno fresco,1
+173698,maiale_lonza_it,Dentice,Lonza di maiale,1
+bietola_it,maiale_lonza_it,Bietola,Lonza di maiale,1
+169975,salame_it,Cavolo,Salame Milano,1
+171060,bietola_it,Fegato di pollo,Bietola,1
+169094,formaggio_stagionato_it,Olive,Formaggio stagionato,1
+169094,panna_it,Olive,Panna fresca,1
+arancia_it,bietola_it,Arancia,Bietola,1
+baccala_it,tonno_fresco_it,Baccalà,Tonno fresco,1
+anguilla_it,capperi_it,Anguilla,Capperi,1
+169905,tonno_fresco_it,Piccione,Tonno fresco,1
+pinoli_it,tonno_fresco_it,Pinoli,Tonno fresco,1
+baccala_it,polenta_cruda_it,Baccalà,Polenta,1
+baccala_it,bietola_it,Baccalà,Bietola,1
+pinoli_it,polenta_cruda_it,Pinoli,Polenta,1
+170419,bietola_it,Piselli,Bietola,1
+anguilla_it,pistacchi_it,Anguilla,Pistacchio,1
+169094,baccala_it,Olive,Baccalà,1
+173698,anguilla_it,Dentice,Anguilla,1
+169975,baccala_it,Cavolo,Baccalà,1
+maiale_lonza_it,salame_it,Lonza di maiale,Salame Milano,1
+anguilla_it,salame_it,Anguilla,Salame Milano,1
+bietola_it,capperi_it,Bietola,Capperi,1
+anguilla_it,bietola_it,Anguilla,Bietola,1
+169905,caffe_it,Piccione,Caffè espresso,1
+169094,169975,Olive,Cavolo,1
+arancia_it,baccala_it,Arancia,Baccalà,1
+175142,pistacchi_it,Spigola,Pistacchio,1
+169094,lattuga_it,Olive,Lattuga,1
+bietola_it,pistacchi_it,Bietola,Pistacchio,1
+173698,pistacchi_it,Dentice,Pistacchio,1
+lattuga_it,pistacchi_it,Lattuga,Pistacchio,1
+171098,bietola_it,Petto di tacchino senza pelle,Bietola,1
+171098,175142,Petto di tacchino senza pelle,Spigola,1
+170419,tonno_fresco_it,Piselli,Tonno fresco,1
+175142,pinoli_it,Spigola,Pinoli,1
+175142,polenta_cruda_it,Spigola,Polenta,1
+169698,anguilla_it,Amido di mais,Anguilla,1
+bietola_it,pinoli_it,Bietola,Pinoli,1
+173698,pinoli_it,Dentice,Pinoli,1
+lattuga_it,pinoli_it,Lattuga,Pinoli,1
+175142,bietola_it,Spigola,Bietola,1
+175142,arancia_it,Spigola,Arancia,1
+173698,polenta_cruda_it,Dentice,Polenta,1
+bietola_it,polenta_cruda_it,Bietola,Polenta,1
+169975,anguilla_it,Cavolo,Anguilla,1
+169094,171098,Olive,Petto di tacchino senza pelle,1
+baccala_it,lattuga_it,Baccalà,Lattuga,1
+bietola_it,salame_it,Bietola,Salame Milano,1
+173698,salame_it,Dentice,Salame Milano,1
+polenta_cruda_it,salame_it,Polenta,Salame Milano,1
+173698,bietola_it,Dentice,Bietola,1
+173698,175142,Dentice,Spigola,1
+173698,arancia_it,Dentice,Arancia,1
+169094,169905,Olive,Piccione,1
+169698,169905,Amido di mais,Piccione,1
+175142,formaggio_stagionato_it,Spigola,Formaggio stagionato,1
+170196,baccala_it,Lingua di manzo,Baccalà,1
+175142,panna_it,Spigola,Panna fresca,1
+maiale_lonza_it,tonno_fresco_it,Lonza di maiale,Tonno fresco,1
+169094,maiale_lonza_it,Olive,Lonza di maiale,1
+lamponi_it,semola_it,Lamponi,Semola di grano duro,1
+quaglia_it,spinaci_it,Quaglia,Spinaci,1
+174208,marmellata_it,Aragosta,Marmellata,1
+cavolfiore_it,lamponi_it,Cavolfiore,Lamponi,1
+169094,lamponi_it,Olive,Lamponi,1
+prugne_it,semola_it,Prugna,Semola di grano duro,1
+pera_it,quaglia_it,Pera,Quaglia,1
+pesche_it,quaglia_it,Pesche,Quaglia,1
+169094,spinaci_it,Olive,Spinaci,1
+cavolfiore_it,prugne_it,Cavolfiore,Prugna,1
+169094,albicocche_it,Olive,Albicocche,1
+170457,quaglia_it,Pomodoro,Quaglia,1
+169094,prugne_it,Olive,Prugna,1
+barbabietola_it,prugne_it,Barbabietole,Prugna,1
+fragole_it,gamberetti_it,Fragole,Gamberetti,1
+pesche_it,spinaci_it,Pesche,Spinaci,1
+175142,semola_it,Spigola,Semola di grano duro,1
+168448,175142,Zucca,Spigola,1
+gamberetti_it,pera_it,Gamberetti,Pera,1
+cavolfiore_it,fragole_it,Cavolfiore,Fragole,1
+lattuga_it,pera_it,Lattuga,Pera,1
+173698,pera_it,Dentice,Pera,1
+169094,fragole_it,Olive,Fragole,1
+173698,semola_it,Dentice,Semola di grano duro,1
+168448,174208,Zucca,Aragosta,1
+cavolfiore_it,radicchio_it,Cavolfiore,Radicchio,1
+gamberetti_it,marmellata_it,Gamberetti,Marmellata,1
+capperi_it,prugne_it,Capperi,Prugna,1
+168448,acciughe_it,Zucca,Acciughe,1
+gamberetti_it,pesche_it,Gamberetti,Pesche,1
+manzo_magro_arg_it,pesche_it,Manzo magro,Pesche,1
+170028,prugne_it,Patate bianche,Prugna,1
+174208,pera_it,Aragosta,Pera,1
+168448,fagiolini_it,Zucca,Fagiolini,1
+174208,semola_it,Aragosta,Semola di grano duro,1
+175142,cavolfiore_it,Spigola,Cavolfiore,1
+fragole_it,quaglia_it,Fragole,Quaglia,1
+173698,cavolfiore_it,Dentice,Cavolfiore,1
+lamponi_it,quaglia_it,Lamponi,Quaglia,1
+169094,pera_it,Olive,Pera,1
+169291,prugne_it,Zucchina,Prugna,1
+168448,173698,Zucca,Dentice,1
+caffe_it,radicchio_it,Caffè espresso,Radicchio,1
+168448,semola_it,Zucca,Semola di grano duro,1
+prugne_it,quaglia_it,Prugna,Quaglia,1
+lamponi_it,manzo_magro_arg_it,Lamponi,Manzo magro,1
+lamponi_it,spinaci_it,Lamponi,Spinaci,1
+fagiolini_it,spinaci_it,Fagiolini,Spinaci,1
+albicocche_it,cavolfiore_it,Albicocche,Cavolfiore,1
+174208,cavolfiore_it,Aragosta,Cavolfiore,1
+cavolfiore_it,marmellata_it,Cavolfiore,Marmellata,1
+cavolfiore_it,pesche_it,Cavolfiore,Pesche,1
+169094,pesche_it,Olive,Pesche,1
+gamberetti_it,semola_it,Gamberetti,Semola di grano duro,1
+cavolfiore_it,funghi_it,Cavolfiore,Funghi,1
+168448,lattuga_it,Zucca,Lattuga,1
+168448,gamberetti_it,Zucca,Gamberetti,1
+169094,cavolfiore_it,Olive,Cavolfiore,1
+175142,lamponi_it,Spigola,Lamponi,1
+168448,cavolfiore_it,Zucca,Cavolfiore,1
+174208,caffe_it,Aragosta,Caffè espresso,1
+barbabietola_it,cavolfiore_it,Barbabietole,Cavolfiore,1
+169698,cavolfiore_it,Amido di mais,Cavolfiore,1
+175142,prugne_it,Spigola,Prugna,1
+173698,lamponi_it,Dentice,Lamponi,1
+173698,spinaci_it,Dentice,Spinaci,1
+radicchio_it,semola_it,Radicchio,Semola di grano duro,1
+albicocche_it,semola_it,Albicocche,Semola di grano duro,1
+cavolfiore_it,fagiolini_it,Cavolfiore,Fagiolini,1
+170457,cavolfiore_it,Pomodoro,Cavolfiore,1
+175142,fragole_it,Spigola,Fragole,1
+prugne_it,radicchio_it,Prugna,Radicchio,1
+albicocche_it,manzo_magro_arg_it,Albicocche,Manzo magro,1
+quaglia_it,semola_it,Quaglia,Semola di grano duro,1
+albicocche_it,spinaci_it,Albicocche,Spinaci,1
+173698,fragole_it,Dentice,Fragole,1
+fagiolini_it,quaglia_it,Fagiolini,Quaglia,1
+174208,spinaci_it,Aragosta,Spinaci,1
+semola_it,spinaci_it,Semola di grano duro,Spinaci,1
+cavolfiore_it,semola_it,Cavolfiore,Semola di grano duro,1
+169094,semola_it,Olive,Semola di grano duro,1
+capperi_it,cavolfiore_it,Capperi,Cavolfiore,1
+168448,quaglia_it,Zucca,Quaglia,1
+funghi_it,quaglia_it,Funghi,Quaglia,1
+acciughe_it,cavolfiore_it,Acciughe,Cavolfiore,1
+169698,quaglia_it,Amido di mais,Quaglia,1
+albicocche_it,gamberetti_it,Albicocche,Gamberetti,1
+pesche_it,semola_it,Pesche,Semola di grano duro,1
+cavolfiore_it,spinaci_it,Cavolfiore,Spinaci,1
+fagiolini_it,prugne_it,Fagiolini,Prugna,1
+barbabietola_it,spinaci_it,Barbabietole,Spinaci,1
+168448,barbabietola_it,Zucca,Barbabietole,1
+169698,spinaci_it,Amido di mais,Spinaci,1
+funghi_it,prugne_it,Funghi,Prugna,1
+167871,quaglia_it,Prosciutto extra magro,Quaglia,1
+cavolfiore_it,gamberetti_it,Cavolfiore,Gamberetti,1
+quaglia_it,savoiardi_it,Quaglia,Savoiardi,1
+175142,albicocche_it,Spigola,Albicocche,1
+gamberetti_it,lamponi_it,Gamberetti,Lamponi,1
+gamberetti_it,spinaci_it,Gamberetti,Spinaci,1
+gamberetti_it,prugne_it,Gamberetti,Prugna,1
+173698,albicocche_it,Dentice,Albicocche,1
+lattuga_it,prugne_it,Lattuga,Prugna,1
+173698,prugne_it,Dentice,Prugna,1
+168448,169291,Zucca,Zucchina,1
+albicocche_it,quaglia_it,Albicocche,Quaglia,1
+capperi_it,spinaci_it,Capperi,Spinaci,1
+175142,pesche_it,Spigola,Pesche,1
+barbabietola_it,caffe_it,Barbabietole,Caffè espresso,1
+168448,radicchio_it,Zucca,Radicchio,1
+173698,marmellata_it,Dentice,Marmellata,1
+caffe_it,gamberetti_it,Caffè espresso,Gamberetti,1
+marmellata_it,radicchio_it,Marmellata,Radicchio,1
+173698,pesche_it,Dentice,Pesche,1
+caffe_it,cavolfiore_it,Caffè espresso,Cavolfiore,1
+radicchio_it,spinaci_it,Radicchio,Spinaci,1
+fragole_it,semola_it,Fragole,Semola di grano duro,1
+pera_it,radicchio_it,Pera,Radicchio,1
+174208,albicocche_it,Aragosta,Albicocche,1
+cavolfiore_it,quaglia_it,Cavolfiore,Quaglia,1
+174208,prugne_it,Aragosta,Prugna,1
+170419,semola_it,Piselli,Semola di grano duro,1
+171098,semola_it,Petto di tacchino senza pelle,Semola di grano duro,1
+fagiolini_it,noci_it,Fagiolini,Noci,1
+agnello_it,fagiolini_it,Spalla di agnello,Fagiolini,1
+169905,semola_it,Piccione,Semola di grano duro,1
+169905,fagiolini_it,Piccione,Fagiolini,1
+fagioli_cannellini_it,pangrattato_it,Fagioli cannellini,Pangrattato,1
+biscotti_secchi_it,semola_it,Biscotti secchi,Semola di grano duro,1
+biscotti_secchi_it,tonno_fresco_it,Biscotti secchi,Tonno fresco,1
+cioccolato_fondente_it,quaglia_it,Cioccolato fondente,Quaglia,1
+caffe_it,fagioli_cannellini_it,Caffè espresso,Fagioli cannellini,1
+noci_it,quaglia_it,Noci,Quaglia,1
+quaglia_it,uva_it,Quaglia,Uva,1
+fagioli_cannellini_it,quaglia_it,Fagioli cannellini,Quaglia,1
+caffe_it,noci_it,Caffè espresso,Noci,1
+semola_it,tonno_fresco_it,Semola di grano duro,Tonno fresco,1
+pangrattato_it,quaglia_it,Pangrattato,Quaglia,1
+fagioli_cannellini_it,uva_it,Fagioli cannellini,Uva,1
+biscotti_secchi_it,quaglia_it,Biscotti secchi,Quaglia,1
+marmellata_it,tonno_fresco_it,Marmellata,Tonno fresco,1
+semola_it,uvetta_it,Semola di grano duro,Uvetta,1
+168877,tonno_fresco_it,Riso bianco,Tonno fresco,1
+169291,panna_it,Zucchina,Panna fresca,1
+169291,cioccolato_fondente_it,Zucchina,Cioccolato fondente,1
+lattuga_it,quaglia_it,Lattuga,Quaglia,1
+cioccolato_fondente_it,tonno_fresco_it,Cioccolato fondente,Tonno fresco,1
+manzo_magro_arg_it,tonno_fresco_it,Manzo magro,Tonno fresco,1
+168877,lattuga_it,Riso bianco,Lattuga,1
+mandorle_it,quaglia_it,Mandorle,Quaglia,1
+fagioli_cannellini_it,tonno_fresco_it,Fagioli cannellini,Tonno fresco,1
+fagioli_cannellini_it,marmellata_it,Fagioli cannellini,Marmellata,1
+capperi_it,noci_it,Capperi,Noci,1
+170028,lattuga_it,Patate bianche,Lattuga,1
+169291,tonno_fresco_it,Zucchina,Tonno fresco,1
+quaglia_it,tonno_fresco_it,Quaglia,Tonno fresco,1
+fagioli_cannellini_it,uvetta_it,Fagioli cannellini,Uvetta,1
+panna_it,quaglia_it,Panna fresca,Quaglia,1
+168877,fagioli_cannellini_it,Riso bianco,Fagioli cannellini,1
+cioccolato_fondente_it,fagioli_cannellini_it,Cioccolato fondente,Fagioli cannellini,1
+quaglia_it,uvetta_it,Quaglia,Uvetta,1
+manzo_magro_arg_it,quaglia_it,Manzo magro,Quaglia,1
+170000,fagioli_cannellini_it,Cipolle,Fagioli cannellini,1
+noci_it,tonno_fresco_it,Noci,Tonno fresco,1
+capperi_it,fagioli_cannellini_it,Capperi,Fagioli cannellini,1
+capperi_it,quaglia_it,Capperi,Quaglia,1
+fagioli_cannellini_it,semola_it,Fagioli cannellini,Semola di grano duro,1
+170028,quaglia_it,Patate bianche,Quaglia,1
+acciughe_it,quaglia_it,Acciughe,Quaglia,1
+fagioli_cannellini_it,vitello_it,Fagioli cannellini,Vitello,1
+fagioli_cannellini_it,noci_it,Fagioli cannellini,Noci,1
+fagioli_cannellini_it,lattuga_it,Fagioli cannellini,Lattuga,1
+agnello_it,calamari_it,Spalla di agnello,Calamari,1
+capperi_it,sogliola_it,Capperi,Sogliola,1
+171077,calamari_it,Petto di pollo,Calamari,1
+biscotti_secchi_it,sogliola_it,Biscotti secchi,Sogliola,1
+calamari_it,capperi_it,Calamari,Capperi,1
+169698,biscotti_secchi_it,Amido di mais,Biscotti secchi,1
+168877,169698,Riso bianco,Amido di mais,1
+169698,sogliola_it,Amido di mais,Sogliola,1
+169698,calamari_it,Amido di mais,Calamari,1
+168877,pinoli_it,Riso bianco,Pinoli,1
+calamari_it,pinoli_it,Calamari,Pinoli,1
+biscotti_secchi_it,calamari_it,Biscotti secchi,Calamari,1
+agnello_it,sogliola_it,Spalla di agnello,Sogliola,1
+pinoli_it,sogliola_it,Pinoli,Sogliola,1
+171077,sogliola_it,Petto di pollo,Sogliola,1
+cinghiale_it,scalogno_it,Cinghiale,Scalogno,1
+cinghiale_it,funghi_it,Cinghiale,Funghi,1
+cinghiale_it,formaggio_stagionato_it,Cinghiale,Formaggio stagionato,1
+168877,cinghiale_it,Riso bianco,Cinghiale,1
+caffe_it,scalogno_it,Caffè espresso,Scalogno,1
+cinghiale_it,ricotta_it,Cinghiale,Ricotta,1
+cinghiale_it,pasta_it,Cinghiale,Pasta di semola,1
+cinghiale_it,pangrattato_it,Cinghiale,Pangrattato,1
+caffe_it,cinghiale_it,Caffè espresso,Cinghiale,1
+cinghiale_it,pane_comune_crea,Cinghiale,Pane,1
+cinghiale_it,maiale_lonza_it,Cinghiale,Lonza di maiale,1
+cinghiale_it,spinaci_it,Cinghiale,Spinaci,1
+caffe_it,ricotta_it,Caffè espresso,Ricotta,1
+171098,cinghiale_it,Petto di tacchino senza pelle,Cinghiale,1

@@ -1,0 +1,15 @@
+{
+ "ricette": {
+  "granita": 101,
+  "artusi": 790,
+  "focolare": 561,
+  "genovese": 654
+ },
+ "ricette_con_almeno_2_principali": {
+  "granita": 100,
+  "artusi": 713,
+  "focolare": 441,
+  "genovese": 501
+ },
+ "N_totale_per_pmi": 1755
+}
