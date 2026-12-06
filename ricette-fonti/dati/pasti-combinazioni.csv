@@ -1,0 +1,178 @@
+set,segnale,coppia_slot,piatti,dettaglio,pasti
+attuale,gruppo_da_contorno,secondo+contorno,Cannellini con passata e basilico / Patate e fagiolini lessi,legumi,4
+attuale,gruppo_da_contorno,secondo+contorno,Fave e piselli alla menta con aceto bianco / Patate e fagiolini lessi,legumi,2
+attuale,gruppo_da_contorno,secondo+contorno,Fagioli con verdure / Patate e fagiolini lessi,legumi,2
+attuale,gruppo_da_contorno,secondo+contorno,Cannellini con radicchio e cipollotto / Patate e fagiolini lessi,legumi,2
+attuale,gruppo_da_contorno,secondo+contorno,Ceci e spinaci in padella / Patate e fagiolini lessi,legumi,1
+attuale,gruppo_da_contorno,secondo+contorno,Cannellini all'aceto rosso con cipolla e pomodorini / Fagiolini all'agro,legumi,1
+attuale,gruppo_da_contorno,secondo+contorno,Lenticchie con carote al rosmarino / Patate e fagiolini lessi,legumi,1
+attuale,gruppo_da_contorno,secondo+contorno,Cannellini con spinaci al limone / Patate e fagiolini lessi,legumi,1
+attuale,gruppo_da_contorno,secondo+contorno,Patate e fagiolini lessi / Tofu in padella con zucchine,legumi,1
+attuale,gruppo_da_contorno,secondo+contorno,Ceci con zucchine al limone / Patate e fagiolini lessi,legumi,1
+attuale,pesce_formaggio,primo+secondo,Pasta con porri e pecorino / Salmone con due contorni,,1
+attuale,pesce_formaggio,secondo+contorno,Cavolfiore gratinato al forno / Filetti di nasello in padella al limone,,1
+attuale,stessa_famiglia,secondo+contorno,Insalata di finocchi / Sardine e finocchi in padella,finocchio,3
+attuale,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Sardine gratinate veloci,cavolfiore_broccoli,3
+attuale,stessa_famiglia,secondo+contorno,Bieta e patate / Cannellini con spinaci al limone,spinaci_bietola,3
+attuale,stessa_famiglia,secondo+contorno,Ceci con bietole al limone / Insalata mista,spinaci_bietola,2
+attuale,stessa_famiglia,secondo+contorno,Sgombro e rucola / Valeriana con noci,insalata,2
+attuale,stessa_famiglia,secondo+contorno,Insalata mista / Lenticchie e spinaci in padella,spinaci_bietola,2
+attuale,stessa_famiglia,secondo+contorno,Cannellini con passata e basilico / Insalata mista,pomodoro,2
+attuale,stessa_famiglia,primo+contorno,Riso con topinambur / Topinambur al forno,radici,2
+attuale,stessa_famiglia,secondo+contorno,Insalata mista / Sardine e pomodori in padella,pomodoro,1
+attuale,stessa_famiglia,secondo+contorno,Fagioli all'uccelletto / Insalata mista,pomodoro,1
+attuale,stessa_famiglia,secondo+contorno,Fagioli con verdure / Insalata mista,spinaci_bietola,1
+attuale,stessa_famiglia,secondo+contorno,Fagioli e cavolo riccio in padella / Insalata mista,pomodoro,1
+attuale,stessa_famiglia,secondo+contorno,Broccoli al vapore / Sardine gratinate veloci,cavolfiore_broccoli,1
+attuale,stessa_famiglia,secondo+contorno,Borlotti con verza e pomodorini / Cavolo verza saltato,cavolo,1
+attuale,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Frittata di broccoli,cavolfiore_broccoli,1
+attuale,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Frittata di cavolfiore,cavolfiore_broccoli,1
+attuale,stessa_famiglia,secondo+contorno,Cannellini con finocchi al limone / Insalata di scarola e finocchi,finocchio,1
+attuale,stessa_famiglia,secondo+contorno,Insalata di finocchi e arance / Sarde in padella con finocchietto,finocchio,1
+attuale,stessa_famiglia,secondo+contorno,Peperoni e cipolle / Uova e peperoni in padella,peperone,1
+attuale,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Pollo con due contorni,cavolfiore_broccoli,1
+attuale,stessa_famiglia,secondo+contorno,Insalata di finocchi / Sgombro al limone in padella,finocchio,1
+attuale,stessa_famiglia,secondo+contorno,Borlotti con finocchi e arancia / Rape e finocchi,finocchio,1
+attuale,stessa_famiglia,secondo+contorno,Ceci con zucchine al limone / Zucchine e carote julienne,zucchina,1
+attuale,stessa_famiglia,secondo+contorno,Bieta e patate / Ceci e spinaci in padella,spinaci_bietola,1
+attuale,stessa_famiglia,secondo+contorno,Borlotti con verza e pomodorini / Cavolo e mele,cavolo,1
+attuale,stessa_famiglia,secondo+contorno,Spinaci al limone / Spinaci e uova in padella,spinaci_bietola,1
+attuale,stessa_famiglia,secondo+contorno,Bieta e patate / Borlotti con bietole al limone,spinaci_bietola,1
+attuale,stessa_famiglia,primo+secondo,Lenticchie saltate con pomodorini e aglio / Pasta al pomodoro e parmigiano,pomodoro,1
+attuale,stessa_famiglia,primo+secondo,Cannellini con zucchine e pomodorini / Pasta al pomodoro e parmigiano,pomodoro,1
+novembre,coppia_rara,contorno+contorno,Polenta / Zucchine e carote julienne,polenta+zucchina (atteso 2.4),1
+novembre,coppia_rara,contorno+contorno,Carciofi in padella / Polenta,carciofo+polenta (atteso 2.5),1
+novembre,coppia_rara,primo+contorno,Caponata leggera / Pasta integrale con tacchino macinato e broccoli,melanzane+pollame (atteso 2.3),1
+novembre,coppia_rara,primo+secondo,Pasta con melanzane e pomodoro / Scaloppine di pollo al limone (senza glutine),melanzane+pollame (atteso 2.3),1
+novembre,gruppo_da_contorno,secondo+contorno,Ceci con sedano e pomodorini / Patate e fagiolini lessi,legumi,24
+novembre,gruppo_da_contorno,secondo+contorno,Cannellini con sedano e carota / Patate e fagiolini lessi,legumi,22
+novembre,gruppo_da_contorno,secondo+contorno,Fave e piselli alla menta con aceto bianco / Patate e fagiolini lessi,legumi,21
+novembre,gruppo_da_contorno,secondo+contorno,Insalata di lenticchie con sedano e carote / Patate e fagiolini lessi,legumi,17
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie con peperoni e carota / Patate e fagiolini lessi,legumi,13
+novembre,gruppo_da_contorno,secondo+contorno,Insalata di ceci pomodori e cetrioli / Patate e fagiolini lessi,legumi,10
+novembre,gruppo_da_contorno,secondo+contorno,Borlotti con sedano e carota / Patate e fagiolini lessi,legumi,8
+novembre,gruppo_da_contorno,secondo+contorno,Borlotti con finocchi e arancia / Patate e fagiolini lessi,legumi,5
+novembre,gruppo_da_contorno,secondo+contorno,Cannellini con finocchi al limone / Patate e fagiolini lessi,legumi,4
+novembre,gruppo_da_contorno,secondo+contorno,Fagioli all'uccelletto / Patate e fagiolini lessi,legumi,4
+novembre,gruppo_da_contorno,secondo+contorno,Insalata di ceci e verdure / Patate e fagiolini lessi,legumi,3
+novembre,gruppo_da_contorno,secondo+contorno,Fagioli e cavolo riccio in padella / Patate e fagiolini lessi,legumi,3
+novembre,gruppo_da_contorno,secondo+contorno,Borlotti con bietole al limone / Patate e fagiolini lessi,legumi,3
+novembre,gruppo_da_contorno,secondo+contorno,Ceci con bietole al limone / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Ceci e spinaci in padella / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Cannellini con spinaci al limone / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Cannellini all'aceto rosso con cipolla e pomodorini / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie saltate con pomodorini e aglio / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Ceci con finocchi e pomodorini / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Cannellini con pomodorini e cipolla / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Ceci con rucola e carota / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie con rucola e pomodorini / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Fagioli con verdure / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Ceci con peperoni e cipolla / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Cannellini con passata e basilico / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie e spinaci in padella / Patate e fagiolini lessi,legumi,2
+novembre,gruppo_da_contorno,secondo+contorno,Fagiolini all'agro / Farinata di ceci,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie con bietole al limone / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie con finocchi e limone / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie con pomodori e cetrioli / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Ceci arrostiti al timo con zucca e balsamico / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie con radicchio e cipollotto / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Patate e fagiolini lessi / Tofu in padella con zucchine,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Cannellini con zucchine e pomodorini / Fagiolini all'agro,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie in umido veloci / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Farinata di ceci / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Lenticchie con carote al rosmarino / Patate e fagiolini lessi,legumi,1
+novembre,gruppo_da_contorno,secondo+contorno,Patate e fagiolini lessi / Polpette di ceci,legumi,1
+novembre,gruppo_da_contorno,primo+contorno,Fagiolini all'agro / Pasta con lenticchie rosse,legumi,1
+novembre,pesce_formaggio,primo+secondo,Pasta con porri e pecorino / Sardine gratinate veloci,,1
+novembre,pesce_formaggio,primo+secondo,Pasta con porri e pecorino / Tonno e fagioli con rucola,,1
+novembre,stessa_famiglia,secondo+contorno,Melagrana e finocchi / Sgombro con finocchi,finocchio,18
+novembre,stessa_famiglia,secondo+contorno,Broccoli aglio e peperoncino / Salmone con due contorni,cavolfiore_broccoli,10
+novembre,stessa_famiglia,secondo+contorno,Sgombro e rucola / Valeriana con noci,insalata,9
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Fagioli con verdure,spinaci_bietola,6
+novembre,stessa_famiglia,secondo+contorno,Cannellini con passata e basilico / Insalata di rucola e pomodorini,pomodoro,5
+novembre,stessa_famiglia,secondo+contorno,Ceci con bietole al limone / Insalata mista,spinaci_bietola,5
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Spinaci e uova in padella,spinaci_bietola,4
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Cannellini con spinaci al limone,spinaci_bietola,4
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Ceci e spinaci in padella,spinaci_bietola,4
+novembre,stessa_famiglia,secondo+contorno,Cannellini con passata e basilico / Caponata leggera,pomodoro,4
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Ceci con bietole al limone,spinaci_bietola,4
+novembre,stessa_famiglia,secondo+contorno,Fagioli e cavolo riccio in padella / Insalata mista,pomodoro,4
+novembre,stessa_famiglia,secondo+contorno,Fagioli all'uccelletto / Insalata mista,pomodoro,3
+novembre,stessa_famiglia,secondo+contorno,Cannellini con passata e basilico / Insalata mista,pomodoro,3
+novembre,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Sardine gratinate veloci,cavolfiore_broccoli,3
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Borlotti con bietole al limone,spinaci_bietola,3
+novembre,stessa_famiglia,secondo+contorno,Cannellini con finocchi al limone / Finocchi gratinati al forno,finocchio,3
+novembre,stessa_famiglia,secondo+contorno,Ceci e spinaci in padella / Insalata mista,spinaci_bietola,3
+novembre,stessa_famiglia,secondo+contorno,Insalata di barbabietole e rucola / Sgombro e rucola,insalata,3
+novembre,stessa_famiglia,secondo+contorno,Borlotti con finocchi e arancia / Melagrana e finocchi,finocchio,3
+novembre,stessa_famiglia,secondo+contorno,Fagioli con verdure / Insalata mista,spinaci_bietola,3
+novembre,stessa_famiglia,secondo+contorno,Insalata mista / Lenticchie con rucola e pomodorini,pomodoro,3
+novembre,stessa_famiglia,primo+contorno,Broccoli e mandorle / Pasta integrale con tacchino macinato e broccoli,cavolfiore_broccoli,3
+novembre,stessa_famiglia,secondo+contorno,Insalata mista / Lenticchie saltate con pomodorini e aglio,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Lenticchie e spinaci in padella,spinaci_bietola,2
+novembre,stessa_famiglia,secondo+contorno,Insalata di ceci pomodori e cetrioli / Patate in tegame al pomodoro,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Fagioli e cavolo riccio in padella / Insalata di rucola e pomodorini,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Insalata mista / Tacchino e melanzane in padella,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Borlotti con finocchi e arancia / Insalata di finocchi,finocchio,2
+novembre,stessa_famiglia,secondo+contorno,Insalata di ceci e verdure / Insalata mista,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Ceci con finocchi e pomodorini / Melagrana e finocchi,finocchio,2
+novembre,stessa_famiglia,secondo+contorno,Caponata leggera / Ceci con sedano e pomodorini,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Insalata di finocchi e arance / Sarde in padella con finocchietto,finocchio,2
+novembre,stessa_famiglia,secondo+contorno,Lenticchie con peperoni e carota / Peperoni e cipolle,peperone,2
+novembre,stessa_famiglia,secondo+contorno,Ceci con finocchi e pomodorini / Insalata di finocchi e arance,finocchio,2
+novembre,stessa_famiglia,secondo+contorno,Borlotti con finocchi e arancia / Insalata di carote e arance,agrumi,2
+novembre,stessa_famiglia,secondo+contorno,Cannellini con pomodorini e cipolla / Insalata mista,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Frittata di broccoli,cavolfiore_broccoli,2
+novembre,stessa_famiglia,secondo+contorno,Insalata di ceci e verdure / Patate in tegame al pomodoro,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Insalata mista / Lenticchie in umido veloci,pomodoro,2
+novembre,stessa_famiglia,secondo+contorno,Fagioli e cavolo riccio in padella / Insalata di pomodori,pomodoro,2
+novembre,stessa_famiglia,primo+contorno,Insalata mista / Riso con spinaci e parmigiano,spinaci_bietola,2
+novembre,stessa_famiglia,primo+contorno,Pasta con zucchine e mandorle / Zucchine e carote julienne,zucchina,2
+novembre,stessa_famiglia,secondo+contorno,Lenticchie con finocchi e limone / Melagrana e finocchi,finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Insalata di ceci pomodori e cetrioli / Insalata mista,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Cannellini con zucchine e pomodorini / Patate in tegame al pomodoro,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Melagrana e finocchi / Salmone e finocchi in padella,finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Ceci e spinaci in padella / Spinaci al limone,spinaci_bietola,1
+novembre,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Vitello al limone,cavolfiore_broccoli,1
+novembre,stessa_famiglia,secondo+contorno,Carciofi trifolati / Pollo e carciofi in padella,carciofo,1
+novembre,stessa_famiglia,secondo+contorno,Insalata di uova e verdure / Insalata mista,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Lenticchie con finocchi e limone / Rape e finocchi,finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Broccoli aglio e peperoncino / Salmone alla piastra con rucola,cavolfiore_broccoli,1
+novembre,stessa_famiglia,secondo+contorno,Insalata mista / Uova in purgatorio,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Caponata leggera / Peperonata con uova,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Uova e broccoli in padella,cavolfiore_broccoli,1
+novembre,stessa_famiglia,secondo+contorno,Lenticchie saltate con pomodorini e aglio / Patate in tegame al pomodoro,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Borlotti con finocchi e arancia / Insalata di finocchi e arance,agrumi|finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Melagrana e finocchi / Sardine e finocchi in padella,finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Insalata mista / Zuppa di lenticchie,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Caponata leggera / Fagioli e cavolo riccio in padella,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Caponata leggera / Lenticchie con pomodori e cetrioli,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Insalata di ceci e verdure / Insalata di pomodori,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Finocchi al forno / Lenticchie con finocchi e limone,finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Gamberi e pomodorini in padella / Insalata mista,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Cavolo nero saltato / Fagioli e cavolo riccio in padella,cavolo,1
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Frittata di spinaci e cipolla,spinaci_bietola,1
+novembre,stessa_famiglia,secondo+contorno,Fagioli rossi al rosmarino / Insalata mista,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Insalata di finocchi / Sardine e finocchi in padella,finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Insalata mista / Uova sode con insalata di pomodori,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Fagioli con verdure / Spinaci saltati,spinaci_bietola,1
+novembre,stessa_famiglia,secondo+contorno,Cannellini con finocchi al limone / Rape e finocchi,finocchio,1
+novembre,stessa_famiglia,secondo+contorno,Cannellini con passata e basilico / Insalata di pomodori,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Ceci con sedano e pomodorini / Insalata di rucola e pomodorini,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Gamberi aglio e prezzemolo,cavolfiore_broccoli,1
+novembre,stessa_famiglia,secondo+contorno,Bieta e patate / Lenticchie con bietole al limone,spinaci_bietola,1
+novembre,stessa_famiglia,secondo+contorno,Frittata di spinaci e cipolla / Insalata mista,spinaci_bietola,1
+novembre,stessa_famiglia,secondo+contorno,Ceci con bietole al limone / Spinaci saltati,spinaci_bietola,1
+novembre,stessa_famiglia,secondo+contorno,Broccoli e mandorle / Pollo con due contorni,cavolfiore_broccoli,1
+novembre,stessa_famiglia,secondo+contorno,Ceci con sedano e pomodorini / Patate in tegame al pomodoro,pomodoro,1
+novembre,stessa_famiglia,secondo+contorno,Borlotti con finocchi e arancia / Finocchi gratinati al forno,finocchio,1
+novembre,stessa_famiglia,primo+secondo,Cannellini con zucchine e pomodorini / Pasta con zucchine e mandorle,zucchina,1
+novembre,stessa_famiglia,primo+secondo,Grano saraceno con carciofi / Pollo e carciofi in padella,carciofo,1
+novembre,stessa_famiglia,primo+secondo,Pasta al pomodoro e parmigiano / Uova e peperoni in padella,pomodoro,1
+novembre,stessa_famiglia,primo+secondo,Farro perlato con pomodoro / Lenticchie saltate con pomodorini e aglio,pomodoro,1
+novembre,stessa_famiglia,primo+secondo,Gamberi con zucchine / Pasta con zucchine e mandorle,zucchina,1
+novembre,stessa_famiglia,primo+contorno,Insalata di rucola e pomodorini / Pasta al pomodoro e parmigiano,pomodoro,1
+novembre,stessa_famiglia,primo+contorno,Cavolo nero saltato / Pasta integrale con salmone e cavolo,cavolo,1
+novembre,stessa_famiglia,primo+contorno,Riso con valeriana e noci / Valeriana con noci,insalata,1
+novembre,stessa_famiglia,contorno+contorno,Insalata mista / Patate in tegame al pomodoro,pomodoro,1
+novembre,stessa_famiglia,contorno+contorno,Bieta e patate / Insalata mista,spinaci_bietola,1
