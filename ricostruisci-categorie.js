@@ -503,7 +503,7 @@ set('salsa_bbq_aceto_it', []);
 set('salsa_bbq_bianca_it', ['latticini', 'lattosio'], ['uova']);
 set('salsa_chimichurri_it', []);
 set('salsa_hoisin_it', ['soia', 'legumi'], ['glutine']);
-set('salsa_pesce_it', ['pesce']);
+set('salsa_pesce_it', ['pesce'], ['glutine']); // prudenziale: alcune contengono frumento/soia (2026-12-06)
 set('salsa_senape_carolina_it', []);
 set('salsa_soia_it', ['soia', 'glutine', 'legumi']);
 set('salsa_teriyaki_it', ['soia', 'legumi'], ['glutine']);
