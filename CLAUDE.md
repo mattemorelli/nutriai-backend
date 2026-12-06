@@ -161,3 +161,8 @@ Da fare: nessun paese pianificato al momento.
 - Si lavora su: G2 del generatore (struttura dei pasti, porzioni realistiche, limiti per ingrediente) e sulla domanda "Cosa hai in cucina" (attrezzi).
 - Fuori perimetro finché Matteo non dice altrimenti: concorrenza, modifiche simultanee, code di generazione, messaggi di errore per casi rari, App Store, pagamenti.
 - Prima si misura, poi si decide, poi si scrive. Le decisioni di disegno le prende Matteo: chi esegue si ferma e chiede quando un numero non torna.
+
+## Avanzamento del generatore (a fine di ogni lavoro)
+Alla fine di ogni lavoro che tocca il generatore: aggiorna la nota "Generatore — avanzamento" nel vault. Chiudi le voci finite solo con una prova (commit o test). Aggiungi una voce nuova per ogni problema nuovo scoperto, anche se fa scendere la percentuale. Lancia strumenti/avanzamento-generatore.js e scrivi una riga nello Storico. Se non riesci a scrivere nel vault, metti l'aggiornamento proposto nel resoconto del lavoro.
+- Nota: `/Users/matte/Desktop/claude/02 Aree/Generatore — avanzamento.md`
+- Comando (dalla radice del backend): `node strumenti/avanzamento-generatore.js --da "Claude Code"` (o `--da Codex`; `--controlla` stampa la percentuale senza scrivere).
