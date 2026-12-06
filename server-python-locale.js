@@ -102,7 +102,7 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
 }
 
 if (require.main === module) {
-  const fotografia = path.resolve(__dirname, 'banco/catalogo/2026-11-06-2H.json');
+  const fotografia = path.resolve(__dirname, 'banco/catalogo/2026-12-06-allergeni.json');
   const servizio = new ServizioPythonLocale();
   const server = creaServerPythonLocale({ fotografia, servizio });
   server.listen(Number(process.env.PORT ?? 8787), process.env.QUADRIO_HOST ?? '127.0.0.1');

@@ -12,7 +12,7 @@ RUN python -m venv generatore-py/.venv \
 
 COPY generatore-py/quadrio_gen/ generatore-py/quadrio_gen/
 COPY generatore-py/dati/ generatore-py/dati/
-COPY banco/catalogo/2026-11-06-2H.json banco/catalogo/2026-11-06-2H.json
+COPY banco/catalogo/2026-12-06-allergeni.json banco/catalogo/2026-12-06-allergeni.json
 COPY fabbisogno.js validazione-fabbisogno.js validazione-profilo.js servizio-python-locale.js server-python-locale.js ./
 
 ENV PORT=8080 QUADRIO_HOST=0.0.0.0
