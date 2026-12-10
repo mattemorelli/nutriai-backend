@@ -49905,9 +49905,7 @@
             "Tieni da parte un mestolo di acqua di cottura e scola."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Wholemeal pasta",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -58345,9 +58343,7 @@
             "Scola e condisci con un filo d'olio ancora caldo."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pearled farro",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -69999,9 +69995,7 @@
             "Lascia riposare 8 minuti, poi sgrana con la forchetta e un filo d'olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Wholemeal couscous",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -72849,9 +72843,7 @@
             "Scola e lascia riposare coperto 2 minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Brown rice",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -80669,9 +80661,7 @@
             "Condisci con olio, aceto, pepe e prezzemolo, senza aggiungere sale."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Lupini beans with fennel, orange and vinegar",
           "profilo": "europeo-leggero",
           "tecnica": "semplice",
@@ -81103,25 +81093,23 @@
         {
           "id": "878be54a-1e56-4a00-bc43-cc1691ae550c",
           "stagione_piatto": "sempre",
-          "name": "Pane senza glutine tostato con marmellata",
+          "name": "Fette biscottate con marmellata",
           "paese": "italia",
           "steps": [
-            "Tosta il pane senza glutine.",
-            "Spalma la marmellata."
+            "Spalma la marmellata sulle fette biscottate."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Toasted gluten-free bread with jam",
+          "name_en": "Rusks with jam",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
           "ha_amido": true,
           "prep_min": 5,
           "steps_en": [
-            "Toast the gluten-free bread.",
-            "Spread with jam."
+            "Spread the jam on the rusks."
           ],
           "meal_slot": "colazione",
           "occasione": "quotidiano",
@@ -81135,8 +81123,10 @@
           ],
           "trasportabile": false,
           "ruolo_primario": "base_amidacea",
-          "steps_en_backup": null,
-          "contiene_glutine": false,
+          "steps_en_backup": [
+            "Spread the jam on the rusks."
+          ],
+          "contiene_glutine": true,
           "contiene_lattosio": false,
           "salsa_industriale": false,
           "steps_detailed_at": null,
@@ -93013,7 +93003,7 @@
         {
           "id": "a4900001-0000-0000-0000-000000000007",
           "stagione_piatto": "sempre",
-          "name": "Caffè con pane e marmellata",
+          "name": "Caffè e fette biscottate con marmellata",
           "paese": "italia",
           "steps": [
             "Prepara gli ingredienti e componi la colazione come indicato dal nome."
@@ -93022,7 +93012,7 @@
           "mercati": [
             "it"
           ],
-          "name_en": "Coffee with bread and jam",
+          "name_en": "Coffee and rusks with jam",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -101827,9 +101817,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Millet with savoy cabbage",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -105647,7 +105635,7 @@
         {
           "id": "b4a00001-0000-0000-0000-000000000002",
           "stagione_piatto": "sempre",
-          "name": "Pane con albicocche",
+          "name": "Fette biscottate con albicocche",
           "paese": "mediterraneo_generico",
           "steps": [
             "Componi la colazione con gli ingredienti indicati."
@@ -105656,7 +105644,7 @@
           "mercati": [
             "it"
           ],
-          "name_en": "Bread with apricots",
+          "name_en": "Rusks with apricots",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -105741,7 +105729,7 @@
         {
           "id": "b4a00001-0000-0000-0000-000000000005",
           "stagione_piatto": "sempre",
-          "name": "Pane con marmellata e albicocche",
+          "name": "Fette biscottate con marmellata e albicocche",
           "paese": "mediterraneo_generico",
           "steps": [
             "Componi la colazione con gli ingredienti indicati."
@@ -105750,7 +105738,7 @@
           "mercati": [
             "it"
           ],
-          "name_en": "Bread with jam and apricots",
+          "name_en": "Rusks with jam and apricots",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -105973,7 +105961,7 @@
         {
           "id": "b4a00001-0000-0000-0000-000000000012",
           "stagione_piatto": "sempre",
-          "name": "Pane tostato con prugne e mandorle",
+          "name": "Fette biscottate con prugne e mandorle",
           "paese": "mediterraneo_generico",
           "steps": [
             "Componi la colazione con gli ingredienti indicati."
@@ -105982,7 +105970,7 @@
           "mercati": [
             "it"
           ],
-          "name_en": "Toasted bread with prunes and almonds",
+          "name_en": "Rusks with prunes and almonds",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -120958,17 +120946,17 @@
         {
           "id": "c0000001-0000-0000-0000-000000000003",
           "stagione_piatto": "sempre",
-          "name": "Latte e cacao con pane",
+          "name": "Latte e cacao con fette biscottate",
           "paese": "italia",
           "steps": [
             "Sciogli il cacao nel latte caldo.",
-            "Servi con il pane."
+            "Servi con le fette biscottate."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Milk and cocoa with bread",
+          "name_en": "Milk and cocoa with rusks",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -120976,7 +120964,7 @@
           "prep_min": 5,
           "steps_en": [
             "Dissolve the cocoa in hot milk.",
-            "Serve with bread."
+            "Serve with rusks."
           ],
           "meal_slot": "colazione",
           "occasione": "quotidiano",
@@ -120992,7 +120980,7 @@
           "ruolo_primario": "latticino",
           "steps_en_backup": [
             "Dissolve the cocoa in hot milk.",
-            "Serve with bread."
+            "Serve with rusks."
           ],
           "contiene_glutine": true,
           "contiene_lattosio": true,
@@ -121108,25 +121096,25 @@
         {
           "id": "c0000001-0000-0000-0000-000000000006",
           "stagione_piatto": "sempre",
-          "name": "Pane con ricotta e miele",
+          "name": "Fette biscottate con ricotta e miele",
           "paese": "italia",
           "steps": [
-            "Spalma la ricotta sul pane.",
-            "Aggiungi un filo di miele sopra."
+            "Spalma la ricotta sulle fette biscottate.",
+            "Aggiungi il miele."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Bread with ricotta and honey",
+          "name_en": "Rusks with ricotta and honey",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
           "ha_amido": true,
           "prep_min": 3,
           "steps_en": [
-            "Spread the ricotta on the bread.",
-            "Drizzle with honey on top."
+            "Spread the ricotta on the rusks.",
+            "Drizzle with honey."
           ],
           "meal_slot": "colazione",
           "occasione": "quotidiano",
@@ -121141,8 +121129,8 @@
           "trasportabile": false,
           "ruolo_primario": "base_amidacea",
           "steps_en_backup": [
-            "Spread the ricotta on the bread.",
-            "Drizzle with honey on top."
+            "Spread the ricotta on the rusks.",
+            "Drizzle with honey."
           ],
           "contiene_glutine": true,
           "contiene_lattosio": true,
@@ -121208,25 +121196,23 @@
         {
           "id": "c0000001-0000-0000-0000-000000000008",
           "stagione_piatto": "sempre",
-          "name": "Pane con mela e cannella",
+          "name": "Fette biscottate con mela e cannella",
           "paese": "mediterraneo_generico",
           "steps": [
-            "Tosta il pane.",
-            "Servi con la mela a fettine sottili."
+            "Servi le fette biscottate con la mela a fettine sottili e la cannella."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Bread with apple and cinnamon",
+          "name_en": "Rusks with apple and cinnamon",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
           "ha_amido": true,
           "prep_min": 5,
           "steps_en": [
-            "Toast the bread.",
-            "Serve with thinly sliced apple."
+            "Serve the rusks with thinly sliced apple and cinnamon."
           ],
           "meal_slot": "colazione",
           "occasione": "quotidiano",
@@ -121241,8 +121227,7 @@
           "trasportabile": false,
           "ruolo_primario": "frutta",
           "steps_en_backup": [
-            "Toast the bread.",
-            "Serve with thinly sliced apple."
+            "Serve the rusks with thinly sliced apple and cinnamon."
           ],
           "contiene_glutine": true,
           "contiene_lattosio": false,
@@ -123884,9 +123869,7 @@
             "Unisci lupini scolati e verdure a piacere."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rice with lupini beans and vegetables",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -124241,9 +124224,7 @@
             "Cuoci la pasta e unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pasta with Crab",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -124405,9 +124386,7 @@
             "Unisci il farro al topinambur."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Spelt with Jerusalem artichokes",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -124457,9 +124436,7 @@
             "Condisci con crescione fresco, olio e succo di limone."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pasta with Watercress and Lemon",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -125666,9 +125643,7 @@
             "Servi con crescione."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Lean veal with watercress and marjoram",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -125718,9 +125693,7 @@
             "Servi con crescione."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Plaice with watercress and marjoram",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -125830,9 +125803,7 @@
             "Servi la scarola ben calda con le fette di anatra disposte sopra."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Duck breast with escarole and sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126009,9 +125980,7 @@
             "Sforna le rape rosse quando sono tenere e servile con la quaglia affettata."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Quail with beetroot and sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126179,9 +126148,7 @@
             "Sforna le rape rosse quando sono tenere e servile con la quaglia affettata."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Quail with beetroot and rosemary",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126288,9 +126255,7 @@
             "Servi con cavolini di Bruxelles."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Duck breast with Brussels sprouts and rosemary",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126340,9 +126305,7 @@
             "Servi con cavolini di Bruxelles."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Scallops with Brussels sprouts and sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126506,9 +126469,7 @@
             "Lascia riposare la quaglia 2 min, poi servila sul letto di porro con il fondo di cottura."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Quail with leek and thyme",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126675,9 +126636,7 @@
             "Sforna le rape rosse quando sono tenere alla forchetta e servile con le fette di anatra sopra."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Duck breast with beets and marjoram",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126902,9 +126861,7 @@
             "Servi con crescione."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Lean veal with watercress and rosemary",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -127073,9 +127030,7 @@
             "Nella stessa padella fai appassire la scarola 4 min, finché è morbida ma ancora verde brillante, e servi la quaglia sopra."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Quail with escarole and marjoram",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -127521,9 +127476,7 @@
             "Prepara a crudo o con cottura leggera, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Watercress Salad",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -128120,9 +128073,7 @@
             "Prepara a crudo o con cottura leggera, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pomegranate and fennel",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -129327,7 +129278,7 @@
         {
           "id": "c4000001-0000-0000-0000-000000000006",
           "stagione_piatto": "sempre",
-          "name": "Pane con miele e noci",
+          "name": "Fette biscottate con miele e noci",
           "paese": "mediterraneo_generico",
           "steps": [
             "Componi la colazione con gli ingredienti indicati."
@@ -129336,7 +129287,7 @@
           "mercati": [
             "it"
           ],
-          "name_en": "Bread with honey and walnuts",
+          "name_en": "Rusks with honey and walnuts",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -129421,7 +129372,7 @@
         {
           "id": "c4000001-0000-0000-0000-000000000008",
           "stagione_piatto": "sempre",
-          "name": "Pane integrale con marmellata",
+          "name": "Fette biscottate con marmellata",
           "paese": "italia",
           "steps": [
             "Componi la colazione con gli ingredienti indicati."
@@ -129430,7 +129381,7 @@
           "mercati": [
             "it"
           ],
-          "name_en": "Whole wheat bread with jam",
+          "name_en": "Rusks with jam",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -129604,7 +129555,7 @@
         {
           "id": "c4000001-0000-0000-0000-000000000015",
           "stagione_piatto": "sempre",
-          "name": "Succo darancia con pane",
+          "name": "Succo d’arancia con fette biscottate",
           "paese": "mediterraneo_generico",
           "steps": [
             "Componi la colazione con gli ingredienti indicati."
@@ -129613,7 +129564,7 @@
           "mercati": [
             "it"
           ],
-          "name_en": "Orange juice with bread",
+          "name_en": "Orange juice with rusks",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
@@ -131664,9 +131615,7 @@
             "Servi come spuntino, così com'è o leggermente preparato."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Fresh Coconut",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -139065,25 +139014,23 @@
         {
           "id": "d1000001-0000-0000-0000-000000000012",
           "stagione_piatto": "sempre",
-          "name": "Pane carasau con pomodoro",
+          "name": "Fette biscottate con pomodoro",
           "paese": "italia",
           "steps": [
-            "Bagna leggermente il pane carasau.",
-            "Condisci con pomodoro fresco e olio."
+            "Condisci il pomodoro fresco con olio e distribuiscilo sulle fette biscottate."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Pane carasau (Sardinian crisp bread) with tomato",
+          "name_en": "Rusks with tomato",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
           "ha_amido": true,
           "prep_min": 5,
           "steps_en": [
-            "Lightly dampen the pane carasau.",
-            "Season with fresh tomato and oil."
+            "Dress the fresh tomato with oil and spoon it over the rusks."
           ],
           "meal_slot": "colazione",
           "occasione": "quotidiano",
@@ -139098,8 +139045,7 @@
           "trasportabile": false,
           "ruolo_primario": "verdura",
           "steps_en_backup": [
-            "Lightly dampen the pane carasau.",
-            "Season with fresh tomato and oil."
+            "Dress the fresh tomato with oil and spoon it over the rusks."
           ],
           "contiene_glutine": true,
           "contiene_lattosio": false,
@@ -139115,25 +139061,25 @@
         {
           "id": "d1000001-0000-0000-0000-000000000013",
           "stagione_piatto": "sempre",
-          "name": "Friselle con pomodoro e origano",
+          "name": "Fette biscottate con pomodoro e origano",
           "paese": "italia",
           "steps": [
-            "Bagna le friselle.",
-            "Condisci con pomodoro a cubetti, olio e origano."
+            "Condisci il pomodoro a cubetti con olio e origano.",
+            "Distribuiscilo sulle fette biscottate."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Friselle (Apulian fried bread rings) with tomato and oregano",
+          "name_en": "Rusks with tomato and oregano",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
           "ha_amido": false,
           "prep_min": 5,
           "steps_en": [
-            "Dampen the friselle.",
-            "Season with diced tomato, oil and oregano."
+            "Dress the diced tomato with oil and oregano.",
+            "Spoon it over the rusks."
           ],
           "meal_slot": "colazione",
           "occasione": "quotidiano",
@@ -139147,8 +139093,8 @@
           "trasportabile": false,
           "ruolo_primario": "verdura",
           "steps_en_backup": [
-            "Dampen the friselle.",
-            "Season with diced tomato, oil and oregano."
+            "Dress the diced tomato with oil and oregano.",
+            "Spoon it over the rusks."
           ],
           "contiene_glutine": true,
           "contiene_lattosio": false,
@@ -154193,25 +154139,23 @@
         {
           "id": "f4000001-0000-0000-0000-000000000008",
           "stagione_piatto": "sempre",
-          "name": "Pane tostato con mandorle e banana",
+          "name": "Fette biscottate con mandorle e banana",
           "paese": "mediterraneo_generico",
           "steps": [
-            "Tosta il pane.",
-            "Servi con banana a fette e mandorle tritate."
+            "Servi le fette biscottate con banana a fette e mandorle tritate."
           ],
           "cucina": "europea",
           "mercati": [
             "it"
           ],
-          "name_en": "Toasted bread with almonds and banana",
+          "name_en": "Rusks with almonds and banana",
           "profilo": "neutro",
           "tecnica": "semplice",
           "famiglia": "neutra",
           "ha_amido": true,
           "prep_min": 5,
           "steps_en": [
-            "Toast the bread.",
-            "Serve with sliced banana and chopped almonds."
+            "Serve the rusks with sliced banana and chopped almonds."
           ],
           "meal_slot": "colazione",
           "occasione": "quotidiano",
@@ -154226,8 +154170,7 @@
           "trasportabile": false,
           "ruolo_primario": "frutta",
           "steps_en_backup": [
-            "Toast the bread.",
-            "Serve with sliced banana and chopped almonds."
+            "Serve the rusks with sliced banana and chopped almonds."
           ],
           "contiene_glutine": true,
           "contiene_lattosio": false,
@@ -155746,9 +155689,7 @@
             "Scola bene e servi caldo."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pearl barley",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -158656,8 +158597,8 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 9056,
-      "chiavi_distinte": 9056,
+      "conteggio": 9054,
+      "chiavi_distinte": 9054,
       "righe": [
         {
           "grams": 180,
@@ -173985,14 +173926,14 @@
           "food_id": "lime_sudam_it"
         },
         {
+          "grams": 60,
+          "dish_id": "878be54a-1e56-4a00-bc43-cc1691ae550c",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 20,
           "dish_id": "878be54a-1e56-4a00-bc43-cc1691ae550c",
           "food_id": "marmellata_it"
-        },
-        {
-          "grams": 60,
-          "dish_id": "878be54a-1e56-4a00-bc43-cc1691ae550c",
-          "food_id": "pane_senza_glutine_it"
         },
         {
           "grams": 5,
@@ -179000,14 +178941,14 @@
           "food_id": "caffe_it"
         },
         {
+          "grams": 50,
+          "dish_id": "a4900001-0000-0000-0000-000000000007",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 20,
           "dish_id": "a4900001-0000-0000-0000-000000000007",
           "food_id": "marmellata_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "a4900001-0000-0000-0000-000000000007",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 125,
@@ -184002,7 +183943,7 @@
         {
           "grams": 50,
           "dish_id": "b4a00001-0000-0000-0000-000000000002",
-          "food_id": "pane_comune_crea"
+          "food_id": "fette_biscottate_it"
         },
         {
           "grams": 30,
@@ -184025,14 +183966,14 @@
           "food_id": "albicocche_it"
         },
         {
+          "grams": 50,
+          "dish_id": "b4a00001-0000-0000-0000-000000000005",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 15,
           "dish_id": "b4a00001-0000-0000-0000-000000000005",
           "food_id": "marmellata_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "b4a00001-0000-0000-0000-000000000005",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 30,
@@ -184090,14 +184031,14 @@
           "food_id": "marmellata_it"
         },
         {
+          "grams": 50,
+          "dish_id": "b4a00001-0000-0000-0000-000000000012",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 15,
           "dish_id": "b4a00001-0000-0000-0000-000000000012",
           "food_id": "mandorle_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "b4a00001-0000-0000-0000-000000000012",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 80,
@@ -189780,11 +189721,6 @@
           "food_id": "171284"
         },
         {
-          "grams": 10,
-          "dish_id": "c0000001-0000-0000-0000-000000000001",
-          "food_id": "171413"
-        },
-        {
           "grams": 100,
           "dish_id": "c0000001-0000-0000-0000-000000000001",
           "food_id": "banana_it"
@@ -189810,14 +189746,14 @@
           "food_id": "cacao_it"
         },
         {
+          "grams": 50,
+          "dish_id": "c0000001-0000-0000-0000-000000000003",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 200,
           "dish_id": "c0000001-0000-0000-0000-000000000003",
           "food_id": "latte_ps_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "c0000001-0000-0000-0000-000000000003",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 5,
@@ -189840,11 +189776,6 @@
           "food_id": "171284"
         },
         {
-          "grams": 10,
-          "dish_id": "c0000001-0000-0000-0000-000000000005",
-          "food_id": "171413"
-        },
-        {
           "grams": 15,
           "dish_id": "c0000001-0000-0000-0000-000000000005",
           "food_id": "mandorle_it"
@@ -189860,14 +189791,14 @@
           "food_id": "171413"
         },
         {
+          "grams": 50,
+          "dish_id": "c0000001-0000-0000-0000-000000000006",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 8,
           "dish_id": "c0000001-0000-0000-0000-000000000006",
           "food_id": "miele_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "c0000001-0000-0000-0000-000000000006",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 50,
@@ -189900,14 +189831,14 @@
           "food_id": "cannella_it"
         },
         {
+          "grams": 50,
+          "dish_id": "c0000001-0000-0000-0000-000000000008",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 100,
           "dish_id": "c0000001-0000-0000-0000-000000000008",
           "food_id": "mela_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "c0000001-0000-0000-0000-000000000008",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 10,
@@ -192805,6 +192736,11 @@
           "food_id": "mirtilli_it"
         },
         {
+          "grams": 50,
+          "dish_id": "c4000001-0000-0000-0000-000000000006",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 15,
           "dish_id": "c4000001-0000-0000-0000-000000000006",
           "food_id": "miele_it"
@@ -192813,11 +192749,6 @@
           "grams": 15,
           "dish_id": "c4000001-0000-0000-0000-000000000006",
           "food_id": "noci_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "c4000001-0000-0000-0000-000000000006",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 125,
@@ -192830,14 +192761,14 @@
           "food_id": "more_it"
         },
         {
+          "grams": 50,
+          "dish_id": "c4000001-0000-0000-0000-000000000008",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 20,
           "dish_id": "c4000001-0000-0000-0000-000000000008",
           "food_id": "marmellata_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "c4000001-0000-0000-0000-000000000008",
-          "food_id": "pane_integrale_it"
         },
         {
           "grams": 40,
@@ -192877,7 +192808,7 @@
         {
           "grams": 50,
           "dish_id": "c4000001-0000-0000-0000-000000000015",
-          "food_id": "pane_comune_crea"
+          "food_id": "fette_biscottate_it"
         },
         {
           "grams": 150,
@@ -196252,7 +196183,7 @@
         {
           "grams": 50,
           "dish_id": "d1000001-0000-0000-0000-000000000012",
-          "food_id": "pane_carasau_it"
+          "food_id": "fette_biscottate_it"
         },
         {
           "grams": 80,
@@ -196272,7 +196203,7 @@
         {
           "grams": 50,
           "dish_id": "d1000001-0000-0000-0000-000000000013",
-          "food_id": "friselle_it"
+          "food_id": "fette_biscottate_it"
         },
         {
           "grams": 100,
@@ -202360,14 +202291,14 @@
           "food_id": "banana_it"
         },
         {
+          "grams": 50,
+          "dish_id": "f4000001-0000-0000-0000-000000000008",
+          "food_id": "fette_biscottate_it"
+        },
+        {
           "grams": 15,
           "dish_id": "f4000001-0000-0000-0000-000000000008",
           "food_id": "mandorle_it"
-        },
-        {
-          "grams": 50,
-          "dish_id": "f4000001-0000-0000-0000-000000000008",
-          "food_id": "pane_comune_crea"
         },
         {
           "grams": 125,
