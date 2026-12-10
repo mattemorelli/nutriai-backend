@@ -1,0 +1,79 @@
+fotografia,tema,id,piatto,slot,ingredienti,caricato_python,escluso_dalla_colazione_ab_per_pane,punti_overlay,campi_overlay
+2026-12-06-allergeni.json,"amido scondito, elenco della migrazione",09624782-535f-445a-836c-a34338a2b427,Pasta integrale,contorno,pasta integrale,si,no,5,"{""mercati"": []}"
+2026-12-06-allergeni.json,"amido scondito, elenco della migrazione",2d0adf98-0670-486e-985d-ddc3b11bc6b9,Farro perlato,contorno,farro perlato,si,no,5,"{""mercati"": []}"
+2026-12-06-allergeni.json,"amido scondito, elenco della migrazione",5c26e1c4-ebd3-4777-841a-21c6d4dd66f2,Couscous integrale,contorno,couscous integrale,si,no,5,"{""mercati"": []}"
+2026-12-06-allergeni.json,"amido scondito, elenco della migrazione",65e3b8ed-d956-4944-bdc7-f5d98051d2a2,Riso integrale,contorno,riso integrale,si,no,5,"{""mercati"": []}"
+2026-12-06-allergeni.json,lupini,85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa,"Lupini con finocchi, arancia e aceto",secondo,"olio di oliva aceto di vino arancia finocchio lupini pronti in salamoia, sgocciolati pepe nero prezzemolo",no,no,,{}
+2026-12-06-allergeni.json,pane a colazione,878be54a-1e56-4a00-bc43-cc1691ae550c,Pane senza glutine tostato con marmellata,colazione,marmellata pane senza glutine,si,si,,{}
+2026-12-06-allergeni.json,pane a colazione,a4900001-0000-0000-0000-000000000007,Caffè con pane e marmellata,colazione,caffe espresso marmellata pane,si,si,,{}
+2026-12-06-allergeni.json,pane a colazione,b4a00001-0000-0000-0000-000000000002,Pane con albicocche,colazione,albicocche pane,si,si,3,"{""mercati"": []}"
+2026-12-06-allergeni.json,pane a colazione,b4a00001-0000-0000-0000-000000000005,Pane con marmellata e albicocche,colazione,albicocche marmellata pane,si,si,1,"{""paese"": ""italia""}"
+2026-12-06-allergeni.json,pane a colazione,b4a00001-0000-0000-0000-000000000012,Pane tostato con prugne e mandorle,colazione,mandorle pane prugna,si,si,3,"{""mercati"": []}"
+2026-12-06-allergeni.json,olio nello yogurt,c0000001-0000-0000-0000-000000000001,Yogurt con cereali e banana,colazione,yogurt bianco olio di oliva banana cornflakes,si,no,4,{}
+2026-12-06-allergeni.json,pane a colazione,c0000001-0000-0000-0000-000000000003,Latte e cacao con pane,colazione,cacao in polvere latte parzialmente scremato pane,si,si,,{}
+2026-12-06-allergeni.json,"pane a colazione, eccezione uova strapazzate",c0000001-0000-0000-0000-000000000004,Uova strapazzate con pane,colazione,olio di oliva pane uovo,si,si,1,"{""paese"": ""italia""}"
+2026-12-06-allergeni.json,olio nello yogurt,c0000001-0000-0000-0000-000000000005,Yogurt con mandorle e miele,colazione,yogurt bianco olio di oliva mandorle miele,si,no,"1,4","{""paese"": ""italia"", ""ruoli_coperti"": [""latticino""]}"
+2026-12-06-allergeni.json,pane a colazione,c0000001-0000-0000-0000-000000000006,Pane con ricotta e miele,colazione,olio di oliva miele pane ricotta,si,si,4,{}
+2026-12-06-allergeni.json,pane a colazione,c0000001-0000-0000-0000-000000000008,Pane con mela e cannella,colazione,olio di oliva cannella mela pane,si,si,3,"{""mercati"": []}"
+2026-12-06-allergeni.json,lupini,c1000001-0000-0000-0000-000000000005,Riso con lupini e verdure,primo,"riso bianco zucchina olio di oliva lupini pronti in salamoia, sgocciolati",no,no,,{}
+2026-12-06-allergeni.json,granchio,c1000001-0000-0000-0000-000000000013,Pasta con granchio,primo,pasta secca pomodoro olio di oliva granchio,si,no,,{}
+2026-12-06-allergeni.json,crescione,c1000001-0000-0000-0000-000000000017,Pasta con crescione e limone,primo,pasta secca olio di oliva crescione limone,si,no,,{}
+2026-12-06-allergeni.json,crescione,c2000001-0000-0000-0000-000000000041,Vitello magro con crescione e maggiorana,secondo,olio di oliva crescione maggiorana vitello magro,si,no,,{}
+2026-12-06-allergeni.json,crescione,c2000001-0000-0000-0000-000000000042,Platessa con crescione e maggiorana,secondo,olio di oliva crescione maggiorana platessa,si,no,,{}
+2026-12-06-allergeni.json,anatra,c2000001-0000-0000-0000-000000000044,Petto di anatra con scarola e salvia,secondo,olio di oliva petto di anatra salvia scarola,si,no,,{}
+2026-12-06-allergeni.json,quaglia,c2000001-0000-0000-0000-000000000047,Quaglia con rape rosse e salvia,secondo,olio di oliva quaglia rape rosse salvia,si,no,,{}
+2026-12-06-allergeni.json,quaglia,c2000001-0000-0000-0000-000000000050,Quaglia con rape rosse e rosmarino,secondo,olio di oliva quaglia rape rosse rosmarino,si,no,,{}
+2026-12-06-allergeni.json,anatra,c2000001-0000-0000-0000-000000000052,Petto di anatra con cavolini di Bruxelles e rosmarino,secondo,olio di oliva petto di anatra cavolini di bruxelles rosmarino,si,no,,{}
+2026-12-06-allergeni.json,capesante,c2000001-0000-0000-0000-000000000054,Capesante con cavolini di Bruxelles e salvia,secondo,olio di oliva capesante cavolini di bruxelles salvia,si,no,,{}
+2026-12-06-allergeni.json,quaglia,c2000001-0000-0000-0000-000000000057,Quaglia con porro e timo,secondo,olio di oliva porro quaglia timo fresco,si,no,,{}
+2026-12-06-allergeni.json,anatra,c2000001-0000-0000-0000-000000000060,Petto di anatra con rape rosse e maggiorana,secondo,olio di oliva petto di anatra maggiorana rape rosse,si,no,,{}
+2026-12-06-allergeni.json,crescione,c2000001-0000-0000-0000-000000000065,Vitello magro con crescione e rosmarino,secondo,olio di oliva crescione rosmarino vitello magro,si,no,,{}
+2026-12-06-allergeni.json,quaglia,c2000001-0000-0000-0000-000000000068,Quaglia con scarola e maggiorana,secondo,olio di oliva maggiorana quaglia scarola,si,no,,{}
+2026-12-06-allergeni.json,crescione,c3000001-0000-0000-0000-000000000002,Crescione in insalata,contorno,olio di oliva crescione,si,no,,{}
+2026-12-06-allergeni.json,pane a colazione,c4000001-0000-0000-0000-000000000006,Pane con miele e noci,colazione,miele noci pane,si,si,1,"{""paese"": ""italia""}"
+2026-12-06-allergeni.json,pane a colazione,c4000001-0000-0000-0000-000000000008,Pane integrale con marmellata,colazione,marmellata pane integrale,si,si,,{}
+2026-12-06-allergeni.json,pane a colazione,c4000001-0000-0000-0000-000000000015,Succo darancia con pane,colazione,pane succo di arancia,si,si,3,"{""mercati"": []}"
+2026-12-06-allergeni.json,cocco fresco,c5000001-0000-0000-0000-000000000013,Cocco fresco,spuntino,cocco fresco,si,no,,{}
+2026-12-06-allergeni.json,pane a colazione,d1000001-0000-0000-0000-000000000012,Pane carasau con pomodoro,colazione,pomodoro olio di oliva pane carasau,si,si,3,"{""meal_slot"": ""spuntino""}"
+2026-12-06-allergeni.json,pane a colazione,d1000001-0000-0000-0000-000000000013,Friselle con pomodoro e origano,colazione,pomodoro origano secco olio di oliva friselle,si,no,3,"{""meal_slot"": ""spuntino""}"
+2026-12-06-allergeni.json,pane a colazione,f4000001-0000-0000-0000-000000000008,Pane tostato con mandorle e banana,colazione,banana mandorle pane,si,si,3,"{""mercati"": []}"
+2026-12-06-allergeni.json,"amido scondito, elenco della migrazione",f7126097-76f3-4155-a0f1-cc2faf3119b5,Orzo perlato,contorno,orzo perlato,si,no,5,"{""mercati"": []}"
+2026-12-10-dopo.json,"amido scondito, elenco della migrazione",09624782-535f-445a-836c-a34338a2b427,Pasta integrale,contorno,pasta integrale,si,no,5,"{""mercati"": []}"
+2026-12-10-dopo.json,"amido scondito, elenco della migrazione",2d0adf98-0670-486e-985d-ddc3b11bc6b9,Farro perlato,contorno,farro perlato,si,no,5,"{""mercati"": []}"
+2026-12-10-dopo.json,"amido scondito, elenco della migrazione",5c26e1c4-ebd3-4777-841a-21c6d4dd66f2,Couscous integrale,contorno,couscous integrale,si,no,5,"{""mercati"": []}"
+2026-12-10-dopo.json,"amido scondito, elenco della migrazione",65e3b8ed-d956-4944-bdc7-f5d98051d2a2,Riso integrale,contorno,riso integrale,si,no,5,"{""mercati"": []}"
+2026-12-10-dopo.json,lupini,85e5ecfa-f2c7-4f03-9ada-8bc932e5b0fa,"Lupini con finocchi, arancia e aceto",secondo,"olio di oliva aceto di vino arancia finocchio lupini pronti in salamoia, sgocciolati pepe nero prezzemolo",no,no,,{}
+2026-12-10-dopo.json,pane a colazione,878be54a-1e56-4a00-bc43-cc1691ae550c,Pane senza glutine tostato con marmellata,colazione,marmellata pane senza glutine,si,si,,{}
+2026-12-10-dopo.json,pane a colazione,a4900001-0000-0000-0000-000000000007,Caffè con pane e marmellata,colazione,caffe espresso marmellata pane,si,si,,{}
+2026-12-10-dopo.json,pane a colazione,b4a00001-0000-0000-0000-000000000002,Pane con albicocche,colazione,albicocche pane,si,si,3,"{""mercati"": []}"
+2026-12-10-dopo.json,pane a colazione,b4a00001-0000-0000-0000-000000000005,Pane con marmellata e albicocche,colazione,albicocche marmellata pane,si,si,1,"{""paese"": ""italia""}"
+2026-12-10-dopo.json,pane a colazione,b4a00001-0000-0000-0000-000000000012,Pane tostato con prugne e mandorle,colazione,mandorle pane prugna,si,si,3,"{""mercati"": []}"
+2026-12-10-dopo.json,olio nello yogurt,c0000001-0000-0000-0000-000000000001,Yogurt con cereali e banana,colazione,yogurt bianco olio di oliva banana cornflakes,si,no,4,{}
+2026-12-10-dopo.json,pane a colazione,c0000001-0000-0000-0000-000000000003,Latte e cacao con pane,colazione,cacao in polvere latte parzialmente scremato pane,si,si,,{}
+2026-12-10-dopo.json,"pane a colazione, eccezione uova strapazzate",c0000001-0000-0000-0000-000000000004,Uova strapazzate con pane,colazione,olio di oliva pane uovo,si,si,1,"{""paese"": ""italia""}"
+2026-12-10-dopo.json,olio nello yogurt,c0000001-0000-0000-0000-000000000005,Yogurt con mandorle e miele,colazione,yogurt bianco olio di oliva mandorle miele,si,no,"1,4","{""paese"": ""italia"", ""ruoli_coperti"": [""latticino""]}"
+2026-12-10-dopo.json,pane a colazione,c0000001-0000-0000-0000-000000000006,Pane con ricotta e miele,colazione,olio di oliva miele pane ricotta,si,si,4,{}
+2026-12-10-dopo.json,pane a colazione,c0000001-0000-0000-0000-000000000008,Pane con mela e cannella,colazione,olio di oliva cannella mela pane,si,si,3,"{""mercati"": []}"
+2026-12-10-dopo.json,lupini,c1000001-0000-0000-0000-000000000005,Riso con lupini e verdure,primo,"riso bianco zucchina olio di oliva lupini pronti in salamoia, sgocciolati",no,no,,{}
+2026-12-10-dopo.json,granchio,c1000001-0000-0000-0000-000000000013,Pasta con granchio,primo,pasta secca pomodoro olio di oliva granchio,si,no,,{}
+2026-12-10-dopo.json,crescione,c1000001-0000-0000-0000-000000000017,Pasta con crescione e limone,primo,pasta secca olio di oliva crescione limone,si,no,,{}
+2026-12-10-dopo.json,crescione,c2000001-0000-0000-0000-000000000041,Vitello magro con crescione e maggiorana,secondo,olio di oliva crescione maggiorana vitello magro,si,no,,{}
+2026-12-10-dopo.json,crescione,c2000001-0000-0000-0000-000000000042,Platessa con crescione e maggiorana,secondo,olio di oliva crescione maggiorana platessa,si,no,,{}
+2026-12-10-dopo.json,anatra,c2000001-0000-0000-0000-000000000044,Petto di anatra con scarola e salvia,secondo,olio di oliva petto di anatra salvia scarola,si,no,,{}
+2026-12-10-dopo.json,quaglia,c2000001-0000-0000-0000-000000000047,Quaglia con rape rosse e salvia,secondo,olio di oliva quaglia rape rosse salvia,si,no,,{}
+2026-12-10-dopo.json,quaglia,c2000001-0000-0000-0000-000000000050,Quaglia con rape rosse e rosmarino,secondo,olio di oliva quaglia rape rosse rosmarino,si,no,,{}
+2026-12-10-dopo.json,anatra,c2000001-0000-0000-0000-000000000052,Petto di anatra con cavolini di Bruxelles e rosmarino,secondo,olio di oliva petto di anatra cavolini di bruxelles rosmarino,si,no,,{}
+2026-12-10-dopo.json,capesante,c2000001-0000-0000-0000-000000000054,Capesante con cavolini di Bruxelles e salvia,secondo,olio di oliva capesante cavolini di bruxelles salvia,si,no,,{}
+2026-12-10-dopo.json,quaglia,c2000001-0000-0000-0000-000000000057,Quaglia con porro e timo,secondo,olio di oliva porro quaglia timo fresco,si,no,,{}
+2026-12-10-dopo.json,anatra,c2000001-0000-0000-0000-000000000060,Petto di anatra con rape rosse e maggiorana,secondo,olio di oliva petto di anatra maggiorana rape rosse,si,no,,{}
+2026-12-10-dopo.json,crescione,c2000001-0000-0000-0000-000000000065,Vitello magro con crescione e rosmarino,secondo,olio di oliva crescione rosmarino vitello magro,si,no,,{}
+2026-12-10-dopo.json,quaglia,c2000001-0000-0000-0000-000000000068,Quaglia con scarola e maggiorana,secondo,olio di oliva maggiorana quaglia scarola,si,no,,{}
+2026-12-10-dopo.json,crescione,c3000001-0000-0000-0000-000000000002,Crescione in insalata,contorno,olio di oliva crescione,si,no,,{}
+2026-12-10-dopo.json,pane a colazione,c4000001-0000-0000-0000-000000000006,Pane con miele e noci,colazione,miele noci pane,si,si,1,"{""paese"": ""italia""}"
+2026-12-10-dopo.json,pane a colazione,c4000001-0000-0000-0000-000000000008,Pane integrale con marmellata,colazione,marmellata pane integrale,si,si,,{}
+2026-12-10-dopo.json,pane a colazione,c4000001-0000-0000-0000-000000000015,Succo darancia con pane,colazione,pane succo di arancia,si,si,3,"{""mercati"": []}"
+2026-12-10-dopo.json,cocco fresco,c5000001-0000-0000-0000-000000000013,Cocco fresco,spuntino,cocco fresco,si,no,,{}
+2026-12-10-dopo.json,pane a colazione,d1000001-0000-0000-0000-000000000012,Pane carasau con pomodoro,colazione,pomodoro olio di oliva pane carasau,si,si,3,"{""meal_slot"": ""spuntino""}"
+2026-12-10-dopo.json,pane a colazione,d1000001-0000-0000-0000-000000000013,Friselle con pomodoro e origano,colazione,pomodoro origano secco olio di oliva friselle,si,no,3,"{""meal_slot"": ""spuntino""}"
+2026-12-10-dopo.json,pane a colazione,f4000001-0000-0000-0000-000000000008,Pane tostato con mandorle e banana,colazione,banana mandorle pane,si,si,3,"{""mercati"": []}"
+2026-12-10-dopo.json,"amido scondito, elenco della migrazione",f7126097-76f3-4155-a0f1-cc2faf3119b5,Orzo perlato,contorno,orzo perlato,si,no,5,"{""mercati"": []}"

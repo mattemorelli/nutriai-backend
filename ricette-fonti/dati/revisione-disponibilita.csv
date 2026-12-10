@@ -1,0 +1,115 @@
+fotografia,scenario,tipo,gruppo,quanti
+2026-12-06-allergeni.json,attuale,gruppo proteico,carne_rossa,20
+2026-12-06-allergeni.json,attuale,principali con ruolo proteina,carne_rossa,20
+2026-12-06-allergeni.json,attuale,gruppo proteico,carne_bianca,41
+2026-12-06-allergeni.json,attuale,principali con ruolo proteina,carne_bianca,41
+2026-12-06-allergeni.json,attuale,gruppo proteico,pesce,82
+2026-12-06-allergeni.json,attuale,principali con ruolo proteina,pesce,82
+2026-12-06-allergeni.json,attuale,gruppo proteico,uova,22
+2026-12-06-allergeni.json,attuale,principali con ruolo proteina,uova,19
+2026-12-06-allergeni.json,attuale,gruppo proteico,legumi,68
+2026-12-06-allergeni.json,attuale,principali con ruolo proteina,legumi,59
+2026-12-06-allergeni.json,attuale,gruppo proteico,formaggio,43
+2026-12-06-allergeni.json,attuale,principali con ruolo proteina,formaggio,1
+2026-12-06-allergeni.json,attuale,pasto,colazione,59
+2026-12-06-allergeni.json,attuale,pasto,pranzo,370
+2026-12-06-allergeni.json,attuale,pasto,cena,370
+2026-12-06-allergeni.json,attuale,pasto,spuntino,52
+2026-12-06-allergeni.json,attuale,portata,primo,66
+2026-12-06-allergeni.json,attuale,portata,secondo,202
+2026-12-06-allergeni.json,attuale,portata,contorno,102
+2026-12-06-allergeni.json,senza tutti i D,gruppo proteico,carne_rossa,2
+2026-12-06-allergeni.json,senza tutti i D,principali con ruolo proteina,carne_rossa,2
+2026-12-06-allergeni.json,senza tutti i D,gruppo proteico,carne_bianca,3
+2026-12-06-allergeni.json,senza tutti i D,principali con ruolo proteina,carne_bianca,3
+2026-12-06-allergeni.json,senza tutti i D,gruppo proteico,pesce,16
+2026-12-06-allergeni.json,senza tutti i D,principali con ruolo proteina,pesce,16
+2026-12-06-allergeni.json,senza tutti i D,gruppo proteico,uova,8
+2026-12-06-allergeni.json,senza tutti i D,principali con ruolo proteina,uova,7
+2026-12-06-allergeni.json,senza tutti i D,gruppo proteico,legumi,8
+2026-12-06-allergeni.json,senza tutti i D,principali con ruolo proteina,legumi,7
+2026-12-06-allergeni.json,senza tutti i D,gruppo proteico,formaggio,10
+2026-12-06-allergeni.json,senza tutti i D,principali con ruolo proteina,formaggio,0
+2026-12-06-allergeni.json,senza tutti i D,pasto,colazione,6
+2026-12-06-allergeni.json,senza tutti i D,pasto,pranzo,70
+2026-12-06-allergeni.json,senza tutti i D,pasto,cena,70
+2026-12-06-allergeni.json,senza tutti i D,pasto,spuntino,4
+2026-12-06-allergeni.json,senza tutti i D,portata,primo,9
+2026-12-06-allergeni.json,senza tutti i D,portata,secondo,32
+2026-12-06-allergeni.json,senza tutti i D,portata,contorno,29
+2026-12-06-allergeni.json,senza i D con motivazione concreta,gruppo proteico,carne_rossa,17
+2026-12-06-allergeni.json,senza i D con motivazione concreta,principali con ruolo proteina,carne_rossa,17
+2026-12-06-allergeni.json,senza i D con motivazione concreta,gruppo proteico,carne_bianca,34
+2026-12-06-allergeni.json,senza i D con motivazione concreta,principali con ruolo proteina,carne_bianca,34
+2026-12-06-allergeni.json,senza i D con motivazione concreta,gruppo proteico,pesce,78
+2026-12-06-allergeni.json,senza i D con motivazione concreta,principali con ruolo proteina,pesce,78
+2026-12-06-allergeni.json,senza i D con motivazione concreta,gruppo proteico,uova,22
+2026-12-06-allergeni.json,senza i D con motivazione concreta,principali con ruolo proteina,uova,19
+2026-12-06-allergeni.json,senza i D con motivazione concreta,gruppo proteico,legumi,68
+2026-12-06-allergeni.json,senza i D con motivazione concreta,principali con ruolo proteina,legumi,59
+2026-12-06-allergeni.json,senza i D con motivazione concreta,gruppo proteico,formaggio,41
+2026-12-06-allergeni.json,senza i D con motivazione concreta,principali con ruolo proteina,formaggio,1
+2026-12-06-allergeni.json,senza i D con motivazione concreta,pasto,colazione,46
+2026-12-06-allergeni.json,senza i D con motivazione concreta,pasto,pranzo,349
+2026-12-06-allergeni.json,senza i D con motivazione concreta,pasto,cena,349
+2026-12-06-allergeni.json,senza i D con motivazione concreta,pasto,spuntino,51
+2026-12-06-allergeni.json,senza i D con motivazione concreta,portata,primo,64
+2026-12-06-allergeni.json,senza i D con motivazione concreta,portata,secondo,189
+2026-12-06-allergeni.json,senza i D con motivazione concreta,portata,contorno,96
+2026-12-10-dopo.json,attuale,gruppo proteico,carne_rossa,20
+2026-12-10-dopo.json,attuale,principali con ruolo proteina,carne_rossa,20
+2026-12-10-dopo.json,attuale,gruppo proteico,carne_bianca,41
+2026-12-10-dopo.json,attuale,principali con ruolo proteina,carne_bianca,41
+2026-12-10-dopo.json,attuale,gruppo proteico,pesce,82
+2026-12-10-dopo.json,attuale,principali con ruolo proteina,pesce,82
+2026-12-10-dopo.json,attuale,gruppo proteico,uova,22
+2026-12-10-dopo.json,attuale,principali con ruolo proteina,uova,19
+2026-12-10-dopo.json,attuale,gruppo proteico,legumi,68
+2026-12-10-dopo.json,attuale,principali con ruolo proteina,legumi,59
+2026-12-10-dopo.json,attuale,gruppo proteico,formaggio,43
+2026-12-10-dopo.json,attuale,principali con ruolo proteina,formaggio,1
+2026-12-10-dopo.json,attuale,pasto,colazione,59
+2026-12-10-dopo.json,attuale,pasto,pranzo,368
+2026-12-10-dopo.json,attuale,pasto,cena,368
+2026-12-10-dopo.json,attuale,pasto,spuntino,52
+2026-12-10-dopo.json,attuale,portata,primo,64
+2026-12-10-dopo.json,attuale,portata,secondo,202
+2026-12-10-dopo.json,attuale,portata,contorno,102
+2026-12-10-dopo.json,senza tutti i D,gruppo proteico,carne_rossa,2
+2026-12-10-dopo.json,senza tutti i D,principali con ruolo proteina,carne_rossa,2
+2026-12-10-dopo.json,senza tutti i D,gruppo proteico,carne_bianca,3
+2026-12-10-dopo.json,senza tutti i D,principali con ruolo proteina,carne_bianca,3
+2026-12-10-dopo.json,senza tutti i D,gruppo proteico,pesce,16
+2026-12-10-dopo.json,senza tutti i D,principali con ruolo proteina,pesce,16
+2026-12-10-dopo.json,senza tutti i D,gruppo proteico,uova,8
+2026-12-10-dopo.json,senza tutti i D,principali con ruolo proteina,uova,7
+2026-12-10-dopo.json,senza tutti i D,gruppo proteico,legumi,8
+2026-12-10-dopo.json,senza tutti i D,principali con ruolo proteina,legumi,7
+2026-12-10-dopo.json,senza tutti i D,gruppo proteico,formaggio,10
+2026-12-10-dopo.json,senza tutti i D,principali con ruolo proteina,formaggio,0
+2026-12-10-dopo.json,senza tutti i D,pasto,colazione,6
+2026-12-10-dopo.json,senza tutti i D,pasto,pranzo,70
+2026-12-10-dopo.json,senza tutti i D,pasto,cena,70
+2026-12-10-dopo.json,senza tutti i D,pasto,spuntino,4
+2026-12-10-dopo.json,senza tutti i D,portata,primo,9
+2026-12-10-dopo.json,senza tutti i D,portata,secondo,32
+2026-12-10-dopo.json,senza tutti i D,portata,contorno,29
+2026-12-10-dopo.json,senza i D con motivazione concreta,gruppo proteico,carne_rossa,17
+2026-12-10-dopo.json,senza i D con motivazione concreta,principali con ruolo proteina,carne_rossa,17
+2026-12-10-dopo.json,senza i D con motivazione concreta,gruppo proteico,carne_bianca,34
+2026-12-10-dopo.json,senza i D con motivazione concreta,principali con ruolo proteina,carne_bianca,34
+2026-12-10-dopo.json,senza i D con motivazione concreta,gruppo proteico,pesce,78
+2026-12-10-dopo.json,senza i D con motivazione concreta,principali con ruolo proteina,pesce,78
+2026-12-10-dopo.json,senza i D con motivazione concreta,gruppo proteico,uova,22
+2026-12-10-dopo.json,senza i D con motivazione concreta,principali con ruolo proteina,uova,19
+2026-12-10-dopo.json,senza i D con motivazione concreta,gruppo proteico,legumi,68
+2026-12-10-dopo.json,senza i D con motivazione concreta,principali con ruolo proteina,legumi,59
+2026-12-10-dopo.json,senza i D con motivazione concreta,gruppo proteico,formaggio,41
+2026-12-10-dopo.json,senza i D con motivazione concreta,principali con ruolo proteina,formaggio,1
+2026-12-10-dopo.json,senza i D con motivazione concreta,pasto,colazione,46
+2026-12-10-dopo.json,senza i D con motivazione concreta,pasto,pranzo,347
+2026-12-10-dopo.json,senza i D con motivazione concreta,pasto,cena,347
+2026-12-10-dopo.json,senza i D con motivazione concreta,pasto,spuntino,51
+2026-12-10-dopo.json,senza i D con motivazione concreta,portata,primo,62
+2026-12-10-dopo.json,senza i D con motivazione concreta,portata,secondo,189
+2026-12-10-dopo.json,senza i D con motivazione concreta,portata,contorno,96
