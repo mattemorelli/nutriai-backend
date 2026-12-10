@@ -62,8 +62,8 @@
         "zinc_mg_100g",
         "zinc_mg_100g_stimato"
       ],
-      "conteggio": 580,
-      "chiavi_distinte": 580,
+      "conteggio": 581,
+      "chiavi_distinte": 581,
       "righe": [
         {
           "id": "167533",
@@ -47492,6 +47492,112 @@
             "precisazione": "Stima di zuccheri liberi,non analisi degli ingredienti di ogni prodotto."
           },
           "componente_colazione": false
+        },
+        {
+          "id": "fette_biscottate_sg_it",
+          "name": "Fette biscottate senza glutine",
+          "slug": "fette_biscottate_senza_glutine",
+          "stato": "cotto",
+          "unita": "confezione",
+          "source": "CREA",
+          "aliases": [],
+          "name_en": "Gluten-free rusks",
+          "name_it": "Fette biscottate senza glutine",
+          "reparto": "Pantry",
+          "fat_100g": 8.2,
+          "sinonimi": [
+            "fette biscottate senza glutine"
+          ],
+          "carb_100g": 74.7,
+          "kcal_100g": 408,
+          "prezzo_kg": 8,
+          "salt_100g": 1.3,
+          "fibre_100g": 3.5,
+          "sugar_100g": 6.5,
+          "updated_at": "2026-07-30T14:16:07.557277+00:00",
+          "green_score": null,
+          "peso_pezzo_g": 300,
+          "prezzo_fonte": "stima",
+          "protein_100g": 10.6,
+          "sat_fat_100g": 1.8,
+          "co2_kg_per_kg": null,
+          "acqua_l_per_kg": null,
+          "sat_fat_stimato": false,
+          "fonte_ambientale": null,
+          "categoria_impatto": "cereali",
+          "prezzo_aggiornato": "2026-08-20",
+          "calcium_mg_100g": 55,
+          "calcium_mg_100g_stimato": false,
+          "iron_mg_100g": 3.8,
+          "iron_mg_100g_stimato": false,
+          "zinc_mg_100g": 1.1,
+          "zinc_mg_100g_stimato": true,
+          "folate_ug_dfe_100g": 103,
+          "folate_ug_dfe_100g_stimato": true,
+          "vitamin_b12_ug_100g": 0.18,
+          "vitamin_b12_ug_100g_stimato": true,
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": null,
+          "vitamin_d_ug_100g_stimato": false,
+          "epa_dha_mg_100g": null,
+          "epa_dha_mg_100g_stimato": false,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "CREA Tabelle2019,alimento 001500,nutriente 210",
+              "codice_origine": "001500",
+              "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/001500",
+              "stimato": false,
+              "motivazione": "Scheda italiana con identità e stato corrispondenti; USDA non identifica con certezza questo alimento italiano.",
+              "unita": "mg"
+            },
+            "iron_mg_100g": {
+              "fonte": "CREA Tabelle2019,alimento 001500,nutriente 225",
+              "codice_origine": "001500",
+              "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/001500",
+              "stimato": false,
+              "motivazione": "Scheda italiana con identità e stato corrispondenti; USDA non identifica con certezza questo alimento italiano.",
+              "unita": "mg"
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA SR Legacy2018-04",
+              "codice_origine": "174981",
+              "alimento_origine": "Crackers, rusk toast",
+              "nutriente_origine": "1095",
+              "url": "https://fdc.nal.usda.gov/food-details/174981/nutrients",
+              "unita_origine": "mg",
+              "motivazione": "Fette biscottate stimate da rusk toast,prodotto secco cotto.",
+              "stimato": true
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA SR Legacy2018-04",
+              "codice_origine": "174981",
+              "alimento_origine": "Crackers, rusk toast",
+              "nutriente_origine": "1190",
+              "url": "https://fdc.nal.usda.gov/food-details/174981/nutrients",
+              "unita_origine": "µg",
+              "motivazione": "Fette biscottate stimate da rusk toast,prodotto secco cotto.",
+              "stimato": true
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA SR Legacy2018-04",
+              "codice_origine": "174981",
+              "alimento_origine": "Crackers, rusk toast",
+              "nutriente_origine": "1178",
+              "url": "https://fdc.nal.usda.gov/food-details/174981/nutrients",
+              "unita_origine": "µg",
+              "motivazione": "Fette biscottate stimate da rusk toast,prodotto secco cotto.",
+              "stimato": true
+            }
+          },
+          "free_sugar_g_100g": 6.5,
+          "free_sugar_g_100g_stimato": true,
+          "free_sugar_fonte": {
+            "fonte": "OMS definizione;regola progetto5novembre2026",
+            "metodo": "Tutti gli zuccheri del composto da forno/cereale pronti come limite prudente;NULL se dato totale assente.",
+            "precisazione": "Stima di zuccheri liberi,non analisi degli ingredienti di ogni prodotto."
+          },
+          "componente_colazione": true
         }
       ]
     },
@@ -48454,7 +48560,7 @@
         {
           "id": "03c98967-79eb-5c75-b686-dcf32772733d",
           "stagione_piatto": "estate",
-          "name": "Lenticchie con finocchi e limone",
+          "name": "Lenticchie con carote",
           "name_en": "Lentils with fennel and lemon",
           "meal_slot": "secondo",
           "prep_min": 6,
@@ -48479,11 +48585,9 @@
           "attrezzi_da_controllare": false,
           "trasportabile": true,
           "steps": [
-            "Scola le lenticchie già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
-            "Lava finocchi sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
-            "Affetta i finocchi molto sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
-            "Mescola olio, succo di limone e sale per 1 min, perché il condimento abbia una consistenza uniforme prima dell’assemblaggio.",
-            "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+            "Scola le lenticchie già cotte.",
+            "Taglia le carote a rondelle e cuocile in padella con l'olio per 8 minuti.",
+            "Unisci le lenticchie, sala e scalda per 3 minuti."
           ],
           "steps_en": [
             "Drain the lentils, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
@@ -49230,9 +49334,7 @@
             "Cuoci le sarde 5 minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pan-cooked sardines with fennel",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -50202,7 +50304,7 @@
         {
           "id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
           "stagione_piatto": "sempre",
-          "name": "Borlotti con finocchi e arancia",
+          "name": "Borlotti con pomodoro e cipolla",
           "name_en": "Borlotti beans with fennel and orange",
           "meal_slot": "secondo",
           "prep_min": 8,
@@ -50227,13 +50329,10 @@
           "attrezzi_da_controllare": false,
           "trasportabile": true,
           "steps": [
-            "Scola i borlotti già cotti senza sale per 1 min, perché il liquido in eccesso diluirebbe il condimento finale.",
-            "Lava finocchi e arancia sotto acqua corrente per 1 min, perché le superfici pulite siano pronte per il consumo a crudo.",
-            "Affetta i finocchi molto sottilmente per 2 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
-            "Sbuccia l’arancia per 1 min, perché la parte bianca più spessa renderebbe amari gli spicchi nella ciotola.",
-            "Taglia gli spicchi di arancia a pezzi per 1 min, perché pezzi regolari si distribuiscano tra i legumi senza coprirne il sapore.",
-            "Emulsiona olio, succo di limone e sale per 1 min, perché il condimento avvolga gli ingredienti senza ristagnare.",
-            "Condisci i legumi e gli ingredienti preparati con l’emulsione per 1 min, perché ogni porzione abbia lo stesso equilibrio di sapori."
+            "Scola i borlotti già cotti.",
+            "Affetta la cipolla e falla appassire in padella con l'olio per 5 minuti.",
+            "Aggiungi il pomodoro a pezzi e cuoci 5 minuti.",
+            "Unisci i borlotti, sala e scalda per 3 minuti."
           ],
           "steps_en": [
             "Drain the borlotti beans, already cooked without salt, for 1 min, because excess cooking liquid would dilute the final dressing.",
@@ -51177,9 +51276,7 @@
             "Cuoci insieme."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Sardines with fennel",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -51855,16 +51952,12 @@
         {
           "id": "11111111-0001-0002-0001-000000000002",
           "stagione_piatto": "sempre",
-          "name": "Pollo con due contorni",
+          "name": "Pollo con broccoli in padella",
           "paese": "italia",
           "steps": [
-            "Asciuga bene 2 cosce di pollo con carta da cucina e salale.",
-            "Mettile in padella fredda con la pelle verso il basso, poi accendi il fuoco a fiamma media: cuoci otto-dieci minuti senza toccarle, finché la pelle è dorata e croccante.",
-            "Gira il pollo, cuoci altri due minuti, poi elimina il grasso in eccesso dalla padella.",
-            "Sfuma con il succo di un limone e un bicchierino di vino bianco, lasciando che il liquido si riduca leggermente.",
-            "Aggiungi 250g di broccoli a cimette, copri con un coperchio e cuoci dieci minuti a fuoco basso.",
-            "A parte, salta 200g di spinaci in padella con uno spicchio d'aglio per due minuti.",
-            "Servi il pollo con il suo sughetto, i broccoli e gli spinaci a fianco."
+            "Taglia il petto di pollo a pezzi e salalo.",
+            "Cuoci i broccoli a cimette in padella con metà dell'olio e un goccio d'acqua per 8 minuti.",
+            "Aggiungi il pollo con l'olio rimasto e cuoci 8-10 minuti, finché è cotto anche al centro."
           ],
           "cucina": "europea",
           "mercati": [
@@ -53194,9 +53287,7 @@
           "prep_min": 8,
           "cucina": "europea",
           "paese": "italia",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "profilo": "mediterraneo",
           "famiglia": "mediterranea",
           "tecnica": "semplice",
@@ -53590,9 +53681,7 @@
             "Stufa le cipolle e sfuma con aceto."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Sweet and sour mackerel",
           "profilo": "europeo-leggero",
           "tecnica": "semplice",
@@ -54023,9 +54112,7 @@
             "Guarnisci con banana."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rice cream with fruit",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -55177,9 +55264,7 @@
           "prep_min": 10,
           "cucina": "europea",
           "paese": "italia",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "profilo": "mediterraneo",
           "famiglia": "mediterranea",
           "tecnica": "semplice",
@@ -55287,15 +55372,12 @@
         {
           "id": "22222222-0001-0002-0001-000000000002",
           "stagione_piatto": "sempre",
-          "name": "Merluzzo con due contorni",
+          "name": "Merluzzo con patate",
           "paese": "italia",
           "steps": [
             "Accendi il forno a 200°C.",
-            "Disponi i filetti di merluzzo (circa 180g a persona) su una teglia foderata, condisci con un filo d'olio, succo di limone e un pizzico di sale.",
-            "Inforna per dodici minuti, finché il pesce si sfalda facilmente con una forchetta.",
-            "Nel frattempo, taglia 200g di broccoli a cimette e saltali in padella con uno spicchio d'aglio e un filo d'olio per sei minuti.",
-            "Cuoci 200g di cavolfiore a cimette al vapore per otto minuti, finché è morbido ma non sfatto.",
-            "Servi il merluzzo caldo con i due contorni a fianco."
+            "Taglia le patate a spicchi, condiscile con metà dell'olio e infornale per 20 minuti.",
+            "Aggiungi il merluzzo con l'olio rimasto e un pizzico di sale e cuoci altri 12-15 minuti, finché si sfalda con la forchetta."
           ],
           "cucina": "europea",
           "mercati": [
@@ -56274,7 +56356,7 @@
         {
           "id": "25090ed6-64bc-5835-b8ec-4bb6ac3a28f7",
           "stagione_piatto": "sempre",
-          "name": "Borlotti con bietole al limone",
+          "name": "Borlotti e bietole in padella",
           "name_en": "Borlotti beans with chard and lemon",
           "meal_slot": "secondo",
           "prep_min": 10,
@@ -56881,7 +56963,7 @@
         {
           "id": "2676ab65-e230-5829-a926-6b5ab9cf5545",
           "stagione_piatto": "sempre",
-          "name": "Cannellini con spinaci al limone",
+          "name": "Cannellini e spinaci in padella",
           "name_en": "Cannellini beans with spinach and lemon",
           "meal_slot": "secondo",
           "prep_min": 10,
@@ -57042,7 +57124,7 @@
         {
           "id": "277cb04a-db25-54e4-aa65-14c177edb782",
           "stagione_piatto": "sempre",
-          "name": "Ceci con bietole al limone",
+          "name": "Ceci e bietole in padella",
           "name_en": "Chickpeas with chard and lemon",
           "meal_slot": "secondo",
           "prep_min": 10,
@@ -57991,7 +58073,7 @@
         {
           "id": "2b32550a-6d31-497f-a92c-89138f66f491",
           "stagione_piatto": "inverno",
-          "name": "Fagioli e cavolo riccio in padella",
+          "name": "Fagioli e cavolo nero in padella",
           "paese": "italia",
           "steps": [
             "Sbollenta il cavolo nero.",
@@ -60087,9 +60169,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cod with curly kale",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -61004,9 +61084,7 @@
             "Servi a parte."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Wholemeal bread",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -61415,7 +61493,7 @@
         {
           "id": "3a48e2a3-5fd5-565c-a356-efefd91adda1",
           "stagione_piatto": "sempre",
-          "name": "Lenticchie con bietole al limone",
+          "name": "Lenticchie e bietole in padella",
           "name_en": "Lentils with chard and lemon",
           "meal_slot": "secondo",
           "prep_min": 10,
@@ -61972,9 +62050,7 @@
           "prep_min": 6,
           "cucina": "europea",
           "paese": "italia",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "profilo": "mediterraneo",
           "famiglia": "mediterranea",
           "tecnica": "semplice",
@@ -63382,9 +63458,7 @@
             "Scola e lascia evaporare il vapore un minuto."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Boiled potatoes",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -63576,13 +63650,12 @@
         {
           "id": "44444444-0001-0002-0001-000000000002",
           "stagione_piatto": "sempre",
-          "name": "Salmone con due contorni",
+          "name": "Salmone al forno con patate",
           "paese": "italia",
           "steps": [
-            "Cuoci un filetto di salmone (circa 180g) in padella calda con un filo d'olio, tre minuti per lato, finché è dorato fuori e appena rosato dentro.",
-            "Cuoci 200g di cavolfiore a cimette al vapore per otto minuti.",
-            "Taglia due carote a julienne sottile e saltale in padella con un filo d'olio per cinque minuti, finché sono morbide ma ancora leggermente croccanti.",
-            "Servi il salmone caldo con cavolfiore e carote a fianco."
+            "Accendi il forno a 200°C.",
+            "Taglia le patate a spicchi, condiscile con metà dell'olio e infornale per 20 minuti.",
+            "Aggiungi il salmone con l'olio rimasto e un pizzico di sale e cuoci altri 12-15 minuti."
           ],
           "cucina": "europea",
           "mercati": [
@@ -64261,9 +64334,7 @@
             "Stufa la verza."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Salmon with savoy cabbage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -67823,7 +67894,7 @@
         {
           "id": "53931b19-74ef-5559-b39f-02b6af4c7421",
           "stagione_piatto": "sempre",
-          "name": "Ceci con finocchi e pomodorini",
+          "name": "Ceci e pomodorini in padella",
           "name_en": "Chickpeas with fennel and cherry tomatoes",
           "meal_slot": "secondo",
           "prep_min": 10,
@@ -67848,13 +67919,9 @@
           "attrezzi_da_controllare": false,
           "trasportabile": false,
           "steps": [
-            "Lava finocchi e pomodorini sotto acqua corrente per 1 min, perché gli ingredienti puliti siano pronti per la cottura veloce.",
-            "Taglia finocchi e pomodorini in pezzi molto sottili per 2 min, perché lo spessore ridotto permetta una cottura rapida e uniforme.",
-            "Scalda l’olio in una padella per 1 min, perché un fondo caldo distribuisca il calore senza bruciare le verdure.",
-            "Cuoci finocchi e pomodorini in padella per 3 min, perché i pezzi sottili diventino teneri conservando una consistenza piacevole.",
-            "Mentre le verdure cuociono, sciacqua i ceci in scatola nel colino per 1 min, perché il liquido di conservazione non copra il condimento.",
-            "Scalda i ceci insieme alle verdure per 2 min, perché i legumi diventino caldi senza perdere la loro consistenza.",
-            "Condisci il piatto con succo di limone e sale per 1 min, perché acidità e sapidità si distribuiscano uniformemente."
+            "Lava i pomodorini e tagliali a metà.",
+            "Scalda l'olio in padella e cuoci i pomodorini per 4 minuti.",
+            "Unisci i ceci scolati, sala e scalda per 3 minuti."
           ],
           "steps_en": [
             "Wash the fennel and cherry tomatoes under running water for 1 min, because clean ingredients are ready for the short cooking time.",
@@ -68198,9 +68265,7 @@
             "Rompi le uova sopra e copri."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Eggs with savoy cabbage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -72985,9 +73050,7 @@
             "Servi calda."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pan-fried tofu with zucchini",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -73129,9 +73192,7 @@
             "Assaggia e aggiusta di sale prima di servire."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rice with carrots and onion",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -75003,9 +75064,7 @@
             "Forma le polpette e inforna 25 minuti a 200°C."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Baked lentil patties with chickpea flour",
           "profilo": "europeo-leggero",
           "tecnica": "semplice",
@@ -77329,9 +77388,7 @@
             "Servi il salmone caldo con il cavolfiore a fianco e un filo d'olio a crudo."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Salmon with cauliflower",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -77935,9 +77992,7 @@
           "prep_min": 7,
           "cucina": "europea",
           "paese": "italia",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "profilo": "mediterraneo",
           "famiglia": "mediterranea",
           "tecnica": "semplice",
@@ -78700,9 +78755,7 @@
             "Stufa la verza 6 minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Turkey with savoy cabbage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -79273,7 +79326,7 @@
         {
           "id": "7ec6212f-a46a-4361-a375-4cf5fab03e67",
           "stagione_piatto": "sempre",
-          "name": "Ceci arrostiti al timo con zucca e balsamico",
+          "name": "Ceci e zucca al forno",
           "paese": "italia",
           "steps": [
             "Taglia la zucca a cubetti, sciacqua e asciuga bene i ceci: se restano umidi non diventano croccanti.",
@@ -79379,9 +79432,7 @@
           "prep_min": 10,
           "cucina": "europea",
           "paese": "italia",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "profilo": "mediterraneo",
           "famiglia": "mediterranea",
           "tecnica": "semplice",
@@ -80072,9 +80123,7 @@
             "Cuoci coperto a 180°C per 25 minuti, finché le foglie sono morbide."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Savoy cabbage rolls with rice and beans",
           "profilo": "mediterraneo",
           "tecnica": "composta",
@@ -80558,9 +80607,7 @@
           "prep_min": 7,
           "cucina": "europea",
           "paese": "italia",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "profilo": "mediterraneo",
           "famiglia": "mediterranea",
           "tecnica": "semplice",
@@ -82247,7 +82294,7 @@
         {
           "id": "8c20c785-e710-5d92-b5bf-784b23a1f7ec",
           "stagione_piatto": "sempre",
-          "name": "Ceci con zucchine al limone",
+          "name": "Ceci e zucchine in padella",
           "name_en": "Chickpeas with courgettes and lemon",
           "meal_slot": "secondo",
           "prep_min": 10,
@@ -84608,7 +84655,7 @@
           "steps_en": [
             "Serve the rice cakes."
           ],
-          "meal_slot": "contorno",
+          "meal_slot": "spuntino",
           "occasione": "quotidiano",
           "alt_dish_id": null,
           "ha_proteina": false,
@@ -87962,9 +88009,7 @@
             "Unisci farro, radicchio e noci tritate."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Farro with radicchio and walnuts",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -88229,9 +88274,7 @@
             "Tosta il riso, cuoci con brodo."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rice with Brussels sprouts",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -88333,9 +88376,7 @@
             "Unisci il farro scolato."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Farro with celery and carrots",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -90080,7 +90121,7 @@
           "steps_en": [
             "Serve the sesame rice cakes."
           ],
-          "meal_slot": "contorno",
+          "meal_slot": "spuntino",
           "occasione": "quotidiano",
           "alt_dish_id": null,
           "ha_proteina": false,
@@ -90370,9 +90411,7 @@
             "Aggiungi i porri, cuoci coperto dieci minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Turkey with leeks",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -90477,9 +90516,7 @@
             "Inforna a 200°C venti minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Trout with fennel",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -90535,9 +90572,7 @@
             "Aggiungi i cavoletti, cuoci coperto dieci minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Beef with Brussels sprouts",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -91757,9 +91792,7 @@
             "Prepara cavoletti saltati secondo il metodo abituale: cottura leggera o a crudo, condito con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Sautéed Brussels sprouts",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -91803,9 +91836,7 @@
             "Prepara porri stufati secondo il metodo abituale: cottura leggera o a crudo, condito con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Braised leeks",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -91843,7 +91874,7 @@
         {
           "id": "a3900001-0000-0000-0000-000000000003",
           "stagione_piatto": "sempre",
-          "name": "Sedano e carote",
+          "name": "Insalata di sedano e carote",
           "paese": "mediterraneo_generico",
           "steps": [
             "Prepara sedano e carote secondo il metodo abituale: cottura leggera o a crudo, condito con olio."
@@ -91989,9 +92020,7 @@
             "Prepara radicchio grigliato secondo il metodo abituale: cottura leggera o a crudo, condito con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Grilled radicchio",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -92220,9 +92249,7 @@
             "Prepara cavolo e mele secondo il metodo abituale: cottura leggera o a crudo, condito con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cabbage and Apples",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -92313,9 +92340,7 @@
             "Prepara broccoli e mandorle secondo il metodo abituale: cottura leggera o a crudo, condito con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Broccoli and Almonds",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -92962,9 +92987,7 @@
             "Prepara gli ingredienti e componi la colazione come indicato dal nome."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cornflakes with grapes",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -94685,9 +94708,7 @@
             "Prepara il dolce mescolando o assemblando gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Baked cherries",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -101292,9 +101313,7 @@
             "Unisci il miglio scolato."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Millet with vegetables",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -101345,9 +101364,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Buckwheat with mushrooms",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -101560,9 +101577,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Basmati rice with vegetables",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -101605,11 +101620,12 @@
         {
           "id": "b1a00001-0000-0000-0000-000000000007",
           "stagione_piatto": "sempre",
-          "name": "Farro perlato con pomodoro",
+          "name": "Farro al pomodoro con fagioli",
           "paese": "italia",
           "steps": [
             "Cuoci il farro perlato in acqua salata 20 minuti.",
-            "Condisci con pomodoro fresco e olio."
+            "Scalda i fagioli borlotti già cotti con il pomodoro a pezzi per 5 minuti.",
+            "Unisci il farro, condisci con olio e servi."
           ],
           "cucina": "europea",
           "mercati": [
@@ -101764,9 +101780,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Buckwheat with pumpkin",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -101917,10 +101931,10 @@
         {
           "id": "b1a00001-0000-0000-0000-000000000014",
           "stagione_piatto": "sempre",
-          "name": "Basmati con pollo e verdure",
+          "name": "Riso con pollo e zucchine",
           "paese": "italia",
           "steps": [
-            "Sciacqua 80 g di riso basmati sotto acqua fredda finché l'acqua non è più lattiginosa, così i chicchi restano separati in cottura.",
+            "Sciacqua 80 g di riso sotto acqua fredda.",
             "Versa il riso in acqua bollente salata e cuoci 10-12 min, finché è tenero, poi scola.",
             "Mentre il riso cuoce, taglia 100 g di petto di pollo a listarelle e 100 g di zucchine a listarelle sottili.",
             "Mentre il riso continua a cuocere, scalda 15 g di olio di oliva in padella a fuoco medio-alto e salta il pollo 6 min, finché non resta più traccia rosa e il centro raggiunge 74°C.",
@@ -101976,11 +101990,11 @@
         {
           "id": "b1a00001-0000-0000-0000-000000000015",
           "stagione_piatto": "sempre",
-          "name": "Farro con barbabietole",
+          "name": "Farro con zucchine",
           "paese": "italia",
           "steps": [
             "Cuoci il farro perlato.",
-            "Condisci con barbabietole cotte a cubetti."
+            "Condisci con zucchine saltate in padella a cubetti."
           ],
           "cucina": "europea",
           "mercati": [
@@ -102033,9 +102047,7 @@
             "Condisci con rape a cubetti e olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Barley with turnips",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -102083,9 +102095,7 @@
             "Condisci con verdure saltate e mandorle."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Couscous with vegetables and almonds",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -102134,9 +102144,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Buckwheat with artichokes",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -102960,9 +102968,7 @@
             "Marina le acciughe con limone e olio trenta minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Marinated Anchovies",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -103072,9 +103078,7 @@
             "Aggiungi i funghi, cuoci dieci minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Veal with Mushrooms",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -103412,9 +103416,7 @@
             "Aggiungi il cavolo verza, cuoci coperto quindici minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Chicken Thigh with Savoy Cabbage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -104223,9 +104225,7 @@
             "Cuoci o prepara a crudo secondo il metodo abituale, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pan-tossed Turnips",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -104361,9 +104361,7 @@
             "Cuoci o prepara a crudo secondo il metodo abituale, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Roasted Squash with Rosemary",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -104640,9 +104638,7 @@
             "Cuoci o prepara a crudo secondo il metodo abituale, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Turnips and fennel",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -105641,9 +105637,7 @@
             "Componi la colazione con gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with apricots",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -105688,9 +105682,7 @@
             "Componi la colazione con gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cornflakes with peaches",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -105735,9 +105727,7 @@
             "Componi la colazione con gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with jam and apricots",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -105782,9 +105772,7 @@
             "Componi la colazione con gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with plums",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -105870,7 +105858,7 @@
         {
           "id": "b4a00001-0000-0000-0000-000000000009",
           "stagione_piatto": "sempre",
-          "name": "Latte con savoiardi e albicocche",
+          "name": "Latte e biscotti secchi",
           "paese": "italia",
           "steps": [
             "Componi la colazione con gli ingredienti indicati."
@@ -105967,9 +105955,7 @@
             "Componi la colazione con gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with prunes and almonds",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -108059,7 +108045,7 @@
         {
           "id": "b6fb688e-1bd0-5679-b7a3-f81518b2ea05",
           "stagione_piatto": "estate",
-          "name": "Ceci con rucola e carota",
+          "name": "Insalata di ceci, rucola e carote",
           "name_en": "Chickpeas with rocket and carrot",
           "meal_slot": "secondo",
           "prep_min": 8,
@@ -116711,7 +116697,7 @@
         {
           "id": "bbde6b6d-af1c-4385-ab79-35858f9cca25",
           "stagione_piatto": "sempre",
-          "name": "Polpette di lenticchie in padella",
+          "name": "Polpette di lenticchie",
           "paese": "italia",
           "steps": [
             "Sgocciola le lenticchie e schiacciane metà con una forchetta.",
@@ -120896,7 +120882,7 @@
         {
           "id": "c0000001-0000-0000-0000-000000000002",
           "stagione_piatto": "sempre",
-          "name": "Fette biscottate con marmellata",
+          "name": "Fette biscottate senza glutine con marmellata",
           "paese": "italia",
           "steps": [
             "Spalma la marmellata sulle fette biscottate.",
@@ -120932,7 +120918,7 @@
             "Spread the jam on the toasted bread.",
             "Serve with coffee or milk."
           ],
-          "contiene_glutine": true,
+          "contiene_glutine": false,
           "contiene_lattosio": false,
           "salsa_industriale": false,
           "steps_detailed_at": null,
@@ -121202,9 +121188,7 @@
             "Servi le fette biscottate con la mela a fettine sottili e la cannella."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with apple and cinnamon",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -121250,9 +121234,7 @@
             "Aggiungi la pera a fettine sottili."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with ricotta and pear",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -121582,7 +121564,7 @@
         {
           "id": "c0000001-0000-0000-0000-000000000015",
           "stagione_piatto": "sempre",
-          "name": "Salmone selvaggio al forno con fagiolini e salvia",
+          "name": "Salmone al forno con fagiolini",
           "paese": "italia",
           "steps": [
             "Spunta i fagiolini e condiscili con metà dell’olio e l’aglio tritato.",
@@ -121926,7 +121908,7 @@
         {
           "id": "c0000001-0000-0000-0000-000000000023",
           "stagione_piatto": "sempre",
-          "name": "Petto di tacchino al forno con peperone rosso e salvia",
+          "name": "Tacchino con peperoni",
           "paese": "italia",
           "steps": [
             "Cuoci petto di tacchino al forno con salvia.",
@@ -122281,9 +122263,7 @@
             "Servi con rapa."
           ],
           "cucina": "usa",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Roasted Chicken with Turnip and Sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -122341,9 +122321,7 @@
             "Servi con zucca delicata."
           ],
           "cucina": "usa",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Baked beef with delicata squash and sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -123085,7 +123063,7 @@
           "steps_en": [
             "Serve a few squares of dark chocolate."
           ],
-          "meal_slot": "dolce",
+          "meal_slot": "spuntino",
           "occasione": "quotidiano",
           "alt_dish_id": null,
           "ha_proteina": false,
@@ -123113,7 +123091,7 @@
         {
           "id": "c0000004-0000-0000-0000-000000000003",
           "stagione_piatto": "sempre",
-          "name": "Mela cotta con cannella",
+          "name": "Mela cotta",
           "paese": "mediterraneo_generico",
           "steps": [
             "Taglia la mela a fette, cuocila in padella con un cucchiaino di zucchero e cannella.",
@@ -123762,7 +123740,7 @@
         {
           "id": "c1000001-0000-0000-0000-000000000003",
           "stagione_piatto": "inverno",
-          "name": "Polenta con funghi champignon",
+          "name": "Polenta con funghi",
           "paese": "italia",
           "steps": [
             "Prepara la polenta con la farina di mais.",
@@ -124055,11 +124033,11 @@
         {
           "id": "c1000001-0000-0000-0000-000000000010",
           "stagione_piatto": "inverno",
-          "name": "Orzo con cavolo rapa",
+          "name": "Orzo con spinaci",
           "paese": "italia",
           "steps": [
             "Cuoci l'orzo.",
-            "Salta il cavolo rapa a cubetti.",
+            "Salta gli spinaci in padella.",
             "Unisci."
           ],
           "cucina": "europea",
@@ -124108,14 +124086,14 @@
         {
           "id": "c1000001-0000-0000-0000-000000000011",
           "stagione_piatto": "sempre",
-          "name": "Pasta con scampi",
+          "name": "Pasta con gamberetti",
           "paese": "italia",
           "steps": [
             "Metti sul fuoco l'acqua salata per la pasta: ci vogliono circa 10 min per arrivare a bollore con una pentola piena.",
             "Cuoci 100 g di pasta secca nell'acqua bollente per 10 min, o secondo i tempi di confezione.",
             "Mentre la pasta cuoce, scalda 15 g di olio di oliva in padella con 5 g di aglio a fuoco medio per 1 min, finché l'aglio è profumato ma non colorito.",
-            "Aggiungi 150 g di scampi in padella e cuoci 3 min, girando a metà cottura, finché diventano opachi e sodi e si incurvano leggermente.",
-            "Scola la pasta tenendo da parte un mestolo di acqua di cottura, poi versala nella padella con gli scampi.",
+            "Aggiungi 150 g di gamberetti in padella e cuoci 3 min, girando a metà cottura, finché diventano opachi e sodi e si incurvano leggermente.",
+            "Scola la pasta tenendo da parte un mestolo di acqua di cottura, poi versala nella padella con gli gamberetti.",
             "Mescola 1 min a fuoco vivo con un po' di acqua di cottura per legare il tutto, e servi immediatamente."
           ],
           "cucina": "europea",
@@ -124166,11 +124144,11 @@
         {
           "id": "c1000001-0000-0000-0000-000000000012",
           "stagione_piatto": "sempre",
-          "name": "Risotto agli scampi",
+          "name": "Risotto ai gamberetti",
           "paese": "italia",
           "steps": [
             "Tosta il riso, sfuma con vino bianco.",
-            "Cuoci con brodo, aggiungi gli scampi a fine cottura."
+            "Cuoci con brodo, aggiungi gli gamberetti a fine cottura."
           ],
           "cucina": "europea",
           "mercati": [
@@ -124333,9 +124311,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rice with Jerusalem Artichoke",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -124477,11 +124453,11 @@
         {
           "id": "c1000001-0000-0000-0000-000000000019",
           "stagione_piatto": "sempre",
-          "name": "Couscous con cicoria",
+          "name": "Couscous con zucchine",
           "paese": "italia",
           "steps": [
             "Prepara il couscous.",
-            "Salta la cicoria in padella e unisci."
+            "Salta le zucchine in padella e unisci."
           ],
           "cucina": "europea",
           "mercati": [
@@ -124535,9 +124511,7 @@
             "Unisci."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Barley with snap peas",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -125201,10 +125175,10 @@
         {
           "id": "c2000001-0000-0000-0000-000000000005",
           "stagione_piatto": "sempre",
-          "name": "Rombo al cartoccio",
+          "name": "Merluzzo al cartoccio",
           "paese": "italia",
           "steps": [
-            "Chiudi il rombo in cartoccio con verdure e olio.",
+            "Chiudi il merluzzo in cartoccio con verdure e olio.",
             "Inforna a 200°C venti minuti."
           ],
           "cucina": "europea",
@@ -125860,9 +125834,7 @@
             "Sforna le rape rosse quando sono tenere e servile con il merluzzo."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cod with beetroot and sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -125921,9 +125893,7 @@
             "Nella stessa padella fai appassire la scarola 4 min, finché è morbida ma ancora verde brillante, e servi la platessa sopra."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Plaice with escarole and marjoram",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126091,9 +126061,7 @@
             "Servi con porro."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Plaice with leek and thyme",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126203,9 +126171,7 @@
             "Servi con rape rosse."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Lean veal with beetroot and marjoram",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126355,9 +126321,7 @@
             "Servi con indivia."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Lean veal with endive and thyme",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126521,9 +126485,7 @@
             "Servi con indivia."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cod with endive and thyme",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126577,9 +126539,7 @@
             "Affetta il vitello riposato e servilo sopra la scarola, irrorando con il fondo di cottura."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Lean veal with scarole and sage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126691,9 +126651,7 @@
             "Servi con rape rosse."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Plaice with beets and rosemary",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126747,9 +126705,7 @@
             "Servi la platessa sul letto di porro, irrorando con il fondo di cottura rimasto in padella."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Plaice with leek and marjoram",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126805,9 +126761,7 @@
             "Affetta il vitello riposato e servilo con i cavolini di Bruxelles."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Lean veal with Brussels sprouts and rosemary",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -126971,9 +126925,7 @@
             "Nella stessa padella fai appassire la scarola 4 min, finché è morbida ma ancora verde brillante, e servi il merluzzo sopra."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cod with escarole and thyme",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -127126,16 +127078,16 @@
         {
           "id": "c2000001-0000-0000-0000-000000000070",
           "stagione_piatto": "sempre",
-          "name": "Platessa con rape rosse e maggiorana",
+          "name": "Platessa con zucchine",
           "paese": "italia",
           "steps": [
-            "Taglia 150 g di rape rosse a spicchi piccoli e disponile su una teglia con un filo d'olio.",
-            "Inforna le rape rosse a 200°C per 25 min, finché sono tenere alla forchetta.",
-            "Mentre le rape rosse sono in forno, asciuga 150 g di platessa con carta da cucina e condiscila con sale.",
-            "Mentre le rape rosse continuano a cuocere, scalda 10 g di olio di oliva in padella, posa la platessa al centro con 2 g di maggiorana e cuoci 4 min, girando a metà cottura.",
+            "Taglia 150 g di zucchine a rondelle e disponile su una teglia con un filo d'olio.",
+            "Inforna le zucchine a 200°C per 15 min, finché sono tenere alla forchetta.",
+            "Mentre le zucchine sono in forno, asciuga 150 g di platessa con carta da cucina e condiscila con sale.",
+            "Mentre le zucchine continuano a cuocere, scalda 10 g di olio di oliva in padella, posa la platessa al centro con 2 g di maggiorana e cuoci 4 min, girando a metà cottura.",
             "La platessa è pronta quando la carne è opaca e si sfalda facilmente con la forchetta.",
             "Lascia riposare 2 min fuori dal fuoco, perché la platessa è molto delicata e si rompe se la sposti subito.",
-            "Sforna le rape rosse quando sono tenere e servile con la platessa."
+            "Sforna le zucchine quando sono tenere e servile con la platessa."
           ],
           "cucina": "europea",
           "mercati": [
@@ -127430,9 +127382,7 @@
             "Prepara a crudo o con cottura leggera, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Pan-tossed kohlrabi",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -127612,9 +127562,7 @@
             "Prepara a crudo o con cottura leggera, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Sautéed Chicory",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -127658,9 +127606,7 @@
             "Prepara a crudo o con cottura leggera, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Sautéed Sugar Snap Peas",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -127704,9 +127650,7 @@
             "Cuoci a 220 °C in forno già caldo finché le fettine sono tenere e dorate."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Roasted Jerusalem artichokes",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -127756,9 +127700,7 @@
             "Prepara a crudo o con cottura leggera, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Sautéed Jerusalem Artichoke",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -127848,9 +127790,7 @@
             "Prepara a crudo o con cottura leggera, condendo con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Braised shallots",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -129284,9 +129224,7 @@
             "Componi la colazione con gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with honey and walnuts",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -129378,9 +129316,7 @@
             "Componi la colazione con gli ingredienti indicati."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with jam",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -130869,9 +130805,7 @@
             "Inforna 25 minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Roasted cauliflower",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -133614,9 +133548,7 @@
             "Servi a temperatura ambiente o leggermente freddi di frigo."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Dates stuffed with mascarpone",
           "profilo": "neutro",
           "tecnica": "composta",
@@ -139020,9 +138952,7 @@
             "Condisci il pomodoro fresco con olio e distribuiscilo sulle fette biscottate."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with tomato",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -139068,9 +138998,7 @@
             "Distribuiscilo sulle fette biscottate."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with tomato and oregano",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -139347,9 +139275,7 @@
             "Servi con friselle bagnate e pomodoro."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Fresh tuna with friselle",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -140458,9 +140384,7 @@
             "Scola la pasta e uniscila al tacchino e broccoli in padella, mescolando 1 min a fuoco vivo prima di servire."
           ],
           "cucina": "usa",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Whole Wheat Pasta with Ground Turkey and Broccoli",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -140634,9 +140558,7 @@
             "Scola la pasta e uniscila al pollo e zucchine in padella, mescolando 1 min a fuoco vivo prima di servire."
           ],
           "cucina": "usa",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Whole wheat pasta with chicken and zucchini",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -140985,9 +140907,7 @@
             "Scola la pasta e uniscila al pollo e pomodoro in padella, mescolando 1 min a fuoco vivo prima di servire."
           ],
           "cucina": "usa",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Whole wheat pasta with chicken and tomato",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -141842,15 +141762,15 @@
         {
           "id": "d3000001-0000-0000-0000-000000000071",
           "stagione_piatto": "inverno",
-          "name": "Pasta integrale con salmone e cavolo",
+          "name": "Pasta integrale con salmone e broccoli",
           "paese": "italia",
           "steps": [
             "Metti sul fuoco l'acqua salata per 100 g di pasta integrale: ci vogliono circa 6 min per arrivare a bollore.",
             "Cuoci la pasta 10 min, o secondo i tempi di confezione, finché è al dente.",
             "Mentre la pasta cuoce, asciuga 120 g di salmone con carta da cucina e condiscilo con sale.",
             "Mentre la pasta continua a cuocere, scalda 10 g di olio di oliva in padella e cuoci il salmone 4 min per lato, finché la carne è opaca e si sfalda con la forchetta.",
-            "Sminuzza il salmone con una forchetta e taglia 150 g di cavolo a listarelle sottili.",
-            "Scola la pasta e uniscila al salmone e cavolo, mescolando 1 min a fuoco vivo prima di servire."
+            "Sminuzza il salmone con una forchetta e taglia 150 g di broccoli a listarelle sottili.",
+            "Scola la pasta e uniscila al salmone e broccoli, mescolando 1 min a fuoco vivo prima di servire."
           ],
           "cucina": "usa",
           "mercati": [
@@ -141913,9 +141833,7 @@
             "Scola la pasta e uniscila al tacchino e broccoli, mescolando 1 min a fuoco vivo prima di servire."
           ],
           "cucina": "usa",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Whole wheat pasta with turkey breast and broccoli",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -143239,9 +143157,7 @@
             "Cuoci le zucchine."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Shrimp with zucchini",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -144829,9 +144745,7 @@
           "prep_min": 10,
           "cucina": "europea",
           "paese": "italia",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "profilo": "mediterraneo",
           "famiglia": "mediterranea",
           "tecnica": "semplice",
@@ -145882,7 +145796,7 @@
         {
           "id": "da0e0123-c172-594d-9817-429b1fc2c0bb",
           "stagione_piatto": "sempre",
-          "name": "Borlotti con zucchine al limone",
+          "name": "Borlotti e zucchine in padella",
           "name_en": "Borlotti beans with courgettes and lemon",
           "meal_slot": "secondo",
           "prep_min": 10,
@@ -148303,7 +148217,7 @@
         {
           "id": "e2222222-0000-0000-0000-000000000002",
           "stagione_piatto": "sempre",
-          "name": "Trota al forno con asparagi",
+          "name": "Trota al forno",
           "paese": "italia",
           "steps": [
             "Disponi la trota su una teglia con olio e limone.",
@@ -148366,9 +148280,7 @@
             "Sala e servi."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Turkey Breast with Cabbage",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -149135,11 +149047,11 @@
         {
           "id": "e58925ab-a8f7-43c3-8363-7ae436c3a878",
           "stagione_piatto": "sempre",
-          "name": "Purè di patate leggero",
+          "name": "Purè di patate",
           "paese": "italia",
           "steps": [
             "Lessa le patate intere in acqua salata per 25-30 minuti finché sono morbide.",
-            "Scola, pela e schiaccia con uno schiacciapatate, aggiungendo un filo d'olio."
+            "Scola, pela e schiaccia con uno schiacciapatate, aggiungendo il latte caldo e un filo d'olio."
           ],
           "cucina": "europea",
           "mercati": [
@@ -149168,7 +149080,7 @@
           "ruolo_primario": "base_amidacea",
           "steps_en_backup": null,
           "contiene_glutine": false,
-          "contiene_lattosio": false,
+          "contiene_lattosio": true,
           "salsa_industriale": false,
           "steps_detailed_at": null,
           "contiene_frutta_secca": false,
@@ -149437,9 +149349,7 @@
             "Aggiungi prezzemolo, sale e pepe e lascia riposare 5 minuti prima di servire."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Cannellini beans with red wine vinegar, onion and cherry tomatoes",
           "profilo": "europeo-leggero",
           "tecnica": "semplice",
@@ -149731,9 +149641,7 @@
             "Salta i gamberi 90 secondi per lato."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Shrimp with fennel",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -153015,9 +152923,7 @@
             "Aggiungi il salmone, inforna a 200°C venti minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Salmon with squash",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -153067,9 +152973,7 @@
             "Aggiungi i gamberi, cuoci tre minuti."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Shrimp with cherry tomatoes",
           "profilo": "mediterraneo",
           "tecnica": "semplice",
@@ -153548,9 +153452,7 @@
             "Aggiusta di sale."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Stewed Onions",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -153597,9 +153499,7 @@
             "Aggiusta di sale."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Baked Potatoes",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -153649,9 +153549,7 @@
             "Condisci con olio."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Carrot and Orange Salad",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -154145,9 +154043,7 @@
             "Servi le fette biscottate con banana a fette e mandorle tritate."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Rusks with almonds and banana",
           "profilo": "neutro",
           "tecnica": "semplice",
@@ -155209,9 +155105,7 @@
             "Immergi le fette di banana e friggi in olio caldo."
           ],
           "cucina": "europea",
-          "mercati": [
-            "it"
-          ],
+          "mercati": [],
           "name_en": "Banana Fritters",
           "profilo": "neutro",
           "tecnica": "composta",
@@ -157029,12 +156923,12 @@
         {
           "id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
           "stagione_piatto": "sempre",
-          "name": "Fave e piselli alla menta con aceto bianco",
+          "name": "Fave e piselli in padella",
           "paese": "italia",
           "steps": [
-            "Sbianca fave e piselli in acqua bollente e raffredda subito in acqua fredda per mantenerne il colore.",
-            "Salta il tutto con il cipollotto in padella per due minuti a fuoco vivo.",
-            "Condisci con aceto, l'olio rimasto, menta spezzettata, scorza di limone, sale e pepe."
+            "Sbianca fave e piselli in acqua bollente per 3 minuti e scolali.",
+            "Fai appassire il cipollotto in padella con l'olio per 2 minuti.",
+            "Unisci fave e piselli, sala, pepa e cuoci 5 minuti."
           ],
           "cucina": "europea",
           "mercati": [
@@ -158597,8 +158491,8 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 9054,
-      "chiavi_distinte": 9054,
+      "conteggio": 9043,
+      "chiavi_distinte": 9043,
       "righe": [
         {
           "grams": 180,
@@ -159032,6 +158926,11 @@
         },
         {
           "dish_id": "03c98967-79eb-5c75-b686-dcf32772733d",
+          "food_id": "170393",
+          "grams": 120
+        },
+        {
+          "dish_id": "03c98967-79eb-5c75-b686-dcf32772733d",
           "food_id": "171413",
           "grams": 8
         },
@@ -159042,18 +158941,8 @@
         },
         {
           "dish_id": "03c98967-79eb-5c75-b686-dcf32772733d",
-          "food_id": "finocchi_it",
-          "grams": 120
-        },
-        {
-          "dish_id": "03c98967-79eb-5c75-b686-dcf32772733d",
           "food_id": "lenticchie_cotte_it",
           "grams": 160
-        },
-        {
-          "dish_id": "03c98967-79eb-5c75-b686-dcf32772733d",
-          "food_id": "succo_limone_it",
-          "grams": 10
         },
         {
           "grams": 280,
@@ -159376,11 +159265,6 @@
           "food_id": "169230"
         },
         {
-          "grams": 150,
-          "dish_id": "072c19c7-f72b-4d60-ac47-3378c2ff9ed8",
-          "food_id": "170379"
-        },
-        {
           "grams": 160,
           "dish_id": "072c19c7-f72b-4d60-ac47-3378c2ff9ed8",
           "food_id": "171077"
@@ -159687,6 +159571,16 @@
         },
         {
           "dish_id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
+          "food_id": "170000",
+          "grams": 60
+        },
+        {
+          "dish_id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
+          "food_id": "170457",
+          "grams": 150
+        },
+        {
+          "dish_id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
           "food_id": "171413",
           "grams": 8
         },
@@ -159697,23 +159591,8 @@
         },
         {
           "dish_id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
-          "food_id": "arancia_it",
-          "grams": 120
-        },
-        {
-          "dish_id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
           "food_id": "fagioli_borlotti_it",
           "grams": 160
-        },
-        {
-          "dish_id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
-          "food_id": "finocchi_it",
-          "grams": 120
-        },
-        {
-          "dish_id": "0a3bec6f-5ce6-54ba-b8b9-3f640cf43342",
-          "food_id": "succo_limone_it",
-          "grams": 10
         },
         {
           "grams": 5,
@@ -160359,11 +160238,6 @@
           "grams": 15,
           "dish_id": "11111111-0001-0002-0001-000000000002",
           "food_id": "171413"
-        },
-        {
-          "grams": 200,
-          "dish_id": "11111111-0001-0002-0001-000000000002",
-          "food_id": "spinaci_it"
         },
         {
           "grams": 18,
@@ -162008,7 +161882,7 @@
         {
           "grams": 200,
           "dish_id": "22222222-0001-0002-0001-000000000002",
-          "food_id": "170379"
+          "food_id": "170028"
         },
         {
           "grams": 15,
@@ -162019,11 +161893,6 @@
           "grams": 150,
           "dish_id": "22222222-0001-0002-0001-000000000002",
           "food_id": "171955"
-        },
-        {
-          "grams": 200,
-          "dish_id": "22222222-0001-0002-0001-000000000002",
-          "food_id": "cavolfiore_it"
         },
         {
           "grams": 5,
@@ -162628,7 +162497,7 @@
         {
           "grams": 35,
           "dish_id": "25e5dcfa-90a5-4c1c-9d6d-e363fd60d659",
-          "food_id": "172791"
+          "food_id": "172738"
         },
         {
           "grams": 10,
@@ -162991,14 +162860,14 @@
           "food_id": "171413"
         },
         {
-          "grams": 5,
-          "dish_id": "290dd7e9-353e-4a51-b9de-03d03c9cb299",
-          "food_id": "basilico_it"
-        },
-        {
           "grams": 20,
           "dish_id": "290dd7e9-353e-4a51-b9de-03d03c9cb299",
           "food_id": "limone_it"
+        },
+        {
+          "grams": 5,
+          "dish_id": "290dd7e9-353e-4a51-b9de-03d03c9cb299",
+          "food_id": "prezzemolo_it"
         },
         {
           "grams": 150,
@@ -163278,17 +163147,12 @@
         {
           "grams": 180,
           "dish_id": "2b32550a-6d31-497f-a92c-89138f66f491",
-          "food_id": "174285"
+          "food_id": "fagioli_cannellini_it"
         },
         {
           "grams": 200,
           "dish_id": "2b32550a-6d31-497f-a92c-89138f66f491",
           "food_id": "kale_it"
-        },
-        {
-          "grams": 15,
-          "dish_id": "2b32550a-6d31-497f-a92c-89138f66f491",
-          "food_id": "limone_it"
         },
         {
           "grams": 40,
@@ -163349,11 +163213,6 @@
           "grams": 50,
           "dish_id": "2bff380e-430e-4315-b04e-39cef7d60997",
           "food_id": "170000"
-        },
-        {
-          "grams": 150,
-          "dish_id": "2bff380e-430e-4315-b04e-39cef7d60997",
-          "food_id": "170379"
         },
         {
           "grams": 12,
@@ -165573,7 +165432,7 @@
         {
           "grams": 200,
           "dish_id": "44444444-0001-0002-0001-000000000002",
-          "food_id": "170393"
+          "food_id": "170028"
         },
         {
           "grams": 15,
@@ -165584,11 +165443,6 @@
           "grams": 150,
           "dish_id": "44444444-0001-0002-0001-000000000002",
           "food_id": "173686"
-        },
-        {
-          "grams": 200,
-          "dish_id": "44444444-0001-0002-0001-000000000002",
-          "food_id": "cavolfiore_it"
         },
         {
           "grams": 150,
@@ -166224,11 +166078,6 @@
           "grams": 60,
           "dish_id": "4902e860-b4da-4625-b915-6d150c6e469d",
           "food_id": "sedano_it"
-        },
-        {
-          "grams": 150,
-          "dish_id": "49049b50-9e12-4f3f-96be-40144163943b",
-          "food_id": "170379"
         },
         {
           "grams": 10,
@@ -167552,18 +167401,8 @@
         },
         {
           "dish_id": "53931b19-74ef-5559-b39f-02b6af4c7421",
-          "food_id": "finocchi_it",
-          "grams": 120
-        },
-        {
-          "dish_id": "53931b19-74ef-5559-b39f-02b6af4c7421",
           "food_id": "pomodorini_it",
-          "grams": 80
-        },
-        {
-          "dish_id": "53931b19-74ef-5559-b39f-02b6af4c7421",
-          "food_id": "succo_limone_it",
-          "grams": 10
+          "grams": 150
         },
         {
           "grams": 12,
@@ -176386,6 +176225,11 @@
           "food_id": "170028"
         },
         {
+          "grams": 10,
+          "dish_id": "9fd0677e-228e-4b27-a33a-f96c4247cae6",
+          "food_id": "171413"
+        },
+        {
           "grams": 5,
           "dish_id": "9ffec7b2-e67d-4434-91d5-83b7b8506431",
           "food_id": "169230"
@@ -182383,6 +182227,11 @@
         {
           "grams": 80,
           "dish_id": "b1a00001-0000-0000-0000-000000000007",
+          "food_id": "fagioli_borlotti_it"
+        },
+        {
+          "grams": 80,
+          "dish_id": "b1a00001-0000-0000-0000-000000000007",
           "food_id": "farro_perlato_it"
         },
         {
@@ -182471,6 +182320,11 @@
           "food_id": "pasta_integrale_it"
         },
         {
+          "grams": 80,
+          "dish_id": "b1a00001-0000-0000-0000-000000000014",
+          "food_id": "168877"
+        },
+        {
           "grams": 100,
           "dish_id": "b1a00001-0000-0000-0000-000000000014",
           "food_id": "169291"
@@ -182486,19 +182340,14 @@
           "food_id": "171413"
         },
         {
-          "grams": 80,
-          "dish_id": "b1a00001-0000-0000-0000-000000000014",
-          "food_id": "riso_basmati_it"
+          "grams": 150,
+          "dish_id": "b1a00001-0000-0000-0000-000000000015",
+          "food_id": "169291"
         },
         {
           "grams": 15,
           "dish_id": "b1a00001-0000-0000-0000-000000000015",
           "food_id": "171413"
-        },
-        {
-          "grams": 150,
-          "dish_id": "b1a00001-0000-0000-0000-000000000015",
-          "food_id": "barbabietole_it"
         },
         {
           "grams": 80,
@@ -184001,19 +183850,14 @@
           "food_id": "pesche_it"
         },
         {
-          "grams": 80,
+          "grams": 30,
           "dish_id": "b4a00001-0000-0000-0000-000000000009",
-          "food_id": "albicocche_it"
+          "food_id": "biscotti_secchi_it"
         },
         {
           "grams": 200,
           "dish_id": "b4a00001-0000-0000-0000-000000000009",
           "food_id": "latte_ps_it"
-        },
-        {
-          "grams": 20,
-          "dish_id": "b4a00001-0000-0000-0000-000000000009",
-          "food_id": "savoiardi_it"
         },
         {
           "grams": 150,
@@ -189733,7 +189577,7 @@
         {
           "grams": 30,
           "dish_id": "c0000001-0000-0000-0000-000000000002",
-          "food_id": "fette_biscottate_it"
+          "food_id": "fette_biscottate_sg_it"
         },
         {
           "grams": 20,
@@ -190856,14 +190700,14 @@
           "food_id": "171413"
         },
         {
-          "grams": 150,
-          "dish_id": "c1000001-0000-0000-0000-000000000010",
-          "food_id": "cavolo_rapa_it"
-        },
-        {
           "grams": 80,
           "dish_id": "c1000001-0000-0000-0000-000000000010",
           "food_id": "orzo_it"
+        },
+        {
+          "grams": 150,
+          "dish_id": "c1000001-0000-0000-0000-000000000010",
+          "food_id": "spinaci_it"
         },
         {
           "grams": 5,
@@ -190883,7 +190727,7 @@
         {
           "grams": 150,
           "dish_id": "c1000001-0000-0000-0000-000000000011",
-          "food_id": "scampi_it"
+          "food_id": "gamberetti_it"
         },
         {
           "grams": 80,
@@ -190898,7 +190742,7 @@
         {
           "grams": 150,
           "dish_id": "c1000001-0000-0000-0000-000000000012",
-          "food_id": "scampi_it"
+          "food_id": "gamberetti_it"
         },
         {
           "grams": 30,
@@ -190991,14 +190835,14 @@
           "food_id": "limone_it"
         },
         {
+          "grams": 150,
+          "dish_id": "c1000001-0000-0000-0000-000000000019",
+          "food_id": "169291"
+        },
+        {
           "grams": 15,
           "dish_id": "c1000001-0000-0000-0000-000000000019",
           "food_id": "171413"
-        },
-        {
-          "grams": 150,
-          "dish_id": "c1000001-0000-0000-0000-000000000019",
-          "food_id": "cicoria_it"
         },
         {
           "grams": 80,
@@ -191276,14 +191120,14 @@
           "food_id": "171413"
         },
         {
+          "grams": 150,
+          "dish_id": "c2000001-0000-0000-0000-000000000005",
+          "food_id": "171955"
+        },
+        {
           "grams": 20,
           "dish_id": "c2000001-0000-0000-0000-000000000005",
           "food_id": "limone_it"
-        },
-        {
-          "grams": 180,
-          "dish_id": "c2000001-0000-0000-0000-000000000005",
-          "food_id": "rombo_it"
         },
         {
           "grams": 5,
@@ -191966,6 +191810,11 @@
           "food_id": "timo_it"
         },
         {
+          "grams": 150,
+          "dish_id": "c2000001-0000-0000-0000-000000000070",
+          "food_id": "169291"
+        },
+        {
           "grams": 10,
           "dish_id": "c2000001-0000-0000-0000-000000000070",
           "food_id": "171413"
@@ -191979,11 +191828,6 @@
           "grams": 150,
           "dish_id": "c2000001-0000-0000-0000-000000000070",
           "food_id": "platessa_it"
-        },
-        {
-          "grams": 150,
-          "dish_id": "c2000001-0000-0000-0000-000000000070",
-          "food_id": "rape_rosse_it"
         },
         {
           "grams": 80,
@@ -197198,7 +197042,7 @@
         {
           "grams": 150,
           "dish_id": "d3000001-0000-0000-0000-000000000071",
-          "food_id": "169975"
+          "food_id": "170379"
         },
         {
           "grams": 10,
@@ -200159,6 +200003,16 @@
           "grams": 220,
           "dish_id": "e58925ab-a8f7-43c3-8363-7ae436c3a878",
           "food_id": "170028"
+        },
+        {
+          "grams": 10,
+          "dish_id": "e58925ab-a8f7-43c3-8363-7ae436c3a878",
+          "food_id": "171413"
+        },
+        {
+          "grams": 50,
+          "dish_id": "e58925ab-a8f7-43c3-8363-7ae436c3a878",
+          "food_id": "latte_ps_it"
         },
         {
           "grams": 8,
@@ -203461,11 +203315,6 @@
           "food_id": "173468"
         },
         {
-          "grams": 10,
-          "dish_id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
-          "food_id": "aceto_vino_it"
-        },
-        {
           "grams": 40,
           "dish_id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
           "food_id": "cipollotto_it"
@@ -203476,19 +203325,9 @@
           "food_id": "fave_it"
         },
         {
-          "grams": 6,
-          "dish_id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
-          "food_id": "menta_it"
-        },
-        {
           "grams": 1,
           "dish_id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
           "food_id": "pepe_nero_it"
-        },
-        {
-          "grams": 2,
-          "dish_id": "fd453211-c2cf-4ab4-bc0f-eda592f03d3f",
-          "food_id": "scorza_limone_it"
         },
         {
           "grams": 150,
