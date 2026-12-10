@@ -76,7 +76,9 @@ def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integ
 
 def verifica_e_formatta(request,w,start,proofs,days,solver,status):
  cat,p,step=w.catalogo,w.profilo,w.step
+ from .abbinamenti import verifica as verifica_abbinamenti
  from .formato import piano
+ verifica_abbinamenti(days)
  out=piano(cat,days,request['seme'],request['protein_g_min'],False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'])
  out=metadati_nutrizionali(out,cat,p)
  from .blocchi_ab import riordina,verifica_piano as verifica_blocchi

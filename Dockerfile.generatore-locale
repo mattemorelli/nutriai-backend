@@ -12,6 +12,7 @@ RUN python -m venv generatore-py/.venv \
 
 COPY generatore-py/quadrio_gen/ generatore-py/quadrio_gen/
 COPY generatore-py/dati/ generatore-py/dati/
+COPY ricette-fonti/dati/famiglie-ingredienti.csv ricette-fonti/dati/famiglie-ingredienti.csv
 COPY banco/catalogo/2026-12-06-allergeni.json banco/catalogo/2026-12-06-allergeni.json
 COPY fabbisogno.js validazione-fabbisogno.js validazione-profilo.js servizio-python-locale.js server-python-locale.js ./
 

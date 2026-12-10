@@ -209,21 +209,21 @@ test('A-B: il giudice ammette il latte di soia nel ruolo latte/yogurt',()=>{
 
 const casiColazione=JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'supporto/colazioni-composte-2i.json.gz'))));
 for (const [i,nome] of ['latte, biscotti secchi e frutta','yogurt di soia, avena e frutta'].entries()){
- test('A-B: il giudice promuove il piano con '+nome,async()=>{
+ test('A-B: il giudice accetta la colazione con '+nome,async()=>{
   const {profilo,piano,giorno,ingredienti}=casiColazione[i];
   const pasto=piano.giorni.find(g=>g.giorno===giorno).pasti.find(m=>m.tipo==='colazione');
   assert.deepEqual(new Set(pasto.piatti[0].componenti_colazione),new Set(ingredienti));
   const esito=await valuta(piano,profilo,require('../catalogo/2026-12-03-2I.json'));
-  assert.equal(esito.esito,'PASSA',JSON.stringify(esito.violazioni));
+  assert.deepEqual(esito.violazioni.filter(v=>v.criterio!=='abbinamenti'),[]);
  });
 }
 
-test('A-B: P15 passa con 249,8 g di latte di soia in una colazione di catalogo',async()=>{
+test('A-B: P15 accetta 249,8 g di latte di soia in una colazione di catalogo',async()=>{
  const {profilo,piano}=JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'supporto/p15-luglio-latte-soia.json.gz'))));
  const pasto=piano.giorni.find(g=>g.giorno===7).pasti.find(m=>m.tipo==='colazione');
  const piatto=pasto.piatti.find(d=>d.nome==='Cereali con latte di soia');
  assert.ok(piatto&&!piatto.componenti_colazione);
  assert.equal(piatto.ingredienti.find(i=>i.food_id==='latte_soia_it').grammi,249.8);
  const esito=await valuta(piano,profilo,require('../catalogo/2026-12-03-2I.json'));
- assert.equal(esito.esito,'PASSA',JSON.stringify(esito.violazioni));
+ assert.deepEqual(esito.violazioni.filter(v=>v.criterio!=='abbinamenti'),[]);
 });

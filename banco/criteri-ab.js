@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const {proteineTarget}=require('../fabbisogno');
 const soglie=require('./soglie.json');
+const {violazioni:violazioniAbbinamenti}=require('./abbinamenti');
 const {gruppi:GRUPPI_COLAZIONE,tetto_latte_yogurt_g:TETTO_LATTE_COLAZIONE}=require('../generatore-py/dati/ruoli-colazione.json');
 const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
 const PANE_SENZA_GLUTINE_CONTORNO='950107bb-00a2-4b6b-9983-b01e4f8c779e';
@@ -231,6 +232,7 @@ async function valuta(piano,p,foto){
     copy.push({...d,slot:src.meal_slot,ruoli_coperti:src.ruoli_coperti||[],paese:src.paese,profilo:src.profilo,gruppo_proteico:grProteico,ingredienti:d.ingredienti.map(i=>({...i,gruppo:gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])}))});
    }
    if(['pranzo','cena'].includes(meal.tipo)){
+    for(const v of violazioniAbbinamenti(copy,idx.ingredienti))err('abbinamenti',v.motivo,v.valore,null,{...ctx,piatto:v.coppia.join(' + ')});
     const strutturale=modello(copy);let detected=strutturale;if(meal.modello==='freddo_veloce'&&allCold&&minuti<=10&&detected)detected='freddo_veloce';
     if(detected!==meal.modello||!soglie.criteri.modelli.valore.ammessi.includes(detected))err('modelli','Modello non confermato dal catalogo',meal.modello,detected,ctx);
     if(detected==='completo')completi++;

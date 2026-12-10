@@ -184,6 +184,8 @@ class ModelloAB(Settimana):
    quote_limiti={gr:(max(0,lo-scarto),hi)for gr,(lo,hi)in limiti.items()}
   super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti,escludi_non_graditi=step==0)
   self.aggiungi_ab()
+  from .abbinamenti import aggiungi as aggiungi_abbinamenti
+  aggiungi_abbinamenti(self)
   if not diagnostica:
    self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
 
