@@ -2,6 +2,10 @@
 import re,json
 from . import regole as R
 
+# Eccezione alla colazione approvata il 6 dicembre, identificata dal piatto di catalogo.
+UOVA_STRAPAZZATE_CON_PANE = 'c0000001-0000-0000-0000-000000000004'
+
+
 def gruppo_proteico(ingredienti,catalogo):
     valori=[(catalogo.foods[i['food_id']]['protein_100g']*i['grams']/100,i) for i in ingredienti]
     valori=sorted((v for v in valori if v[0]>0),key=lambda v:-v[0])

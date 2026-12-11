@@ -227,3 +227,43 @@ test('A-B: P15 accetta 249,8 g di latte di soia in una colazione di catalogo',as
  const esito=await valuta(piano,profilo,require('../catalogo/2026-12-03-2I.json'));
  assert.deepEqual(esito.violazioni.filter(v=>v.criterio!=='abbinamenti'),[]);
 });
+
+test('A-B: solo il piatto approvato ammette il pane a colazione e lo conta nel totale',async()=>{
+ const catalogo=require('../catalogo/2026-12-10-dopo.json');
+ const {indici,ricostruisci}=require('../catalogo');
+ const idx=indici(catalogo);
+ const uova=ricostruisci({dish_id:'c0000001-0000-0000-0000-000000000004',portion_g:155},idx);
+ const pane=ricostruisci({dish_id:'40cc7014-35fb-4703-8e72-dd0a67d7488e',portion_g:60},idx);
+ const integrale=ricostruisci({dish_id:'310c3710-c4ed-44eb-930d-e9de7413d218',portion_g:60},idx);
+ const ammesso=await valuta(pianoPerColazione([{id:'colazione',tipo:'colazione',piatti:[uova]}]),p,catalogo);
+ assert.ok(!ammesso.violazioni.some(v=>v.criterio==='pane_colazione'));
+ const vietato=await valuta(pianoPerColazione([{id:'colazione',tipo:'colazione',piatti:[pane]}]),p,catalogo);
+ assert.ok(vietato.violazioni.some(v=>v.criterio==='pane_colazione'&&v.valore===60));
+ const pasti=[
+  {id:'colazione',tipo:'colazione',piatti:[uova]},
+  {id:'spuntino_1',tipo:'spuntino',piatti:[pane]},
+  {id:'spuntino_2',tipo:'spuntino',piatti:[integrale]},
+ ];
+ const oltre=await valuta(pianoPerColazione(pasti),p,catalogo);
+ assert.ok(oltre.violazioni.some(v=>v.criterio==='pane'&&v.valore===170&&v.limite<170));
+});
+
+test('A-B: i biscotti secchi sono pronti senza cottura e restano esclusi per allergia alle uova',async()=>{
+ const catalogo=require('../catalogo/2026-12-10-dopo.json');
+ const {indici,ricostruisci}=require('../catalogo');
+ const dish_id='b4a00001-0000-0000-0000-000000000009';
+ const biscotti=ricostruisci({dish_id,portion_g:230},indici(catalogo));
+ // Il generatore Python dichiara la portata pronta in base al ruolo dei biscotti.
+ const piano=pianoPerColazione([{id:'colazione',tipo:'colazione',piatti:[{...biscotti,minuti:0,componente_pronto:true}]}]);
+ const ammesso=await valuta(piano,p,catalogo);
+ assert.ok(!ammesso.violazioni.some(v=>v.criterio==='tempo'));
+ const allergico={...p,vincoli:[{categoria:'uova',tipo:'allergia',severita:'assoluto'}]};
+ const escluso=await valuta(piano,allergico,catalogo);
+ assert.ok(escluso.violazioni.some(v=>v.criterio==='scelte_utente'&&v.valore==='biscotti_secchi_it'));
+});
+
+function pianoPerColazione(pasti){
+ const totali=Object.fromEntries(Object.keys(g.piano.giorni[0].totali).map(k=>
+  [k,pasti.flatMap(pasto=>pasto.piatti).reduce((sum,d)=>sum+(d.totali[k]??0),0)]));
+ return {...g.piano,giorni:Array.from({length:7},(_,i)=>({giorno:i+1,pasti,totali}))};
+}

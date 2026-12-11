@@ -16,7 +16,7 @@ from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
 from .alimenti_ab import aggiungi_tetto_frutta,frutta_verdura,succo
-from .metadati import minuti_pasto
+from .metadati import UOVA_STRAPAZZATE_CON_PANE, minuti_pasto
 
 MICRO={'calcium_mg_100g':'calcio','iron_mg_100g':'ferro','zinc_mg_100g':'zinco','folate_ug_dfe_100g':'folati'}
 AI={'vitamin_b12_ug_100g':4,'iodine_ug_100g':150,'vitamin_d_ug_100g':15,'epa_dha_mg_100g':250}
@@ -200,7 +200,7 @@ class ModelloAB(Settimana):
    if r.riga['meal_slot']!='colazione'or r.riga.get('_ab_componente'):continue
    if not self.piatto_in_stagione(r, g):continue
    gruppi={self.catalogo.classificazione[i['food_id']]['gruppo'] for i in r.ingredienti}
-   if 'pane' in gruppi and not ('uova' in gruppi and re.match(r'^uova strapazzate\b', r.riga['name'].casefold())):continue
+   if 'pane' in gruppi and r.riga['id'] != UOVA_STRAPAZZATE_CON_PANE:continue
    v=self.aggiungi(g,pasto,r,None);vv.append(v)
    if self.diagnostica:
     if any(i['food_id']in vietati for i in r.ingredienti):self.regola('scelte_utente',v.scelta==0)

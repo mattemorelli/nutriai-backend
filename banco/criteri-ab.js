@@ -7,6 +7,8 @@ const soglie=require('./soglie.json');
 const {violazioni:violazioniAbbinamenti}=require('./abbinamenti');
 const {gruppi:GRUPPI_COLAZIONE,tetto_latte_yogurt_g:TETTO_LATTE_COLAZIONE}=require('../generatore-py/dati/ruoli-colazione.json');
 const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
+// Eccezione alla colazione approvata il 6 dicembre, identificata dal piatto di catalogo.
+const UOVA_STRAPAZZATE_CON_PANE='c0000001-0000-0000-0000-000000000004';
 const PANE_SENZA_GLUTINE_CONTORNO='950107bb-00a2-4b6b-9983-b01e4f8c779e';
 const MESI_ESCLUSI_STAGIONE_PIATTO=soglie.criteri.stagione_piatto.valore;
 
@@ -32,6 +34,7 @@ const AMIDI_ALT=[{pane:80,patate:330,cereali_colazione:60,fette_biscottate:40,bi
                  {pane:90,patate:375,cereali_colazione:70,fette_biscottate:45,biscotti_secchi:55,farine_cereali:120}];
 const PROTEINE_ALTE={carne_rossa:125,carne_bianca:185,pesce_fresco:225,pesce_conservato:100,uova:125,legumi:250,
                     crostacei_molluschi:225,formaggio_leggero:125,formaggio_grasso:60};
+const BASI_SECCHE_COLAZIONE=new Set(['cereali_colazione','fette_biscottate','biscotti_secchi']);
 const AMIDI_NON_PANE=new Set(['patate','pasta_riso','polenta','farine_cereali','farina_legumi','fette_biscottate','cereali_colazione','biscotti_secchi']);
 const nomeCibo=food=>food.name_it||food.name||'';
 const ePasta=food=>/\b(past[ae]|spaghett\w*|penne|fusill\w*|farfalle|tagliatell\w*|lasagn\w*|noodle\w*|soba|raviol\w*|tortellin\w*)\b/i.test(nomeCibo(food));
@@ -61,7 +64,7 @@ function composizioneColazione(d,idx){
  if(!Array.isArray(d.componenti_colazione)||!d.componenti_colazione.length)return false;
  if(d.componenti_colazione.length!==d.ingredienti.length)return false;
  const gr=d.ingredienti.map(i=>gruppoColazione(idx.alimenti.get(i.food_id)));
- return d.ingredienti.every(i=>idx.alimenti.get(i.food_id)?.componente_colazione===true||['miele','marmellata'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])))&&gr.filter(x=>['latte','yogurt'].includes(x)).length===1&&gr.filter(x=>['cereali_colazione','fette_biscottate','biscotti_secchi'].includes(x)).length===1&&gr.includes('frutta_fresca')&&!gr.includes('pane');
+ return d.ingredienti.every(i=>idx.alimenti.get(i.food_id)?.componente_colazione===true||['miele','marmellata'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])))&&gr.filter(x=>['latte','yogurt'].includes(x)).length===1&&gr.filter(x=>BASI_SECCHE_COLAZIONE.has(x)).length===1&&gr.includes('frutta_fresca')&&!gr.includes('pane');
 }
 function provaRisolutore(piano,profilo,foto){
  const passi=piano.concessioni||[];
@@ -202,7 +205,7 @@ async function valuta(piano,p,foto){
       max('porzioni',i.grammi,cap,'Porzione ingrediente sopra tetto',{...ctx,food_id:i.food_id});
      }
      if(gr==='olio')olioP+=i.grammi;
-     if(gr==='pane'){pane+=i.grammi;paneP+=i.grammi;if(meal.tipo==='colazione'&&i.grammi>EPS)err('pane_colazione','Pane a colazione',i.grammi,0,ctx);}
+     if(gr==='pane'){pane+=i.grammi;paneP+=i.grammi;if(meal.tipo==='colazione'&&i.grammi>EPS&&base?.id!==UOVA_STRAPAZZATE_CON_PANE)err('pane_colazione','Pane a colazione',i.grammi,0,ctx);}
      if(['verdura','frutta_fresca'].includes(gr))fv+=i.grammi;
      if(!valid(food.free_sugar_g_100g)){err('zuccheri_liberi','Zuccheri liberi non verificabili',i.food_id,null,ctx);}else sugar+=i.grammi*food.free_sugar_g_100g/100;
      for(const field of [...MICRO,...Object.keys(AI)]){if(valid(food[field]))micro[field]=(micro[field]||0)+i.grammi*food[field]/100;else unk[field]=(unk[field]||0)+i.grammi;}
@@ -215,7 +218,14 @@ async function valuta(piano,p,foto){
     for(const k of Object.keys(CAMPI)){if(!valid(d.totali?.[k])||Math.abs(d.totali[k]-actualTotals[k])>EPS*Math.max(1,actualTotals[k]))throw Error('Totale portata diverso dalla fotografia: '+k);total[k]+=actualTotals[k];}
     const ready=compound||src.freddo===true;allCold&&=ready;
     // Pronto richiede solo ingredienti già consumabili e assenza di cottura.
-    const noCookIngredients=d.ingredienti.every(i=>['pane','frutta_fresca','frutta_secca','latte','yogurt','cereali_colazione','fette_biscottate','biscotti_secchi'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id]))||/sale|miele|zucchero|cannella|cacao/i.test(idx.alimenti.get(i.food_id).name_it||''));
+    const noCookIngredients=d.ingredienti.every(i=>{
+     const alimento=idx.alimenti.get(i.food_id);
+     const gruppo=gruppoIngrediente(alimento,idx.categorie[i.food_id]);
+     return ['pane','frutta_fresca','frutta_secca','latte','yogurt'].includes(gruppo)
+      ||BASI_SECCHE_COLAZIONE.has(gruppo)
+      ||meal.tipo==='colazione'&&BASI_SECCHE_COLAZIONE.has(gruppoColazione(alimento))
+      ||/sale|miele|zucchero|cannella|cacao/i.test(alimento.name_it||'');
+    });
     const noHeat=!/boll|cuoc|cook|boil|roast|heat|toast|forno|griglia|rosol|tosta/i.test(JSON.stringify(src.steps||[]));
     const verifiedReady=compound||noCookIngredients&&noHeat;
     if(pronto&&!verifiedReady&&src.freddo!==true)err('tempo','Componente dichiarato pronto senza prova',d.dish_id,null,ctx);
