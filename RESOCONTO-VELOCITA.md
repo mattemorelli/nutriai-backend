@@ -56,3 +56,54 @@ Nel worktree restano modifiche locali non committate: eventi di traccia per tent
 - Nei tentativi pari oltre un terzo del tempo va in una riparazione che fallisce sempre.
 - Usare 3 thread per solve invece di 2 ha raddoppiato i piani trovati nelle prove (12 su 20 contro 6).
 - Manca la verifica sull'intero banco da 144 casi: finché non è fatta, nessuna correzione è da considerare tenuta.
+
+## Misura sulle dieci scadenze di 64b5ffc
+
+- Rilancio sequenziale con caffeinate e la fotografia del 10 dicembre, con le sole tracce del risolutore abilitate in una copia isolata.
+- Preparazione del modello, mediana 2,49 s ad AB_0, 2,39 s ad AB_2 e 2,52 s ad AB_6. Ad AB_7 2,69 s nell'unico caso.
+- Durata mediana dei gradini, dal lancio alla risposta o all'arresto, 56,78 s ad AB_0, 56,80 s ad AB_2 e 56,81 s ad AB_6. AB_7 impiega 46,86 s, con partenza ritardata. I gradini girano in parallelo.
+- Preparazione e riparazione del suggerimento, mediane 13,01 s ad AB_0, 13,13 s ad AB_2 e 13,05 s ad AB_6. AB_7 impiega 8,95 s.
+- Su 104 richieste di riparazione registrate, 101 scadono senza soluzione, due si fermano prima di cercare e una trova un punto valido. Il punto valido arriva dal tentativo a piatti fissi. La riparazione a piatti liberi, che segue, non trova punti nel campione.
+- Lo stesso codice restituisce un piano in 5 rilanci su 10. Gli esiti delle corse vicino alla scadenza variano anche con lo stesso seme.
+- Tracce locali in `banco/risultati/2026-12-11-velocita-64b5ffc/base/`. Le misure includono solo le fasi registrate prima della chiusura del gradino.
+
+## Prova delle coppie con riparazione breve
+
+La prova precompila le coppie per gruppo di piatti e budget di cottura. Usa clausole per le coppie sparse, un limite di una scelta per i gruppi densi e un indicatore condiviso per le coppie di pesce e formaggio. L'enumerazione ha dato gli stessi 989 casi nel modello ordinario e 3.397 in diagnostica. Il tentativo di riparazione a piatti fissi mantiene il proprio tempo. Solo la riparazione a piatti liberi con suggerimento già disponibile ha un limite di 1 s. Le mediane del tempo di preparazione e riparazione del suggerimento scendono rispettivamente da 13,01 a 6,10 s ad AB_0, da 13,13 a 4,27 s ad AB_2 e da 13,05 a 5,91 s ad AB_6. Numero di thread invariato.
+
+Le coppie da sole e le coppie con il limite di riparazione promuovono entrambe 7/10 corse mirate, con insiemi diversi di promossi. Il rilancio dello stesso 64b5ffc ne promuove 5/10. Nei tre campioni il giudice originale rileva zero errori di abbinamento.
+
+| Banco con caffeinate, 108 corse | 64b5ffc | Coppie e riparazione breve |
+|---|---:|---:|
+| Piani promossi | 98 | 96 |
+| Profili con tre semi promossi | 28 | 29 |
+| Media a parete | 36,56 s | 30,08 s |
+| Massimo a parete | 57,42 s | 57,39 s |
+| Corse sotto 45 s | 59 | 78 |
+| Scadenze | 10 | 12 |
+| Violazioni degli abbinamenti nel giudice originale | 0 | 0 |
+
+Quattro gradini peggiorano. P06/101 passa da AB_0 ad AB_6, P11/202 e P13/202 da AB_0 ad AB_2, P35/101 da AB_2 ad AB_6. Altre 13 corse passano a un gradino precedente. Otto corse prima promosse scadono e sei prima scadute passano. Il file `confronto.txt` elenca tutti i cambi. Il limite di 57 s non è raggiunto. La variante è stata rimossa dal worktree dopo il banco. Il ramo conserva il generatore di 64b5ffc. Le prove e il diff sperimentale sono salvati in `banco/risultati/2026-12-11-velocita-64b5ffc/`.
+
+### Rilancio a 120 s delle scadenze della variante
+
+Otto corse restituiscono un piano e il giudice segnala solo il superamento del limite ordinario di 60 s. Quattro scadono anche nel rilancio. La scadenza senza un piano non prova l'impossibilità.
+
+| Corsa | Gradino restituito | Primo piano da un gradino | Risposta |
+|---|---|---:|---:|
+| P06/202 | AB_6 | 6,40 s | 117,19 s |
+| P07/202 | AB_6 | 55,88 s | 117,24 s |
+| P09/101 | Scadenza | — | 116,92 s |
+| P09/202 | Scadenza | — | 116,92 s |
+| P09/303 | AB_6 | 102,24 s | 116,57 s |
+| P15/101 | AB_2 | 48,53 s | 116,94 s |
+| P15/202 | AB_2 | 66,71 s | 116,89 s |
+| P15/303 | AB_2 | 66,96 s | 116,84 s |
+| P20/101 | Scadenza | — | 116,89 s |
+| P25/202 | AB_6 | 85,33 s | 117,04 s |
+| P25/303 | AB_0 | 84,34 s | 84,51 s |
+| P34/101 | Scadenza | — | 117,31 s |
+
+Tre corse trovano un piano entro 60 s nel rilancio. Erano scadute nel banco a 60 s, quindi il tempo di ricerca varia tra esecuzioni. Il coordinatore aspetta ancora i gradini con meno concessioni quando arriva un piano da un gradino successivo. Questa attesa è visibile nella differenza fra primo piano e risposta.
+
+Verifica finale sul codice mantenuto, identico a 64b5ffc: 123 test Node e 234 Python passati. L'unico fallimento Python è quello già aperto per P20 sulla fotografia del 6 novembre (seme 101, target proteico 102 g).
