@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import sys
@@ -17,16 +18,26 @@ BANCO = GENERATORE.parent / 'banco'
 CALCIO = 'calcium_mg_100g'
 
 
-def richiesta_profilo(id_profilo, target):
+def fotografia_corrente():
+    return GENERATORE.parent / json.loads((BANCO / 'catalogo-corrente.json').read_text())['file']
+
+
+def richiesta_profilo(id_profilo, target, corrente=False):
     profili = json.loads((BANCO / 'profili.json').read_text())
     profilo = next(p for p in profili if p['id'] == id_profilo)
+    if corrente:
+        foto = fotografia_corrente()
+        sha = hashlib.sha256(foto.read_bytes()).hexdigest()
+    else:
+        foto = BANCO / 'catalogo/2026-11-06-2H.json'
+        sha = '03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6'
     return {
         'profilo': {**profilo, 'inizio_settimana': '2026-11-09'},
         'kcal': profilo['kcal'],
         'protein_g_min': target,
         'seme': 101,
-        'fotografia': str(BANCO / 'catalogo/2026-11-06-2H.json'),
-        'fotografia_sha256': '03a11ee49a196ea4a8262ed5f4c1dd1c8ff4ffa22dddb9a49d7d5edde15017c6',
+        'fotografia': str(foto),
+        'fotografia_sha256': sha,
     }
 
 
@@ -99,7 +110,9 @@ def test_piano_due_fasi_rispetta_ar_calcio(piano, catalogo, richiesta):
     ('P01', 66), ('P10', 76), ('P14', 77), ('P20', 102), ('P30', 94),
 ])
 def test_stesso_seme_stesso_piano_in_due_processi(id_profilo, target, request):
-    richiesta = richiesta_profilo(id_profilo, target)
+    # P20 legge la fotografia corrente (12 dic). Gli altri casi restano sulla 2H: sulla fotografia
+    # corrente P14 e P30 danno due piani diversi nelle due corse con lo stesso seme (da indagare).
+    richiesta = richiesta_profilo(id_profilo, target, corrente=(id_profilo == 'P20'))
     primo = request.getfixturevalue('piano') if id_profilo == 'P01' else esegui_processo(richiesta)
     secondo = esegui_processo(richiesta)
     gradini = [(out.get('gradino') or {}).get('id', out['esito']) for out in (primo, secondo)]

@@ -44,7 +44,7 @@ WORKER_TOTALI = 10
 # 'AB_prima' (F1, prova F): A e B subito, C (e D) a 25 s solo se né A né B hanno
 #   un piano. Adozione sospesa, vedi la nota del 19/11/2026.
 # 'A_solo': A da solo con 4 worker, gli altri a 20 s solo se A non ha un piano.
-# 'B_prima': B da solo per 8 s, poi partono anche gli altri gradini.
+# 'B_prima': B (e, se presente, l'ultimo gradino) subito, poi dopo 8 s anche gli altri gradini.
 SCHEMI_GRADINI = ('tutti_insieme', 'AB_prima', 'A_solo', 'B_prima')
 SCHEMA_GRADINI_DEFAULT = 'tutti_insieme'
 PARTENZA_AB_PRIMA_S = 25.0
@@ -84,8 +84,10 @@ def gradini_e_partenze(kcal, schema=SCHEMA_GRADINI_DEFAULT, worker_totali=WORKER
         return gradini, ((0.0, primi, ()),
                          (PARTENZA_AB_PRIMA_S, tuple(g for g in gradini if g not in primi), tuple(s for s, _ in primi)))
     if schema == 'B_prima':
-        primi = tuple(g for g in gradini if g[0] == 2)
-        altri = tuple(g for g in gradini if g[0] != 2)
+        # B e, per le calorie alte, anche l'ultimo gradino (AB_7) partono subito; gli altri a 8 s.
+        subito = (2, ab.ULTIMO_PASSO)
+        primi = tuple(g for g in gradini if g[0] in subito)
+        altri = tuple(g for g in gradini if g[0] not in subito)
         return gradini, ((0.0, primi, ()), (PARTENZA_B_PRIMA_S, altri, ()))
     return gradini, ((0.0, gradini, ()),)
 

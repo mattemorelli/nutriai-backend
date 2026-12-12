@@ -91,3 +91,12 @@ def test_piano_di_a_chiude_tutto_e_non_avvia_i_gruppi_successivi(finti):
     assert [s for s, _, _ in lanciati] == [0]
     assert non_avviati == {2, 6}
     assert ricevuti[0][0]['esito'] == 'piano'
+
+
+def test_schema_b_prima_anticipa_l_ultimo_gradino_solo_per_le_calorie_alte():
+    gradini, gruppi = df.gradini_e_partenze(3500, 'B_prima')
+    assert [step for step, _ in gradini] == [0, 2, 6, 7]
+    assert gruppi == ((0.0, ((2, 2), (7, 2)), ()), (df.PARTENZA_B_PRIMA_S, ((0, 3), (6, 3)), ()))
+    gradini, gruppi = df.gradini_e_partenze(2900, 'B_prima')
+    assert [step for step, _ in gradini] == [0, 2, 6]
+    assert gruppi == ((0.0, ((2, 3),), ()), (df.PARTENZA_B_PRIMA_S, ((0, 4), (6, 3)), ()))

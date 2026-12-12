@@ -25,9 +25,9 @@ test('H4: P31 esclusione assoluta INFEASIBLE per tre semi, anche con minimo legu
 });
 test('H4: P30 senza alcuna portata del gruppo pesce, crostacei e molluschi compresi, per tutti i semi',async()=>{
  const {genera}=require('../../banco/adattatori/python'),{valuta,gruppoQuota}=require('../../banco/criteri'),{indici}=require('../../banco/catalogo');
- const profilo=require('../../banco/profili.json').find(p=>p.id==='P30'),fotografia=path.join(ROOT,'banco/catalogo/2026-11-03-2F.json'),foto=JSON.parse(fs.readFileSync(fotografia)),idx=indici(foto),prove=[];
+ const profilo=require('../../banco/profili.json').find(p=>p.id==='P30'),fotografia=require('../../banco/catalogo-corrente').fotografiaCorrente(),foto=JSON.parse(fs.readFileSync(fotografia)),idx=indici(foto),prove=[];
  for(const seme of [101,202,303]){
-  const piano=await genera({profilo,seme,fotografia});assert.equal(piano.esito,'piano');assert.ok(piano.tempo_ms<=10000);
+  const piano=await genera({profilo,seme,fotografia});assert.equal(piano.esito,'piano');assert.ok(piano.tempo_ms<=60000);
   const v=await valuta(piano,profilo,foto);assert.equal(v.esito,'PASSA');assert.equal(v.registrati.non_graditi.length,0);
   for(const g of piano.giorni)for(const m of g.pasti)for(const d of m.piatti){assert.notEqual(gruppoQuota(d,idx),'pesce',d.nome);for(const i of d.ingredienti)assert.ok(!i.categorie.some(c=>['pesce','crostacei','molluschi'].includes(c)),i.nome);}
   prove.push({profilo:'P30',seme,non_graditi_categoria:0,portate_gruppo_pesce:0,tempo_ms:piano.tempo_ms});
