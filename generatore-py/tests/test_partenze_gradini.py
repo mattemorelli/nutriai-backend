@@ -100,3 +100,10 @@ def test_schema_b_prima_anticipa_l_ultimo_gradino_solo_per_le_calorie_alte():
     gradini, gruppi = df.gradini_e_partenze(2900, 'B_prima')
     assert [step for step, _ in gradini] == [0, 2, 6]
     assert gruppi == ((0.0, ((2, 3),), ()), (df.PARTENZA_B_PRIMA_S, ((0, 4), (6, 3)), ()))
+
+
+def test_thread_per_solve_resta_entro_i_core():
+    from quadrio_gen import solve_scadenza
+    assert df.thread_per_solve(len(df.gradini_e_partenze(2900)[0])) == 3
+    assert df.thread_per_solve(len(df.gradini_e_partenze(3500)[0])) == solve_scadenza.THREAD_CP_SAT == 2
+    assert 3 * len(df.gradini_e_partenze(2900)[0]) <= 10 and 2 * len(df.gradini_e_partenze(3500)[0]) <= 10

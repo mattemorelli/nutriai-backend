@@ -17,7 +17,7 @@ import time
 
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
-from . import ab, capacita_ab, servizio_ab
+from . import ab, capacita_ab, servizio_ab, solve_scadenza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
@@ -39,6 +39,12 @@ RISERVA_FASE_S = 0.15
 GRADINI_PARALLELI = ((0, 4), (2, 3), (ab.PASSO_C, 3))
 GRADINI_CON_D = ((0, 3), (2, 2), (ab.PASSO_C, 3), (ab.ULTIMO_PASSO, 2))
 WORKER_TOTALI = 10
+THREAD_PER_SOLVE_MAX = 3  # con al massimo 3 gradini restano core liberi; con 4 gradini si resta a 2 thread
+
+
+def thread_per_solve(numero_gradini):
+    """Thread di ogni solve CP-SAT: 3 con al massimo 3 gradini (9 core su 10), altrimenti 2 (8 core con 4 gradini)."""
+    return THREAD_PER_SOLVE_MAX if numero_gradini <= 3 else solve_scadenza.THREAD_CP_SAT
 # Ordine di partenza dei gradini.
 # 'tutti_insieme' (default): tutti i gradini subito.
 # 'AB_prima' (F1, prova F): A e B subito, C (e D) a 25 s solo se né A né B hanno
@@ -329,6 +335,7 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
             elif request['kcal'] >= ab.SOGLIA_ALTA:
                 schema_gradini = 'B_prima'
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
+    dati['thread_cp_sat'] = thread_per_solve(len(gradini))
     partenze = {'gruppi': gruppi, 'non_avviati': set()} if len(gruppi) > 1 else None
     with TemporaryDirectory(prefix='quadrio-gradini-') as scambio:
         dati['scambio_solve'] = scambio
@@ -526,6 +533,7 @@ def _lavoratore(dati):
     log = (file_log, dati['passo']) if file_log else None
     registra_tempo(log, 'gradino_avvio', istante=_INIZIO_CLI)
     richiesta = dati['richiesta']
+    solve_scadenza.thread_per_solve = dati.get('thread_cp_sat')
     if 'catalogo' in dati:
         catalogo = Catalogo(*dati['catalogo'])
     else:

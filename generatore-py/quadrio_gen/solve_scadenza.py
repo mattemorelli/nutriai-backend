@@ -24,6 +24,7 @@ MARGINE_SEGNALE_S = .05
 ENV_LOG_TEMPI = 'QUADRIO_LOG_TEMPI_CP_SAT'
 _ENV_GRADINO = 'QUADRIO_LOG_GRADINO_CP_SAT'
 THREAD_CP_SAT = 2
+thread_per_solve = None  # impostato dal gradino (vedi due_fasi_calcio.thread_per_solve); se manca vale THREAD_CP_SAT
 PREFISSO_PROVA_NON_VALIDA = 'cp-sat-non-valida-'
 _LEGGI_WORKER = re.compile(r'^Starting (?:deterministic )?search at .*? with (\d+) workers?\b')
 _contesto = ContextVar('scadenza_cp_sat', default=None)
@@ -119,6 +120,7 @@ class SolverConScadenza(cp_model.CpSolver):
                 if not model.export_to_file(str(cartella / 'modello.pbtxt')):
                     raise ValueError('Esportazione del modello CP-SAT fallita')
                 (cartella / 'parametri').write_text(str(self.parameters))
+                (cartella / 'thread').write_text(str(thread_per_solve or THREAD_CP_SAT))
                 registra_tempo(self.log, 'esportazione_fine', solve=cartella.name)
             if monotonic() < self.scadenza:
                 inizio, termine, stop = _supervisiona(cartella, self.scadenza, self.log)
@@ -236,7 +238,8 @@ def _lavoratore(cartella, scadenza):
     if not solver.parameters.parse_text_format((cartella / 'parametri').read_text()):
         raise ValueError('Parametri CP-SAT non leggibili')
     solver.parameters.num_search_workers = 0
-    solver.parameters.num_workers = THREAD_CP_SAT
+    thread_solve = int((cartella / 'thread').read_text()) if (cartella / 'thread').exists() else THREAD_CP_SAT
+    solver.parameters.num_workers = thread_solve
     solver.parameters.log_search_progress = True
     solver.parameters.log_to_stdout = False
     registra_tempo(log, 'lettura_fine', solve=cartella.name)
@@ -258,7 +261,7 @@ def _lavoratore(cartella, scadenza):
                                    riga=riga, obbligatorio=True)
                 return
             thread = int(riscontro[1])
-            verifica = 'valida' if thread == THREAD_CP_SAT else 'non_valida'
+            verifica = 'valida' if thread == thread_solve else 'non_valida'
             if verifica == 'non_valida':
                 (cartella.parent / (PREFISSO_PROVA_NON_VALIDA + cartella.name)).write_text(riga)
             # OR-Tools 9.15 invoca il callback sincrono prima di avviare i worker.
