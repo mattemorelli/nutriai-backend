@@ -1,0 +1,4 @@
+{
+  "file": "banco/catalogo/2026-12-10-dopo.json",
+  "nota": "Unico punto che indica la fotografia corrente del catalogo. La leggono il server Python locale, il banco (valore predefinito senza --catalogo) e i test sul glutine. Per cambiare fotografia si cambia solo questo file (e la riga COPY del Dockerfile, controllata da un test)."
+}

@@ -6,6 +6,7 @@ const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { proteineTarget } = require('./fabbisogno');
 const { ServizioPythonLocale } = require('./servizio-python-locale');
+const { fotografiaCorrente } = require('./banco/catalogo-corrente');
 
 const massimoBody = 4 * 1024 * 1024;
 
@@ -102,7 +103,7 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
 }
 
 if (require.main === module) {
-  const fotografia = path.resolve(__dirname, 'banco/catalogo/2026-12-06-allergeni.json');
+  const fotografia = fotografiaCorrente();
   const servizio = new ServizioPythonLocale();
   const server = creaServerPythonLocale({ fotografia, servizio });
   server.listen(Number(process.env.PORT ?? 8787), process.env.QUADRIO_HOST ?? '127.0.0.1');

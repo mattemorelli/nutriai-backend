@@ -5,6 +5,7 @@ const os=require('node:os');
 const {performance}=require('node:perf_hooks');
 const {execFileSync}=require('node:child_process');
 const {ROOT,dataIt,sha,scriviJson,carica}=require('./util');
+const {fotografiaCorrente}=require('./catalogo-corrente');
 const soglie=require('./soglie.json');
 let profili=require('./profili.json');
 const {valuta,RIGIDI,verificaFonti}=require('./criteri');
@@ -31,7 +32,7 @@ function opzioni(args){
     if(k==='--semi'){if(!/^\d+(,\d+)*$/.test(v))throw new Error('Semi non validi');o.semi=v.split(',').map(Number);if(o.semi.some(s=>s>0xffffffff)||new Set(o.semi).size!==o.semi.length)throw new Error('Semi fuori intervallo o duplicati');}
     if(k==='--catalogo')o.catalogo=path.resolve(v);if(k==='--file-profili')o.file_profili=path.resolve(v);
   }
-  if(!o.catalogo){const files=fs.readdirSync(path.join(__dirname,'catalogo')).filter(f=>/^\d{4}-\d{2}-\d{2}(?:-[A-Za-z0-9_-]+)?\.json$/.test(f)).sort((a,b)=>a.replace(/\.json$/,'').localeCompare(b.replace(/\.json$/,'')));if(!files.length)throw new Error('Fotografia assente: eseguire fotografa-catalogo.js');o.catalogo=path.join(__dirname,'catalogo',files.at(-1));}
+  if(!o.catalogo)o.catalogo=fotografiaCorrente();
   return o;
 }
 function esitoProfilo(generazioni,semi){

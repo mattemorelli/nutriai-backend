@@ -18,11 +18,12 @@ CLASSI={f:{'gruppo':g,'gruppo_regex':None} for f,g in [('base_test','pasta_riso'
 
 
 def test_contorno_senza_glutine_solo_con_esclusione_assoluta():
-    foto = Path(__file__).parents[2] / 'banco/catalogo/2026-11-06-2H.json'
+    radice = Path(__file__).parents[2]
+    foto = radice / json.loads((radice / 'banco/catalogo-corrente.json').read_text())['file']
     cat = carica(foto, hashlib.sha256(foto.read_bytes()).hexdigest())
     comune = '40cc7014-35fb-4703-8e72-dd0a67d7488e'
     senza_glutine = '950107bb-00a2-4b6b-9983-b01e4f8c779e'
-    toast = '878be54a-1e56-4a00-bc43-cc1691ae550c'
+    colazione_semplice = '3287d056-ea11-46ab-9070-ca393673de95'  # Arancia: colazione senza glutine, sempre ammessa
     allergia = {'categoria': 'glutine', 'tipo': 'allergia', 'severita': 'assoluto'}
     preferenza = {'categoria': 'glutine', 'tipo': 'non_gradito', 'severita': 'preferibile'}
     for vincoli in ([], [preferenza], [allergia]):
@@ -30,7 +31,7 @@ def test_contorno_senza_glutine_solo_con_esclusione_assoluta():
         ammessi = {r.riga['id'] for r in cat.ammesse(profilo)}
         assert (senza_glutine in ammessi) == (vincoli == [allergia])
         assert (comune in ammessi) == (vincoli != [allergia])
-        assert toast in ammessi  # Il filtro del pane a colazione vive nel modello.
+        assert colazione_semplice in ammessi  # Una colazione senza glutine resta ammessa con ogni vincolo sul glutine.
         if vincoli != [allergia]:
             ricetta = next(r for r in cat.ricette if r.riga['id'] == senza_glutine)
             scelte = [[('cena', ricetta, Fraction(1), {}, False)]]
