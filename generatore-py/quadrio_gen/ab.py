@@ -315,7 +315,7 @@ class ModelloAB(Settimana):
     # Penalità sulla quota non integrale:non impone eliminazioni di cereali.
     if grams:self.preferenze_ab.append(float((grams-2*integral)*F(300,1000))*v.fattore)
 
- def risolvi_ab(self,deadline,*,seme_solver=None,hint_integrale=None):
+ def risolvi_ab(self,deadline,*,seme_solver=None,hint_integrale=None,salta_ricerche=False):
   self.m.clear_hints() # Un nuovo taglio non deve duplicare gli indici del punto precedente.
   remaining=deadline-time.monotonic()
   if remaining<=.05:return None,cp_model.UNKNOWN,None
@@ -383,11 +383,12 @@ class ModelloAB(Settimana):
       from .punto_verificato_ab import verifica as verifica_punto
       checked,trace=verifica_punto(self,{i:value for i,value in hint.items()if i in keep},deadline)
       self.proiezione_ab['verifica_punto']=trace
-     if checked is None:
+     if checked is None and not salta_ricerche:
       from .ripara_punto_ab import cerca as ripara_punto
       checked,self.riparazione_ab=ripara_punto(self,{i:value for i,value in hint.items()if i in keep},deadline)
    except (KeyError,ValueError,IndexError):self.m.clear_hints()
    solver.parameters.stop_after_first_solution=True
+  if checked is None and salta_ricerche:return None,cp_model.UNKNOWN,None # Interruttore: nessuna ricerca lunga, resta solo il suggerimento.
   if checked is None:
    remaining=deadline-time.monotonic()
    if remaining<=0:return None,cp_model.UNKNOWN,None

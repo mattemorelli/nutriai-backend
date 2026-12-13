@@ -26,6 +26,10 @@ from .solve_scadenza import ENV_LOG_TEMPI, PREFISSO_PROVA_NON_VALIDA, entro, reg
 CALCIO = 'calcium_mg_100g'
 TOT_S = 60.0
 MARGINE_COORDINATORE_S = 2.5
+# Salta le ricerche che non hanno mai dato un piano (riparazione del punto, ricerca senza suggerimento, ricerca
+# con suggerimento incompleto): restano proiezione e verifiche. QUADRIO_SALTA_RICERCHE_LUNGHE=0 lo spegne.
+SALTA_RICERCHE_LUNGHE = os.environ.get('QUADRIO_SALTA_RICERCHE_LUNGHE', '1') != '0'  # letto all'import: blocca_rete() svuota l'ambiente
+NON_FATTIBILE = object()
 FASE1_S = (6.0, 1.5)  # finestre lunghe a 6 s: con più di 5 s residui si apre il ramo della proiezione (decisione D1, 20/11/2026)
 FASE2_S = 5.0
 INTEGRALE_INIZIALE_S = 28.0
@@ -117,18 +121,27 @@ def _clona_senza_ar_calcio(w):
     return fase1
 
 
-def _fase1(w, seme, scadenza):
+def _fase1(w, seme, scadenza, salta=False):
     fase1 = _clona_senza_ar_calcio(w)
     fase1.seme = seme
-    days, _, solver = fase1.risolvi_ab(scadenza)
+    days, _, solver = fase1.risolvi_ab(scadenza, **({'salta_ricerche': True} if salta else {}))
     if days is not None:
         return dict(enumerate(solver.response_proto.solution))
     hint = fase1.m.proto.solution_hint
     return dict(zip(hint.vars, hint.values))
 
 
-def _prepara_hint_integrale(w, hint, scadenza):
+def _prepara_hint_integrale(w, hint, scadenza, salta=False):
     w.riparazione_ab = None
+    if salta and len(hint or ()) != len(w.m.proto.variables):
+        # Interruttore: il modello integrale parte solo da un punto completo.
+        if hint and w.vincolo_ar_calcio is not None and len(hint) < len(w.m.proto.variables):
+            scelte = {v.scelta.index: hint[v.scelta.index] for v in w.voci if v.scelta.index in hint}
+            completo, w.riparazione_ab = completa_scelte(w, scelte, scadenza - 1.0)
+            if completo is not None:
+                solver, _ = completo
+                return dict(enumerate(solver.response_proto.solution)), completo
+        return None, NON_FATTIBILE
     if not hint or w.vincolo_ar_calcio is None:
         return hint, None
     calcio = w.m.proto.constraints[w.vincolo_ar_calcio].linear
@@ -141,6 +154,8 @@ def _prepara_hint_integrale(w, hint, scadenza):
     scadenza_hint = scadenza - 1.0
     scelte = {v.scelta.index: hint[v.scelta.index] for v in w.voci if v.scelta.index in hint}
     completo, w.riparazione_ab = completa_scelte(w, scelte, scadenza_hint)
+    if completo is None and salta:
+        return None, NON_FATTIBILE
     if completo is None:
         completo, w.riparazione_ab = ripara_punto(w, hint, scadenza_hint)
     if completo is not None:
@@ -203,7 +218,7 @@ def _senza_piano(request, inizio, status):
     return out
 
 
-def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, lineare=False):
+def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, lineare=False, salta_lunghe=False):
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     fine_ricerca = deadline - RISERVA_USCITA_S
     seme = request['seme']
@@ -272,10 +287,22 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
                 hint, punto = hint_lineare, None
             else:
                 limite1 = min(inizio1 + FASE1_S[k % len(FASE1_S)], fine_ricerca - MINIMO_FASE2_S) - RISERVA_FASE_S
-                hint = _fase1(w, seme_solver, limite1) if fine_ricerca - inizio1 >= MINIMO_TENTATIVO_S else {}
+                fase1_eseguita = fine_ricerca - inizio1 >= MINIMO_TENTATIVO_S
+                # L'interruttore salta le ricerche solo se la fase 1 è partita davvero. Se è stata
+                # evitata per mancanza di tempo, il comportamento resta quello di prima (solve col tempo rimasto).
+                salta = salta_lunghe and not ricerca_lunga and fase1_eseguita
+                hint = _fase1(w, seme_solver, limite1, **({'salta': True} if salta else {})) if fase1_eseguita else {}
                 inizio2 = time.monotonic()
                 limite2 = min(inizio2 + FASE2_S - RISERVA_FASE_S, fine_ricerca)
-                hint, punto = _prepara_hint_integrale(w, hint, limite2)
+                hint, punto = _prepara_hint_integrale(w, hint, limite2, **({'salta': True} if salta else {}))
+                if punto is NON_FATTIBILE:
+                    fine = time.monotonic()
+                    tempi['fase1_ms'] += (inizio2 - inizio1) * 1000
+                    tempi['fase2_ms'] += (fine - inizio2) * 1000
+                    tempi['per_tentativo'].append({'passo': step, 'fase1_ms': (inizio2 - inizio1) * 1000,
+                                                  'fase2_ms': (fine - inizio2) * 1000, 'saltato': True})
+                    tentativi.append((seme_solver, 'saltato', round(fine - inizio1, 2)))
+                    continue
             out = servizio_ab.esegui_modello(
                 request, w, t0, limite2, [], seme_solver=seme_solver, hint_integrale=hint,
             )
@@ -336,6 +363,7 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
                 schema_gradini = 'B_prima'
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
     dati['thread_cp_sat'] = thread_per_solve(len(gradini))
+    dati['salta_ricerche_lunghe'] = SALTA_RICERCHE_LUNGHE
     partenze = {'gruppi': gruppi, 'non_avviati': set()} if len(gruppi) > 1 else None
     with TemporaryDirectory(prefix='quadrio-gradini-') as scambio:
         dati['scambio_solve'] = scambio
@@ -540,7 +568,8 @@ def _lavoratore(dati):
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
     with entro(dati['deadline'] - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia:
         out = _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'],
-                            dati.get('variante', ''), lineare=dati.get('lineare', False))
+                            dati.get('variante', ''), lineare=dati.get('lineare', False),
+                             **({'salta_lunghe': True} if dati.get('salta_ricerche_lunghe') else {}))
     out['diagnostica']['arresti_cp_sat'] = traccia
     return out
 
