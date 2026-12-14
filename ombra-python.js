@@ -135,10 +135,32 @@ function riepilogoPython(risposta) {
 
 // `vecchio` e' il risultato di generaESalva; `dettaglio` (facoltativo) porta calorie e proteine
 // quando il chiamante le ha (nel banco, non in produzione: il risultato salvato non le include).
+// Le concessioni del vecchio generatore sono di due tipi: gli allentamenti veri (hanno un gradino:
+// ripetizione del piatto, tempi, voto salute...) e le segnalazioni (gradino null: la cena non ha il
+// gruppo proteico pianificato, un gruppo supera la quota massima, giornata senza un ruolo), che
+// `genera.js` registra sempre, a qualsiasi gradino. Contarle insieme fa sembrare che il vecchio abbia
+// ceduto su regole che non ha allentato. `concessioni` resta il totale, col nome di sempre.
+function contaConcessioni(concessioni) {
+  if (!Array.isArray(concessioni)) {
+    return { concessioni: null, allentamenti_veri: null, segnalazioni: null, deviazione_sequenza: null, sforamento_tetto: null, altre_segnalazioni: null };
+  }
+  const segnalazioni = concessioni.filter(c => c?.gradino === null || c?.gradino === undefined);
+  const quante = tipo => segnalazioni.filter(c => c.tipo === tipo).length;
+  const deviazione_sequenza = quante('deviazione_sequenza');
+  const sforamento_tetto = quante('sforamento_tetto');
+  return {
+    concessioni: concessioni.length,
+    allentamenti_veri: concessioni.length - segnalazioni.length,
+    segnalazioni: segnalazioni.length,
+    deviazione_sequenza, sforamento_tetto,
+    altre_segnalazioni: segnalazioni.length - deviazione_sequenza - sforamento_tetto,
+  };
+}
+
 function riepilogoVecchio(vecchio, dettaglio) {
   const ids = Array.isArray(vecchio?.dish_ids) ? vecchio.dish_ids : null;
   return {
-    gradino: vecchio?.gradino ?? null, concessioni: vecchio?.concessioni?.length ?? null,
+    gradino: vecchio?.gradino ?? null, ...contaConcessioni(vecchio?.concessioni),
     giorni_conformi: vecchio?.giorni_conformi ?? null,
     piatti_distinti: ids ? new Set(ids).size : (dettaglio?.piatti_distinti ?? null),
     kcal_media_giorno: dettaglio?.kcal_media_giorno ?? null,
@@ -245,5 +267,5 @@ function creaOmbraDaAmbiente({ client, env = process.env, creaServizio } = {}) {
 
 module.exports = {
   VARIABILE, ombraAcceso, profiloPerPython, raccogliDatiUtente, riepilogoPython, riepilogoVecchio,
-  impronta, creaOmbra, creaOmbraDaAmbiente, avviaConPrioritaBassa, SPENTA,
+  impronta, contaConcessioni, creaOmbra, creaOmbraDaAmbiente, avviaConPrioritaBassa, SPENTA,
 };

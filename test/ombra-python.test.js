@@ -8,7 +8,7 @@ const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
 const {
-  ombraAcceso, profiloPerPython, raccogliDatiUtente, riepilogoPython, creaOmbra, creaOmbraDaAmbiente, avviaConPrioritaBassa, SPENTA,
+  ombraAcceso, profiloPerPython, raccogliDatiUtente, riepilogoPython, riepilogoVecchio, creaOmbra, creaOmbraDaAmbiente, avviaConPrioritaBassa, SPENTA,
 } = require('../ombra-python');
 const { datiUtenteDaProfiloBanco } = require('../strumenti/ombra-banco');
 const { proteineTarget } = require('../fabbisogno');
@@ -169,7 +169,7 @@ test('confronto: tempo, trovato, gradino, avvisi, calorie e proteine medie, piat
   assert.equal(r.python.piatti_distinti, 8); // 7 piatti diversi + 1 comune a tutti i giorni
   assert.equal(typeof r.attesa_ms, 'number');
   assert.equal(r.errore, null);
-  assert.deepEqual(r.vecchio, { gradino: '3', concessioni: 0, giorni_conformi: 7, piatti_distinti: 3, kcal_media_giorno: 1480.5, proteine_media_giorno: 71, tempo_ms: null });
+  assert.deepEqual(r.vecchio, { gradino: '3', concessioni: 0, allentamenti_veri: 0, segnalazioni: 0, deviazione_sequenza: 0, sforamento_tetto: 0, altre_segnalazioni: 0, giorni_conformi: 7, piatti_distinti: 3, kcal_media_giorno: 1480.5, proteine_media_giorno: 71, tempo_ms: null });
 });
 
 test('confronto: gli avvisi uguali compaiono una volta, con il totale', () => {
@@ -350,4 +350,37 @@ test('server.js: il confronto parte solo dopo res.json, in entrambe le rotte, e 
     assert.ok(b.indexOf('ombra.pianifica(') > b.indexOf(risposta), rotta + ': il confronto deve stare dopo la risposta');
     assert.ok(!/await\s+ombra\./.test(b), rotta + ': la risposta non aspetta il confronto');
   }
+});
+
+// ---------- concessioni del vecchio: allentamenti veri e segnalazioni ----------
+
+const segnalazione = tipo => ({ gradino: null, tipo, giorno: 3, slot: 'secondo', vincolo: 'x', prima: 'a', dopo: 'b' });
+const allentamento = gradino => ({ gradino, tipo: 'allentamento', giorno: 4, slot: 'secondo', vincolo: 'ripetizione_piatto', prima: 'a', dopo: 'b' });
+const conta = concessioni => { const { concessioni: totale, allentamenti_veri, segnalazioni, deviazione_sequenza, sforamento_tetto, altre_segnalazioni } = riepilogoVecchio({ concessioni }); return { totale, allentamenti_veri, segnalazioni, deviazione_sequenza, sforamento_tetto, altre_segnalazioni }; };
+
+test('concessioni: solo segnalazioni (gradino 0) -> zero allentamenti veri, il totale resta col nome di prima', () => {
+  const r = conta([segnalazione('deviazione_sequenza'), segnalazione('deviazione_sequenza'), segnalazione('deviazione_sequenza'), segnalazione('sforamento_tetto')]);
+  assert.deepEqual(r, { totale: 4, allentamenti_veri: 0, segnalazioni: 4, deviazione_sequenza: 3, sforamento_tetto: 1, altre_segnalazioni: 0 });
+});
+
+test('concessioni: un allentamento vero (ripetizione del piatto, gradino 1) non e\' una segnalazione', () => {
+  const r = conta([allentamento('1')]);
+  assert.deepEqual(r, { totale: 1, allentamenti_veri: 1, segnalazioni: 0, deviazione_sequenza: 0, sforamento_tetto: 0, altre_segnalazioni: 0 });
+});
+
+test('concessioni: caso misto, e le segnalazioni di un altro tipo non spariscono', () => {
+  const r = conta([segnalazione('deviazione_sequenza'), allentamento('1'), allentamento('4b'), segnalazione('sforamento_tetto'), segnalazione('giornata_incompleta')]);
+  assert.deepEqual(r, { totale: 5, allentamenti_veri: 2, segnalazioni: 3, deviazione_sequenza: 1, sforamento_tetto: 1, altre_segnalazioni: 1 });
+  assert.equal(r.allentamenti_veri + r.segnalazioni, r.totale);
+});
+
+test('concessioni: assenti o illeggibili -> null, nessun errore; e il confronto scrive i numeri separati nel file', async () => {
+  assert.deepEqual(conta(undefined), { totale: null, allentamenti_veri: null, segnalazioni: null, deviazione_sequenza: null, sforamento_tetto: null, altre_segnalazioni: null });
+  const { ombra, cartella } = nuova();
+  await ombra.pianifica({ userId: 'u', vecchio: { ...vecchio, concessioni: [segnalazione('deviazione_sequenza'), allentamento('2')] }, seme: 303, sorgente: 'genera-piano' });
+  const [riga] = righe(cartella);
+  assert.equal(riga.vecchio.concessioni, 2);
+  assert.equal(riga.vecchio.allentamenti_veri, 1);
+  assert.equal(riga.vecchio.segnalazioni, 1);
+  assert.equal(riga.vecchio.deviazione_sequenza, 1);
 });
