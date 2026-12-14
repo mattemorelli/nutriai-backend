@@ -28,6 +28,8 @@ const { creaRichiedeAuth, verificaProprieta } = require('./auth-middleware');
 // non puo' leggere le tabelle personali (users, plans, ...).
 const CHIAVE = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_KEY;
 const supabase = createClient(process.env.SUPABASE_URL, CHIAVE);
+// Confronto in ombra con Python (blocco 5): spento salvo QUADRIO_GENERATORE_OMBRA=1; non salva nulla.
+const ombra = require('./ombra-python').creaOmbraDaAmbiente({ client: supabase });
 
 // Serve solo per sapere SE esiste almeno un piano, non quanti sono: un
 // limit(1) via PostgREST non soffre del troncamento a 1000 righe della
@@ -789,6 +791,8 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
     res.json(giornoGratisGiaUsato
       ? { ok: true, kcal: target.kcal, tdee: target.tdee_predetto, piano: null, giorno_gratis_gia_usato: true }
       : { ok: true, kcal: target.kcal, tdee: target.tdee_predetto, ...piano });
+    // Dopo la risposta: il confronto con Python non tocca ne' rallenta l'utente.
+    if (!giornoGratisGiaUsato && piano?.plan_id) ombra.pianifica({ userId: utenteId, vecchio: piano, seme: piano.seed, sorgente: 'onboarding' });
   } catch (err) {
     console.error('ERRORE /onboarding:', err);
     res.status(err.status||500).json({errore:err.code||err.message,...(err.code?{messaggio:err.message}:{})});
@@ -1060,6 +1064,8 @@ app.post('/genera-piano', richiedeAuth, async (req, res) => {
     // riconoscibile (422), non un 500 generico ne' un piano scorretto.
     if (piano.errore === 'piano_impossibile') return res.status(422).json(piano);
     res.json({ ok: true, ...piano });
+    // Dopo la risposta: il confronto con Python non tocca ne' rallenta l'utente.
+    if (piano.plan_id) ombra.pianifica({ userId: req.utente.id, vecchio: piano, seme: piano.seed, sorgente: 'genera-piano' });
   } catch (err) {
     console.error('ERRORE /genera-piano:', err);
     res.status(err.status || 500).json({ errore: err.code||err.message,...(err.code?{messaggio:err.message}:{}) });

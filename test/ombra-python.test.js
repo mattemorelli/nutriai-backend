@@ -1,0 +1,354 @@
+'use strict';
+// Blocco 5, passo 1: il confronto in ombra non deve cambiare né rallentare l'app.
+// Nessuna rete, nessun Supabase, nessun processo Python: tutto con finti.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const os = require('node:os');
+const path = require('node:path');
+const {
+  ombraAcceso, profiloPerPython, raccogliDatiUtente, riepilogoPython, creaOmbra, creaOmbraDaAmbiente, avviaConPrioritaBassa, SPENTA,
+} = require('../ombra-python');
+const { datiUtenteDaProfiloBanco } = require('../strumenti/ombra-banco');
+const { proteineTarget } = require('../fabbisogno');
+
+const ADESSO = new Date('2026-12-14T10:00:00Z');
+const profiliBanco = (() => { const p = require('../banco/profili.json'); return Array.isArray(p) ? p : p.profili; })();
+const cartellaTemp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ombra-'));
+const righe = cartella => {
+  const file = path.join(cartella, 'confronti.jsonl');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map(r => JSON.parse(r)) : [];
+};
+const attendi = ms => new Promise(r => setTimeout(r, ms));
+
+function pianoPython({ gradino = 'AB_2' } = {}) {
+  const giorno = n => ({
+    giorno: n, totali: { kcal: 2000 + n, proteine_g: 100, fibra_g: 30 },
+    pasti: [{ id: 'pranzo', tipo: 'pranzo', piatti: [{ dish_id: `piatto-${n}` }, { dish_id: 'piatto-comune' }] }],
+  });
+  return {
+    versione_formato: 1, esito: 'piano', ricerca_esaurita: false, gradino: { id: gradino, soglia_salute: 6 },
+    concessioni: [], tempo_ms: 31234.56, avvisi: [{ campo: 'iron_mg_100g', frase: 'Totale noto come minimo prudente.' }],
+    giorni: [1, 2, 3, 4, 5, 6, 7].map(giorno),
+  };
+}
+const vecchio = { plan_id: 'p1', seed: 303, gradino: '3', concessioni: [], giorni_conformi: 7, dish_ids: ['a', 'b', 'b', 'c'] };
+const datiP01 = () => datiUtenteDaProfiloBanco(profiliBanco[0], ADESSO);
+
+function nuova({ servizio, leggiDati = async () => datiP01(), cartella = cartellaTemp(), ...resto } = {}) {
+  const chiamate = [];
+  const finto = servizio ?? { richiedi: async r => { chiamate.push(r); return pianoPython(); } };
+  const ombra = creaOmbra({ servizio: () => finto, leggiDati, fotografia: '/x/2026-12-13-allineato.json', fotografia_sha256: 'abc', cartella, adesso: () => ADESSO, ...resto });
+  return { ombra, cartella, chiamate };
+}
+
+// ---------- interruttore ----------
+
+test('interruttore: spento di default, acceso solo con 1 o true', () => {
+  assert.equal(ombraAcceso({}), false);
+  assert.equal(ombraAcceso({ QUADRIO_GENERATORE_OMBRA: '0' }), false);
+  assert.equal(ombraAcceso({ QUADRIO_GENERATORE_OMBRA: '' }), false);
+  assert.equal(ombraAcceso({ QUADRIO_GENERATORE_OMBRA: '1' }), true);
+  assert.equal(ombraAcceso({ QUADRIO_GENERATORE_OMBRA: 'true' }), true);
+});
+
+test('interruttore spento: nessuna chiamata a Python, nessun file, nessuna lettura', async () => {
+  let servizi = 0;
+  let letture = 0;
+  const cartella = cartellaTemp();
+  const ombra = creaOmbraDaAmbiente({
+    client: { from: () => { letture++; throw new Error('non deve leggere'); } },
+    env: { QUADRIO_OMBRA_CARTELLA: cartella }, creaServizio: () => { servizi++; return { richiedi: async () => { servizi++; } }; },
+  });
+  assert.equal(ombra, SPENTA);
+  await ombra.pianifica({ userId: 'u', vecchio, seme: 303, sorgente: 'genera-piano' });
+  assert.equal(servizi, 0);
+  assert.equal(letture, 0);
+  assert.deepEqual(righe(cartella), []);
+});
+
+test('interruttore acceso da ambiente: legge solo (select), chiama Python e scrive il confronto', async () => {
+  const cartella = cartellaTemp();
+  const dati = datiP01();
+  const tabelle = {
+    users: dati.utente, body_measurements: { weight_kg: dati.peso_kg }, training_sessions: [],
+    user_constraints: [], energy_targets: { id: 't1', kcal: 1500, protein_g_min: 60 },
+  };
+  const operazioni = [];
+  const client = { from(tabella) {
+    const q = {
+      select() { operazioni.push(`select:${tabella}`); return q; }, eq() { return q; }, order() { return q; }, limit() { return q; },
+      maybeSingle: async () => ({ data: tabelle[tabella], error: null }),
+      then: (ok, ko) => Promise.resolve({ data: tabelle[tabella], error: null }).then(ok, ko),
+      insert() { operazioni.push('SCRITTURA'); throw new Error('scrittura'); }, update() { operazioni.push('SCRITTURA'); throw new Error('scrittura'); },
+      upsert() { operazioni.push('SCRITTURA'); throw new Error('scrittura'); }, delete() { operazioni.push('SCRITTURA'); throw new Error('scrittura'); },
+      rpc() { operazioni.push('SCRITTURA'); throw new Error('scrittura'); },
+    };
+    return q;
+  } };
+  const richieste = [];
+  const ombra = creaOmbraDaAmbiente({
+    client, env: { QUADRIO_GENERATORE_OMBRA: '1', QUADRIO_OMBRA_CARTELLA: cartella },
+    creaServizio: () => ({ richiedi: async r => { richieste.push(r); return pianoPython(); } }),
+  });
+  assert.equal(ombra.acceso, true);
+  await ombra.pianifica({ userId: 'utente-vero-123', vecchio, seme: 303, sorgente: 'genera-piano' });
+  assert.equal(richieste.length, 1);
+  assert.ok(operazioni.length > 0 && operazioni.every(o => o.startsWith('select:')), operazioni.join());
+  const [riga] = righe(cartella);
+  assert.equal(riga.python.trovato, true);
+  assert.ok(!JSON.stringify(riga).includes('utente-vero-123'), 'l\'id utente non deve comparire nel file');
+});
+
+// ---------- contratto della richiesta a Python ----------
+
+test('richiesta a Python: seme, kcal del target confermato, proteine calcolate, fotografia e SHA, nessuna sostituzione', async () => {
+  const { ombra, chiamate } = nuova({ leggiDati: async () => {
+    const d = datiP01();
+    return { ...d, target: { kcal: 1620 } }; // il target confermato vince su qualunque altro valore
+  } });
+  await ombra.pianifica({ userId: 'u', vecchio, seme: 303, sorgente: 'genera-piano' });
+  const r = chiamate[0];
+  assert.equal(r.operazione, 'genera');
+  assert.equal(r.seme, 303);
+  assert.equal(r.kcal, 1620);
+  assert.equal(r.profilo.kcal, 1620);
+  assert.equal(r.protein_g_min, proteineTarget({ peso: 55, altezzaCm: 160, minutiForza: 0 }));
+  assert.equal(r.fotografia, '/x/2026-12-13-allineato.json');
+  assert.equal(r.fotografia_sha256, 'abc');
+  assert.equal(r.prepara_sostituzioni, false);
+});
+
+test('profilo: i profili di prova del banco tornano identici (tranne gli attrezzi, che il database non conserva)', () => {
+  let uguali = 0;
+  for (const p of profiliBanco) {
+    const { profilo, motivi } = profiloPerPython({ ...datiUtenteDaProfiloBanco(p, ADESSO), adesso: ADESSO });
+    assert.deepEqual(motivi, [], p.id);
+    const { id, descrizione, attrezzi, ...atteso } = p;
+    const { attrezzi: a2, ...ottenuto } = profilo;
+    assert.deepEqual(ottenuto, atteso, p.id);
+    uguali++;
+  }
+  assert.equal(uguali, profiliBanco.length);
+});
+
+test('profilo: casi non rappresentabili si saltano con il motivo, senza approssimare', () => {
+  const base = datiP01();
+  const cenaFuori = { ...base, utente: { ...base.utente, pasti_casa: { 1: { pranzo: true, cena: false } } } };
+  assert.match(profiloPerPython({ ...cenaFuori, adesso: ADESSO }).motivi[0], /cena fuori casa/);
+  const misti = { ...base, utente: { ...base.utente, pasti_casa: { 1: { pranzo: false, cena: true }, 2: { pranzo: true, cena: true } } } };
+  assert.match(profiloPerPython({ ...misti, adesso: ADESSO }).motivi[0], /giorni misti/);
+  const vincoloStrano = { ...base, vincoli: [{ kind: 'sanitario', severity: 'assoluto', food_id: null, categoria: null, subject: 'x' }] };
+  assert.match(profiloPerPython({ ...vincoloStrano, adesso: ADESSO }).motivi[0], /vincolo non rappresentabile/);
+  assert.match(profiloPerPython({ ...base, peso_kg: null, adesso: ADESSO }).motivi[0], /peso/);
+  assert.match(profiloPerPython({ ...base, target: null, adesso: ADESSO }).motivi[0], /target/);
+  assert.deepEqual(profiloPerPython({ adesso: ADESSO }).motivi, ['utente non letto']);
+});
+
+test('lettura dati: un errore di lettura diventa un errore del confronto, non un\'eccezione', async () => {
+  const client = { from: () => { const q = { select: () => q, eq: () => q, order: () => q, limit: () => q, maybeSingle: async () => ({ data: null, error: { message: 'rete' } }), then: ok => ok({ data: null, error: { message: 'rete' } }) }; return q; } };
+  await assert.rejects(raccogliDatiUtente(client, 'u'), /rete/);
+});
+
+// ---------- il confronto scritto ----------
+
+test('confronto: tempo, trovato, gradino, avvisi, calorie e proteine medie, piatti distinti, vecchio accanto', async () => {
+  const { ombra, cartella } = nuova();
+  await ombra.pianifica({ userId: 'u', vecchio, dettaglioVecchio: { kcal_media_giorno: 1480.5, proteine_media_giorno: 71 }, seme: 303, sorgente: 'onboarding' });
+  const [r] = righe(cartella);
+  assert.equal(r.sorgente, 'onboarding');
+  assert.equal(r.seme, 303);
+  assert.deepEqual(r.catalogo, { file: '2026-12-13-allineato.json', sha256: 'abc' });
+  assert.equal(r.python.trovato, true);
+  assert.equal(r.python.gradino, 'AB_2');
+  assert.equal(r.python.tempo_ms, 31234.6);
+  assert.deepEqual(r.python.avvisi, ['Totale noto come minimo prudente.']);
+  assert.equal(r.python.avvisi_n, 1);
+  assert.equal(r.python.kcal_media_giorno, 2004);
+  assert.equal(r.python.proteine_media_giorno, 100);
+  assert.equal(r.python.piatti_distinti, 8); // 7 piatti diversi + 1 comune a tutti i giorni
+  assert.equal(typeof r.attesa_ms, 'number');
+  assert.equal(r.errore, null);
+  assert.deepEqual(r.vecchio, { gradino: '3', concessioni: 0, giorni_conformi: 7, piatti_distinti: 3, kcal_media_giorno: 1480.5, proteine_media_giorno: 71, tempo_ms: null });
+});
+
+test('confronto: gli avvisi uguali compaiono una volta, con il totale', () => {
+  const r = riepilogoPython({ ...pianoPython(), avvisi: [{ frase: 'A' }, { frase: 'A' }, { frase: 'B' }, 'A'] });
+  assert.deepEqual(r.avvisi, ['A', 'B']);
+  assert.equal(r.avvisi_n, 4);
+});
+
+test('confronto: nessun piano Python (impossibile o scaduto) si registra come non trovato', () => {
+  const r = riepilogoPython({ esito: 'impossibile', ricerca_esaurita: false, giorni: [], gradino: null, tempo_ms: 57400 });
+  assert.equal(r.trovato, false);
+  assert.equal(r.kcal_media_giorno, null);
+  assert.equal(r.piatti_distinti, null);
+  assert.equal(r.esito, 'impossibile');
+});
+
+// ---------- Python spento, lento o in errore ----------
+
+test('Python in errore, lento o con risposta rotta: nessuna eccezione, l\'errore va nel file', async () => {
+  const casi = [
+    ['rifiuta', { richiedi: () => Promise.reject(new Error('Servizio Python terminato (SIGKILL)')) }, /terminato/],
+    ['lancia subito', { richiedi: () => { throw new Error('non avviabile'); } }, /non avviabile/],
+    ['risposta nulla', { richiedi: async () => null }, null],
+    ['mai risposta', { richiedi: () => new Promise(() => {}) }, /limite di tempo/],
+  ];
+  for (const [nome, servizio, atteso] of casi) {
+    const { ombra, cartella } = nuova({ servizio, limiteMs: 60 });
+    await assert.doesNotReject(ombra.pianifica({ userId: 'u', vecchio, seme: 1, sorgente: 'genera-piano' }), nome);
+    const [r] = righe(cartella);
+    assert.ok(r, nome);
+    if (atteso) assert.match(r.errore.messaggio, atteso, nome);
+    else assert.equal(r.python.trovato, false, nome);
+  }
+});
+
+test('lettura dei dati o scrittura del file in errore: nessuna eccezione', async () => {
+  const { ombra, cartella } = nuova({ leggiDati: async () => { throw new Error('database non raggiungibile'); } });
+  await assert.doesNotReject(ombra.pianifica({ userId: 'u', vecchio, seme: 1, sorgente: 'genera-piano' }));
+  assert.match(righe(cartella)[0].errore.messaggio, /database non raggiungibile/);
+  const file = path.join(cartellaTemp(), 'occupato');
+  fs.writeFileSync(file, 'x'); // la "cartella" è un file: la scrittura fallisce
+  const { ombra: guasta } = nuova({ cartella: file });
+  await assert.doesNotReject(guasta.pianifica({ userId: 'u', vecchio, seme: 1, sorgente: 'genera-piano' }));
+});
+
+test('seme non valido o profilo non rappresentabile: nessuna chiamata a Python', async () => {
+  const { ombra, chiamate, cartella } = nuova();
+  await ombra.pianifica({ userId: 'u', vecchio, seme: undefined, sorgente: 'genera-piano' });
+  assert.equal(chiamate.length, 0);
+  assert.deepEqual(righe(cartella), []);
+  const strano = nuova({ leggiDati: async () => ({ ...datiP01(), utente: { ...datiP01().utente, diet: 'fruttariano' } }) });
+  await strano.ombra.pianifica({ userId: 'u', vecchio, seme: 5, sorgente: 'genera-piano' });
+  assert.equal(strano.chiamate.length, 0);
+  assert.match(righe(strano.cartella)[0].saltato[0], /dieta non rappresentabile/);
+});
+
+test('coda: un confronto in corso, uno in attesa, gli altri si saltano', async () => {
+  let inCorso = 0;
+  let massimo = 0;
+  const servizio = { richiedi: async () => { inCorso++; massimo = Math.max(massimo, inCorso); await attendi(40); inCorso--; return pianoPython(); } };
+  const { ombra, cartella } = nuova({ servizio });
+  await Promise.all([1, 2, 3, 4, 5].map(seme => ombra.pianifica({ userId: 'u', vecchio, seme, sorgente: 'genera-piano' })));
+  const r = righe(cartella);
+  assert.equal(r.filter(x => x.python).length, 2);
+  assert.equal(r.filter(x => x.saltato?.[0] === 'coda del confronto piena').length, 3);
+  assert.ok(massimo <= 2);
+});
+
+// ---------- la risposta all'utente non cambia ----------
+
+// Stessa forma delle due rotte vere: prima res.json(piano), poi (e solo poi) ombra.pianifica.
+function avviaRotta(ombra, piano, ordine) {
+  const server = http.createServer((req, res) => {
+    const corpo = JSON.stringify({ ok: true, ...piano });
+    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+    res.end(corpo, () => ordine.push('risposta-inviata'));
+    ordine.push('json-chiamato');
+    ombra.pianifica({ userId: 'u', vecchio: piano, seme: piano.seed, sorgente: 'genera-piano' });
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+function chiama(server) {
+  return new Promise((resolve, reject) => {
+    const inizio = Date.now();
+    http.get({ host: '127.0.0.1', port: server.address().port, path: '/' }, res => {
+      const parti = [];
+      res.on('data', p => parti.push(p));
+      res.on('end', () => resolve({ stato: res.statusCode, corpo: Buffer.concat(parti).toString('utf8'), ms: Date.now() - inizio }));
+    }).on('error', reject);
+  });
+}
+
+test('risposta all\'utente identica con interruttore spento, acceso, Python lento o rotto; e non aspetta Python', async () => {
+  const piano = { plan_id: 'p1', giorni_conformi: 7, seed: 303, gradino: '3', concessioni: [], dish_ids: ['a', 'b'] };
+  const scenari = {
+    spento: SPENTA,
+    acceso: nuova().ombra,
+    'Python lento (400 ms)': nuova({ servizio: { richiedi: async () => { await attendi(400); return pianoPython(); } } }).ombra,
+    'Python in errore': nuova({ servizio: { richiedi: () => Promise.reject(new Error('rotto')) } }).ombra,
+    'Python che lancia': nuova({ servizio: { richiedi: () => { throw new Error('rotto'); } } }).ombra,
+  };
+  const risposte = {};
+  for (const [nome, ombra] of Object.entries(scenari)) {
+    const ordine = [];
+    const server = await avviaRotta(ombra, piano, ordine);
+    try { risposte[nome] = await chiama(server); } finally { await new Promise(r => server.close(r)); }
+    assert.equal(ordine[0], 'json-chiamato', nome);
+  }
+  const base = risposte.spento;
+  for (const [nome, r] of Object.entries(risposte)) {
+    assert.equal(r.stato, 200, nome);
+    assert.equal(r.corpo, base.corpo, nome);
+  }
+  assert.ok(risposte['Python lento (400 ms)'].ms < 300, `la risposta ha aspettato Python: ${risposte['Python lento (400 ms)'].ms} ms`);
+  await attendi(450); // lascia chiudere i confronti in volo prima di cancellare le cartelle
+});
+
+test('il confronto non modifica il piano vecchio che sta per essere restituito', async () => {
+  const piano = Object.freeze({ plan_id: 'p1', seed: 7, gradino: '3', concessioni: Object.freeze([]), dish_ids: Object.freeze(['a', 'b']) });
+  const copia = structuredClone(piano);
+  const { ombra } = nuova();
+  await ombra.pianifica({ userId: 'u', vecchio: piano, seme: 7, sorgente: 'genera-piano' });
+  assert.deepEqual(piano, copia);
+});
+
+// ---------- correzioni dopo la revisione ----------
+
+test('profilo fuori dal perimetro di Python (kcal, eta, peso): si salta con il motivo, non è un errore di Python', async () => {
+  for (const [campo, cambia, atteso] of [
+    ['kcal', d => ({ ...d, target: { kcal: 1100 } }), /kcal fuori dal perimetro/],
+    ['eta', d => ({ ...d, utente: { ...d.utente, birth_year: 2020 } }), /eta fuori dal perimetro/],
+    ['peso', d => ({ ...d, peso_kg: 250 }), /peso_kg fuori dal perimetro/],
+  ]) {
+    const { ombra, chiamate, cartella } = nuova({ leggiDati: async () => cambia(datiP01()) });
+    await ombra.pianifica({ userId: 'u', vecchio, seme: 9, sorgente: 'genera-piano' });
+    assert.equal(chiamate.length, 0, campo);
+    const [r] = righe(cartella);
+    assert.match(r.saltato[0], atteso, campo);
+    assert.equal(r.errore, undefined, campo);
+  }
+});
+
+test('il limite di tempo parte quando il confronto inizia davvero, non mentre aspetta il precedente', async () => {
+  let chiamate = 0;
+  const servizio = { richiedi: async () => { chiamate++; await attendi(60); return pianoPython(); } };
+  // limite 100 ms: il secondo confronto aspetta ~60 ms il primo e poi ne usa altri 60; da solo non scade
+  const { ombra, cartella } = nuova({ servizio, limiteMs: 100 });
+  await Promise.all([ombra.pianifica({ userId: 'u', vecchio, seme: 1, sorgente: 'genera-piano' }), ombra.pianifica({ userId: 'u', vecchio, seme: 2, sorgente: 'genera-piano' })]);
+  const r = righe(cartella);
+  assert.equal(chiamate, 2);
+  assert.equal(r.filter(x => x.errore).length, 0);
+  assert.equal(r.filter(x => x.python?.trovato).length, 2);
+});
+
+test('Python parte con priorità bassa (nice) e con gli stessi argomenti', () => {
+  const chiamate = [];
+  const avvia = avviaConPrioritaBassa((comando, argomenti, opzioni) => { chiamate.push([comando, argomenti, opzioni]); return 'figlio'; });
+  assert.equal(avvia('/py/python', ['-B', '-m', 'quadrio_gen.servizio_jsonl'], { cwd: '/x' }), 'figlio');
+  assert.deepEqual(chiamate[0], ['nice', ['-n', '10', '/py/python', '-B', '-m', 'quadrio_gen.servizio_jsonl'], { cwd: '/x' }]);
+});
+
+test('server.js: il confronto parte solo dopo res.json, in entrambe le rotte, e nasce da creaOmbraDaAmbiente', () => {
+  const sorgente = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+  assert.match(sorgente, /require\('\.\/ombra-python'\)\.creaOmbraDaAmbiente\(/);
+  const blocco = (inizio, fine) => {
+    const a = sorgente.indexOf(inizio);
+    const b = sorgente.indexOf(fine, a);
+    assert.ok(a >= 0 && b > a, inizio);
+    return sorgente.slice(a, b);
+  };
+  for (const [rotta, fine, risposta] of [
+    ["app.post('/genera-piano'", "app.post('/esito'", 'res.json({ ok: true, ...piano });'],
+    ["app.post('/onboarding'", 'SCHERMATA "YOU"', 'res.json(giornoGratisGiaUsato'],
+  ]) {
+    const b = blocco(rotta, fine);
+    assert.equal(b.split('ombra.pianifica(').length - 1, 1, rotta);
+    assert.ok(b.indexOf(risposta) >= 0, rotta);
+    assert.ok(b.indexOf('ombra.pianifica(') > b.indexOf(risposta), rotta + ': il confronto deve stare dopo la risposta');
+    assert.ok(!/await\s+ombra\./.test(b), rotta + ': la risposta non aspetta il confronto');
+  }
+});
