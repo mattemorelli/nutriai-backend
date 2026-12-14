@@ -19,7 +19,7 @@ const VARIABILE = 'QUADRIO_GENERATORE_OMBRA';
 const CARTELLA_PREDEFINITA = path.join(__dirname, 'dati', 'ombra'); // `dati/` e' ignorata da git
 const NOME_FILE = 'confronti.jsonl';
 const LIMITE_MS = 75000; // oltre il timeout del servizio (65 s) e del coordinatore (60 s)
-const ATTREZZI_PREDEFINITI = ['piano cottura', 'forno']; // il profilo vecchio non li memorizza
+const { attrezziPerPython, leggiAttrezzi } = require('./attrezzi');
 const DIETE = ['onnivoro', 'vegetariano', 'pescetariano', 'vegano'];
 
 function ombraAcceso(env = process.env) {
@@ -86,7 +86,7 @@ function profiloPerPython(dati) {
     forza_min_settimana: Number(minuti_forza) || 0, dieta: utente.diet, vincoli,
     cena_min: Number(utente.evening_minutes) || 45, pranzo_fuori: fuori.valore,
     giorni_cucina: Array.isArray(utente.cook_days) && utente.cook_days.length ? utente.cook_days : [1, 2, 3, 4, 5, 6, 7],
-    attrezzi: ATTREZZI_PREDEFINITI,
+    attrezzi: attrezziPerPython(dati.attrezzi), // senza colonna o valore: piano cottura e forno, come prima
   };
   const protein_g_min = proteineTarget({ peso: profilo.peso_kg, altezzaCm: profilo.altezza_cm, minutiForza: profilo.forza_min_settimana });
   return { profilo, kcal, protein_g_min, motivi: [] };
@@ -102,9 +102,10 @@ async function raccogliDatiUtente(client, userId) {
     client.from('energy_targets').select('id, kcal, protein_g_min').eq('user_id', userId).order('computed_at', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
   ]);
   for (const { error } of letture) if (error) throw new Error(error.message);
+  const attrezzi = await leggiAttrezzi(client, userId); // lettura a parte: se la colonna non c'e' ancora, nessun errore
   const [utente, misura, allenamenti, vincoli, target] = letture.map(l => l.data);
   return {
-    utente, peso_kg: misura?.weight_kg, target, vincoli: vincoli || [],
+    utente, peso_kg: misura?.weight_kg, target, vincoli: vincoli || [], attrezzi,
     minuti_forza: (allenamenti || []).filter(s => s.activity === 'pesi').reduce((t, s) => t + Number(s.minutes_per_week || 0), 0),
   };
 }

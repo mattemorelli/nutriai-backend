@@ -66,6 +66,7 @@ function contesto(percorso, opzioni = {}) {
     risolviERighe:opzioni.risolviERighe||(()=>Promise.resolve([])),
     oggiLocale:()=>new Date().toISOString().slice(0,10),
     generaESalva:async()=>{generazioni++;return {plan_id:'sintetico'};},
+    ombra:{pianifica:()=>Promise.resolve()}, // il confronto in ombra (blocco 5) non fa parte di queste prove
   });
   return {dati,scritture,generazioni:()=>generazioni,async chiama(body){
     const risposta={statusCode:200,status(n){this.statusCode=n;return this;},json(d){this.body=d;return this;}};

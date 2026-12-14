@@ -120,14 +120,13 @@ test('richiesta a Python: seme, kcal del target confermato, proteine calcolate, 
   assert.equal(r.prepara_sostituzioni, false);
 });
 
-test('profilo: i profili di prova del banco tornano identici (tranne gli attrezzi, che il database non conserva)', () => {
+test('profilo: i profili di prova del banco tornano identici, attrezzi compresi', () => {
   let uguali = 0;
   for (const p of profiliBanco) {
     const { profilo, motivi } = profiloPerPython({ ...datiUtenteDaProfiloBanco(p, ADESSO), adesso: ADESSO });
     assert.deepEqual(motivi, [], p.id);
-    const { id, descrizione, attrezzi, ...atteso } = p;
-    const { attrezzi: a2, ...ottenuto } = profilo;
-    assert.deepEqual(ottenuto, atteso, p.id);
+    const { id, descrizione, ...atteso } = p;
+    assert.deepEqual(profilo, atteso, p.id);
     uguali++;
   }
   assert.equal(uguali, profiliBanco.length);
