@@ -113,6 +113,12 @@ const RX_FRUTTA = /\b(mela\b|mele\b|apple|banana|arancia|arance|orange|clementin
 // (2026-09-12): taggato pesce/crostacei per la salsa di pesce/gamberetti
 // che contiene (giusto per le allergie), ma il ruolo e' verdura - e'
 // cavolo fermentato, come i crauti gia' qui sotto.
+// taccole aggiunte qui il 2026-11-26, con la stessa regola dei fagiolini
+// del 2026-09-13 qui sotto: baccello fresco con meno di circa 3 g di
+// proteine ogni 100 g (taccole 2,8 g) = verdura, non proteina principale.
+// Tolte da RX_PROTEINA_PRINCIPALE; restano in RX_LEGUME_O_SOIA (conta
+// solo per l'amido, come "fagiol" per i fagiolini). Prima "Taccole
+// saltate" risultava proteina_principale con ~5,6 g di proteine a porzione.
 // fagiolini/green bean aggiunti qui il 2026-09-13 (prima erano in
 // RX_PROTEINA_PRINCIPALE via lo stem "fagiol"/"bean"): botanicamente sono
 // legumi ma hanno ~2g di proteine/100g, e chi dichiara "niente legumi" non

@@ -8,7 +8,7 @@ const { trovaCategoria, normalizza, CONTENUTE_IN } = require('./genera');
 // separazione crostacei/molluschi). Se qualcuno tocca categorie_alimenti e
 // il numero cambia, questo test deve cadere: e' il canary.
 const ATTESO_ALLERGENI = {
-  arachidi: 2,
+  arachidi: 3, // +1 il 2026-11-27: olio_arachide_it (migrazione 20261127180000_allergeni_ue)
   crostacei: 11,
   molluschi: 6,
   frutta_guscio: 14,
@@ -17,6 +17,13 @@ const ATTESO_ALLERGENI = {
   pesce: 42,
   soia: 17, // +1 il 2026-09-16: soia_gialla_cotta_it (blocco 3 F0bis), aggiunta oggi insieme a legumi - mancava del tutto da categorie_alimenti
   uova: 9,
+  // 2026-11-27: gli altri allergeni del Reg. UE 1169/2011 (migrazione 20261127180000_allergeni_ue)
+  sedano: 6,
+  senape: 9,
+  sesamo: 7,
+  solfiti: 20,
+  lupini: 2,
+  proteine_latte: 63,
 };
 
 let falliti = 0;
