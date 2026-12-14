@@ -1,91 +1,81 @@
 'use strict';
+// Attrezzi di cucina nel confronto in ombra: users.attrezzi letto cosi' com'e' nel database
+// (NULL = non ha risposto, [] = solo fornelli e pentole, codici dell'app), mai scritto qui.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { attrezziDaOnboarding, attrezziPerPython, salvaAttrezzi, leggiAttrezzi, PREDEFINITI } = require('../attrezzi');
-const { profiloPerPython, raccogliDatiUtente } = require('../ombra-python');
+const { attrezziPerPython, PREDEFINITI, CODICI_APP } = require('../attrezzi');
+const { profiloPerPython, raccogliDatiUtente, creaOmbra } = require('../ombra-python');
 const { datiUtenteDaProfiloBanco } = require('../strumenti/ombra-banco');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 
 const ADESSO = new Date('2026-12-14T10:00:00Z');
 const profili = (() => { const p = require('../banco/profili.json'); return Array.isArray(p) ? p : p.profili; })();
 const P = id => profili.find(p => p.id === id);
+const conAttrezzi = (id, attrezzi) => { const d = datiUtenteDaProfiloBanco(P(id), ADESSO); return { ...d, utente: { ...d.utente, attrezzi }, adesso: ADESSO }; };
 
-test('onboarding: campo assente -> non si scrive nulla; lista valida -> piano cottura + scelti in ordine fisso', () => {
-  assert.deepEqual(attrezziDaOnboarding(undefined), { assente: true });
-  assert.deepEqual(attrezziDaOnboarding(['microonde', 'forno']).valore, ['piano cottura', 'forno', 'microonde']);
-  assert.deepEqual(attrezziDaOnboarding([]).valore, ['piano cottura']);
-  assert.deepEqual(attrezziDaOnboarding(['forno', 'forno']).valore, ['piano cottura', 'forno']);
-});
-
-test('onboarding: codici sconosciuti scartati, forma sbagliata respinta', () => {
-  assert.deepEqual(attrezziDaOnboarding(['forno', 'teletrasporto']).valore, ['piano cottura', 'forno']);
-  for (const x of ['forno', null, {}, [1], ['forno', null], new Array(31).fill('forno')]) {
-    assert.equal(attrezziDaOnboarding(x).errore, 'attrezzi_non_validi', JSON.stringify(x));
-  }
-});
-
-test('python: senza valore (colonna assente, nulla, storta) il default di oggi', () => {
-  for (const x of [undefined, null, 'forno', [1]]) assert.deepEqual(attrezziPerPython(x), PREDEFINITI);
-  assert.deepEqual(attrezziPerPython(['piano cottura']), ['piano cottura']);
-  assert.deepEqual(attrezziPerPython(['piano cottura', 'forno', 'piastra']), ['piano cottura', 'forno', 'piastra']);
-});
-
-test('scrittura: ok, errore del database e eccezione non lanciano mai', async () => {
-  const chiamate = [];
-  const client = esito => ({ from: t => ({ update: v => ({ eq: async (c, id) => { chiamate.push([t, v, c, id]); if (esito instanceof Error) throw esito; return esito; } }) }) });
-  assert.deepEqual(await salvaAttrezzi(client({ error: null }), 'u1', ['piano cottura']), { salvato: true });
-  assert.deepEqual(chiamate[0], ['users', { attrezzi: ['piano cottura'] }, 'id', 'u1']);
-  const colonnaAssente = await salvaAttrezzi(client({ error: { message: 'column "attrezzi" does not exist' } }), 'u1', []);
-  assert.equal(colonnaAssente.salvato, false);
-  assert.equal((await salvaAttrezzi(client(new Error('rete')), 'u1', [])).salvato, false);
-});
-
-test('lettura: colonna assente o errore -> undefined, senza lanciare', async () => {
-  const client = r => ({ from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => { if (r instanceof Error) throw r; return r; } }) }) }) });
-  assert.equal(await leggiAttrezzi(client({ data: null, error: { message: 'column users.attrezzi does not exist' } }), 'u'), undefined);
-  assert.equal(await leggiAttrezzi(client(new Error('x')), 'u'), undefined);
-  assert.deepEqual(await leggiAttrezzi(client({ data: { attrezzi: ['piano cottura'] }, error: null }), 'u'), ['piano cottura']);
-});
-
-test('raccogliDatiUtente: se la colonna attrezzi non esiste, il resto si legge e il profilo ha il default', async () => {
-  const tabelle = {
-    users: { sex: 'M', birth_year: 1993, height_cm: 179, cook_days: [1, 2, 3, 4, 5, 6, 7], lunch_away: false, pasti_casa: null, evening_minutes: 15, household_size: 1, diet: 'onnivoro' },
-    body_measurements: { weight_kg: 76 }, training_sessions: [], user_constraints: [], energy_targets: { kcal: 2400 },
-  };
-  const client = { from: t => ({ select: cols => {
-    const q = { eq: () => q, order: () => q, limit: () => q,
-      maybeSingle: async () => (t === 'users' && cols === 'attrezzi' ? { data: null, error: { message: 'column does not exist' } } : { data: tabelle[t], error: null }),
-      then: (ok, ko) => Promise.resolve({ data: tabelle[t], error: null }).then(ok, ko) };
-    return q;
-  } }) };
-  const dati = await raccogliDatiUtente(client, 'u');
-  assert.equal(dati.attrezzi, undefined);
-  const { profilo, motivi } = profiloPerPython({ ...dati, adesso: ADESSO });
+test('attrezzi mancanti (NULL o campo assente): stesso comportamento di prima, piano cottura e forno', () => {
+  for (const x of [null, undefined]) assert.deepEqual(attrezziPerPython(x), { attrezzi: PREDEFINITI });
+  assert.deepEqual(PREDEFINITI, ['piano cottura', 'forno']);
+  const { profilo, motivi } = profiloPerPython(conAttrezzi('P01', null));
   assert.deepEqual(motivi, []);
   assert.deepEqual(profilo.attrezzi, ['piano cottura', 'forno']);
 });
 
-test('P24 «senza forno»: gli attrezzi del database arrivano a Python senza il forno; P01 resta con il forno', () => {
-  const p24 = profiloPerPython({ ...datiUtenteDaProfiloBanco(P('P24'), ADESSO), adesso: ADESSO });
-  assert.deepEqual(p24.motivi, []);
-  assert.deepEqual(p24.profilo.attrezzi, ['piano cottura']);
-  const p01 = profiloPerPython({ ...datiUtenteDaProfiloBanco(P('P01'), ADESSO), adesso: ADESSO });
-  assert.deepEqual(p01.profilo.attrezzi, ['piano cottura', 'forno']);
+test('attrezzi letti correttamente: il piano cottura lo aggiunge il confronto, i codici dell\'app passano tutti, in ordine fisso', () => {
+  assert.deepEqual(attrezziPerPython([]).attrezzi, ['piano cottura']);
+  assert.deepEqual(attrezziPerPython(['microonde', 'forno']).attrezzi, ['piano cottura', 'forno', 'microonde']);
+  const tutti = attrezziPerPython([...CODICI_APP].reverse()).attrezzi; // nessun attrezzo si perde
+  assert.deepEqual(tutti, ['piano cottura', ...CODICI_APP]);
+  assert.deepEqual(profiloPerPython(conAttrezzi('P01', ['frullatore', 'piastra'])).profilo.attrezzi, ['piano cottura', 'frullatore', 'piastra']);
 });
 
-test('server.js: /onboarding valida gli attrezzi prima di scrivere e li salva dopo il salvataggio atomico', () => {
-  const s = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
-  const i = s.indexOf("app.post('/onboarding'");
-  const corpo = s.slice(i, s.indexOf("app.", i + 10));
-  const valida = corpo.indexOf('attrezziDaOnboarding(b.attrezzi)');
-  const rpc = corpo.indexOf('salvaDatiOnboarding(');
-  const scrive = corpo.indexOf('salvaAttrezzi(supabase');
-  assert.ok(valida > 0 && valida < rpc && rpc < scrive, 'ordine: validazione, salvataggio atomico, attrezzi');
+test('attrezzo non riconosciuto: nessuna ipotesi, il confronto si salta con il motivo e il motivo finisce nel file', async () => {
+  assert.equal(attrezziPerPython(['forno', 'banana']).motivo, 'attrezzo non riconosciuto: banana');
+  assert.equal(attrezziPerPython('forno').motivo, 'attrezzi non leggibili');
+  assert.equal(attrezziPerPython([1]).motivo, 'attrezzi non leggibili');
+  assert.equal(attrezziPerPython(['Forno']).motivo, 'attrezzo non riconosciuto: Forno'); // niente maiuscole indovinate
+  assert.equal(attrezziPerPython(['piano cottura']).motivo, 'attrezzo non riconosciuto: piano cottura'); // nel database non c'e' mai: lo aggiunge il confronto
+  const r = profiloPerPython(conAttrezzi('P01', ['forno', 'banana']));
+  assert.equal(r.profilo, undefined);
+  assert.ok(r.motivi.includes('attrezzo non riconosciuto: banana'));
+  const cartella = fs.mkdtempSync(path.join(os.tmpdir(), 'ombra-attr-'));
+  let chiamate = 0;
+  const ombra = creaOmbra({ servizio: () => ({ richiedi: async () => { chiamate++; return {}; } }), leggiDati: async () => conAttrezzi('P01', ['banana']),
+    fotografia: '/x/f.json', fotografia_sha256: 'abc', cartella, adesso: () => ADESSO });
+  await ombra.pianifica({ userId: 'u', vecchio: { plan_id: 'p', seed: 101, gradino: '0', concessioni: [], dish_ids: ['a'] }, seme: 101, sorgente: 'prova' });
+  const riga = JSON.parse(fs.readFileSync(path.join(cartella, 'confronti.jsonl'), 'utf8').trim());
+  assert.equal(chiamate, 0);
+  assert.deepEqual(riga.saltato, ['attrezzo non riconosciuto: banana']);
 });
 
-test('migrazione: colonna con default piano cottura+forno, vincolo sui codici, non applicata da nessun codice', () => {
-  const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'migrations', '20261214120000_utenti_attrezzi.sql'), 'utf8');
-  assert.match(sql, /ADD COLUMN IF NOT EXISTS attrezzi text\[\] NOT NULL DEFAULT ARRAY\['piano cottura','forno'\]/);
-  assert.match(sql, /<@ ARRAY\[/);
+test('profilo senza forno (P24): a Python arriva solo il piano cottura; P01 resta con il forno; il file registra cosa e\' stato passato', async () => {
+  assert.deepEqual(profiloPerPython(conAttrezzi('P24', [])).profilo.attrezzi, ['piano cottura']);
+  assert.deepEqual(profiloPerPython({ ...datiUtenteDaProfiloBanco(P('P24'), ADESSO), adesso: ADESSO }).profilo.attrezzi, ['piano cottura']); // il banco: P24 -> database -> Python
+  assert.deepEqual(profiloPerPython({ ...datiUtenteDaProfiloBanco(P('P01'), ADESSO), adesso: ADESSO }).profilo.attrezzi, ['piano cottura', 'forno']);
+  const cartella = fs.mkdtempSync(path.join(os.tmpdir(), 'ombra-attr-'));
+  const richieste = [];
+  const ombra = creaOmbra({ servizio: () => ({ richiedi: async r => { richieste.push(r); return { esito: 'piano', giorni: [] }; } }),
+    leggiDati: async () => datiUtenteDaProfiloBanco(P('P24'), ADESSO), fotografia: '/x/f.json', fotografia_sha256: 'abc', cartella, adesso: () => ADESSO });
+  await ombra.pianifica({ userId: 'u', vecchio: { plan_id: 'p', seed: 101, gradino: '0', concessioni: [], dish_ids: ['a'] }, seme: 101, sorgente: 'prova' });
+  assert.ok(!richieste[0].profilo.attrezzi.includes('forno'));
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(cartella, 'confronti.jsonl'), 'utf8').trim()).attrezzi, ['piano cottura']);
+});
+
+test('lettura: il campo attrezzi si chiede nella stessa lettura di users, solo select, nessuna scrittura', async () => {
+  const chiamate = [];
+  const tabelle = {
+    users: { sex: 'M', birth_year: 1993, height_cm: 179, cook_days: [1, 2, 3, 4, 5, 6, 7], lunch_away: false, pasti_casa: null, evening_minutes: 15, household_size: 1, diet: 'onnivoro', attrezzi: ['forno'] },
+    body_measurements: { weight_kg: 76 }, training_sessions: [], user_constraints: [], energy_targets: { kcal: 2400 },
+  };
+  const client = { from: t => { chiamate.push(['from', t]); return { select: cols => { chiamate.push(['select', t, cols]);
+    const q = { eq: () => q, order: () => q, limit: () => q, maybeSingle: async () => ({ data: tabelle[t], error: null }),
+      then: (ok, ko) => Promise.resolve({ data: tabelle[t], error: null }).then(ok, ko) };
+    return q; }, insert: () => { throw new Error('scrittura'); }, update: () => { throw new Error('scrittura'); }, upsert: () => { throw new Error('scrittura'); }, delete: () => { throw new Error('scrittura'); } }; } };
+  const dati = await raccogliDatiUtente(client, 'u');
+  assert.deepEqual(dati.utente.attrezzi, ['forno']);
+  const selectUsers = chiamate.find(c => c[0] === 'select' && c[1] === 'users')[2];
+  assert.match(selectUsers, /\battrezzi\b/);
+  assert.deepEqual(profiloPerPython({ ...dati, adesso: ADESSO }).profilo.attrezzi, ['piano cottura', 'forno']);
 });

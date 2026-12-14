@@ -18,6 +18,4 @@ async function salvaDatiOnboarding(supabase,userId,dati){
  if(!data?.ok||typeof data.target_id!=='string')throw new Error('salvataggio onboarding non confermato');
  return target;
 }
-// Gli attrezzi si importano da qui cosi' la rotta /onboarding li trova accanto a salvaDatiOnboarding.
-const {attrezziDaOnboarding,salvaAttrezzi}=require('./attrezzi');
-module.exports={salvaDatiOnboarding,attrezziDaOnboarding,salvaAttrezzi};
+module.exports={salvaDatiOnboarding};

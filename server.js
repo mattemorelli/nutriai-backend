@@ -1,7 +1,7 @@
 const {caricaContestoGenerazione}=require('./salvataggio-generazione');
 const {salvaVincoli}=require('./salvataggio-vincoli');
 const {validaScelte}=require('./validazione-scelte');
-const {salvaDatiOnboarding,attrezziDaOnboarding,salvaAttrezzi}=require('./onboarding');
+const {salvaDatiOnboarding}=require('./onboarding');
 const {cambiaBlocco}=require('./blocca-piano');
 const {preferenzaFacoltativa,erroreVincoliNonVerificabili,verificaVincoli,leggiVincoliDichiarati}=require('./vincoli-verificabili');
 const { riepilogoIngredienti } = require('./ingredienti-piano');
@@ -752,10 +752,6 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
     }
   }
 
-  // Attrezzi di cucina (passo "cosa hai in cucina"): validati PRIMA di scrivere qualunque cosa.
-  const attrezziRicevuti = attrezziDaOnboarding(b.attrezzi);
-  if (attrezziRicevuti.errore) return res.status(400).json({ errore: attrezziRicevuti.errore });
-
   let vincoliDaSalvare=[],contestoIngresso;
   try {
     contestoIngresso=await caricaContestoGenerazione(supabase,utenteId);
@@ -791,13 +787,6 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
       misura:{measured_on:oggi,weight_kg:Number(b.weight_kg),source:'utente',body_fat_pct:massaGrassaValida},
       sessioni:sessioniValide,vincoli:vincoliDaSalvare,preferenze:b.cuisines,contesto:contestoIngresso,
     });
-
-    // Attrezzi: scrittura separata e mai bloccante (colonna da creare con la migrazione
-    // 20261214120000_utenti_attrezzi.sql; finche' manca, il confronto usa il default di prima).
-    if (attrezziRicevuti.valore) {
-      const esito = await salvaAttrezzi(supabase, utenteId, attrezziRicevuti.valore);
-      if (!esito.salvato) console.warn('[attrezzi] non salvati:', esito.motivo);
-    }
 
     // 7. primo piano - salta se questo dispositivo ha gia' usato il suo
     // giorno gratis su un altro account (impedisce di rifare l'onboarding

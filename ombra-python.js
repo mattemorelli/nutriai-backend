@@ -19,7 +19,7 @@ const VARIABILE = 'QUADRIO_GENERATORE_OMBRA';
 const CARTELLA_PREDEFINITA = path.join(__dirname, 'dati', 'ombra'); // `dati/` e' ignorata da git
 const NOME_FILE = 'confronti.jsonl';
 const LIMITE_MS = 75000; // oltre il timeout del servizio (65 s) e del coordinatore (60 s)
-const { attrezziPerPython, leggiAttrezzi } = require('./attrezzi');
+const { attrezziPerPython } = require('./attrezzi');
 const DIETE = ['onnivoro', 'vegetariano', 'pescetariano', 'vegano'];
 
 function ombraAcceso(env = process.env) {
@@ -75,6 +75,8 @@ function profiloPerPython(dati) {
   for (const [nome, valore, minimo, massimo] of perimetro) {
     if (Number.isFinite(valore) && (valore < minimo || valore > massimo)) motivi.push(`${nome} fuori dal perimetro di Python (${minimo}-${massimo}): ${valore}`);
   }
+  const attrezzi = attrezziPerPython(utente.attrezzi);
+  if (attrezzi.motivo) motivi.push(attrezzi.motivo);
   const fuori = pranzoFuori(utente);
   if (fuori.motivo) motivi.push(fuori.motivo);
   const { vincoli, motivi: motiviVincoli } = vincoliPerPython(dati.vincoli);
@@ -86,7 +88,7 @@ function profiloPerPython(dati) {
     forza_min_settimana: Number(minuti_forza) || 0, dieta: utente.diet, vincoli,
     cena_min: Number(utente.evening_minutes) || 45, pranzo_fuori: fuori.valore,
     giorni_cucina: Array.isArray(utente.cook_days) && utente.cook_days.length ? utente.cook_days : [1, 2, 3, 4, 5, 6, 7],
-    attrezzi: attrezziPerPython(dati.attrezzi), // senza colonna o valore: piano cottura e forno, come prima
+    attrezzi: attrezzi.attrezzi, // NULL = non ha risposto: piano cottura e forno, come prima
   };
   const protein_g_min = proteineTarget({ peso: profilo.peso_kg, altezzaCm: profilo.altezza_cm, minutiForza: profilo.forza_min_settimana });
   return { profilo, kcal, protein_g_min, motivi: [] };
@@ -95,17 +97,16 @@ function profiloPerPython(dati) {
 // Solo letture. Stesse tabelle e stesse regole di ordinamento del generatore vecchio.
 async function raccogliDatiUtente(client, userId) {
   const letture = await Promise.all([
-    client.from('users').select('sex, birth_year, height_cm, cook_days, lunch_away, pasti_casa, evening_minutes, household_size, diet').eq('id', userId).maybeSingle(),
+    client.from('users').select('sex, birth_year, height_cm, cook_days, lunch_away, pasti_casa, evening_minutes, household_size, diet, attrezzi').eq('id', userId).maybeSingle(),
     client.from('body_measurements').select('weight_kg').eq('user_id', userId).order('measured_on', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
     client.from('training_sessions').select('activity, minutes_per_week').eq('user_id', userId).order('id'),
     client.from('user_constraints').select('kind, subject, severity, food_id, categoria').eq('user_id', userId).order('declared_at').order('id'),
     client.from('energy_targets').select('id, kcal, protein_g_min').eq('user_id', userId).order('computed_at', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
   ]);
   for (const { error } of letture) if (error) throw new Error(error.message);
-  const attrezzi = await leggiAttrezzi(client, userId); // lettura a parte: se la colonna non c'e' ancora, nessun errore
   const [utente, misura, allenamenti, vincoli, target] = letture.map(l => l.data);
   return {
-    utente, peso_kg: misura?.weight_kg, target, vincoli: vincoli || [], attrezzi,
+    utente, peso_kg: misura?.weight_kg, target, vincoli: vincoli || [],
     minuti_forza: (allenamenti || []).filter(s => s.activity === 'pesi').reduce((t, s) => t + Number(s.minutes_per_week || 0), 0),
   };
 }
@@ -142,7 +143,7 @@ function riepilogoPython(risposta) {
 // ceduto su regole che non ha allentato. `concessioni` resta il totale, col nome di sempre.
 function contaConcessioni(concessioni) {
   if (!Array.isArray(concessioni)) {
-    return { concessioni: null, allentamenti_veri: null, segnalazioni: null, deviazione_sequenza: null, sforamento_tetto: null, altre_segnalazioni: null };
+    return { concessioni: null, allentamenti_veri: null, segnalazioni: null, deviazione_sequenza: null, sforamento_tetto: null, violazioni_massimi: null, altre_segnalazioni: null };
   }
   const segnalazioni = concessioni.filter(c => c?.gradino === null || c?.gradino === undefined);
   const quante = tipo => segnalazioni.filter(c => c.tipo === tipo).length;
@@ -153,6 +154,7 @@ function contaConcessioni(concessioni) {
     allentamenti_veri: concessioni.length - segnalazioni.length,
     segnalazioni: segnalazioni.length,
     deviazione_sequenza, sforamento_tetto,
+    violazioni_massimi: sforamento_tetto, // regola rotta, non avviso: nel vecchio generatore i massimi delle quote non sono un vincolo duro (genera.js ~3023)
     altre_segnalazioni: segnalazioni.length - deviazione_sequenza - sforamento_tetto,
   };
 }
@@ -207,7 +209,7 @@ function creaOmbra({
         servizio().richiedi(richiesta),
         new Promise((_, rifiuta) => { scaduto = setTimeout(() => rifiuta(new Error('Python oltre il limite di tempo del confronto')), limiteMs); }),
       ]);
-      await scrivi({ ...base, kcal, protein_g_min, python: riepilogoPython(risposta), attesa_ms: Date.now() - inizio, errore: null });
+      await scrivi({ ...base, kcal, protein_g_min, attrezzi: profilo.attrezzi, python: riepilogoPython(risposta), attesa_ms: Date.now() - inizio, errore: null });
     } catch (e) {
       await scrivi({ ...base, attesa_ms: Date.now() - inizio, errore: { tipo: e.name || 'Error', messaggio: String(e.message).slice(0, 160) } });
     } finally {

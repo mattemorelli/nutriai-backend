@@ -169,7 +169,7 @@ test('confronto: tempo, trovato, gradino, avvisi, calorie e proteine medie, piat
   assert.equal(r.python.piatti_distinti, 8); // 7 piatti diversi + 1 comune a tutti i giorni
   assert.equal(typeof r.attesa_ms, 'number');
   assert.equal(r.errore, null);
-  assert.deepEqual(r.vecchio, { gradino: '3', concessioni: 0, allentamenti_veri: 0, segnalazioni: 0, deviazione_sequenza: 0, sforamento_tetto: 0, altre_segnalazioni: 0, giorni_conformi: 7, piatti_distinti: 3, kcal_media_giorno: 1480.5, proteine_media_giorno: 71, tempo_ms: null });
+  assert.deepEqual(r.vecchio, { gradino: '3', concessioni: 0, allentamenti_veri: 0, segnalazioni: 0, deviazione_sequenza: 0, sforamento_tetto: 0, violazioni_massimi: 0, altre_segnalazioni: 0, giorni_conformi: 7, piatti_distinti: 3, kcal_media_giorno: 1480.5, proteine_media_giorno: 71, tempo_ms: null });
 });
 
 test('confronto: gli avvisi uguali compaiono una volta, con il totale', () => {
@@ -356,26 +356,26 @@ test('server.js: il confronto parte solo dopo res.json, in entrambe le rotte, e 
 
 const segnalazione = tipo => ({ gradino: null, tipo, giorno: 3, slot: 'secondo', vincolo: 'x', prima: 'a', dopo: 'b' });
 const allentamento = gradino => ({ gradino, tipo: 'allentamento', giorno: 4, slot: 'secondo', vincolo: 'ripetizione_piatto', prima: 'a', dopo: 'b' });
-const conta = concessioni => { const { concessioni: totale, allentamenti_veri, segnalazioni, deviazione_sequenza, sforamento_tetto, altre_segnalazioni } = riepilogoVecchio({ concessioni }); return { totale, allentamenti_veri, segnalazioni, deviazione_sequenza, sforamento_tetto, altre_segnalazioni }; };
+const conta = concessioni => { const { concessioni: totale, allentamenti_veri, segnalazioni, deviazione_sequenza, sforamento_tetto, violazioni_massimi, altre_segnalazioni } = riepilogoVecchio({ concessioni }); return { totale, allentamenti_veri, segnalazioni, deviazione_sequenza, sforamento_tetto, violazioni_massimi, altre_segnalazioni }; };
 
 test('concessioni: solo segnalazioni (gradino 0) -> zero allentamenti veri, il totale resta col nome di prima', () => {
   const r = conta([segnalazione('deviazione_sequenza'), segnalazione('deviazione_sequenza'), segnalazione('deviazione_sequenza'), segnalazione('sforamento_tetto')]);
-  assert.deepEqual(r, { totale: 4, allentamenti_veri: 0, segnalazioni: 4, deviazione_sequenza: 3, sforamento_tetto: 1, altre_segnalazioni: 0 });
+  assert.deepEqual(r, { totale: 4, allentamenti_veri: 0, segnalazioni: 4, deviazione_sequenza: 3, sforamento_tetto: 1, violazioni_massimi: 1, altre_segnalazioni: 0 });
 });
 
 test('concessioni: un allentamento vero (ripetizione del piatto, gradino 1) non e\' una segnalazione', () => {
   const r = conta([allentamento('1')]);
-  assert.deepEqual(r, { totale: 1, allentamenti_veri: 1, segnalazioni: 0, deviazione_sequenza: 0, sforamento_tetto: 0, altre_segnalazioni: 0 });
+  assert.deepEqual(r, { totale: 1, allentamenti_veri: 1, segnalazioni: 0, deviazione_sequenza: 0, sforamento_tetto: 0, violazioni_massimi: 0, altre_segnalazioni: 0 });
 });
 
 test('concessioni: caso misto, e le segnalazioni di un altro tipo non spariscono', () => {
   const r = conta([segnalazione('deviazione_sequenza'), allentamento('1'), allentamento('4b'), segnalazione('sforamento_tetto'), segnalazione('giornata_incompleta')]);
-  assert.deepEqual(r, { totale: 5, allentamenti_veri: 2, segnalazioni: 3, deviazione_sequenza: 1, sforamento_tetto: 1, altre_segnalazioni: 1 });
+  assert.deepEqual(r, { totale: 5, allentamenti_veri: 2, segnalazioni: 3, deviazione_sequenza: 1, sforamento_tetto: 1, violazioni_massimi: 1, altre_segnalazioni: 1 });
   assert.equal(r.allentamenti_veri + r.segnalazioni, r.totale);
 });
 
 test('concessioni: assenti o illeggibili -> null, nessun errore; e il confronto scrive i numeri separati nel file', async () => {
-  assert.deepEqual(conta(undefined), { totale: null, allentamenti_veri: null, segnalazioni: null, deviazione_sequenza: null, sforamento_tetto: null, altre_segnalazioni: null });
+  assert.deepEqual(conta(undefined), { totale: null, allentamenti_veri: null, segnalazioni: null, deviazione_sequenza: null, sforamento_tetto: null, violazioni_massimi: null, altre_segnalazioni: null });
   const { ombra, cartella } = nuova();
   await ombra.pianifica({ userId: 'u', vecchio: { ...vecchio, concessioni: [segnalazione('deviazione_sequenza'), allentamento('2')] }, seme: 303, sorgente: 'genera-piano' });
   const [riga] = righe(cartella);
@@ -383,4 +383,16 @@ test('concessioni: assenti o illeggibili -> null, nessun errore; e il confronto 
   assert.equal(riga.vecchio.allentamenti_veri, 1);
   assert.equal(riga.vecchio.segnalazioni, 1);
   assert.equal(riga.vecchio.deviazione_sequenza, 1);
+});
+
+test('violazioni_massimi: i tetti delle quote superati (sforamento_tetto) si contano a parte e finiscono nel file del confronto', async () => {
+  // P01 seme 101: pesce 6 volte con massimo 3. Nel vecchio generatore il massimo non e' un vincolo duro.
+  const sforo = { gradino: null, tipo: 'sforamento_tetto', giorno: null, slot: null, vincolo: 'quota_massima_gruppo_proteico', prima: 3, dopo: 6, gruppo: 'pesce' };
+  const r = riepilogoVecchio({ concessioni: [sforo, sforo, segnalazione('deviazione_sequenza'), allentamento('2')] });
+  assert.equal(r.violazioni_massimi, 2);
+  assert.equal(r.concessioni, 4); // il totale non cambia
+  assert.equal(riepilogoVecchio({ concessioni: [segnalazione('deviazione_sequenza')] }).violazioni_massimi, 0);
+  const { ombra, cartella } = nuova();
+  await ombra.pianifica({ userId: 'u', vecchio: { ...vecchio, concessioni: [sforo] }, seme: 303, sorgente: 'genera-piano' });
+  assert.equal(righe(cartella)[0].vecchio.violazioni_massimi, 1);
 });
