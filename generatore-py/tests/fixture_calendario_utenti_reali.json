@@ -1,0 +1,163 @@
+{
+ "fonte": "Supabase public.users, solo lettura, 16/12/2026, valori anonimi raggruppati (n = quanti utenti)",
+ "casi": [
+  {
+   "nome": "feriali_a_casa_weekend_senza_cena",
+   "n": 1,
+   "pasti_casa": {
+    "1": {
+     "cena": true,
+     "pranzo": true
+    },
+    "2": {
+     "cena": true,
+     "pranzo": true
+    },
+    "3": {
+     "cena": true,
+     "pranzo": true
+    },
+    "4": {
+     "cena": true,
+     "pranzo": true
+    },
+    "5": {
+     "cena": true,
+     "pranzo": true
+    },
+    "6": {
+     "cena": false,
+     "pranzo": true
+    },
+    "7": {
+     "cena": false,
+     "pranzo": true
+    }
+   },
+   "cook_days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lunch_away": false
+  },
+  {
+   "nome": "pranzi_weekend_fuori",
+   "n": 4,
+   "pasti_casa": {
+    "1": {
+     "cena": true,
+     "pranzo": true
+    },
+    "2": {
+     "cena": true,
+     "pranzo": true
+    },
+    "3": {
+     "cena": true,
+     "pranzo": true
+    },
+    "4": {
+     "cena": true,
+     "pranzo": true
+    },
+    "5": {
+     "cena": true,
+     "pranzo": true
+    },
+    "6": {
+     "cena": true,
+     "pranzo": false
+    },
+    "7": {
+     "cena": true,
+     "pranzo": false
+    }
+   },
+   "cook_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "lunch_away": true
+  },
+  {
+   "nome": "tutto_a_casa",
+   "n": 11,
+   "pasti_casa": {
+    "1": {
+     "cena": true,
+     "pranzo": true
+    },
+    "2": {
+     "cena": true,
+     "pranzo": true
+    },
+    "3": {
+     "cena": true,
+     "pranzo": true
+    },
+    "4": {
+     "cena": true,
+     "pranzo": true
+    },
+    "5": {
+     "cena": true,
+     "pranzo": true
+    },
+    "6": {
+     "cena": true,
+     "pranzo": true
+    },
+    "7": {
+     "cena": true,
+     "pranzo": true
+    }
+   },
+   "cook_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "lunch_away": false
+  },
+  {
+   "nome": "griglia_nulla_pranzo_fuori_6_giorni_cucina",
+   "n": 1,
+   "pasti_casa": null,
+   "cook_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "lunch_away": true
+  },
+  {
+   "nome": "griglia_nulla_pranzo_fuori_senza_sabato",
+   "n": 1,
+   "pasti_casa": null,
+   "cook_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "lunch_away": true
+  }
+ ]
+}

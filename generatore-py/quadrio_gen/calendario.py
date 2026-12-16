@@ -1,0 +1,120 @@
+"""Calendario settimanale dei tre pasti principali, da lunedì (1) a domenica (7)."""
+from collections.abc import Mapping
+from dataclasses import dataclass
+from types import MappingProxyType
+
+from .metadati import pranzo_fuori_il
+
+GIORNI = tuple(range(1, 8))
+PERCENTUALI_KCAL = {"colazione": 20, "pranzo": 40, "cena": 40}
+PASTI = tuple(PERCENTUALI_KCAL)
+SCELTE = {
+    "tutti": PASTI,
+    "pranzo_e_cena": ("pranzo", "cena"),
+    "solo_colazione": ("colazione",),
+    "solo_pranzo": ("pranzo",),
+    "solo_cena": ("cena",),
+}
+STATI = ("a_casa", "da_portare", "fuori", "non_richiesto")
+
+
+def genera_piatti(stato: str) -> bool:
+    if stato not in STATI:
+        raise ValueError(f"Stato sconosciuto: {stato!r}")
+    return stato in ("a_casa", "da_portare")
+
+
+def _giorni(valori):
+    if (not isinstance(valori, (list, tuple))
+            or any(type(g) is not int or g not in GIORNI for g in valori)
+            or len(set(valori)) != len(valori)):
+        raise ValueError(f"Elenco giorni non valido: {valori!r}")
+    return tuple(valori)
+
+
+@dataclass(frozen=True)
+class Calendario:
+    stati: Mapping[int, Mapping[str, str]]
+    giorni_cucina: tuple[int, ...] = GIORNI
+    scelta: str = "tutti"
+    # suggerimento.py legge anche il booleano originale del banco per ordinare i pasti.
+    _pranzo_fuori_banco: bool | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.scelta, str) or self.scelta not in SCELTE:
+            raise ValueError(f"Scelta sconosciuta: {self.scelta!r}")
+        if (not isinstance(self.stati, Mapping) or self.stati.keys() != set(GIORNI)
+                or any(type(g) is not int for g in self.stati)):
+            raise ValueError("Il calendario deve contenere i giorni da 1 a 7")
+        settimana = {}
+        for g, pasti in self.stati.items():
+            if not isinstance(pasti, Mapping) or pasti.keys() != set(PASTI):
+                raise ValueError(f"Pasti non validi per il giorno {g}")
+            giorno = {}
+            for p, stato in pasti.items():
+                if stato not in STATI:
+                    raise ValueError(f"Stato sconosciuto per {g}, {p}: {stato!r}")
+                giorno[p] = stato if p in SCELTE[self.scelta] else "non_richiesto"
+            settimana[g] = MappingProxyType(giorno)
+        object.__setattr__(self, "stati", MappingProxyType(settimana))
+        object.__setattr__(self, "giorni_cucina", _giorni(self.giorni_cucina))
+
+    def pasti_richiesti(self, giorno: int) -> tuple[str, ...]:
+        if type(giorno) is not int or giorno not in GIORNI:
+            raise ValueError(f"Giorno non valido: {giorno!r}")
+        return tuple(p for p in PASTI if genera_piatti(self.stati[giorno][p]))
+
+    def quota_kcal(self, giorno: int) -> float:
+        """Frazione del fabbisogno giornaliero da coprire, da 0 a 1."""
+        return sum(PERCENTUALI_KCAL[p] for p in self.pasti_richiesti(giorno)) / 100
+
+    def campi_profilo(self) -> dict:
+        """Il profilo attuale rappresenta solo trasporto del pranzo e giorni di cucina."""
+        giorni = [g for g in GIORNI if self.stati[g]["pranzo"] == "da_portare"]
+        flag = self._pranzo_fuori_banco
+        return {
+            "pranzo_fuori_giorni": giorni,
+            "pranzo_fuori": bool(giorni) if flag is None else flag,
+            "giorni_cucina": list(self.giorni_cucina),
+        }
+
+
+def _settimana(pranzi_da_portare):
+    return {
+        g: {"colazione": "a_casa", "cena": "a_casa",
+            "pranzo": "da_portare" if g in pranzi_da_portare else "a_casa"}
+        for g in GIORNI
+    }
+
+
+def da_dati_vecchi(pasti_casa, cook_days, lunch_away, *, scelta="tutti") -> Calendario:
+    cucina = GIORNI if cook_days is None else _giorni(cook_days) or GIORNI
+    if pasti_casa is None:
+        if lunch_away is not None and not isinstance(lunch_away, bool):
+            raise ValueError("lunch_away deve essere booleano o nullo")
+        pranzi = GIORNI if lunch_away else ()
+    else:
+        if not isinstance(pasti_casa, dict) or pasti_casa.keys() != set(map(str, GIORNI)):
+            raise ValueError("pasti_casa deve contenere le chiavi da '1' a '7'")
+        for g, riga in pasti_casa.items():
+            if (not isinstance(riga, dict) or riga.keys() != {"pranzo", "cena"}
+                    or not all(isinstance(v, bool) for v in riga.values())):
+                raise ValueError(f"pasti_casa non valido per il giorno {g}")
+        pranzi = [g for g in GIORNI if not pasti_casa[str(g)]["pranzo"]]
+        # Una cena falsa toglie la cucina, ma la cena resta nel piano.
+        cucina = tuple(g for g in cucina if pasti_casa[str(g)]["cena"])
+    return Calendario(_settimana(pranzi), cucina, scelta)
+
+
+def da_profilo_banco(profilo, *, scelta="tutti") -> Calendario:
+    if not isinstance(profilo, Mapping):
+        raise ValueError("Profilo non valido")
+    flag = profilo.get("pranzo_fuori", False)
+    if not isinstance(flag, bool):
+        raise ValueError("pranzo_fuori deve essere booleano")
+    if profilo.get("pranzo_fuori_giorni") is not None:
+        _giorni(profilo["pranzo_fuori_giorni"])
+    elif "pranzo_fuori" not in profilo:
+        raise ValueError("Manca pranzo_fuori")
+    pranzi = [g for g in GIORNI if pranzo_fuori_il(profilo, g)]
+    return Calendario(_settimana(pranzi), profilo.get("giorni_cucina", GIORNI), scelta, flag)
