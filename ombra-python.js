@@ -30,18 +30,51 @@ const arrotonda = (x, cifre = 1) => (Number.isFinite(x) ? Number(x.toFixed(cifre
 
 // ---------- dal database al profilo del generatore Python ----------
 
-// `pasti_casa` del profilo vecchio puo' dire dove si mangia giorno per giorno;
-// Python conosce solo "pranzo fuori nei giorni feriali". Cio' che non e' rappresentabile
-// non si approssima: il confronto viene saltato e il motivo finisce nel file.
-function pranzoFuori(utente) {
-  const casa = utente.pasti_casa;
-  if (!casa) return { valore: Boolean(utente.lunch_away) };
-  const pranzi = [1, 2, 3, 4, 5, 6, 7].map(g => casa[String(g)]?.pranzo !== false);
-  const cene = [1, 2, 3, 4, 5, 6, 7].map(g => casa[String(g)]?.cena !== false);
-  if (cene.some(c => !c)) return { motivo: 'cena fuori casa non rappresentabile in Python' };
-  if (pranzi.every(Boolean)) return { valore: false };
-  if (pranzi.every((p, i) => p === (i >= 5))) return { valore: true };
-  return { motivo: 'pranzi fuori casa a giorni misti non rappresentabili in Python' };
+const GIORNI = [1, 2, 3, 4, 5, 6, 7];
+
+// Come calendario.da_dati_vecchi(..., scelta="tutti") e campi_profilo().
+function calendarioPerPython({ pasti_casa: casa, cook_days, lunch_away }) {
+  const cucina = cook_days ?? GIORNI;
+  if (!Array.isArray(cucina) || cucina.some(g => !GIORNI.includes(g)) || new Set(cucina).size !== cucina.length)
+    return { motivo: 'cook_days non valido' };
+  const dizionario = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  if (casa == null) {
+    if (lunch_away != null && typeof lunch_away !== 'boolean') return { motivo: 'lunch_away non valido' };
+  } else if (!dizionario(casa) || Object.keys(casa).length !== 7 || GIORNI.some(g => {
+    const r = casa[g];
+    return !dizionario(r) || Object.keys(r).length !== 2 || typeof r.pranzo !== 'boolean' || typeof r.cena !== 'boolean';
+  })) return { motivo: 'pasti_casa incompleto o non valido' };
+
+  const giorni_cucina = (cucina.length ? cucina : GIORNI).filter(g => !casa || casa[g].cena);
+  const pranzo_fuori_giorni = GIORNI.filter(g => casa ? !casa[g].pranzo : lunch_away);
+  const stati = Object.fromEntries(GIORNI.map(g => [g, {
+    colazione: 'a_casa', pranzo: pranzo_fuori_giorni.includes(g) ? 'da_portare' : 'a_casa', cena: 'a_casa',
+  }]));
+  return { calendario: { scelta: 'tutti', stati, giorni_cucina },
+    pranzo_fuori_giorni, pranzo_fuori: pranzo_fuori_giorni.length > 0, giorni_cucina };
+}
+
+function confrontoCalendario(utente, { calendario }) {
+  if (!calendario) return { calendario: null, equivalenza: null };
+  const { stati, giorni_cucina } = calendario;
+  const pranzi = GIORNI.filter(g => stati[g].pranzo === 'da_portare');
+  // genera.js 1654-1665 e cucinaOggi: Node ignora il flag della cena.
+  const cucinaNode = utente.cook_days?.length ? utente.cook_days : GIORNI;
+  const pranziNode = GIORNI.filter(g => utente.pasti_casa
+    ? utente.pasti_casa[g].pranzo === false : Boolean(utente.lunch_away));
+  const motivi = [];
+  if (pranzi.length !== pranziNode.length || pranzi.some(g => !pranziNode.includes(g)))
+    motivi.push('I giorni dei pranzi da portare differiscono tra Node e Python.');
+  if (!giorni_cucina.length) motivi.push('Le cene fuori non lasciano giorni di cucina a Python.');
+  else if (cucinaNode.some(g => !giorni_cucina.includes(g)))
+    motivi.push('Le cene fuori riducono i giorni di cucina solo in Python.');
+  return {
+    calendario: { pranzi_da_portare: pranzi.length, cene_con_cucina: giorni_cucina.length, giorni_cucina },
+    equivalenza: {
+      node: { pranzi_da_portare: pranziNode.length, cene_con_cucina: cucinaNode.length, giorni_cucina: cucinaNode },
+      confronto_equivalente: !motivi.length, motivo_non_equivalente: motivi,
+    },
+  };
 }
 
 function vincoliPerPython(righe) {
@@ -77,21 +110,33 @@ function profiloPerPython(dati) {
   }
   const attrezzi = attrezziPerPython(utente.attrezzi);
   if (attrezzi.motivo) motivi.push(attrezzi.motivo);
-  const fuori = pranzoFuori(utente);
-  if (fuori.motivo) motivi.push(fuori.motivo);
+  const campi = calendarioPerPython(utente);
+  if (campi.motivo) motivi.push(campi.motivo);
   const { vincoli, motivi: motiviVincoli } = vincoliPerPython(dati.vincoli);
   motivi.push(...motiviVincoli);
-  if (motivi.length) return { motivi };
+  const confronto = confrontoCalendario(utente, campi);
+  if (motivi.length) return { motivi, confronto };
   const kcal = Number(target.kcal);
   const profilo = {
     sesso: utente.sex, eta, altezza_cm: Number(utente.height_cm), peso_kg: Number(peso_kg), kcal,
     forza_min_settimana: Number(minuti_forza) || 0, dieta: utente.diet, vincoli,
-    cena_min: Number(utente.evening_minutes) || 45, pranzo_fuori: fuori.valore,
-    giorni_cucina: Array.isArray(utente.cook_days) && utente.cook_days.length ? utente.cook_days : [1, 2, 3, 4, 5, 6, 7],
+    cena_min: Number(utente.evening_minutes) || 45, ...campi,
     attrezzi: attrezzi.attrezzi, // NULL = non ha risposto: piano cottura e forno, come prima
   };
   const protein_g_min = proteineTarget({ peso: profilo.peso_kg, altezzaCm: profilo.altezza_cm, minutiForza: profilo.forza_min_settimana });
-  return { profilo, kcal, protein_g_min, motivi: [] };
+  return { profilo, kcal, protein_g_min, motivi: [], confronto };
+}
+
+// Liste ordinate con chiave unica, anche oltre il limite di PostgREST.
+async function tutteLeRighe(query) {
+  const data = [];
+  const dimensione = 500;
+  for (;;) {
+    const pagina = await query().range(data.length, data.length + dimensione - 1);
+    if (pagina.error) return pagina;
+    data.push(...pagina.data);
+    if (pagina.data.length < dimensione) return { data };
+  }
 }
 
 // Solo letture. Stesse tabelle e stesse regole di ordinamento del generatore vecchio.
@@ -99,8 +144,8 @@ async function raccogliDatiUtente(client, userId) {
   const letture = await Promise.all([
     client.from('users').select('sex, birth_year, height_cm, cook_days, lunch_away, pasti_casa, evening_minutes, household_size, diet, attrezzi').eq('id', userId).maybeSingle(),
     client.from('body_measurements').select('weight_kg').eq('user_id', userId).order('measured_on', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
-    client.from('training_sessions').select('activity, minutes_per_week').eq('user_id', userId).order('id'),
-    client.from('user_constraints').select('kind, subject, severity, food_id, categoria').eq('user_id', userId).order('declared_at').order('id'),
+    tutteLeRighe(() => client.from('training_sessions').select('activity, minutes_per_week').eq('user_id', userId).order('id')),
+    tutteLeRighe(() => client.from('user_constraints').select('kind, subject, severity, food_id, categoria').eq('user_id', userId).order('declared_at').order('id')),
     client.from('energy_targets').select('id, kcal, protein_g_min').eq('user_id', userId).order('computed_at', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
   ]);
   for (const { error } of letture) if (error) throw new Error(error.message);
@@ -177,6 +222,19 @@ function impronta(userId) {
 
 // ---------- la pianificazione, che non deve mai disturbare ----------
 
+async function richiediPiano({ servizio, seme, kcal, protein_g_min, profilo, fotografia, fotografia_sha256, limiteMs = LIMITE_MS }) {
+  const richiesta = { operazione: 'genera', seme, kcal, protein_g_min, profilo, fotografia, fotografia_sha256, prepara_sostituzioni: false };
+  let scaduto;
+  try {
+    return await Promise.race([
+      servizio().richiedi(richiesta),
+      new Promise((_, rifiuta) => { scaduto = setTimeout(() => rifiuta(new Error('Python oltre il limite di tempo del confronto')), limiteMs); }),
+    ]);
+  } finally {
+    clearTimeout(scaduto);
+  }
+}
+
 function creaOmbra({
   servizio, leggiDati, fotografia, fotografia_sha256, cartella = CARTELLA_PREDEFINITA,
   adesso = () => new Date(), limiteMs = LIMITE_MS, maxInAttesa = 1,
@@ -188,7 +246,10 @@ function creaOmbra({
   async function scrivi(riga) {
     try {
       await fs.promises.mkdir(cartella, { recursive: true });
-      await fs.promises.appendFile(file, JSON.stringify(riga) + '\n');
+      // Anche un errore SQL o un motivo di salto può riportare l'id in chiaro.
+      const uuid = /[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}/gi;
+      const testo = JSON.stringify(riga).replace(uuid, id => impronta(id.toLowerCase()));
+      await fs.promises.appendFile(file, testo + '\n');
     } catch (e) {
       console.warn('[ombra] confronto non scritto:', e.message);
     }
@@ -199,21 +260,16 @@ function creaOmbra({
     const base = { ts: adesso().toISOString(), utente: impronta(userId), sorgente, seme,
       catalogo: { file: path.basename(String(fotografia)), sha256: fotografia_sha256 },
       vecchio: riepilogoVecchio(vecchio, dettaglioVecchio) };
-    let scaduto;
+
     try {
       const dati = await leggiDati(userId);
-      const { profilo, kcal, protein_g_min, motivi } = profiloPerPython({ ...dati, adesso: adesso() });
+      const { profilo, kcal, protein_g_min, motivi, confronto } = profiloPerPython({ ...dati, adesso: adesso() });
+      Object.assign(base, confronto);
       if (motivi.length) return await scrivi({ ...base, saltato: motivi });
-      const richiesta = { operazione: 'genera', seme, kcal, protein_g_min, profilo, fotografia, fotografia_sha256, prepara_sostituzioni: false };
-      const risposta = await Promise.race([
-        servizio().richiedi(richiesta),
-        new Promise((_, rifiuta) => { scaduto = setTimeout(() => rifiuta(new Error('Python oltre il limite di tempo del confronto')), limiteMs); }),
-      ]);
+      const risposta = await richiediPiano({ servizio, seme, kcal, protein_g_min, profilo, fotografia, fotografia_sha256, limiteMs });
       await scrivi({ ...base, kcal, protein_g_min, attrezzi: profilo.attrezzi, python: riepilogoPython(risposta), attesa_ms: Date.now() - inizio, errore: null });
     } catch (e) {
       await scrivi({ ...base, attesa_ms: Date.now() - inizio, errore: { tipo: e.name || 'Error', messaggio: String(e.message).slice(0, 160) } });
-    } finally {
-      clearTimeout(scaduto);
     }
   }
 
@@ -268,6 +324,6 @@ function creaOmbraDaAmbiente({ client, env = process.env, creaServizio } = {}) {
 }
 
 module.exports = {
-  VARIABILE, ombraAcceso, profiloPerPython, raccogliDatiUtente, riepilogoPython, riepilogoVecchio,
+  richiediPiano, VARIABILE, ombraAcceso, profiloPerPython, raccogliDatiUtente, riepilogoPython, riepilogoVecchio,
   impronta, contaConcessioni, creaOmbra, creaOmbraDaAmbiente, avviaConPrioritaBassa, SPENTA,
 };

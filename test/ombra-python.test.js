@@ -1,6 +1,6 @@
 'use strict';
 // Blocco 5, passo 1: il confronto in ombra non deve cambiare né rallentare l'app.
-// Nessuna rete, nessun Supabase, nessun processo Python: tutto con finti.
+// Servizio e database finti. Il ponte locale verifica solo la conversione del calendario.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -78,7 +78,7 @@ test('interruttore acceso da ambiente: legge solo (select), chiama Python e scri
   const operazioni = [];
   const client = { from(tabella) {
     const q = {
-      select() { operazioni.push(`select:${tabella}`); return q; }, eq() { return q; }, order() { return q; }, limit() { return q; },
+      select() { operazioni.push(`select:${tabella}`); return q; }, eq() { return q; }, order() { return q; }, limit() { return q; }, range() { return q; },
       maybeSingle: async () => ({ data: tabelle[tabella], error: null }),
       then: (ok, ko) => Promise.resolve({ data: tabelle[tabella], error: null }).then(ok, ko),
       insert() { operazioni.push('SCRITTURA'); throw new Error('scrittura'); }, update() { operazioni.push('SCRITTURA'); throw new Error('scrittura'); },
@@ -126,7 +126,10 @@ test('profilo: i profili di prova del banco tornano identici, attrezzi compresi'
     const { profilo, motivi } = profiloPerPython({ ...datiUtenteDaProfiloBanco(p, ADESSO), adesso: ADESSO });
     assert.deepEqual(motivi, [], p.id);
     const { id, descrizione, ...atteso } = p;
-    assert.deepEqual(profilo, atteso, p.id);
+    const { calendario, pranzo_fuori_giorni, ...campiStorici } = profilo;
+    assert.deepEqual(campiStorici, atteso, p.id);
+    assert.deepEqual(calendario.giorni_cucina, p.giorni_cucina);
+    assert.deepEqual(pranzo_fuori_giorni, p.pranzo_fuori ? [1, 2, 3, 4, 5] : []);
     uguali++;
   }
   assert.equal(uguali, profiliBanco.length);
@@ -134,10 +137,8 @@ test('profilo: i profili di prova del banco tornano identici, attrezzi compresi'
 
 test('profilo: casi non rappresentabili si saltano con il motivo, senza approssimare', () => {
   const base = datiP01();
-  const cenaFuori = { ...base, utente: { ...base.utente, pasti_casa: { 1: { pranzo: true, cena: false } } } };
-  assert.match(profiloPerPython({ ...cenaFuori, adesso: ADESSO }).motivi[0], /cena fuori casa/);
-  const misti = { ...base, utente: { ...base.utente, pasti_casa: { 1: { pranzo: false, cena: true }, 2: { pranzo: true, cena: true } } } };
-  assert.match(profiloPerPython({ ...misti, adesso: ADESSO }).motivi[0], /giorni misti/);
+  const incompleto = { ...base.utente, pasti_casa: { 1: { pranzo: true, cena: false } } };
+  assert.match(profiloPerPython({ ...base, utente: incompleto }).motivi[0], /pasti_casa/);
   const vincoloStrano = { ...base, vincoli: [{ kind: 'sanitario', severity: 'assoluto', food_id: null, categoria: null, subject: 'x' }] };
   assert.match(profiloPerPython({ ...vincoloStrano, adesso: ADESSO }).motivi[0], /vincolo non rappresentabile/);
   assert.match(profiloPerPython({ ...base, peso_kg: null, adesso: ADESSO }).motivi[0], /peso/);
@@ -146,7 +147,7 @@ test('profilo: casi non rappresentabili si saltano con il motivo, senza approssi
 });
 
 test('lettura dati: un errore di lettura diventa un errore del confronto, non un\'eccezione', async () => {
-  const client = { from: () => { const q = { select: () => q, eq: () => q, order: () => q, limit: () => q, maybeSingle: async () => ({ data: null, error: { message: 'rete' } }), then: ok => ok({ data: null, error: { message: 'rete' } }) }; return q; } };
+  const client = { from: () => { const q = { select: () => q, eq: () => q, order: () => q, limit: () => q, range: () => q, maybeSingle: async () => ({ data: null, error: { message: 'rete' } }), then: ok => ok({ data: null, error: { message: 'rete' } }) }; return q; } };
   await assert.rejects(raccogliDatiUtente(client, 'u'), /rete/);
 });
 
@@ -395,4 +396,161 @@ test('violazioni_massimi: i tetti delle quote superati (sforamento_tetto) si con
   const { ombra, cartella } = nuova();
   await ombra.pianifica({ userId: 'u', vecchio: { ...vecchio, concessioni: [sforo] }, seme: 303, sorgente: 'genera-piano' });
   assert.equal(righe(cartella)[0].vecchio.violazioni_massimi, 1);
+});
+
+const { casi } = require('../generatore-py/tests/fixture_calendario_utenti_reali.json');
+const settimana = [1, 2, 3, 4, 5, 6, 7];
+const attesi = {
+  feriali_a_casa_weekend_senza_cena: [[], [1, 2, 3, 4, 5]],
+  pranzi_weekend_fuori: [[6, 7], settimana],
+  tutto_a_casa: [[], settimana],
+  griglia_nulla_pranzo_fuori_6_giorni_cucina: [settimana, [1, 2, 3, 4, 5, 6]],
+  griglia_nulla_pranzo_fuori_senza_sabato: [settimana, [1, 2, 3, 4, 5, 7]],
+};
+function conCalendario(caso) {
+  const d = datiP01();
+  return { ...d, utente: { ...d.utente, ...caso }, adesso: ADESSO };
+}
+
+for (const caso of casi) test('calendario in ombra: ' + caso.nome, async () => {
+  const [pranzi, cucina] = attesi[caso.nome];
+  const { ombra, cartella, chiamate } = nuova({ leggiDati: async () => conCalendario(caso) });
+  await ombra.pianifica({ userId: 'anonimo', vecchio, seme: 101 });
+  assert.equal(chiamate.length, 1);
+  const { profilo } = chiamate[0];
+  assert.deepEqual(profilo.pranzo_fuori_giorni, pranzi);
+  assert.equal(profilo.pranzo_fuori, !!pranzi.length);
+  assert.deepEqual(profilo.giorni_cucina, cucina);
+  assert.deepEqual(profilo.calendario, {
+    scelta: 'tutti', giorni_cucina: cucina,
+    stati: Object.fromEntries(settimana.map(g => [g, {
+      colazione: 'a_casa', cena: 'a_casa', pranzo: pranzi.includes(g) ? 'da_portare' : 'a_casa',
+    }])),
+  });
+  const [r] = righe(cartella);
+  assert.deepEqual(r.calendario, { pranzi_da_portare: pranzi.length, cene_con_cucina: cucina.length, giorni_cucina: cucina });
+  assert.deepEqual(r.equivalenza, { node: r.calendario, confronto_equivalente: true, motivo_non_equivalente: [] });
+});
+
+test('ponte offline: JS coincide con da_dati_vecchi e campi_profilo', t => {
+  const cwd = path.join(__dirname, '..', 'generatore-py');
+  const python = path.join(cwd, '.venv/bin/python');
+  if (!fs.existsSync(python)) return t.skip('Ambiente Python locale assente');
+  const esempi = [...casi, ...[null, [], [7, 1, 6], [6, 7]].map(cook_days => ({ ...casi[0], cook_days }))];
+  const script = `
+import json, sys
+from quadrio_gen.calendario import da_dati_vecchi
+out = []
+for r in json.load(sys.stdin):
+    c = da_dati_vecchi(r['pasti_casa'], r['cook_days'], r['lunch_away'])
+    out.append(dict(c.campi_profilo(), calendario=c.come_dict()))
+print(json.dumps(out))`;
+  const dati = require('node:child_process').execFileSync(python, ['-B', '-c', script], { cwd, input: JSON.stringify(esempi) });
+  const profili = esempi.map(c => {
+    const { calendario, pranzo_fuori, pranzo_fuori_giorni, giorni_cucina } = profiloPerPython(conCalendario(c)).profilo;
+    return { calendario, pranzo_fuori, pranzo_fuori_giorni, giorni_cucina };
+  });
+  assert.deepEqual(profili, JSON.parse(dati));
+});
+
+test('cene fuori che tolgono alcuni o tutti i giorni di cucina: confronto eseguito e non equivalente', async () => {
+  for (const cook_days of [[1, 6], [6, 7]]) {
+    const { ombra, cartella, chiamate } = nuova({ leggiDati: async () => conCalendario({ ...casi[0], cook_days }) });
+    await ombra.pianifica({ userId: 'anonimo', vecchio, seme: 101 });
+    const [r] = righe(cartella);
+    assert.deepEqual(chiamate[0].profilo.giorni_cucina, cook_days.filter(g => g === 1));
+    assert.deepEqual(r.equivalenza.node.giorni_cucina, cook_days);
+    assert.equal(r.equivalenza.confronto_equivalente, false);
+    assert.match(r.equivalenza.motivo_non_equivalente[0], /cene fuori/);
+    assert.equal(r.errore, null);
+    assert.equal(r.saltato, undefined);
+  }
+});
+
+test('calendario: dati malformati saltati e precedenza della griglia sul booleano', () => {
+  for (const cook_days of [[1, 1], [0], [8], ['1'], false])
+    assert.match(profiloPerPython(conCalendario({ cook_days })).motivi[0], /cook_days/);
+  const errato = { pasti_casa: null, lunch_away: 'true' };
+  assert.match(profiloPerPython(conCalendario(errato)).motivi[0], /lunch_away/);
+  assert.equal(profiloPerPython(conCalendario({ ...casi[2], lunch_away: true })).profilo.pranzo_fuori, false);
+  for (const cook_days of [[], null])
+    assert.deepEqual(profiloPerPython(conCalendario({ cook_days, pasti_casa: null })).profilo.giorni_cucina, settimana);
+});
+
+const { prova } = require('../strumenti/prova-ombra-utenti-veri');
+const utenteFinto = (id, caso = casi[1]) => ({ id, email: id + '@posta.it', ...caso });
+
+test('utenti veri --lista: pagine SQL ordinate, niente profili né Python, esclusi i test', async () => {
+  const righe = Array.from({ length: 250 }, (_, i) => utenteFinto('casa-' + i, casi[2]));
+  for (const [i, email] of ['Testino@posta.it', 'a@nutriai-test.invalid', 'b@posta.INVALID', 'c@EXAMPLE.org'].entries())
+    righe[i] = { ...utenteFinto('prova-' + i), email };
+  righe[4] = utenteFinto(require('../test-users').TEST_USERS.basso.id);
+  righe[5].lunch_away = true;
+  righe.push(utenteFinto('cena', casi[0]), utenteFinto('pranzo'), utenteFinto('nulla', casi[3]));
+  const pagine = [];
+  const sql = testo => {
+    assert.match(testo, /^SELECT .*\s+FROM public.users u JOIN auth.users a ON a.id = u.id\s+ORDER BY u.id LIMIT 250 OFFSET \d+$/);
+    const offset = Number(testo.split(' OFFSET ')[1]);
+    pagine.push(offset);
+    return righe.slice(offset, offset + 250);
+  };
+  assert.deepEqual(await prova({ lista: true, sql }), { conteggio: 3 });
+  assert.deepEqual(pagine, [0, 250]);
+});
+
+function clientFinto(utenti) {
+  return { from(tabella) {
+    let id;
+    const q = {
+      select: () => q, eq(_, valore) { id = valore; return q; }, order: () => q, limit: () => q,
+      async maybeSingle() {
+        const u = utenti.find(r => r.id === id);
+        return { data: { users: conCalendario(u).utente, body_measurements: { weight_kg: 55 },
+          energy_targets: u.senzaTarget ? null : { kcal: 1620 } }[tabella] };
+      },
+      async range(da, a) {
+        const righe = tabella === 'training_sessions' ? Array(501).fill({ activity: 'pesi', minutes_per_week: 1 }) : [];
+        return { data: righe.slice(da, a + 1) };
+      },
+    };
+    return q;
+  } };
+}
+
+test('utenti veri: dry, salti, paginazione e chiamate locali, nessun piano o identificativo nel JSON', async () => {
+  const utenti = [utenteFinto('riservato-a', { ...casi[0], cook_days: [6] }),
+    { ...utenteFinto('riservato-b'), senzaTarget: true }, utenteFinto('riservato-c', casi[3])];
+  const richieste = [];
+  const opzioni = { sql: () => utenti, client: clientFinto(utenti), catalogo: { fotografia: '/finta', fotografia_sha256: 'abc' },
+    servizio: () => ({ async richiedi(r) {
+      richieste.push(r);
+      if (richieste.length === 2) throw new Error('riservato-c');
+      return pianoPython();
+    } }) };
+  const dry = await prova({ ...opzioni, dry: true });
+  assert.equal(richieste.length, 0);
+  assert.equal(dry.risultati[0].valido, null);
+  assert.equal(dry.risultati[2].calendario.pranzi_da_portare, 7);
+  const rapporto = await prova(opzioni);
+  const [a, b, c] = rapporto.risultati;
+  assert.equal(richieste.length, 2);
+  assert.equal(richieste[0].profilo.forza_min_settimana, 501);
+  assert.equal(richieste[0].prepara_sostituzioni, false);
+  assert.equal(richieste[0].fotografia_sha256, 'abc');
+  assert.equal(a.equivalenza.confronto_equivalente, false);
+  assert.equal(a.errore, null);
+  assert.deepEqual([a.valido, a.esito, a.gradino, a.tempo_ms], [true, 'piano', 'AB_2', 31234.6]);
+  assert.match(a.utente, /^[0-9a-f]{12}$/);
+  assert.deepEqual(b.saltato, ['target calorico non letto']);
+  assert.equal(c.errore, 'servizio Python');
+  assert.doesNotMatch(JSON.stringify([dry, rapporto, richieste]), /riservato|@posta|piatto-comune/);
+});
+
+test('ombra: anche un errore SQL che riporta lo UUID lascia solo l’impronta', async () => {
+  const userId = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
+  const { ombra, cartella } = nuova({ leggiDati: async id => { throw new Error('lettura ' + id); } });
+  await ombra.pianifica({ userId, vecchio, seme: 101 });
+  const [r] = righe(cartella);
+  assert.equal(r.errore.messaggio, 'lettura ' + r.utente);
+  assert.ok(!JSON.stringify(r).includes(userId));
 });

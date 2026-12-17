@@ -70,7 +70,7 @@ test('lettura: il campo attrezzi si chiede nella stessa lettura di users, solo s
     body_measurements: { weight_kg: 76 }, training_sessions: [], user_constraints: [], energy_targets: { kcal: 2400 },
   };
   const client = { from: t => { chiamate.push(['from', t]); return { select: cols => { chiamate.push(['select', t, cols]);
-    const q = { eq: () => q, order: () => q, limit: () => q, maybeSingle: async () => ({ data: tabelle[t], error: null }),
+    const q = { eq: () => q, order: () => q, limit: () => q, range: () => q, maybeSingle: async () => ({ data: tabelle[t], error: null }),
       then: (ok, ko) => Promise.resolve({ data: tabelle[t], error: null }).then(ok, ko) };
     return q; }, insert: () => { throw new Error('scrittura'); }, update: () => { throw new Error('scrittura'); }, upsert: () => { throw new Error('scrittura'); }, delete: () => { throw new Error('scrittura'); } }; } };
   const dati = await raccogliDatiUtente(client, 'u');
