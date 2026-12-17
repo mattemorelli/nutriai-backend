@@ -27,6 +27,14 @@ def assetto(profilo):
         if gr!='legumi' and any(v['categoria']==gr and v.get('tipo') in ('allergia','intolleranza') for v in scelte):
             consigliate['legumi']+=consigliate[gr];consigliate[gr]=0
     non_graditi=[gr for gr in azzerati if any(v['categoria']==gr and v.get('tipo')=='non_gradito' and v.get('severita')=='preferibile' for v in scelte)]
+    if 'calendario' in profilo:
+        from .calendario import da_profilo
+        cal = da_profilo(profilo)
+        if cal.parziale:
+            for gr in azzerati:
+                limiti[gr] = (0, 0)
+                consigliate[gr] = 0
+            limiti, consigliate = proporziona(limiti, consigliate, cal.N, profilo.get('inizio_settimana'))
     return limiti,consigliate,esenti,non_graditi
 
 
@@ -38,3 +46,29 @@ def sgraditi(catalogo,profilo):
         if v.get('categoria'):cats.add(v['categoria'])
     cats|={c2 for c in list(cats) for c2 in R.CONTENUTE.get(c,[])}
     return food|{fid for fid,cc in catalogo.categorie.items() if cats.intersection(cc)}
+
+
+def proporziona(limiti, consigliate, n, inizio):
+    """Resti maggiori sui minimi, con rotazione settimanale dei pari merito."""
+    from datetime import date
+    from fractions import Fraction
+    from math import ceil
+
+    if n == 0:
+        return {}, {}
+    scala = Fraction(n, 14)
+    minimi = {gr: lo*n//14 for gr, (lo, _) in limiti.items()}
+    mancanti = (sum(lo*n for lo, _ in limiti.values())+7)//14 - sum(minimi.values())
+    settimana = (date.fromisoformat(inizio) if inizio else date.today()).toordinal() // 7
+    for resto in range(13, 0, -1):
+        pari = [gr for gr, (lo, hi) in limiti.items()
+                if lo*n % 14 == resto and (hi is None or minimi[gr] < ceil(hi*scala))]
+        if not pari or not mancanti:
+            continue
+        turno = settimana % len(pari)
+        for gr in (pari[turno:] + pari[:turno])[:mancanti]:
+            minimi[gr] += 1
+            mancanti -= 1
+    return ({gr: (minimi[gr], None if hi is None else min(hi, ceil(hi*scala)))
+             for gr, (_, hi) in limiti.items()},
+            {gr: valore*scala for gr, valore in consigliate.items()})

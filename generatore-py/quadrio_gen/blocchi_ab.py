@@ -12,7 +12,7 @@ def intero(value, label, minimo=0):
     return value
 
 
-def normalizza(blocks):
+def normalizza(blocks, richiesti=None):
     if not isinstance(blocks, list):
         raise ValueError('bloccati deve essere una lista')
     rows = []; full_days = set(); cells = set()
@@ -26,10 +26,11 @@ def normalizza(blocks):
             if set(block) != {'giorno', 'pasti'} or day in full_days or any(d == day for d, _, _ in cells):
                 raise ValueError('Giorno bloccato duplicato o ambiguo')
             meals = block['pasti']
-            if not isinstance(meals, list) or not meals:
+            necessari = {'colazione','pranzo','cena'} if richiesti is None else set(richiesti[day])
+            if not isinstance(meals, list) or necessari and not meals:
                 raise ValueError('Pasti del giorno bloccato assenti')
             names = [m.get('id') for m in meals if isinstance(m, dict)]
-            if len(names) != len(meals) or len(set(names)) != len(names) or not {'colazione', 'pranzo', 'cena'} <= set(names):
+            if len(names) != len(meals) or len(set(names)) != len(names) or not necessari <= set(names):
                 raise ValueError('Giorno bloccato incompleto o con pasti duplicati')
             full_days.add(day)
             for meal in meals:
@@ -129,7 +130,8 @@ def fissa(w, row):
 
 
 def aggiungi(w):
-    rows, full_days = normalizza(w.profilo.get('bloccati', []))
+    richiesti = {g: w.calendario.pasti_richiesti(g) for g in range(1,8)} if getattr(w,'parziale',False) else None
+    rows, full_days = normalizza(w.profilo.get('bloccati', []), richiesti)
     w.hint_blocchi = {}
     selected = {}; positions = {}
     for row in rows:
@@ -165,7 +167,9 @@ def riordina(plan, rows):
 
 
 def verifica_piano(plan, blocks):
-    rows, full_days = normalizza(blocks)
+    copertura = plan.get('copertura', {}).get('giorni', [])
+    richiesti = {g['giorno']: g['richiesti'] for g in copertura}
+    rows, full_days = normalizza(blocks, richiesti or None)
     actual = {(d['giorno'], m['id']): m['piatti'] for d in plan['giorni'] for m in d['pasti']}
     for row in rows:
         key = row['giorno'], row['pasto']; position = row['posizione']; expected = row['piatto']

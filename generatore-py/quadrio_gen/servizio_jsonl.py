@@ -12,6 +12,9 @@ def esegui_linea(raw):
         request=json.loads(raw)
         if not isinstance(request,dict):raise ValueError('La richiesta deve essere un oggetto')
         operation=request.get('operazione','genera')
+        if operation in ('genera','prepara_sostituzioni') and 'calendario' in request.get('profilo', {}):
+            from .calendario import normalizza
+            request['profilo'] = normalizza(request['profilo'])
         if operation=='genera':
             request.setdefault('prepara_sostituzioni',True)
             out=esegui(request)

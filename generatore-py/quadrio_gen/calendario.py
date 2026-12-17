@@ -1,5 +1,6 @@
 """Calendario settimanale dei tre pasti principali, da lunedì (1) a domenica (7)."""
 from collections.abc import Mapping
+from fractions import Fraction
 from dataclasses import dataclass
 from types import MappingProxyType
 
@@ -68,6 +69,36 @@ class Calendario:
         """Frazione del fabbisogno giornaliero da coprire, da 0 a 1."""
         return sum(PERCENTUALI_KCAL[p] for p in self.pasti_richiesti(giorno)) / 100
 
+    def come_dict(self):
+        return {'scelta': self.scelta, 'giorni_cucina': list(self.giorni_cucina),
+                'stati': {str(g): dict(self.stati[g]) for g in GIORNI}}
+
+    def quota(self, giorno):
+        return Fraction(sum(PERCENTUALI_KCAL[p] for p in self.pasti_richiesti(giorno)), 100)
+
+    @property
+    def D(self):
+        return sum(self.quota(g) for g in GIORNI)
+
+    @property
+    def N(self):
+        return sum(p != 'colazione' for g in GIORNI for p in self.pasti_richiesti(g))
+
+    @property
+    def parziale(self):
+        return self.D != 7
+
+    def copertura(self, kcal):
+        giorni = []
+        for g in GIORNI:
+            giorno = {'giorno': g, 'richiesti': list(self.pasti_richiesti(g)),
+                      'quota': float(self.quota(g))}
+            for stato in ('fuori', 'non_richiesto', 'da_portare'):
+                giorno[stato] = [p for p in PASTI if self.stati[g][p] == stato]
+            giorni.append(giorno)
+        return {'scelta': self.scelta, 'D': float(self.D), 'N': self.N,
+                'target_coperto_kcal': float(Fraction(str(kcal)) * self.D), 'giorni': giorni}
+
     def campi_profilo(self) -> dict:
         """Il profilo attuale rappresenta solo trasporto del pranzo e giorni di cucina."""
         giorni = [g for g in GIORNI if self.stati[g]["pranzo"] == "da_portare"]
@@ -118,3 +149,34 @@ def da_profilo_banco(profilo, *, scelta="tutti") -> Calendario:
         raise ValueError("Manca pranzo_fuori")
     pranzi = [g for g in GIORNI if pranzo_fuori_il(profilo, g)]
     return Calendario(_settimana(pranzi), profilo.get("giorni_cucina", GIORNI), scelta, flag)
+
+
+def da_profilo(profilo):
+    """Accetta anche il formato JSON, dove le chiavi dei giorni sono stringhe."""
+    if 'calendario' not in profilo:
+        return da_profilo_banco({'pranzo_fuori': False, **profilo})
+    valore = profilo['calendario']
+    if isinstance(valore, Calendario):
+        return valore
+    if not isinstance(valore, dict) or set(valore) - {'stati', 'scelta', 'giorni_cucina'}:
+        raise ValueError('Calendario non valido, attesi stati, scelta e giorni_cucina')
+    stati = valore.get('stati')
+    if isinstance(stati, dict) and stati.keys() == set(map(str, GIORNI)):
+        stati = {g: stati[str(g)] for g in GIORNI}
+    try:
+        return Calendario(stati, valore.get('giorni_cucina', profilo.get('giorni_cucina', GIORNI)),
+                          valore.get('scelta', 'tutti'))
+    except ValueError as exc:
+        raise ValueError(f'Calendario non valido. {exc}') from exc
+
+
+def normalizza(profilo):
+    if 'calendario' not in profilo:
+        return profilo
+    cal = da_profilo(profilo)
+    campi = cal.campi_profilo()
+    # Il suggerimento storico usa il booleano anche con la griglia esplicita.
+    if all(pranzo_fuori_il({'pranzo_fuori': False, **profilo}, g) == pranzo_fuori_il(campi, g)
+           for g in GIORNI):
+        campi['pranzo_fuori'] = profilo.get('pranzo_fuori', campi['pranzo_fuori'])
+    return {**profilo, **campi, 'calendario': cal.come_dict()}

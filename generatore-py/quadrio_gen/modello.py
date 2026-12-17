@@ -7,6 +7,7 @@ from math import floor,ceil,lcm
 import random
 from ortools.sat.python import cp_model
 from . import regole as R
+from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL
 from .catalogo import CAMPI,ricette_riservate
 from .modello_cp import ModelloCP
 from .metadati import minuti_pasto,pranzo_fuori_il
@@ -53,6 +54,12 @@ class Voce:
 
 class Settimana:
     def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None,*,diagnostica=False,quote_limiti=None,gruppi_attivi=None,escludi_non_graditi=False):
+        profilo = normalizza(profilo)
+        self.calendario = da_profilo(profilo)
+        self.parziale = self.calendario.parziale
+        self.D, self.N = self.calendario.D, self.calendario.N
+        self.quote_giorni = {g: self.calendario.quota(g) for g in range(1, 8)}
+        self.giorni_attivi = [g for g, quota in self.quote_giorni.items() if quota]
         self.diagnostica=diagnostica;self.gruppi_attivi=gruppi_attivi
         self._limiti_cache={};self._massa_cache={};self._coefficienti_base={};self._coefficienti_olio={};self._grammi_cache={}
         self.catalogo=catalogo;self.profilo=profilo;self.kcal=F(str(kcal));self.seme=seme
@@ -66,7 +73,7 @@ class Settimana:
             if 'solo_italia' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro')]
         from .quote import gruppo,assetto,sgraditi
         self.sgraditi=sgraditi(catalogo,profilo)
-        self.sgraditi_esclusi=self.sgraditi if escludi_non_graditi else set()
+        self.sgraditi_esclusi=self.sgraditi if escludi_non_graditi or self.parziale else set()
         self.ricette_sgradite=set()
         if self.sgraditi_esclusi:
             self.ricette_sgradite={r.riga['id'] for r in self.ammessi if any(
@@ -81,10 +88,11 @@ class Settimana:
         self.modelli={};self.unici_reali={}
         self.cucina=set(profilo['giorni_cucina'])
         self.mesi_pasti = mesi_pasti(profilo)
-        for g in range(1,R.GIORNI+1):
-            self.pasto(g,'colazione')
-            self.pasto(g,'pranzo');self.pasto(g,'cena')
-            self.pasto(g,'spuntino_1');self.pasto(g,'spuntino_2')
+        for g in self.giorni_attivi:
+            for pasto in self.calendario.pasti_richiesti(g):
+                self.pasto(g, pasto)
+            if self.calendario.scelta == 'tutti':
+                self.pasto(g,'spuntino_1');self.pasto(g,'spuntino_2')
         self.regola("modelli",sum(self.completi)<=R.COMPLETI_MAX)
         self.avanzi();self.nutrizione();self.vincoli_blocco3()
         from .varieta import aggiungi as varieta
@@ -261,32 +269,42 @@ class Settimana:
 
     def nutrizione(self):
         m=self.m;S=R.SCALA_NUTRIENTI;wk={k:[] for k in CAMPI}
-        for g in range(1,R.GIORNI+1):
+        for g in self.giorni_attivi:
+            quota = self.quote_giorni[g]
+            target = self.kcal * quota
+            if self.parziale:
+                for pasto in self.calendario.pasti_richiesti(g):
+                    energia = lin([t for v in self.pasti[g,pasto] for t in v.nutrienti['kcal']])
+                    obiettivo = self.kcal * PERCENTUALI_KCAL[pasto] / 100
+                    self.regola("calorie", energia >= ceil((obiettivo*4/5 + R.MARGINE_KCAL)*S))
+                    self.regola("calorie", energia <= floor((obiettivo*6/5 - R.MARGINE_KCAL)*S))
             vs=[v for v in self.voci if v.giorno==g]
             ns={k:[t for v in vs for t in v.nutrienti[k]] for k in CAMPI}
             for k in CAMPI:wk[k]+=ns[k]
             kcal=lin(ns['kcal']);sale=lin(ns['sale_g']);sat=lin(ns['saturi_g']);prot=lin(ns['proteine_g'])
-            self.regola("calorie",kcal>=ceil((self.kcal*(1-R.TOLLERANZA_GIORNO)+R.MARGINE_KCAL)*S))
-            self.regola("calorie",kcal<=floor((self.kcal*(1+R.TOLLERANZA_GIORNO)-R.MARGINE_KCAL)*S))
-            self.regola("sale",sale<=floor((R.SALE_GIORNO-R.MARGINE_G)*S))
-            self.regola("proteine_minime",prot>=ceil((proteine_minime(self.profilo)+R.MARGINE_G)*S))
-            self.regola("saturi",sat*9*R.SATURI_GIORNO.denominator<=kcal*R.SATURI_GIORNO.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*R.SATURI_GIORNO.denominator))
+            self.regola("calorie",kcal>=ceil((target*(1-R.TOLLERANZA_GIORNO)+R.MARGINE_KCAL)*S))
+            self.regola("calorie",kcal<=floor((target*(1+R.TOLLERANZA_GIORNO)-R.MARGINE_KCAL)*S))
+            if not self.parziale:self.regola("sale",sale<=floor((R.SALE_GIORNO-R.MARGINE_G)*S))
+            self.regola("proteine_minime",prot>=ceil((proteine_minime(self.profilo)*quota+R.MARGINE_G)*S))
+            if not self.parziale:self.regola("saturi",sat*9*R.SATURI_GIORNO.denominator<=kcal*R.SATURI_GIORNO.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*R.SATURI_GIORNO.denominator))
             self.regola("olio",lin([t for v in vs for t in v.olio])<=R.OLIO_GIORNO*R.SCALA_OLIO)
             pane=[t for v in vs for t in v.pane];den=lcm(*(c.denominator for _,c in pane)) if pane else 1
             self.regola("pane",lin([(q,int(c*den)) for q,c in pane])<=R.PANE_GIORNO*R.FATTORE_SCALA*den)
             if not self.diagnostica:
-                dev=m.new_int_var(0,ceil(self.kcal*S),f'dev{g}');m.add_abs_equality(dev,kcal-round(self.kcal*S))
+                dev=m.new_int_var(0,ceil(target*S),f'dev{g}');m.add_abs_equality(dev,kcal-round(target*S))
                 self.objective.append((1/S)*dev)
+        if not self.D:return
         k=lin(wk['kcal']);sat=lin(wk['saturi_g'])
         self.calorie_media(k)
-        self.regola("sale",lin(wk['sale_g'])<=floor((R.SALE_MEDIA-R.MARGINE_G)*R.GIORNI*S))
-        self.regola("saturi",sat*9*R.SATURI_MEDIA.denominator<=k*R.SATURI_MEDIA.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*R.GIORNI*R.SATURI_MEDIA.denominator))
+        self.regola("sale",lin(wk['sale_g'])<=floor((R.SALE_MEDIA-R.MARGINE_G)*self.D*S))
+        self.regola("saturi",sat*9*R.SATURI_MEDIA.denominator<=k*R.SATURI_MEDIA.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*self.D*R.SATURI_MEDIA.denominator))
 
     def calorie_media(self,k):
         S=R.SCALA_NUTRIENTI
+        tolleranza = F(3,100) if self.parziale else R.TOLLERANZA_MEDIA
         return (
-            self.regola("calorie",k>=ceil((self.kcal*(1-R.TOLLERANZA_MEDIA)+R.MARGINE_KCAL)*R.GIORNI*S)),
-            self.regola("calorie",k<=floor((self.kcal*(1+R.TOLLERANZA_MEDIA)-R.MARGINE_KCAL)*R.GIORNI*S)),
+            self.regola("calorie",k>=ceil((self.kcal*(1-tolleranza)+R.MARGINE_KCAL)*self.D*S)),
+            self.regola("calorie",k<=floor((self.kcal*(1+tolleranza)-R.MARGINE_KCAL)*self.D*S)),
         )
 
     def vincoli_blocco3(self):

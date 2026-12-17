@@ -10,7 +10,7 @@ def aggiungi(w):
   for index,fid in enumerate(group,1):weights[fid]=index*stride
   stride*=len(group)+1
  codes={}
- for day in range(1,8):
+ for day in w.colazione_catalogo:
   code=m.new_int_var(-7,stride-1,'codice_colazione_'+str(day));codes[day]=code
   m.add(code==sum(weights[v.ricetta.riga['_ab_componente']]*v.scelta for v in w.componenti if v.giorno==day)-day*w.colazione_catalogo[day])
  return limita(m,codes,w.limite_colazioni,w.regola)

@@ -76,13 +76,13 @@ def aggiungi(w):
         w.regola('quota_'+gruppo+'_min',sum(w.frequenze[gruppo])>=lo)
         if hi is not None:w.regola('quota_'+gruppo+'_max',sum(w.frequenze[gruppo])<=hi)
 
-    if w.diagnostica:return
+    if w.diagnostica or not w.N:return
     # Conseguenza ridondante dei vincoli precedenti, per la propagazione:
-    # 14 principali richiedono 14 pasti con gruppo soggetto a quota, oppure
+    # N principali richiedono N pasti con gruppo soggetto a quota, oppure
     # altrettante portate principali con gruppo non soggetto a quota.
     # Non elimina candidati e non introduce una regola aggiuntiva.
     senza_quota=[v.scelta for v in w.voci if v.pasto in ('pranzo','cena') and v.ricetta.riga['meal_slot'] in ('primo','secondo') and 'proteina_principale' in (v.ricetta.riga.get('ruoli_coperti') or []) and w.gruppi_quote[v.ricetta.riga['id']] not in R.QUOTE]
-    m.add(2*R.GIORNI<=sum(x for ss in w.frequenze.values() for x in ss)+sum(senza_quota))
+    m.add(w.N<=sum(x for ss in w.frequenze.values() for x in ss)+sum(senza_quota))
     # Stessa conseguenza, usando il limite di ripetizione delle ricette
     # senza quota. Con cucina tutti i giorni ciascuna copre al massimo un
     # pasto; negli altri giorni si mantiene un limite prudente per gli avanzi.
@@ -92,7 +92,7 @@ def aggiungi(w):
         if v.pasto in ('pranzo','cena') and d['meal_slot'] in ('primo','secondo') and 'proteina_principale' in (d.get('ruoli_coperti') or []) and w.gruppi_quote[v.ricetta.riga['id']] not in R.QUOTE:
             limiti_senza_quota.setdefault(d['id'],R.RIPETIZIONI_PRINCIPALI)
             if v.giorno not in w.cucina and not v.ricetta.pronto:limiti_senza_quota[d['id']]+=1
-    m.add(2*R.GIORNI<=sum(x for ss in w.frequenze.values() for x in ss)+sum(limiti_senza_quota.values()))
+    m.add(w.N<=sum(x for ss in w.frequenze.values() for x in ss)+sum(limiti_senza_quota.values()))
 
     # Conseguenza della varietà, non un nuovo massimo nutrizionale: quando
     # non ci sono avanzi, una ricetta principale distinta conta al più una volta.
@@ -107,4 +107,4 @@ def aggiungi(w):
         # Somma delle capacità precedenti: conseguenza necessaria delle quote
         # e delle ricette distinte, non diagnosi dichiarata dall'euristica.
         # Anche qui lo stato INFEASIBLE deve arrivare dal solve completo.
-        m.add(2*R.GIORNI<=capacita)
+        m.add(w.N<=capacita)

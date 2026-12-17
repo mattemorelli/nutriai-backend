@@ -2,7 +2,8 @@
 from . import regole as R
 
 def aggiungi(w):
- late={g for g in range(1,8)if g not in w.cucina and not any(a in w.cucina for a in range(max(1,g-R.AVANZO_GIORNI),g))}
+ preparazioni={g for g,p in w.pasti if g in w.cucina and p in ("pranzo","cena")}
+ late={g for g in range(1,8)if g not in w.cucina and not any(a in preparazioni for a in range(max(1,g-R.AVANZO_GIORNI),g))}
  required=sum(1 for g,p in w.pasti if g in late and p in('pranzo','cena'))
  if not required:return None
  mains=[r for r in w.catalogo.ricette if r.pronto and'proteina_principale'in(r.riga.get('ruoli_coperti')or[])and(r.riga['meal_slot']=='secondo'or r.riga['meal_slot']=='primo'and'base_amidacea'in(r.riga.get('ruoli_coperti')or[]))]

@@ -10,6 +10,7 @@ from ortools.sat.python import cp_model
 from .solve_scadenza import nuovo_solver
 from . import regole as R
 from .ab import contesto,dichiarazioni,target_micro,MICRO,AI,metadati_nutrizionali
+from .calendario import da_profilo
 from .alimenti_ab import frutta_verdura
 from .modello import lin
 from .formato import piano as formato
@@ -21,6 +22,7 @@ from .storico_ab import riepilogo
 def misure(plan,cat,people=1):
     foods=Counter();micro=Counter();unknown=Counter();days=[];var=defaultdict(set);scores=[];grain=0;whole=0;processed=0;red=0;lookup={r.riga['id']:r.riga for r in cat.ricette}
     for day in plan['giorni']:
+        if not day['pasti']:continue
         fv=0;free=0
         for meal in day['pasti']:
             for dish in meal['piatti']:
@@ -55,23 +57,28 @@ def misure(plan,cat,people=1):
 
 
 def non_peggiora(before,after,p):
-    pri=target_micro(p,True);goals={**{f:v*7 for f,v in pri.items()},**{f:v*7 for f,v in AI.items()}}
+    cal=da_profilo(p)
+    D=cal.D
+    pri=target_micro(p,True);goals={**{f:v*D for f,v in pri.items()},**{f:v*D for f,v in AI.items()}}
     if after['grammi_pezzi_non_misurabili']>before['grammi_pezzi_non_misurabili']+1e-7:return False
     if after['carni_trasformate_g']>before['carni_trasformate_g']+1e-7 or after['carne_rossa_g']>before['carne_rossa_g']+1e-7:return False
     if after['salute_media']+1e-7<before['salute_media']or after['integrali_frazione']+1e-7<before['integrali_frazione']:return False
     if any(after['varieta_per_slot'].get(s,0)<n for s,n in before['varieta_per_slot'].items()):return False
     if any(after['micronutrienti_noti'].get(f,0)+1e-5<min(before['micronutrienti_noti'].get(f,0),goals[f])for f in goals):return False
     if any(after['percentuale_grammi_ignoti'][f]>before['percentuale_grammi_ignoti'][f]+1e-7 for f in goals):return False
-    for a,b in zip(before['giorni'],after['giorni']):
-        if any(b[f]+1e-7<a[f]for f in('fibra_g','fv_g'))or b['proteine_g']+1e-7<min(a['proteine_g'],p.get('_protein_target',a['proteine_g'])):return False
+    for g,a,b in zip((g for g in range(1,8) if cal.quota(g)),before['giorni'],after['giorni']):
+        quota=cal.quota(g)
+        if any(b[f]+1e-7<a[f]for f in('fibra_g','fv_g'))or b['proteine_g']+1e-7<min(a['proteine_g'],p.get('_protein_target',a['proteine_g'])*quota):return False
         if any(b[f]>a[f]+1e-7 for f in('sale_g','saturi_frazione','zuccheri_frazione')):return False
-        if abs(b['kcal']-p['kcal'])>abs(a['kcal']-p['kcal'])+1e-5:return False
+        if abs(b['kcal']-p['kcal']*quota)>abs(a['kcal']-p['kcal']*quota)+1e-5:return False
     return True
 
 
 def ottimizza(w,original,base,deadline,budget=2.5):
     start=time.monotonic();people=w.profilo.get('household_size',1)
     if isinstance(people,bool)or not isinstance(people,int)or not 1<=people<=12:raise ValueError('household_size non valido per il riuso')
+    D=w.D
+    if not D:return base,original
     before=misure(base,w.catalogo,people);deadline=min(deadline,start+budget)
     def finish(out,solver,status,applied=False):
         after=misure(out,w.catalogo,people)
@@ -101,18 +108,18 @@ def ottimizza(w,original,base,deadline,budget=2.5):
         m.add(sum(distinct)>=baseline_distinct)
         score_sum=sum(round(v.ricetta.riga['health_score']*10)*original.value(v.scelta)for v in w.voci);score_n=sum(original.value(v.scelta)for v in w.voci)
         m.add(sum((round(v.ricetta.riga['health_score']*10)*score_n-score_sum)*v.scelta for v in w.voci)>=0)
-        for g in range(1,8):
+        for g in w.giorni_attivi:
             vv=[v for v in w.voci if v.giorno==g];tt={f:[t for v in vv for t in v.nutrienti[f]]for f in('kcal','proteine_g','fibra_g','sale_g','saturi_g')}
             tt['fv_g']=[t for v in vv for t in w.quantita(v,'frutta_verdura_g')];tt['sugar']=[t for v in vv for t in w.quantita(v,'free_sugar_g_100g')]
             values={f:sum(c*original.value(x)for x,c in rows)for f,rows in tt.items()}
             for f in('fibra_g','fv_g'):m.add(lin(tt[f])>=values[f])
-            m.add(lin(tt['proteine_g'])>=min(values['proteine_g'],round(w.protein_target*R.SCALA_NUTRIENTI)))
+            m.add(lin(tt['proteine_g'])>=min(values['proteine_g'],round(w.protein_target*w.quote_giorni[g]*R.SCALA_NUTRIENTI)))
             m.add(lin(tt['sale_g'])<=values['sale_g'])
-            energy=lin(tt['kcal']);target=round(w.kcal*R.SCALA_NUTRIENTI);distance=abs(values['kcal']-target)
+            energy=lin(tt['kcal']);target=round(w.kcal*w.quote_giorni[g]*R.SCALA_NUTRIENTI);distance=abs(values['kcal']-target)
             m.add(energy>=target-distance);m.add(energy<=target+distance)
             for f in('saturi_g','sugar'):
                 ratio=ceil(F(values[f]*10000,values['kcal']));m.add(10000*lin(tt[f])<=ratio*energy)
-        goals={**{f:v*7 for f,v in target_micro(w.profilo,True).items()},**{f:v*7 for f,v in AI.items()}}
+        goals={**{f:v*D for f,v in target_micro(w.profilo,True).items()},**{f:v*D for f,v in AI.items()}}
         for field,goal in goals.items():
             tt=[t for v in w.voci for t in w.quantita(v,field)];value=sum(c*original.value(x)for x,c in tt)
             m.add(lin(tt)>=min(value,round(goal*R.SCALA_NUTRIENTI)))

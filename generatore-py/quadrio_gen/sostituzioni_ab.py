@@ -146,7 +146,8 @@ def prepara_da_piano(request):
     from .ab import ModelloAB,prepara_catalogo,verifica_profilo
     from .catalogo import carica
     from .blocchi_ab import aggiungi as applica_blocchi
-    start=time.monotonic();base=request['piano'];p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal']
+    from .calendario import normalizza
+    start=time.monotonic();base=request['piano'];p=copy.deepcopy(normalizza(request['profilo']));p['kcal']=request['kcal']
     for field in('bloccati','storico_esiti'):
         if field in request:p[field]=copy.deepcopy(request[field])
     verifica_profilo(p)

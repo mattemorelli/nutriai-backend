@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
 from .ab import ModelloAB,contesto,dichiarazioni,metadati_nutrizionali,prepara_catalogo,ultimo_passo,verifica_profilo
 from . import regole as R
+from .calendario import normalizza, da_profilo
 
 def vuoto(request,status,proofs,step,ms,reason):
  ultimo=ultimo_passo(request)
@@ -30,10 +31,11 @@ def duplicati_colazioni(w,scelte,*,aggiungi_tagli=True):
 def prepara_richiesta(request,cat):
  if 'prepara_sostituzioni'in request and not isinstance(request['prepara_sostituzioni'],bool):raise ValueError('prepara_sostituzioni deve essere un booleano')
  if 'riuso_ingredienti'in request and not isinstance(request['riuso_ingredienti'],bool):raise ValueError('riuso_ingredienti deve essere un booleano')
- p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal'];verifica_profilo(p)
+ p=copy.deepcopy(normalizza(request['profilo']));p['kcal']=request['kcal'];verifica_profilo(p)
  if 'bloccati'in request:p['bloccati']=copy.deepcopy(request['bloccati'])
  from .blocchi_ab import normalizza as normalizza_blocchi
- normalizza_blocchi(p.get('bloccati',[]))
+ cal=da_profilo(p)
+ normalizza_blocchi(p.get('bloccati',[]), {g:cal.pasti_richiesti(g) for g in range(1,8)})
  if 'storico_esiti'in request:p['storico_esiti']=copy.deepcopy(request['storico_esiti'])
  from .storico_ab import pesi as pesi_storico
  pesi_storico(p.get('storico_esiti',[]))
@@ -104,7 +106,7 @@ def verifica_prove(piano,profilo,foto):
  """Replay:conferma nucleo e necessità di ogni suo gruppo,non il testo."""
  from .catalogo import Catalogo
  classificazione=json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())['alimenti'];cat=prepara_catalogo(Catalogo(foto,classificazione));component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
- target=piano['protein_g_min'];proofs=piano['diagnostica']['prove_allentamenti'];p=copy.deepcopy(profilo);verifica_profilo(p)
+ target=piano['protein_g_min'];proofs=piano['diagnostica']['prove_allentamenti'];p=copy.deepcopy(normalizza(profilo));verifica_profilo(p)
  from .prove_boolean_ab import verifica_persistente
  persistent=verifica_persistente(cat,p,piano['seme'],target,proofs,ModelloAB,contesto,component_ids)
  if persistent is not None:return persistent

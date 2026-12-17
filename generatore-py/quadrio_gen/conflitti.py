@@ -96,7 +96,7 @@ def conseguenze_disponibilita(w):
     filtri=[['scelte_utente'],['solo_italia'],['scelte_utente','solo_italia'],['tempo'],['trasportabili'],['tempo','trasportabili']]
     for ff in filtri:
         vv=[v for v in prim if ok(v,ff)]
-        for gr in R.QUOTE:
+        for gr in w.frequenze:
             ids={v.ricetta.riga['id'] for v in vv if w.gruppi_quote[v.ricetta.riga['id']]==gr}
             if not ids:w.conseguenza(ff,sum(w.frequenze[gr])==0)
             elif w.cucina==set(range(1,8)):w.conseguenza(ff+['ripetizioni'],sum(w.frequenze[gr])<=len(ids))
@@ -109,7 +109,7 @@ def conseguenze_disponibilita(w):
             else:
                 capacita+=min(n,hi)
                 if hi<n:prem.append('quota_'+gr+'_max')
-        w.conseguenza(prem,14<=capacita)
+        w.conseguenza(prem,w.N<=capacita)
 
     # Limite necessario ricavato dai coefficienti stessi: nessuna soglia nuova.
     # Ogni grammo di proteina richiede energia; la combinazione non può avere
@@ -124,7 +124,7 @@ def conseguenze_disponibilita(w):
             if c:
                 if not kc.get(x.index):raise ValueError('Proteine senza energia nel catalogo')
                 massimo=max(massimo,F(c,kc[x.index]))
-    if massimo:
+    if massimo and not w.parziale:
         minimo=ceil((proteine_minime(w.profilo)+R.MARGINE_G)*R.SCALA_NUTRIENTI)
         max_giorno=floor((w.kcal*(1+R.TOLLERANZA_GIORNO)-R.MARGINE_KCAL)*R.SCALA_NUTRIENTI)
         max_media=floor((w.kcal*(1+R.TOLLERANZA_MEDIA)-R.MARGINE_KCAL)*R.GIORNI*R.SCALA_NUTRIENTI)

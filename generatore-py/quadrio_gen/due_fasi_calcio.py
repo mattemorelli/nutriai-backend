@@ -18,6 +18,7 @@ import time
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
 from . import ab, capacita_ab, servizio_ab, solve_scadenza
+from .calendario import da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
@@ -178,7 +179,8 @@ def _rispetta_ar_calcio(out, cat, profilo):
         for piatto in pasto['piatti']
         for i in piatto['ingredienti']
     )
-    return calcio >= len(out['giorni']) * ab.target_micro(profilo)[CALCIO]
+    giorni = da_profilo(profilo).D if 'calendario' in profilo else len(out['giorni'])
+    return calcio >= giorni * ab.target_micro(profilo)[CALCIO]
 
 
 def _recupera_punto(request, w, t0, scadenza, punto):
@@ -256,7 +258,7 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
                     out['motivo']['capacita'] = prova_lp
                     return _diagnostica(out, t0, tentativi, tempi)
 
-        if not variante and not lineare and step in (0, ab.PASSO_C) and profilo['kcal'] < SOGLIA_INTEGRALE_INIZIALE_KCAL:
+        if not variante and not lineare and step in (0, ab.PASSO_C) and (profilo['kcal'] < SOGLIA_INTEGRALE_INIZIALE_KCAL or 'calendario' in profilo and da_profilo(profilo).parziale):
             inizio_integrale = time.monotonic()
             budget = min(INTEGRALE_INIZIALE_S, (fine_ricerca - inizio_integrale) / 2)
             if budget >= MINIMO_TENTATIVO_S:
@@ -342,6 +344,8 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
                     schema_gradini=None, worker_totali=WORKER_TOTALI):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
+    if 'calendario' in request.get('profilo', {}):
+        request = {**request, 'profilo': normalizza(request['profilo'])}
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
     if log_tempi:
         dati['log_tempi'] = log_tempi

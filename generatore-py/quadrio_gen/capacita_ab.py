@@ -4,6 +4,7 @@ from fractions import Fraction
 from math import ceil, floor
 
 from . import ab, regole as R
+from .calendario import da_profilo, normalizza
 from .metadati import minuti_pasto, pranzo_fuori_il
 
 
@@ -110,6 +111,11 @@ def _occasioni(pranzo_fuori, ricetta, slot, esclusa_cena):
 
 def limite(cat, profilo):
     """Applica le regole del contesto A-B e rilassa i legami fra ricette e giorni."""
+    profilo = normalizza(profilo)
+    cal = da_profilo(profilo)
+    attivi = {g: set(cal.pasti_richiesti(g)) for g in range(1,8)}
+    if not cal.D:
+        return {'impossibile': False, 'minimo_kcal': 0, 'minimo_media_kcal': 0}
     attrezzi = set(profilo.get('attrezzi', ()))
     cucina = set(profilo['giorni_cucina'])
     vietati = cat.vietati(profilo)
@@ -160,6 +166,10 @@ def limite(cat, profilo):
     olio_giorno = densita_olio * R.OLIO_GIORNO * R.SCALA_OLIO
     scelti = 2 if ab.spuntini_da_correggere(profilo) else profilo.get('numero_spuntini')
     spuntini = R.SPUNTINI_MAX if scelti is None else min(scelti, R.SPUNTINI_MAX)
+    if cal.scelta == 'tutti' and spuntini:
+        for pasti in attivi.values():
+            if pasti:
+                pasti.add('spuntino')
     giorni = []
     extra = []
     tipi = ('colazione', 'pranzo', 'cena', 'spuntino')
@@ -167,7 +177,7 @@ def limite(cat, profilo):
     preparazioni = {
         r.riga['id']: {
             g for g in cucina if (g > 5 or r.riga.get('tecnica', 'semplice') == 'semplice')
-            and any(r.riga['prep_min'] <= budgets[g, p]
+            and any(p in attivi[g] and r.riga['prep_min'] <= budgets[g, p]
                     for p in _occasioni(pranzo_fuori_il(profilo, g), r, slot, esclusa_cena))
         }
         for r, slot, _, _, esclusa_cena, _, _ in candidati if not r.pronto and len(cucina) < R.GIORNI
@@ -178,7 +188,7 @@ def limite(cat, profilo):
         base = {}
         olio_pasti = 0
         for pasto in tipi:
-            if pasto == 'spuntino' and not spuntini:
+            if pasto not in attivi[g]:
                 continue
             standard = minuti_pasto(pasto, g, profilo)
             budget = budgets[g, pasto]
@@ -227,7 +237,10 @@ def limite(cat, profilo):
     fabbisogno = Fraction(str(profilo['kcal']))
     minimo = fabbisogno * (1 - R.TOLLERANZA_GIORNO)
     minimo_medio = fabbisogno * (1 - R.TOLLERANZA_MEDIA)
-    g = min(range(R.GIORNI), key=lambda i: sum(giorni[i].values()))
+    g = min((i for i in range(R.GIORNI) if attivi[i+1]),
+            key=lambda i: sum(giorni[i].values()) - minimo * cal.quota(i+1) * scala)
+    minimo *= cal.quota(g+1)
+    minimo_medio *= cal.D / R.GIORNI
     valori = giorni[g]
     bound = sum(valori.values())
     pasto = max((p for p in valori if p != 'olio'), key=valori.get)

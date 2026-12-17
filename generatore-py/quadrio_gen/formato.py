@@ -1,6 +1,8 @@
 """Formato v1 con eccezione olio approvata da Matteo; metadati tutti Python."""
 from fractions import Fraction as F
-from .alimenti_ab import frutta_fresca
+from collections import Counter
+from .alimenti_ab import frutta_fresca, frutta_verdura
+from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL
 from .catalogo import CAMPI,ricette_riservate
 from .nutrienti import ricostruisci
 from .metadati import UOVA_STRAPAZZATE_CON_PANE,modello,minuti_pasto,pranzo_fuori_il
@@ -12,9 +14,28 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
     out={'versione_formato':1,'esito':'piano' if scelte is not None else 'impossibile','ricerca_esaurita':esaurita,'motivo':None,'gradino':{'id':'nessun_allentamento','soglia_salute':None} if scelte is not None else None,'concessioni':[],'tempo_ms':0,'seme':seme,'protein_g_min':protein_g_min,'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT 9.15.6755','settimana':diagnostica,'olio':[]}}
     if scelte is None:
         out['motivo']=motivo.get('conflitto',{'codice':motivo['status'],'dettaglio':motivo['status']});return out
+    profilo = normalizza(profilo)
+    cal = da_profilo(profilo)
+    out['copertura'] = cal.copertura(kcal)
+    parziale = cal.parziale
+    D = cal.D
+    vegetali = F(0)
+    micro = Counter()
+    if parziale:
+        from .ab import target_micro
+        from .quote import sgraditi
+        esclusi = sgraditi(catalogo, profilo)
+        obiettivi = target_micro(profilo)
     completi=0;week={k:F(0) for k in CAMPI};preparati={};cucina=set(profilo['giorni_cucina']);vietati=catalogo.vietati(profilo)
     riservate=ricette_riservate(profilo)
     for n,righe in enumerate(scelte,1):
+        richiesti = cal.pasti_richiesti(n)
+        if not richiesti:
+            if righe:raise ValueError('Ricontrollo esatto: giorno non richiesto')
+            out['giorni'].append({'giorno': n, 'pasti': [], 'motivo': 'Nessun pasto richiesto dal calendario.'})
+            continue
+        energia_pasti = Counter()
+        zuccheri = F(0)
         pasti={};tot={k:0. for k in CAMPI};exact={k:F(0) for k in CAMPI};olio_g=F(0);pane_g=F(0)
         for id_pasto,r,fattore,oli,avanzo in righe:
             if r.riga['id'] in riservate:
@@ -26,6 +47,14 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             for i,originale in zip(d['ingredienti'],r.ingredienti):
                 g=oli[i['food_id']] if i['gruppo']=='olio' else F(str(originale['grams']))*fattore
                 massa+=g
+                if parziale:
+                    fid = i['food_id']
+                    if g and fid in esclusi:raise ValueError('Ricontrollo esatto: non gradito')
+                    food = catalogo.foods[fid]
+                    if frutta_verdura(food, i['gruppo']):vegetali += g
+                    zuccheri += g * F(str(food['free_sugar_g_100g'])) / 100
+                    for campo in obiettivi:
+                        micro[campo] += g * F(str(food.get(campo) or 0)) / 100
                 if i['food_id'] in vietati:raise ValueError('Ricontrollo esatto: ingrediente escluso')
                 if i['gruppo']=='olio':olio_g+=g
                 if i['gruppo']=='pane':pane_g+=g
@@ -37,6 +66,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             if n in cucina:preparati.setdefault(r.riga['id'],[]).append(n)
             if tipo=='pranzo' and pranzo_fuori_il(profilo,n) and r.riga['trasportabile'] is not True:raise ValueError('Ricontrollo esatto: pranzo non trasportabile')
             for k in CAMPI:tot[k]+=d['totali'][k];exact[k]+=ns[k]
+            energia_pasti[id_pasto] += ns['kcal']
             m['piatti'].append(d)
             for i in r.oli:
                 previsto=F(str(i['grams']))*fattore;effettivo=oli[i['food_id']]
@@ -68,15 +98,34 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             if R.PANE_PASTO is not None and pane_p>R.PANE_PASTO:raise ValueError('Ricontrollo esatto: pane pasto')
             if olio_p>R.OLIO_PASTO:raise ValueError('Ricontrollo esatto: olio pasto')
         if olio_g>R.OLIO_GIORNO or pane_g>R.PANE_GIORNO:raise ValueError('Ricontrollo esatto: olio/pane giorno')
-        if not F(str(kcal))*(1-R.TOLLERANZA_GIORNO)<=exact['kcal']<=F(str(kcal))*(1+R.TOLLERANZA_GIORNO):raise ValueError('Ricontrollo esatto: calorie giorno')
-        if exact['proteine_g']<proteine_minime(profilo) or exact['sale_g']>R.SALE_GIORNO or exact['saturi_g']*9>exact['kcal']*R.SATURI_GIORNO:raise ValueError('Ricontrollo esatto: proteine/sale/saturi')
+        quota = cal.quota(n)
+        target = F(str(kcal))*quota
+        if not target*(1-R.TOLLERANZA_GIORNO)<=exact['kcal']<=target*(1+R.TOLLERANZA_GIORNO):raise ValueError('Ricontrollo esatto: calorie giorno')
+        if parziale:
+            if zuccheri*40 >= exact['kcal']:raise ValueError('Ricontrollo esatto: zuccheri liberi')
+            for pasto in richiesti:
+                atteso = F(str(kcal))*PERCENTUALI_KCAL[pasto]/100
+                if not atteso*4/5 <= energia_pasti[pasto] <= atteso*6/5:
+                    raise ValueError('Ricontrollo esatto: calorie pasto')
+        if exact['proteine_g']<proteine_minime(profilo)*quota or not parziale and (exact['sale_g']>R.SALE_GIORNO or exact['saturi_g']*9>exact['kcal']*R.SATURI_GIORNO):raise ValueError('Ricontrollo esatto: proteine/sale/saturi')
         if not R.SPUNTINI_MIN<=sum(m['tipo']=='spuntino' for m in pasti.values())<=R.SPUNTINI_MAX:raise ValueError('Ricontrollo esatto: spuntini')
-        if not all(any(m['tipo']==t for m in pasti.values()) for t in ('colazione','pranzo','cena')):raise ValueError('Ricontrollo esatto: pasto assente')
+        if cal.scelta!='tutti' and any(m['tipo']=='spuntino' for m in pasti.values()):
+            raise ValueError('Ricontrollo esatto: spuntino non richiesto')
+        if {m['tipo'] for m in pasti.values() if m['tipo']!='spuntino'} != set(richiesti):raise ValueError('Ricontrollo esatto: pasto assente')
         for k in CAMPI:week[k]+=exact[k]
         out['giorni'].append({'giorno':n,'pasti':list(pasti.values()),'totali':tot})
     if completi>R.COMPLETI_MAX:raise ValueError('Ricontrollo esatto: completi')
-    if not F(str(kcal))*(1-R.TOLLERANZA_MEDIA)<=week['kcal']/R.GIORNI<=F(str(kcal))*(1+R.TOLLERANZA_MEDIA):raise ValueError('Ricontrollo esatto: calorie settimana')
-    if week['sale_g']>R.SALE_MEDIA*R.GIORNI or week['saturi_g']*9>week['kcal']*R.SATURI_MEDIA:raise ValueError('Ricontrollo esatto: sale/saturi settimana')
+    if parziale and D:
+        if week['sale_g'] >= 5*D:raise ValueError('Ricontrollo esatto: sale settimana')
+        if vegetali < 400*D or week['fibra_g'] < 25*D:
+            raise ValueError('Ricontrollo esatto: fibra o frutta e verdura settimana')
+        copertura = catalogo.fotografia.get('origine_offline', {}).get('copertura_micronutrienti', {})
+        for campo, minimo in obiettivi.items():
+            if copertura.get(campo, {}).get('stato') == 'obbligatorio' and micro[campo] < F(str(minimo))*D:
+                raise ValueError('Ricontrollo esatto: '+campo)
+    tolleranza = F(3,100) if parziale else R.TOLLERANZA_MEDIA
+    if not F(str(kcal))*D*(1-tolleranza)<=week['kcal']<=F(str(kcal))*D*(1+tolleranza):raise ValueError('Ricontrollo esatto: calorie settimana')
+    if week['sale_g']>R.SALE_MEDIA*D or week['saturi_g']*9>week['kcal']*R.SATURI_MEDIA:raise ValueError('Ricontrollo esatto: sale/saturi settimana')
     from .verifica_settimana import verifica
     out['quote_minimi']=verifica(catalogo,out,scelte,profilo)  # BLOCCO R12: metrica (gruppo->{atteso,nel_piano}), non più una bocciatura.
     return out

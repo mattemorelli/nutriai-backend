@@ -15,6 +15,7 @@ from . import regole as R, solve_scadenza
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
+from .calendario import da_profilo, normalizza
 from .alimenti_ab import aggiungi_tetto_frutta,frutta_verdura,succo
 from .metadati import UOVA_STRAPAZZATE_CON_PANE, minuti_pasto
 
@@ -50,10 +51,15 @@ def target_micro(p,pri=False):
 def ultimo_passo(p):
  return ULTIMO_PASSO if p.get('kcal',0)>=SOGLIA_ALTA else PASSO_C
 
+def senza_spuntini(p):
+ return 'calendario' in p and da_profilo(p).scelta != 'tutti'
+
 def spuntini_da_correggere(p):
+ if senza_spuntini(p):return False
  return p['kcal']>=SOGLIA_ALTA and p.get('numero_spuntini') in (0,1)
 
 def puo_aggiungere_spuntino(p):
+ if senza_spuntini(p):return False
  return p['kcal']>=SOGLIA_TERZO_SPUNTINO and p.get('numero_spuntini') in (None,3)
 
 def spuntini_scelti_tre(p):
@@ -61,6 +67,7 @@ def spuntini_scelti_tre(p):
 
 def concessioni_attive(p,step):
  attive=set(list(RELAX)[:step])
+ if 'calendario' in p and da_profilo(p).parziale:attive.discard('calorie_media')
  if not puo_aggiungere_spuntino(p):attive.discard('spuntini')
  if p['kcal']<SOGLIA_ALTA:attive.discard('amido_unico')
  return frozenset(attive)
@@ -100,6 +107,8 @@ def dichiarazioni(concesse,step,piano,catalogo=None,sgraditi=None):
 @contextmanager
 def contesto(p,step,component_ids=(),*,concesse=None):
  if concesse is None:concesse=concessioni_attive(p,step)
+ if 'calendario' in p and da_profilo(p).parziale:
+  concesse=concesse-{'calorie_media'}
  changes={
   'SALE_GIORNO':5,'SALE_MEDIA':5,'SATURI_GIORNO':F(1,10),'SATURI_MEDIA':F(1,10),
   # CREA, Linee guida 2018, tabella 9.1: una porzione di frutta fresca.
@@ -122,6 +131,7 @@ def contesto(p,step,component_ids=(),*,concesse=None):
    PASTA_RISO_ALTA={'primo_con_secondo':150 if fascia else 130,'piatto_unico':160 if fascia else 145},
    PANE_PASTO=AMIDI_ALTI[fascia]['pane'],PANE_GIORNO=340 if fascia else 300,SPUNTINI_MIN=2,
   )
+ if senza_spuntini(p):changes.update(SPUNTINI_MIN=0,SPUNTINI_MAX=0)
  old={k:getattr(R,k)for k in changes}
  for k,v in changes.items():setattr(R,k,v)
  try:yield
@@ -174,7 +184,10 @@ def ricette_colazione_componenti(cat):
 
 class ModelloAB(Settimana):
  def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0,*,concesse=None):
+  p=normalizza(p)
   self.concesse=concessioni_attive(p,step) if concesse is None else concesse
+  if 'calendario' in p and da_profilo(p).parziale:
+   self.concesse=self.concesse.intersection(concessioni_attive(p,step))
   self.step=step;self.componenti=[];self.colazione_catalogo={};self.limite_colazioni=R.VARIETA_SETTIMANALE;self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
   self.ricette_componenti={};self.termini_ab={};self._ab_coefficients={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
   scarto=scarto_quota_minima(step)
@@ -194,7 +207,9 @@ class ModelloAB(Settimana):
    super().pasto(g,pasto)
    if pasto=='spuntino_2'and R.SPUNTINI_MAX==3:super().pasto(g,'spuntino_3')
    return
-  if g==1:self.ammessi=list(self.ammessi)
+  if not self.colazione_catalogo:
+   self.ammessi=list(self.ammessi)
+   self._componenti_disponibili=list(ricette_colazione_componenti(self.catalogo))
   m=self.m;vv=[];normal=m.new_bool_var(f'colazione_catalogo_{g}');self.colazione_catalogo[g]=normal;vietati=self.vietati
   for r in self.ammessi:
    if r.riga['meal_slot']!='colazione'or r.riga.get('_ab_componente'):continue
@@ -207,7 +222,6 @@ class ModelloAB(Settimana):
     if not ('it'in(r.riga.get('mercati')or[])and(r.riga['paese']=='italia'or r.riga['paese']in R.GENERICI and r.riga['profilo']=='neutro')):self.regola('solo_italia',v.scelta==0)
   m.add(sum(v.scelta for v in vv)==normal)
   choices={'latte':[],'base':[],'frutta':[]}
-  if g==1:self._componenti_disponibili=list(ricette_colazione_componenti(self.catalogo))
   for fid,kind,ricetta in self._componenti_disponibili:
    if not self.diagnostica and (fid in vietati or fid in self.sgraditi_esclusi):continue
    rid=ricetta.riga['id']
@@ -275,30 +289,38 @@ class ModelloAB(Settimana):
    if processed:
     used=self.m.new_bool_var(f'carni_trasformate_{g}_{pasto}');self.m.add_max_equality(used,processed);processati.append(used)
   self.regola('carni_trasformate',sum(processati)<=1)
-  for g in range(1,8):
+  for g in self.giorni_attivi:
    vs=[v for v in self.voci if v.giorno==g];kcal=lin([t for v in vs for t in v.nutrienti['kcal']]);fibra=lin([t for v in vs for t in v.nutrienti['fibra_g']])
-   self.regola('fibra',fibra>=round((25+float(R.MARGINE_G))*S))
-   self.regola('frutta_verdura',lin([t for v in vs for t in self.quantita(v,'frutta_verdura_g')])>=round((400+float(R.MARGINE_G))*S))
+   if not self.parziale:self.regola('fibra',fibra>=round((25+float(R.MARGINE_G))*S))
+   if not self.parziale:self.regola('frutta_verdura',lin([t for v in vs for t in self.quantita(v,'frutta_verdura_g')])>=round((400+float(R.MARGINE_G))*S))
    self.regola('zuccheri_liberi',40*lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')])<=kcal-round(.05*S))
    for field in MICRO:week[field]+=[t for v in vs for t in self.quantita(v,field)]
+   if self.calendario.scelta!='tutti':continue
    spuntini=sum(v.scelta for v in vs if v.pasto.startswith('spuntino_'))
    if R.SPUNTINI_MIN:self.regola('spuntini',spuntini>=R.SPUNTINI_MIN)
    richiesti=2 if spuntini_da_correggere(p) else p.get('numero_spuntini')
    if richiesti is not None:self.regola('scelte_utente',spuntini==richiesti)
   self.vincolo_ar_calcio = None
+  if not self.D:return
+  D = self.D if self.parziale else 7
+  if self.parziale:
+   fibra = lin([t for v in self.voci for t in v.nutrienti['fibra_g']])
+   vegetali = lin([t for v in self.voci for t in self.quantita(v,'frutta_verdura_g')])
+   self.regola('fibra', fibra >= round((25*D+R.MARGINE_G)*S))
+   self.regola('frutta_verdura', vegetali >= round((400*D+R.MARGINE_G)*S))
   for field,tt in week.items():
    if self.copertura.get(field,{}).get('stato')=='obbligatorio':
-    vincolo = self.regola('micronutriente_'+field,lin(tt)>=round((ar[field]*7+.01)*S))
+    vincolo = self.regola('micronutriente_'+field,lin(tt)>=round((ar[field]*D+.01)*S))
     if field == 'calcium_mg_100g':
      self.vincolo_ar_calcio = vincolo.index
    if not self.diagnostica:
-    bound=max(round(pri[field]*7*S),sum(abs(c)*list(v.proto.domain)[-1]for v,c in tt))
-    deficit=self.m.new_int_var(0,bound,'deficit_'+field);self.m.add(deficit>=round(pri[field]*7*S)-lin(tt));self.preferenze_ab.append((1e7/S)*deficit)
+    bound=max(round(pri[field]*D*S),sum(abs(c)*list(v.proto.domain)[-1]for v,c in tt))
+    deficit=self.m.new_int_var(0,bound,'deficit_'+field);self.m.add(deficit>=round(pri[field]*D*S)-lin(tt));self.preferenze_ab.append((1e7/S)*deficit)
   if not self.diagnostica:
    for field,goal in AI.items():
-    tt=[t for v in self.voci for t in self.quantita(v,field)];d=self.m.new_int_var(0,round(goal*7*S),'AI_'+field)
-    self.m.add(d>=round(goal*7*S)-lin(tt));self.preferenze_ab.append((2e6/S)*d)
-   for g in range(1,8):
+    tt=[t for v in self.voci for t in self.quantita(v,field)];d=self.m.new_int_var(0,round(goal*D*S),'AI_'+field)
+    self.m.add(d>=round(goal*D*S)-lin(tt));self.preferenze_ab.append((2e6/S)*d)
+   for g in self.giorni_attivi:
     vs=[v for v in self.voci if v.giorno==g];sugar=lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')]);energy=lin([t for v in vs for t in v.nutrienti['kcal']])
     bound=max(1,sum(abs(c)*list(q.proto.domain)[-1]for v in vs for q,c in self.quantita(v,'free_sugar_g_100g'))*80)
     d=self.m.new_int_var(0,bound,'zuccheri5_'+str(g));self.m.add(d>=80*sugar-energy);self.preferenze_ab.append((1e5/S)*d)
@@ -360,11 +382,11 @@ class ModelloAB(Settimana):
     pst=ps.solve(pm);self.proiezione_ab={'status':ps.status_name(pst),'tempo_deterministico':round(ps.deterministic_time,3),'variabili':len(pm.proto.variables)}
     if pst in (cp_model.FEASIBLE,cp_model.OPTIMAL):return {v.scelta.index:ps.value(idx[v.scelta.index])for v in self.voci}
     return None # Non autorizza concessioni o impossibilità.
-   if hint is None and (len(self.m.proto.variables)<=20000 or self.profilo['kcal']>=2500) and deadline-time.monotonic()>5:
+   if hint is None and (self.parziale or len(self.m.proto.variables)<=20000 or self.profilo['kcal']>=2500) and deadline-time.monotonic()>5:
     hint=suggerisci_proiezione()
     if hint is not None:origine='proiezione'
    try:
-    if hint is None:
+    if hint is None and not self.parziale:
      from .punto_iniziale_ab import prepara
      hint=prepara(self)
      if hint is None:
@@ -452,11 +474,15 @@ def metadati_nutrizionali(out,cat,p):
       else:total[field]+=i['grammi']*f[field]/100
    has_starch=any('base_amidacea'in d.get('ruoli_coperti',[])for d in meal['piatti'])
    if meal['tipo']in ('pranzo','cena')and allcold and minutes<=10 and has_starch:meal['modello']='freddo_veloce'
+ if not mass:
+  out['micronutrienti']=[];out['avvisi']=[]
+  return out
+ D = out.get('copertura', {}).get('D', 7)
  out['micronutrienti']=[{'campo':f,'media_minima_nota':total[f]/7,'percentuale_grammi_non_verificabili':100*unknown[f]/mass}for f in fields]
  out['avvisi']=[dict(AVVISO_SPUNTINI)] if spuntini_da_correggere(p) else []
  coverage=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
  for f in fields:
-  if unknown[f]>0 or f in MICRO and coverage.get(f,{}).get('stato')!='obbligatorio'or f in AI and total[f]/7<AI[f]:
+  if unknown[f]>0 or f in MICRO and coverage.get(f,{}).get('stato')!='obbligatorio'or f in AI and total[f]/D<AI[f]:
    out['avvisi'].append({'campo':f,'frase':('Dato non verificabile per una parte degli ingredienti;il totale noto è un minimo prudente.'if unknown[f]else'Obiettivo nutrizionale non raggiunto o solo misurato.')+(' La vitaminaD dipende anche dalla sintesi cutanea.'if f=='vitamin_d_ug_100g'else' Lo iodio dipende anche dal sale iodato.'if f=='iodine_ug_100g'else'')})
  if p['dieta']=='vegano':out['avvisi']+=['scegli bevande arricchite in calcio','Per la vitaminaB12 serve un percorso di integrazione B12 appropriato.']
  return out
