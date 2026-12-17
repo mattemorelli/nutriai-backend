@@ -6,6 +6,20 @@ import sys
 import time
 
 
+ENV_CALENDARIO = "QUADRIO_CALENDARIO_SCELTA"
+
+
+def applica_calendario_banco(richiesta, scelta):
+    if scelta is None:
+        return
+    from .calendario import SCELTE, da_profilo_banco
+    if scelta not in SCELTE:
+        raise ValueError(f"{ENV_CALENDARIO}={scelta!r} non valida. Valori ammessi: {', '.join(SCELTE)}")
+    profilo = richiesta["profilo"]
+    if "calendario" not in profilo:
+        profilo["calendario"] = da_profilo_banco(profilo, scelta=scelta).come_dict()
+
+
 def pulisci_ambiente():
     # macOS/CoreFoundation può aggiungere __CF_USER_TEXT_ENCODING al processo.
     # L'ambiente del servizio resta quello minimo previsto dal contratto.
@@ -53,9 +67,11 @@ def esegui(richiesta):
 
 
 def main():
+    scelta = os.environ.get(ENV_CALENDARIO)
     blocca_rete()
     try:
         richiesta = json.load(sys.stdin)
+        applica_calendario_banco(richiesta, scelta)
         out = esegui(richiesta)
         json.dump(out, sys.stdout, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         sys.stdout.write("\n")

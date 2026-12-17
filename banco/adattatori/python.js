@@ -6,8 +6,10 @@ const ROOT=path.resolve(__dirname,'../..'),DIR=path.join(ROOT,'generatore-py');
 function genera({profilo,seme,fotografia}){
  const bytes=fs.readFileSync(fotografia),target=datiProfilo(profilo).energy_targets[0];
  const richiesta={profilo,seme,fotografia:path.resolve(fotografia),fotografia_sha256:crypto.createHash('sha256').update(bytes).digest('hex'),kcal:target.kcal,protein_g_min:target.protein_g_min};
+ const env={PATH:process.env.PATH,TZ:'Europe/Rome'};
+ if(process.env.QUADRIO_CALENDARIO_SCELTA!==undefined)env.QUADRIO_CALENDARIO_SCELTA=process.env.QUADRIO_CALENDARIO_SCELTA;
  return new Promise((resolve,reject)=>{
-  const figlio=spawn(path.join(DIR,'.venv/bin/python'),['-B','-m','quadrio_gen.main'],{cwd:DIR,env:{PATH:process.env.PATH,TZ:'Europe/Rome'},stdio:['pipe','pipe','pipe']});
+  const figlio=spawn(path.join(DIR,'.venv/bin/python'),['-B','-m','quadrio_gen.main'],{cwd:DIR,env,stdio:['pipe','pipe','pipe']});
   let stdout='',stderr='';figlio.stdout.on('data',b=>stdout+=b);figlio.stderr.on('data',b=>stderr+=b);
   figlio.on('error',reject);figlio.stdin.on('error',reject);
   figlio.on('close',code=>{if(code!==0)return reject(new Error(`Python terminato (${code}): ${stderr}`));

@@ -584,7 +584,8 @@ def main():
     lineare = os.environ.get('QUADRIO_SUGGERIMENTO_LINEARE') == '1'
     file_log = os.environ.get(ENV_LOG_TEMPI)
     log = None
-    from .main import blocca_rete
+    from .main import ENV_CALENDARIO, applica_calendario_banco, blocca_rete
+    scelta = os.environ.get(ENV_CALENDARIO)
     blocca_rete()
     try:
         sessione = sys.argv[1:] == ['--sessione']
@@ -594,6 +595,7 @@ def main():
                 log = (dati['log_tempi'], dati['passo'])
             out = _lavoratore(dati)
         else:
+            applica_calendario_banco(dati, scelta)
             seme = dati['seme']
             if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
                 raise ValueError('Seme fuori intervallo uint32 del formato v1')

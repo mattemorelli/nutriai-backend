@@ -7,6 +7,7 @@ function genera({profilo,seme,fotografia,tracciaTempi}){
  const bytes=fs.readFileSync(fotografia),target=datiProfilo(profilo).energy_targets[0];
  const richiesta={profilo,seme,fotografia:path.resolve(fotografia),fotografia_sha256:crypto.createHash('sha256').update(bytes).digest('hex'),kcal:target.kcal,protein_g_min:target.protein_g_min};
  const env={PATH:process.env.PATH,TZ:'Europe/Rome'};
+ if(process.env.QUADRIO_CALENDARIO_SCELTA!==undefined)env.QUADRIO_CALENDARIO_SCELTA=process.env.QUADRIO_CALENDARIO_SCELTA;
  if(tracciaTempi)env.QUADRIO_LOG_TEMPI_CP_SAT=tracciaTempi;
  return new Promise((resolve,reject)=>{
   const figlio=spawn(path.join(DIR,'.venv/bin/python'),['-B','-m','quadrio_gen.due_fasi_calcio'],{cwd:DIR,env,stdio:['pipe','pipe','pipe']});
