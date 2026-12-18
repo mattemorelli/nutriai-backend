@@ -10,6 +10,7 @@
 require('dotenv').config({ quiet: true });
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { Client } = require('pg');
+const { caricaClassificazione } = require('./carica-classificazione.cjs');
 const root = path.resolve(__dirname, '../..');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const BASE = 'banco/catalogo/2026-12-03-2I.json', SHA_BASE = 'a8883c9d3311fffe0df5df59110dd50b850a4602becbed63bfa9c98ac345427a';
@@ -60,7 +61,7 @@ const leggi = p => fs.readFileSync(path.join(root, p));
   const dest = path.join(root, DEST);
   fs.writeFileSync(dest, JSON.stringify(out, null, 2) + '\n', { flag: 'wx' });
   const h = sha(fs.readFileSync(dest));
-  const cl = JSON.parse(leggi('generatore-py/dati/classificazione-' + SHA_BASE + '.json'));
+  const cl = caricaClassificazione(path.join(root, BASE), SHA_BASE);
   cl.fotografia_sha256 = h;
   const fcl = path.join(root, 'generatore-py/dati/classificazione-' + h + '.json');
   fs.writeFileSync(fcl, JSON.stringify(cl, null, 2) + '\n', { flag: 'wx' });

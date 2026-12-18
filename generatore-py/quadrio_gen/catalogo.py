@@ -35,7 +35,9 @@ class Ricetta:
     oli:tuple
 
 class Catalogo:
-    def __init__(self,fotografia,classificazione=None):
+    def __init__(self,fotografia,classificazione):
+        if classificazione is None:
+            raise TypeError('classificazione obbligatoria')
         self.fotografia=fotografia;tab=fotografia['tabelle']
         self.foods={f['id']:f for f in tab['foods']['righe']}
         self.ricette_non_verificabili=[];esclusi_dati=set()
@@ -45,7 +47,7 @@ class Catalogo:
             missing={field for field in CAMPI.values()if f.get(field)is None}
             if not isinstance(reasons,dict)or not reasons or set(reasons)!=missing or not missing or any(not isinstance(v,dict)or not v.get('motivazione')for v in reasons.values()):raise ValueError('Esclusione dati non giustificata:'+fid)
             esclusi_dati.add(fid)
-        self.classificazione=classificazione if classificazione is not None else json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())['alimenti']
+        self.classificazione=classificazione
         self.categorie={}
         for c in tab['categorie_alimenti']['righe']:self.categorie.setdefault(c['food_id'],[]).append(c['categoria'])
         ingredienti={}
@@ -99,7 +101,12 @@ def carica(percorso,sha256):
     raw=Path(percorso).read_bytes()
     if hashlib.sha256(raw).hexdigest()!=sha256:raise ValueError('SHA-256 della fotografia non corrispondente')
     file_classificazione=Path(__file__).parents[1]/'dati'/('classificazione-'+sha256+'.json')
-    if not file_classificazione.exists():file_classificazione=Path(__file__).parents[1]/'dati/classificazione.json'
-    dati=json.loads(file_classificazione.read_text())
+    try:
+        dati=json.loads(file_classificazione.read_text())
+    except FileNotFoundError as e:
+        raise FileNotFoundError(f'Classificazione mancante: {file_classificazione}') from e
     if dati['fotografia_sha256']!=sha256:raise ValueError('Classificazione di una fotografia diversa')
-    return Catalogo(json.loads(raw),dati['alimenti'])
+    catalogo = Catalogo(json.loads(raw), dati['alimenti'])
+    # Gli strumenti offline conservano anche i metadati della classificazione.
+    catalogo.documento_classificazione = dati
+    return catalogo

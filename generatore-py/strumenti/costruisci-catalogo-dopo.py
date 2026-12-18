@@ -2,7 +2,11 @@
 import copy
 import hashlib
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from quadrio_gen.catalogo import carica
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'banco/catalogo/2026-12-06-allergeni.json'
@@ -99,7 +103,7 @@ def main():
     verifica(prima, dopo)
     finale = (json.dumps(dopo, ensure_ascii=False, indent=2) + '\n').encode()
     digest = hashlib.sha256(finale).hexdigest()
-    classe = json.loads((DATI / f'classificazione-{SHA}.json').read_text())
+    classe = carica(BASE, SHA).documento_classificazione
     classe['fotografia_sha256'] = digest
     affiancata = DATI / f'classificazione-{digest}.json'
     if DEST.exists() or affiancata.exists():

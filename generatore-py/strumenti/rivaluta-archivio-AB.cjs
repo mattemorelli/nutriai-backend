@@ -2,10 +2,12 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..'),{valuta}=require('../../banco/criteri-ab');
 (async()=>{
- const source=path.join(root,'banco/risultati/2026-11-04-1744/risultati.json'),bytes=fs.readFileSync(source),old=JSON.parse(bytes),foto=JSON.parse(fs.readFileSync(path.join(root,'banco/catalogo/2026-11-05-2G.json'))),profiles=require('../../banco/profili.json');
+ const fotografia=path.join(root,'banco/catalogo/2026-11-05-2G.json'),raw=fs.readFileSync(fotografia);
+ const riferimento={percorso_fotografia:fotografia,fotografia_sha256:require('crypto').createHash('sha256').update(raw).digest('hex')};
+ const source=path.join(root,'banco/risultati/2026-11-04-1744/risultati.json'),bytes=fs.readFileSync(source),old=JSON.parse(bytes),foto=JSON.parse(raw),profiles=require('../../banco/profili.json');
  const out={archivio:'2026-11-04-1744',rigenerazioni:0,fonte_sha256:require('crypto').createHash('sha256').update(bytes).digest('hex'),generazioni:[],criteri:{}};
  for(const g of old.generazioni){
-  let r;try{r=await valuta(g.piano,profiles.find(p=>p.id===g.profilo),foto);}catch(e){r={esito:'ERRORE',errore:e.message,violazioni:[]};}
+  let r;try{r=await valuta(g.piano,profiles.find(p=>p.id===g.profilo),foto,riferimento);}catch(e){r={esito:'ERRORE',errore:e.message,violazioni:[]};}
   const changed=new Set(r.violazioni.map(v=>v.criterio));for(const k of changed)out.criteri[k]=(out.criteri[k]||0)+1;
   out.generazioni.push({profilo:g.profilo,seme:g.seme,prima:g.valutazione.esito,dopo:r.esito,violazioni:r.violazioni,errore:r.errore});
  }

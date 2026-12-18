@@ -1,6 +1,7 @@
 // Verifica indipendente dopo l'esecuzione completa, su ogni piano prodotto.
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {caricaClassificazione}=require('../strumenti/carica-classificazione.cjs');
 const ROOT=path.resolve(__dirname,'../..');
 test('G5: metadati Python identici al banco su tutte le 108 generazioni',()=>{
  assert.ok(process.env.QUADRIO_RISULTATI,'Indicare QUADRIO_RISULTATI');
@@ -11,9 +12,7 @@ test('G5: metadati Python identici al banco su tutte le 108 generazioni',()=>{
  let piatti=0;
  // Classificazione in uso (quella che legge Python), per fotografia: dove il banco Node la ricalcola diversamente
  // (differenze note, vedi note del lavoro finale) si controlla Python contro questo file.
- const sha=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT,r.catalogo.file))).digest('hex');
- const fc=path.join(ROOT,'generatore-py/dati',`classificazione-${sha}.json`);
- const uso=fs.existsSync(fc)?JSON.parse(fs.readFileSync(fc)).alimenti:{};
+ const uso=caricaClassificazione(path.join(ROOT,r.catalogo.file),r.catalogo.sha256).alimenti;
  const diverso=f=>uso[f]&&idx.alimenti.get(f)&&uso[f].gruppo!==gruppoIngrediente(idx.alimenti.get(f),idx.categorie[f]);
  const freddo=new Set(foto.tabelle.dishes.righe.filter(x=>x.freddo===true).map(x=>x.id));
  for(const g of r.generazioni){assert.ok(!g.errore,g.errore);assert.ok(['piano','impossibile'].includes(g.piano.esito));

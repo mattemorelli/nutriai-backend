@@ -12,7 +12,7 @@ Uso: `node generatore-py/strumenti/valida-lotto-offline.cjs fotografia.json lott
 
 Costruzione: `node generatore-py/strumenti/costruisci-2H-offline.cjs`. Senza lotti accettati non scrive alcuna fotografia. Gli alimenti devono già esistere nella2Gcon dati richiesti;un nuovo alimento richiede prima un arricchimento ufficiale separato e verificato.
 
-Verifica indipendente: `.venv/bin/python -B strumenti/verifica-2H-offline.py --base ../banco/catalogo/2026-11-05-2G.json --fotografia ../banco/catalogo/2026-11-06-2H.json --lotti-dir catalogo-nuovo --classificazione dati/classificazione-SHA256.json --output catalogo-nuovo/verifica-indipendente-2H.json`.
+Verifica indipendente: `.venv/bin/python -B strumenti/verifica-2H-offline.py --base ../banco/catalogo/2026-11-05-2G.json --fotografia ../banco/catalogo/2026-11-06-2H.json --lotti-dir catalogo-nuovo --output catalogo-nuovo/verifica-indipendente-2H.json`.
 
 Il primo lotto è una preparazione della verifica di copertura4.4;non certifica il minimo globale né la chiusura A-B. Il banco nutrizionale2Hdovrà essere eseguito dopo il completamento dei lotti.
 

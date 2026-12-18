@@ -99,7 +99,7 @@ async function main(args=process.argv.slice(2)){
         try{
           try{g.piano=await adattatore.genera({profilo:p,seme,fotografia:o.catalogo,tracciaTempi});}
           finally{g.tempi={parete_ms:performance.now()-partenza};}
-          g.valutazione=await valuta(g.piano,p,foto);
+          g.valutazione=await valuta(g.piano,p,foto,{percorso_fotografia:o.catalogo,fotografia_sha256:r.catalogo.sha256});
         }
         catch(e){g.errore=e.stack||e.message;g.valutazione={esito:'FALLISCE',criteri:Object.fromEntries(RIGIDI.map(k=>[k,'NON VALUTABILE'])),violazioni:[],registrati:{errore:g.errore}};}
         if(tracciaTempi){

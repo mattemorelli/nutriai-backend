@@ -134,7 +134,7 @@ async function valutaStorico(piano,profilo,foto){
   violazioni.push(...valutaVarieta(piano,profilo));
   return{esito:violazioni.length?'FALLISCE':'PASSA',criteri:Object.fromEntries(RIGIDI.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'PASSA'])),violazioni,registrati:{fibra,proteine_obiettivo:proteineTarget,non_graditi:preferenze,ingredienti_non_classificati:nonClassificati,contorni_proteici_da_correggere:contorniProteici,generici,frequenze_proteiche:frequenze,gruppi_esenti_per_dieta:esenzioni,quote_consigliate:assetto.consigliate,quote_minimi_azzerati_non_graditi:assetto.non_graditi,gradino:piano.gradino,concessioni:piano.concessioni,tempo_ms:piano.tempo_ms,attrezzi:{dichiarati:profilo.attrezzi,attivo:lim('attrezzi').attivo,motivo:lim('attrezzi').motivo}}};
 }
-async function valuta(piano,profilo,foto){return require('./criteri-ab').valuta(piano,profilo,foto);}
+async function valuta(piano,profilo,foto,riferimento){return require('./criteri-ab').valuta(piano,profilo,foto,riferimento);}
 module.exports={valuta,valutaStorico,validaFormato,verificaFonti,RIGIDI,budgetTempo};
 
 // PARTE 1, blocco 3. Solo aggiunte: i quattordici controlli precedenti restano invariati.

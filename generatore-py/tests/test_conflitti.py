@@ -5,7 +5,8 @@ from fractions import Fraction as F
 from collections import Counter
 import pytest
 from ortools.sat.python import cp_model
-from quadrio_gen.catalogo import Catalogo,CAMPI
+from _catalogo import carica_fotografia
+from quadrio_gen.catalogo import CAMPI
 from quadrio_gen.modello import Settimana,proteine_minime
 from quadrio_gen.conflitti import riduci,controlla
 from quadrio_gen.quote import assetto
@@ -19,7 +20,7 @@ def casi():
     return [('P17_vecchia_quota',PROFILI['P17'],True),('P31_legumi_assoluti',p31,False),('cena_5_minuti',{**b,'cena_min':5},False),('200_kcal_120_kg',{**b,'kcal':200,'peso_kg':120},False),('vegetariano_multi_allergie',{**b,'dieta':'vegetariano','kcal':2000,'vincoli':[scelta('glutine'),scelta('lattosio','intolleranza'),scelta('frutta_guscio'),scelta('legumi')]},False),('fuori_7_giorni_cucina_1',{**b,'pranzo_fuori':True,'pranzo_fuori_giorni':[1,2,3,4,5,6,7],'giorni_cucina':[1]},False)]
 
 @pytest.fixture(scope='module')
-def catalogo():return Catalogo(json.loads((ROOT/'banco/catalogo/2026-11-03-2F.json').read_text()))
+def catalogo():return carica_fotografia()
 
 def leggi(v):return [v[i] for i in range(len(v))]
 

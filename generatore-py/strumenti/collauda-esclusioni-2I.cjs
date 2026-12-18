@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { genera } = require('../../banco/adattatori/python-due-fasi');
 const { valuta } = require('../../banco/criteri');
 const profili = require('../../banco/profili.json');
@@ -29,7 +30,9 @@ const casi = [
 async function main(fotografia, output) {
   assert.ok(fotografia && output, 'Uso: node collauda-esclusioni-2I.cjs <fotografia 2I> <esiti.jsonl>');
   fotografia = path.resolve(fotografia);
-  const foto = JSON.parse(fs.readFileSync(fotografia, 'utf8'));
+  const raw = fs.readFileSync(fotografia);
+  const foto = JSON.parse(raw);
+  const riferimento = {percorso_fotografia: fotografia, fotografia_sha256: createHash('sha256').update(raw).digest('hex')};
   assert.equal(foto.etichetta, '2I');
   const ingredientiPerCategoria = new Map(
     foto.tabelle.categorie.righe.map(({ codice }) => [codice, new Set()]),
@@ -55,7 +58,7 @@ async function main(fotografia, output) {
       let esito;
       try {
         const piano = await genera({ profilo, seme, fotografia });
-        const giudizio = await valuta(piano, profilo, foto);
+        const giudizio = await valuta(piano, profilo, foto, riferimento);
         const violazioni = [];
         for (const giorno of piano.giorni) {
           for (const pasto of giorno.pasti) {

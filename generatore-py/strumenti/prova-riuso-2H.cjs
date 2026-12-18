@@ -17,7 +17,8 @@ async function mainRun(){
   const child=spawnSync(path.join(DIR,'.venv/bin/python'),['-B',path.join(__dirname,'prova-riuso-2H.py')],{cwd:DIR,env:{PATH:process.env.PATH,TZ:'Europe/Rome'},input:JSON.stringify(request),encoding:'utf8',timeout:30000,maxBuffer:4*1024*1024});
   if(child.status!==0)throw Error(id+': '+child.stderr);
   const result=JSON.parse(child.stdout);if(!result.prima||result.dopo.esito!=='piano')throw Error('Piano non disponibile '+id);
-  const v0=await valuta(result.prima,p,foto),v1=await valuta(result.dopo,p,foto);
+  const riferimento={percorso_fotografia:photo,fotografia_sha256:request.fotografia_sha256};
+  const v0=await valuta(result.prima,p,foto,riferimento),v1=await valuta(result.dopo,p,foto,riferimento);
   if(v0.esito!=='PASSA'||v1.esito!=='PASSA')throw Error('Criteri non approvati '+id);
   if(JSON.stringify(main(result.prima))!==JSON.stringify(main(result.dopo)))throw Error('Principali cambiati '+id);
   const d=result.dopo.diagnostica.riuso_ingredienti;

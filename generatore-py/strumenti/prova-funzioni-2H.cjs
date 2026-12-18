@@ -37,7 +37,7 @@ async function main(){
   const req={profilo:profile,seme:c.seme,kcal:c.kcal||profile.kcal,protein_g_min:base.piano.protein_g_min,fotografia:photo,fotografia_sha256:photoHash};if(c.bloccati)req.bloccati=c.bloccati;
   const result=spawnSync(path.join(ROOT,'generatore-py/.venv/bin/python'),['-B','-m','quadrio_gen.main'],{cwd:path.join(ROOT,'generatore-py'),env:{PATH:process.env.PATH,TZ:'Europe/Rome'},input:JSON.stringify(req),encoding:'utf8',timeout:30000,maxBuffer:2*1024*1024});
   if(result.status!==0)throw Error(c.nome+': '+result.stderr);
-  const plan=JSON.parse(result.stdout),assessment=await valuta(plan,{...profile,kcal:req.kcal},foto);
+  const plan=JSON.parse(result.stdout),assessment=await valuta(plan,{...profile,kcal:req.kcal},foto,{percorso_fotografia:photo,fotografia_sha256:photoHash});
   const row={nome:c.nome,seme:c.seme,esito:assessment.esito,tempo_s:plan.tempo_ms/1000,caselle_bloccate_verificate:0,violazioni:assessment.violazioni,piano:plan};
   if(plan.esito==='piano'){
    row.caselle_bloccate_verificate=verificaBlocchi(plan,c.bloccati||[]);

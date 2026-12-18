@@ -8,6 +8,15 @@ const foto=JSON.parse(fs.readFileSync(path.join(root,'banco/catalogo/2026-11-05-
 const profili=require('../profili.json'),ext=require('../profili-estremi.json'),S=require('../soglie.json');
 const archivio=JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'banco/risultati/2026-11-04-1744/risultati.json.gz'))));
 const p=profili[0],g=archivio.generazioni.find(x=>x.profilo===p.id&&x.piano.esito==='piano');
+test('A-B: il replay verifica lo SHA della fotografia prima delle prove',()=>{
+ const percorso_fotografia=path.join(root,require('../catalogo-corrente.json').file);
+ const fotografia_sha256=require('node:crypto').createHash('sha256').update(fs.readFileSync(percorso_fotografia)).digest('hex');
+ const prove=Array.from({length:7},()=>({passo:-1,status:'INFEASIBLE',minimo_dimostrato:true,nucleo:[]}));
+ const piano={esito:'impossibile',seme:101,protein_g_min:60,ricerca_esaurita:true,
+  motivo:{minimo_dimostrato:true},diagnostica:{prove_allentamenti:prove}};
+ assert.match(provaRisolutore(piano,p,foto,{percorso_fotografia,fotografia_sha256:'0'.repeat(64)}).motivo,/SHA-256 della fotografia non corrispondente/);
+ assert.deepEqual(provaRisolutore(piano,p,foto,{percorso_fotografia,fotografia_sha256}),{ok:false,motivo:'Passo o minimo non valido'});
+});
 test('A-B: registra il target proteico come misura e non come soglia',async()=>{
  const profilo=profili.find(p=>p.id==='P04');
  const piano=archivio.generazioni.find(x=>x.profilo===profilo.id&&x.piano.esito==='piano').piano;

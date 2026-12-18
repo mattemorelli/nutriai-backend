@@ -1,6 +1,7 @@
 'use strict';
 // Overlay deterministico su file. Non importa alcun modulo di connessione.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {caricaClassificazione}=require('./carica-classificazione.cjs');
 const {valida}=require('./valida-lotto-offline.cjs');
 const ROOT=path.resolve(__dirname,'../..'),FIELDS=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g'];
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -52,7 +53,7 @@ async function main(){
  const dir=path.join(ROOT,'generatore-py/catalogo-nuovo'),baseFile=path.join(ROOT,fs.existsSync(path.join(ROOT,'banco/catalogo/2026-11-05-2G-revisione-sale.json'))?'banco/catalogo/2026-11-05-2G-revisione-sale.json':'banco/catalogo/2026-11-05-2G.json'),dest=path.join(ROOT,'banco/catalogo/2026-11-06-2H.json'),raw=fs.readFileSync(baseFile),base=JSON.parse(raw);
  const names=fs.readdirSync(dir).filter(n=>/^(lotto|correzioni)-\d{2}\.json$/.test(n)).sort((a,b)=>{const n=x=>Number(x.match(/\d+/)[0]);return n(a)-n(b)||a.localeCompare(b);});
  if(!names.length)throw Error('Nessun lotto accettato:non creo una2Hidentica alla2G');
- const classFile=path.join(ROOT,'generatore-py/dati/classificazione-'+sha(raw)+'.json'),cl=JSON.parse(fs.readFileSync(classFile));if(cl.fotografia_sha256!==sha(raw))throw Error('Classificazione non corrispondente alla2G');
+ const cl=caricaClassificazione(baseFile,sha(raw));
  const lotti=names.map(nome=>{const raw=fs.readFileSync(path.join(dir,nome));return{nome:'generatore-py/catalogo-nuovo/'+nome,contenuto:JSON.parse(raw),sha256:sha(raw),correzioni:nome.startsWith('correzioni-')};});
  const result=await assembla({base,baseBytes:raw,lotti,classes:cl.alimenti,baseNome:path.relative(ROOT,baseFile)});
  if(sha(fs.readFileSync(baseFile))!==sha(raw))throw Error('La2Gè cambiata durante la costruzione');

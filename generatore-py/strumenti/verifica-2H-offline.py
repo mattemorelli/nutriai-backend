@@ -1,8 +1,10 @@
 """Verifica indipendente degli overlay2H;solo letture JSON e conti decimali."""
-import argparse,hashlib,json
+import argparse,hashlib,json,sys
 from collections import Counter
 from decimal import Decimal as D
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from quadrio_gen.catalogo import carica
 
 FIELDS=['calcium_mg_100g','iron_mg_100g','zinc_mg_100g','folate_ug_dfe_100g']
 CRITICAL={'carne_rossa','carne_bianca','pesce_fresco','pesce_conservato','crostacei_molluschi','legumi','farina_legumi','tofu_tempeh','formaggio_leggero','formaggio_grasso','latte','yogurt','pasta_riso','pane','farine_cereali','polenta','cereali_colazione','fette_biscottate','biscotti_secchi'}
@@ -50,11 +52,11 @@ def verifica(base,foto,lotti,classes,base_sha):
   if base['origine_offline']['copertura_micronutrienti'][field]['stato']=='obbligatorio':check(row['stato']=='obbligatorio','Nutriente obbligatorio declassato:'+field)
  return{'ok':not errors,'errori':errors,'connessioni_database':0,'piatti_nuovi':new,'piatti_corretti':corrected,'copertura':coverage,'metodo':'Ricostruzione indipendente da2G+lotti;confronto tutte le righe;copertura con Decimal.'}
 def main():
- p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--fotografia',type=Path,required=True);p.add_argument('--lotti-dir',type=Path,required=True);p.add_argument('--classificazione',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
- base=a.base.read_bytes();raw=a.fotografia.read_bytes();cl=json.loads(a.classificazione.read_text());assert cl['fotografia_sha256']==sha(raw),'Classificazione di altra fotografia'
+ p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--fotografia',type=Path,required=True);p.add_argument('--lotti-dir',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+ base=a.base.read_bytes();digest=sha(a.fotografia.read_bytes());cat=carica(a.fotografia,digest)
  names=sorted([x for x in a.lotti_dir.glob('*.json')if __import__('re').fullmatch(r'(lotto|correzioni)-\d{2}\.json',x.name)],key=lambda x:(int(__import__('re').search(r'\d+',x.name)[0]),x.name))
  rows=[]
  for file in names:
   data=file.read_bytes();rows.append(('generatore-py/catalogo-nuovo/'+file.name,json.loads(data),sha(data)))
- out=verifica(json.loads(base),json.loads(raw),rows,cl['alimenti'],sha(base));out.update(fotografia_sha256=sha(raw),base_sha256=sha(base));a.output.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:out[k]for k in ['ok','errori','piatti_nuovi','piatti_corretti']}));return 0 if out['ok']else 1
+ out=verifica(json.loads(base),cat.fotografia,rows,cat.classificazione,sha(base));out.update(fotografia_sha256=digest,base_sha256=sha(base));a.output.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:out[k]for k in ['ok','errori','piatti_nuovi','piatti_corretti']}));return 0 if out['ok']else 1
 if __name__=='__main__':raise SystemExit(main())

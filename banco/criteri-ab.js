@@ -66,7 +66,7 @@ function composizioneColazione(d,idx){
  const gr=d.ingredienti.map(i=>gruppoColazione(idx.alimenti.get(i.food_id)));
  return d.ingredienti.every(i=>idx.alimenti.get(i.food_id)?.componente_colazione===true||['miele','marmellata'].includes(gruppoIngrediente(idx.alimenti.get(i.food_id),idx.categorie[i.food_id])))&&gr.filter(x=>['latte','yogurt'].includes(x)).length===1&&gr.filter(x=>BASI_SECCHE_COLAZIONE.has(x)).length===1&&gr.includes('frutta_fresca')&&!gr.includes('pane');
 }
-function provaRisolutore(piano,profilo,foto){
+function provaRisolutore(piano,profilo,foto,riferimento){
  const passi=piano.concessioni||[];
  const regole=new Set(),quoteMinime=new Map(),nonGraditi=new Map();
  for(const c of passi){
@@ -108,19 +108,20 @@ function provaRisolutore(piano,profilo,foto){
  // o una prova non confermata fallisce: non ci si fida del testo del piano.
  const file=path.resolve(__dirname,'../generatore-py/strumenti/verifica-prove-AB.py');
  if(!fs.existsSync(file))return {ok:false,motivo:'Verificatore indipendente delle prove non disponibile'};
+ if(!riferimento?.percorso_fotografia||!riferimento?.fotografia_sha256)return {ok:false,motivo:'Replay: percorso e SHA-256 della fotografia obbligatori'};
  try{
-  const raw=execFileSync(path.resolve(__dirname,'../generatore-py/.venv/bin/python'),['-B',file],{input:JSON.stringify({piano,profilo,fotografia:foto}),encoding:'utf8',timeout:120000,maxBuffer:4*1024*1024,env:{PATH:process.env.PATH,TZ:'Europe/Rome'}});
+  const raw=execFileSync(path.resolve(__dirname,'../generatore-py/.venv/bin/python'),['-B',file],{input:JSON.stringify({piano,profilo,...riferimento}),encoding:'utf8',timeout:120000,maxBuffer:4*1024*1024,env:{PATH:process.env.PATH,TZ:'Europe/Rome'}});
   const r=JSON.parse(raw);return r.ok===true?r:{ok:false,motivo:r.motivo||'Replay non confermato'};
  }catch(e){return {ok:false,motivo:'Replay fallito: '+String(e.message).slice(0,250)};}
 }
-async function valuta(piano,p,foto){
+async function valuta(piano,p,foto,riferimento){
  const idx=indici(foto),violazioni=[],registrati={micronutrienti:[],avvisi_attesi:[],non_graditi:[],proteine_obiettivo:[]};
  const rigid=Object.keys(soglie.criteri).filter(k=>soglie.criteri[k].tipo==='rigido');
  const err=(criterio,messaggio,valore=null,limite=null,extra={})=>violazioni.push({profilo:p.id,seme:piano?.seme,criterio,messaggio,valore,limite,...extra});
  const max=(k,v,l,msg,e)=>{if(v>l+EPS)err(k,msg,v,l,e);};const min=(k,v,l,msg,e)=>{if(v+EPS<l)err(k,msg,v,l,e);};
  if(piano?.versione_formato!==1||!['piano','impossibile'].includes(piano.esito)||!Array.isArray(piano.concessioni)||!valid(piano.tempo_ms))throw Error('Formato A-B non valido');
  max('tempo',piano.tempo_ms,LIMITE_GENERAZIONE_MS,'Generazione oltre 60 s');
- const proof=provaRisolutore(piano,p,foto);if(!proof.ok)err('concessioni',proof.motivo);
+ const proof=provaRisolutore(piano,p,foto,riferimento);if(!proof.ok)err('concessioni',proof.motivo);
  if(piano.esito==='impossibile')return {esito:violazioni.length||proof.inconclusa?'FALLISCE':'IMPOSSIBILE DICHIARATO',criteri:Object.fromEntries(rigid.map(k=>[k,violazioni.some(v=>v.criterio===k)?'FALLISCE':'NON VALUTABILE'])),violazioni,registrati};
  if(!Array.isArray(piano.giorni)||piano.giorni.length!==7||new Set(piano.giorni.map(g=>g.giorno)).size!==7)throw Error('Sette giorni distinti richiesti');
  const relax=new Set(proof.ok?piano.concessioni.map(c=>c.regola):[]);

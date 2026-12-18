@@ -4,6 +4,8 @@ Parte sempre dalla copia 2026-12-10-dopo-prima-revisione.json, quindi si può ri
 Uso: python3 revisione-matteo-2026-12-10.py [--prova]"""
 import json, hashlib, shutil, sys, copy
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from quadrio_gen.catalogo import carica
 ROOT = Path(__file__).resolve().parents[2]
 DOPO = ROOT/'banco/catalogo/2026-12-10-dopo.json'
 BACKUP = ROOT/'banco/catalogo/2026-12-10-dopo-prima-revisione.json'
@@ -165,7 +167,7 @@ def main():
     if mancanti: print('\nNON TROVATI:', *mancanti, sep='\n  '); 
     if PROVA or mancanti: print('\n(prova: nessun file scritto)'); return
     finale = (json.dumps(d, ensure_ascii=False, indent=2)+'\n').encode(); sha = hashlib.sha256(finale).hexdigest()
-    cl = json.loads((DATI/f'classificazione-{sha_prima}.json').read_text())
+    cl = carica(BACKUP, sha_prima).documento_classificazione
     cl['fotografia_sha256'] = sha
     cl['alimenti']['fette_biscottate_sg_it'] = cl['alimenti']['fette_biscottate_it']
     cl['origine_classificazione'] += ' Revisione 10 dic sera: aggiunto fette_biscottate_sg_it, stessa classe di fette_biscottate_it.'

@@ -6,6 +6,7 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const photo=path.join(ROOT,'banco/catalogo/2026-11-06-2H.json'),bytes=fs.readFileSync(photo),foto=JSON.parse(bytes);
 const profile=JSON.parse(fs.readFileSync(path.join(ROOT,'banco/profili.json'),'utf8')).find(p=>p.id==='P04');
 const {valuta}=require('../../banco/criteri');
+const riferimento={percorso_fotografia:photo,fotografia_sha256:sha(bytes)};
 async function main(){
  const child=spawn(path.join(DIR,'.venv/bin/python'),['-B','-m','quadrio_gen.servizio_jsonl'],{cwd:DIR,env:{PATH:process.env.PATH,TZ:'Europe/Rome'},stdio:['pipe','pipe','pipe']});
  let stdout='',stderr='',pending=[];const closed=new Promise(resolve=>child.once('close',resolve));
@@ -20,7 +21,7 @@ async function main(){
  try{
   const generated=await send({...common,operazione:'genera'});base=generated.risposta;
   if(base.esito!=='piano'||typeof base.sessione_sostituzioni!=='string')throw Error('Settimana o sessione non disponibili');
-  const v=await valuta(base,profile,foto);if(v.esito!=='PASSA')throw Error('Base non approvata');
+  const v=await valuta(base,profile,foto,riferimento);if(v.esito!=='PASSA')throw Error('Base non approvata');
   results.push({nome:'generazione_con_sessione',...generated,valutazione:v});
   const cells=[{giorno:1,pasto:'pranzo',posizione:0},{giorno:1,pasto:'colazione',posizione:0},{giorno:2,pasto:'colazione',posizione:0},{giorno:3,pasto:'spuntino_1',posizione:0}];
   for(const [index,cell]of cells.entries()){
@@ -29,7 +30,7 @@ async function main(){
    if(result.tempo_parete_ms>2000||answer.tempo_ms>2000)throw Error('Sostituzione oltre2s');
    const assessments=[];
    for(const p of answer.proposte){
-    const val=await valuta(p.piano,profile,foto);assessments.push(val);if(val.esito!=='PASSA')throw Error('Proposta non approvata');
+    const val=await valuta(p.piano,profile,foto,riferimento);assessments.push(val);if(val.esito!=='PASSA')throw Error('Proposta non approvata');
     for(const day of base.giorni)for(const meal of day.pasti){
      const other=p.piano.giorni.find(d=>d.giorno===day.giorno).pasti.find(m=>m.id===meal.id);
      if(meal.piatti.length!==other.piatti.length)throw Error('Numero di piatti modificato');
@@ -43,7 +44,7 @@ async function main(){
    results.push({nome:'sostituzione_'+index,casella:cell,...result,valutazioni:assessments});
    if(index===0){const selected=answer.proposte[0];const chained=await send({operazione:'sostituisci',sessione_sostituzioni:selected.sessione_sostituzioni,piano:selected.piano,casella:{giorno:4,pasto:'cena',posizione:0}});
     if(chained.risposta.esito!=='alternative'||chained.risposta.proposte.length!==3||chained.tempo_parete_ms>2000)throw Error('Sostituzione successiva non confermata nei tempi');
-    const checks=[];for(const p of chained.risposta.proposte){const val=await valuta(p.piano,profile,foto);checks.push(val);if(val.esito!=='PASSA')throw Error('Proposta successiva non approvata');}
+    const checks=[];for(const p of chained.risposta.proposte){const val=await valuta(p.piano,profile,foto,riferimento);checks.push(val);if(val.esito!=='PASSA')throw Error('Proposta successiva non approvata');}
     results.push({nome:'seconda_sostituzione_sul_piano_scelto',...chained,valutazioni:checks});
    }
    // La sessione di partenza può essere scaduta dopo molte proposte:la

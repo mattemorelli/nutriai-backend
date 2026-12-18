@@ -1,6 +1,8 @@
 """RevisioneOFFLINEdei soli dati verificati;snapshot precedente immutabile."""
-import copy,hashlib,json
+import copy,hashlib,json,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from quadrio_gen.catalogo import carica
 root=Path('/Users/matte/Progetti/nutriai-backend');work=Path('/Users/matte/Documents/Codex/2026-11-04/per-x20/work')
 def sha(b):return hashlib.sha256(b).hexdigest()
 def write(file,obj):file.parent.mkdir(parents=True,exist_ok=True);file.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
@@ -16,5 +18,6 @@ f=foods['pepe_nero_it'];changes.append({'food_id':f['id'],'campo':'source','prim
 for fid in ['167787','succo_arancia_it','succo_mela_it']:
  f=foods[fid];changes.append({'food_id':fid,'campo':'componente_colazione','prima':f['componente_colazione'],'dopo':False,'motivazione':'Il componente richiesto è frutta fresca,non succo;scelta prudente,nessun divieto generale sui succhi.'});f['componente_colazione']=False;f['componente_colazione_motivo']='Succo,non frutta intera.'
 out['tabelle']['foods']['colonne']=sorted({k for f in foods.values()for k in f});out['etichetta']='2G-revisione-sale';out['origine_offline']={**out['origine_offline'],'base':'banco/catalogo/2026-11-05-2G.json','sha256':sha(raw),'database_modificato':False,'revisione_dati':changes,'fonti_sale_sha256':sha(usdaraw),'decisione':'Revisione prudente su file:dati ufficiali del sale,nessuna soglia modificata;salamoia non verificata esclusa,tre succhi non sono componenti di frutta fresca.'}
-write(root/'banco/backup/2G-prima-revisione-sale.json',foto);write(dest,out);h=sha(dest.read_bytes());cl=json.loads((root/('generatore-py/dati/classificazione-'+sha(raw)+'.json')).read_text());cl['fotografia_sha256']=h;write(root/('generatore-py/dati/classificazione-'+h+'.json'),cl)
+cl=carica(source,sha(raw)).documento_classificazione
+write(root/'banco/backup/2G-prima-revisione-sale.json',foto);write(dest,out);h=sha(dest.read_bytes());cl['fotografia_sha256']=h;write(root/('generatore-py/dati/classificazione-'+h+'.json'),cl)
 write(root/'generatore-py/fase-A/fonti-sale-USDA-AB.json',{'fonte':'USDA SR Legacy2018-04','archivio_sha256':sha(usdaraw),'schede':extract});write(root/'generatore-py/fase-A/revisione-sale-AB.json',{'origine_sha256':sha(raw),'fotografia':str(dest.relative_to(root)),'fotografia_sha256':h,'modifiche':changes,'database_modificato':False});print(json.dumps({'fotografia_sha256':h,'modifiche':len(changes),'componenti_colazione':sum(bool(f.get('componente_colazione'))for f in foods.values())}))

@@ -1,7 +1,6 @@
 """Orchestrazione A-B offline:generazione,allentamenti,prove e metadati."""
-import copy,datetime,hashlib,json,time
+import copy,datetime,hashlib,time
 from collections import Counter,defaultdict
-from pathlib import Path
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
 from .ab import ModelloAB,contesto,dichiarazioni,metadati_nutrizionali,prepara_catalogo,ultimo_passo,verifica_profilo
@@ -102,10 +101,11 @@ def completa_piano(request,w,start,scadenza,out,solver):
   out['tempo_ms']=(time.monotonic()-start)*1000
  return out
 
-def verifica_prove(piano,profilo,foto):
+def verifica_prove(piano,profilo,percorso_fotografia,sha256):
  """Replay:conferma nucleo e necessità di ogni suo gruppo,non il testo."""
- from .catalogo import Catalogo
- classificazione=json.loads((Path(__file__).parents[1]/'dati/classificazione.json').read_text())['alimenti'];cat=prepara_catalogo(Catalogo(foto,classificazione));component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
+ from .catalogo import carica
+ cat=prepara_catalogo(carica(percorso_fotografia,sha256))
+ component_ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
  target=piano['protein_g_min'];proofs=piano['diagnostica']['prove_allentamenti'];p=copy.deepcopy(normalizza(profilo));verifica_profilo(p)
  from .prove_boolean_ab import verifica_persistente
  persistent=verifica_persistente(cat,p,piano['seme'],target,proofs,ModelloAB,contesto,component_ids)

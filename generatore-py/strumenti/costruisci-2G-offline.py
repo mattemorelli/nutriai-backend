@@ -1,7 +1,9 @@
 """Costruzione atomica OFFLINE della 2G; nessun modulo DB importato."""
-import argparse,collections,copy,hashlib,json,math,re
+import argparse,collections,copy,hashlib,json,math,re,sys
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--work',type=Path,required=True);a=p.parse_args();R=a.repo;W=a.work
+sys.path.insert(0,str(R.resolve()/'generatore-py'))
+from quadrio_gen.catalogo import carica
 def read(p):return json.loads(p.read_text())
 def write(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -103,7 +105,7 @@ for fid,row in stage.items():
   elif replace:row['valori'][field]=None;row['provenienza'].pop(field,None)
   row['valori'][field+'_stimato']=bool(pr and v is not None)
 
-classes=read(R/'generatore-py/dati/classificazione.json')['alimenti'];cats=collections.defaultdict(set)
+classes=carica(source,sha(source)).classificazione;cats=collections.defaultdict(set)
 for c in tab['categorie_alimenti']['righe']:cats[c['food_id']].add(c['categoria'])
 leaf=re.compile(r'spinac|biet|cicori|scarol|indivi|valerian|rucol|cavol|kale|crescione',re.I)
 critical_groups={'carne_rossa','carne_bianca','pesce_fresco','pesce_conservato','crostacei_molluschi','legumi','farina_legumi','tofu_tempeh','formaggio_leggero','formaggio_grasso','latte','yogurt','pasta_riso','pane','farine_cereali','polenta','cereali_colazione','fette_biscottate','biscotti_secchi'}
