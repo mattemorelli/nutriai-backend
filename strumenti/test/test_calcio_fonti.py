@@ -233,11 +233,10 @@ class FlussoTest(unittest.TestCase):
             elenco = temporanea / "elenco.json"
             elenco.write_text(json.dumps(dict.fromkeys(target, 1)))
             destinazione = temporanea / "nuova.json"
-            with patch.object(calcio, "FOTOGRAFIA", originale), patch.object(
-                calcio, "FOTOGRAFIA_CALCIO", destinazione
-            ), patch.object(
+            with patch.object(
                 sys, "argv", ["calcio-fonti.py", "abbina", "--cache", str(cache), "--uscita",
-                              str(temporanea), "--elenco", str(elenco), "--manuali", str(percorso)]
+                              str(temporanea), "--elenco", str(elenco), "--manuali", str(percorso),
+                              "--base", str(originale), "--foto-uscita", str(destinazione)]
             ), patch("sys.stdout"):
                 self.assertEqual(calcio.main(), 0)
 
@@ -270,6 +269,55 @@ class FlussoTest(unittest.TestCase):
             self.assertNotIn("manuale_crea", automatici)
             self.assertIn("| Acciuga, preparazione incerta | Acciuga o alice | manuale_crea |", manuali)
             self.assertIn("| Caramelle tipo mou | mou |", non_trovati.split("## Ambigui")[0])
+
+    def test_manuale_forzato_sostituisce_usda_offline(self):
+        id_ = "167942"
+        riga = alimento(id_, "Acciuga, preparazione incerta")
+        with tempfile.TemporaryDirectory() as nome, patch.object(calcio, "urlopen") as rete:
+            temporanea = Path(nome)
+            cache = temporanea / "cache"
+            shutil.copytree(FIXTURE, cache)
+            food_csv = cache / "usda" / calcio.USDA_DIR / "food.csv"
+            food_csv.write_text(food_csv.read_text().replace(
+                "Crackers, saltines, whole wheat (includes multi-grain)", "Fish, anchovy, raw",
+            ))
+            percorso = temporanea / "manuali.json"
+            destinazione = temporanea / "nuova.json"
+            for forza, codice, fonte, valore, livello in (
+                (False, "120010", calcio.USDA, 0, "A"),
+                (True, "999999", calcio.USDA, 0, "A"),
+                (True, "120010", "CREA", 148, "M"),
+            ):
+                with self.subTest(forza=forza, codice=codice):
+                    percorso.write_text(json.dumps({
+                        id_: {"fonte": "CREA", "codice": codice, "forza": forza},
+                    }))
+                    dati = {"tabelle": {"foods": {"righe": [dict(riga, micronutrienti_fonti={})]}}}
+                    calcio.abbina(
+                        cache, temporanea, dati, {id_: 1}, {id_: riga}, destinazione,
+                        calcio.leggi_manuali(percorso),
+                    )
+                    record, = json.loads((temporanea / "calcio-valori.json").read_text())
+                    self.assertEqual(
+                        (record["stato"], record["fonte"], record["valore"], record["livello"]),
+                        ("risolto", fonte, valore, livello),
+                    )
+                    fotografia = json.loads(destinazione.read_text())
+                    pubblicato, = fotografia["tabelle"]["foods"]["righe"]
+                    self.assertEqual(pubblicato[calcio.CALCIO], valore)
+                    if livello == "M":
+                        nota = "abbinamento scelto a mano (forzato su CREA): Acciuga o alice"
+                        self.assertEqual(record["nota"], nota)
+                        self.assertEqual(pubblicato["micronutrienti_fonti"][calcio.CALCIO]["motivazione"], nota)
+                        scartato = record["altra_fonte"]
+                        self.assertEqual(
+                            (scartato["fonte"], scartato["codice_voce"], scartato["valore"], scartato["livello"]),
+                            (calcio.USDA, id_, 0, "A"),
+                        )
+                        report = (temporanea / "calcio-valori.md").read_text()
+                        forzati = report.split("## Forzati")[1].split("##")[0]
+                        self.assertIn(f"| 148 | 0 | {calcio.USDA} |", forzati)
+            rete.assert_not_called()
 
     def test_scarica_mock_idempotente_solo_candidati(self):
         buffer = io.BytesIO()

@@ -595,12 +595,18 @@ def leggi_manuali(percorso):
         codice = str(scelta.get("codice")) if isinstance(scelta, dict) else ""
         if fonte not in ("CREA", USDA) or not re.fullmatch(r"[0-9]+", codice):
             raise ValueError(f"{percorso}: fonte o codice non validi per {id_}")
-        manuali[id_] = (fonte, codice)
+        forza = scelta.get("forza", False)
+        if not isinstance(forza, bool):
+            raise ValueError(f"{percorso}: forza deve essere un booleano per {id_}")
+        manuali[id_] = (fonte, codice, forza)
     return manuali
 
 
 def abbina_manuale(record, scelta, crea, indice, schede, usda):
-    fonte, codice = scelta
+    fonte, codice = scelta[:2]
+    sostituisce = record["stato"] == "risolto"
+    if sostituisce and scelta[2:] != (True,):
+        return
     if fonte == "CREA":
         percorso = crea / f"{codice}.html"
         voce = schede.get(codice)
@@ -616,12 +622,21 @@ def abbina_manuale(record, scelta, crea, indice, schede, usda):
 
     if voce and voce.valore is not None and voce.nome:
         nota = f"abbinamento scelto a mano: {voce.nome}"
+        if sostituisce:
+            automatico = record["verifica_fonti"][record["fonte"]]
+            record["altra_fonte"] = dict(automatico, nota=record["nota"])
+            record.pop("differenza_assoluta", None)
+            record.pop("differenza_percentuale_su_usda", None)
+            nota = f"abbinamento scelto a mano (forzato su {fonte}): {voce.nome}"
         record.update(dettaglio(voce), livello="M", stato="risolto", nota=nota)
         record["verifica_fonti"][fonte] = dict(dettaglio(voce), livello="M", nota=nota)
     else:
         if voce:
             motivo = voce.problema or "nome della voce assente dalla scheda"
         nota = f"Abbinamento manuale {fonte} {codice}: {motivo}"
+        if sostituisce:
+            record["nota"] += f" | {nota}"
+            return
         record.update(stato="non trovato", livello=None, nota=nota)
         verifica = dettaglio(voce) if voce else {"codice_voce": codice}
         record["verifica_fonti"][fonte] = dict(verifica, livello=None, nota=nota)
@@ -631,7 +646,7 @@ def serializza(dati):
     return (json.dumps(dati, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
 
 
-def leggi_input(fotografia, elenco):
+def leggi_input(fotografia=FOTOGRAFIA, elenco=ELENCO):
     originale = fotografia.read_bytes()
     dati = json.loads(originale)
     if serializza(dati) != originale:
@@ -704,7 +719,15 @@ def markdown(risultati):
         *tabella(
             ("Alimento", "Nome voce", "ID", "Piatti", "Categoria", "mg", "Fonte", "Codice"),
             ((r["name_it"], r["nome_voce"], r["food_id"], r["n_piatti"], r["categoria"],
-              r["valore"], r["fonte"], r["codice_voce"]) for r in risolti if r["livello"] == "M"),
+              r["valore"], r["fonte"], r["codice_voce"])
+             for r in risolti if r["livello"] == "M" and r["altra_fonte"] is None),
+        ),
+        "", "## Forzati", "",
+        *tabella(
+            intestazione + ("Valore nuovo (mg)", "Valore automatico scartato (mg)", "Fonte automatica",
+                            "Nota"),
+            (base(r) + (r["valore"], r["altra_fonte"]["valore"], r["altra_fonte"]["fonte"], r["nota"])
+             for r in risolti if r["livello"] == "M" and r["altra_fonte"] is not None),
         ),
         "", "## Non trovati", "",
         *tabella(intestazione + ("Motivo",),
@@ -757,7 +780,8 @@ def scarica(cache, target, manuali=None):
     rete.scarica(INDICE, crea / "indice.html")
     indice = leggi_indice((crea / "indice.html").read_text(encoding="utf-8-sig"))
     candidati = {v.codice: v for r in target.values() for v in voci_crea_candidate(r, indice)}
-    for fonte, codice in (manuali or {}).values():
+    for scelta in (manuali or {}).values():
+        fonte, codice = scelta[:2]
         if fonte == "CREA":
             candidati[codice] = indice.get(codice, Voce(fonte, codice, ""))
     for codice, voce in sorted(candidati.items()):
@@ -784,7 +808,7 @@ def abbina(cache, uscita, dati, ids, target, destinazione, manuali=None):
     usda = leggi_usda(cache / "usda" / USDA_DIR)
     candidati = {id_: voci_crea_candidate(riga, indice) for id_, riga in target.items()}
     manuali = manuali or {}
-    codici_manuali_crea = {codice for fonte, codice in manuali.values() if fonte == "CREA"}
+    codici_manuali_crea = {scelta[1] for scelta in manuali.values() if scelta[0] == "CREA"}
     schede = {}
     mancanti = set()
     for voce in {v.codice: v for voci in candidati.values() for v in voci}.values():
@@ -804,7 +828,7 @@ def abbina(cache, uscita, dati, ids, target, destinazione, manuali=None):
         else:
             esito_crea = abbina_nome(riga, [schede[v.codice] for v in candidati[id_]])
         record = risolvi(riga, ids[id_], esito_crea, abbina_usda(riga, usda))
-        if record["stato"] != "risolto" and id_ in manuali:
+        if id_ in manuali:
             abbina_manuale(record, manuali[id_], crea, indice, schede, usda)
         risultati.append(record)
     risultati.sort(key=lambda r: (r["categoria"] != "rilevante", -r["n_piatti"], normalizza(r["name_it"]), str(r["food_id"])))
@@ -822,19 +846,25 @@ def main():
     offline = comandi.add_parser("abbina", help="Usa solo la cache e scrive i report e la nuova fotografia")
     for comando in (download, offline):
         comando.add_argument("--cache", type=Path, required=True)
+        comando.add_argument("--base", type=Path, default=FOTOGRAFIA, help="Fotografia di partenza")
         comando.add_argument("--elenco", type=Path, default=ELENCO, help="Percorso alternativo dell'elenco ID")
-        comando.add_argument("--manuali", type=Path, help="File JSON di abbinamenti manuali per food_id")
+        comando.add_argument("--manuali", type=Path,
+                             help='File JSON per food_id. "forza": true sostituisce anche gli esiti automatici')
     offline.add_argument("--uscita", type=Path, required=True)
+    offline.add_argument("--foto-uscita", type=Path, default=FOTOGRAFIA_CALCIO,
+                         help="Destinazione della fotografia con il calcio aggiornato")
     args = parser.parse_args()
     try:
-        dati, ids, target = leggi_input(FOTOGRAFIA, args.elenco)
+        if args.comando == "abbina" and args.base.resolve() == args.foto_uscita.resolve():
+            raise ValueError("La fotografia di uscita deve essere diversa dalla base")
+        dati, ids, target = leggi_input(args.base, args.elenco)
         manuali = leggi_manuali(args.manuali)
         if args.comando == "scarica":
             print(f"Cache pronta: {scarica(args.cache, target, manuali)} schede CREA e CSV USDA SR Legacy.")
         else:
-            risultati = abbina(args.cache, args.uscita, dati, ids, target, FOTOGRAFIA_CALCIO, manuali)
+            risultati = abbina(args.cache, args.uscita, dati, ids, target, args.foto_uscita, manuali)
             print(f"Risolti {sum(r['stato'] == 'risolto' for r in risultati)}/{len(risultati)} alimenti. "
-                  f"Report in {args.uscita}, fotografia in {FOTOGRAFIA_CALCIO}.")
+                  f"Report in {args.uscita}, fotografia in {args.foto_uscita}.")
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as errore:
         print(f"Errore: {errore}", file=sys.stderr)
         return 1
