@@ -77,6 +77,10 @@ function riassunto(r) {
 async function esegui(args) {
   const {riprendi,...filtri} = opzioni(args);
   const fotografia = fotografiaCorrente(), foto = carica(fotografia);
+  for (const [file,hash] of Object.entries(foto.codice)) {
+    if (sha(fs.readFileSync(path.join(ROOT,file)))!==hash)
+      throw new Error('Codice diverso dalla fotografia: '+file);
+  }
   const meta = {adattatore:'python-due-fasi',variabile,catalogo:path.relative(ROOT,fotografia),
     sha256:sha(fs.readFileSync(fotografia)),
     commit:execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()};
@@ -128,3 +132,4 @@ async function esegui(args) {
   if (r.corse.some(c=>c.esito==='FALLISCE')) process.exitCode = 1;
 }
 if (require.main===module) esegui(process.argv.slice(2)).catch(e=>{ console.error(e); process.exitCode=1; });
+module.exports = {esegui};

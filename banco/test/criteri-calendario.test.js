@@ -7,7 +7,7 @@ const foto = require('../catalogo/2026-12-13-allineato.json');
 const p01 = require('../profili.json')[0];
 // Le quattro corse originali fissano data, ingredienti e stati. Nessun solve nei test.
 function piano(s) {
-  const leggi = nome => structuredClone(require('../risultati/calendario-2026-12-17T10-43-00.393Z/P01-'+nome+'-101.json').piano);
+  const leggi = nome => structuredClone(require('./supporto/calendario-P01-'+nome+'-101.json').piano);
   if (s!=='tutti') return leggi(s);
   const a = leggi('pranzo_e_cena'), b = leggi('solo_colazione');
   a.giorni.forEach((g,i)=>g.pasti.unshift(...b.giorni[i].pasti));
