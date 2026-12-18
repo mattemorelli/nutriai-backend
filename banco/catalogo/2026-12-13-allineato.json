@@ -206579,7 +206579,7 @@
   "query_sha256": "76bf869609686c69f44a28d06326eca62db9793565c309dae125a8515b4f61d5",
   "dimensione_pagina": 500,
   "codice": {
-    "genera.js": "30072ca3bd8e8d6399ccdaf9897fab1a06a0cbd8830a09ec3218923aa40af4ae",
+    "genera.js": "de93a4b959d8e75bdf8266258e804a1adbbea67331bc17f1f401249452639d2a",
     "fabbisogno.js": "8853813015590bbfbadbc1c602adb43808bacc2cf01828edc0cfc85c422a2055",
     "gruppi-porzioni.js": "f053052d16ae156f342228f1cea5541eddd26d8f8e78499a3ad745a85ddcd0b1",
     "modelli-pasto.js": "8f866924ffc48af4fc3988f64ab507ce2901b8db3ed654c0af5cfb79713d8acf"
