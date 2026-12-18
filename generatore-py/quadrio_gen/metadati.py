@@ -6,6 +6,10 @@ from . import regole as R
 UOVA_STRAPAZZATE_CON_PANE = 'c0000001-0000-0000-0000-000000000004'
 
 
+def pane_ammesso_a_colazione(dish_id):
+    return dish_id == UOVA_STRAPAZZATE_CON_PANE
+
+
 def gruppo_proteico(ingredienti,catalogo):
     valori=[(catalogo.foods[i['food_id']]['protein_100g']*i['grams']/100,i) for i in ingredienti]
     valori=sorted((v for v in valori if v[0]>0),key=lambda v:-v[0])

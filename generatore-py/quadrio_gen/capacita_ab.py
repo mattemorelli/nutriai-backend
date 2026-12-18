@@ -5,7 +5,7 @@ from math import ceil, floor
 
 from . import ab, regole as R
 from .calendario import da_profilo, normalizza
-from .metadati import minuti_pasto, pranzo_fuori_il
+from .metadati import minuti_pasto, pane_ammesso_a_colazione, pranzo_fuori_il
 
 
 PROTEINA = 1
@@ -145,7 +145,7 @@ def limite(cat, profilo):
             slot = 'principale'
         elif slot == 'contorno':
             slot = r.gruppo_contorno
-        elif slot == 'colazione' and pane:
+        elif slot == 'colazione' and pane and not pane_ammesso_a_colazione(d['id']):
             continue
         if slot is None:
             continue

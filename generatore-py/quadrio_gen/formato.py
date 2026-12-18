@@ -5,7 +5,7 @@ from .alimenti_ab import frutta_fresca, frutta_verdura
 from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL
 from .catalogo import CAMPI,ricette_riservate
 from .nutrienti import ricostruisci
-from .metadati import UOVA_STRAPAZZATE_CON_PANE,modello,minuti_pasto,pranzo_fuori_il
+from .metadati import modello,minuti_pasto,pane_ammesso_a_colazione,pranzo_fuori_il
 from .modello import proteine_minime
 from . import regole as R
 
@@ -93,7 +93,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
                     if gr=='olio':olio_p+=g
                     if gr=='pane':
                         pane_p+=g
-                        if m['tipo']=='colazione' and g>0 and d['dish_id']!=UOVA_STRAPAZZATE_CON_PANE:raise ValueError('Ricontrollo esatto: pane colazione')
+                        if m['tipo']=='colazione' and g>0 and not pane_ammesso_a_colazione(d['dish_id']):raise ValueError('Ricontrollo esatto: pane colazione')
             if R.FRUTTA_FRESCA_PASTO is not None and frutta_p>R.FRUTTA_FRESCA_PASTO:raise ValueError('Ricontrollo esatto: frutta fresca pasto')
             if R.PANE_PASTO is not None and pane_p>R.PANE_PASTO:raise ValueError('Ricontrollo esatto: pane pasto')
             if olio_p>R.OLIO_PASTO:raise ValueError('Ricontrollo esatto: olio pasto')
