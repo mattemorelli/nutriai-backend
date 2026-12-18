@@ -7,7 +7,6 @@ massima. Il modello completo rimane libero di scegliere tutti i piatti.
 from fractions import Fraction as F
 from math import floor,ceil
 from . import regole as R
-from .modello import proteine_minime
 
 
 def aggiungi(w,m,idx,attivi=None,zeri=()):
@@ -17,6 +16,7 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
         if w.diagnostica and attivi is None:c.only_enforce_if([idx[w.assunzioni[g].index] for g in gruppi])
         return c
     dati={};en={g:[[],[]] for g in range(1,8)};pr={g:[[],[]] for g in range(1,8)};pasti={};U=1_000_000
+    energia_pasti = {chiave: [[], [], []] for chiave in w.pasti} if w.parziale else {}
     for v in w.voci:
         if v.scelta.index in zeri:continue
         r=v.ricetta;d=r.riga;rid=d['id'];s=idx[v.scelta.index]
@@ -37,6 +37,10 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
             coeff=sum(c for x,c in v.nutrienti[campo] if x.index==v.fattore.index)
             store[v.giorno][0].append((s,ceil(F(coeff*hi*U,R.SCALA_NUTRIENTI))))
             store[v.giorno][1].append((s,ceil(F(coeff*hn*U,R.SCALA_NUTRIENTI))))
+        if w.parziale:
+            energia = energia_pasti[v.giorno,v.pasto]
+            energia[0].append(en[v.giorno][0][-1])
+            energia[1].append(en[v.giorno][1][-1])
         z=pasti.setdefault((v.giorno,v.pasto),{'tipi':{},'massa':[[],[]],'minimo':[]})
         mass=[max(0,ceil((r.peso*R.PORZIONE_MIN-nonolio*F(h,R.FATTORE_SCALA))*R.SCALA_OLIO)) for h in (hi,hn)]
         minimo=ceil(min(F(R.OLIO_MINIMO_G),raw*R.PORZIONE_MIN)*R.SCALA_OLIO)
@@ -64,22 +68,45 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
             for j,gruppi in [(0,['porzioni']),(1,['porzioni','modelli'])]:regola(gruppi,o>=somma(t['massa'][j]))
             regola(['porzioni','olio_minimo'],o>=somma(t['minimo']))
             olio_en[g].append((o,t['co']['kcal']));olio_pr[g].append((o,t['co']['proteine_g']))
+            if w.parziale:
+                energia_pasti[g,p][2].append((o,t['co']['kcal']))
         regola(['olio'],sum(vv)<=R.OLIO_PASTO*R.SCALA_OLIO)
         for j,gruppi in [(0,['porzioni']),(1,['porzioni','modelli'])]:regola(gruppi,sum(vv)>=somma(z['massa'][j]))
         regola(['porzioni','olio_minimo'],sum(vv)>=somma(z['minimo']))
     ee=[]
     for g in range(1,8):
         regola(['olio'],sum(oli_giorno[g])<=R.OLIO_GIORNO*R.SCALA_OLIO)
-        e=m.new_int_var(0,ceil((w.kcal*(1+R.TOLLERANZA_GIORNO)-R.MARGINE_KCAL)*1000),f'energia_disponibile_{g}')
+        minimo, massimo = w.fascia_calorica_giorno(g)
+        e=m.new_int_var(0,ceil(massimo*1000),f'energia_disponibile_{g}')
+        ee.append(e)
+        if not w.quote_giorni[g]:
+            continue
         regola(['porzioni'],e*1000<=somma(en[g][0])+somma(olio_en[g])+999)
         regola(['porzioni','modelli'],e*1000<=somma(en[g][1])+somma(olio_en[g])+999)
-        regola(['calorie'],e>=ceil((w.kcal*(1-R.TOLLERANZA_GIORNO)+R.MARGINE_KCAL)*1000))
-        pmin=ceil((proteine_minime(w.profilo)+R.MARGINE_G)*U)
+        regola(['calorie'],e>=ceil(minimo*1000))
+        pmin=ceil(w.minimo_proteico_giorno(g)*U)
         regola(['porzioni','proteine_minime'],somma(pr[g][0])+somma(olio_pr[g])>=pmin)
         regola(['porzioni','modelli','proteine_minime'],somma(pr[g][1])+somma(olio_pr[g])>=pmin)
-        ee.append(e)
-    regola(['calorie'],sum(ee)>=ceil((w.kcal*(1-R.TOLLERANZA_MEDIA)+R.MARGINE_KCAL)*R.GIORNI*1000))
-    regola(['calorie'],sum(ee)<=ceil((w.kcal*(1+R.TOLLERANZA_MEDIA)-R.MARGINE_KCAL)*R.GIORNI*1000)+R.GIORNI)
+        if w.parziale:
+            richiesti = w.calendario.pasti_richiesti(g)
+            ep = []
+            for (giorno, pasto), (en_hi, en_hn, en_olio) in energia_pasti.items():
+                if giorno != g:
+                    continue
+                # Gli spuntini contribuiscono al giorno senza una fascia propria.
+                lo, hi = w.fascia_calorica_pasto(pasto) if pasto in richiesti else (0, massimo)
+                x = m.new_int_var(0,ceil(hi*1000),f'energia_pasto_disponibile_{g}_{pasto}')
+                ep.append(x)
+                regola(['porzioni'],x*1000<=somma(en_hi)+somma(en_olio)+999)
+                regola(['porzioni','modelli'],x*1000<=somma(en_hn)+somma(en_olio)+999)
+                if pasto in richiesti:
+                    regola(['calorie'],x>=ceil(lo*1000))
+            regola(['calorie'],e<=sum(ep))
+    if w.D:
+        minimo, massimo = w.fascia_calorica_settimana()
+        regola(['calorie'],sum(ee)>=ceil(minimo*1000))
+        # Ogni giorno attivo può arrotondare al millesimo superiore.
+        regola(['calorie'],sum(ee)<=ceil(massimo*1000)+len(w.giorni_attivi))
     return ee
 
 
