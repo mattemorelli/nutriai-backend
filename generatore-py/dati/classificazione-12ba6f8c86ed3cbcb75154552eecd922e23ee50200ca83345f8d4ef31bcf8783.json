@@ -195,7 +195,7 @@
       "gruppo_regex": "pesce"
     },
     "172475": {
-      "gruppo": "tofu_tempeh",
+      "gruppo": "legumi",
       "gruppo_regex": "legumi"
     },
     "172738": {
@@ -863,7 +863,7 @@
       "gruppo_regex": null
     },
     "tempeh_it": {
-      "gruppo": "tofu_tempeh",
+      "gruppo": "legumi",
       "gruppo_regex": "legumi"
     },
     "timo_it": {
@@ -871,7 +871,7 @@
       "gruppo_regex": null
     },
     "tofu_it": {
-      "gruppo": "tofu_tempeh",
+      "gruppo": "legumi",
       "gruppo_regex": "legumi"
     },
     "tonno_fresco_it": {
@@ -936,5 +936,5 @@
     }
   },
   "fonte_classificazione": "Stessi580alimenti della2F;nuovi campi2G verificati riga per riga,nessuna categoria cambiata.",
-  "origine_classificazione": "Lancio Italia (18 dic): la classificazione in uso (commit e242a36, NON rigenerata dal codice di main) ristretta ai 232 alimenti della fotografia lancio-italia. Valori identici a quelli precedenti per ogni alimento."
+  "origine_classificazione": "Lancio Italia (18 dic): la classificazione in uso (commit e242a36, NON rigenerata dal codice di main) ristretta ai 232 alimenti della fotografia lancio-italia. Valori identici a quelli precedenti per ogni alimento. Tofu sodo (172475), tofu e tempeh: gruppo 'legumi' secondo le Linee guida per una sana alimentazione CREA 2018 (PDF 'LINEE-GUIDA DEFINITIVO', pag. 134 del PDF, tabella porzioni, nota (6): 'Legumi: fanno parte di questo gruppo anche i derivati della soia (es. tofu e tempeh) e la porzione è 100g'). Nessun piatto Italia li usa: nessun effetto sui piani."
 }
