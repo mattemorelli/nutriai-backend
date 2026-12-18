@@ -1,0 +1,18 @@
+== RIP 1
+Profilo P26: avvio (3 semi)
+  P26/101: PASSA, 0 violazioni
+  P26/202: PASSA, 0 violazioni
+  P26/303: PASSA, 0 violazioni
+Profilo P26: PASSA
+== RIP 2
+Profilo P26: avvio (3 semi)
+  P26/101: PASSA, 0 violazioni
+  P26/202: PASSA, 0 violazioni
+  P26/303: PASSA, 0 violazioni
+Profilo P26: PASSA
+== RIP 3
+Profilo P26: avvio (3 semi)
+  P26/101: PASSA, 0 violazioni
+  P26/202: PASSA, 0 violazioni
+  P26/303: PASSA, 0 violazioni
+Profilo P26: PASSA
