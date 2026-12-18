@@ -64,3 +64,37 @@ def test_coordinatore_conserva_la_prova_infeasible_dell_integrale_iniziale(monke
     assert prova['status'] == 'INFEASIBLE'
     assert prova['tempo_ms'] == 250
     assert prova['integrale_iniziale'] == {'esito': 'INFEASIBLE', 'tempo_ms': 250}
+
+
+def test_prova_del_solo_gradino_stretto_non_vale_come_impossibilita(monkeypatch):
+    """INFEASIBLE sul gradino 0 (senza allentamenti) non esclude i gradini piu' larghi non conclusi."""
+    richiesta = {'kcal': 1600, 'seme': 101, 'protein_g_min': 66}
+    istante = 100.
+
+    def integrale(request, modello, inizio, scadenza, prove, *, seme_solver, hint_integrale):
+        nonlocal istante
+        istante += .25
+        return None
+
+    def attendi(dati, gradini, scadenza):
+        risultati = {}
+        for step, workers in gradini:
+            if step == 0:
+                out = df._cerca_gradino(richiesta, None, dati['inizio'], dati['deadline'], step, workers)
+            else:
+                out = df._senza_piano(richiesta, dati['inizio'], 'UNKNOWN')
+            risultati[step] = out, None
+        return risultati, False
+
+    monkeypatch.setattr(df, 'time', SimpleNamespace(monotonic=lambda: istante))
+    monkeypatch.setattr(servizio_ab, 'prepara_richiesta', lambda request, cat: (cat, request, []))
+    monkeypatch.setattr(df.capacita_ab, 'limite', lambda *args: {'impossibile': False})
+    monkeypatch.setattr(ab, 'contesto', lambda *args: nullcontext())
+    monkeypatch.setattr(ab, 'ModelloAB', lambda *args: SimpleNamespace(step=args[-1]))
+    monkeypatch.setattr(servizio_ab, 'esegui_modello', integrale)
+    monkeypatch.setattr(df, '_prepara_hint_integrale', lambda *args, **kwargs: ({}, df.NON_FATTIBILE))
+    monkeypatch.setattr(df, '_attendi_gradini', attendi)
+
+    out = df.genera_due_fasi(richiesta, None, schema_gradini='tutti_insieme')
+
+    assert out['motivo']['status'] == 'UNKNOWN'

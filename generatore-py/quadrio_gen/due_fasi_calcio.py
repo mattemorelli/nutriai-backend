@@ -393,9 +393,12 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
     else:
         esiti = [risultati.get(step, (None, None))[0] for step, _ in gradini]
         stati = [out['motivo']['status'] if out is not None else 'INTERROTTO' for out in esiti]
+        # La prova vale solo se viene dal gradino piu' largo: un gradino piu' stretto
+        # impossibile non esclude un piano con piu' allentamenti.
+        piu_largo = max(step for step, _ in gradini)
         prova_iniziale = any(
             esito['diagnostica'].get('due_fasi_tempi', {}).get('integrale_iniziale', {}).get('esito') == 'INFEASIBLE'
-            for esito in esiti if esito is not None
+            for (step, _), esito in zip(gradini, esiti) if esito is not None and step == piu_largo
         )
         status = ('IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati)
                   else 'INFEASIBLE' if prova_iniziale or all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
