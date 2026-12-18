@@ -1,0 +1,88 @@
+{
+ "167755": {
+  "fonte": "CREA",
+  "codice": "007740",
+  "forza": true
+ },
+ "167762": {
+  "fonte": "CREA",
+  "codice": "007730",
+  "forza": true
+ },
+ "167787": {
+  "fonte": "USDA SR Legacy",
+  "codice": "167787"
+ },
+ "167793": {
+  "fonte": "USDA SR Legacy",
+  "codice": "167793"
+ },
+ "169092": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169092"
+ },
+ "169097": {
+  "fonte": "CREA",
+  "codice": "008000"
+ },
+ "169868": {
+  "fonte": "CREA",
+  "codice": "135030",
+  "forza": true
+ },
+ "169928": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169928"
+ },
+ "169949": {
+  "fonte": "CREA",
+  "codice": "007340",
+  "forza": true
+ },
+ "170075": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170075"
+ },
+ "170929": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170929"
+ },
+ "171315": {
+  "fonte": "USDA SR Legacy",
+  "codice": "171315"
+ },
+ "171321": {
+  "fonte": "USDA SR Legacy",
+  "codice": "171321"
+ },
+ "171719": {
+  "fonte": "CREA",
+  "codice": "007710",
+  "forza": true
+ },
+ "173177": {
+  "fonte": "USDA SR Legacy",
+  "codice": "173177"
+ },
+ "173471": {
+  "fonte": "USDA SR Legacy",
+  "codice": "173471"
+ },
+ "173475": {
+  "fonte": "CREA",
+  "codice": "006810",
+  "forza": true
+ },
+ "cardamomo_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170919"
+ },
+ "latte_capra_it": {
+  "fonte": "CREA",
+  "codice": "130010"
+ },
+ "tofu_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "174290"
+ }
+}

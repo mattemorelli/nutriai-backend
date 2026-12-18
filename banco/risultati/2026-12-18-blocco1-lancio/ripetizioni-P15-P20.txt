@@ -1,0 +1,37 @@
+== P15 RIP 1
+Profilo P15: avvio (3 semi)
+  P15/101: PASSA, 0 violazioni
+  P15/202: PASSA, 0 violazioni
+  P15/303: PASSA, 0 violazioni
+Profilo P15: PASSA
+== P15 RIP 2
+Profilo P15: avvio (3 semi)
+  P15/101: FALLISCE, 0 violazioni
+  P15/202: FALLISCE, 0 violazioni
+  P15/303: PASSA, 0 violazioni
+Profilo P15: FALLISCE
+== P15 RIP 3
+Profilo P15: avvio (3 semi)
+  P15/101: FALLISCE, 0 violazioni
+  P15/202: PASSA, 0 violazioni
+  P15/303: PASSA, 0 violazioni
+Profilo P15: FALLISCE
+== P20 RIP 1
+Profilo P20: avvio (3 semi)
+  P20/101: PASSA, 0 violazioni
+  P20/202: PASSA, 0 violazioni
+  P20/303: PASSA, 0 violazioni
+Profilo P20: PASSA
+== P20 RIP 2
+Profilo P20: avvio (3 semi)
+  P20/101: PASSA, 0 violazioni
+  P20/202: PASSA, 0 violazioni
+  P20/303: PASSA, 0 violazioni
+Profilo P20: PASSA
+== P20 RIP 3
+Profilo P20: avvio (3 semi)
+  P20/101: PASSA, 0 violazioni
+  P20/202: PASSA, 0 violazioni
+  P20/303: PASSA, 0 violazioni
+Profilo P20: PASSA
+FINE

@@ -1,0 +1,1040 @@
+[
+  {
+    "food_id": "latte_capra_it",
+    "name_it": "Latte di capra",
+    "n_piatti": 0,
+    "categoria": "rilevante",
+    "valore": 141,
+    "fonte": "CREA",
+    "codice_voce": "130010",
+    "nome_voce": "Latte di capra",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/130010",
+    "livello": "M",
+    "altra_fonte": null,
+    "nota": "abbinamento scelto a mano: Latte di capra",
+    "stato": "risolto",
+    "candidati": [
+      {
+        "fonte": "CREA",
+        "codice_voce": "130010",
+        "nome_voce": "Latte di capra",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/130010",
+        "valore": 141,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100
+      },
+      {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "171278",
+        "nome_voce": "Milk, goat, fluid, with added vitamin D",
+        "url": "https://fdc.nal.usda.gov/food-details/171278/nutrients",
+        "valore": 134,
+        "origine_dato": null,
+        "parte_edibile_percento": null
+      }
+    ],
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "130010",
+        "nome_voce": "Latte di capra",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/130010",
+        "valore": 141,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano: Latte di capra"
+      },
+      "USDA SR Legacy": {
+        "livello": "C",
+        "nota": "Identità, variante o stato non verificabili"
+      }
+    },
+    "origine_dato": "A",
+    "parte_edibile_percento": 100
+  },
+  {
+    "food_id": "169868",
+    "name_it": "Latte scremato",
+    "n_piatti": 0,
+    "categoria": "rilevante",
+    "valore": 125,
+    "fonte": "CREA",
+    "codice_voce": "135030",
+    "nome_voce": "Latte di vacca, pastorizzato, scremato",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/135030",
+    "livello": "M",
+    "altra_fonte": {
+      "fonte": "USDA SR Legacy",
+      "codice_voce": "169868",
+      "nome_voce": "Milk, fluid, nonfat, calcium fortified (fat free or skim)",
+      "url": "https://fdc.nal.usda.gov/food-details/169868/nutrients",
+      "valore": 204,
+      "origine_dato": null,
+      "parte_edibile_percento": null,
+      "livello": "A",
+      "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Identità, variante o stato non verificabili"
+    },
+    "nota": "abbinamento scelto a mano (forzato su CREA): Latte di vacca, pastorizzato, scremato",
+    "stato": "risolto",
+    "candidati": [
+      {
+        "fonte": "CREA",
+        "codice_voce": "135020",
+        "nome_voce": "Latte di vacca, pastorizzato, parzialmente scremato",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/135020",
+        "valore": 120,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100
+      },
+      {
+        "fonte": "CREA",
+        "codice_voce": "135030",
+        "nome_voce": "Latte di vacca, pastorizzato, scremato",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/135030",
+        "valore": 125,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100
+      },
+      {
+        "fonte": "CREA",
+        "codice_voce": "135820",
+        "nome_voce": "Latte di vacca, UHT, parzialmente scremato",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/135820",
+        "valore": 120,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100
+      }
+    ],
+    "origine_dato": "A",
+    "parte_edibile_percento": 100,
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "135030",
+        "nome_voce": "Latte di vacca, pastorizzato, scremato",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/135030",
+        "valore": 125,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano (forzato su CREA): Latte di vacca, pastorizzato, scremato"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "169868",
+        "nome_voce": "Milk, fluid, nonfat, calcium fortified (fat free or skim)",
+        "url": "https://fdc.nal.usda.gov/food-details/169868/nutrients",
+        "valore": 204,
+        "origine_dato": null,
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "173177",
+    "name_it": "Proteine del siero di latte",
+    "n_piatti": 0,
+    "categoria": "rilevante",
+    "valore": 698,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "173177",
+    "nome_voce": "Beverages, Whey protein powder isolate",
+    "url": "https://fdc.nal.usda.gov/food-details/173177/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "44",
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "173177",
+        "nome_voce": "Beverages, Whey protein powder isolate",
+        "url": "https://fdc.nal.usda.gov/food-details/173177/nutrients",
+        "valore": 698,
+        "origine_dato": "44",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "tofu_it",
+    "name_it": "Tofu",
+    "n_piatti": 0,
+    "categoria": "rilevante",
+    "valore": 282,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "174290",
+    "nome_voce": "Tofu, extra firm, prepared with nigari",
+    "url": "https://fdc.nal.usda.gov/food-details/174290/nutrients",
+    "livello": "M",
+    "altra_fonte": null,
+    "nota": "abbinamento scelto a mano: Tofu, extra firm, prepared with nigari",
+    "stato": "risolto",
+    "candidati": [
+      {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "173788",
+        "nome_voce": "HOUSE FOODS Premium Firm Tofu",
+        "url": "https://fdc.nal.usda.gov/food-details/173788/nutrients",
+        "valore": null,
+        "origine_dato": "47",
+        "parte_edibile_percento": null
+      },
+      {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "173787",
+        "nome_voce": "HOUSE FOODS Premium Soft Tofu",
+        "url": "https://fdc.nal.usda.gov/food-details/173787/nutrients",
+        "valore": null,
+        "origine_dato": "47",
+        "parte_edibile_percento": null
+      },
+      {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "167695",
+        "nome_voce": "Mayonnaise, made with tofu",
+        "url": "https://fdc.nal.usda.gov/food-details/167695/nutrients",
+        "valore": 53,
+        "origine_dato": null,
+        "parte_edibile_percento": null
+      }
+    ],
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "174290",
+        "nome_voce": "Tofu, extra firm, prepared with nigari",
+        "url": "https://fdc.nal.usda.gov/food-details/174290/nutrients",
+        "valore": 282,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano: Tofu, extra firm, prepared with nigari"
+      }
+    },
+    "origine_dato": "1",
+    "parte_edibile_percento": null
+  },
+  {
+    "food_id": "anice_stellato_it",
+    "name_it": "Anice stellato",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": null,
+    "fonte": null,
+    "codice_voce": null,
+    "nome_voce": null,
+    "url": null,
+    "livello": null,
+    "altra_fonte": null,
+    "nota": "CREA: Nessuna voce con identità e stato compatibili | USDA SR Legacy: Nessuna voce con identità e stato compatibili",
+    "stato": "non trovato",
+    "candidati": [],
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      }
+    }
+  },
+  {
+    "food_id": "169097",
+    "name_it": "Arance",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 49,
+    "fonte": "CREA",
+    "codice_voce": "008000",
+    "nome_voce": "Arance, fresche",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/008000",
+    "livello": "A",
+    "altra_fonte": {
+      "fonte": "USDA SR Legacy",
+      "codice_voce": "169097",
+      "nome_voce": "Oranges, raw, all commercial varieties",
+      "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+      "valore": 40,
+      "origine_dato": null,
+      "parte_edibile_percento": null,
+      "livello": "A",
+      "nota": ""
+    },
+    "nota": "Nome normalizzato o voce base corrispondente",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "A",
+    "parte_edibile_percento": 80,
+    "differenza_assoluta": 9,
+    "differenza_percentuale_su_usda": 22.5,
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "008000",
+        "nome_voce": "Arance, fresche",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/008000",
+        "valore": 49,
+        "origine_dato": "A",
+        "parte_edibile_percento": 80,
+        "livello": "A",
+        "nota": "Nome normalizzato o voce base corrispondente"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "169097",
+        "nome_voce": "Oranges, raw, all commercial varieties",
+        "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+        "valore": 40,
+        "origine_dato": null,
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "basilico_thai_it",
+    "name_it": "Basilico thai",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": null,
+    "fonte": null,
+    "codice_voce": null,
+    "nome_voce": null,
+    "url": null,
+    "livello": "C",
+    "altra_fonte": null,
+    "nota": "CREA: Identità, variante o stato non verificabili | USDA SR Legacy: Nessuna voce con identità e stato compatibili",
+    "stato": "ambiguo",
+    "candidati": [
+      {
+        "fonte": "CREA",
+        "codice_voce": "006800",
+        "nome_voce": "Basilico, fresco",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/006800",
+        "valore": 250,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100
+      }
+    ],
+    "verifica_fonti": {
+      "CREA": {
+        "livello": "C",
+        "nota": "Identità, variante o stato non verificabili"
+      },
+      "USDA SR Legacy": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      }
+    }
+  },
+  {
+    "food_id": "cardamomo_it",
+    "name_it": "Cardamomo",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 383,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "170919",
+    "nome_voce": "Spices, cardamom",
+    "url": "https://fdc.nal.usda.gov/food-details/170919/nutrients",
+    "livello": "B",
+    "altra_fonte": null,
+    "nota": "Token significativi corrispondenti e candidato unico. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": null,
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "170919",
+        "nome_voce": "Spices, cardamom",
+        "url": "https://fdc.nal.usda.gov/food-details/170919/nutrients",
+        "valore": 383,
+        "origine_dato": null,
+        "parte_edibile_percento": null,
+        "livello": "B",
+        "nota": "Token significativi corrispondenti e candidato unico"
+      }
+    }
+  },
+  {
+    "food_id": "171321",
+    "name_it": "Chiodi di garofano",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 632,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "171321",
+    "nome_voce": "Spices, cloves, ground",
+    "url": "https://fdc.nal.usda.gov/food-details/171321/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "1",
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "171321",
+        "nome_voce": "Spices, cloves, ground",
+        "url": "https://fdc.nal.usda.gov/food-details/171321/nutrients",
+        "valore": 632,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "171719",
+    "name_it": "Ciliegie dolci",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 30,
+    "fonte": "CREA",
+    "codice_voce": "007710",
+    "nome_voce": "Ciliege, fresche",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007710",
+    "livello": "M",
+    "altra_fonte": {
+      "fonte": "USDA SR Legacy",
+      "codice_voce": "171719",
+      "nome_voce": "Cherries, sweet, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/171719/nutrients",
+      "valore": 13,
+      "origine_dato": "1",
+      "parte_edibile_percento": null,
+      "livello": "A",
+      "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili"
+    },
+    "nota": "abbinamento scelto a mano (forzato su CREA): Ciliege, fresche",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "A",
+    "parte_edibile_percento": 86,
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "007710",
+        "nome_voce": "Ciliege, fresche",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007710",
+        "valore": 30,
+        "origine_dato": "A",
+        "parte_edibile_percento": 86,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano (forzato su CREA): Ciliege, fresche"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "171719",
+        "nome_voce": "Cherries, sweet, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/171719/nutrients",
+        "valore": 13,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "170075",
+    "name_it": "Erba cipollina disidratata",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 813,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "170075",
+    "nome_voce": "Chives, freeze-dried",
+    "url": "https://fdc.nal.usda.gov/food-details/170075/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": null,
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "170075",
+        "nome_voce": "Chives, freeze-dried",
+        "url": "https://fdc.nal.usda.gov/food-details/170075/nutrients",
+        "valore": 813,
+        "origine_dato": null,
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "estragone_it",
+    "name_it": "Estragone fresco",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": null,
+    "fonte": null,
+    "codice_voce": null,
+    "nome_voce": null,
+    "url": null,
+    "livello": null,
+    "altra_fonte": null,
+    "nota": "CREA: Nessuna voce con identità e stato compatibili | USDA SR Legacy: Nessuna voce con identità e stato compatibili",
+    "stato": "non trovato",
+    "candidati": [],
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      }
+    }
+  },
+  {
+    "food_id": "173471",
+    "name_it": "Estratto di vaniglia",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 11,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "173471",
+    "nome_voce": "Vanilla extract",
+    "url": "https://fdc.nal.usda.gov/food-details/173471/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": null,
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "173471",
+        "nome_voce": "Vanilla extract",
+        "url": "https://fdc.nal.usda.gov/food-details/173471/nutrients",
+        "valore": 11,
+        "origine_dato": null,
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "167762",
+    "name_it": "Fragola",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 35,
+    "fonte": "CREA",
+    "codice_voce": "007730",
+    "nome_voce": "Fragole, fresche",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007730",
+    "livello": "M",
+    "altra_fonte": {
+      "fonte": "USDA SR Legacy",
+      "codice_voce": "167762",
+      "nome_voce": "Strawberries, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+      "valore": 16,
+      "origine_dato": "1",
+      "parte_edibile_percento": null,
+      "livello": "A",
+      "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Identità, variante o stato non verificabili"
+    },
+    "nota": "abbinamento scelto a mano (forzato su CREA): Fragole, fresche",
+    "stato": "risolto",
+    "candidati": [
+      {
+        "fonte": "CREA",
+        "codice_voce": "206050",
+        "nome_voce": "Gelato confezionato, fior di latte, ricoperto di sorbetto alla fragola",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/206050",
+        "valore": 55,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100
+      }
+    ],
+    "origine_dato": "A",
+    "parte_edibile_percento": 94,
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "007730",
+        "nome_voce": "Fragole, fresche",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007730",
+        "valore": 35,
+        "origine_dato": "A",
+        "parte_edibile_percento": 94,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano (forzato su CREA): Fragole, fresche"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "167762",
+        "nome_voce": "Strawberries, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+        "valore": 16,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "167755",
+    "name_it": "Lampone",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 49,
+    "fonte": "CREA",
+    "codice_voce": "007740",
+    "nome_voce": "Lamponi, freschi",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007740",
+    "livello": "M",
+    "altra_fonte": {
+      "fonte": "USDA SR Legacy",
+      "codice_voce": "167755",
+      "nome_voce": "Raspberries, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167755/nutrients",
+      "valore": 25,
+      "origine_dato": "1",
+      "parte_edibile_percento": null,
+      "livello": "A",
+      "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili"
+    },
+    "nota": "abbinamento scelto a mano (forzato su CREA): Lamponi, freschi",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "A",
+    "parte_edibile_percento": 100,
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "007740",
+        "nome_voce": "Lamponi, freschi",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007740",
+        "valore": 49,
+        "origine_dato": "A",
+        "parte_edibile_percento": 100,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano (forzato su CREA): Lamponi, freschi"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "167755",
+        "nome_voce": "Raspberries, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/167755/nutrients",
+        "valore": 25,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "167793",
+    "name_it": "Mela Fuji",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 7,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "167793",
+    "nome_voce": "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)",
+    "url": "https://fdc.nal.usda.gov/food-details/167793/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "1",
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "167793",
+        "nome_voce": "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)",
+        "url": "https://fdc.nal.usda.gov/food-details/167793/nutrients",
+        "valore": 7,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "169092",
+    "name_it": "Melone cantalupo",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 9,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "169092",
+    "nome_voce": "Melons, cantaloupe, raw",
+    "url": "https://fdc.nal.usda.gov/food-details/169092/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "1",
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "169092",
+        "nome_voce": "Melons, cantaloupe, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/169092/nutrients",
+        "valore": 9,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "173475",
+    "name_it": "Menta verde",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 210,
+    "fonte": "CREA",
+    "codice_voce": "006810",
+    "nome_voce": "Menta, fresca",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/006810",
+    "livello": "M",
+    "altra_fonte": {
+      "fonte": "USDA SR Legacy",
+      "codice_voce": "173475",
+      "nome_voce": "Spearmint, fresh",
+      "url": "https://fdc.nal.usda.gov/food-details/173475/nutrients",
+      "valore": 199,
+      "origine_dato": "1",
+      "parte_edibile_percento": null,
+      "livello": "A",
+      "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Identità, variante o stato non verificabili"
+    },
+    "nota": "abbinamento scelto a mano (forzato su CREA): Menta, fresca",
+    "stato": "risolto",
+    "candidati": [
+      {
+        "fonte": "CREA",
+        "codice_voce": "006810",
+        "nome_voce": "Menta, fresca",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/006810",
+        "valore": 210,
+        "origine_dato": "B",
+        "parte_edibile_percento": 100
+      }
+    ],
+    "origine_dato": "B",
+    "parte_edibile_percento": 100,
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "006810",
+        "nome_voce": "Menta, fresca",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/006810",
+        "valore": 210,
+        "origine_dato": "B",
+        "parte_edibile_percento": 100,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano (forzato su CREA): Menta, fresca"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "173475",
+        "nome_voce": "Spearmint, fresh",
+        "url": "https://fdc.nal.usda.gov/food-details/173475/nutrients",
+        "valore": 199,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "171315",
+    "name_it": "Pepe della Giamaica",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 661,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "171315",
+    "nome_voce": "Spices, allspice, ground",
+    "url": "https://fdc.nal.usda.gov/food-details/171315/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": null,
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "171315",
+        "nome_voce": "Spices, allspice, ground",
+        "url": "https://fdc.nal.usda.gov/food-details/171315/nutrients",
+        "valore": 661,
+        "origine_dato": null,
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "169928",
+    "name_it": "Pesche gialle",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 6,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "169928",
+    "nome_voce": "Peaches, yellow, raw",
+    "url": "https://fdc.nal.usda.gov/food-details/169928/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "1",
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "169928",
+        "nome_voce": "Peaches, yellow, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/169928/nutrients",
+        "valore": 6,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "170929",
+    "name_it": "Senape in polvere",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": null,
+    "fonte": null,
+    "codice_voce": null,
+    "nome_voce": null,
+    "url": null,
+    "livello": null,
+    "altra_fonte": null,
+    "nota": "Abbinamento manuale USDA SR Legacy 170929: Calcio USDA stimato, imputato o calcolato",
+    "stato": "non trovato",
+    "candidati": [],
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "170929",
+        "nome_voce": "Spices, mustard seed, ground",
+        "url": "https://fdc.nal.usda.gov/food-details/170929/nutrients",
+        "valore": null,
+        "origine_dato": "43",
+        "parte_edibile_percento": null,
+        "livello": null,
+        "nota": "Abbinamento manuale USDA SR Legacy 170929: Calcio USDA stimato, imputato o calcolato"
+      }
+    }
+  },
+  {
+    "food_id": "167787",
+    "name_it": "Succo melagrana",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 11,
+    "fonte": "USDA SR Legacy",
+    "codice_voce": "167787",
+    "nome_voce": "Pomegranate juice, bottled",
+    "url": "https://fdc.nal.usda.gov/food-details/167787/nutrients",
+    "livello": "A",
+    "altra_fonte": null,
+    "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "1",
+    "parte_edibile_percento": null,
+    "verifica_fonti": {
+      "CREA": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "167787",
+        "nome_voce": "Pomegranate juice, bottled",
+        "url": "https://fdc.nal.usda.gov/food-details/167787/nutrients",
+        "valore": 11,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "169949",
+    "name_it": "Susine",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": 13,
+    "fonte": "CREA",
+    "codice_voce": "007340",
+    "nome_voce": "Prugne, fresche",
+    "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007340",
+    "livello": "M",
+    "altra_fonte": {
+      "fonte": "USDA SR Legacy",
+      "codice_voce": "169949",
+      "nome_voce": "Plums, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169949/nutrients",
+      "valore": 6,
+      "origine_dato": "1",
+      "parte_edibile_percento": null,
+      "livello": "A",
+      "nota": "food_id numerico corrisponde alla scheda SR Legacy. CREA: Nessuna voce con identità e stato compatibili"
+    },
+    "nota": "abbinamento scelto a mano (forzato su CREA): Prugne, fresche",
+    "stato": "risolto",
+    "candidati": [],
+    "origine_dato": "A",
+    "parte_edibile_percento": 90,
+    "verifica_fonti": {
+      "CREA": {
+        "fonte": "CREA",
+        "codice_voce": "007340",
+        "nome_voce": "Prugne, fresche",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/007340",
+        "valore": 13,
+        "origine_dato": "A",
+        "parte_edibile_percento": 90,
+        "livello": "M",
+        "nota": "abbinamento scelto a mano (forzato su CREA): Prugne, fresche"
+      },
+      "USDA SR Legacy": {
+        "fonte": "USDA SR Legacy",
+        "codice_voce": "169949",
+        "nome_voce": "Plums, raw",
+        "url": "https://fdc.nal.usda.gov/food-details/169949/nutrients",
+        "valore": 6,
+        "origine_dato": "1",
+        "parte_edibile_percento": null,
+        "livello": "A",
+        "nota": "food_id numerico corrisponde alla scheda SR Legacy"
+      }
+    }
+  },
+  {
+    "food_id": "vaniglia_it",
+    "name_it": "Vaniglia",
+    "n_piatti": 0,
+    "categoria": "altro",
+    "valore": null,
+    "fonte": null,
+    "codice_voce": null,
+    "nome_voce": null,
+    "url": null,
+    "livello": "C",
+    "altra_fonte": null,
+    "nota": "CREA: Identità, variante o stato non verificabili | USDA SR Legacy: Nessuna voce con identità e stato compatibili",
+    "stato": "ambiguo",
+    "candidati": [
+      {
+        "fonte": "CREA",
+        "codice_voce": "206100",
+        "nome_voce": "Gelato confezionato, vaniglia, in vaschetta",
+        "url": "https://www.alimentinutrizione.it/tabelle-nutrizionali/206100",
+        "valore": null,
+        "origine_dato": null,
+        "parte_edibile_percento": 100
+      }
+    ],
+    "verifica_fonti": {
+      "CREA": {
+        "livello": "C",
+        "nota": "Identità, variante o stato non verificabili"
+      },
+      "USDA SR Legacy": {
+        "livello": null,
+        "nota": "Nessuna voce con identità e stato compatibili"
+      }
+    }
+  }
+]
