@@ -1,0 +1,278 @@
+{
+ "burro_it": {
+  "fonte": "CREA",
+  "codice": "190010"
+ },
+ "salsa_soia_it": {
+  "fonte": "CREA",
+  "codice": "509020"
+ },
+ "macadamia_it": {
+  "fonte": "CREA",
+  "codice": "008620"
+ },
+ "pinoli_it": {
+  "fonte": "CREA",
+  "codice": "008590"
+ },
+ "farina_avena_it": {
+  "fonte": "CREA",
+  "codice": "000200"
+ },
+ "quinoa_rossa_it": {
+  "fonte": "CREA",
+  "codice": "000096"
+ },
+ "piselli_secchi_it": {
+  "fonte": "CREA",
+  "codice": "004710"
+ },
+ "germogli_soia_it": {
+  "fonte": "CREA",
+  "codice": "005350"
+ },
+ "cavolo_rosso_it": {
+  "fonte": "CREA",
+  "codice": "005190"
+ },
+ "barbabietola_it": {
+  "fonte": "CREA",
+  "codice": "005060"
+ },
+ "barbabietola_cotta_it": {
+  "fonte": "CREA",
+  "codice": "005065"
+ },
+ "bresaola_it": {
+  "fonte": "CREA",
+  "codice": "110020"
+ },
+ "speck_it": {
+  "fonte": "CREA",
+  "codice": "110800"
+ },
+ "wurstel_it": {
+  "fonte": "CREA",
+  "codice": "110906"
+ },
+ "sharp_cheddar_us": {
+  "fonte": "CREA",
+  "codice": "160880"
+ },
+ "cavolo_cappuccio_it": {
+  "fonte": "CREA",
+  "codice": "005200"
+ },
+ "funghi_it": {
+  "fonte": "CREA",
+  "codice": "006000"
+ },
+ "sweet_corn_canned_us": {
+  "fonte": "CREA",
+  "codice": "000070"
+ },
+ "agnello_australiano_it": {
+  "fonte": "CREA",
+  "codice": "104020"
+ },
+ "calamari_it": {
+  "fonte": "CREA",
+  "codice": "127100"
+ },
+ "cavolo_verde_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168421"
+ },
+ "fagioli_neri_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "173735"
+ },
+ "salsa_hoisin_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "172886"
+ },
+ "semi_sesamo_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170150"
+ },
+ "semi_girasole_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170562"
+ },
+ "semi_zucca_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170556"
+ },
+ "tahini_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168604"
+ },
+ "kefir_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170904"
+ },
+ "noce_moscata_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "171326"
+ },
+ "latticello_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170874"
+ },
+ "popcorn_us": {
+  "fonte": "USDA SR Legacy",
+  "codice": "167959"
+ },
+ "granola_us": {
+  "fonte": "USDA SR Legacy",
+  "codice": "171646"
+ },
+ "salsa_teriyaki_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "171167"
+ },
+ "latte_cocco_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170172"
+ },
+ "farro_integrale_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169745"
+ },
+ "segale_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168884"
+ },
+ "soba_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168906"
+ },
+ "capperi_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "172238"
+ },
+ "peperone_verde_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170427"
+ },
+ "daikon_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168451"
+ },
+ "aneto_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "172233"
+ },
+ "peperoncino_jalapeno_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168576"
+ },
+ "mahi_mahi_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "171959"
+ },
+ "halibut_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "174200"
+ },
+ "bietole_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169991"
+ },
+ "edamame_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168411"
+ },
+ "vegemite_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "167717"
+ },
+ "kummel_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170918"
+ },
+ "curcuma_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "172231"
+ },
+ "lime_sudam_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "168155"
+ },
+ "zenzero_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169231"
+ },
+ "coriandolo_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169997"
+ },
+ "senape_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "172234"
+ },
+ "olio_sesamo_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "171016"
+ },
+ "yuca_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169985"
+ },
+ "papaya_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169926"
+ },
+ "kimchi_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170392"
+ },
+ "sciroppo_acero_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170276"
+ },
+ "astice_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "174208"
+ },
+ "vino_rosso_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "173190"
+ },
+ "vino_bianco_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "174837"
+ },
+ "succo_mela_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "173933"
+ },
+ "concentrato_pomodoro_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170459"
+ },
+ "bulgur_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170688"
+ },
+ "riso_jasmine_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169756"
+ },
+ "spaghetti_riso_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169742"
+ },
+ "piselli_spezzati_cotti_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "172429"
+ },
+ "cavolo_napa_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "169979"
+ },
+ "bok_choy_it": {
+  "fonte": "USDA SR Legacy",
+  "codice": "170390"
+ }
+}
