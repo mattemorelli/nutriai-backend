@@ -270,9 +270,14 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
                 fine = time.monotonic()
                 piano_valido = (out is not None and out['esito'] == 'piano' and fine < deadline
                                 and _rispetta_ar_calcio(out, cat, profilo))
+                esito_iniziale = ('INFEASIBLE' if out is None else
+                                  'piano' if piano_valido else 'percorso_due_fasi')
                 tempi['integrale_iniziale'] = {'tempo_ms': (fine - inizio_integrale) * 1000,
-                                               'esito': 'piano' if piano_valido else 'percorso_due_fasi'}
+                                               'esito': esito_iniziale}
                 tempo_gradino('integrale_iniziale_fine')
+                if out is None:
+                    out = _senza_piano(request, t0, 'INFEASIBLE')
+                    return _diagnostica(out, t0, tentativi, tempi)
                 if piano_valido:
                     return _diagnostica(out, t0, tentativi, tempi)
 
@@ -388,8 +393,12 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
     else:
         esiti = [risultati.get(step, (None, None))[0] for step, _ in gradini]
         stati = [out['motivo']['status'] if out is not None else 'INTERROTTO' for out in esiti]
+        prova_iniziale = any(
+            esito['diagnostica'].get('due_fasi_tempi', {}).get('integrale_iniziale', {}).get('esito') == 'INFEASIBLE'
+            for esito in esiti if esito is not None
+        )
         status = ('IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati)
-                  else 'INFEASIBLE' if all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
+                  else 'INFEASIBLE' if prova_iniziale or all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
                   else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
         out = _senza_piano(request, inizio, status)
         if status == 'IMPOSSIBILE_CAPACITA':
@@ -419,6 +428,10 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
             **({'rilassamento_lineare': risultati[step][0]['diagnostica']['due_fasi_tempi']['rilassamento_lineare']}
                if step in risultati and step not in errori
                and 'rilassamento_lineare' in risultati[step][0]['diagnostica'].get('due_fasi_tempi', {})
+               else {}),
+            **({'integrale_iniziale': risultati[step][0]['diagnostica']['due_fasi_tempi']['integrale_iniziale']}
+               if step in risultati and step not in errori
+               and 'integrale_iniziale' in risultati[step][0]['diagnostica'].get('due_fasi_tempi', {})
                else {}),
             **({'arresti_cp_sat': risultati[step][0]['diagnostica']['arresti_cp_sat']}
                if step in risultati and step not in errori
