@@ -427,32 +427,6 @@ def scelte_risolte(w,solver):
   if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
  return days
 
-def frase(group,p):
- if group.startswith('micronutriente_'):return 'Il minimo settimanale del nutriente '+MICRO[group[len('micronutriente_'):]]+' è incompatibile con le altre regole indicate.'
- if group=='frutta_pasto':return 'Ogni pasto contiene al massimo una porzione di frutta fresca.'
- names={'sicurezza_lino':'I semi di lino restano entro15g complessivi al giorno,scelta prudente basata sulla raccomandazioneBfR15–20g.','attrezzi':'Gli attrezzi richiesti devono essere posseduti.','voto_salute':'Tutti i piatti devono avere un voto salute di almeno6.','piatti_occasionali':'I piatti occasionali non entrano nella rotazione.','tecnica_feriali':'Nei feriali è richiesta una tecnica semplice.','fibra':'Ogni giorno servono almeno25g di fibra.','frutta_verdura':'Ogni giorno servono almeno400g di frutta e verdura,patate escluse.','zuccheri_liberi':'Gli zuccheri liberi devono restare sotto il10% dell’energia ogni giorno.','carni_trasformate':'È ammesso al massimo un pasto settimanale con carni trasformate.'}
- return names.get(group,'La regola «'+group.replace('_',' ')+'» è incompatibile con le altre regole indicate.')
-
-def minimo(cat,p,seme,target,step,deadline):
- d=ModelloAB(cat,p,seme,target,True,step)
- from .prove_boolean_ab import certifica
- discrete=certifica(d,seme,step,deadline)
- if discrete is not None:return discrete
- ids={v.index:k for k,v in d.assunzioni.items()};checks=[]
- def check(groups):
-  remaining=deadline-time.monotonic()
-  if remaining<=.05:return cp_model.UNKNOWN,None
-  d.m.clear_assumptions();d.m.add_assumptions([v if g in groups else v.Not()for g,v in d.assunzioni.items()]);s=solve_scadenza.nuovo_solver();s.parameters.num_search_workers=1;s.parameters.random_seed=seme%2147483648;s.parameters.max_time_in_seconds=min(1.5,remaining);s.parameters.cp_model_probing_level=0;s.parameters.symmetry_level=0
-  st=s.solve(d.m);return st,s
- st,s=check(set(d.assunzioni))
- if st!=cp_model.INFEASIBLE:return {'status':s.status_name(st)if s else'UNKNOWN','minimo_dimostrato':False,'nucleo':[],'passo':step}
- core=[ids[i]for i in s.sufficient_assumptions_for_infeasibility()];undecided=[]
- for group in list(core):
-  status,solver=check(set(core)-{group});checks.append({'tolto':group,'status':solver.status_name(status)if solver else'UNKNOWN'})
-  if status==cp_model.INFEASIBLE:core.remove(group)
-  elif status not in (cp_model.FEASIBLE,cp_model.OPTIMAL):undecided.append(group)
- return {'status':'INFEASIBLE','minimo_dimostrato':not undecided,'nucleo':core,'passo':step,'controprove':checks,'spiegazione':[frase(g,p)for g in core]}
-
 def metadati_nutrizionali(out,cat,p):
  total=Counter();unknown=Counter();mass=0;fields=[*MICRO,*AI]
  for day in out['giorni']:

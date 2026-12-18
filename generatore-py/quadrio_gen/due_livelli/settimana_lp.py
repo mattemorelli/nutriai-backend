@@ -46,11 +46,9 @@ usato anche da R9/R10/i test permanenti di quei blocchi:**
    così un candidato accettato ha SEMPRE almeno un punto di grammi
    valido anche per questo vincolo, non solo per gli altri.
 """
-import time
 from fractions import Fraction as F
 from math import ceil, floor
 from ortools.sat.python import cp_model
-from ortools.linear_solver import pywraplp
 from .. import regole as R
 from ..quote import assetto
 from ..metadati import modello as modello_pasto
@@ -362,87 +360,3 @@ def _taglio_settimana(catalogo, profilo, kcal, protein_g_min, voci_tot, unico_pe
         return {'tipo': 'copertura', 'giorni_coinvolti': list(range(1, R.GIORNI + 1))}
     giorni_coinvolti = sorted({v.giorno for v in taglio['insieme']})
     return {'tipo': taglio['tipo'], 'giorni_coinvolti': giorni_coinvolti}
-
-
-def genera_settimana_lp(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=25.0, k_max=4, tentativi_per_slot=20):
-    """Le quattro fasi di BLOCCO R11 (PARTE2+3): pool "solo piatti" (con
-    margine+SATURI_GIORNO), selezione CP-SAT (condizione necessaria
-    sugli intervalli), LP unico di settimana, taglio+ritentativo sulla
-    scelta delle giornate se l'LP fallisce. Mai 'impossibile_dimostrato'
-    (brief punto7 - un'infeasibilità della selezione o dell'LP è
-    sempre relativa al POOL generato, mai una prova vera)."""
-    inizio = time.monotonic()
-    scadenza = inizio + deadline_s
-    tipo_di_giorno = {g: S.classifica_giorno(profilo, g) for g in range(1, R.GIORNI + 1)}
-    tipi = S.tipi_presenti(profilo)
-    conta_tipo = {}
-    for g, t in tipo_di_giorno.items():
-        conta_tipo[t] = conta_tipo.get(t, 0) + 1
-
-    budget_pool_totale = deadline_s * 0.85
-    peso_tot = sum(conta_tipo.values())
-    stato = S.nuovo_stato_settimana()
-    completi_locale_max = max(1, R.COMPLETI_MAX // max(1, len(tipi)))
-    pool_per_tipo = {}
-    for tipo, g_rapp in sorted(tipi.items(), key=lambda kv: -conta_tipo[kv[0]]):
-        restrizioni = None
-        if tipo == 'senza_cucina':
-            restrizioni = {'avanzo_disponibile': S.tutte_le_ricette_ammesse(catalogo, profilo)}
-        budget_tipo = budget_pool_totale * conta_tipo[tipo] / peso_tot  # proporzionale alle caselle, non equo - il tipo grande ne ha più bisogno (vedi R10).
-        scadenza_tipo = min(scadenza, time.monotonic() + budget_tipo)
-        k_max_tipo = min(7, conta_tipo[tipo] + 2)
-        pool_per_tipo[tipo] = genera_pool_r11(catalogo, kcal, seme, profilo, protein_g_min, g_rapp, restrizioni, scadenza_tipo,
-                                               k_max=k_max_tipo, tentativi_per_slot=tentativi_per_slot, stato=stato,
-                                               tipo=tipo, completi_locale_max=completi_locale_max)
-    n_giornate = {tipo: len(pool) for tipo, pool in pool_per_tipo.items()}
-    if any(n_giornate[t] < conta_tipo[t] for t in tipi):
-        return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate, 'tentativi': 0}
-
-    m, x = _costruisci_modello(kcal, profilo, pool_per_tipo, tipo_di_giorno)
-    tentativi = 0
-    MASSIMO_TENTATIVI = 50
-    while True:
-        if S._rimanente(scadenza) <= 0.1 or tentativi >= MASSIMO_TENTATIVI:
-            return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate, 'tentativi': tentativi}
-        solver, infeasible = _risolvi_selezione(m, x, scadenza)
-        if infeasible or solver is None:
-            return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate, 'tentativi': tentativi}
-        tentativi += 1
-        scelta_gc = {}
-        scelta = {}
-        for g in range(1, R.GIORNI + 1):
-            tipo = tipo_di_giorno[g]
-            for c, cand in enumerate(pool_per_tipo[tipo]):
-                if solver.boolean_value(x[g, c]):
-                    scelta_gc[g] = c
-                    scelta[g] = cand
-                    break
-        voci_tot, unico_per_pasto = _voci_e_unico_settimana(pool_per_tipo, tipo_di_giorno, scelta)
-        b = LivelloBMargineSaturi(catalogo, profilo, kcal, protein_g_min, voci_tot, unico_per_pasto, giorni=None, olio_fisso=None)
-        out, bstatus = b.risolvi(deadline_s=S._rimanente(scadenza))
-
-        def applica_taglio():
-            info = _taglio_settimana(catalogo, profilo, kcal, protein_g_min, voci_tot, unico_per_pasto, scelta_gc, scadenza)
-            if info['tipo'] == 'copertura':
-                fuori = [x[g, c] for g in range(1, R.GIORNI + 1) for c in range(len(pool_per_tipo[tipo_di_giorno[g]])) if c != scelta_gc[g]]
-                m.add(sum(fuori) >= 1)
-            else:
-                m.add(sum(x[g, scelta_gc[g]] for g in info['giorni_coinvolti']) <= len(info['giorni_coinvolti']) - 1)
-
-        if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
-            if S._rimanente(scadenza) <= 0.02:
-                return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate, 'tentativi': tentativi}
-            applica_taglio()
-            continue
-        try:
-            from ..formato import piano as formato_piano
-            risultato = formato_piano(catalogo, out, seme, protein_g_min, False, None, None, profilo, kcal)
-        except ValueError:
-            if S._rimanente(scadenza) <= 0.02:
-                return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate, 'tentativi': tentativi}
-            applica_taglio()
-            continue
-        risultato['tempo_s'] = time.monotonic() - inizio
-        risultato['n_giornate'] = n_giornate
-        risultato['tentativi'] = tentativi
-        return risultato

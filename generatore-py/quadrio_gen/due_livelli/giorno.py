@@ -33,21 +33,13 @@ frozen, intatto) - una verifica NUOVA, più piccola, per un oggetto
 (un giorno solo) che formato.piano non sa validare da solo (richiede
 sempre 7 giorni, vedi notte.md).
 """
-import time
 from fractions import Fraction as F
 from math import floor
-from ortools.sat.python import cp_model
-from ortools.linear_solver import pywraplp
 from .. import regole as R
 from ..catalogo import CAMPI
 from ..metadati import modello as _modello_pasto, minuti_pasto, pranzo_fuori_il
 from ..modello import proteine_minime
 from ..nutrienti import ricostruisci
-from .livello_a import LivelloA
-from .livello_b import LivelloB, prepara_taglio, _rimanente
-from .ciclo import _olio_fisso_risolto
-
-MASSIMO_TENTATIVI = 200
 
 
 def _verifica_giorno(catalogo, profilo, kcal, protein_g_min, g, righe):
@@ -120,74 +112,6 @@ def _verifica_giorno(catalogo, profilo, kcal, protein_g_min, g, righe):
     if not all(any(m['tipo'] == t for m in pasti.values()) for t in ('colazione', 'pranzo', 'cena')):
         raise ValueError('Ricontrollo giorno: pasto assente')
     return exact
-
-
-def genera_giorno(catalogo, kcal, seme, profilo, g, protein_g_min=None, deadline_s=10.0,
-                   restrizioni=None, olio_a_livelli=True, informato=True):
-    """Risolve UN giorno isolato (nessun legame con altri giorni). Ritorna
-    {'esito': 'giorno_trovato'|'impossibile_dimostrato'|'ricerca_inconclusa',
-    'giorno': g, 'tentativi', 'tagli', 'tempo_s', 'log', e se trovato anche
-    'kcal_esatte' e 'scarto_kcal_pct' (scarto % con segno rispetto a kcal,
-    per capire in PARTE2 se le giornate permettono di centrare la media
-    settimanale ±3% - richiesto da Matteo, 8novembre2026)."""
-    inizio = time.monotonic()
-    scadenza = inizio + deadline_s
-    a = LivelloA(catalogo, kcal, profilo, seme, protein_g_min, olio_a_livelli=olio_a_livelli,
-                 informato=informato, giorni=[g], restrizioni=restrizioni or {})
-    tentativi = 0
-    tagli = 0
-    log = []
-
-    def fine(esito):
-        return {'esito': esito, 'giorno': g, 'tentativi': tentativi, 'tagli': tagli,
-                'tempo_s': time.monotonic() - inizio, 'log': log}
-
-    while True:
-        rimanente = _rimanente(scadenza)
-        if rimanente <= 0.05 or tentativi >= MASSIMO_TENTATIVI:
-            return fine('ricerca_inconclusa')
-        scelti, status, solver = a.risolvi(deadline_s=rimanente)
-        if status == cp_model.INFEASIBLE:
-            return fine('impossibile_dimostrato')
-        if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
-            return fine('ricerca_inconclusa')
-        if _rimanente(scadenza) <= 0.02:
-            return fine('ricerca_inconclusa')
-        tentativi += 1
-        unico_per_pasto = {(gg, p): bool(solver.boolean_value(m['unico'])) for (gg, p), m in a.modelli.items()}
-        olio_fisso = _olio_fisso_risolto(scelti, solver) if olio_a_livelli else None
-        b = LivelloB(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, giorni=[g], olio_fisso=olio_fisso)
-        out, bstatus = b.risolvi(deadline_s=_rimanente(scadenza))
-
-        def taglia_e_riprova():
-            nonlocal tagli
-            taglio = prepara_taglio(catalogo, profilo, kcal, protein_g_min, scelti, unico_per_pasto, [g], olio_fisso, scadenza)
-            log.append({'tipo_taglio': taglio['tipo'], 'nucleo_dimensione': len(taglio['insieme']), 'vincoli': taglio['vincoli']})
-            if taglio['tipo'] == 'copertura':
-                a.aggiungi_taglio_copertura(g, taglio['insieme'])
-            else:
-                a.aggiungi_taglio([v.scelta for v in taglio['insieme']])
-            a.imposta_suggerimento(solver)
-            tagli += 1
-
-        if bstatus not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
-            if _rimanente(scadenza) <= 0.02:
-                return fine('ricerca_inconclusa')
-            taglia_e_riprova()
-            continue
-        righe = out[g - 1]
-        try:
-            exact = _verifica_giorno(catalogo, profilo, kcal, protein_g_min, g, righe)
-        except ValueError as e:
-            log.append({'livello': 'arrotondamento', 'errore': str(e)})
-            if _rimanente(scadenza) <= 0.02:
-                return fine('ricerca_inconclusa')
-            taglia_e_riprova()
-            continue
-        risultato = fine('giorno_trovato')
-        risultato['kcal_esatte'] = float(exact['kcal'])
-        risultato['scarto_kcal_pct'] = float((exact['kcal'] - F(str(kcal))) / F(str(kcal)) * 100)
-        return risultato
 
 
 def tutte_le_ricette_ammesse(catalogo, profilo):

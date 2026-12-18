@@ -37,14 +37,8 @@ genera UNA volta, punto6 risolve UNA volta):
 Importante (onestà sul tipo di prova): un CP-SAT INFEASIBLE qui prova
 solo che NESSUNA combinazione del POOL generato soddisfa le regole di
 settimana - mai una prova di impossibilità vera (il pool è un
-sottoinsieme, non tutte le giornate valide possibili). Per questo
-`genera_settimana` non ritorna MAI 'impossibile_dimostrato': solo
-'piano' (passato anche dal verificatore esatto, formato.piano) o
-'ricerca_inconclusa' (brief, CONSEGNA: "'impossibile dimostrato' solo
-se provato in modo esatto, altrimenti 'non concluso'" - un'infattibilità
-sul pool non è una prova esatta sul problema vero).
+sottoinsieme, non tutte le giornate valide possibili).
 """
-import time
 from fractions import Fraction as F
 from math import ceil, floor
 from ortools.sat.python import cp_model
@@ -54,7 +48,7 @@ from ..quote import assetto
 from .livello_a import LivelloA
 from .livello_b import LivelloB, prepara_taglio, _rimanente
 from .ciclo import _olio_fisso_risolto
-from .giorno import _verifica_giorno, tutte_le_ricette_ammesse
+from .giorno import _verifica_giorno
 
 SCALA = 1000  # milli-unità, per portare kcal/sale/saturi a interi nel CP-SAT (stessa idea di R.FATTORE_SCALA).
 MARGINE = 1 * SCALA  # margine di sicurezza (vedi MARGINE_KCAL_B in livello_b.py): tiene il modello di selezione comodamente dentro i limiti, formato.piano riverifica comunque per intero.
@@ -367,63 +361,3 @@ def _seleziona_settimana(catalogo, kcal, profilo, protein_g_min, pool_per_tipo, 
                 out[g - 1] = cand['out']
                 break
     return out
-
-
-def genera_settimana(catalogo, kcal, seme, profilo, protein_g_min=None, deadline_s=25.0, k_max=4, tentativi_per_slot=20):
-    """Le due fasi (brief punto5/6/7). Ritorna lo stesso formato di
-    ciclo.genera() ({'esito','tempo_s','n_giornate',...}) PIÙ
-    'n_giornate': {tipo: len(pool)} per il banco (punto9: "numero di
-    giornate nell'insieme").
-
-    Budget (brief punto8: "tempo totale dentro25s"): la fase1 (pool)
-    riceve al massimo il 60% della scadenza, diviso in parti uguali fra
-    i tipi presenti (una sola `genera_pool` non deve mai consumare da
-    sola tutto il tempo e lasciare la fase2 - selezione+verificatore
-    esatto - senza margine); il resto (40%+quanto risparmiato dalla
-    fase1, se finisce prima) va alla fase2."""
-    inizio = time.monotonic()
-    scadenza = inizio + deadline_s
-    tipo_di_giorno = {g: classifica_giorno(profilo, g) for g in range(1, R.GIORNI + 1)}
-    tipi = tipi_presenti(profilo)
-
-    budget_pool_totale = deadline_s * 0.85
-    budget_per_tipo = budget_pool_totale / max(1, len(tipi))
-    conta_tipo = {}
-    for g, tipo in tipo_di_giorno.items():
-        conta_tipo[tipo] = conta_tipo.get(tipo, 0) + 1
-    stato = nuovo_stato_settimana()  # le tre regole di ripetizione sono di SETTIMANA: condivise fra i pool di tipi diversi (vedi genera_pool).
-    pool_per_tipo = {}
-    # Il tipo con PIÙ caselle da riempire genera il proprio pool prima
-    # (misurato, due volte, notte.md PARTE2: nell'ordine opposto il tipo
-    # piccolo consumava per primo budget di varietà/completi condiviso,
-    # lasciando il tipo grande - che ne ha più bisogno - senza nulla).
-    # COMPLETI_MAX è di settimana, non di tipo: diviso qui in una quota
-    # LOCALE per tipo (vedi _confligge) - altrimenti il tipo generato
-    # per primo esaurisce la quota intera prima che l'altro tipo trovi
-    # un solo candidato senza conflitto (misurato: notte.md PARTE2).
-    completi_locale_max = max(1, R.COMPLETI_MAX // max(1, len(tipi)))
-    for tipo, g_rapp in sorted(tipi.items(), key=lambda kv: -conta_tipo[kv[0]]):
-        restrizioni = None
-        if tipo == 'senza_cucina':
-            restrizioni = {'avanzo_disponibile': tutte_le_ricette_ammesse(catalogo, profilo)}
-        scadenza_tipo = min(scadenza, time.monotonic() + budget_per_tipo)
-        k_max_tipo = min(7, conta_tipo[tipo] + 1)  # 1 candidato di scorta (vedi genera_pool), tetto 7 per il tempo.
-        pool_per_tipo[tipo] = genera_pool(catalogo, kcal, seme, profilo, protein_g_min, g_rapp, restrizioni, scadenza_tipo,
-                                           k_max=k_max_tipo, tentativi_per_slot=tentativi_per_slot, stato=stato,
-                                           tipo=tipo, completi_locale_max=completi_locale_max)
-
-    n_giornate = {tipo: len(pool) for tipo, pool in pool_per_tipo.items()}
-    if any(not pool for pool in pool_per_tipo.values()):
-        return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate}
-
-    scelte = _seleziona_settimana(catalogo, kcal, profilo, protein_g_min, pool_per_tipo, tipo_di_giorno, scadenza)
-    if scelte is None:
-        return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate}
-    try:
-        from ..formato import piano as formato_piano
-        risultato = formato_piano(catalogo, scelte, seme, protein_g_min, False, None, None, profilo, kcal)
-    except ValueError as e:
-        return {'esito': 'ricerca_inconclusa', 'tempo_s': time.monotonic() - inizio, 'n_giornate': n_giornate, 'errore_verificatore': str(e)}
-    risultato['tempo_s'] = time.monotonic() - inizio
-    risultato['n_giornate'] = n_giornate
-    return risultato

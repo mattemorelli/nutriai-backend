@@ -616,10 +616,6 @@ def main():
             if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
                 raise ValueError('Seme fuori intervallo uint32 del formato v1')
             opzioni = {'lineare': True} if lineare else {}
-            if os.environ.get('QUADRIO_SCHEMA_GRADINI'):
-                opzioni['schema_gradini'] = os.environ['QUADRIO_SCHEMA_GRADINI']
-            if os.environ.get('QUADRIO_WORKER_TOTALI'):
-                opzioni['worker_totali'] = int(os.environ['QUADRIO_WORKER_TOTALI'])
             if file_log:
                 log = (file_log, None)
                 opzioni['log_tempi'] = file_log

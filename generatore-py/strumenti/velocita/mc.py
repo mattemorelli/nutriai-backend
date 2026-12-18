@@ -9,7 +9,6 @@ M = Path('/Users/matte/Progetti/nutriai-backend/banco/tracce-velocita/misure')
 nome, cfg, passo, casi, semi = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4].split(','), [int(x) for x in sys.argv[5].split(',')]
 tot = float(sys.argv[6]) if len(sys.argv) > 6 else 57.0
 par = int(sys.argv[7]) if len(sys.argv) > 7 else 3
-(gp / '.sperimento.json').write_text(cfg)
 out = M / f'mc-{nome}'; out.mkdir(parents=True, exist_ok=True)
 WORKER = {0: 4, 2: 3, 6: 3}
 def richiesta(caso):
@@ -40,7 +39,6 @@ jobs = [(c, s) for s in semi for c in casi]
 t0 = time.time()
 with ThreadPoolExecutor(par) as ex: ris = list(ex.map(corri, jobs))
 (out / f'{nome}.json').write_text(json.dumps({'cfg': json.loads(cfg), 'passo': passo, 'tot': tot, 'ris': ris}, indent=1))
-(gp / '.sperimento.json').write_text('{}')
 ok = [r for r in ris if r.get('piano')]
 print(f"{nome} AB_{passo} cfg={cfg} tot={tot}: piani {len(ok)}/{len(ris)}  (mediana tempo piano {statistics.median([r['tempo_s'] for r in ok]) if ok else '—'} s; tentativi medi {statistics.mean([r.get('tentativi',0) for r in ris]):.1f}; {time.time()-t0:.0f}s)")
 for c in casi:
