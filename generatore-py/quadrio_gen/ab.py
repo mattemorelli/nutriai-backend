@@ -15,7 +15,7 @@ from . import regole as R, solve_scadenza
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
-from .calendario import da_profilo, normalizza
+from .calendario import da_profilo, normalizza, spuntini_pasti_scelti
 from .alimenti_ab import aggiungi_tetto_frutta,frutta_verdura,succo
 from .metadati import minuti_pasto, pane_ammesso_a_colazione
 
@@ -40,6 +40,11 @@ AMIDI_ALTI=(
 PROTEINE_ALTE={'carne_rossa':125,'carne_bianca':185,'pesce_fresco':225,'pesce_conservato':100,'uova':125,
  'legumi':250,'crostacei_molluschi':225,'formaggio_leggero':125,'formaggio_grasso':60}
 AVVISO_SPUNTINI={'campo':'spuntini_minimi','frase':'Da 3300 kcal il piano prevede almeno due spuntini al giorno. Abbiamo portato a due il numero che avevi scelto.'}
+AVVISO_SPUNTINO_AGGIUNTO={
+ 'codice':'SPUNTINO_AGGIUNTO',
+ 'frase':'Abbiamo aggiunto degli spuntini per raggiungere le calorie previste per i pasti scelti.',
+ 'frase_en':'We added snacks to reach the calorie target for your selected meals.',
+}
 SOGLIA_TERZO_SPUNTINO=3200
 EXTRA=['sicurezza_lino','attrezzi','voto_salute','piatti_occasionali','tecnica_feriali','fibra','frutta_verdura','frutta_pasto','zuccheri_liberi','carni_trasformate']+['micronutriente_'+k for k in MICRO]
 
@@ -131,7 +136,11 @@ def contesto(p,step,component_ids=(),*,concesse=None):
    PASTA_RISO_ALTA={'primo_con_secondo':150 if fascia else 130,'piatto_unico':160 if fascia else 145},
    PANE_PASTO=AMIDI_ALTI[fascia]['pane'],PANE_GIORNO=340 if fascia else 300,SPUNTINI_MIN=2,
   )
- if senza_spuntini(p):changes.update(SPUNTINI_MIN=0,SPUNTINI_MAX=0)
+ if senza_spuntini(p):
+  if spuntini_pasti_scelti(p,da_profilo(p)):
+   changes.update(SPUNTINI_MIN=2 if p['kcal']>=SOGLIA_ALTA else 0,
+                  SPUNTINI_MAX=3 if p['kcal']>=SOGLIA_TERZO_SPUNTINO else 2)
+  else:changes.update(SPUNTINI_MIN=0,SPUNTINI_MAX=0)
  old={k:getattr(R,k)for k in changes}
  for k,v in changes.items():setattr(R,k,v)
  try:yield
@@ -295,11 +304,13 @@ class ModelloAB(Settimana):
    if not self.parziale:self.regola('frutta_verdura',lin([t for v in vs for t in self.quantita(v,'frutta_verdura_g')])>=round((400+float(R.MARGINE_G))*S))
    self.regola('zuccheri_liberi',40*lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')])<=kcal-round(.05*S))
    for field in MICRO:week[field]+=[t for v in vs for t in self.quantita(v,field)]
-   if self.calendario.scelta!='tutti':continue
+   tutti=self.calendario.scelta=='tutti'
+   if not tutti and not spuntini_pasti_scelti(p,self.calendario):continue
    spuntini=sum(v.scelta for v in vs if v.pasto.startswith('spuntino_'))
    if R.SPUNTINI_MIN:self.regola('spuntini',spuntini>=R.SPUNTINI_MIN)
-   richiesti=2 if spuntini_da_correggere(p) else p.get('numero_spuntini')
-   if richiesti is not None:self.regola('scelte_utente',spuntini==richiesti)
+   if tutti:
+    richiesti=2 if spuntini_da_correggere(p) else p.get('numero_spuntini')
+    if richiesti is not None:self.regola('scelte_utente',spuntini==richiesti)
   self.vincolo_ar_calcio = None
   if not self.D:return
   D = self.D if self.parziale else 7
@@ -454,6 +465,10 @@ def metadati_nutrizionali(out,cat,p):
  D = out.get('copertura', {}).get('D', 7)
  out['micronutrienti']=[{'campo':f,'media_minima_nota':total[f]/7,'percentuale_grammi_non_verificabili':100*unknown[f]/mass}for f in fields]
  out['avvisi']=[dict(AVVISO_SPUNTINI)] if spuntini_da_correggere(p) else []
+ if senza_spuntini(p) and spuntini_pasti_scelti(p,da_profilo(p)) and any(
+  pasto['tipo']=='spuntino' for giorno in out['giorni'] for pasto in giorno['pasti']
+ ):
+  out['avvisi'].append(dict(AVVISO_SPUNTINO_AGGIUNTO))
  coverage=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
  for f in fields:
   if unknown[f]>0 or f in MICRO and coverage.get(f,{}).get('stato')!='obbligatorio'or f in AI and total[f]/D<AI[f]:

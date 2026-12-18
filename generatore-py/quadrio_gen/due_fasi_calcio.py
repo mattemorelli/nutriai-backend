@@ -18,7 +18,7 @@ import time
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
 from . import ab, capacita_ab, servizio_ab, solve_scadenza
-from .calendario import da_profilo, normalizza
+from .calendario import FLAG_SPUNTINI_PASTI_SCELTI, da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
@@ -345,12 +345,51 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
     return _diagnostica(out, t0, tentativi, tempi)
 
 
+def _precontrollo_spuntini(request, cat0, step):
+    if cat0 is None:
+        cat0 = carica(request['fotografia'], request['fotografia_sha256'])
+    cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
+    with ab.contesto(profilo, step, componenti):
+        senza = capacita_ab.limite(cat, profilo)
+    if not senza['impossibile'] or senza.get('criterio') not in ('giorno', 'media_settimanale'):
+        return {'spuntini_aggiunti': False, 'limite_senza_spuntini': senza, 'limite_con_spuntini': None}
+    profilo[FLAG_SPUNTINI_PASTI_SCELTI] = True
+    with ab.contesto(profilo, step, componenti):
+        con = capacita_ab.limite(cat, profilo)
+    return {'spuntini_aggiunti': not con['impossibile'],
+            'limite_senza_spuntini': senza, 'limite_con_spuntini': con}
+
+
+def _calorie_non_raggiungibili(request, inizio, verifica):
+    limite = verifica['limite_con_spuntini']
+    frase = 'Con i pasti che hai scelto, anche aggiungendo spuntini, non riusciamo a raggiungere le calorie minime.'
+    out = _senza_piano(request, inizio, 'IMPOSSIBILE_CAPACITA')
+    out.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
+    out['motivo'].update(
+        codice='CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI',
+        frase=frase,
+        frase_en='We cannot reach the minimum calorie target with your selected meals, even with added snacks.',
+        spiegazione=[frase],
+        criterio=limite['criterio'],
+        giorno=limite['giorno'],
+        kcal_massime_giorno=limite['limite_kcal'],
+        kcal_massime_media_settimana=limite['limite_media_kcal'],
+        kcal_minime_richieste=limite['minimo_kcal' if limite['criterio'] == 'giorno' else 'minimo_media_kcal'],
+        modalita_spuntini=True,
+    )
+    out['diagnostica'].update(verifica)
+    return out
+
+
 def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, log_tempi=None,
                     schema_gradini=None, worker_totali=WORKER_TOTALI):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
-    if 'calendario' in request.get('profilo', {}):
-        request = {**request, 'profilo': normalizza(request['profilo'])}
+    profilo = request.get('profilo', {})
+    if 'calendario' in profilo or FLAG_SPUNTINI_PASTI_SCELTI in profilo:
+        profilo = dict(normalizza(profilo))
+        profilo.pop(FLAG_SPUNTINI_PASTI_SCELTI, None)
+        request = {**request, 'profilo': profilo}
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
     if log_tempi:
         dati['log_tempi'] = log_tempi
@@ -371,6 +410,15 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
             elif request['kcal'] >= ab.SOGLIA_ALTA:
                 schema_gradini = 'B_prima'
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
+    verifica_spuntini = None
+    if 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti':
+        verifica_spuntini = _precontrollo_spuntini(request, cat0, max(step for step, _ in gradini))
+        if log_tempi:
+            registra_tempo((log_tempi, None), 'precontrollo_spuntini', **verifica_spuntini)
+        if verifica_spuntini['limite_con_spuntini'] is not None:
+            if not verifica_spuntini['spuntini_aggiunti']:
+                return _calorie_non_raggiungibili(request, inizio, verifica_spuntini)
+            dati['richiesta'] = {**request, 'profilo': {**profilo, FLAG_SPUNTINI_PASTI_SCELTI: True}}
     dati['thread_cp_sat'] = thread_per_solve(len(gradini))
     dati['salta_ricerche_lunghe'] = SALTA_RICERCHE_LUNGHE
     partenze = {'gruppi': gruppi, 'non_avviati': set()} if len(gruppi) > 1 else None
@@ -459,6 +507,8 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
         out['diagnostica']['esperimento_ricerca_lunga'] = variante
     if lineare:
         out['diagnostica']['suggerimento_lineare'] = True
+    if verifica_spuntini and verifica_spuntini['spuntini_aggiunti']:
+        out['diagnostica'].update(verifica_spuntini)
     out['tempo_ms'] = (time.monotonic() - inizio) * 1000
     return out
 

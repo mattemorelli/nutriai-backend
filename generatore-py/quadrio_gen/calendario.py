@@ -7,6 +7,7 @@ from types import MappingProxyType
 from .metadati import pranzo_fuori_il
 
 GIORNI = tuple(range(1, 8))
+FLAG_SPUNTINI_PASTI_SCELTI = '_spuntini_pasti_scelti'
 PERCENTUALI_KCAL = {"colazione": 20, "pranzo": 40, "cena": 40}
 PASTI = tuple(PERCENTUALI_KCAL)
 SCELTE = {
@@ -180,3 +181,7 @@ def normalizza(profilo):
            for g in GIORNI):
         campi['pranzo_fuori'] = profilo.get('pranzo_fuori', campi['pranzo_fuori'])
     return {**profilo, **campi, 'calendario': cal.come_dict()}
+
+
+def spuntini_pasti_scelti(profilo, cal):
+    return cal.scelta != 'tutti' and profilo.get(FLAG_SPUNTINI_PASTI_SCELTI) is True

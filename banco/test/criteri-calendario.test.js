@@ -104,6 +104,72 @@ test('Chiusura definitiva, interruzione, timeout e spiegazione assente',()=>{
   }
 });
 
+const spuntino = (i=1) => ({
+  id:'spuntino_'+i, tipo:'spuntino', modello:'spuntino',
+  piatti:[{dish_id:'c5000001-0000-0000-0000-000000000005',porzione_g:75,
+    ingredienti:[{food_id:'more_it',grammi:75}]}],
+});
+
+test('Spuntino parziale con avviso, calorie incluse e quota del pasto fissa',()=>{
+  const scelta = 'solo_colazione', a = piano(scelta);
+  const d = a.giorni[0].pasti[0].piatti[0];
+  d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi -= 10;
+  d.porzione_g -= 10;
+  a.giorni[1].pasti.push(spuntino());
+  a.avvisi = [{codice:'SPUNTINO_AGGIUNTO'}];
+  const valido = valuta(p01,scelta,a,foto);
+  assert.deepEqual(valido.violazioni,[]);
+  assert.equal(valido.esito,'PASSA');
+  assert.equal(valido.misure.giorni[1].kcalSnack,32.25);
+  a.giorni[0].pasti.push(spuntino());
+  d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi += 10;
+  d.porzione_g += 10;
+  const oltreGiorno = valuta(p01,scelta,a,foto).violazioni;
+  assert.ok(oltreGiorno.some(v=>v.giorno===1 && v.criterio==='calorie_giorno'));
+  assert.ok(!oltreGiorno.some(v=>v.giorno===1 && v.criterio==='calorie_pasto'));
+  a.avvisi = [];
+  assert.ok(valuta(p01,scelta,a,foto).violazioni.some(v=>v.criterio==='pasti' && v.pasto==='spuntino'));
+});
+
+test('Spuntini parziali, soglia per il terzo e giorni a quota zero',()=>{
+  const scelta = 'solo_colazione', a = piano(scelta);
+  const stati = Object.fromEntries(a.giorni.map(d=>[d.giorno,{
+    colazione:d.giorno===1?'fuori':'a_casa', pranzo:'a_casa', cena:'a_casa',
+  }]));
+  const p = {...p01,kcal:3199,calendario:{stati}};
+  a.avvisi = [{codice:'SPUNTINO_AGGIUNTO'}];
+  a.giorni[0].pasti = [spuntino()];
+  a.giorni[1].pasti.push(spuntino(),spuntino(2),spuntino(3));
+  const violazioni = kcal => {
+    p.kcal = kcal;
+    a.copertura = copertura(p,scelta);
+    return valuta(p,scelta,a,foto).violazioni;
+  };
+  assert.ok(violazioni(3199).some(v=>v.criterio==='spuntini' && v.giorno===2 && v.limite===2));
+  const a3200 = violazioni(3200);
+  assert.ok(!a3200.some(v=>v.criterio==='spuntini' && v.giorno===2));
+  assert.ok(a3200.some(v=>v.criterio==='pasti' && v.giorno===1 && v.pasto==='spuntino'));
+  a.giorni[1].pasti.push(spuntino(4));
+  assert.ok(violazioni(3200).some(v=>v.criterio==='spuntini' && v.giorno===2 && v.limite===3));
+  assert.ok(violazioni(3300).some(v=>v.criterio==='spuntini' && v.giorno===3 && v.limite===2));
+});
+
+test('Calorie non raggiungibili, messaggio chiaro solo con testi e misure',()=>{
+  const a = {esito:'impossibile',tempo_ms:10,giorni:[],motivo:{
+    codice:'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI',status:'IMPOSSIBILE_CAPACITA',
+    chiusura:'impossibile_capacita',spiegazione:['Le calorie sono insufficienti.'],
+    frase:'Calorie insufficienti.',frase_en:'Insufficient calories.',
+    kcal_massime_giorno:100,kcal_massime_media_settimana:90,kcal_minime_richieste:270,
+    modalita_spuntini:true,
+  }};
+  assert.equal(valuta(p01,'solo_colazione',a,foto).esito,'MESSAGGIO CHIARO');
+  for (const k of ['frase','frase_en','kcal_massime_giorno','kcal_massime_media_settimana','kcal_minime_richieste','modalita_spuntini']) {
+    const incompleto = structuredClone(a);
+    delete incompleto.motivo[k];
+    assert.equal(valuta(p01,'solo_colazione',incompleto,foto).esito,'FALLISCE',k);
+  }
+});
+
 test('Bastano 0,1 g di cornflakes per superare la media senza violare i limiti locali',()=>{
   const a = piano('solo_colazione'), d = a.giorni[0].pasti[0].piatti[0];
   d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi += .1;

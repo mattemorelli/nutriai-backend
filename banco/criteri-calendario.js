@@ -138,6 +138,13 @@ function valuta(p, scelta, piano, foto, parete_ms) {
           !frasi.some(x => typeof x === 'string' && /[a-zà-ù]{2,}\s+[a-zà-ù]{2,}/i.test(x) &&
             !/tempo (esaurito|disponibile)|ricerca (inconclusa|non conclusa)|timeout/i.test(x)))
         errore('esito','Ricerca inconclusa o spiegazione insufficiente',m.chiusura || m.status || m.codice);
+      if (m.codice === 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI') {
+        const testo = x => typeof x === 'string' && x.trim().split(/\s+/).length >= 2;
+        if (!testo(m.frase) || !testo(m.frase_en) ||
+            ![m.kcal_massime_giorno,m.kcal_massime_media_settimana,m.kcal_minime_richieste].every(valido) ||
+            m.modalita_spuntini !== true)
+          errore('esito','Servono i testi IT e EN, i limiti calorici e la modalità spuntini',m.codice);
+      }
       return fine();
     }
     if (piano?.esito !== 'piano') {
@@ -149,6 +156,8 @@ function valuta(p, scelta, piano, foto, parete_ms) {
     const regole = new Set((piano.concessioni || []).map(x=>x.regola));
     if (regole.has('calorie_media')) errore('calorie_media','Concessione vietata');
     const cal = copertura(p,scelta), {D,N} = cal;
+    const spuntiniAggiunti = scelta !== 'tutti' &&
+      (piano.avvisi || []).some(a => a?.codice === 'SPUNTINO_AGGIUNTO');
     const c = piano.copertura;
     if (c?.scelta !== scelta || c.D !== D || c.N !== N || !valido(c.target_coperto_kcal) ||
         Math.abs(c.target_coperto_kcal-cal.target_coperto_kcal)>EPS || c.giorni?.length !== 7)
@@ -179,11 +188,15 @@ function valuta(p, scelta, piano, foto, parete_ms) {
         if (p.numero_spuntini != null && snack !== p.numero_spuntini)
           errore('spuntini','Numero diverso dalla scelta',snack,p.numero_spuntini);
       }
+      if (spuntiniAggiunti && r.quota) {
+        max('spuntini',snack,p.kcal>=3200 ? 3 : 2);
+        if (p.kcal>=SOGLIA_ALTA) min('spuntini',snack,2);
+      }
       const giorno = totaleVuoto(), energie = {};
       let olio = 0, pane = 0, zuccheri = 0, kcalSnack = 0;
       for (const m of pasti) {
         ctx = {giorno:g,pasto:m.tipo};
-        if (m.tipo==='spuntino' ? scelta!=='tutti' || !r.quota : !r.richiesti.includes(m.tipo)) {
+        if (m.tipo==='spuntino' ? !(scelta==='tutti' || spuntiniAggiunti) || !r.quota : !r.richiesti.includes(m.tipo)) {
           errore('pasti','Pasto non richiesto',m.tipo);
           continue;
         }
@@ -305,7 +318,8 @@ function valuta(p, scelta, piano, foto, parete_ms) {
       const target = p.kcal*r.quota;
       for (const [tipo,kcal] of Object.entries(energie)) {
         ctx.pasto = tipo;
-        fascia('calorie_pasto',kcal,(target-kcalSnack)*pesi[tipo]/(100*r.quota),.20);
+        const targetPasto = scelta==='tutti' ? (target-kcalSnack)*pesi[tipo]/(100*r.quota) : p.kcal*pesi[tipo]/100;
+        fascia('calorie_pasto',kcal,targetPasto,.20);
       }
       delete ctx.pasto;
       fascia('calorie_giorno',giorno.kcal,target,.10);

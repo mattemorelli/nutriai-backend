@@ -7,7 +7,7 @@ from math import floor,ceil,lcm
 import random
 from ortools.sat.python import cp_model
 from . import regole as R
-from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL
+from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL, spuntini_pasti_scelti
 from .catalogo import CAMPI,ricette_riservate
 from .modello_cp import ModelloCP
 from .metadati import minuti_pasto,pranzo_fuori_il
@@ -91,7 +91,7 @@ class Settimana:
         for g in self.giorni_attivi:
             for pasto in self.calendario.pasti_richiesti(g):
                 self.pasto(g, pasto)
-            if self.calendario.scelta == 'tutti':
+            if self.calendario.scelta == 'tutti' or spuntini_pasti_scelti(profilo, self.calendario):
                 self.pasto(g,'spuntino_1');self.pasto(g,'spuntino_2')
         self.regola("modelli",sum(self.completi)<=R.COMPLETI_MAX)
         self.avanzi();self.nutrizione();self.vincoli_blocco3()

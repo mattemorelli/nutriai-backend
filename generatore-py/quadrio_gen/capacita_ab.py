@@ -4,7 +4,7 @@ from fractions import Fraction
 from math import ceil, floor
 
 from . import ab, regole as R
-from .calendario import da_profilo, normalizza
+from .calendario import da_profilo, normalizza, spuntini_pasti_scelti
 from .metadati import minuti_pasto, pane_ammesso_a_colazione, pranzo_fuori_il
 
 
@@ -166,7 +166,10 @@ def limite(cat, profilo):
     olio_giorno = densita_olio * R.OLIO_GIORNO * R.SCALA_OLIO
     scelti = 2 if ab.spuntini_da_correggere(profilo) else profilo.get('numero_spuntini')
     spuntini = R.SPUNTINI_MAX if scelti is None else min(scelti, R.SPUNTINI_MAX)
-    if cal.scelta == 'tutti' and spuntini:
+    aggiunti = spuntini_pasti_scelti(profilo, cal)
+    if aggiunti:
+        spuntini = R.SPUNTINI_MAX
+    if (cal.scelta == 'tutti' or aggiunti) and spuntini:
         for pasti in attivi.values():
             if pasti:
                 pasti.add('spuntino')

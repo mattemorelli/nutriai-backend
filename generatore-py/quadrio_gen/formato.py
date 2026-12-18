@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from collections import Counter
 from .alimenti_ab import frutta_fresca, frutta_verdura
-from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL
+from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL, spuntini_pasti_scelti
 from .catalogo import CAMPI,ricette_riservate
 from .nutrienti import ricostruisci
 from .metadati import modello,minuti_pasto,pane_ammesso_a_colazione,pranzo_fuori_il
@@ -18,6 +18,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
     cal = da_profilo(profilo)
     out['copertura'] = cal.copertura(kcal)
     parziale = cal.parziale
+    vieta_spuntini = cal.scelta != 'tutti' and not spuntini_pasti_scelti(profilo, cal)
     D = cal.D
     vegetali = F(0)
     micro = Counter()
@@ -109,7 +110,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
                     raise ValueError('Ricontrollo esatto: calorie pasto')
         if exact['proteine_g']<proteine_minime(profilo)*quota or not parziale and (exact['sale_g']>R.SALE_GIORNO or exact['saturi_g']*9>exact['kcal']*R.SATURI_GIORNO):raise ValueError('Ricontrollo esatto: proteine/sale/saturi')
         if not R.SPUNTINI_MIN<=sum(m['tipo']=='spuntino' for m in pasti.values())<=R.SPUNTINI_MAX:raise ValueError('Ricontrollo esatto: spuntini')
-        if cal.scelta!='tutti' and any(m['tipo']=='spuntino' for m in pasti.values()):
+        if vieta_spuntini and any(m['tipo']=='spuntino' for m in pasti.values()):
             raise ValueError('Ricontrollo esatto: spuntino non richiesto')
         if {m['tipo'] for m in pasti.values() if m['tipo']!='spuntino'} != set(richiesti):raise ValueError('Ricontrollo esatto: pasto assente')
         for k in CAMPI:week[k]+=exact[k]
