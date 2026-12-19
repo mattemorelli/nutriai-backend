@@ -59,7 +59,7 @@ Il comando `PYTHONPATH=generatore-py generatore-py/.venv/bin/python -m quadrio_g
 legge una richiesta JSON e scrive una risposta JSON. La richiesta contiene
 `piano_corrente`, `giorno`, `pasto`, `oggi` e, facoltativamente,
 `nuovo_stato` (predefinito `fuori`). Il pasto è `colazione`, `pranzo` o
-`cena`. Gli stati sono `a_casa`, `da_portare`, `fuori` e `non_richiesto`.
+`cena`. Gli stati sono `a_casa`, `da_portare`, `fuori`, `non_richiesto` e `libero`.
 
 Nella richiesta lunedì è 0 e domenica è 6. Dentro il piano i giorni vanno da
 1 a 7. Con `oggi: 2` tutto mercoledì è fisso. Con
@@ -82,7 +82,7 @@ e con le quantità indicate.
 |---|---|
 | `piano` | `piano` contiene la settimana e `motivo` è nullo. Per un pasto già trascorso o in corso, `registrato` contiene `giorno` (da 0 a 6), `pasto` e `stato`. La settimana ricevuta resta identica. Per un cambio futuro, `registrato` è nullo. |
 | `nessun_piano` | `motivo` contiene `codice`, `frase`, `frase_en`, `giorno`, `pasto`, `stato` e lo stato della ricerca in `status`. `VINCOLI_INCOMPATIBILI` indica un conflitto con le scelte o i blocchi. `ricerca_non_conclusa` indica che la ricerca o il ricontrollo non ha confermato un piano. |
-| `errore_input` | `motivo` contiene `codice`, `frase` e `frase_en`. I codici sono `INPUT_NON_VALIDO`, `PASTO_GIA_FUORI` e `PASTO_NON_RICHIESTO`. |
+| `errore_input` | `motivo` contiene `codice`, `frase` e `frase_en`. I codici sono `INPUT_NON_VALIDO`, `PASTO_GIA_FUORI`, `PASTO_NON_RICHIESTO` e `PASTO_GIA_LIBERO`. |
 
 `motivo.dettaglio`, quando presente, contiene il messaggio tecnico del
 conflitto, del ricontrollo o dell'errore di validazione. Può essere `null`
@@ -134,13 +134,16 @@ incompatibili con il cambio.
 ### Contenuto del piano rigenerato
 
 Per il futuro, `piano.copertura.giorni` riporta il nuovo stato. Un pasto
-`fuori` o `non_richiesto` non contiene piatti. I giorni già fissi e i pasti
+`fuori`, `non_richiesto` o `libero` non contiene piatti. I giorni già fissi e i pasti
 fissi del giorno in corso restano identici. Le calorie dei pasti modificabili
 di ciascun giorno devono rientrare nel ±3% delle quote dei pasti ancora da
 pianificare (20% colazione, 40% pranzo, 40% cena). Gli eventuali spuntini
 modificabili contano verso questa quota. Se nel giorno restano solo spuntini
 e i pasti principali sono già fissi, gli spuntini esistenti restano fissi.
-Le calorie del pasto tolto non si spostano sui giorni successivi.
+Ogni pasto principale modificabile ha una fascia del ±20% della sua quota
+se il piano di partenza è parziale oppure il giorno risultante ha una quota
+inferiore al 100%. Le calorie del pasto tolto non si spostano sugli altri
+pasti o giorni.
 
 `piatti_totali_modificabili` conta i piatti del piano precedente nei pasti
 ancora modificabili e coperti. `piatti_invariati` conta quanti di questi
@@ -155,6 +158,111 @@ liste sono vuote. `tempo_ms` misura la durata del cambio.
 Il banco completo si avvia con `node banco/esegui-cambi.js`. Per una sola
 coppia profilo e seme usa `node banco/esegui-cambi.js --profili P01 --semi 101`.
 Il riepilogo JSON viene scritto in `banco/risultati/`.
+
+## Sgarro
+
+Per la generazione, assegna `libero` al pasto scelto in
+`profilo.calendario.stati`. Le chiavi dei giorni del calendario vanno da
+`"1"` (lunedì) a `"7"` (domenica). In uscita, se il piano contiene almeno
+un pasto libero, tutte le righe di `copertura.giorni` espongono la lista
+`libero`. La lista è vuota nei giorni senza sgarro.
+
+Come per `fuori`, un pasto libero è escluso dai piatti e dall'obiettivo
+calorico coperto. Nessuna sua caloria viene recuperata negli altri pasti
+o giorni. La rigenerazione segue le fasce del cambio pasto descritte sopra.
+Nella generazione diretta, un calendario con almeno un pasto libero è
+parziale e segue le stesse fasce di un calendario con pasti fuori. Il totale
+di ciascun giorno deve rientrare nel ±10% della somma delle quote dei pasti
+richiesti per quel giorno. Il totale della settimana deve rientrare nel ±3%
+della somma degli obiettivi giornalieri coperti (`copertura.target_coperto_kcal`).
+Ogni pasto principale pianificato deve rientrare nel ±20% della sua quota
+ordinaria, anche nei giorni con tutti i pasti richiesti.
+
+### Applicazione
+
+`cambia_pasto` accetta `nuovo_stato: "libero"` per un singolo pasto.
+Per applicare più sgarri insieme usa `imposta_sgarro(piano_corrente, giorni,
+pasto="cena", oggi=..., ...)` o il comando Python
+`python -m quadrio_gen.sgarro` con `PYTHONPATH=generatore-py` e richiesta JSON
+su stdin. Il campo `giorni` accetta da 1 a 3 indici distinti da 0 a 6.
+`oggi`, i dati originali, i blocchi e lo storico hanno il formato del
+cambio pasto.
+
+I pasti trascorsi o in corso vengono registrati come eventi. Tutti i
+pasti futuri richiesti vengono applicati con un'unica rigenerazione.
+Se la richiesta è valida ma il piano non si può confermare, l'esito è
+`nessun_piano` con il motivo del cambio pasto. `motivo.giorno` è il primo
+giorno futuro richiesto. Con esito `piano`, `registrati` contiene gli
+eventi dei pasti trascorsi o in corso e gli altri campi seguono il
+contratto di cambio pasto. Il cambio singolo continua a usare il campo
+`registrato`.
+
+| Codice di `errore_input` | Condizione |
+|---|---|
+| `SGARRO_GIORNI_NON_VALIDI` | Lista vuota, più di tre giorni, un indice ripetuto o un valore fuori formato. |
+| `PASTO_NON_RICHIESTO` | Il pasto è escluso dalla scelta del piano. |
+| `PASTO_GIA_FUORI` | Lo stesso pasto del giorno è già fuori. Un altro pasto fuori nello stesso giorno è ammesso. |
+| `PASTO_GIA_LIBERO` | Lo stesso pasto è già libero nel piano. |
+| `INPUT_NON_VALIDO` | Un altro dato della richiesta è mancante o fuori formato. |
+
+Esempio dei campi di una richiesta, con il piano abbreviato. Con
+`oggi: 4`, venerdì viene registrato e domenica viene rigenerata.
+
+```json
+{
+  "piano_corrente": {"esito": "piano", "seme": 101},
+  "giorni": [4, 6],
+  "pasto": "cena",
+  "oggi": 4,
+  "profilo": {"sesso": "F", "eta": 34, "dieta": "onnivoro"},
+  "kcal": 2000,
+  "fotografia": "banco/catalogo/2026-12-18-lancio-italia.json",
+  "fotografia_sha256": "12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783",
+  "bloccati": [],
+  "storico_esiti": []
+}
+```
+
+### Previsione
+
+`previsione_sgarro(piano_corrente, giorni, pasto="cena", kcal=...)` e
+`imposta_sgarro` sono funzioni indipendenti. La previsione legge il
+calendario corrente, anche per pasti già segnati liberi, e lascia il piano
+intatto. La funzione non usa `oggi` e stima anche i pasti già trascorsi.
+Valida giorni e pasto come sopra e risponde con `previsione` oppure
+`errore_input`.
+
+`sgarri` contiene, per ogni giorno richiesto, il pasto, la quota ordinaria
+(`kcal × percentuale / 100`), la stima del pasto libero e il surplus, cioè
+la stima meno la quota. Per pranzo e cena, il valore centrale è 1205 kcal
+e l'intervallo va da 977 a 1205 kcal, usando le medie dei due studi. La
+colazione assume il 20% di kcal di profilo e quindi surplus zero.
+`surplus_settimanale_kcal` somma le stime con segno e
+`variazione_peso_kg` divide il totale per 7700 kcal/kg. Stime, surplus e
+variazione di peso espongono `centrale`, `min` e `max`. Il campo
+`da_confermare` segnala le ipotesi da confermare con Matteo e `fonti`
+riporta identificativi, riferimenti, URL e valori delle pubblicazioni.
+
+- Urban et al., J Acad Nutr Diet, 2016, 1205 ± 465 kcal per i pasti dei ristoranti non di catena. [PMID 26803805](https://pubmed.ncbi.nlm.nih.gov/26803805/)
+- Robinson et al., BMJ, 2018, 977 kcal per i piatti principali nelle catene britanniche. [PMC6290483](https://pmc.ncbi.nlm.nih.gov/articles/PMC6290483/)
+
+Esempio dei campi principali per una cena libera con 2000 kcal giornaliere.
+
+```json
+{
+  "esito": "previsione",
+  "sgarri": [{
+    "giorno": 6,
+    "pasto": "cena",
+    "quota_normale_kcal": 800,
+    "stima_kcal": {"centrale": 1205, "min": 977, "max": 1205},
+    "surplus_kcal": {"centrale": 405, "min": 177, "max": 405}
+  }],
+  "surplus_settimanale_kcal": {"centrale": 405, "min": 177, "max": 405},
+  "variazione_peso_kg": {"centrale": 0.052597402597402594, "min": 0.022987012987012986, "max": 0.052597402597402594},
+  "da_confermare": "Da confermare con Matteo: 1205 kcal come stima centrale di un pasto libero, 7700 kcal/kg per la variazione di peso e la quota ordinaria del 20% per la colazione libera, priva di una fonte specifica."
+}
+```
 
 ## Da aggiungere nei blocchi 4-8
 

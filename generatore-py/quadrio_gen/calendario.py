@@ -17,7 +17,7 @@ SCELTE = {
     "solo_pranzo": ("pranzo",),
     "solo_cena": ("cena",),
 }
-STATI = ("a_casa", "da_portare", "fuori", "non_richiesto")
+STATI = ("a_casa", "da_portare", "fuori", "non_richiesto", "libero")
 
 
 def genera_piatti(stato: str) -> bool:
@@ -56,6 +56,8 @@ class Calendario:
             for p, stato in pasti.items():
                 if stato not in STATI:
                     raise ValueError(f"Stato sconosciuto per {g}, {p}: {stato!r}")
+                if stato == "libero" and p not in SCELTE[self.scelta]:
+                    raise ValueError(f"PASTO_NON_RICHIESTO: {p} del giorno {g} non fa parte dei pasti scelti.")
                 giorno[p] = stato if p in SCELTE[self.scelta] else "non_richiesto"
             settimana[g] = MappingProxyType(giorno)
         object.__setattr__(self, "stati", MappingProxyType(settimana))
@@ -89,12 +91,19 @@ class Calendario:
     def parziale(self):
         return self.D != 7
 
+    @property
+    def ha_sgarri(self):
+        return any('libero' in pasti.values() for pasti in self.stati.values())
+
     def copertura(self, kcal):
         giorni = []
+        stati = ('fuori', 'non_richiesto', 'da_portare')
+        if self.ha_sgarri:
+            stati += ('libero',)
         for g in GIORNI:
             giorno = {'giorno': g, 'richiesti': list(self.pasti_richiesti(g)),
                       'quota': float(self.quota(g))}
-            for stato in ('fuori', 'non_richiesto', 'da_portare'):
+            for stato in stati:
                 giorno[stato] = [p for p in PASTI if self.stati[g][p] == stato]
             giorni.append(giorno)
         return {'scelta': self.scelta, 'D': float(self.D), 'N': self.N,
