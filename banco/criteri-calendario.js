@@ -142,8 +142,15 @@ function valuta(p, scelta, piano, foto, parete_ms) {
         const testo = x => typeof x === 'string' && x.trim().split(/\s+/).length >= 2;
         if (!testo(m.frase) || !testo(m.frase_en) ||
             ![m.kcal_massime_giorno,m.kcal_massime_media_settimana,m.kcal_minime_richieste].every(valido) ||
-            m.modalita_spuntini !== true)
+            m.modalita_spuntini !== true) {
           errore('esito','Servono i testi IT e EN, i limiti calorici e la modalità spuntini',m.codice);
+        } else if (m.criterio !== 'giorno' && m.criterio !== 'media_settimanale') {
+          errore('esito','Il criterio deve essere giorno o media_settimanale',m.criterio);
+        } else {
+          const massimo = m.criterio === 'giorno' ? m.kcal_massime_giorno : m.kcal_massime_media_settimana;
+          if (m.kcal_minime_richieste <= massimo)
+            errore('esito','Il minimo richiesto deve superare il massimo del criterio',m.kcal_minime_richieste,massimo);
+        }
       }
       return fine();
     }

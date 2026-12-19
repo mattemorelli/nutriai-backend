@@ -131,6 +131,20 @@ def test_tutti_salta_precontrollo_e_conserva_output(monkeypatch, catalogo):
         assert (1, 'spuntino_1') in w.pasti and (7, 'spuntino_2') in w.pasti
 
 
+def test_flag_utente_rimosso_senza_calendario(monkeypatch, catalogo):
+    r = richiesta('P01', 'solo_colazione')
+    del r['profilo']['calendario']
+    r['profilo'][FLAG] = True
+
+    def verifica(req, gradini):
+        assert FLAG not in req['profilo']
+
+    sostituisci_gradini(monkeypatch, verifica)
+    risultato = df.genera_due_fasi(r, catalogo)
+    assert risultato['esito'] == 'piano'
+    assert FLAG not in json.dumps(risultato)
+
+
 def test_piano_con_spuntino_e_ricontrollo_senza_modalita(catalogo):
     r = richiesta('P01', 'solo_colazione', solo_primo_giorno=True)
     r['profilo'][FLAG] = True

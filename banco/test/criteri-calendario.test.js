@@ -154,14 +154,16 @@ test('Spuntini parziali, soglia per il terzo e giorni a quota zero',()=>{
   assert.ok(violazioni(3300).some(v=>v.criterio==='spuntini' && v.giorno===3 && v.limite===2));
 });
 
+const calorieNonRaggiungibili = () => ({esito:'impossibile',tempo_ms:10,giorni:[],motivo:{
+  codice:'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI',status:'IMPOSSIBILE_CAPACITA',
+  chiusura:'impossibile_capacita',spiegazione:['Le calorie sono insufficienti.'],
+  frase:'Calorie insufficienti.',frase_en:'Insufficient calories.',
+  kcal_massime_giorno:100,kcal_massime_media_settimana:90,kcal_minime_richieste:270,
+  criterio:'giorno',modalita_spuntini:true,
+}});
+
 test('Calorie non raggiungibili, messaggio chiaro solo con testi e misure',()=>{
-  const a = {esito:'impossibile',tempo_ms:10,giorni:[],motivo:{
-    codice:'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI',status:'IMPOSSIBILE_CAPACITA',
-    chiusura:'impossibile_capacita',spiegazione:['Le calorie sono insufficienti.'],
-    frase:'Calorie insufficienti.',frase_en:'Insufficient calories.',
-    kcal_massime_giorno:100,kcal_massime_media_settimana:90,kcal_minime_richieste:270,
-    modalita_spuntini:true,
-  }};
+  const a = calorieNonRaggiungibili();
   assert.equal(valuta(p01,'solo_colazione',a,foto).esito,'MESSAGGIO CHIARO');
   for (const k of ['frase','frase_en','kcal_massime_giorno','kcal_massime_media_settimana','kcal_minime_richieste','modalita_spuntini']) {
     const incompleto = structuredClone(a);
@@ -169,6 +171,25 @@ test('Calorie non raggiungibili, messaggio chiaro solo con testi e misure',()=>{
     assert.equal(valuta(p01,'solo_colazione',incompleto,foto).esito,'FALLISCE',k);
   }
 });
+
+test('Calorie non raggiungibili, criterio mancante o sconosciuto',()=>{
+  const a = calorieNonRaggiungibili();
+  delete a.motivo.criterio;
+  assert.equal(valuta(p01,'solo_colazione',a,foto).esito,'FALLISCE');
+  a.motivo.criterio = 'pasto';
+  assert.equal(valuta(p01,'solo_colazione',a,foto).esito,'FALLISCE');
+});
+
+for (const [criterio,massimo] of [['giorno',100],['media_settimanale',90]]) {
+  test('Calorie non raggiungibili, minimo sopra il massimo per '+criterio,()=>{
+    const a = calorieNonRaggiungibili();
+    a.motivo.criterio = criterio;
+    for (const [minimo,esito] of [[massimo+1,'MESSAGGIO CHIARO'],[massimo,'FALLISCE'],[massimo-1,'FALLISCE']]) {
+      a.motivo.kcal_minime_richieste = minimo;
+      assert.equal(valuta(p01,'solo_colazione',a,foto).esito,esito,`Minimo ${minimo}, massimo ${massimo}`);
+    }
+  });
+}
 
 test('Bastano 0,1 g di cornflakes per superare la media senza violare i limiti locali',()=>{
   const a = piano('solo_colazione'), d = a.giorni[0].pasti[0].piatti[0];

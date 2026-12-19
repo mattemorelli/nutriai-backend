@@ -43,6 +43,10 @@ Esempio dei campi principali della risposta
 }
 ```
 
+## Spuntini aggiunti per i pasti scelti
+
+Il generatore può aggiungere spuntini per raggiungere il minimo calorico solo con una scelta diversa da `tutti`. Quando attiva questa modalità, può inserire al massimo 2 spuntini per giorno con pasti scelti. Il massimo sale a 3 da 3200 kcal giornaliere di profilo. Da 3300 kcal servono almeno 2 spuntini per ogni giorno con pasti scelti.
+
 ## Avvisi
 
 - `SPUNTINO_AGGIUNTO` compare in `avvisi[].codice` quando il piano parziale contiene almeno uno spuntino. Il messaggio italiano è «Abbiamo aggiunto degli spuntini per raggiungere le calorie previste per i pasti scelti.» Quello inglese, in `frase_en`, è «We added snacks to reach the calorie target for your selected meals.» Le calorie degli spuntini contano verso l'obiettivo dei pasti scelti. Le quote del 20% per la colazione e del 40% per ciascuno dei due pasti principali restano le stesse.
