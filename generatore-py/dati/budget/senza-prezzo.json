@@ -1,0 +1,39 @@
+[
+  {
+    "food_id": "173471",
+    "motivo": "Trovati prezzi in ml e preparati con aromi. Manca una massa netta verificata per l’estratto.",
+    "nome": "Estratto di vaniglia",
+    "numero_piatti": 0,
+    "piatti": []
+  },
+  {
+    "food_id": "basilico_thai_it",
+    "motivo": "I supermercati italiani trovati vendono basilico comune. Il prezzo del basilico thai è di un sito estero.",
+    "nome": "Basilico thai",
+    "numero_piatti": 0,
+    "piatti": []
+  },
+  {
+    "food_id": "lenticchie_rosse_cotte_it",
+    "motivo": "Sono emerse lenticchie rosse secche e lenticchie cotte di varietà non identificata.",
+    "nome": "Lenticchie rosse cotte",
+    "numero_piatti": 1,
+    "piatti": [
+      "d1000001-0000-0000-0000-000000000001"
+    ]
+  },
+  {
+    "food_id": "scorza_limone_it",
+    "motivo": "Trovate scorze liofilizzate o conservate e nessun prezzo verificabile per scorza fresca semplice.",
+    "nome": "Scorza di limone",
+    "numero_piatti": 0,
+    "piatti": []
+  },
+  {
+    "food_id": "succo_mela_it",
+    "motivo": "I supermercati consultati pubblicano euro al litro. Manca una massa netta verificata per il prodotto scelto.",
+    "nome": "Succo di mela",
+    "numero_piatti": 0,
+    "piatti": []
+  }
+]

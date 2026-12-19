@@ -5,7 +5,7 @@ import json
 import time
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
-from . import regole as R
+from . import budget_ab, regole as R
 from .ab import concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali,scarto_quota_minima,ultimo_passo
 from .formato import piano as formato
 from .servizio_ab import duplicati_colazioni
@@ -80,6 +80,7 @@ class Sessione:
                 newdish=new[0];order=[newdish['dish_id']if i==pos else d['dish_id']for i,d in enumerate(srcmeal['piatti'])];byid={d['dish_id']:d for d in replacement['piatti']}
                 if set(order)!=set(byid)or len(order)!=len(byid):raise AssertionError('Altre portate del pasto cambiate')
                 replacement['piatti']=[byid[rid]for rid in order];verifica_piano(out,w.profilo.get('bloccati',[]))
+                budget_ab.annota_modello(out,w)
                 out['tempo_ms']=(time.monotonic()-start)*1000
                 changes=[]
                 before={ (d['giorno'],mm['id'],x['dish_id']):x for d in plan['giorni']for mm in d['pasti']for x in mm['piatti'] }
@@ -146,7 +147,7 @@ def prepara_da_piano(request):
     from .ab import ModelloAB,prepara_catalogo,verifica_profilo
     from .catalogo import carica
     from .blocchi_ab import aggiungi as applica_blocchi
-    from .calendario import normalizza
+    from .calendario import da_profilo, normalizza
     start=time.monotonic();base=request['piano'];p=copy.deepcopy(normalizza(request['profilo']));p['kcal']=request['kcal']
     for field in('bloccati','storico_esiti'):
         if field in request:p[field]=copy.deepcopy(request[field])
@@ -167,6 +168,8 @@ def prepara_da_piano(request):
     if not isinstance(identificativo, str) or identificativo not in gradini:
         raise ValueError('Gradino originale del piano non valido')
     step = gradini[identificativo]
+    if 'budget' in base or budget_ab.richiesta(p) is not None:
+        budget_ab.verifica_originale(base, p, da_profilo(p), step)
     if len(concesse)!=len(altre) or not concesse<=concessioni_attive(p,step):
         raise ValueError('Concessioni del piano non ammesse per il profilo')
     quote_dichiarate=[(c.get('gruppo'),c.get('porzioni_mancanti'))for c in dichiarate if c['regola']=='quota_minima']
@@ -185,6 +188,7 @@ def prepara_da_piano(request):
         raise ValueError('Concessione non gradito vietata nel gradino A')
     with contesto(p,step,ids,concesse=concesse):
         w=ModelloAB(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse)
+        budget_ab.applica(w)
         view=copy.copy(w);view.m=w.m.clone();view.m.clear_hints();view.m.clear_objective()
         full=[{'giorno':d['giorno'],'pasti':d['pasti']}for d in base['giorni']]
         view.profilo={**p,'bloccati':full};applica_blocchi(view)
@@ -211,5 +215,6 @@ def prepara_da_piano(request):
         out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
         out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
         out['diagnostica']['ricette_escluse_dati_non_verificabili']=cat.ricette_non_verificabili
+        budget_ab.annota_modello(out,w)
         token=registra(w,solver,out);out['sessione_sostituzioni']=token
         return {'esito':'piano_preparato','piano':out,'sessione_sostituzioni':token,'tempo_ms':(time.monotonic()-start)*1000}

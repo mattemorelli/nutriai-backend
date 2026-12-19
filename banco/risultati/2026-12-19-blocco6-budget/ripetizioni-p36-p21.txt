@@ -1,0 +1,44 @@
+Blocco 6 · Passo 6.1b · Ripetizioni P36 e P21 · 2026-12-19
+
+Worktree nutriai-backend-lancio, ramo quadrio/generatore-lancio, HEAD d756723 con le modifiche locali del budget.
+Sei corse sequenziali, ciascuna in un processo nuovo, sotto caffeinate -dimsu.
+Funzioni esegui e verifica di banco/esegui-budget.js --prova riusate in memoria per selezionare le sei corse.
+Seme 101, settimana 2026-12-14, scelta tutti, budget acceso, quota 1. BASSA 57,35 €, MEDIA 72,94 €.
+Fotografia banco/catalogo/2026-12-18-lancio-italia.json
+SHA-256 12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783
+
+Profilo | Fascia | Replica | Piano | Gradino AB | ms a parete | Violazioni salute | Motivo | Costo EUR
+P36 | BASSA | 1 | sì | AB_0 | 16795,007 | 0 | — | 52,9124212112
+P36 | BASSA | 2 | sì | AB_0 | 16755,415 | 0 | — | 52,9124212112
+P36 | BASSA | 3 | no | nessuno (AB_0 tentato) | 50735,858 | n.a. (senza piano) | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | —
+P21 | MEDIA | 1 | no | nessuno (AB_0 tentato) | 55126,555 | n.a. (senza piano) | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | —
+P21 | MEDIA | 2 | no | nessuno (AB_0 tentato) | 55125,081 | n.a. (senza piano) | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | —
+P21 | MEDIA | 3 | no | nessuno (AB_0 tentato) | 56957,989 | n.a. (senza piano) | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | —
+
+Diagnostica delle corse, estratta dai JSON restituiti dal generatore.
+Corsa | Tentativi saltati/totali | Tentativi integrali eseguiti (durata del tentativo) | Stato con tetto | Stato minimo | ms minimizzazione | Candidato EUR | AB_0 senza tetto né esclusioni
+P36-bassa-1 | 8/9 | seme 1810363533, piano, 5,50 s | — | — | — | — | —
+P36-bassa-2 | 8/9 | seme 1810363533, piano, 5,44 s | — | — | — | — | —
+P36-bassa-3 | 27/28 | seme 1811133090, ricerca_inconclusa, 4,19 s | UNKNOWN | FEASIBLE | 13075,793 | 63,841982665105 | —
+P21-media-1 | 31/32 | seme 1811295102, ricerca_inconclusa, 3,92 s | UNKNOWN | FEASIBLE | 17453,603 | 93,834345724600 | —
+P21-media-2 | 31/32 | seme 1811295102, ricerca_inconclusa, 4,05 s | UNKNOWN | FEASIBLE | 17431,733 | 93,971539391250 | —
+P21-media-3 | 31/32 | seme 1811295102, ricerca_inconclusa, 4,27 s | UNKNOWN | FEASIBLE | 19295,079 | 97,325836727840 | —
+
+Esito secondo la soglia richiesta (2–3 piani = rumore, 0–1 piani = persa davvero).
+P36 BASSA · 2/3, rumore. Entrambi i piani sono AB_0 e hanno costo 52,9124212112 €.
+P21 MEDIA · 0/3, persa davvero nel banco attuale.
+
+Confronto per P21 MEDIA
+Il primo banco con budget aveva trovato un piano AB_0 in MEDIA (LEGGIMI.md, Diagnosi prima dell’integrazione).
+La prima ricerca partiva direttamente con CP-SAT, 10 worker, obiettivo morbido attivo e zero hint.
+Il banco integrato precedente aveva già chiuso P21 MEDIA con ricerca_non_conclusa/UNKNOWN a 55.145 ms (riepilogo-prova.txt).
+La pipeline a due fasi ha saltato 31 tentativi su 32 in ciascuna replica per mancanza di un punto iniziale utilizzabile.
+L'unico tentativo integrale con tetto per replica è rimasto inconcluso.
+La ricerca con tetto cede fino a 20 s alla controprova. Tutte e tre le minimizzazioni senza tetto si sono fermate
+allo stato FEASIBLE, con un candidato sopra 72,94 € e il minimo ancora indimostrato.
+La perdita riprodotta riguarda la capacità della ricerca attuale di ritrovare in tempo un piano sotto il tetto.
+Il piano storico attesta la fattibilità nel primo banco. Queste repliche non isolano il contributo di ciascuna modifica della ricerca.
+Sul riferimento d756723 a budget spento P21/101 ha ottenuto AB_2 a 57.148,706 ms (regressione.txt).
+La misura senza tetto riportava 74,62240554460502 € per P21 con listino completo (misura-senza-budget.txt).
+
+Tempi a parete misurati da esegui, esposti con tre decimali. Il giudice del banco è applicato ai piani restituiti.

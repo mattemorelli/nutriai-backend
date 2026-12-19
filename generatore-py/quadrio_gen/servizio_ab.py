@@ -71,7 +71,10 @@ def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integ
   break
  if status in (cp_model.FEASIBLE,cp_model.OPTIMAL):
   out=verifica_e_formatta(request,w,start,proofs,days,solver,status)
-  return completa_piano(request,w,start,scadenza,out,solver)
+  from .budget_ab import RicontrolloBudget
+  try:return completa_piano(request,w,start,scadenza,out,solver)
+  except RicontrolloBudget:
+   return vuoto(request,'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Ricontrollo del budget non superato.')
  if status!=cp_model.INFEASIBLE:return vuoto(request,solver.status_name(status)if solver else'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Il risolutore non ha concluso la ricerca.')
  return None
 
@@ -95,6 +98,9 @@ def completa_piano(request,w,start,scadenza,out,solver):
   from .riuso_ab import ottimizza as riuso_ingredienti
   out,solver=riuso_ingredienti(w,solver,out,scadenza)
   out['tempo_ms']=(time.monotonic()-start)*1000
+ if hasattr(w,'budget'):
+  from .budget_ab import annota_modello
+  annota_modello(out,w)
  if request.get('prepara_sostituzioni',False):
   from .sostituzioni_ab import registra as prepara_sessione
   out['sessione_sostituzioni']=prepara_sessione(w,solver,out)

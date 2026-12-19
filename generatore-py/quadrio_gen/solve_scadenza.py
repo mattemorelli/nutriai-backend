@@ -40,9 +40,12 @@ def entro(scadenza, scambio=None, *, log=None):
         _contesto.reset(token)
 
 
-def nuovo_solver():
+def nuovo_solver(scadenza=None):
     contesto = _contesto.get()
-    return cp_model.CpSolver() if contesto is None else SolverConScadenza(*contesto)
+    if contesto is None:
+        return cp_model.CpSolver()
+    limite, traccia, scambio, log = contesto
+    return SolverConScadenza(limite if scadenza is None else min(limite, scadenza), traccia, scambio, log)
 
 
 def registra_tempo(log, evento, *, istante=None, obbligatorio=False, **dati):

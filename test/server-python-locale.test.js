@@ -1,0 +1,56 @@
+'use strict';
+// Il server locale traduce gli esiti impossibili in 422 (dimostrato) o 503 (non dimostrato).
+// Servizio finto: nessun processo Python.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { creaServerPythonLocale } = require('../server-python-locale');
+
+const profilo = { kcal: 2000, peso_kg: 70, altezza_cm: 175, forza_min_settimana: 60 };
+
+async function chiedi(risultato) {
+  const cartella = fs.mkdtempSync(path.join(os.tmpdir(), 'server-locale-'));
+  const fotografia = path.join(cartella, 'fotografia.json');
+  fs.writeFileSync(fotografia, '{}');
+  const servizio = { richiedi: async () => risultato, chiudi: async () => {} };
+  const server = creaServerPythonLocale({ fotografia, servizio });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  try {
+    const res = await fetch(`http://127.0.0.1:${server.address().port}/settimana`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ profilo, seme: 1 }),
+    });
+    return { stato: res.status, corpo: await res.json() };
+  } finally {
+    await new Promise(r => server.close(r));
+    fs.rmSync(cartella, { recursive: true, force: true });
+  }
+}
+
+const budgetBasso = extra => ({
+  esito: 'impossibile', giorni: [],
+  motivo: { codice: 'BUDGET_TROPPO_BASSO', spiegazione: ['Budget troppo basso.'] }, ...extra,
+});
+
+test('BUDGET_TROPPO_BASSO con ricerca_esaurita risponde 422', async () => {
+  const { stato, corpo } = await chiedi(budgetBasso({ ricerca_esaurita: true }));
+  assert.equal(stato, 422);
+  assert.equal(corpo.messaggio, 'Budget troppo basso.');
+});
+
+test('BUDGET_TROPPO_BASSO senza ricerca_esaurita risponde 503', async () => {
+  const { stato } = await chiedi(budgetBasso({ ricerca_esaurita: false }));
+  assert.equal(stato, 503);
+});
+
+test('AB_0 impossibile anche senza il tetto risponde 422', async () => {
+  const spiegazione = 'Con il budget attivo, queste concessioni non sono ammesse.';
+  const { stato, corpo } = await chiedi({
+    esito: 'impossibile', giorni: [], ricerca_esaurita: true,
+    motivo: { codice: 'BUDGET_RICHIEDE_CONCESSIONI', spiegazione: [spiegazione] },
+  });
+  assert.equal(stato, 422);
+  assert.equal(corpo.messaggio, spiegazione);
+});

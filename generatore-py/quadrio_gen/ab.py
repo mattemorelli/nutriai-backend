@@ -5,7 +5,7 @@ Una ricerca inconclusa non dimostra un'impossibilità.
 """
 import copy,datetime,hashlib,json,random,re,time
 from collections import Counter,defaultdict
-from contextlib import contextmanager
+from contextlib import contextmanager,nullcontext
 from dataclasses import replace
 from fractions import Fraction as F
 from pathlib import Path
@@ -372,7 +372,7 @@ class ModelloAB(Settimana):
     # Con interleave_search, stop_after_first_solution può interrompere
     # il postsolve di un hint completo in OR-Tools 9.15. Senza obiettivo,
     # CP-SAT termina alla prima soluzione sincronizzata.
-    with sola_fattibilita(self.m):
+    with nullcontext() if hasattr(self,'budget') else sola_fattibilita(self.m):
      checked=solver,solver.solve(self.m)
    finally:
     self.m.clear_hints()

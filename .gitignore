@@ -1,6 +1,9 @@
 node_modules/
 .env*
 dati/
+!/generatore-py/dati/
+/generatore-py/dati/*
+!/generatore-py/dati/budget/
 prove/
 
 .DS_Store

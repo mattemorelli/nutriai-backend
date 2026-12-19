@@ -1,0 +1,189 @@
+Blocco 6 (budget) — controllo di non-regressione
+Versione in prova: worktree di lancio con le modifiche locali del Blocco 6.
+Commit HEAD per i rilanci: d756723f875d1bb4d937dbcbf17698ec29b552e3.
+Log grezzi, JSON e telemetria: /tmp/nutriai-regressione.W0zyXH
+
+1. TEST
+Python: dalla cartella generatore-py, PATH con .venv/bin per eseguire python -m pytest -q. Senza -x. Pytest.ini esclude le due parametrizzazioni lente.
+396 passed, 2 deselected, 3 warnings in 2416.81s (0:40:16)
+Nessun test Python fallito da rilanciare su HEAD.
+
+Node 24.20.0: node --test --test-reporter=tap test/*.test.js. Il package.json non ha uno script test e node --test test/ su Node 24.20.0 tenta di caricare la directory come modulo.
+tests 44
+pass 44
+fail 0
+cancelled 0
+skipped 0
+duration_ms 823.9355
+Il primo lancio nel sandbox ha dato 40 passati e 4 errori listen EPERM su 127.0.0.1. Rilancio autorizzato con loopback: 44 passati e 0 falliti.
+- risposta all'utente identica con interruttore spento, acceso, Python lento o rotto; e non aspetta Python: stesso EPERM nel sandbox su HEAD. Con accesso al loopback passa anche su HEAD (1/1).
+- BUDGET_TROPPO_BASSO con ricerca_esaurita risponde 422: test assente su HEAD.
+- BUDGET_TROPPO_BASSO senza ricerca_esaurita risponde 503: test assente su HEAD.
+- AB_0 impossibile anche senza il tetto risponde 422: test assente su HEAD.
+
+2. BANCO TUTTI, BUDGET SPENTO
+QUADRIO_CALENDARIO_SCELTA=tutti caffeinate -i node banco/esegui.js --adattatore python-due-fasi --catalogo banco/catalogo/2026-12-18-lancio-italia.json
+Il banco usa tutti i 36 profili e i semi 101, 202, 303. I profili non passano budget_fascia. Le misure a parete includono la chiamata all'adattatore, con telemetria attiva.
+Riferimento più recente della stessa matrice: banco/risultati/2026-12-19-blocco4-cambio-pasto/riassunto-tutti.md
+Il banco esegui-sgarro.js del Blocco 5 ha 108 prove sgarro su 12 profili, con 108/108 piani e 0 violazioni. La matrice dei 36 profili «tutti» è quella del Blocco 4.
+Le due corse fuori dal gruppo sicuro sono P15/101 e P34/202, come risulta dal Passo C della nota «2026-12-17 Calendario pasti A+C». Entrambe vengono comunque riportate, e si rilancia tre volte ogni corsa senza piano.
+Blocco 4 al primo giro: 105/108 con piano, senza piano P15/101, P15/202 e P20/101. Violazioni del giudice: 0.
+Blocco 4, rilanci storici dalla nota «Generatore — lavoro finale»: P15/202 con piano 2/3, P20/101 con piano 3/3. Le 106 sicure passano applicando Q3.
+Blocco 4, media a parete sui valori del riepilogo: 2920002.2 / 108 ms = 27037.057407 ms. Massimo 57369.8 ms. Dati di partenza pubblicati a 0,1 ms.
+Blocco 4, media del tempo del generatore sui valori pubblicati: 2912264.3 / 108 ms = 26965.410185 ms.
+Il checkpoint contiene tutte le 108 corse e tutti gli esiti del giudice. La chiusura della telemetria ha restituito spawn EPERM per ps, quindi il banco non ha scritto risultati.json. Il resoconto usa il checkpoint.
+
+Blocco 6: 108 corse, 104/108 con piano. Esiti del giudice: {'PASSA': 104, 'FALLISCE': 4}.
+Fotografia SHA-256 12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783. Soglie SHA-256 69e93e9b1a118073fe846b57e3ef24584f1dc1e32bcc5ad1a98f488dac24fb4b.
+Budget attivo nei risultati: 0/108.
+Campioni della telemetria di sistema registrati: 0. I tempi del generatore e a parete sono nel checkpoint.
+Sicure con piano al primo giro: 103/106. Senza piano tra le sicure: P20/101, P20/303, P34/101. Senza piano tra le altre: P15/101.
+Rispetto al primo giro del Blocco 4, senza piano dopo un PASSA storico: P20/303, P34/101. Con piano dopo un esito storico senza piano: P15/202.
+Media a parete (108 corse, comprese quelle senza piano): 4917806.305538999356 / 108 ms = 45535.243569806 ms. Soglia 31100 ms: superata. Massimo 1045758.0307080001 ms.
+Differenza rispetto alla media a parete del Blocco 4: +18498.186162 ms (riepilogo storico arrotondato).
+Tempo del generatore: 2941470.716500993140 / 108 ms = 27235.839967602 ms. Massimo 57267.92999999816 ms.
+Violazioni registrate dal giudice: 0, per criterio {}. Errori di esecuzione o di valutazione: 0.
+
+Sospensioni del Mac durante la misura a parete
+Il log pmset registra Clamshell Sleep e Maintenance Sleep durante P31/303 e P32/303. I periodi lunghi sono 21:38:32–21:53:34 e 21:54:20–22:10:39 CET, preceduti da un'altra sospensione breve durante P31/303.
+I due piani e i tempi grezzi restano associati al giro completo. Per il confronto dei tempi si ripetono solo le misure interrotte, con caffeinate -dimsu e lo stesso comando, limitato a un profilo e un seme.
+P31/303: parete originale 1045758.0307080001 ms (generatore 54710.078666998015 ms); rimisura piano / PASSA / AB_2 / 53775.88075 ms, violazioni 0.
+P32/303: parete originale 991003.1722920001 ms (generatore 13372.111499997118 ms); rimisura piano / PASSA / AB_0 / 9323.630958 ms, violazioni 0.
+Media a parete con le due rimisure: 2944144.614246999156 / 108 ms = 27260.598280065 ms. Soglia 31100 ms: rispettata.
+Differenza tra questa media e la media a parete del Blocco 4: +223.540873 ms.
+
+Rilanci isolati (tre per ogni corsa senza piano, stessa configurazione e un solo profilo/seme)
+P15/101, fuori dalle 106: primo giro impossibile / FALLISCE / — / 57298.40891699982 ms, motivo ricerca_non_conclusa.
+  Rilancio 1: piano / PASSA / AB_2 / 57248.284083 ms, violazioni 0.
+  Rilancio 2: piano / PASSA / AB_2 / 57037.336083999995 ms, violazioni 0.
+  Rilancio 3: piano / PASSA / AB_2 / 57091.839583 ms, violazioni 0.
+  3/3 con piano, rumore.
+P20/101, sicura: primo giro impossibile / FALLISCE / — / 57344.612667000154 ms, motivo ricerca_non_conclusa.
+  Rilancio 1: piano / PASSA / AB_2 / 57294.628166 ms, violazioni 0.
+  Rilancio 2: piano / PASSA / AB_2 / 57298.762292 ms, violazioni 0.
+  Rilancio 3: piano / PASSA / AB_2 / 57304.805709 ms, violazioni 0.
+  3/3 con piano, rumore.
+P20/303, sicura: primo giro impossibile / FALLISCE / — / 57229.953125 ms, motivo ricerca_non_conclusa.
+  Rilancio 1: piano / PASSA / AB_2 / 57048.555583 ms, violazioni 0.
+  Rilancio 2: piano / PASSA / AB_2 / 57111.320250000004 ms, violazioni 0.
+  Rilancio 3: piano / PASSA / AB_2 / 57077.855167 ms, violazioni 0.
+  3/3 con piano, rumore.
+P34/101, sicura: primo giro impossibile / FALLISCE / — / 57246.53520799987 ms, motivo ricerca_non_conclusa.
+  Rilancio 1: piano / PASSA / AB_2 / 57097.583584 ms, violazioni 0.
+  Rilancio 2: piano / PASSA / AB_7 / 57212.088542000005 ms, violazioni 0.
+  Rilancio 3: piano / PASSA / AB_7 / 57259.092666000004 ms, violazioni 0.
+  3/3 con piano, rumore.
+
+Conclusione Q3: 106/106 sicure con piano al primo giro o recuperate. Perdite confermate nelle sicure: nessuna. Rilanci incompleti: nessuna.
+Violazioni nei rilanci isolati: 0, per criterio {}.
+
+Dettaglio delle 108 corse (tempi in ms)
+Profilo/seme | Esito generatore | Esito giudice | Gradino | Parete | Generatore | Parete Blocco 4 | Violazioni
+P01/101 | piano | PASSA | AB_0 | 8285.981125 | 8219.003458998486 | 8767.3 | 0
+P01/202 | piano | PASSA | AB_0 | 9192.486166 | 9122.490125002514 | 11326.4 | 0
+P01/303 | piano | PASSA | AB_0 | 9469.104374999999 | 9400.68591599993 | 11276.6 | 0
+P02/101 | piano | PASSA | AB_0 | 12111.953167000003 | 12043.123791001562 | 14134.2 | 0
+P02/202 | piano | PASSA | AB_0 | 8853.329541 | 8784.672458001296 | 10524.1 | 0
+P02/303 | piano | PASSA | AB_0 | 13732.084457999998 | 13663.007708000805 | 16967.9 | 0
+P03/101 | piano | PASSA | AB_0 | 18065.662125000003 | 17997.071249999863 | 11687.2 | 0
+P03/202 | piano | PASSA | AB_0 | 9631.71766699999 | 9563.087291997363 | 9869.5 | 0
+P03/303 | piano | PASSA | AB_0 | 16406.287415999992 | 16338.23200000188 | 16443.5 | 0
+P04/101 | piano | PASSA | AB_0 | 14959.350250000003 | 14891.508708999027 | 15315.0 | 0
+P04/202 | piano | PASSA | AB_0 | 9933.649707999997 | 9865.854916999524 | 10148.2 | 0
+P04/303 | piano | PASSA | AB_0 | 49020.619125 | 48949.6672919995 | 11499.3 | 0
+P05/101 | piano | PASSA | AB_0 | 18445.589041999978 | 18376.405374998285 | 19941.7 | 0
+P05/202 | piano | PASSA | AB_0 | 21807.46975000002 | 21737.221208000847 | 23230.2 | 0
+P05/303 | piano | PASSA | AB_0 | 49250.60170900001 | 49182.05600000147 | 50393.7 | 0
+P06/101 | piano | PASSA | AB_0 | 7367.841832999955 | 7299.494582999614 | 7379.1 | 0
+P06/202 | piano | PASSA | AB_6 | 57245.06366600003 | 57176.11525000029 | 57229.0 | 0
+P06/303 | piano | PASSA | AB_0 | 11546.256916999992 | 11477.110832998733 | 11513.0 | 0
+P07/101 | piano | PASSA | AB_2 | 57187.53824999998 | 57119.19054200189 | 57153.9 | 0
+P07/202 | piano | PASSA | AB_0 | 32278.388124999998 | 32206.4411249994 | 30557.0 | 0
+P07/303 | piano | PASSA | AB_2 | 57275.39287499996 | 57202.00837500306 | 57262.1 | 0
+P08/101 | piano | PASSA | AB_0 | 16352.562875000003 | 16282.874708998861 | 11618.9 | 0
+P08/202 | piano | PASSA | AB_0 | 28644.45979200001 | 28574.511291000817 | 28271.0 | 0
+P08/303 | piano | PASSA | AB_0 | 12404.810458999942 | 12335.951708999346 | 12524.3 | 0
+P09/101 | piano | PASSA | AB_2 | 57242.146833000006 | 57173.63974999898 | 57245.7 | 0
+P09/202 | piano | PASSA | AB_0 | 53274.31454199995 | 53194.471124999836 | 50787.0 | 0
+P09/303 | piano | PASSA | AB_2 | 57255.9035420001 | 57185.63508299849 | 57253.1 | 0
+P10/101 | piano | PASSA | AB_0 | 9878.13141599996 | 9808.881958997517 | 12631.3 | 0
+P10/202 | piano | PASSA | AB_0 | 6391.079625000013 | 6312.236541001766 | 28116.2 | 0
+P10/303 | piano | PASSA | AB_0 | 16732.830749999965 | 16663.541584002814 | 12657.7 | 0
+P11/101 | piano | PASSA | AB_0 | 37410.89833300002 | 37341.57191700069 | 38044.4 | 0
+P11/202 | piano | PASSA | AB_0 | 9343.443624999956 | 9262.64220899975 | 9136.9 | 0
+P11/303 | piano | PASSA | AB_0 | 34930.42324999999 | 34860.95254200336 | 35270.7 | 0
+P12/101 | piano | PASSA | AB_0 | 18360.738165999996 | 18291.873624999425 | 18047.6 | 0
+P12/202 | piano | PASSA | AB_0 | 12367.041499999934 | 12298.42254200048 | 10658.8 | 0
+P12/303 | piano | PASSA | AB_0 | 39599.40808299999 | 39528.53737499754 | 18407.4 | 0
+P13/101 | piano | PASSA | AB_0 | 44453.89529200003 | 44384.41120800053 | 57094.1 | 0
+P13/202 | piano | PASSA | AB_0 | 24189.012042000075 | 24120.746708998922 | 20976.8 | 0
+P13/303 | piano | PASSA | AB_0 | 39157.57037500001 | 39089.38008400219 | 38750.7 | 0
+P14/101 | piano | PASSA | AB_0 | 11904.199125000043 | 11836.426000001666 | 11415.5 | 0
+P14/202 | piano | PASSA | AB_0 | 23351.705541000003 | 23282.06816599777 | 24170.7 | 0
+P14/303 | piano | PASSA | AB_0 | 53781.41499999992 | 53712.199249999685 | 53650.9 | 0
+P15/101 | impossibile | FALLISCE | — | 57298.40891699982 | 57231.12329200012 | 57281.3 | 0
+P15/202 | piano | PASSA | AB_2 | 57173.289041000186 | 57088.632791001146 | 57290.7 | 0
+P15/303 | piano | PASSA | AB_2 | 57144.49454100011 | 57075.81941699755 | 57080.7 | 0
+P16/101 | piano | PASSA | AB_0 | 33102.18287499994 | 33028.62937499958 | 32712.4 | 0
+P16/202 | piano | PASSA | AB_0 | 18003.94695900008 | 17934.19370799893 | 16650.9 | 0
+P16/303 | piano | PASSA | AB_0 | 22698.258291000035 | 22630.027999999584 | 12019.1 | 0
+P17/101 | piano | PASSA | AB_0 | 17075.892332999967 | 17004.65220800106 | 16738.0 | 0
+P17/202 | piano | PASSA | AB_0 | 25088.535583000164 | 25019.222374998208 | 22646.3 | 0
+P17/303 | piano | PASSA | AB_0 | 31302.177332999883 | 31228.36662500049 | 30240.3 | 0
+P18/101 | piano | PASSA | AB_0 | 18514.224042000016 | 18443.84849999915 | 17769.0 | 0
+P18/202 | piano | PASSA | AB_0 | 18726.37629200006 | 18657.710874998884 | 18654.3 | 0
+P18/303 | piano | PASSA | AB_0 | 24923.008999999845 | 24854.10262500227 | 19829.6 | 0
+P19/101 | piano | PASSA | AB_0 | 10216.984458999941 | 10147.476250000182 | 10074.6 | 0
+P19/202 | piano | PASSA | AB_0 | 8605.177415999817 | 8535.212999999203 | 6839.5 | 0
+P19/303 | piano | PASSA | AB_0 | 9482.931417000014 | 9412.952417002089 | 13688.1 | 0
+P20/101 | impossibile | FALLISCE | — | 57344.612667000154 | 57267.92999999816 | 57288.0 | 0
+P20/202 | piano | PASSA | AB_0 | 18398.92379199993 | 18302.598083999328 | 19106.8 | 0
+P20/303 | impossibile | FALLISCE | — | 57229.953125 | 57153.88299999904 | 57237.4 | 0
+P21/101 | piano | PASSA | AB_2 | 57148.70554200001 | 57075.023290999525 | 57077.8 | 0
+P21/202 | piano | PASSA | AB_0 | 7593.876042000018 | 7512.298875000852 | 57087.4 | 0
+P21/303 | piano | PASSA | AB_0 | 18540.512209000066 | 18468.577957999514 | 18277.7 | 0
+P22/101 | piano | PASSA | AB_0 | 14566.162459000014 | 14498.179582999 | 14504.2 | 0
+P22/202 | piano | PASSA | AB_0 | 39095.41395800002 | 39025.96550000089 | 38979.0 | 0
+P22/303 | piano | PASSA | AB_0 | 12410.306917000096 | 12337.649541997962 | 12230.3 | 0
+P23/101 | piano | PASSA | AB_0 | 11532.349334000144 | 11461.553791999904 | 11359.7 | 0
+P23/202 | piano | PASSA | AB_0 | 8084.322707999963 | 8017.69129099921 | 8157.3 | 0
+P23/303 | piano | PASSA | AB_0 | 14473.904333999846 | 14406.230291999236 | 14801.4 | 0
+P24/101 | piano | PASSA | AB_0 | 25061.001541999867 | 24992.67504099771 | 21681.7 | 0
+P24/202 | piano | PASSA | AB_6 | 57126.38045799988 | 57047.10462499861 | 57135.1 | 0
+P24/303 | piano | PASSA | AB_0 | 31731.028665999882 | 31658.163208001497 | 33806.1 | 0
+P25/101 | piano | PASSA | AB_0 | 40390.05391600006 | 40319.887916997686 | 39554.7 | 0
+P25/202 | piano | PASSA | AB_0 | 47916.362124999985 | 47842.390833000536 | 45997.1 | 0
+P25/303 | piano | PASSA | AB_2 | 57036.27008299995 | 56964.71116699831 | 57158.5 | 0
+P26/101 | piano | PASSA | AB_0 | 11628.425749999937 | 11559.578583000985 | 39418.8 | 0
+P26/202 | piano | PASSA | AB_0 | 5657.779666000046 | 5590.460874998826 | 5437.8 | 0
+P26/303 | piano | PASSA | AB_0 | 17485.03333300026 | 17412.61066700099 | 19359.3 | 0
+P27/101 | piano | PASSA | AB_2 | 57078.636625000276 | 56995.257624999795 | 28895.7 | 0
+P27/202 | piano | PASSA | AB_0 | 43264.258207999635 | 43195.25070800228 | 42379.7 | 0
+P27/303 | piano | PASSA | AB_0 | 10770.382415999658 | 10703.135540999938 | 11736.7 | 0
+P28/101 | piano | PASSA | AB_0 | 13593.085417000111 | 13523.941334002302 | 13616.2 | 0
+P28/202 | piano | PASSA | AB_0 | 17483.73533399962 | 17413.628541002254 | 17500.7 | 0
+P28/303 | piano | PASSA | AB_0 | 9153.862833000254 | 9085.489541997958 | 9314.1 | 0
+P29/101 | piano | PASSA | AB_0 | 16173.702041999903 | 16105.952916997921 | 16282.3 | 0
+P29/202 | piano | PASSA | AB_0 | 19273.303541 | 19205.490832999203 | 13647.6 | 0
+P29/303 | piano | PASSA | AB_0 | 32405.586624999996 | 32338.41483300057 | 33489.0 | 0
+P30/101 | piano | PASSA | AB_0 | 12730.533208000008 | 12654.748000000836 | 57369.8 | 0
+P30/202 | piano | PASSA | AB_0 | 7236.705542000011 | 7158.711375002895 | 15194.2 | 0
+P30/303 | piano | PASSA | AB_0 | 12462.724584000185 | 12389.528416002577 | 11553.5 | 0
+P31/101 | piano | PASSA | AB_2 | 54032.9315419998 | 53964.06841700082 | 53786.1 | 0
+P31/202 | piano | PASSA | AB_2 | 53740.18208299996 | 53671.21762500028 | 54061.2 | 0
+P31/303 | piano | PASSA | AB_2 | 1045758.0307080001 | 54710.078666998015 | 53953.8 | 0
+P32/101 | piano | PASSA | AB_0 | 17926.988040999975 | 17840.330916998937 | 12007.4 | 0
+P32/202 | piano | PASSA | AB_0 | 17767.70195799973 | 17683.414374998392 | 11924.4 | 0
+P32/303 | piano | PASSA | AB_0 | 991003.1722920001 | 13372.111499997118 | 9335.9 | 0
+P33/101 | piano | PASSA | AB_0 | 22925.343875000253 | 22833.985749999556 | 13350.7 | 0
+P33/202 | piano | PASSA | AB_0 | 18470.619374999776 | 18359.076542001276 | 10705.1 | 0
+P33/303 | piano | PASSA | AB_0 | 39393.05874999985 | 39303.82891699992 | 26432.0 | 0
+P34/101 | impossibile | FALLISCE | — | 57246.53520799987 | 57179.10270900029 | 57251.4 | 0
+P34/202 | piano | PASSA | AB_2 | 57308.34666700009 | 57233.43087499961 | 57291.0 | 0
+P34/303 | piano | PASSA | AB_0 | 41093.20783299953 | 40988.2672499989 | 44625.6 | 0
+P35/101 | piano | PASSA | AB_2 | 57078.8395000007 | 57010.15691700013 | 37908.2 | 0
+P35/202 | piano | PASSA | AB_0 | 11663.814667000435 | 11595.713624999917 | 12672.2 | 0
+P35/303 | piano | PASSA | AB_0 | 30260.115958999842 | 30190.934791000473 | 16227.4 | 0
+P36/101 | piano | PASSA | AB_0 | 14887.490625000559 | 14817.284958000528 | 15857.5 | 0
+P36/202 | piano | PASSA | AB_0 | 10294.42883299943 | 10225.403165997704 | 10247.8 | 0
+P36/303 | piano | PASSA | AB_0 | 6429.356666999869 | 6360.200667000754 | 6865.5 | 0

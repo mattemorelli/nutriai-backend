@@ -264,11 +264,93 @@ Esempio dei campi principali per una cena libera con 2000 kcal giornaliere.
 }
 ```
 
-## Da aggiungere nei blocchi 4-8
+## Budget della spesa
+
+Imposta `profilo.budget_fascia` a `bassa`, `media` o `alta`. I limiti
+settimanali in euro sono **da confermare con Matteo** e sono registrati in
+`generatore-py/dati/budget/fasce.json` con i percentili misurati. La
+richiesta può usare in alternativa `profilo.budget_settimanale_eur`, un
+numero maggiore di zero e fino a 10000. Un campo assente, `null` o `false`
+lascia spento il budget quando anche l'altro campo è assente, nullo o falso.
+Con il budget spento il piano conserva il formato ordinario.
+
+Il limite è moltiplicato per la quota di calorie coperta dal calendario
+(`copertura.D / 7`). Il costo è la somma delle quantità servite per una
+persona, incluse le quantità specifiche di olio, gli spuntini pianificati e
+le porzioni di avanzo consumate. Si contano i pasti a casa e da portare.
+I prezzi provengono dal listino locale con fonti e date, tutti riportati
+alla media italiana con il fattore 0,9116. Le ricette con un
+ingrediente senza prezzo verificabile sono escluse quando il budget è attivo.
+
+La ricerca ordinaria in due fasi applica il limite di costo come vincolo
+duro in entrambe le fasi. Con il budget usa solo il gradino `AB_0`, con i
+minimi di fibra, frutta e verdura e le quote. L'obiettivo mantiene le
+preferenze morbide per i piatti rifiutati o recenti, lo scarto di calorie
+e la varietà. Un piatto bloccato dall'utente che contiene un ingrediente
+senza prezzo può dare un `nessun_piano` generico. Se il ricontrollo finale
+del costo fallisce, il candidato viene scartato. Le fasce in euro sono da
+confermare con Matteo. Il piano
+espone il costo in `budget.costo_eur`, il limite effettivo in
+`budget.limite_eur` e la quota in `budget.quota_calorie`. La fascia è
+`null` se la richiesta usa un importo esplicito. Per un cambio futuro o
+per preparare sostituzioni da un piano esistente, passa il budget originale
+insieme al profilo.
+
+```json
+{
+  "esito": "piano",
+  "motivo": null,
+  "budget": {
+    "fascia": null,
+    "quota_calorie": 0.4,
+    "limite_eur": 24.0,
+    "costo_eur": 22.54
+  }
+}
+```
+
+Se la ricerca con il tetto termina senza un piano verificato, CP-SAT usa
+il tempo residuo per minimizzare il costo su una copia di `AB_0` senza
+tetto, mantenendo le esclusioni per i prezzi mancanti. Un candidato
+verificato entro il tetto può ancora diventare il piano. Il codice
+`BUDGET_TROPPO_BASSO` richiede sia la prova che il costo supera il tetto
+sia un piano `AB_0` con costo verificabile. `costo_minimo_eur` è il costo
+più basso trovato. `minimo_dimostrato` vale `true` solo se CP-SAT ha
+restituito `OPTIMAL`. Se manca la prova o il costo di un piano ammissibile,
+la ricerca può restare inconclusa.
+
+`BUDGET_RICHIEDE_CONCESSIONI` indica che CP-SAT ha dimostrato `INFEASIBLE`
+anche su `AB_0` senza tetto e senza esclusioni dovute ai prezzi mancanti.
+Per trovare un piano servirebbero concessioni sulle regole, che la modalità
+budget non ammette. L'esito ha `stato_ricerca: impossibilita_dimostrata`,
+`ricerca_esaurita: true`, `motivo.status: INFEASIBLE`, `giorni: []` e
+`concessioni: []`. Espone `frase` e `frase_en` per l'utente. L'app
+tratta questi esiti `impossibile` come `nessun_piano`. Il server locale
+risponde con HTTP 422 per entrambi i codici dimostrati.
+
+```json
+{
+  "esito": "impossibile",
+  "stato_ricerca": "impossibilita_dimostrata",
+  "ricerca_esaurita": true,
+  "giorni": [],
+  "motivo": {
+    "codice": "BUDGET_TROPPO_BASSO",
+    "status": "INFEASIBLE",
+    "chiusura": "impossibilita_dimostrata",
+    "limite_eur": 24.0,
+    "costo_minimo_eur": 27.42,
+    "minimo_dimostrato": true,
+    "frase": "Con questo budget non riusciamo a preparare una settimana che rispetti le tue esigenze.",
+    "frase_en": "We could not plan a week that meets your needs within this budget."
+  }
+}
+```
+
+## Da aggiungere nei blocchi successivi
 
 | Codice | Tipo |
 |---|---|
-| `BUDGET_TROPPO_BASSO` | Motivo |
 | `GRAVE_SOTTOPESO_MEDICO` | Motivo |
 | `INPUT_FUORI_LIMITE` | Motivo |
 | `TESTO_OTHER_NON_RICONOSCIUTO` | Avviso |

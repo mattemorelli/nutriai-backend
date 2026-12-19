@@ -1,0 +1,826 @@
+{
+ "descrizione": "Euro al grammo alla media italiana 2026 (prezzi_alimenti / coefficiente \"Listini rilevati\"). Fonte: prezzi/costruisci.py.",
+ "fattore_listini_a_media": 0.9116,
+ "prezzi": {
+  "167755": {
+   "eur_per_g": 0.02173254,
+   "stimato": false
+  },
+  "167762": {
+   "eur_per_g": 0.01815907,
+   "stimato": false
+  },
+  "167793": {
+   "eur_per_g": 0.00177762,
+   "stimato": false
+  },
+  "168249": {
+   "eur_per_g": 0.00979058,
+   "stimato": false
+  },
+  "168434": {
+   "eur_per_g": 0.0046127,
+   "stimato": true
+  },
+  "168448": {
+   "eur_per_g": 0.00130359,
+   "stimato": false
+  },
+  "168877": {
+   "eur_per_g": 0.00189613,
+   "stimato": false
+  },
+  "169094": {
+   "eur_per_g": 0.00937125,
+   "stimato": false
+  },
+  "169097": {
+   "eur_per_g": 0.00203287,
+   "stimato": false
+  },
+  "169205": {
+   "eur_per_g": 0.00532935,
+   "stimato": false
+  },
+  "169230": {
+   "eur_per_g": 0.00829556,
+   "stimato": false
+  },
+  "169291": {
+   "eur_per_g": 0.0029627,
+   "stimato": false
+  },
+  "169703": {
+   "eur_per_g": 0.00333646,
+   "stimato": false
+  },
+  "169736": {
+   "eur_per_g": 0.00144944,
+   "stimato": false
+  },
+  "169745": {
+   "eur_per_g": 0.00436656,
+   "stimato": true
+  },
+  "169868": {
+   "eur_per_g": 0.00106206,
+   "stimato": false
+  },
+  "169928": {
+   "eur_per_g": 0.00180497,
+   "stimato": false
+  },
+  "169949": {
+   "eur_per_g": 0.00226077,
+   "stimato": false
+  },
+  "169975": {
+   "eur_per_g": 0.00158618,
+   "stimato": false
+  },
+  "170000": {
+   "eur_per_g": 0.00130359,
+   "stimato": false
+  },
+  "170028": {
+   "eur_per_g": 0.00162265,
+   "stimato": false
+  },
+  "170379": {
+   "eur_per_g": 0.00330911,
+   "stimato": false
+  },
+  "170393": {
+   "eur_per_g": 0.00134917,
+   "stimato": false
+  },
+  "170457": {
+   "eur_per_g": 0.00358259,
+   "stimato": false
+  },
+  "170845": {
+   "eur_per_g": 0.01120356,
+   "stimato": false
+  },
+  "170848": {
+   "eur_per_g": 0.02423033,
+   "stimato": false
+  },
+  "171077": {
+   "eur_per_g": 0.01306323,
+   "stimato": false
+  },
+  "171098": {
+   "eur_per_g": 0.0127077,
+   "stimato": false
+  },
+  "171284": {
+   "eur_per_g": 0.00217872,
+   "stimato": false
+  },
+  "171304": {
+   "eur_per_g": 0.0058707,
+   "stimato": true
+  },
+  "171328": {
+   "eur_per_g": 0.11149779,
+   "stimato": false
+  },
+  "171413": {
+   "eur_per_g": 0.00751373,
+   "stimato": false
+  },
+  "171796": {
+   "eur_per_g": 0.01208782,
+   "stimato": false
+  },
+  "171955": {
+   "eur_per_g": 0.0111671,
+   "stimato": false
+  },
+  "171988": {
+   "eur_per_g": 0.02078448,
+   "stimato": false
+  },
+  "172240": {
+   "eur_per_g": 0.00092063,
+   "stimato": false
+  },
+  "172475": {
+   "eur_per_g": 0.0087149,
+   "stimato": false
+  },
+  "172791": {
+   "eur_per_g": 0.00574308,
+   "stimato": false
+  },
+  "173468": {
+   "eur_per_g": 0.00047403,
+   "stimato": false
+  },
+  "173469": {
+   "eur_per_g": 0.00266259,
+   "stimato": false
+  },
+  "173686": {
+   "eur_per_g": 0.01814084,
+   "stimato": false
+  },
+  "174285": {
+   "eur_per_g": 0.00605302,
+   "stimato": false
+  },
+  "175154": {
+   "eur_per_g": 0.00841407,
+   "stimato": false
+  },
+  "175206": {
+   "eur_per_g": 0.00246132,
+   "stimato": false
+  },
+  "aceto_balsamico_it": {
+   "eur_per_g": 0.00437748,
+   "stimato": false
+  },
+  "aceto_vino_it": {
+   "eur_per_g": 0.0009116,
+   "stimato": false
+  },
+  "albicocche_it": {
+   "eur_per_g": 0.00398369,
+   "stimato": true
+  },
+  "anacardi_it": {
+   "eur_per_g": 0.01786736,
+   "stimato": false
+  },
+  "ananas_it": {
+   "eur_per_g": 0.00188701,
+   "stimato": false
+  },
+  "anatra_petto_it": {
+   "eur_per_g": 0.02087564,
+   "stimato": false
+  },
+  "arancia_it": {
+   "eur_per_g": 0.00203287,
+   "stimato": false
+  },
+  "avena_it": {
+   "eur_per_g": 0.00173204,
+   "stimato": false
+  },
+  "baccala_it": {
+   "eur_per_g": 0.02947203,
+   "stimato": false
+  },
+  "banana_it": {
+   "eur_per_g": 0.00181408,
+   "stimato": false
+  },
+  "barbabietole_it": {
+   "eur_per_g": 0.00310856,
+   "stimato": true
+  },
+  "basilico_it": {
+   "eur_per_g": 0.03616317,
+   "stimato": false
+  },
+  "bietola_it": {
+   "eur_per_g": 0.00193259,
+   "stimato": false
+  },
+  "biscotti_secchi_it": {
+   "eur_per_g": 0.00423894,
+   "stimato": false
+  },
+  "branzino_it": {
+   "eur_per_g": 0.01358284,
+   "stimato": false
+  },
+  "cacao_it": {
+   "eur_per_g": 0.03208832,
+   "stimato": false
+  },
+  "cachi_it": {
+   "eur_per_g": 0.00327264,
+   "stimato": false
+  },
+  "caffe_it": {
+   "eur_per_g": 0.01797675,
+   "stimato": false
+  },
+  "cannella_it": {
+   "eur_per_g": 0.0564645,
+   "stimato": false
+  },
+  "capesante_it": {
+   "eur_per_g": 0.01996404,
+   "stimato": false
+  },
+  "cavolfiore_it": {
+   "eur_per_g": 0.00180497,
+   "stimato": false
+  },
+  "cavolini_bruxelles_it": {
+   "eur_per_g": 0.00539667,
+   "stimato": false
+  },
+  "cavolo_verza_it": {
+   "eur_per_g": 0.00134917,
+   "stimato": false
+  },
+  "ceci_scatola_sciacquati_it": {
+   "eur_per_g": 0.00382872,
+   "stimato": false
+  },
+  "cetrioli_it": {
+   "eur_per_g": 0.00175027,
+   "stimato": false
+  },
+  "cicoria_it": {
+   "eur_per_g": 0.00165,
+   "stimato": false
+  },
+  "cioccolato_fondente_it": {
+   "eur_per_g": 0.0221063,
+   "stimato": false
+  },
+  "cipolla_rossa_it": {
+   "eur_per_g": 0.00175939,
+   "stimato": false
+  },
+  "cipollotto_it": {
+   "eur_per_g": 0.00386518,
+   "stimato": false
+  },
+  "clementine_it": {
+   "eur_per_g": 0.00213314,
+   "stimato": false
+  },
+  "coniglio_it": {
+   "eur_per_g": 0.00905219,
+   "stimato": false
+  },
+  "cornflakes_it": {
+   "eur_per_g": 0.00637208,
+   "stimato": false
+  },
+  "couscous_integrale_it": {
+   "eur_per_g": 0.00451242,
+   "stimato": false
+  },
+  "cozze_it": {
+   "eur_per_g": 0.00601656,
+   "stimato": false
+  },
+  "datteri_it": {
+   "eur_per_g": 0.00673672,
+   "stimato": false
+  },
+  "fagioli_borlotti_it": {
+   "eur_per_g": 0.00377402,
+   "stimato": false
+  },
+  "fagioli_cannellini_it": {
+   "eur_per_g": 0.00372844,
+   "stimato": false
+  },
+  "fagioli_rossi_scatola_sciacquati_it": {
+   "eur_per_g": 0.00605302,
+   "stimato": false
+  },
+  "fagiolini_it": {
+   "eur_per_g": 0.00462181,
+   "stimato": false
+  },
+  "farina_00_it": {
+   "eur_per_g": 0.00082044,
+   "stimato": false
+  },
+  "farina_ceci_it": {
+   "eur_per_g": 0.00344585,
+   "stimato": false
+  },
+  "farina_mais_it": {
+   "eur_per_g": 0.00138563,
+   "stimato": false
+  },
+  "farina_riso_it": {
+   "eur_per_g": 0.00264364,
+   "stimato": false
+  },
+  "farro_perlato_it": {
+   "eur_per_g": 0.00355524,
+   "stimato": false
+  },
+  "fave_it": {
+   "eur_per_g": 0.00406574,
+   "stimato": false
+  },
+  "fave_secche_it": {
+   "eur_per_g": 0.00406574,
+   "stimato": false
+  },
+  "fegato_vitello_it": {
+   "eur_per_g": 0.01573422,
+   "stimato": false
+  },
+  "fette_biscottate_it": {
+   "eur_per_g": 0.00406574,
+   "stimato": false
+  },
+  "fichi_secchi_it": {
+   "eur_per_g": 0.00948064,
+   "stimato": false
+  },
+  "finocchi_it": {
+   "eur_per_g": 0.00204198,
+   "stimato": false
+  },
+  "finocchio_it": {
+   "eur_per_g": 0.00204198,
+   "stimato": false
+  },
+  "fiocchi_mais_sg_it": {
+   "eur_per_g": 0.00595275,
+   "stimato": false
+  },
+  "fragole_it": {
+   "eur_per_g": 0.01815907,
+   "stimato": false
+  },
+  "frutti_bosco_it": {
+   "eur_per_g": 0.02783115,
+   "stimato": false
+  },
+  "funghi_champignon_it": {
+   "eur_per_g": 0.0046127,
+   "stimato": false
+  },
+  "gallette_riso_it": {
+   "eur_per_g": 0.00941683,
+   "stimato": false
+  },
+  "gamberetti_it": {
+   "eur_per_g": 0.01632676,
+   "stimato": false
+  },
+  "gelato_it": {
+   "eur_per_g": 0.00728368,
+   "stimato": true
+  },
+  "granchio_it": {
+   "eur_per_g": 0.02044719,
+   "stimato": true
+  },
+  "grano_saraceno_it": {
+   "eur_per_g": 0.00483148,
+   "stimato": false
+  },
+  "indivia_it": {
+   "eur_per_g": 0.00311767,
+   "stimato": false
+  },
+  "kale_it": {
+   "eur_per_g": 0.00271657,
+   "stimato": false
+  },
+  "kiwi_it": {
+   "eur_per_g": 0.00358259,
+   "stimato": false
+  },
+  "lamponi_it": {
+   "eur_per_g": 0.02173254,
+   "stimato": false
+  },
+  "latte_capra_it": {
+   "eur_per_g": 0.00263744,
+   "stimato": false
+  },
+  "latte_mandorla_it": {
+   "eur_per_g": 0.00177895,
+   "stimato": false
+  },
+  "latte_ps_it": {
+   "eur_per_g": 0.00095585,
+   "stimato": false
+  },
+  "latte_soia_it": {
+   "eur_per_g": 0.00162849,
+   "stimato": false
+  },
+  "lenticchie_cotte_it": {
+   "eur_per_g": 0.00254336,
+   "stimato": false
+  },
+  "lenticchie_rosse_cotte_it": {
+   "eur_per_g": 0.00120331,
+   "stimato": true
+  },
+  "limone_it": {
+   "eur_per_g": 0.00277126,
+   "stimato": false
+  },
+  "lupini_pronti_it": {
+   "eur_per_g": 0.00818617,
+   "stimato": false
+  },
+  "maiale_lonza_it": {
+   "eur_per_g": 0.00979058,
+   "stimato": false
+  },
+  "mandorle_it": {
+   "eur_per_g": 0.01637234,
+   "stimato": false
+  },
+  "mango_it": {
+   "eur_per_g": 0.0127624,
+   "stimato": false
+  },
+  "marmellata_it": {
+   "eur_per_g": 0.00574308,
+   "stimato": false
+  },
+  "mascarpone_it": {
+   "eur_per_g": 0.00815882,
+   "stimato": false
+  },
+  "mela_it": {
+   "eur_per_g": 0.00197817,
+   "stimato": false
+  },
+  "melagrana_it": {
+   "eur_per_g": 0.00264364,
+   "stimato": false
+  },
+  "melanzana_it": {
+   "eur_per_g": 0.00198729,
+   "stimato": false
+  },
+  "melone_it": {
+   "eur_per_g": 0.00244309,
+   "stimato": false
+  },
+  "menta_it": {
+   "eur_per_g": 0.03479577,
+   "stimato": false
+  },
+  "miele_it": {
+   "eur_per_g": 0.00909777,
+   "stimato": false
+  },
+  "miglio_it": {
+   "eur_per_g": 0.00452154,
+   "stimato": false
+  },
+  "mirtilli_it": {
+   "eur_per_g": 0.01422096,
+   "stimato": false
+  },
+  "more_it": {
+   "eur_per_g": 0.01815907,
+   "stimato": false
+  },
+  "nasello_it": {
+   "eur_per_g": 0.0137287,
+   "stimato": false
+  },
+  "nocciole_it": {
+   "eur_per_g": 0.02944468,
+   "stimato": false
+  },
+  "noci_it": {
+   "eur_per_g": 0.01799498,
+   "stimato": false
+  },
+  "orata_it": {
+   "eur_per_g": 0.01145881,
+   "stimato": false
+  },
+  "orzo_it": {
+   "eur_per_g": 0.00206022,
+   "stimato": false
+  },
+  "pane_carasau_it": {
+   "eur_per_g": 0.01060191,
+   "stimato": false
+  },
+  "pane_comune_crea": {
+   "eur_per_g": 0.00278038,
+   "stimato": false
+  },
+  "pane_integrale_it": {
+   "eur_per_g": 0.00362817,
+   "stimato": false
+  },
+  "pane_segale_it": {
+   "eur_per_g": 0.00396546,
+   "stimato": false
+  },
+  "pane_senza_glutine_it": {
+   "eur_per_g": 0.0123066,
+   "stimato": false
+  },
+  "pangrattato_it": {
+   "eur_per_g": 0.00294447,
+   "stimato": false
+  },
+  "parmigiano_it": {
+   "eur_per_g": 0.02423033,
+   "stimato": false
+  },
+  "passata_pomodoro_it": {
+   "eur_per_g": 0.00192348,
+   "stimato": false
+  },
+  "pasta_integrale_it": {
+   "eur_per_g": 0.00203287,
+   "stimato": false
+  },
+  "pecorino_it": {
+   "eur_per_g": 0.01999139,
+   "stimato": false
+  },
+  "pepe_nero_it": {
+   "eur_per_g": 0.02898888,
+   "stimato": false
+  },
+  "peperoncino_it": {
+   "eur_per_g": 0.01041959,
+   "stimato": false
+  },
+  "peperone_giallo_it": {
+   "eur_per_g": 0.00322706,
+   "stimato": false
+  },
+  "peperone_rosso_it": {
+   "eur_per_g": 0.00322706,
+   "stimato": false
+  },
+  "pera_it": {
+   "eur_per_g": 0.00262541,
+   "stimato": false
+  },
+  "pesche_it": {
+   "eur_per_g": 0.00193259,
+   "stimato": false
+  },
+  "piselli_surgelati_it": {
+   "eur_per_g": 0.00306298,
+   "stimato": false
+  },
+  "pistacchi_it": {
+   "eur_per_g": 0.02308171,
+   "stimato": false
+  },
+  "platessa_it": {
+   "eur_per_g": 0.0175483,
+   "stimato": false
+  },
+  "polenta_it": {
+   "eur_per_g": 0.0050685,
+   "stimato": false
+  },
+  "polenta_taragna_it": {
+   "eur_per_g": 0.00138563,
+   "stimato": false
+  },
+  "pollo_coscia_it": {
+   "eur_per_g": 0.00570662,
+   "stimato": false
+  },
+  "polpo_it": {
+   "eur_per_g": 0.02026487,
+   "stimato": false
+  },
+  "pomodorini_it": {
+   "eur_per_g": 0.00550606,
+   "stimato": false
+  },
+  "pompelmo_it": {
+   "eur_per_g": 0.00180497,
+   "stimato": false
+  },
+  "porri_it": {
+   "eur_per_g": 0.00303563,
+   "stimato": false
+  },
+  "porro_it": {
+   "eur_per_g": 0.00303563,
+   "stimato": false
+  },
+  "prezzemolo_it": {
+   "eur_per_g": 0.0141298,
+   "stimato": false
+  },
+  "prugne_it": {
+   "eur_per_g": 0.01411157,
+   "stimato": false
+  },
+  "quaglia_it": {
+   "eur_per_g": 0.01138588,
+   "stimato": false
+  },
+  "radicchio_it": {
+   "eur_per_g": 0.00262541,
+   "stimato": false
+  },
+  "rapa_it": {
+   "eur_per_g": 0.00161353,
+   "stimato": false
+  },
+  "rape_it": {
+   "eur_per_g": 0.00161353,
+   "stimato": false
+  },
+  "rape_rosse_it": {
+   "eur_per_g": 0.00310856,
+   "stimato": true
+  },
+  "ravanelli_it": {
+   "eur_per_g": 0.00588894,
+   "stimato": false
+  },
+  "ricotta_it": {
+   "eur_per_g": 0.00397458,
+   "stimato": false
+  },
+  "riso_basmati_it": {
+   "eur_per_g": 0.00309032,
+   "stimato": false
+  },
+  "riso_integrale_cotto_it": {
+   "eur_per_g": 0.00998202,
+   "stimato": false
+  },
+  "riso_venere_it": {
+   "eur_per_g": 0.00568838,
+   "stimato": false
+  },
+  "rombo_it": {
+   "eur_per_g": 0.02422121,
+   "stimato": false
+  },
+  "rosmarino_it": {
+   "eur_per_g": 0.03479577,
+   "stimato": false
+  },
+  "rucola_it": {
+   "eur_per_g": 0.00608037,
+   "stimato": false
+  },
+  "salvia_it": {
+   "eur_per_g": 0.03023777,
+   "stimato": false
+  },
+  "sardine_it": {
+   "eur_per_g": 0.01147704,
+   "stimato": false
+  },
+  "savoiardi_it": {
+   "eur_per_g": 0.00907042,
+   "stimato": false
+  },
+  "scalogno_it": {
+   "eur_per_g": 0.00539667,
+   "stimato": false
+  },
+  "scampi_it": {
+   "eur_per_g": 0.02269884,
+   "stimato": false
+  },
+  "scarola_it": {
+   "eur_per_g": 0.00312679,
+   "stimato": false
+  },
+  "sedano_it": {
+   "eur_per_g": 0.0025069,
+   "stimato": false
+  },
+  "seppie_it": {
+   "eur_per_g": 0.02015547,
+   "stimato": false
+  },
+  "sgombro_it": {
+   "eur_per_g": 0.02796789,
+   "stimato": true
+  },
+  "spinaci_it": {
+   "eur_per_g": 0.00298093,
+   "stimato": false
+  },
+  "succo_arancia_it": {
+   "eur_per_g": 0.001569,
+   "stimato": false
+  },
+  "succo_limone_it": {
+   "eur_per_g": 0.00529259,
+   "stimato": false
+  },
+  "tacchino_macinato_it": {
+   "eur_per_g": 0.0104287,
+   "stimato": false
+  },
+  "timo_it": {
+   "eur_per_g": 0.03038363,
+   "stimato": false
+  },
+  "tonno_fresco_it": {
+   "eur_per_g": 0.02680104,
+   "stimato": false
+  },
+  "topinambur_it": {
+   "eur_per_g": 0.00543314,
+   "stimato": false
+  },
+  "uovo_grande_it": {
+   "eur_per_g": 0.00408648,
+   "stimato": false
+  },
+  "uva_it": {
+   "eur_per_g": 0.00652706,
+   "stimato": false
+  },
+  "uvetta_it": {
+   "eur_per_g": 0.00649059,
+   "stimato": false
+  },
+  "valeriana_it": {
+   "eur_per_g": 0.01085716,
+   "stimato": false
+  },
+  "vino_bianco_it": {
+   "eur_per_g": 0.00155617,
+   "stimato": false
+  },
+  "vitello_it": {
+   "eur_per_g": 0.02242536,
+   "stimato": false
+  },
+  "vitello_magro_it": {
+   "eur_per_g": 0.02242536,
+   "stimato": false
+  },
+  "vongole_it": {
+   "eur_per_g": 0.02516016,
+   "stimato": false
+  },
+  "yogurt_magro_it": {
+   "eur_per_g": 0.00238839,
+   "stimato": false
+  },
+  "yogurt_soia_it": {
+   "eur_per_g": 0.00466739,
+   "stimato": false
+  },
+  "zucca_delicata_it": {
+   "eur_per_g": 0.00206933,
+   "stimato": false
+  },
+  "zucchero_it": {
+   "eur_per_g": 0.00114862,
+   "stimato": false
+  }
+ }
+}

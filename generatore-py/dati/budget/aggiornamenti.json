@@ -1,0 +1,644 @@
+{
+  "167557": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0072928,
+    "eur_per_kg": 8.0,
+    "fonte": "dm Italia",
+    "normalizzazione": 0.9116,
+    "prodotto": "Gallette di riso con sesamo 100 g",
+    "url": "https://www.dm-drogeriemarkt.it/p/d/1454037/dmbio-gallette-biologiche-di-riso-con-sesamo"
+  },
+  "167787": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0164088,
+    "eur_per_kg": 18.0,
+    "fonte": "Qui Da Noi Coop",
+    "normalizzazione": 0.9116,
+    "prodotto": "Succo di melagrana 100%, peso netto pubblicato 200 g",
+    "url": "https://quidanoi.coop/succo-di-melagrana-100-200ml"
+  },
+  "168434": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00398369,
+    "eur_per_kg": 4.37,
+    "fonte": "Abbascià",
+    "normalizzazione": 0.9116,
+    "prodotto": "Champignon bruni Cremini",
+    "url": "https://abbascia.shop/pagina-abbascia-funghi-cremini"
+  },
+  "169092": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00272568,
+    "eur_per_kg": 2.99,
+    "fonte": "NonPesa",
+    "normalizzazione": 0.9116,
+    "prodotto": "Melone Cantalupo import a peso",
+    "url": "https://nonpesa.it/prodotto/melone-cantalupo-import"
+  },
+  "169205": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00756628,
+    "eur_per_kg": 8.3,
+    "fonte": "Conad via MiaSpesa",
+    "normalizzazione": 0.9116,
+    "prodotto": "Cuori freschi di carciofo Moretto Conad 300 g (porzione edibile)",
+    "url": "https://www.miaspesa.it/spesa/frutta-verdura/conad/280629-cuori-di-carciofo-moretto-italia-300-g-percorso-qualita-conad.html"
+  },
+  "169745": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00909777,
+    "eur_per_kg": 9.98,
+    "fonte": "Biokistl",
+    "normalizzazione": 0.9116,
+    "prodotto": "Farro spelta in chicchi 500 g",
+    "url": "https://www.biokistl.it/it/farro-spelta-BKS-500g/10392"
+  },
+  "170075": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.82044,
+    "eur_per_kg": 900.0,
+    "fonte": "Coop Firenze",
+    "normalizzazione": 0.9116,
+    "prodotto": "Erba cipollina liofilizzata 3 g",
+    "url": "https://prenotalaspesa.coopfirenze.it/olio-sughi-e-condimenti/pepe-sale-e-spezie/altri-aromi/0100763171600.html"
+  },
+  "170419": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0086602,
+    "eur_per_kg": 9.5,
+    "fonte": "Refill Mercato Sfuso",
+    "normalizzazione": 0.9116,
+    "prodotto": "Piselli freschi sfusi",
+    "url": "https://refillmercatosfuso.com/negozio/frutta-verdura/verdura/piselli-freschi-bio/"
+  },
+  "170917": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.11454254,
+    "eur_per_kg": 125.65,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Foglie di alloro Italpepe 23 g",
+    "url": "https://www.carrefour.it/p/italpepe-alloro-foglie-23-g/8005525010062.html"
+  },
+  "170923": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.06932718,
+    "eur_per_kg": 76.05,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Italpepe semi di cumino 38 g",
+    "url": "https://www.carrefour.it/p/italpepe-cumino-semi-38-g/8005525010246.html"
+  },
+  "170929": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.10395439,
+    "eur_per_kg": 114.035088,
+    "fonte": "Cristaldi",
+    "normalizzazione": 0.9116,
+    "prodotto": "Colman's senape in polvere 57 g a €6,50",
+    "url": "https://www.cristaldi.it/gran-bretagna/858-colman-s-mustard-powder-57g-senape-in-polvere-inglese.html"
+  },
+  "171304": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00545137,
+    "eur_per_kg": 5.98,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Yogurt greco magro naturale Carrefour Extra 500 g",
+    "url": "https://www.carrefour.it/spesa-online/uova-latte-e-latticini/yogurt/"
+  },
+  "171315": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0398825,
+    "eur_per_kg": 43.75,
+    "fonte": "Valmart",
+    "normalizzazione": 0.9116,
+    "prodotto": "Pepe della Giamaica 80 g a €3,50",
+    "url": "https://valmart.it/it/product/pepe-della-giamaica/"
+  },
+  "171321": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.05797776,
+    "eur_per_kg": 63.6,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Chiodi di garofano 25 g",
+    "url": "https://www.carrefour.it/p/carrefour-classic-chiodi-di-garofano-25-g/8012666024841.html"
+  },
+  "171323": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0642678,
+    "eur_per_kg": 70.5,
+    "fonte": "Coop Etruria",
+    "normalizzazione": 0.9116,
+    "prodotto": "Semi di finocchietto Cannamela 20 g",
+    "url": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/pepe-sale-e-spezie/altri-aromi/949136.html"
+  },
+  "171329": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.03451318,
+    "eur_per_kg": 37.86,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Paprika dolce 42 g",
+    "url": "https://www.carrefour.it/p/carrefour-classic-paprika-dolce-42-g/8012666073061.html"
+  },
+  "171719": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.02001874,
+    "eur_per_kg": 21.96,
+    "fonte": "Conad",
+    "normalizzazione": 0.9116,
+    "prodotto": "Ciliegie fresche categoria I 250 g, volantino 14–24 dicembre 2026",
+    "url": "https://www.conad.it/assets/common/volantini/cad/v2626p/2626p-conad-2626p-nord-rete.pdf#page=2"
+  },
+  "172738": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00907954,
+    "eur_per_kg": 9.96,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Pasta sfoglia fresca Buitoni 230 g, prezzo ordinario esposto",
+    "url": "https://www.carrefour.it/p/buitoni-pasta-sfoglia-rettangolare-rotolo-230g/8000300254464.html"
+  },
+  "173177": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.05367501,
+    "eur_per_kg": 58.88,
+    "fonte": "Decathlon Italia",
+    "normalizzazione": 0.9116,
+    "prodotto": "Isolato di proteine del siero di latte neutro 900 g",
+    "url": "https://www.decathlon.it/p/isolato-di-proteine-del-siero-di-latte-al-100percent-gusto-neutro-900-g/361888/g78m8941118"
+  },
+  "173469": {
+    "data_osservazione": "2026-12-10",
+    "densita_g_ml": 1.01,
+    "eur_per_g": 0.0026656,
+    "eur_per_litro": 2.953333333333333,
+    "fonte": "quadrio/prezzi:prezzi/ricerca/prezzi-dispensa.json",
+    "fonte_densita": "https://www.sangiulio.it/shop/wp-content/uploads/2024/schede-tecniche/Aceto-Bianco-Acid-6-per-cento.pdf",
+    "normalizzazione": 0.9116,
+    "nota": "Densità convenzionale indicata per il blocco; la fonte è indicativa, non specifica del prodotto.",
+    "prodotto": "Aceto di mele",
+    "rilevazioni": [
+      {
+        "data": "2026-12-10",
+        "fonte": "Carrefour spesa online",
+        "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+        "prezzo_eur": 2.58,
+        "prodotto": "Carrefour Aceto di mele 500 ml",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Carrefour spesa online",
+        "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+        "prezzo_eur": 4.1,
+        "prodotto": "Ponti Aceto di Mele 500 ml",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+        "prezzo_eur": 2.18,
+        "prodotto": "Aceto di mele PET Coop 500 ml",
+        "unita": "litro"
+      }
+    ]
+  },
+  "173475": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0391988,
+    "eur_per_kg": 43.0,
+    "fonte": "Emigross",
+    "normalizzazione": 0.9116,
+    "prodotto": "Menta comune fresca 30 g",
+    "url": "https://emigross.it/prodotto/menta-30-g/"
+  },
+  "aceto_balsamico_it": {
+    "data_osservazione": "2026-12-10",
+    "densita_g_ml": 1.01,
+    "eur_per_g": 0.00437448,
+    "eur_per_litro": 4.846666666666667,
+    "fonte": "quadrio/prezzi:prezzi/ricerca/prezzi-dispensa.json",
+    "fonte_densita": "https://www.sangiulio.it/shop/wp-content/uploads/2024/schede-tecniche/Aceto-Bianco-Acid-6-per-cento.pdf",
+    "normalizzazione": 0.9116,
+    "nota": "Densità convenzionale indicata per il blocco; la fonte è indicativa, non specifica del prodotto.",
+    "prodotto": "Aceto balsamico",
+    "rilevazioni": [
+      {
+        "data": "2026-12-10",
+        "fonte": "Carrefour spesa online",
+        "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+        "prezzo_eur": 6.18,
+        "prodotto": "Ponti Aceto Balsamico di Modena IGP 500 ml",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+        "prezzo_eur": 3.38,
+        "prodotto": "Aceto balsamico di Modena IGP Coop 500 ml",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+        "prezzo_eur": 4.98,
+        "prodotto": "Aceto balsamico di Modena IGP Ponti 500 ml",
+        "unita": "litro"
+      }
+    ]
+  },
+  "aceto_vino_it": {
+    "data_osservazione": "2026-12-10",
+    "densita_g_ml": 1.01,
+    "eur_per_g": 0.00090709,
+    "eur_per_litro": 1.005,
+    "fonte": "quadrio/prezzi:prezzi/ricerca/prezzi-dispensa.json",
+    "fonte_densita": "https://www.sangiulio.it/shop/wp-content/uploads/2024/schede-tecniche/Aceto-Bianco-Acid-6-per-cento.pdf",
+    "normalizzazione": 0.9116,
+    "nota": "Densità convenzionale indicata per il blocco; la fonte è indicativa, non specifica del prodotto.",
+    "prodotto": "Aceto di vino",
+    "rilevazioni": [
+      {
+        "data": "2026-12-10",
+        "fonte": "Carrefour spesa online",
+        "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+        "prezzo_eur": 0.85,
+        "prodotto": "Carrefour Classic Aceto di Vino Bianco 1 L",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Carrefour spesa online",
+        "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+        "prezzo_eur": 1.19,
+        "prodotto": "Ponti Aceto di Vino Bianco 1 L",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+        "prezzo_eur": 0.89,
+        "prodotto": "Aceto di vino bianco Coop 1 L",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+        "prezzo_eur": 1.09,
+        "prodotto": "Aceto di vino classico bianco Ponti 1 L",
+        "unita": "litro"
+      }
+    ]
+  },
+  "albicocche_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00362817,
+    "eur_per_kg": 3.98,
+    "fonte": "Coop Etruria",
+    "normalizzazione": 0.9116,
+    "prodotto": "Albicocche italiane 1 kg, prezzo non soci della scheda stagionale",
+    "url": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-fresca/pesche-e-albicocche/353252.html"
+  },
+  "albicocche_secche_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.018232,
+    "eur_per_kg": 20.0,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Albicocche secche denocciolate 250 g",
+    "url": "https://www.carrefour.it/p/albicocche-secche-denocciolate-il-mercato-250-g/8012666069187.html"
+  },
+  "aneto_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.03038667,
+    "eur_per_kg": 33.333333,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Aneto fresco 30 g a €1",
+    "url": "https://www.carrefour.it/p/aneto-30-g-1-%E2%82%AC/8006528009015.html"
+  },
+  "anguria_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00081132,
+    "eur_per_kg": 0.89,
+    "fonte": "NonPesa",
+    "normalizzazione": 0.9116,
+    "prodotto": "Anguria intera a peso",
+    "url": "https://nonpesa.it/prodotto/anguria-intera"
+  },
+  "anice_stellato_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.11058104,
+    "eur_per_kg": 121.304348,
+    "fonte": "Decò",
+    "normalizzazione": 0.9116,
+    "prodotto": "Anice stellato intero 23 g a €2,79",
+    "url": "https://decoacasa.gruppoarena.it/spesa-consegna-domicilio/95029/spezie-e-aromi_318?d=1&s=g"
+  },
+  "asparagi_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00545137,
+    "eur_per_kg": 5.98,
+    "fonte": "Unes",
+    "normalizzazione": 0.9116,
+    "prodotto": "Asparagi freschi Futuragri 500 g",
+    "url": "https://www.spesaonline.unes.it/u2/Frutta-e-verdura/Verdura-fresca/Altre-verdure/Futuragri-Asparagi-500-g/p/37242"
+  },
+  "barbabietole_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00255248,
+    "eur_per_kg": 2.8,
+    "fonte": "La Bottega di MGM",
+    "normalizzazione": 0.9116,
+    "prodotto": "Barbabietole fresche crude 1 kg",
+    "url": "https://www.bottegamgm.it/negozio/barbabietola-rossa-cruda/"
+  },
+  "cardamomo_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.30386363,
+    "eur_per_kg": 333.33,
+    "fonte": "Altromercato",
+    "normalizzazione": 0.9116,
+    "prodotto": "Cardamomo in semi 15 g",
+    "url": "https://shop.altromercato.it/product/00000093/cardamomo-in-semi-15g"
+  },
+  "ciliegie_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.02001874,
+    "eur_per_kg": 21.96,
+    "fonte": "Conad",
+    "normalizzazione": 0.9116,
+    "prodotto": "Ciliegie fresche categoria I 250 g, volantino 14–24 dicembre 2026",
+    "url": "https://www.conad.it/assets/common/volantini/cad/v2626p/2626p-conad-2626p-nord-rete.pdf#page=2"
+  },
+  "cinghiale_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.01677344,
+    "eur_per_kg": 18.4,
+    "fonte": "D'Ambros",
+    "normalizzazione": 0.9116,
+    "prodotto": "Polpa cruda di cinghiale congelata, 1 kg",
+    "url": "https://dambros.it/online/prodotto/0000215996"
+  },
+  "citronella_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.031906,
+    "eur_per_kg": 35.0,
+    "fonte": "Cristaldi",
+    "normalizzazione": 0.9116,
+    "prodotto": "Lemongrass fresco 100 g a €3,50",
+    "url": "https://www.cristaldi.it/ortofrutta/165-lemon-grass-100g-citronella.html"
+  },
+  "coriandolo_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0300828,
+    "eur_per_kg": 33.0,
+    "fonte": "Unes",
+    "normalizzazione": 0.9116,
+    "prodotto": "Coriandolo fresco 30 g",
+    "url": "https://www.spesaonline.unes.it/u2/Frutta-e-verdura/Verdura-fresca/Aromi/Coriandolo%2C-30-g/p/102107"
+  },
+  "crema_riso_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0093439,
+    "eur_per_kg": 10.25,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Mellin crema di riso istantanea in polvere 200 g",
+    "url": "https://www.carrefour.it/p/mellin-crema-di-riso-confezione-aprichiudi-dall-inizio-dello-svezzamento-senza-glutine-200g/3041091569011.html"
+  },
+  "curcuma_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.03220683,
+    "eur_per_kg": 35.33,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Curcuma macinata 45 g",
+    "url": "https://www.carrefour.it/p/carrefour-classic-curcuma-macinata-45-g/8012666072996.html"
+  },
+  "curry_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.12361296,
+    "eur_per_kg": 135.6,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Curry Madras macinato 25 g",
+    "url": "https://www.carrefour.it/p/italpepe-curry-madras-macinato-tradizionale-25-g/8005525011939.html"
+  },
+  "erba_cipollina_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.03038363,
+    "eur_per_kg": 33.33,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Erba cipollina fresca 30 g",
+    "url": "https://www.carrefour.it/p/erba-cipollina-30-g-1-%E2%82%AC/8028207074459.html"
+  },
+  "estragone_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.06046643,
+    "eur_per_kg": 66.33,
+    "fonte": "Mister Natura",
+    "normalizzazione": 0.9116,
+    "prodotto": "Dragoncello fresco",
+    "url": "https://www.misternatura.com/dragoncello-fresco-1-mazzetto"
+  },
+  "fette_biscottate_sg_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.01211415,
+    "eur_per_kg": 13.288889,
+    "fonte": "Conad via MiaSpesa",
+    "normalizzazione": 0.9116,
+    "prodotto": "Fette biscottate Alimentum senza glutine, 225 g a €2,99",
+    "url": "https://www.miaspesa.it/spesa/colazione-cereali-biscotti/conad/244257-fette-biscottate-6-monoporzioni-225-g-alimentum-senza-glutine-conad.html"
+  },
+  "fichi_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.01059279,
+    "eur_per_kg": 11.62,
+    "fonte": "Coop Firenze",
+    "normalizzazione": 0.9116,
+    "prodotto": "Fichi freschi 500 g",
+    "url": "https://prenotalaspesa.coopfirenze.it/frutta-verdura-e-legumi/frutta-fresca/fichi-freschi/0100670253900.html"
+  },
+  "friselle_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00681877,
+    "eur_per_kg": 7.48,
+    "fonte": "Ipertriscount",
+    "normalizzazione": 0.9116,
+    "prodotto": "Friselle classiche Di Leo 400 g",
+    "url": "https://www.ipertriscountspesaonline.it/product/dileo-friselle-classiche-400-g"
+  },
+  "funghi_porcini_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0492264,
+    "eur_per_kg": 54.0,
+    "fonte": "La Bottega di MGM",
+    "normalizzazione": 0.9116,
+    "prodotto": "Porcini freschi Italia 500 g a €27,00",
+    "url": "https://www.bottegamgm.it/negozio/funghi-porcini-freschi-italia/"
+  },
+  "gelato_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.01005495,
+    "eur_per_kg": 11.03,
+    "fonte": "Coop Firenze",
+    "normalizzazione": 0.9116,
+    "prodotto": "Gelato alla vaniglia Fior Fiore 300 g",
+    "url": "https://prenotalaspesa.coopfirenze.it/surgelati-e-gelati/gelati/barattoli-e-vaschette/"
+  },
+  "guava_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0223342,
+    "eur_per_kg": 24.5,
+    "fonte": "Frutt’it",
+    "normalizzazione": 0.9116,
+    "prodotto": "Guava fresca, cassa 2 kg a €49",
+    "url": "https://www.fruttit.it/products/guava-1-box"
+  },
+  "kummel_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.04861867,
+    "eur_per_kg": 53.333333,
+    "fonte": "Cristaldi",
+    "normalizzazione": 0.9116,
+    "prodotto": "Semi interi di carvi Sonnentor 60 g a €3,20",
+    "url": "https://www.cristaldi.it/erbe-e-spezie/1213-cumino-dei-prati-semi-interi-carvi-bio-60g-sonnentor.html"
+  },
+  "maggiorana_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.06046643,
+    "eur_per_kg": 66.33,
+    "fonte": "Mister Natura",
+    "normalizzazione": 0.9116,
+    "prodotto": "Maggiorana fresca mazzetto",
+    "url": "https://www.misternatura.com/maggiorana-fresca-1-mazzetto"
+  },
+  "noce_moscata_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.08781443,
+    "eur_per_kg": 96.33,
+    "fonte": "Carrefour",
+    "normalizzazione": 0.9116,
+    "prodotto": "Noce moscata intera Italpepe 30 g",
+    "url": "https://www.carrefour.it/p/italpepe-noce-moscata-intera-30-g/8005525010376.html"
+  },
+  "papaya_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00958092,
+    "eur_per_kg": 10.51,
+    "fonte": "Coop Etruria",
+    "normalizzazione": 0.9116,
+    "prodotto": "Papaya 350 g",
+    "url": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-esotica/1343242.html"
+  },
+  "salmone_selvaggio_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.01852371,
+    "eur_per_kg": 20.32,
+    "fonte": "Coop Firenze",
+    "normalizzazione": 0.9116,
+    "prodotto": "Salmone selvaggio senza pelle 250 g, crudo surgelato",
+    "url": "https://prenotalaspesa.coopfirenze.it/on/demandware.store/Sites-CoopFi-Site/it_IT/Search-UpdateGrid?cgid=surgelati-e-gelati-pesce-filetti&pmin=0%2C01&srule=name-z-a&start=0&sz=12"
+  },
+  "semi_lino_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.004558,
+    "eur_per_kg": 5.0,
+    "fonte": "dm Italia",
+    "normalizzazione": 0.9116,
+    "prodotto": "Semi di lino interi 500 g",
+    "url": "https://www.dm-drogeriemarkt.it/p/d/1447530/dmbio-semi-di-lino-bio-interi"
+  },
+  "sgombro_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.01449444,
+    "eur_per_kg": 15.9,
+    "fonte": "Pescheria Mar",
+    "normalizzazione": 0.9116,
+    "prodotto": "Sgombro fresco intero, venduto a peso",
+    "url": "https://www.pescheriamar.it/prodotto/sgombro-fresco-250-gr/"
+  },
+  "tempeh_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.01634499,
+    "eur_per_kg": 17.93,
+    "fonte": "Coop Etruria",
+    "normalizzazione": 0.9116,
+    "prodotto": "Tempeh al naturale Vivi Verde 150 g",
+    "url": "https://coopacasa.coopetruria.coop.it/gastronomia-e-piatti-pronti/gastronomia-vegana/contorni-e-condimenti/1395502.html"
+  },
+  "tofu_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.00835026,
+    "eur_per_kg": 9.16,
+    "fonte": "Coop Etruria",
+    "normalizzazione": 0.9116,
+    "prodotto": "Tofu al naturale Vivi Verde Coop 250 g",
+    "url": "https://coopacasa.coopetruria.coop.it/gastronomia-e-piatti-pronti/gastronomia-vegana/ingredienti/1017467.html"
+  },
+  "vaniglia_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 1.631764,
+    "eur_per_kg": 1790.0,
+    "fonte": "Coop Firenze",
+    "normalizzazione": 0.9116,
+    "prodotto": "Vaniglia Bourbon in bacca 4 g",
+    "url": "https://prenotalaspesa.coopfirenze.it/pane-e-pasticceria/pasticceria/ingredienti-e-preparati-per-dolci/0100712402300.html"
+  },
+  "vino_bianco_it": {
+    "data_osservazione": "2026-12-10",
+    "densita_g_ml": 0.99,
+    "eur_per_g": 0.00155924,
+    "eur_per_litro": 1.6933333333333334,
+    "fonte": "quadrio/prezzi:prezzi/ricerca/prezzi-dispensa.json",
+    "fonte_densita": "https://www.poderegrecchi.it/lazio-bianco-podere-grecchi-viterbo",
+    "normalizzazione": 0.9116,
+    "nota": "Densità convenzionale indicata per il blocco; la fonte è indicativa, non specifica del prodotto.",
+    "prodotto": "Vino bianco",
+    "rilevazioni": [
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/vini-da-tavola/bianchi/",
+        "prezzo_eur": 1.49,
+        "prodotto": "Vino bianco da tavola Coop brick 1 L",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/vini-da-tavola/bianchi/",
+        "prezzo_eur": 1.99,
+        "prodotto": "Tavernello vino da tavola bianco brick 1 L",
+        "unita": "litro"
+      },
+      {
+        "data": "2026-12-10",
+        "fonte": "Coop a casa (Unicoop Etruria)",
+        "link": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/vini-da-tavola/bianchi/",
+        "prezzo_eur": 1.6,
+        "prodotto": "Vino bianco da tavola Coop bag in box 5 L (7,99 EUR)",
+        "unita": "litro"
+      }
+    ]
+  },
+  "zenzero_it": {
+    "data_osservazione": "2026-12-19",
+    "eur_per_g": 0.0054696,
+    "eur_per_kg": 6.0,
+    "fonte": "Coop Etruria",
+    "normalizzazione": 0.9116,
+    "prodotto": "Radice fresca di zenzero sfusa",
+    "url": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-esotica/4593.html"
+  }
+}

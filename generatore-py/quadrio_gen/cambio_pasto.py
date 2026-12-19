@@ -9,7 +9,7 @@ from math import ceil, floor
 
 from ortools.sat.python import cp_model
 
-from . import ab, blocchi_ab, regole as R, servizio_ab
+from . import ab, blocchi_ab, budget_ab, regole as R, servizio_ab
 from .calendario import (
     Calendario, FLAG_SPUNTINI_PASTI_SCELTI, GIORNI, PASTI, PERCENTUALI_KCAL, STATI,
     da_profilo, genera_piatti,
@@ -262,6 +262,7 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
     step = gradini.get(piano['gradino']['id'])
     if step is None:
         raise ValueError('Gradino originale del piano non riconosciuto.')
+    budget_ab.verifica_originale(piano, profilo, cal_prima, step)
     dichiarate = piano.get('concessioni', [])
     concesse = frozenset(c['regola'] for c in dichiarate if c['regola'] in ab.RELAX)
     if not concesse <= ab.concessioni_attive({**profilo, 'kcal': kcal, 'calendario': cal_prima.come_dict()}, step):
@@ -309,6 +310,7 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         for gr, (minimo, _) in assetto(profilo)[0].items():
             w.m.add(sum(w.frequenze[gr]) >= minimo - quote_concesse.get(gr, 0))
         preferiti = _vincola_pasti(w, pasti, fissi)
+        budget_ab.applica(w)
         stato, scelte, solver = _risolvi(w, preferiti, inizio + 53)
         if stato == cp_model.INFEASIBLE:
             raise Incompatibile('I vincoli dei pasti rimanenti sono incompatibili (INFEASIBLE).')
@@ -320,6 +322,10 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         except ValueError as exc:
             raise RicercaNonConclusa('RICONTROLLO_NON_SUPERATO', str(exc)) from exc
     _copia_fissi(piano, nuovo, fissi, pasti)
+    try:
+        budget_ab.annota_modello(nuovo, w)
+    except ValueError as exc:
+        raise RicercaNonConclusa('RICONTROLLO_NON_SUPERATO', str(exc)) from exc
     dopo = {(d['giorno'], m['id']): m for d in nuovo['giorni'] for m in d['pasti']}
     prima_ids = Counter((g, p, d['dish_id']) for (g, p), m in pasti.items() if p in ambito.pasti[g]
                         for d in m['piatti'])

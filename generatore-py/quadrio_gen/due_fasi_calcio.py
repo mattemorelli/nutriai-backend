@@ -17,7 +17,7 @@ import time
 
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
-from . import ab, capacita_ab, servizio_ab, solve_scadenza
+from . import ab, budget_ab, capacita_ab, servizio_ab, solve_scadenza
 from .calendario import FLAG_SPUNTINI_PASTI_SCELTI, da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
@@ -41,6 +41,7 @@ MINIMO_ULTIMO_SOLVE_S = 0.75
 MINIMO_FASE2_S = 1.0
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
+RISERVA_CONTROPROVA_BUDGET_S = 20.0
 GRADINI_PARALLELI = ((0, 4), (2, 3), (ab.PASSO_C, 3))
 GRADINI_CON_D = ((0, 3), (2, 2), (ab.PASSO_C, 3), (ab.ULTIMO_PASSO, 2))
 WORKER_TOTALI = 10
@@ -195,7 +196,10 @@ def _recupera_punto(request, w, t0, scadenza, punto):
     if not _rispetta_ar_calcio(out, w.catalogo, w.profilo):
         return None
     out['diagnostica']['punto_integrale_recuperato'] = True
-    finale = servizio_ab.completa_piano(request, w, t0, scadenza, out, solver)
+    try:
+        finale = servizio_ab.completa_piano(request, w, t0, scadenza, out, solver)
+    except budget_ab.RicontrolloBudget:
+        return None
     return finale if _rispetta_ar_calcio(finale, w.catalogo, w.profilo) else None
 
 
@@ -223,6 +227,7 @@ def _senza_piano(request, inizio, status):
 def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, lineare=False, salta_lunghe=False):
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     fine_ricerca = deadline - RISERVA_USCITA_S
+    fine_controprova = fine_ricerca
     seme = request['seme']
     tentativi = []
     status = 'UNKNOWN'
@@ -245,6 +250,16 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
         w.num_workers_ricerca = workers
         tempi['costruzione_ms'] = (time.monotonic() - costruzione) * 1000
         tempo_gradino('costruzione_fine')
+        budget_attivo = budget_ab.richiesta(profilo) is not None
+        if budget_attivo:
+            budget_ab.applica(w)
+            fine_ricerca -= RISERVA_CONTROPROVA_BUDGET_S
+
+        def chiudi(stato):
+            out = (budget_ab.concludi(w, request, t0, fine_controprova, stato)
+                   if budget_attivo else _senza_piano(request, t0, stato))
+            return _diagnostica(out, t0, tentativi, tempi)
+
         hint_lineare = None
         if lineare:
             from .rilassamento_lineare_ab import prepara
@@ -253,6 +268,8 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
                 hint_lineare, prova_lp = prepara(w, scadenza_lp)
                 tempi['rilassamento_lineare'] = prova_lp
                 if prova_lp['certificato'] is not None:
+                    if budget_attivo:
+                        return chiudi('INFEASIBLE')
                     out = _senza_piano(request, t0, 'IMPOSSIBILE_CAPACITA')
                     out['motivo']['spiegazione'] = ['Il rilassamento lineare è impossibile con un certificato verificato.']
                     out['motivo']['capacita'] = prova_lp
@@ -276,8 +293,7 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
                                                'esito': esito_iniziale}
                 tempo_gradino('integrale_iniziale_fine')
                 if out is None:
-                    out = _senza_piano(request, t0, 'INFEASIBLE')
-                    return _diagnostica(out, t0, tentativi, tempi)
+                    return chiudi('INFEASIBLE')
                 if piano_valido:
                     return _diagnostica(out, t0, tentativi, tempi)
 
@@ -341,8 +357,7 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
                     hint_migliore, punto_migliore = hint, punto
                     qualita_migliore = qualita
 
-    out = _senza_piano(request, t0, status)
-    return _diagnostica(out, t0, tentativi, tempi)
+        return chiudi(status)
 
 
 def _precontrollo_spuntini(request, cat0, step):
@@ -410,6 +425,11 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
             elif request['kcal'] >= ab.SOGLIA_ALTA:
                 schema_gradini = 'B_prima'
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
+    budget_attivo = budget_ab.richiesta(profilo) is not None
+    if budget_attivo:
+        # La ricerca con budget usa solo le regole del gradino senza concessioni.
+        gradini = ((0, worker_totali),)
+        gruppi = ((0.0, gradini, ()),)
     verifica_spuntini = None
     if 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti':
         verifica_spuntini = _precontrollo_spuntini(request, cat0, max(step for step, _ in gradini))
@@ -451,14 +471,14 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
         status = ('IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati)
                   else 'INFEASIBLE' if prova_iniziale or all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
                   else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
-        out = _senza_piano(request, inizio, status)
+        primo = next((esito for esito in esiti if esito is not None), None)
+        out = primo if budget_attivo and primo is not None else _senza_piano(request, inizio, status)
         if status == 'IMPOSSIBILE_CAPACITA':
             out['motivo']['capacita_per_gradino'] = {
                 f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini
             }
             if any(cap.get('certificato') for cap in out['motivo']['capacita_per_gradino'].values()):
                 out['motivo']['spiegazione'] = ['Nessun gradino supera i controlli di capacità verificati.']
-        primo = next((esito for esito in esiti if esito is not None), None)
         if primo is not None:
             out['diagnostica'].update(primo['diagnostica'])
         else:
