@@ -18,6 +18,7 @@ from .catalogo import carica
 from .modello import lin
 from .quote import assetto
 from .solve_scadenza import entro, nuovo_solver
+from .storico_ab import colazioni_storiche
 
 ORDINE = ('colazione', 'spuntino_1', 'pranzo', 'spuntino_2', 'cena', 'spuntino_3')
 TOLLERANZA = Fraction(3, 100)
@@ -151,23 +152,30 @@ class ModelloCambio(ab.ModelloAB):
 
 
 def _vincola_pasti(w, pasti, fissi):
+    rifiutati = {e['dish_id'] for e in w.profilo.get('storico_esiti', []) if e['esito'] == 'cambiato'}
+    for _, giorni in colazioni_storiche(w, rifiutati):
+        for g, componenti in giorni:
+            if (g, 'colazione') not in fissi:
+                w.m.add(sum(componenti) <= len(componenti) - 1)
+
     preferiti = []
     hints = dict(w.hint_blocchi)
     for (g, p), voci in w.pasti.items():
+        fisso = (g, p) in fissi
         piatti = pasti.get((g, p), {}).get('piatti', [])
         per_id = {v.ricetta.riga['id']: v for v in voci}
         selezionati = set()
         for posizione, piatto in enumerate(piatti):
             componenti = piatto.get('componenti_colazione')
             ids = ['componente:' + fid for fid in componenti] if componenti else [piatto['dish_id']]
-            if (g, p) in fissi:
+            if fisso:
                 try:
                     selezionati.update(blocchi_ab.fissa(w, {
                         'giorno': g, 'pasto': p, 'posizione': posizione, 'piatto': piatto,
                     }))
                 except ValueError as exc:
                     raise Incompatibile(str(exc)) from exc
-            elif all(rid in per_id for rid in ids):
+            elif piatto['dish_id'] not in rifiutati and all(rid in per_id and rid not in rifiutati for rid in ids):
                 variabili = [per_id[rid].scelta for rid in ids]
                 preservato = variabili[0]
                 if componenti:
@@ -177,13 +185,13 @@ def _vincola_pasti(w, pasti, fissi):
                 selezionati.update(ids)
         for rid, v in per_id.items():
             hints.setdefault(v.scelta.index, int(rid in selezionati))
-            if (g, p) in fissi and rid not in selezionati:
+            if fisso and rid not in selezionati:
                 w.m.add(v.scelta == 0)
             if (p in PASTI and w.calendario.stati[g][p] == 'da_portare'
                     and v.ricetta.riga.get('trasportabile') is not True
                     and not v.ricetta.riga.get('_ab_componente')):
                 w.m.add(v.scelta == 0)
-            if (g, p) not in fissi and any(i['food_id'] in w.sgraditi for i in v.ricetta.ingredienti):
+            if not fisso and (rid in rifiutati or any(i['food_id'] in w.sgraditi for i in v.ricetta.ingredienti)):
                 w.m.add(v.scelta == 0)
     if any(k not in w.pasti for k in fissi.intersection(pasti)):
         raise Incompatibile('Un pasto già fissato non è disponibile con questo calendario.')

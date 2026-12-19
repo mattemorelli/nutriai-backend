@@ -68,16 +68,70 @@ lo spuntino 1 e il pranzo. Lo spuntino 2 viene tra pranzo e cena, lo spuntino 3
 dopo cena.
 
 Per un cambio futuro servono `profilo`, `kcal`, `fotografia` (percorso locale)
-e `fotografia_sha256` usati per generare il piano. Passa anche `bloccati` e
-`storico_esiti` se erano stati forniti a parte nella richiesta originale.
-La funzione Python `cambia_pasto` accetta anche il catalogo già caricato
-come `catalogo`.
+e `fotografia_sha256` usati per generare il piano. La funzione Python
+`cambia_pasto` accetta anche il catalogo già caricato come `catalogo`.
+
+L'app deve ripassare `storico_esiti` e `bloccati` aggiornati a ogni cambio. Un piatto con esito `cambiato` nello storico non rientra nei pasti rigenerati (i pasti fissi, già passati, restano intatti).
+Se omette lo storico, un piatto già rifiutato può tornare. Anche con lo
+storico presente, il cambio può mantenere un piatto con esito `cambiato`
+o `saltato`, perché il solutore cerca di conservare gli identificativi
+già pianificati. `bloccati` indica i piatti da conservare nella posizione
+e con le quantità indicate.
 
 | Esito | Significato |
 |---|---|
 | `piano` | `piano` contiene la settimana e `motivo` è nullo. Per un pasto già trascorso o in corso, `registrato` contiene `giorno` (da 0 a 6), `pasto` e `stato`. La settimana ricevuta resta identica. Per un cambio futuro, `registrato` è nullo. |
 | `nessun_piano` | `motivo` contiene `codice`, `frase`, `frase_en`, `giorno`, `pasto`, `stato` e lo stato della ricerca in `status`. `VINCOLI_INCOMPATIBILI` indica un conflitto con le scelte o i blocchi. `ricerca_non_conclusa` indica che la ricerca o il ricontrollo non ha confermato un piano. |
 | `errore_input` | `motivo` contiene `codice`, `frase` e `frase_en`. I codici sono `INPUT_NON_VALIDO`, `PASTO_GIA_FUORI` e `PASTO_NON_RICHIESTO`. |
+
+`motivo.dettaglio`, quando presente, contiene il messaggio tecnico del
+conflitto, del ricontrollo o dell'errore di validazione. Può essere `null`
+quando la ricerca termina senza una diagnosi. Per i messaggi all'utente
+l'app usa `motivo.frase` o `motivo.frase_en`.
+
+### Esempio JSON di cambio futuro
+
+La richiesta sposta fuori casa la cena di domenica. Gli oggetti
+`piano_corrente` e `profilo` sono abbreviati nell'esempio. L'app invia
+il piano settimanale e il profilo completi.
+
+```json
+{
+  "piano_corrente": {"esito": "piano", "seme": 101},
+  "giorno": 6,
+  "pasto": "cena",
+  "nuovo_stato": "fuori",
+  "oggi": 5,
+  "profilo": {"sesso": "F", "eta": 34, "dieta": "onnivoro"},
+  "kcal": 1500,
+  "fotografia": "banco/catalogo/2026-12-18-lancio-italia.json",
+  "fotografia_sha256": "12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783",
+  "storico_esiti": [],
+  "bloccati": []
+}
+```
+
+Esempio di risposta quando il solutore dimostra che i vincoli sono
+incompatibili con il cambio.
+
+```json
+{
+  "esito": "nessun_piano",
+  "motivo": {
+    "codice": "VINCOLI_INCOMPATIBILI",
+    "giorno": 6,
+    "pasto": "cena",
+    "stato": "fuori",
+    "frase": "Con questo cambio e le tue scelte non possiamo organizzare i pasti rimanenti.",
+    "frase_en": "With this change and your choices, we cannot plan the remaining meals.",
+    "status": "INFEASIBLE",
+    "dettaglio": "I vincoli dei pasti rimanenti sono incompatibili (INFEASIBLE)."
+  },
+  "tempo_ms": 1240
+}
+```
+
+### Contenuto del piano rigenerato
 
 Per il futuro, `piano.copertura.giorni` riporta il nuovo stato. Un pasto
 `fuori` o `non_richiesto` non contiene piatti. I giorni già fissi e i pasti

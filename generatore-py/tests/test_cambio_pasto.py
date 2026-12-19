@@ -90,7 +90,8 @@ def test_futuro_e_ultimo_giorno(base, giorno):
     ids_dopo = {(g['giorno'], m['id'], d['dish_id']) for g in dopo['giorni'][1:]
                 for m in g['pasti'] for d in m['piatti']}
     assert out['piatti_totali_modificabili'] == len(ids_prima)
-    assert out['piatti_invariati'] == len(ids_prima & ids_dopo) > 0
+    assert out['piatti_invariati'] == len(ids_prima & ids_dopo)
+    assert out['piatti_invariati'] / out['piatti_totali_modificabili'] >= 0.8
     assert out['tempo_ms'] < 60_000
     for g in dopo['giorni'][1:]:
         obiettivo = dopo['copertura']['giorni'][g['giorno']-1]['quota'] * opzioni['kcal']
@@ -139,6 +140,101 @@ def test_vincolo_utente_incompatibile(base):
     assert out['motivo']['codice'] == 'VINCOLI_INCOMPATIBILI'
     assert out['motivo']['frase'] and out['motivo']['frase_en']
     assert 'piano' not in out
+
+
+@pytest.mark.parametrize('alterazione', ['ingredienti', 'copertura'])
+def test_piano_manomesso_in_un_pasto_fisso(base, alterazione):
+    piano, opzioni = base
+    piano = copy.deepcopy(piano)
+    if alterazione == 'ingredienti':
+        ingrediente = pasto(piano, 0, 'cena')['piatti'][0]['ingredienti'][0]
+        ingrediente['food_id'] = 'ingrediente-estraneo-alla-ricetta'
+    else:
+        piano['copertura']['giorni'][0]['quota'] = 0.99
+
+    out = cambia_pasto(piano, 6, 'cena', oggi=5, **opzioni)
+
+    assert out['esito'] in ('nessun_piano', 'errore_input')
+    assert 'piano' not in out
+
+
+@pytest.fixture(scope='module')
+def ultimo_giorno_senza_cena(base):
+    piano, opzioni = base
+    out = cambia_pasto(piano, 6, 'cena', oggi=5, **opzioni)
+    assert out['esito'] == 'piano', out.get('motivo')
+    return out
+
+
+def test_piatto_rifiutato_nello_storico_non_rientra(base, ultimo_giorno_senza_cena):
+    piano, opzioni = base
+    controllo = ultimo_giorno_senza_cena['piano']
+    ids_pranzo = {d['dish_id'] for d in pasto(piano, 6, 'pranzo')['piatti']}
+    dish_id = next(d['dish_id'] for d in pasto(controllo, 6, 'pranzo')['piatti']
+                   if d['dish_id'] in ids_pranzo)
+    # Il formato dello storico rappresenta il rifiuto con l'esito «cambiato».
+    storico = [{'dish_id': dish_id, 'esito': 'cambiato'}]
+
+    out = cambia_pasto(piano, 6, 'cena', oggi=5, storico_esiti=storico, **opzioni)
+
+    assert out['esito'] == 'piano', out.get('motivo')
+    ids = {d['dish_id'] for m in out['piano']['giorni'][6]['pasti'] for d in m['piatti']}
+    assert dish_id not in ids, f'Piatto rifiutato riapparso nel giorno rigenerato: {dish_id}'
+
+
+def test_piatto_con_ingrediente_sgradito_non_rientra(base, ultimo_giorno_senza_cena):
+    piano, opzioni = base
+    controllo = ultimo_giorno_senza_cena['piano']
+    ids_originali = {d['dish_id'] for m in piano['giorni'][6]['pasti'] for d in m['piatti']}
+    ingredienti_fissi = {i['food_id'] for g in piano['giorni'][:6] for m in g['pasti']
+                         for d in m['piatti'] for i in d['ingredienti']}
+    piatto, food_id = next(
+        (d, i['food_id']) for m in controllo['giorni'][6]['pasti'] for d in m['piatti']
+        if d['dish_id'] in ids_originali for i in d['ingredienti']
+        if i['grammi'] > 0 and i['food_id'] not in ingredienti_fissi)
+    profilo = copy.deepcopy(opzioni['profilo'])
+    profilo.setdefault('vincoli', []).append({
+        'tipo': 'non_gradito', 'severita': 'preferibile', 'alimento': food_id,
+    })
+
+    out = cambia_pasto(piano, 6, 'cena', oggi=5, **{**opzioni, 'profilo': profilo})
+
+    assert out['esito'] == 'piano', out.get('motivo')
+    piatti = [d for m in out['piano']['giorni'][6]['pasti'] for d in m['piatti']]
+    assert piatto['dish_id'] not in {d['dish_id'] for d in piatti}
+    assert all(i['food_id'] != food_id for d in piatti for i in d['ingredienti'])
+
+
+def test_cambio_da_portare_sostituisce_i_piatti_non_trasportabili(base):
+    piano, opzioni = base
+    ricette = {r.riga['id']: r.riga for r in opzioni['catalogo'].ricette}
+    giorno = next(g['giorno'] - 1 for g in reversed(piano['giorni'][1:])
+                  if any(ricette[d['dish_id']].get('trasportabile') is not True
+                         for d in pasto(piano, g['giorno'] - 1, 'cena')['piatti']))
+    assert 'cena' not in piano['copertura']['giorni'][giorno]['da_portare']
+
+    out = cambia_pasto(piano, giorno, 'cena', 'da_portare', oggi=giorno - 1, **opzioni)
+
+    assert out['esito'] == 'piano', out.get('motivo')
+    assert 'cena' in out['piano']['copertura']['giorni'][giorno]['da_portare']
+    piatti = pasto(out['piano'], giorno, 'cena')['piatti']
+    assert piatti
+    assert all(ricette[d['dish_id']].get('trasportabile') is True for d in piatti)
+
+
+def test_stesso_cambio_con_lo_stesso_seme(base):
+    piano, opzioni = base
+    primo = cambia_pasto(piano, 1, 'cena', oggi=0, **opzioni)
+    secondo = cambia_pasto(piano, 1, 'cena', oggi=0, **opzioni)
+    for out in (primo, secondo):
+        assert out['esito'] == 'piano', out.get('motivo')
+        assert out['piano']['seme'] == piano['seme']
+        del out['tempo_ms'], out['piano']['tempo_ms']
+        for fase in out['piano']['diagnostica']['settimana']:
+            fase.pop('tempo_deterministico', None)
+
+    assert primo == secondo
+    print('Determinismo del cambio: uscite identiche al netto delle misure di tempo.')
 
 
 def test_modello_dimostra_impossibile_portare_un_piatto_bloccato(base):

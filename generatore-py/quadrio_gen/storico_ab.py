@@ -28,6 +28,24 @@ def coefficiente(score):
     return score * (10_000 if score < 0 else .1)
 
 
+def colazioni_storiche(w, ids):
+    composed = {rid for rid in ids if rid.startswith('colazione_composta:')}
+    if not composed:
+        return
+    byday = defaultdict(dict)
+    kinds = {'latte': set(), 'base': set(), 'frutta': set()}
+    for v in getattr(w, 'componenti', []):
+        fid = v.ricetta.riga['_ab_componente']; gr = w.catalogo.classificazione[fid]['gruppo']
+        kind = 'latte' if gr in ('latte', 'yogurt') else 'base' if gr in ('cereali_colazione', 'fette_biscottate', 'biscotti_secchi') else 'frutta'
+        byday[v.giorno][fid] = v.scelta
+        kinds[kind].add(fid)
+    for foods in product(*(sorted(kinds[k]) for k in ('latte', 'base', 'frutta'))):
+        rid = 'colazione_composta:' + hashlib.sha256('|'.join(sorted(foods)).encode()).hexdigest()[:20]
+        if rid in composed:
+            yield rid, [(day, [choices[fid] for fid in foods])
+                        for day, choices in sorted(byday.items()) if all(fid in choices for fid in foods)]
+
+
 def aggiungi(w):
     weights = pesi(w.profilo.get('storico_esiti', []))
     w.storico_pesi = weights
@@ -38,24 +56,12 @@ def aggiungi(w):
             w.storico_termini.append((v.scelta, -coefficiente(score)))
 
     unresolved = set(weights) - {v.ricetta.riga['id'] for v in w.voci}
-    composed = {rid for rid in unresolved if rid.startswith('colazione_composta:')}
-    byday = defaultdict(dict); kinds = {'latte': set(), 'base': set(), 'frutta': set()}
-    for v in getattr(w, 'componenti', []):
-        fid = v.ricetta.riga['_ab_componente']; gr = w.catalogo.classificazione[fid]['gruppo']
-        kind = 'latte' if gr in ('latte', 'yogurt') else 'base' if gr in ('cereali_colazione', 'fette_biscottate', 'biscotti_secchi') else 'frutta'
-        byday[v.giorno][fid] = v.scelta; kinds[kind].add(fid)
-    if composed:
-        for foods in product(*(sorted(kinds[k]) for k in ('latte', 'base', 'frutta'))):
-            rid = 'colazione_composta:' + hashlib.sha256('|'.join(sorted(foods)).encode()).hexdigest()[:20]
-            if rid not in composed:
-                continue
-            unresolved.discard(rid)
-            for day, choices in sorted(byday.items()):
-                if not all(fid in choices for fid in foods):
-                    continue
-                z = w.m.new_bool_var(f'storico_colazione_{day}_{rid}')
-                w.m.add_min_equality(z, [choices[fid] for fid in foods])
-                w.storico_termini.append((z, -coefficiente(weights[rid])))
+    for rid, days in colazioni_storiche(w, unresolved):
+        unresolved.discard(rid)
+        for day, choices in days:
+            z = w.m.new_bool_var(f'storico_colazione_{day}_{rid}')
+            w.m.add_min_equality(z, choices)
+            w.storico_termini.append((z, -coefficiente(weights[rid])))
     w.storico_non_riconosciuti = sorted(unresolved)
     w.preferenze_ab.extend(c * x for x, c in w.storico_termini)
 
