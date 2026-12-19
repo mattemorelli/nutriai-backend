@@ -75,12 +75,12 @@ def esegui_modello(request,w,start,scadenza,proofs,*,seme_solver=None,hint_integ
  if status!=cp_model.INFEASIBLE:return vuoto(request,solver.status_name(status)if solver else'UNKNOWN',proofs,step,(time.monotonic()-start)*1000,'Il risolutore non ha concluso la ricerca.')
  return None
 
-def verifica_e_formatta(request,w,start,proofs,days,solver,status):
+def verifica_e_formatta(request,w,start,proofs,days,solver,status,*,calorie_modificabili=None):
  cat,p,step=w.catalogo,w.profilo,w.step
  from .abbinamenti import verifica as verifica_abbinamenti
  from .formato import piano
  verifica_abbinamenti(days)
- out=piano(cat,days,request['seme'],request['protein_g_min'],False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'])
+ out=piano(cat,days,request['seme'],request['protein_g_min'],False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'],calorie_modificabili=calorie_modificabili)
  out=metadati_nutrizionali(out,cat,p)
  from .blocchi_ab import riordina,verifica_piano as verifica_blocchi
  out=riordina(out,w.blocchi_applicati);verifica_blocchi(out,p.get('bloccati',[]))

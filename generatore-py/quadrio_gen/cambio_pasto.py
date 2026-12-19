@@ -1,0 +1,391 @@
+"""Cambi al calendario di una settimana A-B già pianificata, in locale."""
+import copy
+import json
+import sys
+import time
+from collections import Counter
+from fractions import Fraction
+from math import ceil, floor
+
+from ortools.sat.python import cp_model
+
+from . import ab, blocchi_ab, regole as R, servizio_ab
+from .calendario import (
+    Calendario, FLAG_SPUNTINI_PASTI_SCELTI, GIORNI, PASTI, PERCENTUALI_KCAL, STATI,
+    da_profilo,
+)
+from .catalogo import carica
+from .modello import lin
+from .quote import assetto
+from .solve_scadenza import entro, nuovo_solver
+
+ORDINE = ('colazione', 'spuntino_1', 'pranzo', 'spuntino_2', 'cena', 'spuntino_3')
+TOLLERANZA = Fraction(3, 100)
+FATTIBILE = (cp_model.FEASIBLE, cp_model.OPTIMAL)
+
+
+class Incompatibile(ValueError):
+    pass
+
+
+class RicercaNonConclusa(Exception):
+    def __init__(self, status, dettaglio=None):
+        self.status = status
+        self.dettaglio = dettaglio
+
+
+def _giorno_valido(giorno):
+    return type(giorno) is int and 0 <= giorno <= 6
+
+
+def _oggi(oggi):
+    if _giorno_valido(oggi):
+        return oggi + 1, len(ORDINE)
+    if (isinstance(oggi, dict) and set(oggi) <= {'giorno', 'pasto'}
+            and _giorno_valido(oggi.get('giorno'))
+            and (oggi.get('pasto') is None or oggi['pasto'] in ORDINE)):
+        pasto = oggi.get('pasto')
+        return oggi['giorno'] + 1, len(ORDINE) if pasto is None else ORDINE.index(pasto)
+    raise ValueError('Oggi richiede un indice da 0 a 6 e un eventuale pasto in corso valido.')
+
+
+def _leggi_piano(piano):
+    if piano['esito'] != 'piano':
+        raise ValueError('Serve un piano settimanale.')
+    giorni = {d['giorno']: d for d in piano['giorni']}
+    if list(giorni) != list(GIORNI) or len(piano['giorni']) != 7:
+        raise ValueError('Servono sette giorni di piano in ordine.')
+    copertura = piano['copertura']
+    stati = {}
+    pasti = {}
+    for riga in copertura['giorni']:
+        g = riga['giorno']
+        stati[g] = {}
+        for p in PASTI:
+            stato, = [s for s in ('da_portare', 'fuori', 'non_richiesto') if p in riga[s]] or ['a_casa']
+            if (p in riga['richiesti']) != (stato in ('a_casa', 'da_portare')):
+                raise ValueError('Stato del piano incoerente con il calendario.')
+            stati[g][p] = stato
+    if set(stati) != set(GIORNI) or len(copertura['giorni']) != 7:
+        raise ValueError('Servono sette giorni di calendario.')
+    for g, d in giorni.items():
+        nomi = [m['id'] for m in d['pasti']]
+        if (len(nomi) != len(set(nomi)) or any(p not in ORDINE for p in nomi)
+                or set(nomi).intersection(PASTI) != {p for p, s in stati[g].items() if s in ('a_casa', 'da_portare')}):
+            raise ValueError('Pasti del piano incoerenti con il calendario.')
+        pasti.update({(g, m['id']): m for m in d['pasti']})
+    return copertura['scelta'], stati, pasti
+
+
+def _spesa(pasti):
+    spesa = Counter()
+    for pasto in pasti.values():
+        for piatto in pasto['piatti']:
+            spesa.update(blocchi_ab.ingredienti(piatto))
+    return spesa
+
+
+def _differenza(prima, dopo):
+    return {
+        chiave: [{'food_id': fid, 'grammi': float(grammi)} for fid, grammi in sorted(delta.items())
+                 if grammi > Fraction(1, 100_000_000)]
+        for chiave, delta in [('tolti', prima - dopo), ('aggiunti', dopo - prima)]
+    }
+
+
+class CalorieModificabili:
+    def __init__(self, cal, kcal, limite, gia_parziale):
+        def futuro(g, p):
+            return (g, ORDINE.index(p)) > limite
+
+        self.kcal = Fraction(str(kcal))
+        self.giorni_interi = set(GIORNI) if not gia_parziale else set()
+        self.pasti = {}
+        self.principali = {}
+        self.fasce_pasto = {}
+        for g in GIORNI:
+            principali = tuple(p for p in cal.pasti_richiesti(g) if futuro(g, p))
+            self.principali[g] = principali
+            self.pasti[g] = tuple(p for p in ORDINE if futuro(g, p) and (
+                p in principali or p.startswith('spuntino_') and (principali or not cal.quota(g))))
+            self.fasce_pasto[g] = principali if gia_parziale or cal.quota(g) < 1 else ()
+
+    def obiettivo(self, g):
+        return self.kcal * sum(PERCENTUALI_KCAL[p] for p in self.principali[g]) / 100
+
+    def verifica(self, g, energie):
+        atteso = self.obiettivo(g)
+        effettivo = sum(energie[p] for p in self.pasti[g])
+        if not atteso*(1-TOLLERANZA) <= effettivo <= atteso*(1+TOLLERANZA):
+            raise ValueError('Ricontrollo esatto: calorie dei pasti modificabili.')
+        for p in self.fasce_pasto[g]:
+            atteso = self.kcal * PERCENTUALI_KCAL[p] / 100
+            if not atteso*Fraction(4, 5) <= energie[p] <= atteso*Fraction(6, 5):
+                raise ValueError('Ricontrollo esatto: calorie del pasto modificabile.')
+
+
+class ModelloCambio(ab.ModelloAB):
+    def __init__(self, *argomenti, calorie, **opzioni):
+        self.calorie_modificabili = calorie
+        super().__init__(*argomenti, **opzioni)
+
+    def pasti_con_fascia_calorica(self, g):
+        return self.calorie_modificabili.fasce_pasto[g]
+
+    def giorno_intero(self, g):
+        return g in self.calorie_modificabili.giorni_interi
+
+    def calorie_giorno(self, g, kcal):
+        ambito = self.calorie_modificabili
+        target = ambito.obiettivo(g)
+        if not target:
+            return
+        energia = lin([t for p in ambito.pasti[g] for v in self.pasti.get((g, p), ())
+                       for t in v.nutrienti['kcal']])
+        self.regola('calorie', energia >= ceil((target*(1-TOLLERANZA) + R.MARGINE_KCAL)*R.SCALA_NUTRIENTI))
+        self.regola('calorie', energia <= floor((target*(1+TOLLERANZA) - R.MARGINE_KCAL)*R.SCALA_NUTRIENTI))
+
+    def calorie_media(self, kcal):
+        # I limiti dei singoli giorni implicano quello totale sulla stessa parte modificabile.
+        return ()
+
+
+def _vincola_pasti(w, pasti, fissi):
+    preferiti = []
+    hints = dict(w.hint_blocchi)
+    for (g, p), voci in w.pasti.items():
+        piatti = pasti.get((g, p), {}).get('piatti', [])
+        per_id = {v.ricetta.riga['id']: v for v in voci}
+        selezionati = set()
+        for posizione, piatto in enumerate(piatti):
+            componenti = piatto.get('componenti_colazione')
+            ids = ['componente:' + fid for fid in componenti] if componenti else [piatto['dish_id']]
+            if (g, p) in fissi:
+                try:
+                    selezionati.update(blocchi_ab.fissa(w, {
+                        'giorno': g, 'pasto': p, 'posizione': posizione, 'piatto': piatto,
+                    }))
+                except ValueError as exc:
+                    raise Incompatibile(str(exc)) from exc
+            elif all(rid in per_id for rid in ids):
+                variabili = [per_id[rid].scelta for rid in ids]
+                preservato = variabili[0]
+                if componenti:
+                    preservato = w.m.new_bool_var(f'colazione_preferita_{g}')
+                    w.m.add_min_equality(preservato, variabili)
+                preferiti.append(preservato)
+                selezionati.update(ids)
+        for rid, v in per_id.items():
+            hints.setdefault(v.scelta.index, int(rid in selezionati))
+            if (g, p) in fissi and rid not in selezionati:
+                w.m.add(v.scelta == 0)
+            if (p in PASTI and w.calendario.stati[g][p] == 'da_portare'
+                    and v.ricetta.riga.get('trasportabile') is not True
+                    and not v.ricetta.riga.get('_ab_componente')):
+                w.m.add(v.scelta == 0)
+            if (g, p) not in fissi and any(i['food_id'] in w.sgraditi for i in v.ricetta.ingredienti):
+                w.m.add(v.scelta == 0)
+    if any(k not in w.pasti for k in fissi.intersection(pasti)):
+        raise Incompatibile('Un pasto già fissato non è disponibile con questo calendario.')
+    w.m.clear_hints()
+    for idx, valore in (hints | w.hint_blocchi).items():
+        w.m.add_hint(w.m.get_int_var_from_proto_index(idx), valore)
+    return preferiti
+
+
+def _risolvi(w, preferiti, scadenza):
+    # Prova prima a conservare tutti gli ID. Con quell'esito l'obiettivo è già ottimo.
+    # Se serve cambiare ricette, il secondo solve massimizza lo stesso conteggio.
+    w.m.maximize(sum(preferiti))
+    for tutti in (True, False) if preferiti else (False,):
+        fine = min(scadenza, time.monotonic() + 5) if tutti else scadenza
+        while fine - time.monotonic() > .15:
+            m = w.m
+            if tutti:
+                m = m.clone()
+                m.clear_objective()
+                m.add(sum(preferiti) == len(preferiti))
+            residuo = fine - time.monotonic()
+            if residuo <= .15:
+                break
+            with entro(fine):
+                s = nuovo_solver()
+                s.parameters.max_time_in_seconds = min(29, residuo)
+                s.parameters.random_seed = w.seme % 2147483648
+                s.parameters.stop_after_first_solution = tutti
+                stato = s.solve(m)
+            if stato not in FATTIBILE:
+                if not tutti:
+                    return stato, None, None
+                break
+            scelte = ab.scelte_risolte(w, s)
+            if not servizio_ab.duplicati_colazioni(w, scelte):
+                return stato, scelte, s
+    return cp_model.UNKNOWN, None, None
+
+
+def _copia_fissi(piano, nuovo, fissi, pasti):
+    for idx, d in enumerate(nuovo['giorni']):
+        g = d['giorno']
+        vecchio = piano['giorni'][idx]
+        if all((g, m['id']) in fissi for m in vecchio['pasti'] + d['pasti']):
+            nuovo['giorni'][idx] = copy.deepcopy(vecchio)
+            continue
+        d['pasti'] = [copy.deepcopy(pasti[g, m['id']]) if (g, m['id']) in fissi else m for m in d['pasti']]
+
+
+def _rigenera(piano, giorno, pasto, nuovo_stato, limite, scelta, stati, pasti, inizio, *,
+              profilo=None, kcal=None, catalogo=None, fotografia=None, fotografia_sha256=None,
+              bloccati=None, storico_esiti=None):
+    if not isinstance(profilo, dict) or type(kcal) not in (int, float):
+        raise ValueError('Per cambiare i pasti futuri servono profilo e kcal originali.')
+    if type(piano['seme']) is not int or not 0 <= piano['seme'] <= 0xffffffff:
+        raise ValueError('Seme del piano non valido.')
+    profilo = copy.deepcopy(profilo)
+    profilo['inizio_settimana'] = piano['inizio_settimana']
+    cal_orig = da_profilo(profilo)
+    if cal_orig.scelta != scelta:
+        raise ValueError('La scelta dei pasti del profilo non corrisponde al piano.')
+    cal_prima = Calendario(stati, cal_orig.giorni_cucina, scelta)
+    if cal_prima.copertura(kcal) != piano['copertura']:
+        raise ValueError('Le calorie originali non corrispondono alla copertura del piano.')
+    gradini = {f'AB_{i}': i for i in range(ab.ultimo_passo({'kcal': kcal}) + 1)}
+    step = gradini.get(piano['gradino']['id'])
+    if step is None:
+        raise ValueError('Gradino originale del piano non riconosciuto.')
+    dichiarate = piano.get('concessioni', [])
+    concesse = frozenset(c['regola'] for c in dichiarate if c['regola'] in ab.RELAX)
+    if not concesse <= ab.concessioni_attive({**profilo, 'kcal': kcal, 'calendario': cal_prima.come_dict()}, step):
+        raise ValueError('Concessioni originali incompatibili con il profilo.')
+    quote_concesse = {c['gruppo']: c['porzioni_mancanti'] for c in dichiarate if c['regola'] == 'quota_minima'}
+    if any(type(n) is not int or not 0 < n <= ab.scarto_quota_minima(step) for n in quote_concesse.values()):
+        raise ValueError('Concessione originale sulle quote non valida.')
+    blocchi = profilo.get('bloccati', []) if bloccati is None else bloccati
+    righe, giorni_bloccati = blocchi_ab.normalizza(blocchi, {g: cal_prima.pasti_richiesti(g) for g in GIORNI})
+    posizioni = {(r['giorno'], r['pasto'], r['posizione'], r['piatto']['dish_id']) for r in righe}
+    for r in piano.get('diagnostica', {}).get('blocchi', []):
+        if (r['giorno'], r['pasto'], r['posizione'], r['dish_id']) not in posizioni:
+            raise ValueError('Mancano i blocchi originali del piano.')
+    if (giorno in giorni_bloccati and nuovo_stato != stati[giorno][pasto]
+            or nuovo_stato in ('fuori', 'non_richiesto')
+            and any((r['giorno'], r['pasto']) == (giorno, pasto) for r in righe)):
+        raise Incompatibile('Il cambio riguarda un pasto bloccato.')
+    stati[giorno][pasto] = nuovo_stato
+    cal = Calendario(stati, cal_orig.giorni_cucina, scelta)
+    ambito = CalorieModificabili(cal, kcal, limite, cal_orig.parziale)
+    fissi = {(g, p) for g in GIORNI for i, p in enumerate(ORDINE) if (g, i) <= limite
+             or p.startswith('spuntino_') and p not in ambito.pasti[g]}
+    profilo['calendario'] = cal.come_dict()
+    profilo[FLAG_SPUNTINI_PASTI_SCELTI] = scelta != 'tutti' and any(
+        p.startswith('spuntino_') for _, p in pasti)
+    req = {'profilo': profilo, 'kcal': kcal, 'seme': piano['seme'], 'protein_g_min': piano['protein_g_min'],
+           'bloccati': blocchi}
+    if storico_esiti is not None:
+        req['storico_esiti'] = storico_esiti
+    if catalogo is None:
+        if not isinstance(fotografia, str) or not isinstance(fotografia_sha256, str):
+            raise ValueError('Serve la fotografia locale con il suo SHA-256.')
+        catalogo = carica(fotografia, fotografia_sha256)
+    cat, profilo, componenti = servizio_ab.prepara_richiesta(req, catalogo)
+    concesse -= {'calorie_media'}
+    with ab.contesto(profilo, step, componenti, concesse=concesse):
+        try:
+            w = ModelloCambio(cat, profilo, req['seme'], req['protein_g_min'], step=step,
+                              concesse=concesse, calorie=ambito)
+        except ValueError as exc:
+            if blocchi:
+                raise Incompatibile(str(exc)) from exc
+            raise
+        for gr, (minimo, _) in assetto(profilo)[0].items():
+            w.m.add(sum(w.frequenze[gr]) >= minimo - quote_concesse.get(gr, 0))
+        preferiti = _vincola_pasti(w, pasti, fissi)
+        stato, scelte, solver = _risolvi(w, preferiti, inizio + 53)
+        if stato == cp_model.INFEASIBLE:
+            raise Incompatibile('I vincoli dei pasti rimanenti sono incompatibili (INFEASIBLE).')
+        if stato not in FATTIBILE:
+            raise RicercaNonConclusa(stato.name)
+        try:
+            nuovo = servizio_ab.verifica_e_formatta(
+                req, w, inizio, [], scelte, solver, stato, calorie_modificabili=ambito)
+        except ValueError as exc:
+            raise RicercaNonConclusa('RICONTROLLO_NON_SUPERATO', str(exc)) from exc
+    _copia_fissi(piano, nuovo, fissi, pasti)
+    dopo = {(d['giorno'], m['id']): m for d in nuovo['giorni'] for m in d['pasti']}
+    prima_ids = Counter((g, p, d['dish_id']) for (g, p), m in pasti.items() if p in ambito.pasti[g]
+                        for d in m['piatti'])
+    dopo_ids = Counter((g, p, d['dish_id']) for (g, p), m in dopo.items() if p in ambito.pasti[g]
+                       for d in m['piatti'])
+    return {'piano': nuovo, 'registrato': None,
+            'piatti_invariati': (prima_ids & dopo_ids).total(),
+            'piatti_totali_modificabili': prima_ids.total(),
+            'differenza_spesa': _differenza(_spesa(pasti), _spesa(dopo))}
+
+
+def cambia_pasto(piano_corrente, giorno, pasto, nuovo_stato='fuori', *, oggi, profilo=None,
+                kcal=None, catalogo=None, fotografia=None, fotografia_sha256=None,
+                bloccati=None, storico_esiti=None):
+    """Giorni API da 0 a 6. Il piano interno conserva la numerazione da 1 a 7."""
+    inizio = time.monotonic()
+
+    def risposta(esito, **campi):
+        return {'esito': esito, **campi, 'tempo_ms': (time.monotonic() - inizio)*1000}
+
+    def errore(codice, frase, frase_en, **dati):
+        return risposta('errore_input', motivo={'codice': codice, 'frase': frase, 'frase_en': frase_en, **dati})
+
+    try:
+        if not _giorno_valido(giorno) or pasto not in PASTI or nuovo_stato not in STATI:
+            raise ValueError('Giorno, pasto o stato non ammesso.')
+        limite = _oggi(oggi)
+        scelta, stati, pasti = _leggi_piano(piano_corrente)
+        stato = stati[giorno + 1][pasto]
+        if stato == 'fuori':
+            return errore('PASTO_GIA_FUORI', 'Il pasto è già segnato fuori casa.',
+                          'This meal is already marked as eating out.')
+        if stato == 'non_richiesto':
+            return errore('PASTO_NON_RICHIESTO', 'Il pasto non fa parte dei pasti scelti.',
+                          'This meal is outside your selected meals.')
+        if (giorno + 1, ORDINE.index(pasto)) <= limite:
+            return risposta('piano', piano=copy.deepcopy(piano_corrente), motivo=None,
+                            registrato={'giorno': giorno, 'pasto': pasto, 'stato': nuovo_stato},
+                            piatti_invariati=0, piatti_totali_modificabili=0,
+                            differenza_spesa={'tolti': [], 'aggiunti': []})
+        nuovo = _rigenera(piano_corrente, giorno + 1, pasto, nuovo_stato, limite,
+                          scelta, stati, pasti, inizio, profilo=profilo, kcal=kcal,
+                          catalogo=catalogo, fotografia=fotografia, fotografia_sha256=fotografia_sha256,
+                          bloccati=bloccati, storico_esiti=storico_esiti)
+    except Incompatibile as exc:
+        return risposta('nessun_piano', motivo={
+            'codice': 'VINCOLI_INCOMPATIBILI', 'giorno': giorno, 'pasto': pasto, 'stato': nuovo_stato,
+            'frase': 'Con questo cambio e le tue scelte non possiamo organizzare i pasti rimanenti.',
+            'frase_en': 'With this change and your choices, we cannot plan the remaining meals.',
+            'status': 'INFEASIBLE', 'dettaglio': str(exc),
+        })
+    except RicercaNonConclusa as exc:
+        return risposta('nessun_piano', motivo={
+            'codice': 'ricerca_non_conclusa', 'giorno': giorno, 'pasto': pasto, 'stato': nuovo_stato,
+            'frase': 'Non siamo riusciti a confermare un piano per i pasti rimanenti.',
+            'frase_en': 'We could not confirm a plan for the remaining meals.',
+            'status': exc.status, 'dettaglio': exc.dettaglio,
+        })
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        return errore('INPUT_NON_VALIDO', 'Controlla i dati del pasto e del piano.',
+                      'Check the meal and plan details.', dettaglio=str(exc))
+    return risposta('piano', motivo=None, **nuovo)
+
+
+def main():
+    from .main import blocca_rete
+    blocca_rete()
+    try:
+        out = cambia_pasto(**json.load(sys.stdin))
+    except (TypeError, ValueError):
+        out = {'esito': 'errore_input', 'tempo_ms': 0, 'motivo': {
+            'codice': 'INPUT_NON_VALIDO', 'frase': 'La richiesta del cambio pasto è incompleta o non valida.',
+            'frase_en': 'The meal change request is incomplete or invalid.',
+        }}
+    print(json.dumps(out, ensure_ascii=False, allow_nan=False, separators=(',', ':')))
+
+
+if __name__ == '__main__':
+    main()

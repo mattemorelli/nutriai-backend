@@ -300,8 +300,10 @@ class ModelloAB(Settimana):
   self.regola('carni_trasformate',sum(processati)<=1)
   for g in self.giorni_attivi:
    vs=[v for v in self.voci if v.giorno==g];kcal=lin([t for v in vs for t in v.nutrienti['kcal']]);fibra=lin([t for v in vs for t in v.nutrienti['fibra_g']])
-   if not self.parziale:self.regola('fibra',fibra>=round((25+float(R.MARGINE_G))*S))
-   if not self.parziale:self.regola('frutta_verdura',lin([t for v in vs for t in self.quantita(v,'frutta_verdura_g')])>=round((400+float(R.MARGINE_G))*S))
+   if self.giorno_intero(g):
+    quota=self.quote_giorni[g]
+    self.regola('fibra',fibra>=round((25*quota+float(R.MARGINE_G))*S))
+    self.regola('frutta_verdura',lin([t for v in vs for t in self.quantita(v,'frutta_verdura_g')])>=round((400*quota+float(R.MARGINE_G))*S))
    self.regola('zuccheri_liberi',40*lin([t for v in vs for t in self.quantita(v,'free_sugar_g_100g')])<=kcal-round(.05*S))
    for field in MICRO:week[field]+=[t for v in vs for t in self.quantita(v,field)]
    tutti=self.calendario.scelta=='tutti'

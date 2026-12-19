@@ -283,6 +283,17 @@ class Settimana:
         quota = self.quote_giorni[g]
         return proteine_minime(self.profilo)*quota + R.MARGINE_G if quota else 0
 
+    def pasti_con_fascia_calorica(self, g):
+        return self.calendario.pasti_richiesti(g) if self.parziale else ()
+
+    def giorno_intero(self, g):
+        return not self.parziale
+
+    def calorie_giorno(self, g, kcal):
+        minimo, massimo = self.fascia_calorica_giorno(g)
+        self.regola("calorie", kcal >= ceil(minimo*R.SCALA_NUTRIENTI))
+        self.regola("calorie", kcal <= floor(massimo*R.SCALA_NUTRIENTI))
+
     def fascia_calorica_settimana(self):
         tolleranza = F(3,100) if self.parziale else R.TOLLERANZA_MEDIA
         return ((self.kcal*(1-tolleranza) + R.MARGINE_KCAL)*self.D,
@@ -293,22 +304,19 @@ class Settimana:
         for g in self.giorni_attivi:
             quota = self.quote_giorni[g]
             target = self.kcal * quota
-            if self.parziale:
-                for pasto in self.calendario.pasti_richiesti(g):
-                    energia = lin([t for v in self.pasti[g,pasto] for t in v.nutrienti['kcal']])
-                    minimo, massimo = self.fascia_calorica_pasto(pasto)
-                    self.regola("calorie", energia >= ceil(minimo*S))
-                    self.regola("calorie", energia <= floor(massimo*S))
+            for pasto in self.pasti_con_fascia_calorica(g):
+                energia = lin([t for v in self.pasti[g,pasto] for t in v.nutrienti['kcal']])
+                minimo, massimo = self.fascia_calorica_pasto(pasto)
+                self.regola("calorie", energia >= ceil(minimo*S))
+                self.regola("calorie", energia <= floor(massimo*S))
             vs=[v for v in self.voci if v.giorno==g]
             ns={k:[t for v in vs for t in v.nutrienti[k]] for k in CAMPI}
             for k in CAMPI:wk[k]+=ns[k]
             kcal=lin(ns['kcal']);sale=lin(ns['sale_g']);sat=lin(ns['saturi_g']);prot=lin(ns['proteine_g'])
-            minimo, massimo = self.fascia_calorica_giorno(g)
-            self.regola("calorie",kcal>=ceil(minimo*S))
-            self.regola("calorie",kcal<=floor(massimo*S))
-            if not self.parziale:self.regola("sale",sale<=floor((R.SALE_GIORNO-R.MARGINE_G)*S))
+            self.calorie_giorno(g, kcal)
+            if self.giorno_intero(g):self.regola("sale",sale<=floor((R.SALE_GIORNO-R.MARGINE_G)*S))
             self.regola("proteine_minime",prot>=ceil(self.minimo_proteico_giorno(g)*S))
-            if not self.parziale:self.regola("saturi",sat*9*R.SATURI_GIORNO.denominator<=kcal*R.SATURI_GIORNO.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*R.SATURI_GIORNO.denominator))
+            if self.giorno_intero(g):self.regola("saturi",sat*9*R.SATURI_GIORNO.denominator<=kcal*R.SATURI_GIORNO.numerator-ceil(R.MARGINE_ENERGIA_SATURI*S*R.SATURI_GIORNO.denominator))
             self.regola("olio",lin([t for v in vs for t in v.olio])<=R.OLIO_GIORNO*R.SCALA_OLIO)
             pane=[t for v in vs for t in v.pane];den=lcm(*(c.denominator for _,c in pane)) if pane else 1
             self.regola("pane",lin([(q,int(c*den)) for q,c in pane])<=R.PANE_GIORNO*R.FATTORE_SCALA*den)

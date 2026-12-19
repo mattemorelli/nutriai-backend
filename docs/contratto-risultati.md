@@ -53,12 +53,60 @@ Il generatore può aggiungere spuntini per raggiungere il minimo calorico solo c
 - `spuntini_minimi` compare in `avvisi[].campo` per la scelta `tutti` quando il profilo è da almeno 3300 kcal e l'utente aveva chiesto zero o uno spuntino. Il piano porta a due il numero richiesto.
 - Gli altri avvisi già presenti riguardano obiettivi nutrizionali e dati degli ingredienti. L'app può visualizzarne il testo.
 
+## Cambiare un pasto
+
+Il comando `PYTHONPATH=generatore-py generatore-py/.venv/bin/python -m quadrio_gen.cambio_pasto`
+legge una richiesta JSON e scrive una risposta JSON. La richiesta contiene
+`piano_corrente`, `giorno`, `pasto`, `oggi` e, facoltativamente,
+`nuovo_stato` (predefinito `fuori`). Il pasto è `colazione`, `pranzo` o
+`cena`. Gli stati sono `a_casa`, `da_portare`, `fuori` e `non_richiesto`.
+
+Nella richiesta lunedì è 0 e domenica è 6. Dentro il piano i giorni vanno da
+1 a 7. Con `oggi: 2` tutto mercoledì è fisso. Con
+`oggi: {"giorno": 2, "pasto": "pranzo"}` mercoledì sono fissi la colazione,
+lo spuntino 1 e il pranzo. Lo spuntino 2 viene tra pranzo e cena, lo spuntino 3
+dopo cena.
+
+Per un cambio futuro servono `profilo`, `kcal`, `fotografia` (percorso locale)
+e `fotografia_sha256` usati per generare il piano. Passa anche `bloccati` e
+`storico_esiti` se erano stati forniti a parte nella richiesta originale.
+La funzione Python `cambia_pasto` accetta anche il catalogo già caricato
+come `catalogo`.
+
+| Esito | Significato |
+|---|---|
+| `piano` | `piano` contiene la settimana e `motivo` è nullo. Per un pasto già trascorso o in corso, `registrato` contiene `giorno` (da 0 a 6), `pasto` e `stato`. La settimana ricevuta resta identica. Per un cambio futuro, `registrato` è nullo. |
+| `nessun_piano` | `motivo` contiene `codice`, `frase`, `frase_en`, `giorno`, `pasto`, `stato` e lo stato della ricerca in `status`. `VINCOLI_INCOMPATIBILI` indica un conflitto con le scelte o i blocchi. `ricerca_non_conclusa` indica che la ricerca o il ricontrollo non ha confermato un piano. |
+| `errore_input` | `motivo` contiene `codice`, `frase` e `frase_en`. I codici sono `INPUT_NON_VALIDO`, `PASTO_GIA_FUORI` e `PASTO_NON_RICHIESTO`. |
+
+Per il futuro, `piano.copertura.giorni` riporta il nuovo stato. Un pasto
+`fuori` o `non_richiesto` non contiene piatti. I giorni già fissi e i pasti
+fissi del giorno in corso restano identici. Le calorie dei pasti modificabili
+di ciascun giorno devono rientrare nel ±3% delle quote dei pasti ancora da
+pianificare (20% colazione, 40% pranzo, 40% cena). Gli eventuali spuntini
+modificabili contano verso questa quota. Se nel giorno restano solo spuntini
+e i pasti principali sono già fissi, gli spuntini esistenti restano fissi.
+Le calorie del pasto tolto non si spostano sui giorni successivi.
+
+`piatti_totali_modificabili` conta i piatti del piano precedente nei pasti
+ancora modificabili e coperti. `piatti_invariati` conta quanti di questi
+hanno ancora lo stesso identificativo nello stesso pasto, anche quando
+cambiano i grammi. Entrambi valgono zero per una semplice registrazione.
+
+`differenza_spesa.tolti` e `differenza_spesa.aggiunti` contengono il saldo
+per ingrediente, con righe `{food_id, grammi}` e grammi positivi per una
+persona, compresi gli avanzi. Per una semplice registrazione entrambe le
+liste sono vuote. `tempo_ms` misura la durata del cambio.
+
+Il banco completo si avvia con `node banco/esegui-cambi.js`. Per una sola
+coppia profilo e seme usa `node banco/esegui-cambi.js --profili P01 --semi 101`.
+Il riepilogo JSON viene scritto in `banco/risultati/`.
+
 ## Da aggiungere nei blocchi 4-8
 
 | Codice | Tipo |
 |---|---|
 | `BUDGET_TROPPO_BASSO` | Motivo |
-| `VINCOLI_INCOMPATIBILI` | Motivo |
 | `GRAVE_SOTTOPESO_MEDICO` | Motivo |
 | `INPUT_FUORI_LIMITE` | Motivo |
 | `TESTO_OTHER_NON_RICONOSCIUTO` | Avviso |

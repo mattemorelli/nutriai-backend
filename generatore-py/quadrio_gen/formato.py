@@ -10,7 +10,7 @@ from .modello import proteine_minime
 from . import regole as R
 
 
-def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo,kcal):
+def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo,kcal, *, calorie_modificabili=None):
     out={'versione_formato':1,'esito':'piano' if scelte is not None else 'impossibile','ricerca_esaurita':esaurita,'motivo':None,'gradino':{'id':'nessun_allentamento','soglia_salute':None} if scelte is not None else None,'concessioni':[],'tempo_ms':0,'seme':seme,'protein_g_min':protein_g_min,'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT 9.15.6755','settimana':diagnostica,'olio':[]}}
     if scelte is None:
         out['motivo']=motivo.get('conflitto',{'codice':motivo['status'],'dettaglio':motivo['status']});return out
@@ -101,14 +101,18 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
         if olio_g>R.OLIO_GIORNO or pane_g>R.PANE_GIORNO:raise ValueError('Ricontrollo esatto: olio/pane giorno')
         quota = cal.quota(n)
         target = F(str(kcal))*quota
-        if not target*(1-R.TOLLERANZA_GIORNO)<=exact['kcal']<=target*(1+R.TOLLERANZA_GIORNO):raise ValueError('Ricontrollo esatto: calorie giorno')
+        if calorie_modificabili is None:
+            if not target*(1-R.TOLLERANZA_GIORNO)<=exact['kcal']<=target*(1+R.TOLLERANZA_GIORNO):raise ValueError('Ricontrollo esatto: calorie giorno')
+        else:
+            calorie_modificabili.verifica(n, energia_pasti)
         if parziale:
             if zuccheri*40 >= exact['kcal']:raise ValueError('Ricontrollo esatto: zuccheri liberi')
-            for pasto in richiesti:
+            for pasto in richiesti if calorie_modificabili is None else ():
                 atteso = F(str(kcal))*PERCENTUALI_KCAL[pasto]/100
                 if not atteso*4/5 <= energia_pasti[pasto] <= atteso*6/5:
                     raise ValueError('Ricontrollo esatto: calorie pasto')
-        if exact['proteine_g']<proteine_minime(profilo)*quota or not parziale and (exact['sale_g']>R.SALE_GIORNO or exact['saturi_g']*9>exact['kcal']*R.SATURI_GIORNO):raise ValueError('Ricontrollo esatto: proteine/sale/saturi')
+        intero = not parziale if calorie_modificabili is None else n in calorie_modificabili.giorni_interi
+        if exact['proteine_g']<proteine_minime(profilo)*quota or intero and (exact['sale_g']>R.SALE_GIORNO or exact['saturi_g']*9>exact['kcal']*R.SATURI_GIORNO):raise ValueError('Ricontrollo esatto: proteine/sale/saturi')
         if not R.SPUNTINI_MIN<=sum(m['tipo']=='spuntino' for m in pasti.values())<=R.SPUNTINI_MAX:raise ValueError('Ricontrollo esatto: spuntini')
         if vieta_spuntini and any(m['tipo']=='spuntino' for m in pasti.values()):
             raise ValueError('Ricontrollo esatto: spuntino non richiesto')
@@ -125,7 +129,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             if copertura.get(campo, {}).get('stato') == 'obbligatorio' and micro[campo] < F(str(minimo))*D:
                 raise ValueError('Ricontrollo esatto: '+campo)
     tolleranza = F(3,100) if parziale else R.TOLLERANZA_MEDIA
-    if not F(str(kcal))*D*(1-tolleranza)<=week['kcal']<=F(str(kcal))*D*(1+tolleranza):raise ValueError('Ricontrollo esatto: calorie settimana')
+    if calorie_modificabili is None and not F(str(kcal))*D*(1-tolleranza)<=week['kcal']<=F(str(kcal))*D*(1+tolleranza):raise ValueError('Ricontrollo esatto: calorie settimana')
     if week['sale_g']>R.SALE_MEDIA*D or week['saturi_g']*9>week['kcal']*R.SATURI_MEDIA:raise ValueError('Ricontrollo esatto: sale/saturi settimana')
     from .verifica_settimana import verifica
     out['quote_minimi']=verifica(catalogo,out,scelte,profilo)  # BLOCCO R12: metrica (gruppo->{atteso,nel_piano}), non più una bocciatura.
