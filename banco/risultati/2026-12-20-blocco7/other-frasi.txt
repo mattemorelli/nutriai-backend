@@ -1,0 +1,512 @@
+Frasi del campo Other: cosa viene escluso, avvisi, alimenti in piu' (motivati) e alimenti mancati.
+Frasi: 63. Catalogo: 232 alimenti, 23 categorie.
+
+FRASE: niente funghi
+  categorie escluse: -
+  alimenti esclusi direttamente: Funghi champignon, Funghi cremini, Funghi porcini
+  attesi dalla persona: Funghi champignon, Funghi cremini, Funghi porcini
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: odio il coriandolo
+  categorie escluse: -
+  alimenti esclusi direttamente: Coriandolo fresco
+  attesi dalla persona: Coriandolo fresco
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: allergico alle pesche
+  categorie escluse: -
+  alimenti esclusi direttamente: Pesche, Pesche gialle
+  attesi dalla persona: Pesche, Pesche gialle
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no peperoni e cipolla cruda
+  categorie escluse: -
+  alimenti esclusi direttamente: Cipolla rossa, Cipolle, Peperone giallo, Peperone rosso
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Cipolle, Cipolla rossa
+  attesi dalla persona: Cipolla rossa, Cipolle, Peperone giallo, Peperone rosso
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: Niente PEPERONI!
+  categorie escluse: -
+  alimenti esclusi direttamente: Peperone giallo, Peperone rosso
+  attesi dalla persona: Peperone giallo, Peperone rosso
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: NO CIPOLLE
+  categorie escluse: -
+  alimenti esclusi direttamente: Cipolla rossa, Cipolle
+  attesi dalla persona: Cipolla rossa, Cipolle
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: non mi piacciono le melanzane
+  categorie escluse: -
+  alimenti esclusi direttamente: Melanzane
+  attesi dalla persona: Melanzane
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: senza glutine e lattosio
+  categorie escluse: glutine, lattosio
+  alimenti esclusi direttamente: -
+  la categoria glutine copre 20 alimenti: Biscotti secchi, Cornflakes, Couscous integrale, Curry in polvere, Farina 00, Farro perlato, Fette biscottate, Fiocchi di avena, Friselle, Orzo perlato, Pane, Pane carasau, Pane di segale, Pane integrale, Pangrattato, Pasta integrale, Pasta secca, Savoiardi, Sfoglia, Spelta
+  la categoria lattosio copre 16 alimenti: Biscotti secchi, Gelato alla vaniglia, Latte di capra, Latte parzialmente scremato, Latte scremato, Mascarpone, Mozzarella, Parmigiano, Parmigiano Reggiano, Pecorino, Proteine del siero di latte, Ricotta, Sfoglia, Yogurt bianco, Yogurt greco, Yogurt magro
+  attesi dalla persona: @glutine, @lattosio
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: allergico alle arachidi
+  categorie escluse: arachidi
+  alimenti esclusi direttamente: -
+  la categoria arachidi copre 0 alimenti: nessuno nella fotografia
+  avviso VINCOLO_SENZA_ALIMENTI: arachidi
+  attesi dalla persona: @arachidi
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no noccioline
+  categorie escluse: arachidi
+  alimenti esclusi direttamente: -
+  la categoria arachidi copre 0 alimenti: nessuno nella fotografia
+  avviso VINCOLO_SENZA_ALIMENTI: arachidi
+  attesi dalla persona: @arachidi
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: non mangio il pesce spada
+  categorie escluse: pesce
+  alimenti esclusi direttamente: -
+  la categoria pesce copre 13 alimenti: Baccalà, Branzino, Merluzzo, Nasello, Orata, Platessa, Salmone, Salmone selvaggio, Sardine, Sgombro, Tonno fresco, Tonno in scatola, Trota
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: pesce
+  avviso TESTO_OTHER_NON_RICONOSCIUTO: spada
+  attesi dalla persona: @pesce
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: olio di arachide
+  categorie escluse: arachidi
+  alimenti esclusi direttamente: -
+  la categoria arachidi copre 0 alimenti: nessuno nella fotografia
+  avviso VINCOLO_SENZA_ALIMENTI: arachidi
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: arachidi
+  attesi dalla persona: @arachidi
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: latte di cocco
+  categorie escluse: -
+  alimenti esclusi direttamente: -
+  avviso TESTO_OTHER_NON_RICONOSCIUTO: cocco
+  attesi dalla persona: nessuno (cosa non presente nel catalogo)
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no latte
+  categorie escluse: proteine_latte
+  alimenti esclusi direttamente: -
+  la categoria proteine_latte copre 17 alimenti: Biscotti secchi, Cioccolato fondente, Gelato alla vaniglia, Latte di capra, Latte parzialmente scremato, Latte scremato, Mascarpone, Mozzarella, Parmigiano, Parmigiano Reggiano, Pecorino, Proteine del siero di latte, Ricotta, Sfoglia, Yogurt bianco, Yogurt greco, Yogurt magro
+  attesi dalla persona: @proteine_latte
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: evito il latte di mandorla
+  categorie escluse: -
+  alimenti esclusi direttamente: Latte di mandorla
+  attesi dalla persona: Latte di mandorla
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: non sopporto il tofu
+  categorie escluse: -
+  alimenti esclusi direttamente: Tofu, Tofu sodo
+  attesi dalla persona: Tofu, Tofu sodo
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no uova
+  categorie escluse: uova
+  alimenti esclusi direttamente: -
+  la categoria uova copre 5 alimenti: Biscotti secchi, Gelato alla vaniglia, Savoiardi, Sfoglia, Uovo
+  attesi dalla persona: @uova
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: odio i broccoli
+  categorie escluse: -
+  alimenti esclusi direttamente: Broccoli
+  attesi dalla persona: Broccoli
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: zucchine no grazie
+  categorie escluse: -
+  alimenti esclusi direttamente: Zucchina
+  attesi dalla persona: Zucchina
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: niente pomodoro
+  categorie escluse: -
+  alimenti esclusi direttamente: Passata di pomodoro, Pomodorini, Pomodoro
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Pomodoro, Passata di pomodoro, Pomodorini
+  attesi dalla persona: Passata di pomodoro, Pomodorini, Pomodoro
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no pomodori
+  categorie escluse: -
+  alimenti esclusi direttamente: Passata di pomodoro, Pomodorini, Pomodoro
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Pomodoro, Passata di pomodoro, Pomodorini
+  attesi dalla persona: Passata di pomodoro, Pomodorini, Pomodoro
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: non voglio il sedano
+  categorie escluse: sedano
+  alimenti esclusi direttamente: -
+  la categoria sedano copre 2 alimenti: Curry in polvere, Sedano
+  attesi dalla persona: @sedano
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: allergia al sesamo
+  categorie escluse: sesamo
+  alimenti esclusi direttamente: -
+  la categoria sesamo copre 1 alimenti: Gallette di riso sesamo
+  attesi dalla persona: @sesamo
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: intollerante alle noci
+  categorie escluse: frutta_guscio
+  alimenti esclusi direttamente: -
+  la categoria frutta_guscio copre 6 alimenti: Anacardi, Latte di mandorla, Mandorle, Nocciole, Noci, Pistacchio
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: frutta_guscio
+  attesi dalla persona: Noci
+  MANCATI: 0
+  esclusi in piu' dell'atteso (5): Anacardi, Latte di mandorla, Mandorle, Nocciole, Pistacchio
+    motivo (5): fanno parte della categoria nominata (frutta_guscio): si esclude tutta la categoria, come per un allergene
+
+FRASE: pomodro
+  categorie escluse: -
+  alimenti esclusi direttamente: Passata di pomodoro, Pomodorini, Pomodoro
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Pomodoro, Passata di pomodoro, Pomodorini
+  attesi dalla persona: Passata di pomodoro, Pomodorini, Pomodoro
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: brocoli
+  categorie escluse: -
+  alimenti esclusi direttamente: Broccoli
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Broccoli
+  attesi dalla persona: Broccoli
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: spinnaci
+  categorie escluse: -
+  alimenti esclusi direttamente: Spinaci
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Spinaci
+  attesi dalla persona: Spinaci
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: cioccolatto
+  categorie escluse: -
+  alimenti esclusi direttamente: Cioccolato fondente
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Cioccolato fondente
+  attesi dalla persona: Cioccolato fondente
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: fungi
+  categorie escluse: -
+  alimenti esclusi direttamente: Funghi champignon, Funghi cremini, Funghi porcini
+  attesi dalla persona: Funghi champignon, Funghi cremini, Funghi porcini
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: cipola
+  categorie escluse: -
+  alimenti esclusi direttamente: Cipolla rossa, Cipolle
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Cipolle, Cipolla rossa
+  attesi dalla persona: Cipolla rossa, Cipolle
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no mushrooms
+  categorie escluse: -
+  alimenti esclusi direttamente: Funghi champignon, Funghi cremini, Funghi porcini
+  attesi dalla persona: Funghi champignon, Funghi cremini, Funghi porcini
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: I hate cilantro
+  categorie escluse: -
+  alimenti esclusi direttamente: Coriandolo fresco
+  attesi dalla persona: Coriandolo fresco
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no onions
+  categorie escluse: -
+  alimenti esclusi direttamente: Cipolla rossa, Cipolle
+  attesi dalla persona: Cipolla rossa, Cipolle
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: I don't like eggplant
+  categorie escluse: -
+  alimenti esclusi direttamente: Melanzane
+  attesi dalla persona: Melanzane
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: allergic to peanuts
+  categorie escluse: arachidi
+  alimenti esclusi direttamente: -
+  la categoria arachidi copre 0 alimenti: nessuno nella fotografia
+  avviso VINCOLO_SENZA_ALIMENTI: arachidi
+  attesi dalla persona: @arachidi
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no shellfish
+  categorie escluse: crostacei, molluschi
+  alimenti esclusi direttamente: -
+  la categoria crostacei copre 1 alimenti: Gamberetti
+  la categoria molluschi copre 4 alimenti: Cozze, Polpo, Seppia, Vongole
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: crostacei, molluschi
+  attesi dalla persona: @crostacei, @molluschi
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: peanut oil
+  categorie escluse: arachidi
+  alimenti esclusi direttamente: -
+  la categoria arachidi copre 0 alimenti: nessuno nella fotografia
+  avviso VINCOLO_SENZA_ALIMENTI: arachidi
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: arachidi
+  attesi dalla persona: @arachidi
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: coconut milk
+  categorie escluse: -
+  alimenti esclusi direttamente: -
+  avviso TESTO_OTHER_NON_RICONOSCIUTO: coconut
+  attesi dalla persona: nessuno (cosa non presente nel catalogo)
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no pork
+  categorie escluse: maiale
+  alimenti esclusi direttamente: -
+  la categoria maiale copre 3 alimenti: Cinghiale, Lonza di maiale, Lonza maiale magra
+  attesi dalla persona: @maiale
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: avoid fish
+  categorie escluse: pesce
+  alimenti esclusi direttamente: -
+  la categoria pesce copre 13 alimenti: Baccalà, Branzino, Merluzzo, Nasello, Orata, Platessa, Salmone, Salmone selvaggio, Sardine, Sgombro, Tonno fresco, Tonno in scatola, Trota
+  attesi dalla persona: @pesce
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: I can't eat gluten
+  categorie escluse: glutine
+  alimenti esclusi direttamente: -
+  la categoria glutine copre 20 alimenti: Biscotti secchi, Cornflakes, Couscous integrale, Curry in polvere, Farina 00, Farro perlato, Fette biscottate, Fiocchi di avena, Friselle, Orzo perlato, Pane, Pane carasau, Pane di segale, Pane integrale, Pangrattato, Pasta integrale, Pasta secca, Savoiardi, Sfoglia, Spelta
+  attesi dalla persona: @glutine
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no spicy food
+  categorie escluse: -
+  alimenti esclusi direttamente: Curry in polvere, Peperoncino fresco
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Curry in polvere, Peperoncino fresco
+  attesi dalla persona: Peperoncino fresco
+  MANCATI: 0
+  esclusi in piu' dell'atteso (1): Curry in polvere
+    motivo (1: Curry in polvere): «spicy» e' stato letto come peperoncino e curry
+
+FRASE: niente piccante
+  categorie escluse: -
+  alimenti esclusi direttamente: Curry in polvere, Peperoncino fresco
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Curry in polvere, Peperoncino fresco
+  attesi dalla persona: Peperoncino fresco
+  MANCATI: 0
+  esclusi in piu' dell'atteso (1): Curry in polvere
+    motivo (1: Curry in polvere): «piccante» e' stato letto come peperoncino e curry
+
+FRASE: no frutta secca
+  categorie escluse: frutta_guscio
+  alimenti esclusi direttamente: Albicocche secche, Fichi secchi, Uvetta
+  la categoria frutta_guscio copre 6 alimenti: Anacardi, Latte di mandorla, Mandorle, Nocciole, Noci, Pistacchio
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: frutta_guscio, Albicocche secche, Fichi secchi, Uvetta
+  attesi dalla persona: @frutta_guscio
+  MANCATI: 0
+  esclusi in piu' dell'atteso (3): Albicocche secche, Fichi secchi, Uvetta
+    motivo (3: Albicocche secche, Fichi secchi, Uvetta): «frutta secca» e' stata letta come frutta a guscio e frutta essiccata
+
+FRASE: niente carne rossa
+  categorie escluse: carne_rossa
+  alimenti esclusi direttamente: -
+  la categoria carne_rossa copre 6 alimenti: Carne macinata di manzo, Cinghiale, Fegato di vitello, Lonza di maiale, Lonza maiale magra, Vitello
+  attesi dalla persona: @carne_rossa
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: non mangio carne
+  categorie escluse: carne_bianca, carne_processata, carne_rossa
+  alimenti esclusi direttamente: -
+  la categoria carne_bianca copre 4 alimenti: Coniglio, Coscia di pollo, Petto di pollo, Petto di tacchino senza pelle
+  la categoria carne_processata copre 0 alimenti: nessuno nella fotografia
+  la categoria carne_rossa copre 6 alimenti: Carne macinata di manzo, Cinghiale, Fegato di vitello, Lonza di maiale, Lonza maiale magra, Vitello
+  avviso VINCOLO_SENZA_ALIMENTI: carne_processata
+  attesi dalla persona: @carne_bianca, @carne_rossa
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no kimchi
+  categorie escluse: -
+  alimenti esclusi direttamente: -
+  avviso TESTO_OTHER_NON_RICONOSCIUTO: kimchi
+  attesi dalla persona: nessuno (cosa non presente nel catalogo)
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: niente burro
+  categorie escluse: -
+  alimenti esclusi direttamente: -
+  attesi dalla persona: nessuno (cosa non presente nel catalogo)
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: mi piace il pesce
+  categorie escluse: -
+  alimenti esclusi direttamente: -
+  avviso TESTO_OTHER_NON_RICONOSCIUTO: mi piace il pesce
+  attesi dalla persona: nessuno (cosa non presente nel catalogo)
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no sushi e tofu
+  categorie escluse: -
+  alimenti esclusi direttamente: Tofu, Tofu sodo
+  avviso TESTO_OTHER_NON_RICONOSCIUTO: sushi
+  attesi dalla persona: Tofu, Tofu sodo
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: pesca
+  categorie escluse: -
+  alimenti esclusi direttamente: Pesche, Pesche gialle
+  attesi dalla persona: Pesche, Pesche gialle
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: pere
+  categorie escluse: -
+  alimenti esclusi direttamente: Pera
+  attesi dalla persona: Pera
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: carote e sedano
+  categorie escluse: sedano
+  alimenti esclusi direttamente: Carota
+  la categoria sedano copre 2 alimenti: Curry in polvere, Sedano
+  attesi dalla persona: @sedano, Carota
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: ceci, lenticchie e fagioli
+  categorie escluse: legumi
+  alimenti esclusi direttamente: -
+  la categoria legumi copre 18 alimenti: Ceci, Ceci in scatola, scolati e sciacquati, Fagioli borlotti, Fagioli cannellini, Fagioli rossi, Fagioli rossi in scatola, scolati e sciacquati, Farina di ceci, Fave, Fave secche, Latte di soia non zuccherato, Lenticchie cotte, Lenticchie rosse cotte, Piselli, Piselli surgelati, Tempeh, Tofu, Tofu sodo, Yogurt di soia
+  attesi dalla persona: @legumi
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no alcol
+  categorie escluse: -
+  alimenti esclusi direttamente: Vino bianco
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: Vino bianco
+  attesi dalla persona: Vino bianco
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: farina di frumento
+  categorie escluse: glutine
+  alimenti esclusi direttamente: -
+  la categoria glutine copre 20 alimenti: Biscotti secchi, Cornflakes, Couscous integrale, Curry in polvere, Farina 00, Farro perlato, Fette biscottate, Fiocchi di avena, Friselle, Orzo perlato, Pane, Pane carasau, Pane di segale, Pane integrale, Pangrattato, Pasta integrale, Pasta secca, Savoiardi, Sfoglia, Spelta
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: glutine
+  attesi dalla persona: @glutine
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: succo di limone
+  categorie escluse: -
+  alimenti esclusi direttamente: Succo di limone
+  attesi dalla persona: Succo di limone
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: olio di oliva
+  categorie escluse: -
+  alimenti esclusi direttamente: Olio di oliva
+  attesi dalla persona: Olio di oliva
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: aceto balsamico
+  categorie escluse: -
+  alimenti esclusi direttamente: Aceto balsamico
+  attesi dalla persona: Aceto balsamico
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+FRASE: no pane
+  categorie escluse: pane
+  alimenti esclusi direttamente: -
+  la categoria pane copre 8 alimenti: Gallette di riso, Gallette di riso sesamo, Pane, Pane carasau, Pane di segale, Pane integrale, Pane senza glutine, Polenta cotta
+  attesi dalla persona: Pane
+  MANCATI: 0
+  esclusi in piu' dell'atteso (7): Gallette di riso, Gallette di riso sesamo, Pane carasau, Pane di segale, Pane integrale, Pane senza glutine, Polenta cotta
+    motivo (7): fanno parte della categoria nominata (pane): si esclude tutta la categoria, come per un allergene
+
+FRASE: niente avena
+  categorie escluse: glutine
+  alimenti esclusi direttamente: -
+  la categoria glutine copre 20 alimenti: Biscotti secchi, Cornflakes, Couscous integrale, Curry in polvere, Farina 00, Farro perlato, Fette biscottate, Fiocchi di avena, Friselle, Orzo perlato, Pane, Pane carasau, Pane di segale, Pane integrale, Pangrattato, Pasta integrale, Pasta secca, Savoiardi, Sfoglia, Spelta
+  avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE: glutine
+  attesi dalla persona: Fiocchi di avena
+  MANCATI: 0
+  esclusi in piu' dell'atteso (19): Biscotti secchi, Cornflakes, Couscous integrale, Curry in polvere, Farina 00, Farro perlato, Fette biscottate, Friselle, Orzo perlato, Pane, Pane carasau, Pane di segale, Pane integrale, Pangrattato, Pasta integrale, Pasta secca, Savoiardi, Sfoglia, Spelta
+    motivo (19): fanno parte della categoria nominata (glutine): si esclude tutta la categoria, come per un allergene
+
+FRASE: nessun cavolo
+  categorie escluse: -
+  alimenti esclusi direttamente: Broccoli, Cavolo, Cavolo riccio, Cavolo verza
+  attesi dalla persona: Cavolo, Cavolo riccio, Cavolo verza
+  MANCATI: 0
+  esclusi in piu' dell'atteso (1): Broccoli
+    motivo (1: Broccoli): sinonimo o nome della stessa famiglia nella fotografia (sinonimi di foods o dati/testo-other.json)
+
+FRASE: uvetta e fichi secchi
+  categorie escluse: -
+  alimenti esclusi direttamente: Fichi secchi, Uvetta
+  attesi dalla persona: Fichi secchi, Uvetta
+  MANCATI: 0
+  esclusi in piu' dell'atteso: 0
+
+TOTALE alimenti mancati: 0
+TOTALE alimenti esclusi in piu' dell'atteso (tutti motivati sopra): 37

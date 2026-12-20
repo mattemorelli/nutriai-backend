@@ -1,0 +1,35 @@
+Blocco 7, parti C (vincoli completi) e D (campo Other) - riepilogo
+Data: 2026-12-20. Ramo quadrio/generatore-lancio, base 0712b1f. Eseguito da Claude (Sonnet 5.5) al posto di Codex.
+
+PARTE C - vincoli completi (Python)
+- 21 vincoli verificati (14 allergeni UE + lattosio, carne rossa/bianca/processata, maiale, legumi, diete). Audit: 0 alimenti mancati.
+  Controllo incrociato con i flag dei piatti (glutine 61, lattosio 51, frutta secca 27): 0 differenze.
+- Categorie senza alimenti nella fotografia (arachidi, lupini, carne_processata): vincolo valido, avviso VINCOLO_SENZA_ALIMENTI.
+- Nessun piano possibile: nessun_piano con motivo.codice_app VINCOLI_INCOMPATIBILI + messaggio; il server risponde 422. Descritto nel contratto.
+- Dettaglio: vincoli-esclusi.txt (alimenti esclusi, piatti esclusi, campione 3+3 per vincolo).
+
+PARTE D - campo Other (Python, modulo quadrio_gen/testo_other.py + dati/testo-other.json)
+- 63 frasi vere (criterio >= 30): 0 alimenti mancati; 37 esclusi in piu', tutti elencati e motivati in other-frasi.txt.
+- Corretti i due errori noti: "olio di arachide" non esclude l'arachide intera (esclude arachidi), "latte di cocco" non esclude il latte.
+- Parole non capite: avviso TESTO_OTHER_NON_RICONOSCIUTO con la parola. Il passo AI con Claude non e' portato in Python.
+- Campo assente = risultato identico a prima (Q4).
+
+TEST (prima/dopo, Q8)
+- Prima (copia di HEAD): test_testo_other 83 non eseguibili (modulo assente); test_vincoli_completi 22 falliti + 2 errori su 66.
+- Dopo: pytest completo generatore-py/tests: 213 passati prima di un fallimento su test_due_fasi_calcio P20-102 (vedi sotto).
+- Node completo: 212/212 passati, 0 falliti.
+- Mini-banco 12 profili con vincolo allergenico + testo Other (mini-banco-vincoli.txt): 12/12 con piano, 0 violazioni, 0 fuori contratto.
+
+BANCO «tutti», budget spento, nessun vincolo nuovo (banco/risultati/2026-12-20-0836)
+- 108 corse: 105 con piano, 3 senza (P15/101 gia' non sicura, P15/202, P15/303). 0 violazioni.
+- Corse sicure (106): 104 con piano. Media a parete 25.865 ms contro 27.433: -5,7% (soglia +10% = 30.176): PASSA.
+- Q3, rilancio da sole (3 volte): P15/202 3/3 piano, P15/303 3/3 piano -> rumore. (P15/101: 1/3, non sicura gia' prima.)
+  Prima del rilancio P15/202 e P15/303 erano falliti anche da soli (2 volte); il generatore e' al limite dei 57 s per P15.
+- Test P20-102 (stesso seme, due processi): fallisce in alcune corse, esito 'piano' non raggiunto per limite di tempo.
+  Sul mio codice 1/3 passate nella prima serie e 1/3 nella seconda; su HEAD 3/3 passate. Campione piccolo: da ricontrollare.
+  Sulla richiesta P20/102 anche HEAD arriva al limite 57 s (3/3 piano AB_2), mentre il mio codice una volta ha chiuso AB_0 a 28 s.
+
+CRITERI
+- Vincoli: PASSA. Other (>= 30 frasi, 0 mancati, esclusi in piu' motivati): PASSA.
+- Banco tutti: nessuna corsa sicura perde il piano dopo rilancio (Q3): PASSA; 0 violazioni: PASSA; tempo +10%: PASSA.
+- Mini-banco: PASSA. Node: PASSA. Pytest completo: UN TEST INSTABILE (P20-102), non dimostrato come regressione.

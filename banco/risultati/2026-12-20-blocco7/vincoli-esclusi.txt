@@ -1,0 +1,475 @@
+Ricette nel catalogo: 362; alimenti: 232; categorie note: 23
+Convenzione: nei piatti, * segna gli ingredienti esclusi dal vincolo.
+
+====================================================================================================
+VINCOLO glutine (glutine) - tipo allergia
+Alimenti esclusi: 20. Piatti esclusi: 61 su 362. Ammessi per l'Italia: 301 su 361.
+  - biscotti_secchi_it | Biscotti secchi | tag: glutine,lattosio,proteine_latte,uova
+  - cornflakes_it | Cornflakes | tag: glutine
+  - couscous_integrale_it | Couscous integrale | tag: glutine
+  - curry_it | Curry in polvere | tag: glutine,sedano,senape
+  - farina_00_it | Farina 00 | tag: glutine
+  - farro_perlato_it | Farro perlato | tag: glutine
+  - fette_biscottate_it | Fette biscottate | tag: glutine
+  - avena_it | Fiocchi di avena | tag: glutine
+  - friselle_it | Friselle | tag: glutine
+  - orzo_it | Orzo perlato | tag: glutine
+  - pane_comune_crea | Pane | tag: glutine,pane
+  - pane_carasau_it | Pane carasau | tag: glutine,pane
+  - pane_segale_it | Pane di segale | tag: glutine,pane
+  - pane_integrale_it | Pane integrale | tag: glutine,pane
+  - pangrattato_it | Pangrattato | tag: glutine
+  - pasta_integrale_it | Pasta integrale | tag: glutine
+  - 169736 | Pasta secca | tag: glutine
+  - savoiardi_it | Savoiardi | tag: glutine,uova
+  - 172738 | Sfoglia | tag: glutine,latticini,lattosio,proteine_latte,uova
+  - 169745 | Spelta | tag: glutine
+Controllo per nome (indipendente dai tag): attesi per nome 19, esclusi 19, MANCATI 0, esclusi in piu' rispetto al nome 1.
+  in piu' (tag dichiarato): curry_it | Curry in polvere
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [11111111] Pasta e ceci: *Pasta secca;  Olio di oliva;  Ceci
+  [a4900001] Caffè e fette biscottate con marmellata:  Caffè espresso; *Fette biscottate;  Marmellata
+  [c1000001] Orzo con spinaci:  Olio di oliva; *Orzo perlato;  Spinaci
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [53931b19] Ceci e pomodorini in padella:  Olio di oliva;  Sale;  Ceci in scatola, scolati e sciacquati;  Pomodorini
+  [b3a00001] Cavolo verza e carote:  Carota;  Olio di oliva;  Cavolo verza
+  [e2222222] Trota al forno:  Olio di oliva;  Trota;  Asparagi
+====================================================================================================
+VINCOLO crostacei (crostacei) - tipo allergia
+Alimenti esclusi: 1. Piatti esclusi: 7 su 362. Ammessi per l'Italia: 354 su 361.
+  - gamberetti_it | Gamberetti | tag: crostacei,solfiti
+Controllo per nome (indipendente dai tag): attesi per nome 1, esclusi 1, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [9c2d00ff] Gamberi e pomodorini in padella:  Aglio;  Pomodoro;  Olio di oliva;  Basilico fresco; *Gamberetti;  Limone
+  [c1000001] Pasta con gamberetti:  Aglio;  Pasta secca;  Olio di oliva; *Gamberetti
+  [c2000001] Gamberetti in insalata:  Olio di oliva;  Cetrioli; *Gamberetti;  Limone;  Rucola
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [1701f535] Farinata di ceci:  Olio di oliva;  Farina di ceci
+  [a3485427] Frittata ai funghi:  Aglio;  Olio di oliva;  Funghi champignon;  Prezzemolo;  Uovo
+  [c3000001] Ravanelli in insalata:  Olio di oliva;  Ravanelli
+====================================================================================================
+VINCOLO uova (uova) - tipo allergia
+Alimenti esclusi: 5. Piatti esclusi: 22 su 362. Ammessi per l'Italia: 339 su 361.
+  - biscotti_secchi_it | Biscotti secchi | tag: glutine,lattosio,proteine_latte,uova
+  - gelato_it | Gelato alla vaniglia | tag: latticini,lattosio,proteine_latte,uova
+  - savoiardi_it | Savoiardi | tag: glutine,uova
+  - 172738 | Sfoglia | tag: glutine,latticini,lattosio,proteine_latte,uova
+  - uovo_grande_it | Uovo | tag: uova
+Controllo per nome (indipendente dai tag): attesi per nome 4, esclusi 4, MANCATI 0, esclusi in piu' rispetto al nome 1.
+  in piu' (tag dichiarato): biscotti_secchi_it | Biscotti secchi
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [2945e33c] Insalata di uova e verdure:  Pomodoro;  Olio di oliva;  Cetrioli;  Limone;  Rucola; *Uovo
+  [8aff5843] Spinaci e uova in padella:  Aglio;  Olio di oliva;  Spinaci; *Uovo
+  [e45adac9] Frittata di broccoli:  Aglio;  Broccoli;  Olio di oliva;  Parmigiano; *Uovo
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [9c2d00ff] Gamberi e pomodorini in padella:  Aglio;  Pomodoro;  Olio di oliva;  Basilico fresco;  Gamberetti;  Limone
+  [c0000003] Mela e mandorle:  Mandorle;  Mela
+  [f5000001] Pera e cioccolato fondente:  Cioccolato fondente;  Pera
+====================================================================================================
+VINCOLO pesce (pesce) - tipo allergia
+Alimenti esclusi: 13. Piatti esclusi: 43 su 362. Ammessi per l'Italia: 318 su 361.
+  - baccala_it | Baccalà | tag: pesce
+  - branzino_it | Branzino | tag: pesce
+  - 171955 | Merluzzo | tag: pesce
+  - nasello_it | Nasello | tag: pesce
+  - orata_it | Orata | tag: pesce
+  - platessa_it | Platessa | tag: pesce
+  - 173686 | Salmone | tag: pesce
+  - salmone_selvaggio_it | Salmone selvaggio | tag: pesce
+  - sardine_it | Sardine | tag: pesce
+  - sgombro_it | Sgombro | tag: pesce
+  - tonno_fresco_it | Tonno fresco | tag: pesce
+  - 171988 | Tonno in scatola | tag: pesce
+  - 175154 | Trota | tag: pesce
+Controllo per nome (indipendente dai tag): attesi per nome 13, esclusi 13, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [49049b50] Salmone alla piastra con rucola:  Olio di oliva; *Salmone;  Limone;  Rucola
+  [b2a00001] Orata alla griglia:  Olio di oliva;  Finocchi;  Limone; *Orata
+  [e2222222] Trota al forno:  Olio di oliva; *Trota;  Asparagi
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [a1900001] Pasta con seppie:  Aglio;  Pasta secca;  Olio di oliva;  Seppia
+  [c1000001] Orzo con spinaci:  Olio di oliva;  Orzo perlato;  Spinaci
+  [fe51cad8] Uova e broccoli in padella:  Aglio;  Broccoli;  Olio di oliva;  Limone;  Uovo
+====================================================================================================
+VINCOLO arachidi (arachidi) - tipo allergia
+Alimenti esclusi: 0. Piatti esclusi: 0 su 362. Ammessi per l'Italia: 361 su 361.
+NOTA: la categoria esiste ma nessun alimento della fotografia la porta: il vincolo e' valido e non toglie nulla (nessun piano puo' violarlo).
+Controllo per nome (indipendente dai tag): attesi per nome 0, esclusi 0, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [874c343d] Merluzzo al cartoccio con pomodorini e olive:  Olive;  Aglio;  Olio di oliva;  Merluzzo;  Pomodorini;  Prezzemolo
+  [c0000001] Salmone al forno con fagiolini:  Aglio;  Olio di oliva;  Fagiolini;  Salmone selvaggio;  Salvia
+  [f32a0ec0] Piselli e uova alla romana:  Cipolle;  Olio di oliva;  Piselli surgelati;  Prezzemolo;  Uovo
+====================================================================================================
+VINCOLO soia (soia) - tipo allergia
+Alimenti esclusi: 5. Piatti esclusi: 6 su 362. Ammessi per l'Italia: 355 su 361.
+  - latte_soia_it | Latte di soia non zuccherato | tag: legumi,soia
+  - tempeh_it | Tempeh | tag: legumi,soia
+  - tofu_it | Tofu | tag: legumi,soia
+  - 172475 | Tofu sodo | tag: legumi,soia
+  - yogurt_soia_it | Yogurt di soia | tag: legumi,soia
+Controllo per nome (indipendente dai tag): attesi per nome 3, esclusi 3, MANCATI 0, esclusi in piu' rispetto al nome 2.
+  in piu' (tag dichiarato): latte_soia_it | Latte di soia non zuccherato
+  in piu' (tag dichiarato): yogurt_soia_it | Yogurt di soia
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [3ed55924] Yogurt di soia: *Yogurt di soia
+  [c6059f08] Macedonia con yogurt di soia:  Banana;  Kiwi;  Mela;  Uva; *Yogurt di soia
+  [d1000001] Yogurt di soia con frutta:  Mela; *Yogurt di soia
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [5ec9b0d2] Merluzzo e broccoli al forno:  Aglio;  Broccoli;  Olio di oliva;  Merluzzo;  Limone;  Timo fresco
+  [b5a00001] Albicocche e mandorle:  Albicocche;  Mandorle
+  [e61a45ed] Sardine gratinate veloci:  Broccoli;  Olio di oliva;  Limone;  Pangrattato;  Sardine
+====================================================================================================
+VINCOLO proteine_latte (latte) - tipo allergia
+Alimenti esclusi: 17. Piatti esclusi: 60 su 362. Ammessi per l'Italia: 301 su 361.
+  - biscotti_secchi_it | Biscotti secchi | tag: glutine,lattosio,proteine_latte,uova
+  - cioccolato_fondente_it | Cioccolato fondente | tag: latticini,proteine_latte
+  - gelato_it | Gelato alla vaniglia | tag: latticini,lattosio,proteine_latte,uova
+  - latte_capra_it | Latte di capra | tag: latticini,lattosio,proteine_latte
+  - latte_ps_it | Latte parzialmente scremato | tag: latticini,lattosio,proteine_latte
+  - 169868 | Latte scremato | tag: latticini,lattosio,proteine_latte
+  - mascarpone_it | Mascarpone | tag: latticini,lattosio,proteine_latte
+  - 170845 | Mozzarella | tag: latticini,lattosio,proteine_latte
+  - parmigiano_it | Parmigiano | tag: latticini,lattosio,proteine_latte
+  - 170848 | Parmigiano Reggiano | tag: latticini,lattosio,proteine_latte
+  - pecorino_it | Pecorino | tag: latticini,lattosio,proteine_latte
+  - 173177 | Proteine del siero di latte | tag: latticini,lattosio,proteine_latte
+  - ricotta_it | Ricotta | tag: latticini,lattosio,proteine_latte
+  - 172738 | Sfoglia | tag: glutine,latticini,lattosio,proteine_latte,uova
+  - 171284 | Yogurt bianco | tag: latticini,lattosio,proteine_latte
+  - 171304 | Yogurt greco | tag: latticini,lattosio,proteine_latte
+  - yogurt_magro_it | Yogurt magro | tag: latticini,lattosio,proteine_latte
+Controllo per nome (indipendente dai tag): attesi per nome 13, esclusi 13, MANCATI 0, esclusi in piu' rispetto al nome 4.
+  in piu' (tag dichiarato): 172738 | Sfoglia
+  in piu' (tag dichiarato): biscotti_secchi_it | Biscotti secchi
+  in piu' (tag dichiarato): cioccolato_fondente_it | Cioccolato fondente
+  in piu' (tag dichiarato): latte_capra_it | Latte di capra
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [33333333] Pasta al pomodoro e parmigiano:  Pasta secca;  Pomodoro; *Parmigiano Reggiano;  Olio di oliva
+  [b4a00001] Latte e biscotti secchi: *Biscotti secchi; *Latte parzialmente scremato
+  [cccccccc] Yogurt e kiwi: *Yogurt bianco;  Kiwi
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [072c19c7] Pollo e funghi in padella:  Funghi cremini;  Aglio;  Petto di pollo;  Olio di oliva
+  [9560b1b7] Gallette di riso:  Gallette di riso
+  [c1000001] Polenta con funghi:  Olio di oliva;  Funghi champignon;  Farina di mais per polenta
+====================================================================================================
+VINCOLO frutta_guscio (frutta a guscio) - tipo allergia
+Alimenti esclusi: 6. Piatti esclusi: 27 su 362. Ammessi per l'Italia: 334 su 361.
+  - anacardi_it | Anacardi | tag: frutta_guscio
+  - latte_mandorla_it | Latte di mandorla | tag: frutta_guscio
+  - mandorle_it | Mandorle | tag: frutta_guscio
+  - nocciole_it | Nocciole | tag: frutta_guscio
+  - noci_it | Noci | tag: frutta_guscio
+  - pistacchi_it | Pistacchio | tag: frutta_guscio
+Controllo per nome (indipendente dai tag): attesi per nome 5, esclusi 5, MANCATI 0, esclusi in piu' rispetto al nome 1.
+  in piu' (tag dichiarato): latte_mandorla_it | Latte di mandorla
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [b5a00001] Albicocche e mandorle:  Albicocche; *Mandorle
+  [c3000001] Insalata con noci: *Noci;  Valeriana
+  [f1000001] Pasta con zucchine e mandorle:  Zucchina;  Pasta secca;  Olio di oliva; *Mandorle
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [5ec9b0d2] Merluzzo e broccoli al forno:  Aglio;  Broccoli;  Olio di oliva;  Merluzzo;  Limone;  Timo fresco
+  [b3a00001] Bieta e patate:  Patate bianche;  Olio di oliva;  Bietola
+  [eb96b3a3] Latte di soia:  Latte di soia non zuccherato
+====================================================================================================
+VINCOLO sedano (sedano) - tipo allergia
+Alimenti esclusi: 2. Piatti esclusi: 7 su 362. Ammessi per l'Italia: 354 su 361.
+  - curry_it | Curry in polvere | tag: glutine,sedano,senape
+  - sedano_it | Sedano | tag: sedano
+Controllo per nome (indipendente dai tag): attesi per nome 1, esclusi 1, MANCATI 0, esclusi in piu' rispetto al nome 1.
+  in piu' (tag dichiarato): curry_it | Curry in polvere
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [07d79ebf] Borlotti con sedano e carota:  Carota;  Olio di oliva;  Sale;  Fagioli borlotti; *Sedano;  Succo di limone
+  [29f55974] Ceci con sedano e pomodorini:  Olio di oliva;  Sale;  Ceci in scatola, scolati e sciacquati;  Pomodorini; *Sedano;  Succo di limone
+  [53a4eb0d] Insalata tiepida di borlotti con cipolla rossa:  Olio di oliva;  Cipolla rossa;  Fagioli borlotti;  Prezzemolo; *Sedano
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [33fd4b58] Orata al forno con pomodorini:  Aglio;  Pomodoro;  Olio di oliva;  Orata
+  [b1a00001] Riso venere con gamberi:  Olio di oliva;  Gamberetti;  Riso venere
+  [d09cc220] Polpo e patate:  Aglio;  Patate bianche;  Olio di oliva;  Limone;  Polpo;  Rucola
+====================================================================================================
+VINCOLO senape (senape) - tipo allergia
+Alimenti esclusi: 2. Piatti esclusi: 0 su 362. Ammessi per l'Italia: 361 su 361.
+  - curry_it | Curry in polvere | tag: glutine,sedano,senape
+  - 170929 | Senape in polvere | tag: senape
+Controllo per nome (indipendente dai tag): attesi per nome 1, esclusi 1, MANCATI 0, esclusi in piu' rispetto al nome 1.
+  in piu' (tag dichiarato): curry_it | Curry in polvere
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [2ba80bbb] Scaloppine di pollo al limone:  Petto di pollo;  Olio di oliva;  Farina 00;  Succo di limone
+  [a5900001] Cachi e cioccolato fondente:  Cachi;  Cioccolato fondente
+  [c5000001] Melagrana:  Melograno
+====================================================================================================
+VINCOLO sesamo (sesamo) - tipo allergia
+Alimenti esclusi: 1. Piatti esclusi: 1 su 362. Ammessi per l'Italia: 360 su 361.
+  - 167557 | Gallette di riso sesamo | tag: pane,sesamo
+Controllo per nome (indipendente dai tag): attesi per nome 1, esclusi 1, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [a27106fb] Gallette di riso al sesamo: *Gallette di riso sesamo
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [37fa37d2] Patate lesse:  Patate bianche
+  [b1a00001] Farro al pomodoro con fagioli:  Pomodoro;  Olio di oliva;  Fagioli borlotti;  Farro perlato
+  [d1000001] Cereali con latte di mandorla:  Cornflakes;  Latte di mandorla
+====================================================================================================
+VINCOLO solfiti (solfiti) - tipo allergia
+Alimenti esclusi: 8. Piatti esclusi: 16 su 362. Ammessi per l'Italia: 345 su 361.
+  - aceto_balsamico_it | Aceto balsamico | tag: solfiti
+  - 173469 | Aceto di mele | tag: solfiti
+  - aceto_vino_it | Aceto di vino | tag: solfiti
+  - albicocche_secche_it | Albicocche secche | tag: solfiti
+  - fichi_secchi_it | Fichi secchi | tag: solfiti
+  - gamberetti_it | Gamberetti | tag: crostacei,solfiti
+  - uvetta_it | Uvetta | tag: solfiti
+  - vino_bianco_it | Vino bianco | tag: solfiti
+Controllo per nome (indipendente dai tag): attesi per nome 7, esclusi 7, MANCATI 0, esclusi in piu' rispetto al nome 1.
+  in piu' (tag dichiarato): gamberetti_it | Gamberetti
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [7ec6212f] Ceci e zucca al forno:  Zucca;  Aglio;  Olio di oliva;  Sale; *Aceto balsamico;  Ceci in scatola, scolati e sciacquati;  Pepe nero;  Timo fresco
+  [c1000001] Risotto ai gamberetti:  Riso bianco;  Olio di oliva; *Gamberetti; *Vino bianco
+  [c5000001] Uvetta e noci:  Noci; *Uvetta
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [5838689e] Patate al forno al rosmarino:  Aglio;  Patate bianche;  Olio di oliva;  Rosmarino
+  [b4a00001] Latte e biscotti secchi:  Biscotti secchi;  Latte parzialmente scremato
+  [e61a45ed] Sardine gratinate veloci:  Broccoli;  Olio di oliva;  Limone;  Pangrattato;  Sardine
+====================================================================================================
+VINCOLO lupini (lupini) - tipo allergia
+Alimenti esclusi: 0. Piatti esclusi: 0 su 362. Ammessi per l'Italia: 361 su 361.
+NOTA: la categoria esiste ma nessun alimento della fotografia la porta: il vincolo e' valido e non toglie nulla (nessun piano puo' violarlo).
+Controllo per nome (indipendente dai tag): attesi per nome 0, esclusi 0, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [44444444] Salmone al forno con patate:  Patate bianche;  Olio di oliva;  Salmone
+  [b2a00001] Orata alla griglia:  Olio di oliva;  Finocchi;  Limone;  Orata
+  [d6a402c0] Pera:  Pera
+====================================================================================================
+VINCOLO molluschi (molluschi) - tipo allergia
+Alimenti esclusi: 4. Piatti esclusi: 9 su 362. Ammessi per l'Italia: 352 su 361.
+  - cozze_it | Cozze | tag: molluschi
+  - polpo_it | Polpo | tag: molluschi
+  - seppie_it | Seppia | tag: molluschi
+  - vongole_it | Vongole | tag: molluschi
+Controllo per nome (indipendente dai tag): attesi per nome 4, esclusi 4, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [a1900001] Pasta con vongole:  Aglio;  Pasta secca;  Olio di oliva; *Vongole
+  [a1900001] Pasta con polpo e pomodoro:  Pasta secca;  Pomodoro;  Olio di oliva; *Polpo
+  [d09cc220] Polpo e patate:  Aglio;  Patate bianche;  Olio di oliva;  Limone; *Polpo;  Rucola
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [321c9301] Frittata di cavolfiore:  Cipolle;  Olio di oliva;  Cavolfiore;  Parmigiano;  Uovo
+  [ad2810df] Verza e fagioli in umido:  Aglio;  Cipolle;  Olio di oliva;  Cavolo verza;  Fagioli cannellini;  Passata di pomodoro;  Salvia
+  [cccccccc] Yogurt e arancia:  Yogurt bianco;  Arancia
+====================================================================================================
+VINCOLO lattosio (lattosio) - tipo intolleranza
+Alimenti esclusi: 16. Piatti esclusi: 51 su 362. Ammessi per l'Italia: 310 su 361.
+  - biscotti_secchi_it | Biscotti secchi | tag: glutine,lattosio,proteine_latte,uova
+  - gelato_it | Gelato alla vaniglia | tag: latticini,lattosio,proteine_latte,uova
+  - latte_capra_it | Latte di capra | tag: latticini,lattosio,proteine_latte
+  - latte_ps_it | Latte parzialmente scremato | tag: latticini,lattosio,proteine_latte
+  - 169868 | Latte scremato | tag: latticini,lattosio,proteine_latte
+  - mascarpone_it | Mascarpone | tag: latticini,lattosio,proteine_latte
+  - 170845 | Mozzarella | tag: latticini,lattosio,proteine_latte
+  - parmigiano_it | Parmigiano | tag: latticini,lattosio,proteine_latte
+  - 170848 | Parmigiano Reggiano | tag: latticini,lattosio,proteine_latte
+  - pecorino_it | Pecorino | tag: latticini,lattosio,proteine_latte
+  - 173177 | Proteine del siero di latte | tag: latticini,lattosio,proteine_latte
+  - ricotta_it | Ricotta | tag: latticini,lattosio,proteine_latte
+  - 172738 | Sfoglia | tag: glutine,latticini,lattosio,proteine_latte,uova
+  - 171284 | Yogurt bianco | tag: latticini,lattosio,proteine_latte
+  - 171304 | Yogurt greco | tag: latticini,lattosio,proteine_latte
+  - yogurt_magro_it | Yogurt magro | tag: latticini,lattosio,proteine_latte
+Controllo per nome (indipendente dai tag): attesi per nome 13, esclusi 13, MANCATI 0, esclusi in piu' rispetto al nome 3.
+  in piu' (tag dichiarato): 172738 | Sfoglia
+  in piu' (tag dichiarato): biscotti_secchi_it | Biscotti secchi
+  in piu' (tag dichiarato): latte_capra_it | Latte di capra
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [a4900001] Yogurt con fragole: *Yogurt bianco;  Fragole
+  [c0000003] Kiwi e yogurt: *Yogurt bianco;  Kiwi
+  [f4000001] Yogurt con pera e noci: *Yogurt bianco;  Noci;  Pera
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [46fc23bb] Sgombro e rucola:  Olio di oliva;  Limone;  Rucola;  Sgombro
+  [b2a00001] Lonza di maiale con verdure:  Aglio;  Zucchina;  Olio di oliva;  Lonza di maiale
+  [dbe51147] Cozze al pomodoro:  Aglio;  Pomodoro;  Olio di oliva;  Basilico fresco;  Cozze;  Peperoncino fresco
+====================================================================================================
+VINCOLO latticini (latticini) - tipo allergia
+Alimenti esclusi: 17. Piatti esclusi: 60 su 362. Ammessi per l'Italia: 301 su 361.
+  - biscotti_secchi_it | Biscotti secchi | tag: glutine,lattosio,proteine_latte,uova
+  - cioccolato_fondente_it | Cioccolato fondente | tag: latticini,proteine_latte
+  - gelato_it | Gelato alla vaniglia | tag: latticini,lattosio,proteine_latte,uova
+  - latte_capra_it | Latte di capra | tag: latticini,lattosio,proteine_latte
+  - latte_ps_it | Latte parzialmente scremato | tag: latticini,lattosio,proteine_latte
+  - 169868 | Latte scremato | tag: latticini,lattosio,proteine_latte
+  - mascarpone_it | Mascarpone | tag: latticini,lattosio,proteine_latte
+  - 170845 | Mozzarella | tag: latticini,lattosio,proteine_latte
+  - parmigiano_it | Parmigiano | tag: latticini,lattosio,proteine_latte
+  - 170848 | Parmigiano Reggiano | tag: latticini,lattosio,proteine_latte
+  - pecorino_it | Pecorino | tag: latticini,lattosio,proteine_latte
+  - 173177 | Proteine del siero di latte | tag: latticini,lattosio,proteine_latte
+  - ricotta_it | Ricotta | tag: latticini,lattosio,proteine_latte
+  - 172738 | Sfoglia | tag: glutine,latticini,lattosio,proteine_latte,uova
+  - 171284 | Yogurt bianco | tag: latticini,lattosio,proteine_latte
+  - 171304 | Yogurt greco | tag: latticini,lattosio,proteine_latte
+  - yogurt_magro_it | Yogurt magro | tag: latticini,lattosio,proteine_latte
+Controllo per nome (indipendente dai tag): attesi per nome 13, esclusi 13, MANCATI 0, esclusi in piu' rispetto al nome 4.
+  in piu' (tag dichiarato): 172738 | Sfoglia
+  in piu' (tag dichiarato): biscotti_secchi_it | Biscotti secchi
+  in piu' (tag dichiarato): cioccolato_fondente_it | Cioccolato fondente
+  in piu' (tag dichiarato): latte_capra_it | Latte di capra
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [25e5dcfa] Torta pasqualina:  Aglio;  Olio di oliva; *Sfoglia; *Parmigiano; *Ricotta;  Spinaci;  Uovo
+  [ab81068c] Yogurt bianco: *Yogurt bianco
+  [cccccccc] Yogurt e mela: *Yogurt bianco;  Mela
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [53299885] Branzino e zucchine in padella:  Aglio;  Zucchina;  Olio di oliva;  Branzino;  Limone
+  [b3a00001] Barbabietole in insalata:  Olio di oliva;  Barbabietole
+  [e1111111] Farro con verdure e carciofi:  Carciofo;  Spelta;  Olio di oliva
+====================================================================================================
+VINCOLO carne_rossa (carne rossa) - tipo allergia
+Alimenti esclusi: 6. Piatti esclusi: 11 su 362. Ammessi per l'Italia: 350 su 361.
+  - 171796 | Carne macinata di manzo | tag: carne_rossa
+  - cinghiale_it | Cinghiale | tag: carne_rossa,maiale
+  - fegato_vitello_it | Fegato di vitello | tag: carne_rossa
+  - maiale_lonza_it | Lonza di maiale | tag: carne_rossa,maiale
+  - 168249 | Lonza maiale magra | tag: carne_rossa,maiale
+  - vitello_it | Vitello | tag: carne_rossa
+Controllo per nome (indipendente dai tag): attesi per nome 6, esclusi 6, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [48c9f7e6] Vitello ai funghi:  Funghi cremini;  Aglio;  Olio di oliva;  Limone; *Vitello
+  [96bbdb2f] Maiale al finocchio in padella:  Aglio;  Olio di oliva;  Finocchi;  Limone; *Lonza di maiale
+  [c2000001] Cinghiale in umido:  Pomodoro;  Olio di oliva; *Cinghiale
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [a1900001] Orzo con funghi e piselli:  Funghi cremini;  Piselli;  Olio di oliva;  Orzo perlato
+  [c1000001] Pasta con fave e pecorino:  Pasta secca;  Olio di oliva;  Fave secche;  Pecorino
+  [ffaeafc7] Merluzzo e pomodorini in padella:  Aglio;  Pomodoro;  Olio di oliva;  Merluzzo;  Basilico fresco
+====================================================================================================
+VINCOLO carne_bianca (carne bianca) - tipo allergia
+Alimenti esclusi: 4. Piatti esclusi: 25 su 362. Ammessi per l'Italia: 336 su 361.
+  - coniglio_it | Coniglio | tag: carne_bianca
+  - pollo_coscia_it | Coscia di pollo | tag: carne_bianca
+  - 171077 | Petto di pollo | tag: carne_bianca
+  - 171098 | Petto di tacchino senza pelle | tag: carne_bianca
+Controllo per nome (indipendente dai tag): attesi per nome 4, esclusi 4, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [2ba80bbb] Scaloppine di pollo al limone: *Petto di pollo;  Olio di oliva;  Farina 00;  Succo di limone
+  [93f5f274] Scaloppine di pollo al limone (senza glutine): *Petto di pollo;  Olio di oliva;  Farina di riso;  Succo di limone
+  [f2000001] Pollo con funghi:  Funghi cremini; *Petto di pollo;  Olio di oliva
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [a070a043] Merluzzo in padella al limone:  Aglio;  Olio di oliva;  Merluzzo;  Limone;  Spinaci
+  [c0000003] Arancia e mandorle:  Arancia;  Mandorle
+  [f5000001] Mela e cioccolato fondente:  Cioccolato fondente;  Mela
+====================================================================================================
+VINCOLO carne_processata (carne processata) - tipo allergia
+Alimenti esclusi: 0. Piatti esclusi: 0 su 362. Ammessi per l'Italia: 361 su 361.
+NOTA: la categoria esiste ma nessun alimento della fotografia la porta: il vincolo e' valido e non toglie nulla (nessun piano puo' violarlo).
+Controllo per nome (indipendente dai tag): attesi per nome 0, esclusi 0, MANCATI 0, esclusi in piu' rispetto al nome 0.
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [1701f535] Farinata di ceci:  Olio di oliva;  Farina di ceci
+  [a3485427] Frittata ai funghi:  Aglio;  Olio di oliva;  Funghi champignon;  Prezzemolo;  Uovo
+  [c3000001] Indivia ripassata:  Olio di oliva;  Indivia
+====================================================================================================
+VINCOLO maiale (maiale) - tipo allergia
+Alimenti esclusi: 3. Piatti esclusi: 5 su 362. Ammessi per l'Italia: 356 su 361.
+  - cinghiale_it | Cinghiale | tag: carne_rossa,maiale
+  - maiale_lonza_it | Lonza di maiale | tag: carne_rossa,maiale
+  - 168249 | Lonza maiale magra | tag: carne_rossa,maiale
+Controllo per nome (indipendente dai tag): attesi per nome 2, esclusi 2, MANCATI 0, esclusi in piu' rispetto al nome 1.
+  in piu' (tag dichiarato): cinghiale_it | Cinghiale
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [3297b9b6] Fettine di maiale in padella con salvia: *Lonza maiale magra;  Olio di oliva;  Salvia;  Succo di limone
+  [96bbdb2f] Maiale al finocchio in padella:  Aglio;  Olio di oliva;  Finocchi;  Limone; *Lonza di maiale
+  [c2000001] Cinghiale in umido:  Pomodoro;  Olio di oliva; *Cinghiale
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [24da2bba] Lenticchie in umido con verdure:  Aglio;  Cipolle;  Carota;  Olio di oliva;  Lenticchie cotte;  Passata di pomodoro;  Rosmarino;  Sedano
+  [a4900001] Caffè e fette biscottate con marmellata:  Caffè espresso;  Fette biscottate;  Marmellata
+  [c5000001] Anguria fresca:  Anguria
+====================================================================================================
+VINCOLO legumi (legumi) - tipo allergia
+Alimenti esclusi: 18. Piatti esclusi: 64 su 362. Ammessi per l'Italia: 297 su 361.
+  - 175206 | Ceci | tag: legumi
+  - ceci_scatola_sciacquati_it | Ceci in scatola, scolati e sciacquati | tag: legumi
+  - fagioli_borlotti_it | Fagioli borlotti | tag: legumi
+  - fagioli_cannellini_it | Fagioli cannellini | tag: legumi
+  - 174285 | Fagioli rossi | tag: legumi
+  - fagioli_rossi_scatola_sciacquati_it | Fagioli rossi in scatola, scolati e sciacquati | tag: legumi
+  - farina_ceci_it | Farina di ceci | tag: legumi
+  - fave_it | Fave | tag: legumi
+  - fave_secche_it | Fave secche | tag: legumi
+  - latte_soia_it | Latte di soia non zuccherato | tag: legumi,soia
+  - lenticchie_cotte_it | Lenticchie cotte | tag: legumi
+  - lenticchie_rosse_cotte_it | Lenticchie rosse cotte | tag: legumi
+  - 170419 | Piselli | tag: legumi
+  - piselli_surgelati_it | Piselli surgelati | tag: legumi
+  - tempeh_it | Tempeh | tag: legumi,soia
+  - tofu_it | Tofu | tag: legumi,soia
+  - 172475 | Tofu sodo | tag: legumi,soia
+  - yogurt_soia_it | Yogurt di soia | tag: legumi,soia
+Controllo per nome (indipendente dai tag): attesi per nome 13, esclusi 13, MANCATI 0, esclusi in piu' rispetto al nome 5.
+  in piu' (tag dichiarato): 172475 | Tofu sodo
+  in piu' (tag dichiarato): latte_soia_it | Latte di soia non zuccherato
+  in piu' (tag dichiarato): tempeh_it | Tempeh
+  in piu' (tag dichiarato): tofu_it | Tofu
+  in piu' (tag dichiarato): yogurt_soia_it | Yogurt di soia
+Campione 3 piatti ESCLUSI (devono contenere l'allergene):
+  [2a4cfa17] Lenticchie con pomodori e cetrioli:  Pomodoro;  Olio di oliva;  Sale;  Cetrioli; *Lenticchie cotte;  Succo di limone
+  [a2900001] Seppie con piselli: *Piselli;  Olio di oliva;  Seppia
+  [e9706ae9] Lenticchie con carote al rosmarino:  Carota;  Olio di oliva;  Sale; *Lenticchie cotte;  Rosmarino;  Succo di limone
+Campione 3 piatti NON esclusi (non devono contenerlo):
+  [55555555] Pasta con tonno e pomodoro:  Pasta secca;  Pomodoro;  Olio di oliva;  Tonno in scatola
+  [b3a00001] Insalata di scarola e finocchi:  Olio di oliva;  Finocchi;  Scarola
+  [d8d806b9] Maiale e mele in padella:  Olio di oliva;  Cavolo verza;  Lonza di maiale;  Mela;  Timo fresco
+====================================================================================================
+DIETA vegano: alimenti esclusi 47, piatti esclusi 169 su 362.
+Campione 3 piatti ESCLUSI:
+  [44444444] Salmone al forno con patate:  Patate bianche;  Olio di oliva; *Salmone
+  [a6b6b3b3] Hamburger di manzo in padella:  Olio di oliva; *Carne macinata di manzo
+  [d5e61b0e] Filetti di nasello in padella al limone:  Olio di oliva; *Nasello;  Prezzemolo;  Succo di limone
+Campione 3 piatti NON esclusi:
+  [03c98967] Lenticchie con carote:  Carota;  Olio di oliva;  Sale;  Lenticchie cotte
+  [a3900001] Insalata di sedano e carote:  Carota;  Olio di oliva;  Sedano
+  [c3000001] Insalata con noci:  Noci;  Valeriana
+====================================================================================================
+DIETA vegetariano: alimenti esclusi 28, piatti esclusi 95 su 362.
+Campione 3 piatti ESCLUSI:
+  [69f80bbd] Gamberi aglio e prezzemolo:  Aglio;  Broccoli;  Olio di oliva; *Gamberetti;  Limone;  Peperoncino fresco;  Rucola
+  [b1a00001] Riso con pollo e zucchine:  Riso bianco;  Zucchina; *Petto di pollo;  Olio di oliva
+  [f2000001] Merluzzo con carciofi:  Carciofo;  Olio di oliva; *Merluzzo
+Campione 3 piatti NON esclusi:
+  [25e5dcfa] Torta pasqualina:  Aglio;  Olio di oliva;  Sfoglia;  Parmigiano;  Ricotta;  Spinaci;  Uovo
+  [a5900001] Cachi e cioccolato fondente:  Cachi;  Cioccolato fondente
+  [c5000001] Fichi secchi:  Fichi secchi
+====================================================================================================
+DIETA pescetariano: alimenti esclusi 13, piatti esclusi 36 su 362.
+Campione 3 piatti ESCLUSI:
+  [2ba80bbb] Scaloppine di pollo al limone: *Petto di pollo;  Olio di oliva;  Farina 00;  Succo di limone
+  [93f5f274] Scaloppine di pollo al limone (senza glutine): *Petto di pollo;  Olio di oliva;  Farina di riso;  Succo di limone
+  [c2000001] Cinghiale in umido:  Pomodoro;  Olio di oliva; *Cinghiale
+Campione 3 piatti NON esclusi:
+  [950107bb] Pane senza glutine:  Pane senza glutine
+  [c0000002] Melanzane grigliate:  Olio di oliva;  Melanzane
+  [f32a0ec0] Piselli e uova alla romana:  Cipolle;  Olio di oliva;  Piselli surgelati;  Prezzemolo;  Uovo
+====================================================================================================
+CONTROLLO INCROCIATO con i flag dei piatti (dishes.contiene_glutine / contiene_lattosio / contiene_frutta_secca)
+  contiene_glutine: piatti con flag 61; con flag ma NON esclusi dal vincolo 0; esclusi dal vincolo ma senza flag 0
+  contiene_lattosio: piatti con flag 51; con flag ma NON esclusi dal vincolo 0; esclusi dal vincolo ma senza flag 0
+  contiene_frutta_secca: piatti con flag 27; con flag ma NON esclusi dal vincolo 0; esclusi dal vincolo ma senza flag 0
+====================================================================================================
+SOMMARIO (vincolo | alimenti esclusi | piatti esclusi | mancati per nome | esclusi in piu')
+  glutine | 20 | 61 | 0 | 1
+  crostacei | 1 | 7 | 0 | 0
+  uova | 5 | 22 | 0 | 1
+  pesce | 13 | 43 | 0 | 0
+  arachidi | 0 | 0 | 0 | 0
+  soia | 5 | 6 | 0 | 2
+  proteine_latte | 17 | 60 | 0 | 4
+  frutta_guscio | 6 | 27 | 0 | 1
+  sedano | 2 | 7 | 0 | 1
+  senape | 2 | 0 | 0 | 1
+  sesamo | 1 | 1 | 0 | 0
+  solfiti | 8 | 16 | 0 | 1
+  lupini | 0 | 0 | 0 | 0
+  molluschi | 4 | 9 | 0 | 0
+  lattosio | 16 | 51 | 0 | 3
+  latticini | 17 | 60 | 0 | 4
+  carne_rossa | 6 | 11 | 0 | 0
+  carne_bianca | 4 | 25 | 0 | 0
+  carne_processata | 0 | 0 | 0 | 0
+  maiale | 3 | 5 | 0 | 1
+  legumi | 18 | 64 | 0 | 5

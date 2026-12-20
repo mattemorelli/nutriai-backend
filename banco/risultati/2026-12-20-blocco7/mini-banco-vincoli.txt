@@ -1,0 +1,15 @@
+Fotografia banco/catalogo/2026-12-18-lancio-italia.json (12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783)
+Seme 101
+P01 | crostacei | "niente funghi e coriandolo" | piano | 10296 ms | ingredienti 53, vietati 5
+P02 | uova | "allergico alle pesche" | piano | 7982 ms | ingredienti 58, vietati 7
+P03 | pesce | "no peperoni e cipolla cruda" | piano | 14736 ms | ingredienti 59, vietati 17
+P05 | soia | "niente broccoli, latte di cocco" | piano | 16761 ms | ingredienti 67, vietati 6
+P08 | frutta_guscio | "I hate cilantro" | piano | 7773 ms | ingredienti 65, vietati 7
+P10 | sedano | "no mushrooms" | piano | 15511 ms | ingredienti 74, vietati 5
+P11 | sesamo | "niente melanzane e zucchine" | piano | 30128 ms | ingredienti 65, vietati 3
+P16 | solfiti | "niente piccante" | piano | 24683 ms | ingredienti 55, vietati 10
+P19 | molluschi | "olio di arachide" | piano | 10804 ms | ingredienti 57, vietati 4
+P24 | latte | "niente carote" | piano | 57146 ms | ingredienti 55, vietati 18
+P28 | arachidi | "no kimchi" | piano | 13507 ms | ingredienti 64, vietati 0
+P33 | glutine | "no onions" | piano | 9346 ms | ingredienti 57, vietati 22
+{"corse":12,"piano":12,"impossibile":0,"violazioni":0,"fuori_contratto":0}
