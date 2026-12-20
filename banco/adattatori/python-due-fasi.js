@@ -3,9 +3,10 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const {spawn}=require('node:child_process');
 const {datiProfilo}=require('../client-memoria');
 const ROOT=path.resolve(__dirname,'../..'),DIR=path.join(ROOT,'generatore-py');
-function genera({profilo,seme,fotografia,tracciaTempi}){
+function genera({profilo,seme,fotografia,tracciaTempi,opzioni={}}){
  const bytes=fs.readFileSync(fotografia),target=datiProfilo(profilo).energy_targets[0];
  const richiesta={profilo,seme,fotografia:path.resolve(fotografia),fotografia_sha256:crypto.createHash('sha256').update(bytes).digest('hex'),kcal:target.kcal,protein_g_min:target.protein_g_min};
+ for(const nome of ['riuso_ingredienti','sostenibili'])if(Object.hasOwn(opzioni,nome))richiesta[nome]=opzioni[nome];
  const env={PATH:process.env.PATH,TZ:'Europe/Rome'};
  if(process.env.QUADRIO_CALENDARIO_SCELTA!==undefined)env.QUADRIO_CALENDARIO_SCELTA=process.env.QUADRIO_CALENDARIO_SCELTA;
  if(tracciaTempi)env.QUADRIO_LOG_TEMPI_CP_SAT=tracciaTempi;

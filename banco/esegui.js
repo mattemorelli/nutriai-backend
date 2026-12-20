@@ -15,11 +15,11 @@ function opzioni(args){
   const farg=args.find(x=>x==='--file-profili'||x.startsWith('--file-profili='));
   if(farg){const i=args.indexOf(farg),name=farg.includes('=')?farg.slice(farg.indexOf('=')+1):args[i+1];if(!name)throw new Error('File profili mancante');const rows=JSON.parse(fs.readFileSync(path.resolve(name),'utf8'));if(!Array.isArray(rows)||!rows.length||new Set(rows.map(p=>p.id)).size!==rows.length)throw new Error('File profili non valido');profili=rows;}
 
-  const o={adattatore:'vecchio',profili:profili.map(p=>p.id),semi:soglie.semi,catalogo:null,telemetria:true};
+  const o={adattatore:'vecchio',profili:profili.map(p=>p.id),semi:soglie.semi,catalogo:null,telemetria:true,opzioni:{}};
   const visti=new Set();
   for(let i=0;i<args.length;i++){
     const [k,inline]=args[i].split('=');
-    if(!['--adattatore','--profili','--semi','--catalogo','--file-profili','--senza-telemetria'].includes(k)||visti.has(k))throw new Error('Opzione sconosciuta o duplicata: '+k);
+    if(!['--adattatore','--profili','--semi','--catalogo','--file-profili','--senza-telemetria','--riuso-ingredienti','--sostenibili','--cartella-risultati'].includes(k)||visti.has(k))throw new Error('Opzione sconosciuta o duplicata: '+k);
     visti.add(k);
     if(k==='--senza-telemetria'){
       if(inline!==undefined)throw new Error('--senza-telemetria non accetta un valore');
@@ -27,11 +27,17 @@ function opzioni(args){
       continue;
     }
     const v=inline??args[++i];if(!v||v.startsWith('--'))throw new Error('Valore mancante: '+k);
+    if(k==='--riuso-ingredienti'||k==='--sostenibili'){
+      if(!['true','false'].includes(v))throw new Error('Atteso true oppure false per '+k);
+      o.opzioni[k.slice(2).replace('-', '_')]=v==='true';
+    }
+    if(k==='--cartella-risultati')o.cartella_risultati=path.resolve(v);
     if(k==='--adattatore'){if(!/^[a-z][a-z0-9_-]*$/.test(v))throw new Error('Nome adattatore non valido');o.adattatore=v;}
     if(k==='--profili'){o.profili=v.split(',');if(o.profili.some(id=>!profili.some(p=>p.id===id))||new Set(o.profili).size!==o.profili.length)throw new Error('Profili sconosciuti o duplicati');}
     if(k==='--semi'){if(!/^\d+(,\d+)*$/.test(v))throw new Error('Semi non validi');o.semi=v.split(',').map(Number);if(o.semi.some(s=>s>0xffffffff)||new Set(o.semi).size!==o.semi.length)throw new Error('Semi fuori intervallo o duplicati');}
     if(k==='--catalogo')o.catalogo=path.resolve(v);if(k==='--file-profili')o.file_profili=path.resolve(v);
   }
+  if(Object.keys(o.opzioni).length&&o.adattatore!=='python-due-fasi')throw new Error('Le opzioni richiedono l’adattatore python-due-fasi.');
   if(!o.catalogo)o.catalogo=fotografiaCorrente();
   return o;
 }
@@ -72,9 +78,12 @@ async function main(args=process.argv.slice(2)){
   verificaFonti();const o=opzioni(args),foto=carica(o.catalogo);
   for(const [f,h]of Object.entries(foto.codice))if(sha(fs.readFileSync(path.join(ROOT,f)))!==h)throw new Error('Codice diverso dalla fotografia: '+f);
   const adattatore=require(path.join(__dirname,'adattatori',o.adattatore));
-  const d=dataIt();let dir=path.join(__dirname,'risultati',`${d.giorno}-${d.ora}`),i=1;while(fs.existsSync(dir))dir=path.join(__dirname,'risultati',`${d.giorno}-${d.ora}-${++i}`);
+  const d=dataIt();let dir=o.cartella_risultati??path.join(__dirname,'risultati',`${d.giorno}-${d.ora}`),i=1;
+  if(o.cartella_risultati&&fs.existsSync(dir))throw new Error('Cartella risultati già esistente: '+dir);
+  while(fs.existsSync(dir))dir=path.join(__dirname,'risultati',`${d.giorno}-${d.ora}-${++i}`);
   fs.mkdirSync(dir,{recursive:true});
   const r={versione:1,data:new Date().toISOString(),adattatore:o.adattatore,codice_commit:execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim(),catalogo:{file:path.relative(ROOT,o.catalogo),sha256:sha(fs.readFileSync(o.catalogo)),conteggi:Object.fromEntries(Object.entries(foto.tabelle).map(([n,t])=>[n,t.conteggio]))},soglie,soglie_sha256:sha(fs.readFileSync(path.join(__dirname,'soglie.json'))),semi:o.semi,profili:[],generazioni:[],note:[...Object.values(soglie.interpretazioni).filter(x=>typeof x==='string'),'A-B: sesso/età servono ai riferimenti dei micronutrienti;target proteico da fabbisogno.js;calendario e attrezzi verificati dalla fotografia.','A-B: attrezzi attivi;nessun attrezzo opzionale significa fornelli/pentole impliciti.','Modello null indica struttura non riconosciuta e boccia il criterio modelli. I modelli sono ricostruiti, non dedotti dal solo elenco delle trasformazioni.','I profili fuori dalla selezione restano non eseguiti e non sono contati come passati o falliti.']};
+  if(Object.keys(o.opzioni).length)r.opzioni=o.opzioni;
   const checkpoint=(completo=false)=>{const f=path.join(dir,'checkpoint.json'),tmp=f+'.tmp';fs.writeFileSync(tmp,JSON.stringify({...r,checkpoint:{completo,aggiornato:new Date().toISOString(),previste:o.profili.length*o.semi.length}},null,2)+'\n');fs.renameSync(tmp,f);};
   r.telemetria={attiva:o.telemetria};
   if(o.telemetria){
@@ -97,7 +106,7 @@ async function main(args=process.argv.slice(2)){
         const tracciaTempi=cartellaTracce?path.join(cartellaTracce,r.generazioni.length+'.jsonl'):undefined;
         const partenza=performance.now();
         try{
-          try{g.piano=await adattatore.genera({profilo:p,seme,fotografia:o.catalogo,tracciaTempi});}
+          try{g.piano=await adattatore.genera({profilo:p,seme,fotografia:o.catalogo,tracciaTempi,opzioni:o.opzioni});}
           finally{g.tempi={parete_ms:performance.now()-partenza};}
           g.valutazione=await valuta(g.piano,p,foto,{percorso_fotografia:o.catalogo,fotografia_sha256:r.catalogo.sha256});
         }
