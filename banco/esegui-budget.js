@@ -12,9 +12,10 @@ const profili = require('./profili.json');
 const DATA = '2026-12-14';
 const SEME = 101;
 const FASCE = {bassa: 10, media: 50, alta: 90};
+const CONCESSIONI = ['calorie_media', 'varieta_settimanale', 'olio_minimo', 'modelli',
+  'ingrediente_giornaliero', 'spuntini', 'amido_unico'];
 const FOTOGRAFIA = path.join(__dirname, 'catalogo', '2026-12-18-lancio-italia.json');
 const DATI = path.join(ROOT, 'generatore-py', 'dati', 'budget');
-const RISULTATI = path.join(__dirname, 'risultati', '2026-12-19-blocco6-budget');
 const FOTO = carica(FOTOGRAFIA);
 const SHA = sha(fs.readFileSync(FOTOGRAFIA));
 
@@ -52,6 +53,7 @@ function percentile(valori, p) {
 async function esegui(profilo, fascia, file) {
   const t = performance.now();
   const out = await genera({profilo: {...profilo, inizio_settimana: DATA,
+    budget_fascia: null, budget_settimanale_eur: null,
     ...(fascia ? {budget_fascia: fascia} : {})}, seme: SEME, fotografia: FOTOGRAFIA});
   const corsa = {out, ms: performance.now() - t};
   fs.writeFileSync(file, JSON.stringify(corsa));
@@ -62,33 +64,63 @@ async function misura(dir, prezzi) {
   const righe = [], valori = [];
   for (const profilo of profili) {
     const file = path.join(dir, profilo.id + '.json');
-    const {out, ms} = fs.existsSync(file) ? carica(file) : await esegui(profilo, null, file);
+    const {out, ms} = await esegui(profilo, null, file);
     const riga = {profilo: profilo.id, esito: out.esito, ms: Math.round(ms)};
     if (out.esito === 'piano') {
       const risultato = costo(out, prezzi);
+      riga.kcal_pianificate_settimana = out.copertura.target_coperto_kcal;
+      riga.kcal_menu_settimana = out.giorni.reduce((kcal, giorno) => kcal + giorno.totali.kcal, 0);
       riga.costo_noto_eur = risultato.euro;
       riga.mancanti = risultato.mancanti;
-      if (!risultato.mancanti.length) valori.push(risultato.euro);
+      riga.euro_per_1000_kcal = !risultato.mancanti.length && riga.kcal_pianificate_settimana > 0
+        ? risultato.euro * 1000 / riga.kcal_pianificate_settimana
+        : null;
+      if (riga.euro_per_1000_kcal !== null) valori.push(riga.euro_per_1000_kcal);
     } else riga.motivo = out.motivo.codice + '/' + out.motivo.status;
     righe.push(riga);
     console.log(JSON.stringify(riga));
   }
   valori.sort((a, b) => a - b);
-  const punti = Object.fromEntries([0, ...Object.values(FASCE), 100].map(p => [p, percentile(valori, p)]));
-  const limiti = Object.fromEntries(Object.entries(FASCE)
-    .map(([fascia, p]) => [fascia, Math.ceil(punti[p] * 100) / 100]));
-  const dati = {stato: 'Da confermare con Matteo', settimana: DATA, seme: SEME,
-    profili: righe.length, costi_completi: valori.length, percentili_eur: punti,
-    metodo: 'Interpolazione lineare dei costi completi, arrotondamento del tetto al centesimo superiore',
-    limiti_eur: limiti};
-  fs.writeFileSync(path.join(DATI, 'fasce.json'), JSON.stringify(dati, null, 2) + '\n');
-  fs.writeFileSync(path.join(RISULTATI, 'misura-senza-budget.txt'),
+  const punti = valori.length > 1
+    ? Object.fromEntries([0, ...Object.values(FASCE), 100].map(p => [p, percentile(valori, p)]))
+    : null;
+  const soglie = Object.fromEntries(Object.entries(FASCE)
+    .map(([fascia, p]) => [fascia, punti ? Math.ceil(punti[p] * 100) / 100 : null]));
+  const escluse = righe.filter(riga => riga.euro_per_1000_kcal == null);
+  const dati = {stato: 'da_confermare', unita: 'EUR/1000_kcal', settimana: DATA, seme: SEME,
+    fotografia_sha256: SHA, profili: righe.length, rapporti_completi: valori.length,
+    profili_esclusi: escluse.map(riga => riga.profilo),
+    ingredienti_senza_prezzo: [...new Set(escluse.flatMap(riga => riga.mancanti ?? []))].sort(),
+    percentili_soglie: FASCE, percentili: punti,
+    metodo: 'Interpolazione lineare dei rapporti completi di un solo seme e di una sola settimana. ' +
+      'Percentili arrotondati per eccesso al centesimo. Denominatore: kcal pianificate a casa e da portare.',
+    soglie};
+  fs.writeFileSync(path.join(dir, 'misura-costo-per-kcal.txt'),
     righe.map(r => JSON.stringify(r)).concat(JSON.stringify(dati)).join('\n') + '\n');
+  console.log('Misura salvata nella cartella della corsa. fasce.json resta invariato.');
   console.log(dati);
+}
+
+function verificaScalaStandard(piano, profilo) {
+  const gradino = /^AB_([0-7])$/.exec(piano.gradino?.id);
+  assert.ok(gradino && (gradino[1] !== '7' || profilo.kcal >= 3300), 'Gradino fuori scala standard');
+  const passo = Number(gradino[1]);
+  const attese = new Set(CONCESSIONI.slice(0, passo));
+  if (profilo.kcal < 3200 || ![null, undefined, 3].includes(profilo.numero_spuntini)) attese.delete('spuntini');
+  const ammesse = new Set(attese);
+  if (passo > 0) ammesse.add('non_gradito');
+  if ([2, 6, 7].includes(passo)) ammesse.add('quota_minima');
+  assert.ok(Array.isArray(piano.concessioni) &&
+    piano.concessioni.every(c => ammesse.has(c?.regola)), 'Concessioni fuori scala standard per il gradino');
+  const dichiarate = new Set(piano.concessioni.map(c => c.regola));
+  assert.ok([...attese].every(regola => dichiarate.has(regola)), 'Concessioni standard del gradino non dichiarate');
 }
 
 async function verifica(p, fascia, out, ms, prezzi, limiti) {
   assert.ok(ms < 60_000 && out.tempo_ms >= 0 && out.tempo_ms < 60_000, 'Tempo fuori contratto');
+  // Il banco "tutti" pianifica sette giorni interi, compresi i pasti da portare.
+  const kcalPianificate = p.kcal * 7;
+  const limite = limiti[fascia] * kcalPianificate / 1000;
   if (out.esito === 'impossibile') {
     assert.deepEqual(out.giorni, []);
     const m = out.motivo;
@@ -96,14 +128,8 @@ async function verifica(p, fascia, out, ms, prezzi, limiti) {
       assert.equal(out.ricerca_esaurita, true);
       assert.equal(m.status, 'INFEASIBLE');
       assert.ok(m.costo_minimo_eur > m.limite_eur && m.frase && m.frase_en);
-      assert.equal(m.limite_eur, limiti[fascia]);
+      assert.ok(Math.abs(m.limite_eur - limite) < 1e-8);
       assert.equal(typeof m.minimo_dimostrato, 'boolean');
-    } else if (m.codice === 'BUDGET_RICHIEDE_CONCESSIONI') {
-      assert.equal(out.ricerca_esaurita, true);
-      assert.equal(out.stato_ricerca, 'impossibilita_dimostrata');
-      assert.equal(m.status, 'INFEASIBLE');
-      assert.ok(m.frase && m.frase_en);
-      assert.equal(m.costo_minimo_eur, undefined);
     } else {
       assert.ok(['ricerca_non_conclusa', 'vincoli_in_conflitto',
         'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI'].includes(m.codice));
@@ -113,15 +139,14 @@ async function verifica(p, fascia, out, ms, prezzi, limiti) {
   }
   assert.equal(out.esito, 'piano');
   assert.equal(out.motivo, null);
-  assert.deepEqual(out.concessioni, []);
-  assert.equal(out.gradino.id, 'AB_0');
+  verificaScalaStandard(out, p);
   const r = costo(out, prezzi);
   assert.deepEqual(r.mancanti, []);
-  assert.equal(out.budget.fascia, fascia);
-  assert.equal(out.budget.quota_calorie, 1);
-  assert.equal(out.budget.limite_eur, limiti[fascia]);
-  assert.ok(Math.abs(out.budget.costo_eur - r.euro) < 1e-8);
-  assert.ok(r.euro <= limiti[fascia] + 1e-8, 'Il costo supera la fascia');
+  assert.equal(out.copertura.target_coperto_kcal, kcalPianificate);
+  assert.equal(out.budget_fascia, fascia);
+  assert.ok(Math.abs(out.budget_limite_euro_settimana - limite) < 1e-8);
+  assert.ok(Math.abs(out.costo_piano_euro_settimana - r.euro) < 1e-8);
+  assert.ok(r.euro <= limite + 1e-8, 'Il costo supera la fascia');
   const giudizio = await valuta(out, {...p, inizio_settimana: DATA}, FOTO,
     {percorso_fotografia: FOTOGRAFIA, fotografia_sha256: SHA});
   assert.ok(giudizio.esito === 'PASSA' || giudizio.violazioni.length, 'Piano non valutabile');
@@ -129,11 +154,17 @@ async function verifica(p, fascia, out, ms, prezzi, limiti) {
 }
 
 async function prova(dir, prezzi) {
-  const {limiti_eur: limiti} = carica(path.join(DATI, 'fasce.json'));
-  const file = path.join(RISULTATI, 'riepilogo-prova.txt');
+  const {unita, soglie: limiti} = carica(path.join(DATI, 'fasce.json'));
+  assert.equal(unita, 'EUR/1000_kcal');
+  for (const fascia of Object.keys(FASCE)) {
+    assert.ok(limiti[fascia] != null, 'Soglia ancora da misurare per la fascia ' + fascia);
+    assert.ok(Number.isFinite(limiti[fascia]) && limiti[fascia] > 0,
+      'Soglia non valida per la fascia ' + fascia);
+  }
+  const file = path.join(dir, 'riepilogo-prova.txt');
   const righe = [
     `Fotografia ${path.relative(ROOT, FOTOGRAFIA)} | SHA-256 ${SHA}`,
-    `Seme ${SEME} | settimana ${DATA} | filtri: nessuno | limiti ${JSON.stringify(limiti)}`,
+    `Seme ${SEME} | settimana ${DATA} | filtri: nessuno | soglie ${unita} ${JSON.stringify(limiti)}`,
     'Profilo | fascia | esito | ms a parete | costo euro | motivo | minimo trovato',
   ];
   const salva = testo => {
@@ -143,25 +174,26 @@ async function prova(dir, prezzi) {
   };
   const conti = {};
   for (const fascia of Object.keys(FASCE)) {
-    const c = {piani: 0, senza_piano: 0, troppo_basso: 0, minimi_dimostrati: 0, concessioni: 0,
+    const c = {piani: 0, senza_piano: 0, troppo_basso: 0, minimi_dimostrati: 0, con_concessioni: 0,
       inconclusi: 0, errori: 0, violazioni_salute: 0, max_ms: 0, somma_ms: 0};
     conti[fascia] = c;
     for (const p of profili) {
       const output = path.join(dir, [p.id, fascia].join('-') + '.json');
       try {
-        const {out, ms} = fs.existsSync(output) ? carica(output) : await esegui(p, fascia, output);
+        const {out, ms} = await esegui(p, fascia, output);
         c.max_ms = Math.max(c.max_ms, Math.ceil(ms));
         c.somma_ms += ms;
         const violazioni = await verifica(p, fascia, out, ms, prezzi, limiti);
         if (violazioni.length) c.violazioni_salute++;
-        if (out.esito === 'piano') c.piani++;
-        else {
+        if (out.esito === 'piano') {
+          c.piani++;
+          if (out.concessioni.length) c.con_concessioni++;
+        } else {
           c.senza_piano++;
           if (out.motivo.codice === 'BUDGET_TROPPO_BASSO') {
             c.troppo_basso++;
             if (out.motivo.minimo_dimostrato) c.minimi_dimostrati++;
-          } else if (out.motivo.codice === 'BUDGET_RICHIEDE_CONCESSIONI') c.concessioni++;
-          else if (['UNKNOWN', 'INTERROTTO'].includes(out.motivo.status)) c.inconclusi++;
+          } else if (['UNKNOWN', 'INTERROTTO'].includes(out.motivo.status)) c.inconclusi++;
         }
         salva([p.id, fascia, out.esito, Math.round(ms), out.budget?.costo_eur ?? '',
           out.motivo && out.motivo.codice + '/' + out.motivo.status,
@@ -181,20 +213,24 @@ async function prova(dir, prezzi) {
 
 async function main() {
   const [modo, cartella, ...resto] = process.argv.slice(2);
-  assert.ok(!resto.length && (!modo || ['--misura', '--prova'].includes(modo)),
-    'Uso: node banco/esegui-budget.js [--misura|--prova] [cartella-temporanea]');
-  const dir = cartella ? path.resolve(cartella) : fs.mkdtempSync(path.join(os.tmpdir(), 'quadrio-budget-'));
-  assert.ok(dir !== ROOT && !dir.startsWith(ROOT + path.sep), 'Usa una cartella per i JSON fuori dal repo.');
-  fs.mkdirSync(dir, {recursive: true});
-  fs.mkdirSync(RISULTATI, {recursive: true});
+  assert.ok(!resto.length && (!modo || ['--misura', '--misura-costo-per-kcal', '--prova'].includes(modo)),
+    'Uso: node banco/esegui-budget.js [--misura-costo-per-kcal|--misura|--prova] [cartella-temporanea]');
+  const base = cartella ? path.resolve(cartella) : os.tmpdir();
+  assert.ok(base !== ROOT && !base.startsWith(ROOT + path.sep), 'Usa una cartella per i JSON fuori dal repo.');
+  fs.mkdirSync(base, {recursive: true});
+  const dir = fs.mkdtempSync(path.join(base, 'quadrio-budget-'));
   console.log('JSON delle corse in ' + dir);
   process.env.QUADRIO_CALENDARIO_SCELTA = 'tutti';
   const prezzi = listino();
-  if (modo === '--misura') await misura(dir, prezzi);
+  if (modo === '--misura' || modo === '--misura-costo-per-kcal') await misura(dir, prezzi);
   else await prova(dir, prezzi);
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = {verificaScalaStandard};

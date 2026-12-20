@@ -82,7 +82,7 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
       if (risultato.esito === 'impossibile') {
         const provato = risultato.ricerca_esaurita === true &&
           (risultato.motivo?.minimo_dimostrato === true ||
-            ['BUDGET_TROPPO_BASSO', 'BUDGET_RICHIEDE_CONCESSIONI'].includes(risultato.motivo?.codice));
+            risultato.motivo?.codice === 'BUDGET_TROPPO_BASSO');
         const messaggio = risultato.motivo?.spiegazione?.join(' ') ||
           (provato ? 'Nessun piano possibile.' : 'Nessun piano trovato in tempo.');
         return rispostaJSON(res, provato ? 422 : 503, { ...risultato, messaggio });

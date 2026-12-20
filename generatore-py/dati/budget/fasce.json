@@ -1,20 +1,26 @@
 {
-  "stato": "Da confermare con Matteo",
+  "stato": "da_confermare",
+  "unita": "EUR/1000_kcal",
+  "data": "2026-12-20",
   "settimana": "2026-12-14",
   "seme": 101,
+  "fotografia_sha256": "12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783",
   "profili": 36,
-  "costi_completi": 32,
-  "percentili_eur": {
-    "0": 52.84227649477902,
-    "10": 57.34516637902781,
-    "50": 72.93822447052747,
-    "90": 139.86539219689303,
-    "100": 163.36270600491488
+  "rapporti_completi": 33,
+  "profili_esclusi": ["P06", "P10", "P26"],
+  "ingredienti_senza_prezzo": ["lenticchie_rosse_cotte_it"],
+  "percentili_soglie": {"bassa": 10, "media": 50, "alta": 90},
+  "percentili": {
+    "0": 3.6310784634474005,
+    "10": 4.0614600648849475,
+    "50": 4.744482001322073,
+    "90": 6.573822933360516,
+    "100": 7.062996868881873
   },
-  "metodo": "Interpolazione lineare dei costi completi, arrotondamento del tetto al centesimo superiore",
-  "limiti_eur": {
-    "bassa": 57.35,
-    "media": 72.94,
-    "alta": 139.87
+  "metodo": "Interpolazione lineare dei rapporti completi di un solo seme e di una sola settimana. Percentili arrotondati per eccesso al centesimo. Denominatore: kcal pianificate a casa e da portare.",
+  "soglie": {
+    "bassa": 4.07,
+    "media": 4.75,
+    "alta": 6.58
   }
 }

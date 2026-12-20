@@ -295,3 +295,54 @@ def test_ingresso_json(base):
     r = subprocess.run([sys.executable, '-m', 'quadrio_gen.cambio_pasto'],
                        input=serializza(request), capture_output=True, check=True, timeout=5)
     assert serializza(json.loads(r.stdout)['piano']) == serializza(base[0])
+
+
+def test_cambio_pasto_accetta_budget_originale_in_ab_1(base, monkeypatch):
+    from quadrio_gen import budget_ab
+    from quadrio_gen.calendario import da_profilo
+
+    piano, opzioni = base
+    piano = copy.deepcopy(piano)
+    piano['gradino']['id'] = 'AB_1'
+    piano['concessioni'] = [{'regola': 'calorie_media', 'frase': ab.RELAX['calorie_media']}]
+    profilo = {**opzioni['profilo'], 'budget_settimanale_eur': 1000}
+    opzioni = {**opzioni, 'profilo': profilo}
+    listino = dict.fromkeys(opzioni['catalogo'].foods, Fraction('0.01'))
+    monkeypatch.setattr(budget_ab, 'prezzi', lambda: listino)
+
+    rifiutato = cambia_pasto(piano, 6, 'cena', oggi=5, **opzioni)
+    assert rifiutato['esito'] == 'errore_input'
+    assert 'budget originale' in rifiutato['motivo']['dettaglio']
+
+    budget_ab.annota(piano, None, da_profilo(profilo), Fraction(1000), listino)
+    out = cambia_pasto(piano, 6, 'cena', oggi=5, **opzioni)
+    assert out['esito'] == 'piano', out.get('motivo')
+    assert out['piano']['gradino']['id'] == 'AB_1'
+    assert out['piano']['budget']['limite_eur'] == 1000
+    assert out['piano']['budget']['costo_eur'] <= 1000
+
+
+def test_preparazione_sostituzioni_accetta_budget_originale_in_ab_1(base, monkeypatch):
+    from quadrio_gen import budget_ab
+    from quadrio_gen.calendario import da_profilo
+    from quadrio_gen.sostituzioni_ab import prepara_da_piano, _SESSIONI
+
+    piano, opzioni = base
+    piano = copy.deepcopy(piano)
+    piano['gradino']['id'] = 'AB_1'
+    piano['concessioni'] = [{'regola': 'calorie_media', 'frase': ab.RELAX['calorie_media']}]
+    req = richiesta_profilo('P01', piano['protein_g_min'], True)
+    profilo = {**opzioni['profilo'], 'budget_settimanale_eur': 1000}
+    listino = dict.fromkeys(opzioni['catalogo'].foods, Fraction('0.01'))
+    monkeypatch.setattr(budget_ab, 'prezzi', lambda: listino)
+    req.update(piano=piano, profilo=profilo)
+
+    with pytest.raises(ValueError, match='budget originale'):
+        prepara_da_piano(req)
+    budget_ab.annota(piano, None, da_profilo(profilo), Fraction(1000), listino)
+    out = prepara_da_piano(req)
+    assert out['esito'] == 'piano_preparato', out
+    _SESSIONI.pop(out['sessione_sostituzioni'])
+    assert out['piano']['gradino']['id'] == 'AB_1'
+    assert out['piano']['budget']['limite_eur'] == 1000
+    assert out['piano']['budget']['costo_eur'] <= 1000

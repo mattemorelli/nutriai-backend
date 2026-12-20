@@ -45,11 +45,11 @@ test('BUDGET_TROPPO_BASSO senza ricerca_esaurita risponde 503', async () => {
   assert.equal(stato, 503);
 });
 
-test('AB_0 impossibile anche senza il tetto risponde 422', async () => {
-  const spiegazione = 'Con il budget attivo, queste concessioni non sono ammesse.';
+test('Un conflitto dimostrato anche senza il tetto risponde 422', async () => {
+  const spiegazione = 'I vincoli del profilo sono in conflitto.';
   const { stato, corpo } = await chiedi({
     esito: 'impossibile', giorni: [], ricerca_esaurita: true,
-    motivo: { codice: 'BUDGET_RICHIEDE_CONCESSIONI', spiegazione: [spiegazione] },
+    motivo: { codice: 'vincoli_in_conflitto', minimo_dimostrato: true, spiegazione: [spiegazione] },
   });
   assert.equal(stato, 422);
   assert.equal(corpo.messaggio, spiegazione);

@@ -15,11 +15,19 @@
   },
   {
     "food_id": "lenticchie_rosse_cotte_it",
-    "motivo": "Sono emerse lenticchie rosse secche e lenticchie cotte di varietà non identificata.",
+    "motivo": "Nessun prezzo verificabile per le lenticchie rosse cotte. Carrefour vende lenticchie rosse secche. Il prodotto cotto Pedon su Esselunga non dichiara la varietà.",
     "nome": "Lenticchie rosse cotte",
     "numero_piatti": 1,
     "piatti": [
       "d1000001-0000-0000-0000-000000000001"
+    ],
+    "nomi_piatti": [
+      "Pasta con lenticchie rosse"
+    ],
+    "data_verifica": "2026-12-19",
+    "fonti_consultate": [
+      "https://www.carrefour.it/p/carrefour-lenticchie-rosse-500-g/8012666048212.html",
+      "https://spesaonline.esselunga.it/commerce/nav/supermercato/store/prodotto/109261/pedon-i-pronti-lenticchie-250-g"
     ]
   },
   {

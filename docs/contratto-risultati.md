@@ -266,40 +266,60 @@ Esempio dei campi principali per una cena libera con 2000 kcal giornaliere.
 
 ## Budget della spesa
 
-Imposta `profilo.budget_fascia` a `bassa`, `media` o `alta`. I limiti
-settimanali in euro sono **da confermare con Matteo** e sono registrati in
-`generatore-py/dati/budget/fasce.json` con i percentili misurati. La
-richiesta può usare in alternativa `profilo.budget_settimanale_eur`, un
-numero maggiore di zero e fino a 10000. Un campo assente, `null` o `false`
-lascia spento il budget quando anche l'altro campo è assente, nullo o falso.
-Con il budget spento il piano conserva il formato ordinario.
+`profilo.budget_fascia` accetta `bassa`, `media` o `alta`. Le soglie in
+`generatore-py/dati/budget/fasce.json` hanno unità `EUR/1000_kcal`. Il tetto
+della persona è la soglia moltiplicata per `copertura.target_coperto_kcal / 1000`.
+Le kcal pianificate sono la somma delle quote del target calorico per i pasti a
+casa e da portare. Fuori, sgarri e pasti non richiesti riducono la copertura.
+Il generatore ricalcola il limite quando cambia il calendario. Le soglie
+misurate il 2026-12-20 sono **4,07 €** (bassa, P10), **4,75 €** (media, P50)
+e **6,58 €** (alta, P90) per 1.000 kcal pianificate. I percentili sono
+arrotondati per eccesso al centesimo. La misura usa il solo seme 101 e la
+sola settimana del 2026-12-14, con 33 rapporti completi su 36 profili.
+P06, P10 e P26 sono esclusi dalla misura perché le lenticchie rosse cotte
+sono prive di prezzo. Le soglie numeriche sono utilizzabili con stato
+`da_confermare`. Una soglia nulla produce un errore esplicito.
 
-Il limite è moltiplicato per la quota di calorie coperta dal calendario
-(`copertura.D / 7`). Il costo è la somma delle quantità servite per una
-persona, incluse le quantità specifiche di olio, gli spuntini pianificati e
-le porzioni di avanzo consumate. Si contano i pasti a casa e da portare.
-I prezzi provengono dal listino locale con fonti e date, tutti riportati
-alla media italiana con il fattore 0,9116. Le ricette con un
-ingrediente senza prezzo verificabile sono escluse quando il budget è attivo.
+La richiesta può usare in alternativa `profilo.budget_settimanale_eur`, un
+numero maggiore di zero e fino a 10000. L'importo è il tetto settimanale fisso
+della persona e vale anche con un calendario parziale. Un campo assente,
+`null` o `false` lascia spento il budget quando anche l'altro campo è assente,
+nullo o falso. Con il budget spento il piano conserva il formato ordinario.
 
-La ricerca ordinaria in due fasi applica il limite di costo come vincolo
-duro in entrambe le fasi. Con il budget usa solo il gradino `AB_0`, con i
-minimi di fibra, frutta e verdura e le quote. L'obiettivo mantiene le
-preferenze morbide per i piatti rifiutati o recenti, lo scarto di calorie
-e la varietà. Un piatto bloccato dall'utente che contiene un ingrediente
-senza prezzo può dare un `nessun_piano` generico. Se il ricontrollo finale
-del costo fallisce, il candidato viene scartato. Le fasce in euro sono da
-confermare con Matteo. Il piano
-espone il costo in `budget.costo_eur`, il limite effettivo in
-`budget.limite_eur` e la quota in `budget.quota_calorie`. La fascia è
-`null` se la richiesta usa un importo esplicito. Per un cambio futuro o
-per preparare sostituzioni da un piano esistente, passa il budget originale
-insieme al profilo.
+Il costo somma le quantità servite per una persona, inclusi olio, spuntini
+pianificati e porzioni di avanzo consumate. Il listino locale registra
+fonti, date e prezzi riportati alla media italiana con fattore 0,9116.
+Con il budget attivo, ogni gradino avvia la ricerca ordinaria e verifica
+il costo effettivo del primo piano trovato. Il piano può uscire solo con
+tutti i prezzi verificati e a un costo entro il tetto. Ogni percorso
+confronta il costo esatto calcolato sulle quantità servite con il tetto,
+con tolleranza zero. Nel tempo residuo
+il generatore può riequilibrare le porzioni del piano, riaprendo i pasti
+con ricette prive di prezzo, e cercare altri menu con il tetto nel
+modello. Il modello con tetto esclude le ricette prive di prezzo
+verificabile, comprese quelle bloccate.
+
+La scala di concessioni, la precedenza dei gradini e i limiti nutrizionali
+e delle quote sono quelli ordinari. Ogni piano dichiara `gradino` e
+`concessioni`. La ricerca e i ricontrolli condividono il limite di 60 s.
+
+`budget_fascia` è `null` quando la richiesta usa un importo fisso.
+`budget_limite_euro_settimana` è il limite effettivo della persona e
+`costo_piano_euro_settimana` è il costo del menu servito. Il blocco `budget`
+mantiene gli stessi dati e la quota calorica per compatibilità. Per un
+cambio futuro o per preparare sostituzioni da un piano esistente, passa il
+piano e il profilo con il budget originale. Il generatore verifica il
+costo originale e usa il gradino del piano.
+
+Esempio illustrativo per un importo esplicito di 24 € e una copertura del 40%.
 
 ```json
 {
   "esito": "piano",
   "motivo": null,
+  "budget_fascia": null,
+  "budget_limite_euro_settimana": 24.0,
+  "costo_piano_euro_settimana": 22.54,
   "budget": {
     "fascia": null,
     "quota_calorie": 0.4,
@@ -309,24 +329,25 @@ insieme al profilo.
 }
 ```
 
-Se la ricerca con il tetto termina senza un piano verificato, CP-SAT usa
-il tempo residuo per minimizzare il costo su una copia di `AB_0` senza
-tetto, mantenendo le esclusioni per i prezzi mancanti. Un candidato
-verificato entro il tetto può ancora diventare il piano. Il codice
-`BUDGET_TROPPO_BASSO` richiede sia la prova che il costo supera il tetto
-sia un piano `AB_0` con costo verificabile. `costo_minimo_eur` è il costo
-più basso trovato. `minimo_dimostrato` vale `true` solo se CP-SAT ha
-restituito `OPTIMAL`. Se manca la prova o il costo di un piano ammissibile,
-la ricerca può restare inconclusa.
+`BUDGET_TROPPO_BASSO` si riferisce ai menu senza le ricette prive di prezzo.
+Richiede una prova che il tetto impedisce un piano nei gradini applicabili
+e un piano verificato a costo noto sopra il tetto. La controprova usa il
+tempo residuo per cercare un piano senza il tetto, anche minimizzando il
+costo. Un candidato verificato entro il tetto può ancora diventare il piano.
 
-`BUDGET_RICHIEDE_CONCESSIONI` indica che CP-SAT ha dimostrato `INFEASIBLE`
-anche su `AB_0` senza tetto e senza esclusioni dovute ai prezzi mancanti.
-Per trovare un piano servirebbero concessioni sulle regole, che la modalità
-budget non ammette. L'esito ha `stato_ricerca: impossibilita_dimostrata`,
-`ricerca_esaurita: true`, `motivo.status: INFEASIBLE`, `giorni: []` e
-`concessioni: []`. Espone `frase` e `frase_en` per l'utente. L'app
-tratta questi esiti `impossibile` come `nessun_piano`. Il server locale
-risponde con HTTP 422 per entrambi i codici dimostrati.
+`costo_minimo_eur` riporta il costo del piano meno caro trovato. Con
+`minimo_dimostrato: false`, il valore è un limite superiore al minimo
+effettivo. `frase` e `frase_en` comunicano il costo settimanale con
+«Abbiamo trovato un piano da X € a settimana» e «We found a plan that
+costs €X per week». Con `minimo_dimostrato: true` il prezzo minimo è
+provato tra i gradini applicabili.
+Quando anche il modello ordinario risulta impossibile senza tetto e senza
+esclusioni di listino, il risultato è quello della ricerca senza budget.
+Una ricerca interrotta o priva di una prova sufficiente conserva l'esito
+inconcluso e la relativa motivazione. Il server locale risponde con HTTP
+422 per `BUDGET_TROPPO_BASSO` dimostrato.
+
+Esempio illustrativo per un tetto di 24 € e un piano verificato a 27,42 €.
 
 ```json
 {
@@ -341,8 +362,8 @@ risponde con HTTP 422 per entrambi i codici dimostrati.
     "limite_eur": 24.0,
     "costo_minimo_eur": 27.42,
     "minimo_dimostrato": true,
-    "frase": "Con questo budget non riusciamo a preparare una settimana che rispetti le tue esigenze.",
-    "frase_en": "We could not plan a week that meets your needs within this budget."
+    "frase": "Con il budget indicato non riusciamo a preparare una settimana che rispetti le tue esigenze. Abbiamo trovato un piano da 27,42 € a settimana.",
+    "frase_en": "We could not plan a week that meets your needs within this budget. We found a plan that costs €27.42 per week."
   }
 }
 ```

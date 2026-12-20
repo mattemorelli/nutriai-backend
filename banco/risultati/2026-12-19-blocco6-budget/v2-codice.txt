@@ -1,0 +1,107 @@
+SUPERATO da v2-correzione.txt (numeri finali: 94/108 piani, criterio 3 passato in alta)
+
+Blocco 6 v2 — codice
+19 dicembre 2026 · quadrio/generatore-lancio · base 0c7660c
+
+A. Gradini e vincoli
+Il budget usa lo stesso coordinatore, gli stessi gradini applicabili, gli stessi
+worker e lo stesso ordine della ricerca ordinaria. La scala A-B è AB_0–AB_7.
+Il coordinatore di produzione avvia AB_0, AB_2 e AB_6, con AB_7 per i target
+da 3.300 kcal secondo ab.SOGLIA_ALTA. Ogni modello mantiene il tetto duro sul
+costo e ogni piano dichiara le concessioni secondo le regole ordinarie.
+I test costruiscono tutti gli otto modelli e verificano che l'aggiunta del
+budget preservi i vincoli. Fibra (25 g), frutta e verdura (400 g), sale (5 g),
+saturi e zuccheri liberi (10% dell'energia), proteine (almeno 0,9 g/kg),
+tetti di porzione, massimi delle quote e scelte utente seguono le regole
+esistenti di ab.py, modello.py, formato.py e banco/soglie.json. Per la copertura
+parziale valgono le regole di proporzionalità esistenti.
+Cambio futuro e preparazione delle sostituzioni accettano il gradino originale
+anche sopra AB_0. Verificano la presenza del budget corrispondente e il costo
+effettivo del piano originale.
+
+B. Soglie e misura
+Schema fasce.json con unità EUR/1000_kcal e stato da_misurare. Bassa, media e
+alta sono tutte null. Una chiamata con fascia non ancora misurata riceve
+un errore esplicito. Il tetto è soglia × target calorico pianificato per i
+pasti coperti / 1.000, contando casa e trasporto. Il target si ricalcola con
+il calendario, compresi fuori, libero e pasti non richiesti.
+Il contratto di v1 conteneva già profilo.budget_settimanale_eur. In v2 rimane
+un tetto duro fisso, anche con calendario parziale. Nessun campo di ingresso
+nuovo. Nei piani con budget, i tre campi nuovi sono budget_fascia,
+budget_limite_euro_settimana e costo_piano_euro_settimana. Resta il blocco
+budget per chi lo legge già. I piani v1 con un tetto scalato differente
+richiedono una rigenerazione per poter essere modificati con il tetto v2.
+Il contratto riporta un esempio illustrativo di piano e di errore.
+
+Comando predisposto per il passo di misura, non eseguito in questo lavoro.
+  node banco/esegui-budget.js --misura-costo-per-kcal
+Misura senza budget sui 36 profili di banco/profili.json, seme 101, scelta
+tutti e settimana del 14 dicembre 2026 (stessa configurazione della v1).
+Registra target coperto, kcal del menu, costo noto, ingredienti scoperti e
+rapporto euro/1.000 kcal per i costi completi. Anche --misura usa la nuova
+unità. Le modalità scrivono ogni volta in una sottocartella nuova e la
+misura lascia fasce.json invariato.
+
+C. Listino
+227 alimenti con prezzo su 232 (97,84%), contati per ID nella fotografia
+banco/catalogo/2026-12-18-lancio-italia.json applicando il listino effettivo.
+Dei 5 alimenti scoperti, 1 compare in 1 piatto Italia su 390.
+  Lenticchie rosse cotte — Pasta con lenticchie rosse
+  d1000001-0000-0000-0000-000000000001
+Gli altri quattro sono estratto di vaniglia, basilico thai, scorza di limone
+e succo di mela. Ognuno compare in zero piatti della fotografia.
+Il 19 dicembre sono state verificate le schede di Carrefour (lenticchie
+rosse secche) ed Esselunga/Pedon (lenticchie cotte di varietà non dichiarata).
+senza-prezzo.json contiene le URL, la data, il nome del piatto e il motivo.
+La voce resta scoperta. Il modello la esclude a budget acceso e annota()
+rifiuta un pasto scoperto: il suo costo non viene trattato come zero.
+L'isolato di siero (173177) resta a 0,05367501 €/g, equivalenti a 53,68 €/kg
+arrotondati dopo ×0,9116 sul prezzo Decathlon Italia di 58,88 €/kg registrato
+in aggiornamenti.json.
+
+D. Esiti
+BUDGET_TROPPO_BASSO richiede la prova sul menu a listino completo e un
+piano verificato sopra il tetto. Il messaggio italiano e inglese cita il
+costo settimanale effettivo del piano meno caro trovato. Distingue il prezzo
+trovato dal minimo dimostrato. Un gradino ancora inconcluso o interrotto
+impedisce di dichiarare il budget insufficiente sulla sola prova di un altro
+gradino. Se la controprova dimostra impossibilità anche senza tetto e senza
+esclusioni di listino, si conserva l'esito ordinario. La documentazione
+esplicita l'esclusione delle ricette prive di prezzo.
+
+E. Verifiche
+Q8 sul codice 0c7660c in una copia temporanea dei file Git, senza cambiare
+worktree: 12 falliti, 38 deselezionati, 30,22 s. Gli stessi 12 casi sono
+passati nella selezione finale di 51 test, 26 deselezionati, 37,56 s.
+Copertura: orari e scelta dei gradini, vincoli di tutti gli otto modelli,
+tetto a gradino 0 e 2, importo fisso e fascia su calendario parziale, soglie
+nulle, annota() reale (sopra limite e ingrediente scoperto), ramo spento
+con CP-SAT, costo verificato e casi inconclusi, cambio e sostituzioni in AB_1.
+Il test del cambio controlla il motivo tecnico in motivo.dettaglio, secondo
+il formato esistente. Una prima selezione più ampia aveva 107 passaggi e
+1 fallimento perché il test lo cercava nella frase generica. Il caso è
+passato nella selezione finale dopo la correzione di quel riferimento.
+Comando finale da generatore-py:
+  .venv/bin/python -B -m pytest -p no:cacheprovider -q tests/test_budget.py tests/test_cambio_pasto.py tests/test_sostituzioni_ab.py tests/test_coordinatore_prova_infeasible.py tests/test_partenze_gradini.py -k 'test_budget or accetta_budget_originale or test_sostituzioni_ab or test_coordinatore_prova_infeasible or test_partenze_gradini' --tb=short
+node --check banco/esegui-budget.js e git diff --check superati.
+
+Aperti
+Rimangono da misurare le tre soglie, la resa del budget e i tempi sui profili
+reali, compreso P21 in fascia media. Il prezzo delle lenticchie rosse cotte
+rimane da verificare. Nessun banco, pytest completo o scrittura Supabase.
+Modifiche locali senza commit né push. Nota del vault e Storico aggiornati
+con strumenti/avanzamento-generatore.js --da Codex: 56% (145 / 259, 110 voci).
+
+git diff --stat (file tracciati, il presente resoconto è un file nuovo)
+ banco/esegui-budget.js                       |  92 +++++------
+ docs/contratto-risultati.md                  | 106 +++++++------
+ generatore-py/dati/budget/FONTI.md           |   4 +
+ generatore-py/dati/budget/fasce.json         |  23 +--
+ generatore-py/dati/budget/senza-prezzo.json  |  10 +-
+ generatore-py/quadrio_gen/budget_ab.py       | 143 +++++++++++-------
+ generatore-py/quadrio_gen/cambio_pasto.py    |   2 +-
+ generatore-py/quadrio_gen/due_fasi_calcio.py |  44 +++++-
+ generatore-py/quadrio_gen/sostituzioni_ab.py |   3 +-
+ generatore-py/tests/test_budget.py           | 218 ++++++++++++++++++++++++---
+ generatore-py/tests/test_cambio_pasto.py     |  51 +++++++
+ 11 files changed, 504 insertions(+), 192 deletions(-)

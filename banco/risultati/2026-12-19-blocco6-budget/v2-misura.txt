@@ -1,0 +1,62 @@
+Blocco 6 v2 · Misura 6.3a e soglie 6.3b · 2026-12-20
+
+Comando: caffeinate -dimsu node banco/esegui-budget.js --misura-costo-per-kcal
+Scelta tutti, seme 101, settimana 2026-12-14.
+Fotografia banco/catalogo/2026-12-18-lancio-italia.json · SHA-256 12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783.
+Origine: /tmp/nutriai-v2-0c7660c/quadrio-budget-PXs4W8/misura-costo-per-kcal.txt e JSON dei singoli profili.
+36 profili, 36 piani, 33 rapporti completi.
+Le kcal sono il target pianificato per i pasti a casa e da portare. Il costo è la somma del listino sulle quantità servite.
+Per i piani con ingredienti scoperti la cifra è parziale e il rapporto è escluso dai percentili.
+
+Profilo | kcal pianificate/settimana | costo EUR | EUR/1.000 kcal | esito/esclusione
+P01 | 10.500 | 52,842276 | 5,03259776 | completo
+P02 | 12.600 | 64,862753 | 5,14783752 | completo
+P03 | 14.700 | 63,455491 | 4,31670007 | completo
+P04 | 16.800 | 68,136356 | 4,05573546 | completo
+P05 | 19.600 | 136,657748 | 6,97233410 | completo
+P06 | 22.400 | 147,871395 | — | costo parziale, escluso: Lenticchie rosse cotte (lenticchie_rosse_cotte_it)
+P07 | 24.500 | 144,052162 | 5,87968007 | completo
+P08 | 14.000 | 60,795682 | 4,34254871 | completo
+P09 | 20.300 | 106,071853 | 5,22521443 | completo
+P10 | 14.000 | 68,006184 | — | costo parziale, escluso: Lenticchie rosse cotte (lenticchie_rosse_cotte_it)
+P11 | 20.300 | 94,246549 | 4,64268714 | completo
+P12 | 14.000 | 60,591374 | 4,32795529 | completo
+P13 | 20.300 | 135,000025 | 6,65024754 | completo
+P14 | 14.000 | 60,132544 | 4,29518174 | completo
+P15 | 20.300 | 76,365003 | 3,76182283 | completo
+P16 | 15.400 | 55,918608 | 3,63107846 | completo
+P17 | 15.400 | 73,065023 | 4,74448200 | completo
+P18 | 16.800 | 71,310520 | 4,24467382 | completo
+P19 | 12.600 | 70,022596 | 5,55734891 | completo
+P20 | 22.400 | 158,211130 | 7,06299687 | completo
+P21 | 18.200 | 74,335325 | 4,08435850 | completo
+P22 | 16.800 | 70,806351 | 4,21466377 | completo
+P23 | 12.600 | 68,874239 | 5,46620942 | completo
+P24 | 16.800 | 104,876210 | 6,24263154 | completo
+P25 | 22.400 | 140,405989 | 6,26812449 | completo
+P26 | 15.400 | 58,474084 | — | costo parziale, escluso: Lenticchie rosse cotte (lenticchie_rosse_cotte_it)
+P27 | 16.800 | 97,408490 | 5,79812443 | completo
+P28 | 16.800 | 75,445780 | 4,49082027 | completo
+P29 | 15.400 | 57,182519 | 3,71315058 | completo
+P30 | 16.800 | 72,811426 | 4,33401346 | completo
+P31 | 14.000 | 63,764013 | 4,55457237 | completo
+P32 | 11.200 | 58,808994 | 5,25080303 | completo
+P33 | 18.200 | 76,033780 | 4,17768025 | completo
+P34 | 24.500 | 163,362706 | 6,66786555 | completo
+P35 | 20.300 | 118,891494 | 5,85672382 | completo
+P36 | 14.700 | 81,325710 | 5,53236124 | completo
+
+Interpolazione lineare con indice (n − 1) × p/100 sui soli rapporti completi ordinati.
+Ciascuna soglia è arrotondata per eccesso al centesimo.
+Le tre soglie sono state confermate ricalcolando i costi in aritmetica decimale dai grammi dei singoli JSON e dal listino effettivo.
+Fascia | percentile | dato EUR/1.000 kcal | soglia v2 EUR/1.000 kcal | v1 EUR/settimana
+bassa | P10 | 4,0614600649 | 4,07 | 57,35
+media | P50 | 4,7444820013 | 4,75 | 72,94
+alta | P90 | 6,5738229334 | 6,58 | 139,87
+
+V1 applicava la stessa cifra settimanale a ogni profilo con copertura intera.
+V2 moltiplica la soglia per le kcal pianificate divise per 1.000. Differenze settimanali v2 − v1 fra parentesi.
+Profilo | target settimanale | bassa EUR | media EUR | alta EUR
+P01 (basso) | 10.500 | 42,735 (-14,615) | 49,875 (-23,065) | 69,090 (-70,780)
+P22 (medio) | 16.800 | 68,376 (+11,026) | 79,800 (+6,860) | 110,544 (-29,326)
+P34 (alto) | 24.500 | 99,715 (+42,365) | 116,375 (+43,435) | 161,210 (+21,340)

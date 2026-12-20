@@ -42,6 +42,9 @@ MINIMO_FASE2_S = 1.0
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
 RISERVA_CONTROPROVA_BUDGET_S = 20.0
+RICERCA_ORDINARIA_BUDGET_S = 9.0
+RICERCA_VICINO_AL_PIANO_S = 3.0
+MINIMA_CONTROPROVA_DOPO_ORDINARIA_S = 12.0
 GRADINI_PARALLELI = ((0, 4), (2, 3), (ab.PASSO_C, 3))
 GRADINI_CON_D = ((0, 3), (2, 2), (ab.PASSO_C, 3), (ab.ULTIMO_PASSO, 2))
 WORKER_TOTALI = 10
@@ -224,7 +227,37 @@ def _senza_piano(request, inizio, status):
     return out
 
 
-def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, lineare=False, salta_lunghe=False):
+def _esito_finale_budget(request, inizio, esiti, stati):
+    prove = [(out['diagnostica'].get('budget_controprova', {}), out['motivo'])
+             if out is not None else ({}, {}) for out in esiti]
+    if all(stato == 'IMPOSSIBILE_CAPACITA' or prova.get('stato_senza_budget') == 'INFEASIBLE'
+           for (prova, _), stato in zip(prove, stati)):
+        stato = 'IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati) else 'INFEASIBLE'
+        return _senza_piano(request, inizio, stato)
+
+    if all(stato == 'IMPOSSIBILE_CAPACITA' or prova.get('stato_con_tetto') == 'INFEASIBLE'
+           or motivo.get('codice') == 'BUDGET_TROPPO_BASSO'
+           for (prova, motivo), stato in zip(prove, stati)):
+        candidati = [out for out in esiti if out is not None
+                     and out['motivo']['codice'] == 'BUDGET_TROPPO_BASSO']
+        if candidati:
+            out = min(candidati, key=lambda candidato: candidato['motivo']['costo_minimo_eur'])
+            out['motivo']['minimo_dimostrato'] = all(
+                stato == 'IMPOSSIBILE_CAPACITA' or prova.get('stato_minimo') == 'INFEASIBLE'
+                or motivo.get('codice') == 'BUDGET_TROPPO_BASSO' and motivo['minimo_dimostrato']
+                for (prova, motivo), stato in zip(prove, stati))
+            return out
+
+    if 'INTERROTTO' in stati:
+        return _senza_piano(request, inizio, 'INTERROTTO')
+    specifico = next((out for out in esiti if out is not None
+                      and out['motivo'].get('chiusura') in (
+                          'costo_non_verificabile', 'ricontrollo_costo_non_superato')), None)
+    return specifico or _senza_piano(request, inizio, 'UNKNOWN')
+
+
+def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, lineare=False, salta_lunghe=False,
+                   riserva_controprova=RISERVA_CONTROPROVA_BUDGET_S):
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     fine_ricerca = deadline - RISERVA_USCITA_S
     fine_controprova = fine_ricerca
@@ -253,7 +286,7 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
         budget_attivo = budget_ab.richiesta(profilo) is not None
         if budget_attivo:
             budget_ab.applica(w)
-            fine_ricerca -= RISERVA_CONTROPROVA_BUDGET_S
+            fine_ricerca -= riserva_controprova
 
         def chiudi(stato):
             out = (budget_ab.concludi(w, request, t0, fine_controprova, stato)
@@ -426,10 +459,6 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
                 schema_gradini = 'B_prima'
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
     budget_attivo = budget_ab.richiesta(profilo) is not None
-    if budget_attivo:
-        # La ricerca con budget usa solo le regole del gradino senza concessioni.
-        gradini = ((0, worker_totali),)
-        gruppi = ((0.0, gradini, ()),)
     verifica_spuntini = None
     if 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti':
         verifica_spuntini = _precontrollo_spuntini(request, cat0, max(step for step, _ in gradini))
@@ -472,7 +501,8 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
                   else 'INFEASIBLE' if prova_iniziale or all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
                   else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
         primo = next((esito for esito in esiti if esito is not None), None)
-        out = primo if budget_attivo and primo is not None else _senza_piano(request, inizio, status)
+        out = (_esito_finale_budget(request, inizio, esiti, stati) if budget_attivo
+               else _senza_piano(request, inizio, status))
         if status == 'IMPOSSIBILE_CAPACITA':
             out['motivo']['capacita_per_gradino'] = {
                 f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini
@@ -480,7 +510,10 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
             if any(cap.get('certificato') for cap in out['motivo']['capacita_per_gradino'].values()):
                 out['motivo']['spiegazione'] = ['Nessun gradino supera i controlli di capacità verificati.']
         if primo is not None:
-            out['diagnostica'].update(primo['diagnostica'])
+            if budget_attivo:
+                out['diagnostica'] = {**primo['diagnostica'], **out['diagnostica']}
+            else:
+                out['diagnostica'].update(primo['diagnostica'])
         else:
             out['diagnostica']['due_fasi_tentativi'] = []
         if troncati:
@@ -507,6 +540,12 @@ def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, l
             **({'arresti_cp_sat': risultati[step][0]['diagnostica']['arresti_cp_sat']}
                if step in risultati and step not in errori
                and 'arresti_cp_sat' in risultati[step][0]['diagnostica'] else {}),
+            **({'budget_controprova': risultati[step][0]['diagnostica']['budget_controprova']}
+               if budget_attivo and step in risultati and step not in errori
+               and 'budget_controprova' in risultati[step][0]['diagnostica'] else {}),
+            **({'budget_ricerca_ordinaria': risultati[step][0]['diagnostica']['budget_ricerca_ordinaria']}
+               if budget_attivo and step in risultati and step not in errori
+               and 'budget_ricerca_ordinaria' in risultati[step][0]['diagnostica'] else {}),
             'status': ('ERRORE' if step in errori else risultati[step][0].get('motivo', {}).get('status')
                        if step in risultati and risultati[step][0]['esito'] != 'piano'
                        else 'PIANO' if step in risultati else 'INTERROTTO'),
@@ -646,6 +685,104 @@ def _attendi_gradini(dati, gradini, scadenza, partenze=None):
     return ricevuti, (bool(pendenti) or fuori_tempo) and time.monotonic() >= scadenza
 
 
+def _riequilibra_con_tetto(richiesta, sessione, inizio, scadenza):
+    """Prova le stesse scelte, riaprendo i pasti con ricette senza prezzo."""
+    w, valori = sessione.w, sessione.valori
+    esclusi = {w.m.proto.constraints[i].linear.vars[0]
+               for i in range(w.budget.prima_esclusione, w.budget.indice_tetto)}
+    pasti_da_cambiare = {(v.giorno, v.pasto) for v in w.voci
+                        if v.scelta.index in esclusi and valori[v.scelta.index]}
+    scelte = {v.scelta.index: valori[v.scelta.index] for v in w.voci
+              if (v.giorno, v.pasto) not in pasti_da_cambiare}
+    componenti = ['componente:' + fid for fid, f in w.catalogo.foods.items() if f.get('componente_colazione')]
+    with ab.contesto(w.profilo, w.step, componenti, concesse=w.concesse):
+        with ab.sola_fattibilita(w.m):
+            punto, prova = completa_scelte(w, scelte, scadenza, budget=RICERCA_VICINO_AL_PIANO_S)
+        out = _recupera_punto(richiesta, w, inizio, scadenza, punto) if punto is not None else None
+    if out is not None and time.monotonic() >= scadenza:
+        out = None
+    return out, {**prova, 'pasti_riaperti': len(pasti_da_cambiare)}
+
+
+def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
+    from .sostituzioni_ab import applica_budget_sessione, chiudi_sessione
+
+    richiesta = dati['richiesta']
+    inizio, deadline = dati['inizio'], dati['deadline']
+    partenza = time.monotonic()
+    fine_ordinaria = min(partenza + RICERCA_ORDINARIA_BUDGET_S, deadline - RISERVA_CONTROPROVA_BUDGET_S)
+    if fine_ordinaria - RISERVA_USCITA_S <= partenza:
+        return _senza_piano(richiesta, inizio, 'UNKNOWN'), []
+
+    profilo = richiesta['profilo']
+    fascia, euro = spec
+    calendario = da_profilo(profilo)
+    limite = budget_ab.limite_persona(fascia, euro, calendario, richiesta['kcal'])
+    listino = budget_ab.prezzi()
+    profilo_libero = {k: v for k, v in profilo.items() if k not in ('budget_fascia', 'budget_settimanale_eur')}
+    richiesta_libera = {**richiesta, 'profilo': profilo_libero, 'prepara_sostituzioni': True}
+    argomenti = (dati['passo'], dati['worker'], dati.get('variante', ''))
+    token = None
+    traccia_vicino = []
+    registra_tempo(log, 'budget_ordinaria_avvio')
+    try:
+        with entro(fine_ordinaria - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia:
+            ordinario = _cerca_gradino(richiesta_libera, catalogo, inizio, fine_ordinaria, *argomenti, **opzioni)
+            token = ordinario.get('sessione_sostituzioni')
+        durata = time.monotonic() - partenza
+        registra_tempo(log, 'budget_ordinaria_fine', esito=ordinario['esito'])
+        dettaglio = {'tempo_ms': durata * 1000, 'esito': ordinario['esito'],
+                     'tentativi': ordinario['diagnostica'].get('due_fasi_tentativi', [])}
+        if ordinario['esito'] == 'piano':
+            try:
+                budget_ab.annota(ordinario, fascia, calendario, limite, listino)
+            except budget_ab.RicontrolloBudget:
+                dettaglio['esito'] = 'costo_non_ammesso'
+            else:
+                if richiesta.get('prepara_sostituzioni') and token is not None:
+                    applica_budget_sessione(ordinario, profilo)
+                    token = None
+                else:
+                    ordinario.pop('sessione_sostituzioni', None)
+                ordinario['diagnostica']['budget_ricerca_ordinaria'] = dettaglio
+                return ordinario, traccia
+            adesso = time.monotonic()
+            fine_vicino = min(adesso + RICERCA_VICINO_AL_PIANO_S,
+                              deadline - MINIMA_CONTROPROVA_DOPO_ORDINARIA_S)
+            if token is not None and fine_vicino - RISERVA_USCITA_S > adesso:
+                with entro(fine_vicino - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia_vicino:
+                    sessione = applica_budget_sessione(ordinario, profilo)
+                    out, prova = _riequilibra_con_tetto(richiesta, sessione, inizio, fine_vicino)
+                dettaglio['ricerca_vicino_al_piano'] = prova
+                if out is not None:
+                    out['diagnostica']['budget_ricerca_ordinaria'] = dettaglio
+                    return out, traccia + traccia_vicino
+    finally:
+        if token is not None:
+            chiudi_sessione(token)
+
+    # La prima ricerca usa parte della riserva di controprova. La seconda
+    # mantiene la scadenza complessiva e il tetto nel modello.
+    if deadline - RISERVA_USCITA_S <= time.monotonic():
+        return _senza_piano(richiesta, inizio, 'UNKNOWN'), traccia + traccia_vicino
+    riserva = max(MINIMA_CONTROPROVA_DOPO_ORDINARIA_S,
+                  RISERVA_CONTROPROVA_BUDGET_S - (time.monotonic() - partenza))
+    registra_tempo(log, 'budget_tetto_avvio', riserva_controprova_s=riserva)
+    with entro(deadline - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia_tetto:
+        out = _cerca_gradino(richiesta, catalogo, inizio, deadline, *argomenti,
+                             riserva_controprova=riserva, **opzioni)
+    if out['esito'] == 'piano':
+        try:
+            budget_ab.annota(out, fascia, calendario, limite, listino)
+        except budget_ab.RicontrolloBudget:
+            if (token := out.get('sessione_sostituzioni')) is not None:
+                chiudi_sessione(token)
+            out = _senza_piano(richiesta, inizio, 'UNKNOWN')
+            out['motivo']['chiusura'] = 'ricontrollo_costo_non_superato'
+    out['diagnostica']['budget_ricerca_ordinaria'] = dettaglio
+    return out, traccia + traccia_vicino + traccia_tetto
+
+
 def _lavoratore(dati):
     file_log = dati.get('log_tempi')
     log = (file_log, dati['passo']) if file_log else None
@@ -656,10 +793,16 @@ def _lavoratore(dati):
         catalogo = Catalogo(*dati['catalogo'])
     else:
         catalogo = carica(richiesta['fotografia'], richiesta['fotografia_sha256'])
-    with entro(dati['deadline'] - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia:
-        out = _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'], dati['worker'],
-                            dati.get('variante', ''), lineare=dati.get('lineare', False),
-                             **({'salta_lunghe': True} if dati.get('salta_ricerche_lunghe') else {}))
+    spec = budget_ab.richiesta(richiesta['profilo'])
+    opzioni = {'lineare': dati.get('lineare', False)}
+    if dati.get('salta_ricerche_lunghe'):
+        opzioni['salta_lunghe'] = True
+    if spec is not None:
+        out, traccia = _cerca_con_budget(dati, catalogo, log, spec, opzioni)
+    else:
+        with entro(dati['deadline'] - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia:
+            out = _cerca_gradino(richiesta, catalogo, dati['inizio'], dati['deadline'], dati['passo'],
+                                 dati['worker'], dati.get('variante', ''), **opzioni)
     out['diagnostica']['arresti_cp_sat'] = traccia
     return out
 

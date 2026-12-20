@@ -120,6 +120,21 @@ def registra(w,solver,plan):
     return token
 
 
+def applica_budget_sessione(piano, profilo):
+    sessione = _SESSIONI[piano['sessione_sostituzioni']]
+    sessione.w.profilo = {
+        **sessione.w.profilo,
+        **{k: profilo[k] for k in ('budget_fascia', 'budget_settimanale_eur') if k in profilo},
+    }
+    budget_ab.applica(sessione.w)
+    sessione.base = copy.deepcopy(piano)
+    return sessione
+
+
+def chiudi_sessione(token):
+    _SESSIONI.pop(token, None)
+
+
 def esegui_richiesta(request):
     start=time.monotonic();token=request.get('sessione_sostituzioni')
     if isinstance(token,str) and token not in _SESSIONI:
@@ -168,8 +183,7 @@ def prepara_da_piano(request):
     if not isinstance(identificativo, str) or identificativo not in gradini:
         raise ValueError('Gradino originale del piano non valido')
     step = gradini[identificativo]
-    if 'budget' in base or budget_ab.richiesta(p) is not None:
-        budget_ab.verifica_originale(base, p, da_profilo(p), step)
+    budget_ab.verifica_originale(base, p, da_profilo(p), p['kcal'])
     if len(concesse)!=len(altre) or not concesse<=concessioni_attive(p,step):
         raise ValueError('Concessioni del piano non ammesse per il profilo')
     quote_dichiarate=[(c.get('gruppo'),c.get('porzioni_mancanti'))for c in dichiarate if c['regola']=='quota_minima']

@@ -1,6 +1,7 @@
 """Costo delle porzioni e limite settimanale del modello A-B."""
 import copy
 from dataclasses import dataclass
+from decimal import Decimal
 import json
 from fractions import Fraction
 from functools import lru_cache
@@ -18,7 +19,6 @@ from .solve_scadenza import nuovo_solver
 DATI = Path(__file__).parents[1] / 'dati' / 'budget'
 FASCE = ('bassa', 'media', 'alta')
 FATTIBILE = (cp_model.FEASIBLE, cp_model.OPTIMAL)
-CODICE_CONCESSIONI = 'BUDGET_RICHIEDE_CONCESSIONI'
 
 
 class RicontrolloBudget(ValueError):
@@ -54,11 +54,15 @@ def prezzi():
 
 @lru_cache
 def fasce():
-    return json.loads((DATI / 'fasce.json').read_text())['limiti_eur']
+    dati = json.loads((DATI / 'fasce.json').read_text())
+    if dati['unita'] != 'EUR/1000_kcal':
+        raise ValueError('Unità delle fasce budget non valida: attesi euro per 1.000 kcal.')
+    # Lo stato descrive la solidità della misura. Una soglia numerica è utilizzabile anche in via provvisoria.
+    return dati['soglie']
 
 
 def richiesta(profilo):
-    """Restituisce fascia e limite per sette giorni, oppure None."""
+    """Restituisce fascia e soglia per 1.000 kcal, importo fisso, oppure None."""
     fascia = profilo.get('budget_fascia')
     euro = profilo.get('budget_settimanale_eur')
     if fascia is None or fascia is False:
@@ -69,22 +73,29 @@ def richiesta(profilo):
         return None, Fraction(str(euro))
     if fascia not in FASCE or (euro is not None and euro is not False):
         raise ValueError('Indica una sola fascia budget tra bassa, media e alta')
-    return fascia, Fraction(str(fasce()[fascia]))
+    soglia = fasce().get(fascia)
+    if soglia is None:
+        raise ValueError(f'La soglia della fascia budget {fascia} è ancora da misurare (euro per 1.000 kcal).')
+    if type(soglia) not in (int, float) or not 0 < soglia < float('inf'):
+        raise ValueError(f'Soglia della fascia budget {fascia} non valida.')
+    return fascia, Fraction(str(soglia))
 
 
-def limite_scalato(euro, calendario):
-    return Fraction(euro) * calendario.D / 7
+def limite_persona(fascia, euro, calendario, kcal):
+    return euro if fascia is None else euro * Fraction(str(kcal)) * calendario.D / 1000
 
 
-def verifica_originale(piano, profilo, cal, step):
+def verifica_originale(piano, profilo, cal, kcal):
     spec = richiesta(profilo)
     if spec is None and 'budget' not in piano:
         return
-    if spec is not None and step == 0:
+    if spec is not None:
         fascia, euro = spec
-        blocco = piano.get('budget', {})
-        if (blocco.get('fascia') == fascia
-                and blocco.get('limite_eur') == float(limite_scalato(euro, cal))):
+        limite = limite_persona(fascia, euro, cal, kcal)
+        blocco = piano.get('budget')
+        if (isinstance(blocco, dict) and 'fascia' in blocco and blocco['fascia'] == fascia
+                and blocco.get('limite_eur') == float(limite)):
+            _verifica_costo(piano, limite, prezzi())
             return
     raise ValueError('Serve il budget originale del piano.')
 
@@ -137,7 +148,7 @@ def applica(w):
     if spec is not None:
         fascia, euro = spec
         cal = da_profilo(w.profilo)
-        limite = limite_scalato(euro, cal)
+        limite = limite_persona(fascia, euro, cal, w.profilo['kcal'])
         prima_esclusione = len(w.m.proto.constraints)
         costo, scala = espressione_costo(w, prezzi())
         indice = w.m.add(costo <= floor(limite * scala)).index
@@ -153,12 +164,17 @@ def annota_modello(out, w):
 def esito_budget(request, inizio, limite, minimo, status):
     from .servizio_ab import vuoto
 
-    frase = 'Con questo budget non riusciamo a preparare una settimana che rispetti le tue esigenze.'
+    intero, _, decimali = format(Decimal(minimo.numerator) / Decimal(minimo.denominator), 'f').partition('.')
+    decimali = decimali.rstrip('0').ljust(2, '0')
+    frase = (f'Con il budget indicato non riusciamo a preparare una settimana che rispetti le tue esigenze. '
+             f'Abbiamo trovato un piano da {intero},{decimali} € a settimana.')
     out = vuoto(request, 'INFEASIBLE', [], 0, (time.monotonic() - inizio) * 1000, frase)
     out.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
     out['motivo'].update(
         codice='BUDGET_TROPPO_BASSO', chiusura='impossibilita_dimostrata',
-        frase=frase, frase_en='We could not plan a week that meets your needs within this budget.',
+        frase=frase, frase_en=(
+            'We could not plan a week that meets your needs within this budget. '
+            f'We found a plan that costs €{intero}.{decimali} per week.'),
         spiegazione=[frase], limite_eur=float(limite), costo_minimo_eur=float(minimo),
         minimo_dimostrato=status == cp_model.OPTIMAL,
     )
@@ -203,21 +219,6 @@ def _disattiva_vincoli(modello, indici):
         vincolo.bool_and.literals.extend(())
 
 
-def _esito_concessioni(request, inizio):
-    from .due_fasi_calcio import _senza_piano
-
-    frase = ('Per preparare un piano servirebbero concessioni sulle regole. '
-             'Con il budget attivo, queste concessioni non sono ammesse.')
-    out = _senza_piano(request, inizio, 'INFEASIBLE')
-    out.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
-    out['motivo'].update(
-        codice=CODICE_CONCESSIONI, frase=frase, spiegazione=[frase],
-        frase_en=('A meal plan would require rule relaxations. '
-                  'Those relaxations are unavailable when a budget is active.'),
-    )
-    return out
-
-
 def concludi(w, request, inizio, scadenza, stato_tetto):
     """Controprova e costo minimo dopo una ricerca con tetto senza piano."""
     from .due_fasi_calcio import _senza_piano
@@ -237,39 +238,70 @@ def concludi(w, request, inizio, scadenza, stato_tetto):
     out = None
     if candidato is not None:
         valore = solver.value(b.costo)
-        prova['costo_trovato_eur'] = float(Fraction(valore, b.scala))
-        if valore <= b.tetto:
-            try:
+        costo = Fraction(valore, b.scala)
+        try:
+            _verifica_costo(candidato, costo, prezzi(), atteso=costo)
+            prova['costo_trovato_eur'] = float(costo)
+            if valore <= b.tetto:
                 out = completa_piano(request, w, inizio, scadenza, candidato, solver)
-            except RicontrolloBudget:
-                pass
-        elif (stato_tetto == 'INFEASIBLE' or stato_min == cp_model.OPTIMAL
-              or solver.best_objective_bound > b.tetto + 1):
-            out = esito_budget(request, inizio, b.limite, Fraction(valore, b.scala), stato_min)
-    elif stato_min == cp_model.INFEASIBLE and not esclusioni:
-        out = _esito_concessioni(request, inizio)
-    elif esclusioni and time.monotonic() < scadenza - .65:
-        # L'assenza di prezzi esclude ricette anche dopo aver rimosso il tetto.
-        # Per attribuire il conflitto alle regole serve la prova sul modello AB_0 puro.
-        _disattiva_vincoli(senza_tetto, esclusioni)
-        senza_tetto.clear_objective()
-        solver = nuovo_solver(scadenza - .35)
-        solver.parameters.num_workers = w.num_workers_ricerca
-        solver.parameters.max_time_in_seconds = max(.01, scadenza - time.monotonic() - .55)
-        stato_ab0 = solver.solve(senza_tetto)
-        prova['stato_ab0_senza_budget'] = stato_ab0.name
-        if stato_ab0 == cp_model.INFEASIBLE:
-            out = _esito_concessioni(request, inizio)
+            elif (stato_tetto == 'INFEASIBLE' or stato_min == cp_model.OPTIMAL
+                  or solver.best_objective_bound > b.tetto + 1):
+                out = esito_budget(request, inizio, b.limite, costo, stato_min)
+                prova['stato_con_tetto'] = 'INFEASIBLE'
+        except RicontrolloBudget:
+            prova['ricontrollo_costo'] = 'non_superato'
+    if stato_min == cp_model.INFEASIBLE:
+        prova['stato_con_tetto'] = 'INFEASIBLE'
+    if candidato is None:
+        if esclusioni:
+            _disattiva_vincoli(senza_tetto, esclusioni)
+            senza_tetto.clear_objective()
+            stato_libero, piano_libero, solver_libero = _risolvi(w, senza_tetto, request, inizio, scadenza)
+            prova['stato_senza_budget'] = stato_libero.name
+            if piano_libero is not None:
+                _, scoperti = costo_piano(piano_libero, prezzi())
+                prova['ingredienti_senza_prezzo'] = sorted(scoperti)
+                if not scoperti:
+                    valore = solver_libero.value(b.costo)
+                    costo = Fraction(valore, b.scala)
+                    try:
+                        _verifica_costo(piano_libero, costo, prezzi(), atteso=costo)
+                        if valore <= b.tetto and prova['stato_con_tetto'] != 'INFEASIBLE':
+                            out = completa_piano(request, w, inizio, scadenza, piano_libero, solver_libero)
+                        elif valore > b.tetto and prova['stato_con_tetto'] == 'INFEASIBLE':
+                            out = esito_budget(request, inizio, b.limite, costo, cp_model.FEASIBLE)
+                    except RicontrolloBudget:
+                        prova['ricontrollo_costo'] = 'non_superato'
+        else:
+            prova['stato_senza_budget'] = stato_min.name
     if out is None:
-        out = _senza_piano(request, inizio, 'UNKNOWN')
+        stato = 'INFEASIBLE' if prova.get('stato_senza_budget') == 'INFEASIBLE' else 'UNKNOWN'
+        out = _senza_piano(request, inizio, stato)
+        if prova.get('ingredienti_senza_prezzo') and prova['stato_con_tetto'] == 'INFEASIBLE':
+            out['motivo'].update(
+                chiusura='costo_non_verificabile',
+                spiegazione=['Il piano trovato senza il tetto contiene ingredienti senza prezzo verificabile.'],
+            )
+        elif prova.get('ricontrollo_costo') == 'non_superato':
+            out['motivo'].update(
+                chiusura='ricontrollo_costo_non_superato',
+                spiegazione=['Il costo del candidato non ha superato il ricontrollo.'],
+            )
     out['diagnostica']['budget_controprova'] = prova
     return out
 
 
-def annota(out, fascia, cal, limite, listino):
+def _verifica_costo(out, limite, listino, *, atteso=None):
     totale, scoperti = costo_piano(out, listino)
-    # Il modello è esatto. I numeri JSON delle porzioni passano attraverso float.
-    if scoperti or totale > limite + Fraction(1, 10**10):
+    if scoperti or totale > limite or atteso is not None and totale != atteso:
         raise RicontrolloBudget('Ricontrollo del budget non superato.')
+    return totale
+
+
+def annota(out, fascia, cal, limite, listino):
+    totale = _verifica_costo(out, limite, listino)
+    out.update(budget_fascia=fascia, budget_limite_euro_settimana=float(limite),
+               costo_piano_euro_settimana=float(totale))
     out['budget'] = {'fascia': fascia, 'quota_calorie': float(cal.D / 7),
-                     'limite_eur': float(limite), 'costo_eur': round(float(totale), 10)}
+                     'limite_eur': out['budget_limite_euro_settimana'],
+                     'costo_eur': out['costo_piano_euro_settimana']}

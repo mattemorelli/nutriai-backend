@@ -262,7 +262,7 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
     step = gradini.get(piano['gradino']['id'])
     if step is None:
         raise ValueError('Gradino originale del piano non riconosciuto.')
-    budget_ab.verifica_originale(piano, profilo, cal_prima, step)
+    budget_ab.verifica_originale(piano, profilo, cal_prima, kcal)
     dichiarate = piano.get('concessioni', [])
     concesse = frozenset(c['regola'] for c in dichiarate if c['regola'] in ab.RELAX)
     if not concesse <= ab.concessioni_attive({**profilo, 'kcal': kcal, 'calendario': cal_prima.come_dict()}, step):

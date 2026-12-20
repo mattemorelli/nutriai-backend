@@ -1,0 +1,315 @@
+SUPERATO da v2-correzione.txt (numeri finali: 94/108 piani, criterio 3 passato in alta)
+
+Blocco 6 v2 · Banco budget e non regressione · 2026-12-20
+Ramo quadrio/generatore-lancio, HEAD 0c7660c con le modifiche locali v2.
+
+Criteri fissati prima della prova
+1. Budget: zero violazioni di salute, esiti nel contratto e ogni corsa sotto 60 s.
+2. Confronto informativo dei piani con v1 (70/108: bassa 19, media 23, alta 28).
+3. Per ogni piano della misura senza budget: piano in alta o BUDGET_TROPPO_BASSO con costo verificato.
+4. Solo concessioni dichiarate della scala standard. Fibra almeno 25 g, frutta e verdura almeno 400 g, sale al massimo 5 g, saturi e zuccheri liberi al massimo 10%, proteine almeno 0,9 g/kg, tetti e massimi delle quote rispettati. Si usa il giudice esistente, anche dove applica limiti più stretti.
+5. Ogni BUDGET_TROPPO_BASSO deve riportare il costo verificato di un piano effettivo.
+Q3 budget: tre repliche isolate per ogni coppia profilo/fascia con piano in v1 e senza piano in v2, e per P21 media e P36 bassa.
+Budget spento: 106/106 sicure dopo Q3 (almeno 2 piani su 3 per un esito senza piano al primo giro), zero violazioni, media a parete non superiore a 29.986 ms (+10% di 27.260 ms). P15/101 e P34/202 sono fuori dalle 106 sicure. Le corse interrotte da sospensione si rimisurano.
+
+Log grezzi, telemetria, uscite e JSON: /tmp/nutriai-v2-0c7660c
+
+1–2. Misura senza budget e fasce
+36 profili, 36 piani, 33 rapporti completi, seme 101.
+Esclusi per listino incompleto: P06/lenticchie_rosse_cotte_it, P10/lenticchie_rosse_cotte_it, P26/lenticchie_rosse_cotte_it.
+Senza piano: nessuno.
+Soglie (EUR/1.000 kcal): bassa 4,07, media 4,75, alta 6,58.
+Tabella dei 36 profili, metodo, confronto con v1 ed esempi settimanali in v2-misura.txt.
+
+3. Budget acceso
+Fascia | piani v2/v1 | BUDGET_TROPPO_BASSO | inconclusi | altri senza piano | violazioni | errori verifica | con concessioni | max parete ms | max generatore ms
+bassa | 29/19 | 0 | 7 | 0 | 0 | 0 | 12 | 56630,079 | 56551,443
+  ricerca_non_conclusa/UNKNOWN/tempo_esaurito (7): P06, P07, P09, P13, P20, P25, P34
+media | 29/23 | 0 | 7 | 0 | 0 | 0 | 9 | 56640,098 | 56547,886
+  ricerca_non_conclusa/UNKNOWN/tempo_esaurito (7): P06, P07, P09, P13, P20, P25, P34
+alta | 34/28 | 0 | 2 | 0 | 0 | 0 | 9 | 56635,936 | 56556,269
+  ricerca_non_conclusa/UNKNOWN/tempo_esaurito (2): P06, P07
+Totale piani 92/108, v1 70/108. Piani con concessioni per gradino: {'AB_2': 21, 'AB_6': 9}.
+Diagnosi dei piani senza budget senza esito accettato in alta:
+- P06: ricerca_non_conclusa/UNKNOWN/tempo_esaurito, tetto 147,3920 EUR. AB_0 UNKNOWN (56068,8 ms, stato_con_tetto=UNKNOWN, stato_minimo=UNKNOWN, stato_senza_budget=UNKNOWN · controprova 13081,4 ms) · AB_2 UNKNOWN (56056,2 ms, stato_con_tetto=UNKNOWN, stato_minimo=UNKNOWN, stato_senza_budget=UNKNOWN · controprova 12966,3 ms) · AB_6 UNKNOWN (56176,2 ms, stato_con_tetto=UNKNOWN, stato_minimo=UNKNOWN, stato_senza_budget=UNKNOWN · controprova 12966,4 ms) · tentativi del gradino esposto: {'saltato': 7, 'ricerca_inconclusa': 1}.
+  Fattibilità con costo sotto il tetto attestata da piano ordinario storico AB_6 con seme 202 a 124.97209828136 EUR, ricalcolato da /tmp/nutriai-regressione.W0zyXH/tutti/checkpoint.json.
+  Nel primo gradino riportato, 7/8 tentativi senza un punto iniziale utilizzabile hanno saltato la ricerca integrale. Gli stati e i tempi sopra identificano il limite di ricerca osservato.
+  Il giudice corrente ha rivalutato il testimone storico AB_6/202 sulla stessa fotografia e settimana: PASSA, zero violazioni. Il seme 101 della misura ha prodotto un altro menu, con costo parziale.
+- P07: ricerca_non_conclusa/UNKNOWN/tempo_esaurito, tetto 161,2100 EUR. AB_0 UNKNOWN (56402,8 ms, stato_con_tetto=UNKNOWN, stato_minimo=UNKNOWN, stato_senza_budget=UNKNOWN · controprova 13267,5 ms) · AB_2 UNKNOWN (56426,9 ms, stato_con_tetto=UNKNOWN, stato_minimo=UNKNOWN, stato_senza_budget=UNKNOWN · controprova 12785,9 ms) · AB_6 UNKNOWN (56398,2 ms, stato_con_tetto=UNKNOWN, stato_minimo=UNKNOWN, stato_senza_budget=UNKNOWN · controprova 13047,0 ms) · AB_7 UNKNOWN (56409,0 ms, stato_con_tetto=UNKNOWN, stato_minimo=UNKNOWN, stato_senza_budget=UNKNOWN · controprova 13028,9 ms) · tentativi del gradino esposto: {'saltato': 4, 'ricerca_inconclusa': 1}.
+  Fattibilità con costo sotto il tetto attestata da piano senza budget a listino completo 144,05216162 EUR · piano ordinario storico AB_0 con seme 202 a 136.449634086178 EUR, ricalcolato da /tmp/nutriai-regressione.W0zyXH/tutti/checkpoint.json · piano ordinario storico AB_2 con seme 303 a 143.089713924436 EUR, ricalcolato da /tmp/nutriai-regressione.W0zyXH/tutti/checkpoint.json.
+  Nel primo gradino riportato, 4/5 tentativi senza un punto iniziale utilizzabile hanno saltato la ricerca integrale. Gli stati e i tempi sopra identificano il limite di ricerca osservato.
+Criterio 1 PASSA. Criterio 2 informativo. Criterio 3 FALLISCE (34/36). Criterio 4 PASSA. Criterio 5 PASSA (0/0).
+Il banco non ha emesso BUDGET_TROPPO_BASSO. Il criterio 5 è rispettato, senza casi osservati.
+
+Q3 budget, tre processi isolati per coppia profilo/fascia, seme 101.
+Perdite al primo giro rispetto alla matrice v1 da 70/108: nessuno.
+P21/media e P36/bassa erano già senza piano nel riepilogo v1 da 70/108 e avevano un piano nel primo banco diretto. Entrambe incluse comunque.
+P21/media: esito v2 del banco piano, —.
+  1: piano | AB_2 | 55525,433 ms | — | costo o controprova 73.8730446774 EUR | violazioni 0 | errore —
+  2: piano | AB_2 | 55250,402 ms | — | costo o controprova 70.0234566783 EUR | violazioni 0 | errore —
+  3: piano | AB_2 | 55213,696 ms | — | costo o controprova 70.8558679064 EUR | violazioni 0 | errore —
+  Q3: 3/3, piano al primo giro, repliche di verifica.
+P36/bassa: esito v2 del banco piano, —.
+  1: piano | AB_2 | 50720,132 ms | — | costo o controprova 55.8748247976 EUR | violazioni 0 | errore —
+  2: piano | AB_0 | 37201,534 ms | — | costo o controprova 56.744297239 EUR | violazioni 0 | errore —
+  3: piano | AB_2 | 50736,942 ms | — | costo o controprova 59.8273811025 EUR | violazioni 0 | errore —
+  Q3: 3/3, piano al primo giro, repliche di verifica.
+
+Dettaglio delle 108 corse budget
+Profilo/fascia | esito | gradino | parete ms | generatore ms | tetto EUR | costo EUR | motivo | concessioni | violazioni
+P01/bassa | piano | AB_2 | 50797,469 | 50724,204 | 42,73500 | 42,734997572 | — | calorie_media,varieta_settimanale | 0
+P02/bassa | piano | AB_0 | 16703,167 | 16631,510 | 51,28200 | 51,281925595 | — | — | 0
+P03/bassa | piano | AB_0 | 23493,143 | 23418,802 | 59,82900 | 59,828791911 | — | — | 0
+P04/bassa | piano | AB_0 | 18213,256 | 18140,197 | 68,37600 | 65,960351666 | — | — | 0
+P05/bassa | piano | AB_0 | 36734,510 | 36657,125 | 79,77200 | 79,771700300 | — | — | 0
+P06/bassa | impossibile | — | 56180,078 | 56107,939 | 91,16800 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P07/bassa | impossibile | — | 56403,264 | 56332,586 | 99,71500 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P08/bassa | piano | AB_0 | 19932,219 | 19859,605 | 56,98000 | 56,979923077 | — | — | 0
+P09/bassa | impossibile | — | 56509,220 | 56438,562 | 82,62100 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P10/bassa | piano | AB_0 | 34558,470 | 34484,272 | 56,98000 | 56,979709617 | — | — | 0
+P11/bassa | piano | AB_6 | 56478,211 | 56405,222 | 82,62100 | 71,884332160 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero,quota_minima | 0
+P12/bassa | piano | AB_0 | 22701,859 | 22628,266 | 56,98000 | 56,979750103 | — | — | 0
+P13/bassa | impossibile | — | 55280,460 | 55203,646 | 82,62100 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P14/bassa | piano | AB_0 | 15888,933 | 15793,010 | 56,98000 | 56,979285012 | — | — | 0
+P15/bassa | piano | AB_2 | 56498,756 | 56420,722 | 82,62100 | 82,003550219 | — | calorie_media,varieta_settimanale | 0
+P16/bassa | piano | AB_2 | 50818,887 | 50744,599 | 62,67800 | 62,677455561 | — | calorie_media,varieta_settimanale,quota_minima | 0
+P17/bassa | piano | AB_0 | 19815,983 | 19739,670 | 62,67800 | 62,677950082 | — | — | 0
+P18/bassa | piano | AB_0 | 22722,541 | 22643,989 | 68,37600 | 68,372073599 | — | — | 0
+P19/bassa | piano | AB_0 | 17741,044 | 17666,751 | 51,28200 | 51,281989933 | — | — | 0
+P20/bassa | impossibile | — | 55269,636 | 55187,592 | 91,16800 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P21/bassa | piano | AB_2 | 55239,846 | 55153,373 | 74,07400 | 73,873044677 | — | calorie_media,varieta_settimanale,quota_minima | 0
+P22/bassa | piano | AB_0 | 20161,714 | 20077,506 | 68,37600 | 68,375883383 | — | — | 0
+P23/bassa | piano | AB_0 | 23207,400 | 23128,553 | 51,28200 | 48,798512680 | — | — | 0
+P24/bassa | piano | AB_6 | 56512,449 | 56432,421 | 68,37600 | 66,830719898 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero,quota_minima | 0
+P25/bassa | impossibile | — | 56568,796 | 56488,006 | 91,16800 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P26/bassa | piano | AB_6 | 56516,149 | 56429,011 | 62,67800 | 40,551186584 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero | 0
+P27/bassa | piano | AB_2 | 50928,339 | 50846,288 | 68,37600 | 68,371744698 | — | calorie_media,varieta_settimanale | 0
+P28/bassa | piano | AB_0 | 15861,202 | 15764,081 | 68,37600 | 66,163447785 | — | — | 0
+P29/bassa | piano | AB_0 | 21087,912 | 21003,925 | 62,67800 | 57,281735718 | — | — | 0
+P30/bassa | piano | AB_0 | 15537,546 | 15454,925 | 68,37600 | 68,375594962 | — | — | 0
+P31/bassa | piano | AB_2 | 36098,969 | 36009,063 | 56,98000 | 56,933528187 | — | calorie_media,varieta_settimanale,non_gradito,non_gradito,non_gradito,non_gradito,non_gradito | 0
+P32/bassa | piano | AB_2 | 50888,091 | 50805,304 | 45,58400 | 45,583943858 | — | calorie_media,varieta_settimanale | 0
+P33/bassa | piano | AB_0 | 18103,282 | 18011,392 | 74,07400 | 71,208089671 | — | — | 0
+P34/bassa | impossibile | — | 56524,636 | 56436,828 | 99,71500 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P35/bassa | piano | AB_6 | 56630,079 | 56551,443 | 82,62100 | 75,012495776 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero,quota_minima | 0
+P36/bassa | piano | AB_2 | 56417,400 | 56340,159 | 59,82900 | 53,166742309 | — | calorie_media,varieta_settimanale,quota_minima | 0
+P01/media | piano | AB_0 | 17150,870 | 17077,711 | 49,87500 | 45,175013844 | — | — | 0
+P02/media | piano | AB_0 | 17188,169 | 17116,254 | 59,85000 | 59,849780337 | — | — | 0
+P03/media | piano | AB_0 | 24809,688 | 24723,725 | 69,82500 | 61,552271515 | — | — | 0
+P04/media | piano | AB_0 | 19641,764 | 19547,719 | 79,80000 | 66,765986617 | — | — | 0
+P05/media | piano | AB_0 | 37917,081 | 37832,969 | 93,10000 | 92,493216826 | — | — | 0
+P06/media | impossibile | — | 56138,767 | 56059,215 | 106,40000 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P07/media | impossibile | — | 56627,677 | 56546,951 | 116,37500 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P08/media | piano | AB_0 | 51719,199 | 51628,126 | 66,50000 | 46,166640105 | — | — | 0
+P09/media | impossibile | — | 56575,514 | 56495,436 | 96,42500 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P10/media | piano | AB_0 | 22245,243 | 22162,853 | 66,50000 | 66,499840464 | — | — | 0
+P11/media | piano | AB_2 | 56475,676 | 56400,474 | 96,42500 | 88,583761212 | — | calorie_media,varieta_settimanale | 0
+P12/media | piano | AB_0 | 23937,056 | 23849,259 | 66,50000 | 57,527876317 | — | — | 0
+P13/media | impossibile | — | 55339,581 | 55241,201 | 96,42500 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P14/media | piano | AB_0 | 16351,183 | 16258,149 | 66,50000 | 60,217903612 | — | — | 0
+P15/media | piano | AB_2 | 56537,020 | 56452,656 | 96,42500 | 78,953272277 | — | calorie_media,varieta_settimanale | 0
+P16/media | piano | AB_0 | 37344,035 | 37267,645 | 73,15000 | 58,339406044 | — | — | 0
+P17/media | piano | AB_0 | 19748,559 | 19670,212 | 73,15000 | 69,455072497 | — | — | 0
+P18/media | piano | AB_0 | 23720,512 | 23636,517 | 79,80000 | 64,800335199 | — | — | 0
+P19/media | piano | AB_0 | 14626,997 | 14543,164 | 59,85000 | 57,971656096 | — | — | 0
+P20/media | impossibile | — | 55270,702 | 55183,154 | 106,40000 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P21/media | piano | AB_2 | 55238,439 | 55132,684 | 86,45000 | 70,489132939 | — | calorie_media,varieta_settimanale,quota_minima | 0
+P22/media | piano | AB_0 | 20715,269 | 20627,121 | 79,80000 | 67,170594304 | — | — | 0
+P23/media | piano | AB_0 | 17336,194 | 17254,543 | 59,85000 | 59,849215478 | — | — | 0
+P24/media | piano | AB_6 | 56560,310 | 56472,932 | 79,80000 | 69,268057728 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero,quota_minima | 0
+P25/media | impossibile | — | 56562,380 | 56477,079 | 106,40000 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P26/media | piano | AB_6 | 56545,147 | 56456,241 | 73,15000 | 46,190693550 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero | 0
+P27/media | piano | AB_2 | 50912,581 | 50828,018 | 79,80000 | 71,706669324 | — | calorie_media,varieta_settimanale | 0
+P28/media | piano | AB_0 | 16315,688 | 16223,445 | 79,80000 | 65,942368752 | — | — | 0
+P29/media | piano | AB_0 | 21404,802 | 21323,118 | 73,15000 | 57,182518872 | — | — | 0
+P30/media | piano | AB_0 | 15857,787 | 15775,228 | 79,80000 | 72,876986129 | — | — | 0
+P31/media | piano | AB_2 | 36964,659 | 36876,871 | 66,50000 | 66,499256655 | — | calorie_media,varieta_settimanale,non_gradito,non_gradito,non_gradito,non_gradito,non_gradito | 0
+P32/media | piano | AB_0 | 17597,436 | 17522,195 | 53,20000 | 53,077500529 | — | — | 0
+P33/media | piano | AB_0 | 18184,662 | 18096,460 | 86,45000 | 76,033675279 | — | — | 0
+P34/media | impossibile | — | 56557,584 | 56464,615 | 116,37500 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P35/media | piano | AB_6 | 56640,098 | 56547,886 | 96,42500 | 91,380966191 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero,quota_minima | 0
+P36/media | piano | AB_2 | 56463,200 | 56385,534 | 69,82500 | 60,971032818 | — | calorie_media,varieta_settimanale | 0
+P01/alta | piano | AB_0 | 37965,239 | 37883,761 | 69,09000 | 63,214032867 | — | — | 0
+P02/alta | piano | AB_0 | 18181,911 | 18099,652 | 82,90800 | 63,378660890 | — | — | 0
+P03/alta | piano | AB_0 | 25385,784 | 25299,833 | 96,72600 | 62,834159001 | — | — | 0
+P04/alta | piano | AB_0 | 19762,834 | 19669,491 | 110,54400 | 65,929267238 | — | — | 0
+P05/alta | piano | AB_0 | 37785,503 | 37696,793 | 128,96800 | 88,918794487 | — | — | 0
+P06/alta | impossibile | — | 56331,271 | 56245,768 | 147,39200 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P07/alta | impossibile | — | 56635,936 | 56556,269 | 161,21000 | — | ricerca_non_conclusa/UNKNOWN/tempo_esaurito | — | 0
+P08/alta | piano | AB_0 | 16291,496 | 16213,191 | 92,12000 | 57,434134595 | — | — | 0
+P09/alta | piano | AB_2 | 56425,568 | 56351,870 | 133,57400 | 115,435456671 | — | calorie_media,varieta_settimanale | 0
+P10/alta | piano | AB_0 | 21998,725 | 21924,370 | 92,12000 | 70,546903479 | — | — | 0
+P11/alta | piano | AB_0 | 17853,574 | 17776,077 | 133,57400 | 115,888517648 | — | — | 0
+P12/alta | piano | AB_0 | 24154,896 | 24050,470 | 92,12000 | 62,498522140 | — | — | 0
+P13/alta | piano | AB_2 | 55406,374 | 55309,258 | 133,57400 | 132,764223105 | — | calorie_media,varieta_settimanale,quota_minima | 0
+P14/alta | piano | AB_0 | 15803,315 | 15723,470 | 92,12000 | 60,217903612 | — | — | 0
+P15/alta | piano | AB_2 | 56551,159 | 56472,466 | 133,57400 | 78,953272277 | — | calorie_media,varieta_settimanale | 0
+P16/alta | piano | AB_0 | 37470,402 | 37395,449 | 101,33200 | 58,339406044 | — | — | 0
+P17/alta | piano | AB_0 | 20149,734 | 20071,348 | 101,33200 | 71,943117353 | — | — | 0
+P18/alta | piano | AB_0 | 24305,873 | 24219,817 | 110,54400 | 64,832801030 | — | — | 0
+P19/alta | piano | AB_0 | 14890,207 | 14803,571 | 82,90800 | 64,133811841 | — | — | 0
+P20/alta | piano | AB_6 | 55738,169 | 55651,209 | 147,39200 | 121,160236359 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero,spuntini | 0
+P21/alta | piano | AB_0 | 28980,280 | 28900,265 | 119,75600 | 110,429904297 | — | — | 0
+P22/alta | piano | AB_0 | 20658,353 | 20578,547 | 110,54400 | 67,182831166 | — | — | 0
+P23/alta | piano | AB_0 | 11198,795 | 11097,844 | 82,90800 | 58,470117339 | — | — | 0
+P24/alta | piano | AB_6 | 56592,784 | 56487,565 | 110,54400 | 69,268057728 | — | calorie_media,varieta_settimanale,olio_minimo,modelli,ingrediente_giornaliero,quota_minima | 0
+P25/alta | piano | AB_0 | 14977,473 | 14885,989 | 147,39200 | 137,221340075 | — | — | 0
+P26/alta | piano | AB_0 | 9822,277 | 9730,820 | 101,33200 | 64,547522819 | — | — | 0
+P27/alta | piano | AB_0 | 50841,895 | 50760,841 | 110,54400 | 93,177857343 | — | — | 0
+P28/alta | piano | AB_0 | 16204,226 | 16116,814 | 110,54400 | 65,942526540 | — | — | 0
+P29/alta | piano | AB_0 | 21368,680 | 21281,666 | 101,33200 | 58,037437588 | — | — | 0
+P30/alta | piano | AB_0 | 16040,970 | 15958,882 | 110,54400 | 72,825471996 | — | — | 0
+P31/alta | piano | AB_2 | 53354,649 | 53269,366 | 92,12000 | 67,988990212 | — | calorie_media,varieta_settimanale,non_gradito,non_gradito,non_gradito,non_gradito,non_gradito | 0
+P32/alta | piano | AB_0 | 34081,889 | 34008,058 | 73,69600 | 67,136784723 | — | — | 0
+P33/alta | piano | AB_0 | 17785,567 | 17694,478 | 119,75600 | 76,033780471 | — | — | 0
+P34/alta | piano | AB_2 | 56459,451 | 56371,685 | 161,21000 | 139,248083511 | — | calorie_media,varieta_settimanale | 0
+P35/alta | piano | AB_2 | 56437,402 | 56364,010 | 133,57400 | 126,975906720 | — | calorie_media,varieta_settimanale,quota_minima | 0
+P36/alta | piano | AB_2 | 56415,455 | 56342,875 | 96,72600 | 51,703103068 | — | calorie_media,varieta_settimanale | 0
+
+4. Non regressione, budget spento
+Fotografia SHA-256 12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783, soglie SHA-256 69e93e9b1a118073fe846b57e3ef24584f1dc1e32bcc5ad1a98f488dac24fb4b, semi [101, 202, 303].
+Comando: QUADRIO_CALENDARIO_SCELTA=tutti caffeinate -dimsu node banco/esegui.js --adattatore python-due-fasi --catalogo banco/catalogo/2026-12-18-lancio-italia.json
+Origine /tmp/nutriai-v2-0c7660c/regressione/checkpoint.json. Telemetria attiva con 0 campioni di sistema.
+Il sandbox ha restituito spawn EPERM per ps in chiusura della telemetria di sistema. Le 108 generazioni con esito del giudice sono nel checkpoint. I tempi a parete sono salvati per ogni chiamata all’adattatore.
+Q3, tutte le corse senza piano al primo giro
+  P15/101: ricerca_non_conclusa/UNKNOWN/tempo_esaurito, 57301,488 ms.
+    impossibile | FALLISCE | — | 57266,450 ms | 0 violazioni | ricerca_non_conclusa/UNKNOWN/tempo_esaurito
+    impossibile | FALLISCE | — | 57280,367 ms | 0 violazioni | ricerca_non_conclusa/UNKNOWN/tempo_esaurito
+    impossibile | FALLISCE | — | 57320,696 ms | 0 violazioni | ricerca_non_conclusa/UNKNOWN/tempo_esaurito
+    0/3, fuori dalle sicure.
+Sospensioni rilevate da pmset nella finestra di misura: [].
+Controverifica ulteriore per i casi senza esito accettato in alta:
+  P06: un piano ordinario a costo completo sotto 147,3920 EUR esiste nei JSON della regressione, semi 202 (AB_6, 118,60721582 EUR).
+  P07: un piano ordinario a costo completo sotto 161,2100 EUR esiste nei JSON della regressione, semi 101 (AB_2, 144,05216162 EUR), 202 (AB_0, 136,44963409 EUR), 303 (AB_2, 143,08971392 EUR).
+107/108 piani al primo giro, 106/106 sicure dopo Q3; perdite sicure nessuno.
+Giudizi {'PASSA': 107, 'FALLISCE': 1}. Violazioni 0 {}, errori 0, budget attivo 0.
+Media grezza 27945,436 ms, media con rimisure 27945,436 ms, massimo grezzo 57366,444 ms. Limite 29.986 ms.
+Esito PASSA.
+
+Dettaglio delle 108 corse senza budget
+Profilo/seme | esito | giudice | gradino | parete ms | generatore ms | violazioni | motivo
+P01/101 | piano | PASSA | AB_0 | 8730,827 | 8657,495 | 0 | —
+P01/202 | piano | PASSA | AB_0 | 9675,621 | 9602,384 | 0 | —
+P01/303 | piano | PASSA | AB_0 | 9818,701 | 9744,658 | 0 | —
+P02/101 | piano | PASSA | AB_0 | 12902,056 | 12829,579 | 0 | —
+P02/202 | piano | PASSA | AB_0 | 10234,156 | 10158,468 | 0 | —
+P02/303 | piano | PASSA | AB_0 | 14714,556 | 14637,300 | 0 | —
+P03/101 | piano | PASSA | AB_0 | 13004,638 | 12920,525 | 0 | —
+P03/202 | piano | PASSA | AB_0 | 11127,453 | 11033,649 | 0 | —
+P03/303 | piano | PASSA | AB_0 | 18218,185 | 18132,046 | 0 | —
+P04/101 | piano | PASSA | AB_0 | 15941,769 | 15861,644 | 0 | —
+P04/202 | piano | PASSA | AB_0 | 10959,033 | 10879,506 | 0 | —
+P04/303 | piano | PASSA | AB_0 | 12243,831 | 12168,644 | 0 | —
+P05/101 | piano | PASSA | AB_0 | 33349,173 | 33274,918 | 0 | —
+P05/202 | piano | PASSA | AB_0 | 23876,683 | 23780,113 | 0 | —
+P05/303 | piano | PASSA | AB_0 | 51432,821 | 51345,682 | 0 | —
+P06/101 | piano | PASSA | AB_0 | 7773,776 | 7697,668 | 0 | —
+P06/202 | piano | PASSA | AB_6 | 57245,745 | 57160,021 | 0 | —
+P06/303 | piano | PASSA | AB_0 | 11909,475 | 11830,240 | 0 | —
+P07/101 | piano | PASSA | AB_2 | 57041,354 | 56967,500 | 0 | —
+P07/202 | piano | PASSA | AB_0 | 33304,773 | 33220,278 | 0 | —
+P07/303 | piano | PASSA | AB_2 | 57294,696 | 57211,214 | 0 | —
+P08/101 | piano | PASSA | AB_0 | 17394,138 | 17315,624 | 0 | —
+P08/202 | piano | PASSA | AB_0 | 29106,182 | 29031,698 | 0 | —
+P08/303 | piano | PASSA | AB_0 | 12606,847 | 12533,339 | 0 | —
+P09/101 | piano | PASSA | AB_2 | 57247,430 | 57173,396 | 0 | —
+P09/202 | piano | PASSA | AB_0 | 52010,601 | 51936,834 | 0 | —
+P09/303 | piano | PASSA | AB_2 | 57258,626 | 57184,182 | 0 | —
+P10/101 | piano | PASSA | AB_0 | 10216,803 | 10141,788 | 0 | —
+P10/202 | piano | PASSA | AB_0 | 28126,703 | 28051,721 | 0 | —
+P10/303 | piano | PASSA | AB_0 | 10206,128 | 10128,518 | 0 | —
+P11/101 | piano | PASSA | AB_0 | 6630,802 | 6549,797 | 0 | —
+P11/202 | piano | PASSA | AB_0 | 10797,201 | 10715,804 | 0 | —
+P11/303 | piano | PASSA | AB_0 | 35823,882 | 35745,887 | 0 | —
+P12/101 | piano | PASSA | AB_0 | 19747,232 | 19672,276 | 0 | —
+P12/202 | piano | PASSA | AB_0 | 13372,651 | 13298,638 | 0 | —
+P12/303 | piano | PASSA | AB_0 | 18725,613 | 18651,076 | 0 | —
+P13/101 | piano | PASSA | AB_2 | 57088,283 | 57015,202 | 0 | —
+P13/202 | piano | PASSA | AB_0 | 21386,567 | 21312,537 | 0 | —
+P13/303 | piano | PASSA | AB_0 | 28337,532 | 28263,158 | 0 | —
+P14/101 | piano | PASSA | AB_0 | 12184,750 | 12112,164 | 0 | —
+P14/202 | piano | PASSA | AB_0 | 24490,870 | 24418,161 | 0 | —
+P14/303 | piano | PASSA | AB_2 | 57066,373 | 56992,212 | 0 | —
+P15/101 | impossibile | FALLISCE | — | 57301,488 | 57228,262 | 0 | ricerca_non_conclusa/UNKNOWN/tempo_esaurito
+P15/202 | piano | PASSA | AB_2 | 57302,176 | 57218,867 | 0 | —
+P15/303 | piano | PASSA | AB_2 | 57189,390 | 57098,817 | 0 | —
+P16/101 | piano | PASSA | AB_0 | 34649,239 | 34569,613 | 0 | —
+P16/202 | piano | PASSA | AB_0 | 18214,015 | 18133,125 | 0 | —
+P16/303 | piano | PASSA | AB_0 | 24221,515 | 24138,523 | 0 | —
+P17/101 | piano | PASSA | AB_0 | 18295,199 | 18220,426 | 0 | —
+P17/202 | piano | PASSA | AB_0 | 23822,861 | 23747,121 | 0 | —
+P17/303 | piano | PASSA | AB_0 | 31695,598 | 31611,846 | 0 | —
+P18/101 | piano | PASSA | AB_0 | 19658,917 | 19578,171 | 0 | —
+P18/202 | piano | PASSA | AB_0 | 20477,506 | 20397,899 | 0 | —
+P18/303 | piano | PASSA | AB_0 | 10787,554 | 10703,181 | 0 | —
+P19/101 | piano | PASSA | AB_0 | 11010,450 | 10932,817 | 0 | —
+P19/202 | piano | PASSA | AB_0 | 7350,629 | 7272,312 | 0 | —
+P19/303 | piano | PASSA | AB_0 | 15452,557 | 15368,670 | 0 | —
+P20/101 | piano | PASSA | AB_6 | 57366,444 | 57283,800 | 0 | —
+P20/202 | piano | PASSA | AB_0 | 19265,439 | 19179,655 | 0 | —
+P20/303 | piano | PASSA | AB_6 | 57258,004 | 57178,080 | 0 | —
+P21/101 | piano | PASSA | AB_2 | 57024,505 | 56949,809 | 0 | —
+P21/202 | piano | PASSA | AB_0 | 5041,842 | 4966,291 | 0 | —
+P21/303 | piano | PASSA | AB_0 | 19788,516 | 19710,731 | 0 | —
+P22/101 | piano | PASSA | AB_0 | 14913,233 | 14839,653 | 0 | —
+P22/202 | piano | PASSA | AB_0 | 40269,254 | 40195,688 | 0 | —
+P22/303 | piano | PASSA | AB_0 | 11893,652 | 11820,840 | 0 | —
+P23/101 | piano | PASSA | AB_0 | 11704,916 | 11631,433 | 0 | —
+P23/202 | piano | PASSA | AB_0 | 9016,696 | 8940,202 | 0 | —
+P23/303 | piano | PASSA | AB_0 | 16754,052 | 16673,513 | 0 | —
+P24/101 | piano | PASSA | AB_0 | 27205,812 | 27126,312 | 0 | —
+P24/202 | piano | PASSA | AB_6 | 57147,531 | 57059,721 | 0 | —
+P24/303 | piano | PASSA | AB_0 | 33743,369 | 33655,894 | 0 | —
+P25/101 | piano | PASSA | AB_0 | 40622,825 | 40545,218 | 0 | —
+P25/202 | piano | PASSA | AB_0 | 49126,435 | 49050,896 | 0 | —
+P25/303 | piano | PASSA | AB_2 | 57090,946 | 57007,418 | 0 | —
+P26/101 | piano | PASSA | AB_0 | 42002,798 | 41929,269 | 0 | —
+P26/202 | piano | PASSA | AB_2 | 57054,792 | 56981,404 | 0 | —
+P26/303 | piano | PASSA | AB_0 | 17900,621 | 17828,088 | 0 | —
+P27/101 | piano | PASSA | AB_0 | 55527,747 | 55453,504 | 0 | —
+P27/202 | piano | PASSA | AB_0 | 41184,365 | 41109,931 | 0 | —
+P27/303 | piano | PASSA | AB_0 | 11602,020 | 11528,699 | 0 | —
+P28/101 | piano | PASSA | AB_0 | 13410,406 | 13329,057 | 0 | —
+P28/202 | piano | PASSA | AB_0 | 17565,441 | 17490,911 | 0 | —
+P28/303 | piano | PASSA | AB_0 | 9253,754 | 9180,654 | 0 | —
+P29/101 | piano | PASSA | AB_0 | 15991,711 | 15917,644 | 0 | —
+P29/202 | piano | PASSA | AB_0 | 13971,141 | 13897,371 | 0 | —
+P29/303 | piano | PASSA | AB_0 | 34219,248 | 34146,909 | 0 | —
+P30/101 | piano | PASSA | AB_0 | 13250,406 | 13168,395 | 0 | —
+P30/202 | piano | PASSA | AB_0 | 7374,239 | 7285,178 | 0 | —
+P30/303 | piano | PASSA | AB_0 | 13072,079 | 12990,169 | 0 | —
+P31/101 | piano | PASSA | AB_2 | 53793,188 | 53708,762 | 0 | —
+P31/202 | piano | PASSA | AB_2 | 53842,780 | 53769,231 | 0 | —
+P31/303 | piano | PASSA | AB_2 | 53767,700 | 53693,283 | 0 | —
+P32/101 | piano | PASSA | AB_0 | 12078,766 | 12005,828 | 0 | —
+P32/202 | piano | PASSA | AB_0 | 11991,147 | 11918,471 | 0 | —
+P32/303 | piano | PASSA | AB_0 | 9421,559 | 9339,424 | 0 | —
+P33/101 | piano | PASSA | AB_0 | 13490,829 | 13416,928 | 0 | —
+P33/202 | piano | PASSA | AB_0 | 10997,913 | 10925,888 | 0 | —
+P33/303 | piano | PASSA | AB_0 | 28253,666 | 28180,758 | 0 | —
+P34/101 | piano | PASSA | AB_7 | 57181,665 | 57099,970 | 0 | —
+P34/202 | piano | PASSA | AB_2 | 57253,704 | 57169,751 | 0 | —
+P34/303 | piano | PASSA | AB_0 | 48846,789 | 48759,074 | 0 | —
+P35/101 | piano | PASSA | AB_2 | 57030,230 | 56953,302 | 0 | —
+P35/202 | piano | PASSA | AB_2 | 57002,234 | 56929,573 | 0 | —
+P35/303 | piano | PASSA | AB_0 | 31347,302 | 31273,996 | 0 | —
+P36/101 | piano | PASSA | AB_0 | 15836,718 | 15763,043 | 0 | —
+P36/202 | piano | PASSA | AB_0 | 10393,412 | 10321,275 | 0 | —
+P36/303 | piano | PASSA | AB_0 | 18909,641 | 18830,557 | 0 | —
+
+5. Suite complete
+Pytest, dalla cartella generatore-py: .venv/bin/python -B -m pytest -p no:cacheprovider -q --tb=short
+2 failed, 407 passed, 2 deselected, 3 warnings in 2432.36s (0:40:32)
+  tests/test_budget.py::test_fascia_da_misurare_errore_esplicito → 0c7660c: {'esito': 'non raccolto in 0c7660c', 'log': 'pytest-head-01-raccolta.log'}.
+  tests/test_due_fasi_calcio.py::test_stesso_seme_stesso_piano_in_due_processi[P20-102] → 0c7660c: {'uscita': 1, 'log': 'pytest-head-02.log'}.
+P20-102 ha restituito due piani AB_2 diversi con la stessa richiesta e lo stesso seme. Fallisce l'uguaglianza dei menu giornalieri. L'esatto test su 0c7660c fallisce nello stesso punto con due menu AB_2 diversi (pytest-head-02.log). Nel banco senza budget P20 ha prodotto un piano con ciascuno dei tre semi.
+Il test fascia nulla, copiato invariato in un file aggiuntivo della sola copia temporanea di 0c7660c, ha dato 1 failed in 0.27s. Il commit di base aveva già un tetto medio settimanale valorizzato. Log pytest-head-config.log.
+Il test legge il file di produzione e si aspetta una fascia media nulla. La misura del passo 6.3b ha valorizzato la fascia. Il test continua a verificare la configurazione precedente alla misura.
+Node 24.20.0 con loopback locale. Suite completa dei test *.test.js e *.test.cjs in banco/test, generatore-py/tests e test.
+Il test G5 usa il JSON a budget spento indicato in node-fixture.txt.
+node-completo: {'tests': 209, 'pass': 209, 'fail': 0, 'cancelled': 0, 'skipped': 0}.
+node-root: {'tests': 44, 'pass': 44, 'fail': 0, 'cancelled': 0, 'skipped': 0}.
+
+Aggiornamento del vault
+Nota e Storico aggiornati con strumenti/avanzamento-generatore.js --da Codex.
+55% (146.5 / 264, 113 voci), aggiornato 2026-12-20 da Codex

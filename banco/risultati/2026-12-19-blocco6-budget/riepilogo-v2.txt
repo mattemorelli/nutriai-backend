@@ -1,0 +1,53 @@
+Blocco 6 v2 · Risultati finali del banco archiviato
+
+Budget acceso, seme 101, settimana del 14 dicembre 2026, calendario «tutti».
+I conteggi e i tempi vengono dai 108 JSON della prova finale. Il costo dei
+94 piani è stato ricalcolato esattamente sul listino e sui grammi dei JSON.
+Tutti rientrano nel tetto, tutti usano gradini e concessioni della scala standard.
+
+Fascia | Soglia €/1.000 kcal | Piani | Inconclusi | Media parete ms | Max parete ms | Max generatore ms
+Bassa  | 4,07 | 29/36 | 7 | 40.357,927 | 56.919,022 | 56.838,440
+Media  | 4,75 | 29/36 | 7 | 36.851,319 | 56.853,666 | 56.777,273
+Alta   | 6,58 | 36/36 | 0 | 34.090,483 | 56.912,666 | 56.830,301
+Totale |      | 94/108 | 14 | 37.099,910 | 56.919,022 | 56.838,440
+
+Bassa e media: P06, P07, P09, P13, P20, P25 e P34 in ciascuna fascia.
+Le 14 corse hanno esito ricerca_non_conclusa, stato UNKNOWN e motivo
+tempo_esaurito. Le coppie profilo/fascia passano al Blocco 3b.
+Alta: nessun inconcluso.
+
+Soglie da confermare. La misura ha prodotto 36 piani con un solo seme (101)
+e una sola settimana (2026-12-14), di cui 33 con listino completo. P06, P10
+e P26 contenevano lenticchie rosse cotte senza prezzo. P10/P50/P90 derivano
+da interpolazione lineare dei rapporti completi e sono arrotondati per
+eccesso al centesimo.
+
+Criteri finali. I numeri 6 e 7 identificano le due verifiche aggiuntive
+riportate dopo i criteri numerati 1–5 nel resoconto originale.
+1. PASSA. Zero violazioni, errori di contratto e corse oltre 60 s.
+2. INFORMATIVO. 94/108 piani, contro 92/108 della prima v2 e 70/108 della v1.
+3. PASSA. 36/36 piani in alta per i 36 profili con piano nella misura.
+4. PASSA. 94/94 piani con gradino e concessioni nella scala standard.
+5. PASSA. 0 esiti BUDGET_TROPPO_BASSO emessi, 0 casi osservati da verificare.
+6. PASSA. Q3 budget: confermate 92/92 coppie profilo/fascia della prima v2 al primo giro.
+7. PASSA. Budget spento: 107/108 piani al primo giro, 106/106 corse sicure
+   dopo Q3, zero violazioni. P20/303 promosso in 2 repliche su 3. Media a
+   parete 27.432,839 ms su un limite di 29.986 ms, massimo 57.312,337 ms.
+
+Fonti: v2-correzione.txt §§ 4–5 e v2-misura.txt, fasce.json e JSON delle corse
+in /tmp/nutriai-v2-correzione.ei6VLf/quadrio-budget-umE3Y9. Le verifiche
+sui JSON archiviati sono state eseguite senza rilanciare il banco.
+
+Verifiche del codice dopo la revisione
+Q8: 10 falliti e 8 passati prima delle correzioni, 18 passati dopo.
+La selezione copre soglie provvisorie, tetto esatto anche per scarti di
+0,0000000001 €, messaggi IT/EN per un costo non dimostrato minimo, tempo
+residuo insufficiente e chiusura della sessione quando entro() solleva.
+Il controllo della scala Node è stato provato su casi validi e non validi
+e rieseguito sui 94 piani archiviati. I tre test HTTP locali sono passati.
+Pytest mirato: 129 passati, 3 avvisi, 381,36 s. Moduli test_budget,
+test_cambio_pasto, test_sostituzioni_ab, test_due_fasi_calcio,
+test_coordinatore_prova_infeasible e test_partenze_gradini.
+Node completo con loopback: 210 passati su 211. H4/P31 a budget spento
+ha superato 30 s, un difetto già registrato nello Storico del generatore.
+La replica isolata di H4/P31 con lo stesso test e la stessa soglia è passata.
