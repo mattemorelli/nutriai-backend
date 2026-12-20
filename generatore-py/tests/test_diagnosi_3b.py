@@ -120,3 +120,17 @@ def test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo(diagnos
     assert not motivo['minimo_dimostrato']
     integrali[0]['modalita'] = 'senza_tetto'
     assert diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168) is None
+
+
+def test_impronta_copre_i_vincoli_indipendentemente_da_hint_e_obiettivo(diagnosi):
+    m = cp_model.CpModel()
+    x = m.new_bool_var('x')
+    m.add(x == 1)
+    impronta = diagnosi.impronta_integrale(m)
+    m.add_hint(x, 0)
+    m.minimize(x)
+    originale = str(m.proto)
+    assert diagnosi.impronta_integrale(m) == impronta
+    assert str(m.proto) == originale
+    m.add(x == 0)
+    assert diagnosi.impronta_integrale(m) != impronta

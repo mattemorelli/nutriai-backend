@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 import copy
 import gzip
+from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
@@ -71,6 +72,14 @@ def risolvi(modello, seme, scadenza, *, workers=6, ordine_alternativo=False):
                     'variabili': len(modello.proto.variables), 'vincoli': len(modello.proto.constraints),
                     'seme_solver': seme, 'ordine_alternativo': ordine_alternativo,
                     'worker': workers, 'limite_solver_s': round(residuo, 3)}
+
+
+def impronta_integrale(modello):
+    """Identifica gli stessi domini e vincoli anche con una ricerca diversa."""
+    copia = modello.clone()
+    copia.clear_hints()
+    copia.clear_objective()
+    return sha256(str(copia.proto).encode()).hexdigest()
 
 
 def senza_regola(modello, indici):
@@ -174,7 +183,8 @@ def replay(req, cat, tipo, secondi, archivio, cartella):
                 w.m.minimize(w.budget.costo)
             solver, dato = risolvi(w.m, seme, min(fine, time.monotonic() + (21 if tipo == PASTI else 36)),
                                   ordine_alternativo=seme != 101)
-            dato.update(modalita=modalita, gradino=passo, hint=len(hint))
+            dato.update(modalita=modalita, gradino=passo, hint=len(hint),
+                        impronta_modello=impronta_integrale(w.m))
             integrali.append(dato)
             if dato['stato'] in SOLUZIONI:
                 piano = servizio_ab.verifica_e_formatta(req, w, t0, [], ab.scelte_risolte(w, solver),
