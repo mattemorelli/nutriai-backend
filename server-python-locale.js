@@ -52,7 +52,7 @@ function richiestaProfilo(body, fotografia, fotografia_sha256) {
     minutiForza: profilo.forza_min_settimana,
   });
   const opzioni = {};
-  for (const campo of ['sostenibili']) {
+  for (const campo of ['riuso_ingredienti', 'sostenibili']) {
     if (!Object.hasOwn(body, campo)) continue;
     if (typeof body[campo] !== 'boolean') {
       throw new ErroreRichiesta(400, `${campo} deve essere un booleano.`);

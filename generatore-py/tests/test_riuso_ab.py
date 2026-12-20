@@ -52,3 +52,39 @@ def test_non_perde_varieta_ne_copertura_verificabile_ne_micronutrienti():
 def test_il_piano_invariato_resta_sempre_un_esito_ammesso():
     p,c=fixture();before=misure(p,c);original=copy.deepcopy(before)
     assert non_peggiora(before,copy.deepcopy(before),P) and before==original
+
+
+def test_avanzi_usano_solo_confezioni_documentate():
+    p, cat = fixture()
+    cat.foods['b']['peso_pezzo_g'] = 999
+    misurato = misure(p, cat, confezioni={'b': 75})
+    assert misurato['avanzi_confezioni_g'] == 25
+    assert misurato['alimenti_senza_confezione'] == ['a']
+
+
+def test_rifiuta_una_ripetizione_in_piu_anche_a_varieta_invariata():
+    p, cat = fixture()
+    before = misure(p, cat)
+    after = copy.deepcopy(before)
+    after['piatti_ripetuti'] = 1
+    assert not non_peggiora(before, after, P)
+
+
+def test_il_riuso_fuori_budget_conserva_il_piano_valido(monkeypatch):
+    from quadrio_gen import budget_ab, riuso_ab, servizio_ab
+
+    base = {'diagnostica': {}, 'giorni': []}
+    candidato = {'diagnostica': {'riuso_ingredienti': {'applicato': True}}, 'giorni': []}
+    solver = object()
+
+    def annota(out, _):
+        if out is candidato:
+            raise budget_ab.RicontrolloBudget()
+        out['budget'] = {'costo_eur': 1}
+
+    monkeypatch.setattr(riuso_ab, 'ottimizza', lambda *_: (candidato, object()))
+    monkeypatch.setattr(budget_ab, 'annota_modello', annota)
+    out = servizio_ab.completa_piano({'riuso_ingredienti': True}, NS(budget=True), 0, 0, base, solver)
+    assert out is base
+    assert out['budget']['costo_eur'] == 1
+    assert out['diagnostica']['riuso_ingredienti']['applicato'] is False

@@ -1,10 +1,13 @@
 """Riuso prudente: stessi principali, salute e varietà almeno come nel piano base."""
 import copy
 import math
+import json
 import re
 import time
 from collections import Counter,defaultdict
 from fractions import Fraction as F
+from functools import lru_cache
+from pathlib import Path
 from math import ceil,lcm
 from ortools.sat.python import cp_model
 from .solve_scadenza import nuovo_solver
@@ -19,13 +22,36 @@ from .blocchi_ab import riordina,verifica_piano
 from .storico_ab import riepilogo
 
 
-def misure(plan,cat,people=1):
+@lru_cache
+def pesi_confezioni():
+    percorso = Path(__file__).parents[1] / 'dati' / 'confezioni-riuso.json'
+    dati = json.loads(percorso.read_text(encoding='utf-8'))
+    return {fid: voce['grammi'] for fid, voce in dati.items()}
+
+
+def avanzi_confezioni(foods, confezioni, people):
+    resti = {}
+    for fid, g in foods.items():
+        if fid in confezioni:
+            peso = confezioni[fid]
+            massa = round(g * people, 6)
+            resti[fid] = round(ceil(massa / peso) * peso - massa, 6)
+    return {
+        'avanzi_confezioni_g': round(sum(resti.values()), 6),
+        'avanzi_confezioni_per_alimento_g': resti,
+        'alimenti_senza_confezione': sorted(foods.keys() - confezioni.keys()),
+    }
+
+
+def misure(plan,cat,people=1,*,confezioni=None):
     foods=Counter();micro=Counter();unknown=Counter();days=[];var=defaultdict(set);scores=[];grain=0;whole=0;processed=0;red=0;lookup={r.riga['id']:r.riga for r in cat.ricette}
+    ripetizioni = Counter()
     for day in plan['giorni']:
         if not day['pasti']:continue
         fv=0;free=0
         for meal in day['pasti']:
             for dish in meal['piatti']:
+                ripetizioni[dish['dish_id']] += 1
                 var[dish['slot']].add(dish['dish_id']);scores.append((lookup.get(dish['dish_id'])or{'health_score':8.5})['health_score'])
                 for i in dish['ingredienti']:
                     fid=i['food_id'];g=i['grammi'];f=cat.foods[fid]
@@ -53,7 +79,11 @@ def misure(plan,cat,people=1):
             unknown_pieces+=g*people;continue
         mass=round(g*people,6);number=max(1,ceil((mass-1e-7)/piece));left=max(0,number*piece-mass);remainder+=left
         pieces.append({'food_id':fid,'grammi_totali':mass,'peso_pezzo_g':piece,'pezzi_nominali':number,'resto_nominale_g':left})
-    return {'ingredienti_diversi':len(foods),'food_id':sorted(foods),'resto_nominale_pezzi_g':remainder,'grammi_pezzi_non_misurabili':unknown_pieces,'pezzi':pieces,'giorni':days,'micronutrienti_noti':dict(micro),'percentuale_grammi_ignoti':{f:100*unknown[f]/sum(foods.values())for f in [*MICRO,*AI]},'varieta_per_slot':{s:len(ids)for s,ids in var.items()},'salute_media':sum(scores)/len(scores),'integrali_frazione':whole/grain if grain else 0,'carni_trasformate_g':processed,'carne_rossa_g':red}
+    return {'piatti_ripetuti': sum(n > 1 for n in ripetizioni.values()),
+            'ripetizioni': sum(n - 1 for n in ripetizioni.values()),
+            'massimo_ripetizioni_piatto': max(ripetizioni.values(), default=0),
+            **avanzi_confezioni(foods, confezioni if confezioni is not None else {}, people),
+            'ingredienti_diversi':len(foods),'food_id':sorted(foods),'resto_nominale_pezzi_g':remainder,'grammi_pezzi_non_misurabili':unknown_pieces,'pezzi':pieces,'giorni':days,'micronutrienti_noti':dict(micro),'percentuale_grammi_ignoti':{f:100*unknown[f]/sum(foods.values())for f in [*MICRO,*AI]},'varieta_per_slot':{s:len(ids)for s,ids in var.items()},'salute_media':sum(scores)/len(scores),'integrali_frazione':whole/grain if grain else 0,'carni_trasformate_g':processed,'carne_rossa_g':red}
 
 
 def non_peggiora(before,after,p):
@@ -63,6 +93,8 @@ def non_peggiora(before,after,p):
     if after['grammi_pezzi_non_misurabili']>before['grammi_pezzi_non_misurabili']+1e-7:return False
     if after['carni_trasformate_g']>before['carni_trasformate_g']+1e-7 or after['carne_rossa_g']>before['carne_rossa_g']+1e-7:return False
     if after['salute_media']+1e-7<before['salute_media']or after['integrali_frazione']+1e-7<before['integrali_frazione']:return False
+    if any(after[f] > before[f] for f in ('piatti_ripetuti', 'ripetizioni', 'massimo_ripetizioni_piatto')):
+        return False
     if any(after['varieta_per_slot'].get(s,0)<n for s,n in before['varieta_per_slot'].items()):return False
     if any(after['micronutrienti_noti'].get(f,0)+1e-5<min(before['micronutrienti_noti'].get(f,0),goals[f])for f in goals):return False
     if any(after['percentuale_grammi_ignoti'][f]>before['percentuale_grammi_ignoti'][f]+1e-7 for f in goals):return False
@@ -79,10 +111,18 @@ def ottimizza(w,original,base,deadline,budget=2.5):
     if isinstance(people,bool)or not isinstance(people,int)or not 1<=people<=12:raise ValueError('household_size non valido per il riuso')
     D=w.D
     if not D:return base,original
-    before=misure(base,w.catalogo,people);deadline=min(deadline,start+budget)
+    confezioni = pesi_confezioni()
+    before=misure(base,w.catalogo,people,confezioni=confezioni);deadline=min(deadline,start+budget)
     def finish(out,solver,status,applied=False):
-        after=misure(out,w.catalogo,people)
-        out['diagnostica']['riuso_ingredienti']={'applicato':applied,'status':status,'prima':before['ingredienti_diversi'],'dopo':after['ingredienti_diversi'],'resto_pezzi_prima_g':before['resto_nominale_pezzi_g'],'resto_pezzi_dopo_g':after['resto_nominale_pezzi_g'],'pezzi_non_misurabili_prima_g':before['grammi_pezzi_non_misurabili'],'pezzi_non_misurabili_dopo_g':after['grammi_pezzi_non_misurabili'],'principali_invariati':True,'salute_varieta_ricontrollate':True,'tempo_ms':(time.monotonic()-start)*1000}
+        after = misure(out, w.catalogo, people, confezioni=confezioni) if applied else before
+        out['diagnostica']['riuso_ingredienti'] = {
+            'applicato': applied, 'status': status,
+            'prima': before['ingredienti_diversi'], 'dopo': after['ingredienti_diversi'],
+            'avanzi_confezioni_prima_g': before['avanzi_confezioni_g'],
+            'avanzi_confezioni_dopo_g': after['avanzi_confezioni_g'],
+            'principali_invariati': True, 'salute_varieta_ricontrollate': True,
+            'tempo_ms': (time.monotonic() - start) * 1000,
+        }
         return out,solver
     if deadline-time.monotonic()<.4:return finish(base,original,'NON_TENTATO_TEMPO')
     component_ids=['componente:'+fid for fid,f in w.catalogo.foods.items()if f.get('componente_colazione')]
@@ -129,8 +169,9 @@ def ottimizza(w,original,base,deadline,budget=2.5):
         if history:m.add(lin(history)<=sum(c*original.value(x)for x,c in history))
         remainders=[];max_left=0
         for fid,rows in masses.items():
-            f=w.catalogo.foods[fid];piece=f.get('peso_pezzo_g')
-            if f.get('unita')!='pezzi'or not isinstance(piece,(int,float))or isinstance(piece,bool)or not math.isfinite(piece)or piece<=0:continue
+            piece = confezioni.get(fid)
+            if piece is None:
+                continue
             den=lcm(*[c.denominator for x,c in rows],F(str(piece)).denominator);unit=int(F(str(piece))*den)
             tt=[(x,int(c*den)*people)for x,c in rows];mass=lin(tt);upper=sum(c*list(x.proto.domain)[-1]for x,c in tt)
             n=m.new_int_var(0,ceil(F(upper,unit))+1,'riuso_pezzi_'+fid);rest=m.new_int_var(0,unit-1,'riuso_resto_'+fid)
@@ -150,13 +191,23 @@ def ottimizza(w,original,base,deadline,budget=2.5):
         days=[[]for _ in range(7)]
         for v in w.voci:
             if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
-        view=copy.copy(w);view.m=m
-        if duplicati_colazioni(view,days):return finish(base,original,'SCARTATO_VARIETA_COLAZIONI')
-        out=formato(w.catalogo,days,w.seme,base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal']);out=metadati_nutrizionali(out,w.catalogo,w.profilo);out=riordina(out,w.blocchi_applicati);verifica_piano(out,w.profilo.get('bloccati',[]))
+        if duplicati_colazioni(w, days, aggiungi_tagli=False):
+            return finish(base, original, 'SCARTATO_VARIETA_COLAZIONI')
+        from .abbinamenti import verifica as verifica_abbinamenti
+        try:
+            verifica_abbinamenti(days)
+            out = formato(w.catalogo, days, w.seme, base['protein_g_min'], False, None, [],
+                          w.profilo, w.profilo['kcal'])
+            out = metadati_nutrizionali(out, w.catalogo, w.profilo)
+            out = riordina(out, w.blocchi_applicati)
+            verifica_piano(out, w.profilo.get('bloccati', []))
+        except ValueError:
+            return finish(base, original, 'SCARTATO_RICONTROLLO')
         out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi);out['gradino']=copy.deepcopy(base['gradino']);out['diagnostica']=copy.deepcopy(base['diagnostica']);out['inizio_settimana']=base['inizio_settimana'];out['tempo_ms']=base['tempo_ms']
-        after=misure(out,w.catalogo,people)
-        key=lambda x:(x['ingredienti_diversi'],round(x['resto_nominale_pezzi_g'],3))
-        if key(after)>=key(before):return finish(base,original,'NESSUN_MIGLIORAMENTO')
+        after=misure(out,w.catalogo,people,confezioni=confezioni)
+        metriche = ('ingredienti_diversi', 'avanzi_confezioni_g')
+        if not any(after[k] < before[k] for k in metriche) or any(after[k] > before[k] for k in metriche):
+            return finish(base, original, 'NESSUN_MIGLIORAMENTO')
         if not non_peggiora(before,after,{**w.profilo,'_protein_target':float(w.protein_target)}):return finish(base,original,'SCARTATO_SALUTE_O_VARIETA')
         out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi)
         return finish(out,solver,solver.status_name(status),True)

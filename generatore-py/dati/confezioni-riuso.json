@@ -1,0 +1,154 @@
+{
+  "169205": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Conad via MiaSpesa",
+    "grammi": 300,
+    "nome": "Carciofo",
+    "url": "https://www.miaspesa.it/spesa/frutta-verdura/conad/280629-cuori-di-carciofo-moretto-italia-300-g-percorso-qualita-conad.html",
+    "voce": "Cuori freschi di carciofo Moretto Conad 300 g (porzione edibile)"
+  },
+  "170845": {
+    "data_osservazione": "2026-12-20",
+    "fonte": "Galbani",
+    "grammi": 125,
+    "nome": "Mozzarella",
+    "url": "https://www.galbani.it/prodotti/santa-lucia/prodotti/mozzarella/",
+    "voce": "Mozzarella Santa Lucia, formato singolo 125 g"
+  },
+  "171284": {
+    "data_osservazione": "2026-12-20",
+    "fonte": "Coop",
+    "grammi": 500,
+    "nome": "Yogurt bianco",
+    "url": "https://www.coop.it/il-prodotto-coop/coop/latticini-e-bevande-vegetali-yogurt-e-uova/alimenti-freschi/yogurt/yogurt-15",
+    "voce": "Yogurt intero bianco naturale 500 g"
+  },
+  "171304": {
+    "data_osservazione": "2026-12-20",
+    "fonte": "Bennet",
+    "grammi": 450,
+    "nome": "Yogurt greco",
+    "url": "https://www.bennet.com/Categories/LATTE-BURRO-UOVA-E-YOGURT/YOGURT-E-DESSERT/YOGURT-GRECO/TOTAL-5%25-BIANCO-INTERO/p/P_0478354",
+    "voce": "Fage Total 5% yogurt bianco intero, 450 g"
+  },
+  "171719": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Conad",
+    "grammi": 250,
+    "nome": "Ciliegie dolci",
+    "url": "https://www.conad.it/assets/common/volantini/cad/v2626p/2626p-conad-2626p-nord-rete.pdf#page=2",
+    "voce": "Ciliegie fresche categoria I 250 g, volantino 14–24 dicembre 2026"
+  },
+  "172738": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Carrefour",
+    "grammi": 230,
+    "nome": "Sfoglia",
+    "url": "https://www.carrefour.it/p/buitoni-pasta-sfoglia-rettangolare-rotolo-230g/8000300254464.html",
+    "voce": "Pasta sfoglia fresca Buitoni 230 g, prezzo ordinario esposto"
+  },
+  "173475": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Emigross",
+    "grammi": 30,
+    "nome": "Menta verde",
+    "url": "https://emigross.it/prodotto/menta-30-g/",
+    "voce": "Menta comune fresca 30 g"
+  },
+  "aneto_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Carrefour",
+    "grammi": 30,
+    "nome": "Aneto",
+    "url": "https://www.carrefour.it/p/aneto-30-g-1-%E2%82%AC/8006528009015.html",
+    "voce": "Aneto fresco 30 g a €1"
+  },
+  "asparagi_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Unes",
+    "grammi": 500,
+    "nome": "Asparagi",
+    "url": "https://www.spesaonline.unes.it/u2/Frutta-e-verdura/Verdura-fresca/Altre-verdure/Futuragri-Asparagi-500-g/p/37242",
+    "voce": "Asparagi freschi Futuragri 500 g"
+  },
+  "ciliegie_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Conad",
+    "grammi": 250,
+    "nome": "Ciliegie",
+    "url": "https://www.conad.it/assets/common/volantini/cad/v2626p/2626p-conad-2626p-nord-rete.pdf#page=2",
+    "voce": "Ciliegie fresche categoria I 250 g, volantino 14–24 dicembre 2026"
+  },
+  "coriandolo_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Unes",
+    "grammi": 30,
+    "nome": "Coriandolo fresco",
+    "url": "https://www.spesaonline.unes.it/u2/Frutta-e-verdura/Verdura-fresca/Aromi/Coriandolo%2C-30-g/p/102107",
+    "voce": "Coriandolo fresco 30 g"
+  },
+  "erba_cipollina_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Carrefour",
+    "grammi": 30,
+    "nome": "Erba cipollina",
+    "url": "https://www.carrefour.it/p/erba-cipollina-30-g-1-%E2%82%AC/8028207074459.html",
+    "voce": "Erba cipollina fresca 30 g"
+  },
+  "fichi_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Coop Firenze",
+    "grammi": 500,
+    "nome": "Fichi freschi",
+    "url": "https://prenotalaspesa.coopfirenze.it/frutta-verdura-e-legumi/frutta-fresca/fichi-freschi/0100670253900.html",
+    "voce": "Fichi freschi 500 g"
+  },
+  "funghi_porcini_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "La Bottega di MGM",
+    "grammi": 500,
+    "nome": "Funghi porcini",
+    "url": "https://www.bottegamgm.it/negozio/funghi-porcini-freschi-italia/",
+    "voce": "Porcini freschi Italia 500 g a €27,00"
+  },
+  "melanzana_it": {
+    "data_osservazione": "2026-12-20",
+    "fonte": "Abbascià",
+    "grammi": 500,
+    "nome": "Melanzane",
+    "url": "https://abbascia.shop/pagina-abbascia-melanzaneviola",
+    "voce": "Melanzane viola tonde, confezione da 500 g"
+  },
+  "ricotta_it": {
+    "data_osservazione": "2026-12-20",
+    "fonte": "Galbani",
+    "grammi": 250,
+    "nome": "Ricotta",
+    "url": "https://www.galbani.it/prodotti/santa-lucia/ricotta-santa-lucia",
+    "voce": "Ricotta Santa Lucia, vaschetta 250 g"
+  },
+  "tempeh_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Coop Etruria",
+    "grammi": 150,
+    "nome": "Tempeh",
+    "url": "https://coopacasa.coopetruria.coop.it/gastronomia-e-piatti-pronti/gastronomia-vegana/contorni-e-condimenti/1395502.html",
+    "voce": "Tempeh al naturale Vivi Verde 150 g"
+  },
+  "tofu_it": {
+    "data_osservazione": "2026-12-19",
+    "fonte": "Coop Etruria",
+    "grammi": 250,
+    "nome": "Tofu",
+    "url": "https://coopacasa.coopetruria.coop.it/gastronomia-e-piatti-pronti/gastronomia-vegana/ingredienti/1017467.html",
+    "voce": "Tofu al naturale Vivi Verde Coop 250 g"
+  },
+  "yogurt_magro_it": {
+    "data_osservazione": "2026-12-20",
+    "fonte": "Carrefour",
+    "grammi": 500,
+    "nome": "Yogurt magro",
+    "url": "https://www.carrefour.it/p/simpl-yogurt-bianco-magro-500-g/8012666051144.html",
+    "voce": "Simpl yogurt bianco magro 500 g"
+  }
+}

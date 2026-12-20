@@ -98,11 +98,24 @@ def verifica_e_formatta(request,w,start,proofs,days,solver,status,*,calorie_modi
 def completa_piano(request,w,start,scadenza,out,solver):
  if request.get('riuso_ingredienti',False):
   from .riuso_ab import ottimizza as riuso_ingredienti
-  out,solver=riuso_ingredienti(w,solver,out,scadenza)
-  out['tempo_ms']=(time.monotonic()-start)*1000
+  base,solver_base=out,solver
+  out,solver=riuso_ingredienti(w,solver,base,scadenza)
  if hasattr(w,'budget'):
-  from .budget_ab import annota_modello
-  annota_modello(out,w)
+  from .budget_ab import RicontrolloBudget, annota_modello
+  try:
+   annota_modello(out,w)
+  except RicontrolloBudget:
+   if not request.get('riuso_ingredienti',False) or out is base:
+    raise
+   riuso=out['diagnostica']['riuso_ingredienti']
+   out,solver=base,solver_base
+   annota_modello(out,w)
+   riuso.update(applicato=False,status='SCARTATO_BUDGET')
+   if 'prima' in riuso:
+    riuso.update(dopo=riuso['prima'],avanzi_confezioni_dopo_g=riuso['avanzi_confezioni_prima_g'])
+   out['diagnostica']['riuso_ingredienti']=riuso
+ if request.get('riuso_ingredienti',False):
+  out['tempo_ms']=(time.monotonic()-start)*1000
  if request.get('prepara_sostituzioni',False):
   from .sostituzioni_ab import registra as prepara_sessione
   if sostenibili.attivi(request):

@@ -449,6 +449,18 @@ Esempio di esclusione prudente (`"no peperoni e cipolla cruda"`):
  "frase_en": "To be safe, from \"cipolla cruda\" we excluded: Cipolle, Cipolla rossa."}
 ```
 
+## Riuso degli ingredienti
+
+`riuso_ingredienti` è un booleano facoltativo della richiesta di generazione. Il valore predefinito è `false`. Campo assente e `false` seguono la generazione ordinaria.
+
+```json
+{"riuso_ingredienti": true}
+```
+
+Con `true`, il generatore parte da un piano già valido e cerca di ridurre il numero di ingredienti distinti o gli avanzi delle confezioni di riferimento. Mantiene i principali e ricontrolla fibra, frutta e verdura, varietà per portata, frequenze di ripetizione e qualità nutrizionale. Il tentativo usa al massimo 2,5 s del tempo residuo. Se manca un miglioramento confermato, mantiene il menu iniziale. Il limite di spesa resta rigido e viene ricalcolato sui grammi effettivi. Un candidato fuori tetto viene scartato a favore del piano iniziale se questo supera il ricontrollo.
+
+`diagnostica.riuso_ingredienti` riporta `applicato`, `status`, i conteggi `prima` e `dopo`, `avanzi_confezioni_prima_g`, `avanzi_confezioni_dopo_g` e `tempo_ms`. Gli avanzi stimati sono la differenza tra la massa delle confezioni minime intere e la quantità usata nel piano, sommata per ingrediente. Usa solo i formati con peso, prodotto, fonte e data nel [file delle confezioni](../generatore-py/dati/confezioni-riuso.json). Gli altri ingredienti contribuiscono al conteggio dei distinti. `profilo.household_size` scala le quantità per questa misura, lasciando il piano nutrizionale individuale.
+
 ## Scelta sostenibile
 
 `sostenibili` è un booleano facoltativo della richiesta di generazione. Il valore predefinito è `false`. Campo assente e `false` seguono la generazione ordinaria e omettono il riepilogo.
