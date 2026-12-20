@@ -303,6 +303,8 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         if not isinstance(fotografia, str) or not isinstance(fotografia_sha256, str):
             raise ValueError('Serve la fotografia locale con il suo SHA-256.')
         catalogo = carica(fotografia, fotografia_sha256)
+    if 'sostenibili' in piano:
+        req['sostenibili'] = True
     cat, profilo, componenti = servizio_ab.prepara_richiesta(req, catalogo)
     concesse -= {'calorie_media'}
     with ab.contesto(profilo, step, componenti, concesse=concesse):
@@ -328,6 +330,11 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         except ValueError as exc:
             raise RicercaNonConclusa('RICONTROLLO_NON_SUPERATO', str(exc)) from exc
     _copia_fissi(piano, nuovo, fissi, pasti)
+    if req.get('sostenibili'):
+        from . import sostenibili
+        nuovo['sostenibili'] = sostenibili.riepilogo(cat)
+        if sostenibili.contiene_esclusi(nuovo, nuovo['sostenibili']):
+            raise Incompatibile('Il piano contiene alimenti esclusi dalla scelta sostenibile.')
     try:
         budget_ab.annota_modello(nuovo, w)
     except ValueError as exc:

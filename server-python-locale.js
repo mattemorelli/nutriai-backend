@@ -51,7 +51,15 @@ function richiestaProfilo(body, fotografia, fotografia_sha256) {
     altezzaCm: profilo.altezza_cm,
     minutiForza: profilo.forza_min_settimana,
   });
-  return { profilo, seme, kcal: profilo.kcal, protein_g_min, fotografia, fotografia_sha256 };
+  const opzioni = {};
+  for (const campo of ['sostenibili']) {
+    if (!Object.hasOwn(body, campo)) continue;
+    if (typeof body[campo] !== 'boolean') {
+      throw new ErroreRichiesta(400, `${campo} deve essere un booleano.`);
+    }
+    opzioni[campo] = body[campo];
+  }
+  return { profilo, seme, kcal: profilo.kcal, protein_g_min, fotografia, fotografia_sha256, ...opzioni };
 }
 
 function rispostaJSON(res, stato, risposta) {
@@ -80,7 +88,7 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
     try {
       const risultato = await azioni[req.url](await leggiRichiesta(req));
       if (risultato.esito === 'impossibile') {
-        const vincoli = risultato.motivo?.codice_app === 'VINCOLI_INCOMPATIBILI';
+        const vincoli = ['VINCOLI_INCOMPATIBILI', 'SOSTENIBILI_INCOMPATIBILI'].includes(risultato.motivo?.codice_app);
         const provato = vincoli || (risultato.ricerca_esaurita === true &&
           (risultato.motivo?.minimo_dimostrato === true ||
             risultato.motivo?.codice === 'BUDGET_TROPPO_BASSO'));

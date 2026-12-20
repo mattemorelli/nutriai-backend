@@ -449,6 +449,33 @@ Esempio di esclusione prudente (`"no peperoni e cipolla cruda"`):
  "frase_en": "To be safe, from \"cipolla cruda\" we excluded: Cipolle, Cipolla rossa."}
 ```
 
+## Scelta sostenibile
+
+`sostenibili` è un booleano facoltativo della richiesta di generazione. Il valore predefinito è `false`. Campo assente e `false` seguono la generazione ordinaria e omettono il riepilogo.
+
+```json
+{"sostenibili": true}
+```
+
+Con `true`, tutti i gradini escludono gli ingredienti elencati in [sostenibili.json](../generatore-py/dati/sostenibili.json) e ogni piatto che li contiene. La lista è riferita alle voci della fotografia italiana di lancio. Comprende specie Vulnerabili o Quasi minacciate nelle valutazioni citate. I casi che richiedono dati ulteriori su specie, provenienza o stock sono raccolti nei [dubbi](../generatore-py/dati/sostenibili-dubbi.md).
+
+La risposta riporta `sostenibili.alimenti_esclusi` con ID, nome, specie, motivo e fonti e `sostenibili.piatti_esclusi` con `dish_id`, `nome` e gli ID degli ingredienti che determinano l'esclusione in `food_id`. Il ricalcolo dei pasti e la sostituzione di un piatto conservano le esclusioni del piano sostenibile. Il ripristino le conserva per un piano salvato con questo riepilogo, a meno che la nuova richiesta indichi esplicitamente `sostenibili: false`.
+
+Se un blocco di piatto è incompatibile, o la ricerca dimostra che non esiste un piano, la risposta ha `esito: "impossibile"`, `giorni: []`, il riepilogo delle esclusioni e il codice app `SOSTENIBILI_INCOMPATIBILI`. Il server locale risponde 422. In caso di ricerca inconclusa, la risposta mantiene il motivo della ricerca, il messaggio in entrambe le lingue e lo stato HTTP 503. Una prova specifica sul budget mantiene il proprio codice e messaggio.
+
+```json
+{
+  "esito": "impossibile",
+  "giorni": [],
+  "motivo": {
+    "chiusura": "piatto_bloccato_non_sostenibile",
+    "codice_app": "SOSTENIBILI_INCOMPATIBILI",
+    "frase": "Un piatto bloccato contiene un alimento escluso dalla scelta sostenibile.",
+    "frase_en": "A locked dish contains a food excluded by the sustainability setting."
+  }
+}
+```
+
 ## Da aggiungere nei blocchi successivi
 
 | Codice | Tipo |

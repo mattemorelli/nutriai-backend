@@ -5,7 +5,7 @@ import json
 import time
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
-from . import budget_ab, regole as R
+from . import budget_ab, regole as R, sostenibili
 from .ab import concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali,scarto_quota_minima,ultimo_passo
 from .formato import piano as formato
 from .servizio_ab import duplicati_colazioni
@@ -90,6 +90,8 @@ class Sessione:
                             prior=before.get((d['giorno'],mm['id'],x['dish_id']))
                             if prior is not None and any(abs(i['grammi']-j['grammi'])>1e-8 for i,j in zip(prior['ingredienti'],x['ingredienti'])):
                                 changes.append({'giorno':d['giorno'],'pasto':mm['id'],'dish_id':x['dish_id'],'porzione_prima_g':prior['porzione_g'],'porzione_dopo_g':x['porzione_g']})
+                if 'sostenibili' in plan:
+                    out['sostenibili'] = copy.deepcopy(plan['sostenibili'])
                 token=registra(w,solver,out);out['sessione_sostituzioni']=token
                 suggestions.append({'piatto':newdish,'piano':out,'riequilibri':changes,'sessione_sostituzioni':token})
                 if newdish.get('componenti_colazione'):
@@ -176,6 +178,13 @@ def prepara_da_piano(request):
     if isinstance(seed,bool)or not isinstance(seed,int)or not 0<=seed<=0xffffffff:raise ValueError('Seme del piano non valido')
     p['inizio_settimana']=base['inizio_settimana']
     cat=prepara_catalogo(carica(request['fotografia'],request['fotografia_sha256']))
+    riepilogo_sostenibili = None
+    if sostenibili.attivi({'sostenibili': request.get('sostenibili', 'sostenibili' in base)}):
+        riepilogo_sostenibili = sostenibili.riepilogo(cat)
+        if sostenibili.contiene_esclusi(base, riepilogo_sostenibili):
+            return {'esito': 'piano_non_preparabile',
+                    'messaggio': 'Il piano salvato contiene alimenti esclusi dalla scelta sostenibile.'}
+        p['vincoli'] = [*p.get('vincoli', []), *sostenibili.vincoli(cat)]
     ids=['componente:'+fid for fid,f in cat.foods.items()if f.get('componente_colazione')]
     dichiarate=base.get('concessioni',[])
     altre=[c['regola']for c in dichiarate if c['regola'] not in ('quota_minima','non_gradito')]
@@ -233,5 +242,7 @@ def prepara_da_piano(request):
         out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
         out['diagnostica']['ricette_escluse_dati_non_verificabili']=cat.ricette_non_verificabili
         budget_ab.annota_modello(out,w)
+        if riepilogo_sostenibili is not None:
+            out['sostenibili'] = riepilogo_sostenibili
         token=registra(w,solver,out);out['sessione_sostituzioni']=token
         return {'esito':'piano_preparato','piano':out,'sessione_sostituzioni':token,'tempo_ms':(time.monotonic()-start)*1000}

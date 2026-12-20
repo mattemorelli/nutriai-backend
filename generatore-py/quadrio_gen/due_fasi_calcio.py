@@ -431,8 +431,12 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
 
 def genera_due_fasi(request, cat0, inizio=None, **opzioni):
     """Ingresso del generatore: prepara i vincoli dell'utente (campo Other, nomi alternativi) e cerca il piano."""
-    from . import testo_other
+    from . import sostenibili, testo_other
     inizio = time.monotonic() if inizio is None else inizio
+    riepilogo_sostenibili = None
+    if sostenibili.attivi(request):
+        catalogo = cat0 if cat0 is not None else carica(request['fotografia'], request['fotografia_sha256'])
+        riepilogo_sostenibili = sostenibili.riepilogo(catalogo)
     profilo = request.get('profilo', {})
     serve = bool(testo_other._lista_testi(profilo.get('testo_other'))) or any(
         v.get('categoria') and not v.get('alimento') for v in profilo.get('vincoli', []))
@@ -449,12 +453,23 @@ def genera_due_fasi(request, cat0, inizio=None, **opzioni):
             avvisi = avvisi + [a for a in testo_other.avvisi_vincoli_vuoti(richiesta.get('profilo', {}), indice) if a['categorie'][0] not in gia]
     except (ValueError, KeyError, OSError) as errore:
         raise ValueError(f'Vincoli del profilo non validi: {errore}') from errore
-    out = _genera_due_fasi(richiesta, cat0, inizio, **opzioni)
+    blocchi_incompatibili = (riepilogo_sostenibili is not None and
+                             sostenibili.blocchi_incompatibili(richiesta, riepilogo_sostenibili))
+    if blocchi_incompatibili:
+        out = _senza_piano(richiesta, inizio, 'INFEASIBLE')
+        out.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
+        out['motivo']['chiusura'] = 'piatto_bloccato_non_sostenibile'
+    else:
+        out = _genera_due_fasi(richiesta, cat0, inizio, **opzioni)
     if testo_other._lista_testi(profilo.get('testo_other')):
         out['testo_other'] = {'interpretazioni': interpretazioni}
     if avvisi:
         out['avvisi'] = list(out.get('avvisi', [])) + avvisi
     _etichetta_vincoli_incompatibili(out, richiesta.get('profilo', {}))
+    if riepilogo_sostenibili is not None:
+        out['sostenibili'] = riepilogo_sostenibili
+        if out['esito'] == 'impossibile':
+            sostenibili.annota_mancanza(out, piatti_bloccati=blocchi_incompatibili)
     return out
 
 

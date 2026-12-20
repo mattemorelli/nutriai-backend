@@ -1,0 +1,34 @@
+[
+  {
+    "food_id": "171955",
+    "nome": "Merluzzo",
+    "specie": "Gadus morhua",
+    "motivo": "Il riferimento della fotografia è il merluzzo atlantico. La Lista Rossa IUCN lo classifica Vulnerabile (VU). La rivalutazione HELCOM lo classifica In pericolo (EN) nel Baltico.",
+    "fonti": [
+      {"titolo": "1996 IUCN Red List of Threatened Animals, Gadus morhua", "url": "https://cmsdocs.s3.amazonaws.com/documents/1996iucnredlisto96bail.pdf#page=149", "anno": 1996},
+      {"titolo": "HELCOM Red List II, Gadus morhua Species Information Sheet", "url": "https://helcom.fi/wp-content/uploads/2025/12/HELCOM-Red-List-Gadus-morhua_II.pdf#page=1", "anno": 2024}
+    ],
+    "verificato_il": "2026-12-20"
+  },
+  {
+    "food_id": "173686",
+    "nome": "Salmone",
+    "specie": "Salmo salar",
+    "motivo": "Il riferimento della fotografia è il salmone atlantico selvatico. La Lista Rossa IUCN lo classifica Quasi minacciato (NT) a livello globale, dopo un declino del 23% tra il 2006 e il 2020.",
+    "fonti": [
+      {"titolo": "IUCN, Freshwater fish highlight escalating climate impacts on species", "url": "https://iucn.org/press-release/202312/freshwater-fish-highlight-escalating-climate-impacts-species-iucn-red-list", "anno": 2023}
+    ],
+    "verificato_il": "2026-12-20"
+  },
+  {
+    "food_id": "nasello_it",
+    "nome": "Nasello",
+    "specie": "Merluccius merluccius",
+    "motivo": "Nasello è la denominazione commerciale italiana del nasello europeo. La Lista Rossa italiana lo classifica Quasi minacciato (NT) per il declino della popolazione osservato nelle tre generazioni precedenti la valutazione.",
+    "fonti": [
+      {"titolo": "Lista Rossa IUCN italiana, Merluccius merluccius", "url": "https://www.iucn.it/scheda.php?id=1926373254", "anno": 2017},
+      {"titolo": "Commissione europea, denominazioni commerciali, Merluccius merluccius", "url": "https://fish-commercial-names.ec.europa.eu/fish-names/species/merluccius-merluccius_en", "anno": 2026, "nota": "Anno di consultazione della banca dati corrente"}
+    ],
+    "verificato_il": "2026-12-20"
+  }
+]

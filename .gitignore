@@ -4,6 +4,8 @@ dati/
 !/generatore-py/dati/
 /generatore-py/dati/*
 !/generatore-py/dati/budget/
+!/generatore-py/dati/sostenibili.json
+!/generatore-py/dati/sostenibili-dubbi.md
 prove/
 
 .DS_Store

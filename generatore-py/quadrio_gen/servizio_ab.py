@@ -4,7 +4,7 @@ from collections import Counter,defaultdict
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
 from .ab import ModelloAB,contesto,dichiarazioni,metadati_nutrizionali,prepara_catalogo,ultimo_passo,verifica_profilo
-from . import regole as R
+from . import regole as R, sostenibili
 from .calendario import normalizza, da_profilo
 
 def vuoto(request,status,proofs,step,ms,reason):
@@ -31,6 +31,8 @@ def prepara_richiesta(request,cat):
  if 'prepara_sostituzioni'in request and not isinstance(request['prepara_sostituzioni'],bool):raise ValueError('prepara_sostituzioni deve essere un booleano')
  if 'riuso_ingredienti'in request and not isinstance(request['riuso_ingredienti'],bool):raise ValueError('riuso_ingredienti deve essere un booleano')
  p=copy.deepcopy(normalizza(request['profilo']));p['kcal']=request['kcal'];verifica_profilo(p)
+ if sostenibili.attivi(request):
+  p['vincoli']=[*p.get('vincoli', []),*sostenibili.vincoli(cat)]
  if 'bloccati'in request:p['bloccati']=copy.deepcopy(request['bloccati'])
  from .blocchi_ab import normalizza as normalizza_blocchi
  cal=da_profilo(p)
@@ -103,6 +105,8 @@ def completa_piano(request,w,start,scadenza,out,solver):
   annota_modello(out,w)
  if request.get('prepara_sostituzioni',False):
   from .sostituzioni_ab import registra as prepara_sessione
+  if sostenibili.attivi(request):
+   out['sostenibili']=sostenibili.riepilogo(w.catalogo)
   out['sessione_sostituzioni']=prepara_sessione(w,solver,out)
   out['tempo_ms']=(time.monotonic()-start)*1000
  return out
