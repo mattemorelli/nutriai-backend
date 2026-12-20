@@ -95,6 +95,16 @@ test('nessun piano ed errore input mantengono motivi, lingue e diagnostica', asy
   assert.equal(modulo().statoRisposta(errore), 400);
 });
 
+test('JSON senza oggetto e nessun piano senza motivo hanno un esito leggibile', async () => {
+  const { app, chiamate } = dispositivo({ esito: 'impossibile', motivo: null });
+  assert.equal((await app.genera('u', [])).esito, 'errore_input');
+  assert.equal(chiamate.length, 0);
+  const risultato = await app.genera('u', {});
+  assert.equal(risultato.esito, 'nessun_piano');
+  assert.equal(risultato.motivo.codice, 'ricerca_non_conclusa');
+  assert.ok(risultato.motivo.frase_en);
+});
+
 test('il trasporto Supabase locale respinge scritture e RPC POST', async () => {
   const chiamate = [];
   const leggi = modulo().fetchSolaLettura(async (...args) => chiamate.push(args));

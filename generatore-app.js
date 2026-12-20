@@ -45,7 +45,8 @@ function erroreInput(dettaglio) {
 function statoRisposta(risultato) {
   if (risultato.esito === 'errore_input') return 400;
   if (risultato.esito !== 'nessun_piano') return 200;
-  const { motivo = {}, stato_ricerca } = risultato;
+  const { stato_ricerca } = risultato;
+  const motivo = risultato.motivo ?? {};
   const codice = motivo.codice_app ?? motivo.codice;
   if (stato_ricerca === 'impossibilita_dimostrata' || motivo.minimo_dimostrato === true ||
       ['VINCOLI_INCOMPATIBILI', 'SOSTENIBILI_INCOMPATIBILI', 'BUDGET_TROPPO_BASSO',
@@ -146,6 +147,9 @@ function creaGeneratoreApp({
       return invia({ operazione: 'controlla_profilo', profilo });
     },
     async genera(utente, corpo = {}, datiOnboarding) {
+      if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) {
+        return { ...erroreInput('Serve un oggetto JSON'), salvato: false };
+      }
       const operazione = corpo.operazione ?? 'genera';
       if (!OPERAZIONI.includes(operazione) || (datiOnboarding && operazione !== 'genera')) {
         return { ...erroreInput('operazione non valida'), salvato: false };
@@ -175,6 +179,7 @@ function creaGeneratoreApp({
       return { ...risultato, salvato: true, id_locale };
     },
     async calibra(utente, corpo = {}) {
+      if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) return erroreInput('Serve un oggetto JSON');
       const data = adesso();
       const dati = await leggiDati(utente);
       const preparato = preparaProfilo(dati, corpo, data);
