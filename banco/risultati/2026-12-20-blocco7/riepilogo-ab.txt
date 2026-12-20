@@ -1,0 +1,142 @@
+Blocco 7 A e B · 20 dicembre 2026
+
+Fotografia banco/catalogo/2026-12-18-lancio-italia.json e soglie congelate del banco.
+Calendario «tutti», caffeinate -dimsu, una corsa alla volta. Tempi a parete del giudice.
+Telemetria di sistema disattivata nelle prove ufficiali: la sandbox blocca ps (EPERM).
+La prova esplorativa legacy, avviata senza QUADRIO_CALENDARIO_SCELTA, è fuori dai conteggi.
+
+A · RIUSO, PREDEFINITO SPENTO
+Stato iniziale: preferenza facoltativa dal commit be09ad2 con principali fissi, test test_riuso_ab.py e contratto in generatore-py/integrazione/riuso.md. Il resoconto notte.md, PASSO5, riportava 75 → 75, 62 → 62 e 58 → 58 ingredienti su P04/P08/P18 nella fotografia 2H, anche con 10 s di ricerca.
+Seme 101, spento: 35/36 piani validi, 0 violazioni, 0 errori, media a parete 27520.268 ms, max 57314.105 ms, 0 corse da 60 s in su.
+Seme 101, acceso: 34/36 piani validi, 0 violazioni, 0 errori, media a parete 30495.820 ms, max 57314.640 ms, 0 corse da 60 s in su.
+Q3 riuso P20/101: 3/3 piani validi; rumore.
+Primo giro, 34 coppie e 9 peggiorate. Per ogni corsa promossa con Q3 si usa il primo piano valido di un rilancio.
+  Primo giro spento (corse diverse, non effetto del riuso): 2117 ingredienti distinti e 23354.545 g di avanzi.
+  Primo giro acceso (corse diverse, non effetto del riuso): 2119 ingredienti distinti e 21391.645 g di avanzi.
+spento (confronto fra corse diverse, non effetto del riuso): 35 coppie, 2180 ingredienti distinti sommati tra profili, 24477.545 g di avanzi documentabili, 163 food_id fuori dalla stima.
+  Senza formato documentato: Lampone (167755), Fragola (167762), Funghi cremini (168434), Zucca (168448), Riso bianco (168877), Olive (169094), Arance (169097), Aglio (169230), Zucchina (169291), Pasta secca (169736), Latte scremato (169868), Pesche gialle (169928), Susine (169949), Cavolo (169975), Cipolle (170000), Patate bianche (170028), Broccoli (170379), Carota (170393), Piselli (170419), Pomodoro (170457), Parmigiano Reggiano (170848), Petto di pollo (171077), Petto di tacchino senza pelle (171098), Olio di oliva (171413), Carne macinata di manzo (171796), Merluzzo (171955), Tonno in scatola (171988), Proteine del siero di latte (173177), Sale (173468), Aceto di mele (173469), Salmone (173686), Fagioli rossi (174285), Trota (175154), Ceci (175206), Aceto balsamico (aceto_balsamico_it), Aceto di vino (aceto_vino_it), Albicocche (albicocche_it), Albicocche secche (albicocche_secche_it), Anacardi (anacardi_it), Ananas (ananas_it), Anguria (anguria_it), Arancia (arancia_it), Fiocchi di avena (avena_it), Baccalà (baccala_it), Banana (banana_it), Barbabietole (barbabietole_it), Basilico fresco (basilico_it), Bietola (bietola_it), Biscotti secchi (biscotti_secchi_it), Branzino (branzino_it), Cacao in polvere (cacao_it), Cachi (cachi_it), Caffè espresso (caffe_it), Cavolfiore (cavolfiore_it), Cavolo verza (cavolo_verza_it), Ceci in scatola, scolati e sciacquati (ceci_scatola_sciacquati_it), Cicoria (cicoria_it), Cioccolato fondente (cioccolato_fondente_it), Cipolla rossa (cipolla_rossa_it), Cipollotto (cipollotto_it), Clementine (clementine_it), Cornflakes (cornflakes_it), Couscous integrale (couscous_integrale_it), Cozze (cozze_it), Crema di riso, in polvere (crema_riso_it), Datteri (datteri_it), Fagioli borlotti (fagioli_borlotti_it), Fagioli cannellini (fagioli_cannellini_it), Fagioli rossi in scatola, scolati e sciacquati (fagioli_rossi_scatola_sciacquati_it), Fagiolini (fagiolini_it), Farina 00 (farina_00_it), Farina di ceci (farina_ceci_it), Farina di riso (farina_riso_it), Farro perlato (farro_perlato_it), Fave (fave_it), Fave secche (fave_secche_it), Fegato di vitello (fegato_vitello_it), Fette biscottate (fette_biscottate_it), Finocchi (finocchi_it), Fiocchi di mais senza glutine (fiocchi_mais_sg_it), Fragole (fragole_it), Friselle (friselle_it), Frutti di bosco (frutti_bosco_it), Funghi champignon (funghi_champignon_it), Gallette di riso (gallette_riso_it), Gamberetti (gamberetti_it), Indivia (indivia_it), Cavolo riccio (kale_it), Kiwi (kiwi_it), Lamponi (lamponi_it), Latte di capra (latte_capra_it), Latte di mandorla (latte_mandorla_it), Latte parzialmente scremato (latte_ps_it), Lenticchie cotte (lenticchie_cotte_it), Lenticchie rosse cotte (lenticchie_rosse_cotte_it), Limone (limone_it), Maggiorana (maggiorana_it), Mandorle (mandorle_it), Mango (mango_it), Marmellata (marmellata_it), Mela (mela_it), Melograno (melagrana_it), Melone (melone_it), Miele (miele_it), Mirtilli (mirtilli_it), More (more_it), Nasello (nasello_it), Nocciole (nocciole_it), Noci (noci_it), Orata (orata_it), Orzo perlato (orzo_it), Pane carasau (pane_carasau_it), Pane (pane_comune_crea), Pane integrale (pane_integrale_it), Pane di segale (pane_segale_it), Pane senza glutine (pane_senza_glutine_it), Pangrattato (pangrattato_it), Papaya (papaya_it), Parmigiano (parmigiano_it), Passata di pomodoro (passata_pomodoro_it), Pasta integrale (pasta_integrale_it), Pecorino (pecorino_it), Pepe nero (pepe_nero_it), Peperoncino fresco (peperoncino_it), Peperone giallo (peperone_giallo_it), Peperone rosso (peperone_rosso_it), Pera (pera_it), Pesche (pesche_it), Piselli surgelati (piselli_surgelati_it), Pistacchio (pistacchi_it), Platessa (platessa_it), Polenta cotta (polenta_it), Coscia di pollo (pollo_coscia_it), Polpo (polpo_it), Pomodorini (pomodorini_it), Pompelmo (pompelmo_it), Porri (porri_it), Prezzemolo (prezzemolo_it), Prugna (prugne_it), Radicchio (radicchio_it), Ravanelli (ravanelli_it), Rosmarino (rosmarino_it), Rucola (rucola_it), Salmone selvaggio (salmone_selvaggio_it), Salvia (salvia_it), Sardine (sardine_it), Savoiardi (savoiardi_it), Scarola (scarola_it), Sedano (sedano_it), Seppia (seppie_it), Sgombro (sgombro_it), Spinaci (spinaci_it), Succo di limone (succo_limone_it), Timo fresco (timo_it), Tonno fresco (tonno_fresco_it), Uovo (uovo_grande_it), Uva (uva_it), Uvetta (uvetta_it), Valeriana (valeriana_it), Vitello (vitello_it), Vongole (vongole_it), Yogurt di soia (yogurt_soia_it), Zucca delicata (zucca_delicata_it)
+acceso (confronto fra corse diverse, non effetto del riuso): 35 coppie, 2175 ingredienti distinti sommati tra profili, 21714.770 g di avanzi documentabili, 160 food_id fuori dalla stima.
+  Senza formato documentato: Lampone (167755), Fragola (167762), Funghi cremini (168434), Zucca (168448), Riso bianco (168877), Melone cantalupo (169092), Arance (169097), Aglio (169230), Zucchina (169291), Pasta secca (169736), Latte scremato (169868), Pesche gialle (169928), Cipolle (170000), Patate bianche (170028), Broccoli (170379), Carota (170393), Piselli (170419), Pomodoro (170457), Parmigiano Reggiano (170848), Petto di pollo (171077), Petto di tacchino senza pelle (171098), Olio di oliva (171413), Carne macinata di manzo (171796), Merluzzo (171955), Tonno in scatola (171988), Proteine del siero di latte (173177), Sale (173468), Aceto di mele (173469), Salmone (173686), Fagioli rossi (174285), Trota (175154), Ceci (175206), Aceto balsamico (aceto_balsamico_it), Aceto di vino (aceto_vino_it), Albicocche (albicocche_it), Albicocche secche (albicocche_secche_it), Anacardi (anacardi_it), Ananas (ananas_it), Anguria (anguria_it), Arancia (arancia_it), Fiocchi di avena (avena_it), Baccalà (baccala_it), Banana (banana_it), Barbabietole (barbabietole_it), Basilico fresco (basilico_it), Bietola (bietola_it), Biscotti secchi (biscotti_secchi_it), Branzino (branzino_it), Cacao in polvere (cacao_it), Cachi (cachi_it), Caffè espresso (caffe_it), Cavolfiore (cavolfiore_it), Cavolo verza (cavolo_verza_it), Ceci in scatola, scolati e sciacquati (ceci_scatola_sciacquati_it), Cicoria (cicoria_it), Cioccolato fondente (cioccolato_fondente_it), Cipolla rossa (cipolla_rossa_it), Cipollotto (cipollotto_it), Clementine (clementine_it), Cornflakes (cornflakes_it), Couscous integrale (couscous_integrale_it), Cozze (cozze_it), Crema di riso, in polvere (crema_riso_it), Datteri (datteri_it), Fagioli borlotti (fagioli_borlotti_it), Fagioli cannellini (fagioli_cannellini_it), Fagioli rossi in scatola, scolati e sciacquati (fagioli_rossi_scatola_sciacquati_it), Fagiolini (fagiolini_it), Farina di ceci (farina_ceci_it), Farro perlato (farro_perlato_it), Fave (fave_it), Fave secche (fave_secche_it), Fegato di vitello (fegato_vitello_it), Fette biscottate (fette_biscottate_it), Fichi secchi (fichi_secchi_it), Finocchi (finocchi_it), Fiocchi di mais senza glutine (fiocchi_mais_sg_it), Fragole (fragole_it), Friselle (friselle_it), Frutti di bosco (frutti_bosco_it), Funghi champignon (funghi_champignon_it), Gallette di riso (gallette_riso_it), Gamberetti (gamberetti_it), Indivia (indivia_it), Cavolo riccio (kale_it), Kiwi (kiwi_it), Lamponi (lamponi_it), Latte di capra (latte_capra_it), Latte di mandorla (latte_mandorla_it), Latte parzialmente scremato (latte_ps_it), Latte di soia non zuccherato (latte_soia_it), Lenticchie cotte (lenticchie_cotte_it), Lenticchie rosse cotte (lenticchie_rosse_cotte_it), Limone (limone_it), Maggiorana (maggiorana_it), Mandorle (mandorle_it), Mango (mango_it), Marmellata (marmellata_it), Mela (mela_it), Melograno (melagrana_it), Melone (melone_it), Miele (miele_it), Mirtilli (mirtilli_it), More (more_it), Nasello (nasello_it), Nocciole (nocciole_it), Noci (noci_it), Orata (orata_it), Orzo perlato (orzo_it), Pane carasau (pane_carasau_it), Pane (pane_comune_crea), Pane integrale (pane_integrale_it), Pane di segale (pane_segale_it), Pane senza glutine (pane_senza_glutine_it), Pangrattato (pangrattato_it), Papaya (papaya_it), Parmigiano (parmigiano_it), Passata di pomodoro (passata_pomodoro_it), Pasta integrale (pasta_integrale_it), Pecorino (pecorino_it), Pepe nero (pepe_nero_it), Peperoncino fresco (peperoncino_it), Peperone giallo (peperone_giallo_it), Peperone rosso (peperone_rosso_it), Pera (pera_it), Pesche (pesche_it), Piselli surgelati (piselli_surgelati_it), Pistacchio (pistacchi_it), Platessa (platessa_it), Polenta cotta (polenta_it), Polpo (polpo_it), Pomodorini (pomodorini_it), Pompelmo (pompelmo_it), Porri (porri_it), Prezzemolo (prezzemolo_it), Prugna (prugne_it), Radicchio (radicchio_it), Rosmarino (rosmarino_it), Rucola (rucola_it), Salmone selvaggio (salmone_selvaggio_it), Salvia (salvia_it), Sardine (sardine_it), Savoiardi (savoiardi_it), Scarola (scarola_it), Sedano (sedano_it), Seppia (seppie_it), Sgombro (sgombro_it), Spinaci (spinaci_it), Succo di limone (succo_limone_it), Timo fresco (timo_it), Tonno fresco (tonno_fresco_it), Uovo (uovo_grande_it), Uva (uva_it), Uvetta (uvetta_it), Valeriana (valeriana_it), Vino bianco (vino_bianco_it), Vitello (vitello_it), Vongole (vongole_it), Yogurt di soia (yogurt_soia_it), Zucca delicata (zucca_delicata_it)
+Differenze di qualità fra due corse indipendenti (variabilità di base, non effetto del riuso): 10/35 profili con almeno un peggioramento.
+Riuso applicato in 3/35 coppie con piano in entrambe le configurazioni. 10 confronti peggiorati hanno restituito il menu di partenza della corsa accesa.
+Coppie in cui il riuso è stato applicato: peggioramenti 0/3.
+Confronto col menu di partenza della stessa corsa, dai tentativi accettati: 2 ingredienti distinti e 100.750 g di avanzi in meno.
+  P01 | 65 → 65 ingredienti | 361.975 → 361.975 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P02 | 66 → 66 ingredienti | 680.375 → 680.375 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P03 | 65 → 65 ingredienti | 643.250 → 643.250 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P04 | 63 → 63 ingredienti | 292.250 → 292.250 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P05 | 60 → 68 ingredienti | 748.000 → 711.000 g | fv_g giorno 1, fv_g giorno 3, varietà secondo, piatti_ripetuti | NESSUN_MIGLIORAMENTO
+  P06 | 64 → 64 ingredienti | 373.850 → 373.850 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P07 | 67 → 67 ingredienti | 1291.690 → 1291.690 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P08 | 70 → 70 ingredienti | 1525.000 → 1525.000 g | qualità conservata | SCARTATO_SALUTE_O_VARIETA
+  P09 | 61 → 61 ingredienti | 798.000 → 798.000 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P10 | 72 → 78 ingredienti | 1412.000 → 1545.000 g | fibra_g giorno 1, fibra_g giorno 2, fibra_g giorno 3, fibra_g giorno 4, fv_g giorno 3, fv_g giorno 4, fv_g giorno 5, varietà secondo | SCARTATO_SALUTE_O_VARIETA
+  P11 | 65 → 63 ingredienti | 1278.900 → 684.500 g | fibra_g giorno 4, fibra_g giorno 6, fibra_g giorno 7, fv_g giorno 1, fv_g giorno 3, fv_g giorno 4, fv_g giorno 5, fv_g giorno 6, varietà contorno, varietà spuntino, ripetizioni, piatti_ripetuti, massimo_ripetizioni_piatto | SCARTATO_SALUTE_O_VARIETA
+  P12 | 53 → 53 ingredienti | 756.225 → 756.225 g | qualità conservata | SCARTATO_SALUTE_O_VARIETA
+  P13 | 55 → 55 ingredienti | 548.500 → 548.500 g | qualità conservata | SCARTATO_SALUTE_O_VARIETA
+  P14 | 59 → 59 ingredienti | 0.000 → 0.000 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P16 | 67 → 67 ingredienti | 537.750 → 537.750 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P17 | 60 → 60 ingredienti | 698.000 → 698.000 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P18 | 60 → 60 ingredienti | 835.750 → 835.000 g | qualità conservata | FEASIBLE
+  P19 | 61 → 64 ingredienti | 569.250 → 474.000 g | fibra_g giorno 1, fibra_g giorno 2, fibra_g giorno 6, fv_g giorno 1, fv_g giorno 2 | NESSUN_MIGLIORAMENTO
+  P20 | 63 → 56 ingredienti | 1123.000 → 323.125 g | fibra_g giorno 1, fibra_g giorno 3, fibra_g giorno 5, fv_g giorno 1, fv_g giorno 3, fv_g giorno 5, varietà secondo, varietà contorno, varietà spuntino, ripetizioni, piatti_ripetuti | SCARTATO_SALUTE_O_VARIETA
+  P21 | 51 → 51 ingredienti | 75.125 → 75.125 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P22 | 60 → 59 ingredienti | 150.000 → 50.000 g | qualità conservata | FEASIBLE
+  P23 | 69 → 65 ingredienti | 505.500 → 265.250 g | fibra_g giorno 1, fibra_g giorno 5, fibra_g giorno 6, fibra_g giorno 7, fv_g giorno 2, fv_g giorno 3, fv_g giorno 5, fv_g giorno 6, varietà contorno, varietà spuntino, varietà primo, ripetizioni, piatti_ripetuti | SCARTATO_SALUTE_O_VARIETA
+  P24 | 59 → 64 ingredienti | 549.000 → 282.500 g | fibra_g giorno 1, fibra_g giorno 2, fibra_g giorno 5, fibra_g giorno 7, fv_g giorno 4, fv_g giorno 5, fv_g giorno 7, varietà primo, piatti_ripetuti | SCARTATO_SALUTE_O_VARIETA
+  P25 | 64 → 63 ingredienti | 661.000 → 661.000 g | qualità conservata | FEASIBLE
+  P26 | 56 → 56 ingredienti | 848.625 → 848.625 g | qualità conservata | SCARTATO_SALUTE_O_VARIETA
+  P27 | 69 → 69 ingredienti | 681.375 → 681.375 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P28 | 64 → 64 ingredienti | 908.875 → 908.875 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P29 | 48 → 47 ingredienti | 392.375 → 380.250 g | fibra_g giorno 2, fibra_g giorno 3, fibra_g giorno 4, fibra_g giorno 5, fibra_g giorno 7, fv_g giorno 3, fv_g giorno 4, fv_g giorno 5, fv_g giorno 6, fv_g giorno 7, varietà contorno, varietà secondo, varietà primo | SCARTATO_SALUTE_O_VARIETA
+  P30 | 59 → 59 ingredienti | 436.000 → 436.000 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P31 | 61 → 61 ingredienti | 1047.875 → 1047.875 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P32 | 59 → 59 ingredienti | 972.405 → 972.405 g | qualità conservata | SCARTATO_SALUTE_O_VARIETA
+  P33 | 61 → 61 ingredienti | 342.250 → 342.250 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P34 | 72 → 72 ingredienti | 809.500 → 809.500 g | qualità conservata | NESSUN_MIGLIORAMENTO
+  P35 | 63 → 66 ingredienti | 861.125 → 499.000 g | fibra_g giorno 1, fibra_g giorno 3, fibra_g giorno 4, fibra_g giorno 5, fibra_g giorno 6, fibra_g giorno 7, fv_g giorno 1, fv_g giorno 3, fv_g giorno 4, fv_g giorno 6, varietà primo, varietà contorno, varietà spuntino, ripetizioni, massimo_ripetizioni_piatto | SCARTATO_SALUTE_O_VARIETA
+  P36 | 69 → 55 ingredienti | 762.750 → 375.250 g | fibra_g giorno 1, fibra_g giorno 3, fv_g giorno 1, fv_g giorno 5, varietà colazione, varietà primo, ripetizioni, piatti_ripetuti | NESSUN_MIGLIORAMENTO
+
+budget-spento, 4.75 €/1.000 kcal. 11/12 piani validi, 0 violazioni, 0 errori, media a parete 28131.734 ms, max 56752.219 ms, 0 corse da 60 s in su.
+  P01/101 49.8749493554 € / 49.8750000000 € | PASSA | prezzi mancanti []
+  P02/101 59.8492579545 € / 59.8500000000 € | PASSA | prezzi mancanti []
+  P03/101 61.5522715153 € / 69.8250000000 € | PASSA | prezzi mancanti []
+  P05/101 senza piano valutabile (tempo_esaurito)
+  P08/101 61.0055074048 € / 66.5000000000 € | PASSA | prezzi mancanti []
+  P10/101 66.4998404638 € / 66.5000000000 € | PASSA | prezzi mancanti []
+  P11/101 87.3519896595 € / 96.4250000000 € | PASSA | prezzi mancanti []
+  P16/101 69.5549364419 € / 73.1500000000 € | PASSA | prezzi mancanti []
+  P19/101 59.8496894151 € / 59.8500000000 € | PASSA | prezzi mancanti []
+  P24/101 69.2680577275 € / 79.8000000000 € | PASSA | prezzi mancanti []
+  P28/101 66.8579439187 € / 79.8000000000 € | PASSA | prezzi mancanti []
+  P33/101 76.0336752792 € / 86.4500000000 € | PASSA | prezzi mancanti []
+  Ricontrollo esatto: 11 piani, 0 incompatibili col tetto o con i dati dichiarati, 0 con prezzi mancanti.
+budget-riuso, 4.75 €/1.000 kcal. 11/12 piani validi, 0 violazioni, 0 errori, media a parete 29539.894 ms, max 56726.907 ms, 0 corse da 60 s in su.
+  P01/101 49.8749493554 € / 49.8750000000 € | PASSA | prezzi mancanti []
+  P02/101 59.8492579545 € / 59.8500000000 € | PASSA | prezzi mancanti []
+  P03/101 61.5522715153 € / 69.8250000000 € | PASSA | prezzi mancanti []
+  P05/101 senza piano valutabile (tempo_esaurito)
+  P08/101 63.6997643534 € / 66.5000000000 € | PASSA | prezzi mancanti []
+  P10/101 66.4998404638 € / 66.5000000000 € | PASSA | prezzi mancanti []
+  P11/101 87.3519896595 € / 96.4250000000 € | PASSA | prezzi mancanti []
+  P16/101 67.4511718662 € / 73.1500000000 € | PASSA | prezzi mancanti []
+  P19/101 57.9716560959 € / 59.8500000000 € | PASSA | prezzi mancanti []
+  P24/101 69.2680577275 € / 79.8000000000 € | PASSA | prezzi mancanti []
+  P28/101 66.8579439187 € / 79.8000000000 € | PASSA | prezzi mancanti []
+  P33/101 76.0336752792 € / 86.4500000000 € | PASSA | prezzi mancanti []
+  Ricontrollo esatto: 11 piani, 0 incompatibili col tetto o con i dati dichiarati, 0 con prezzi mancanti.
+
+B · SOSTENIBILI, PREDEFINITO SPENTO
+Alimenti esclusi: 171955 Merluzzo, 173686 Salmone, nasello_it Nasello
+  1376803e-3490-44de-a3be-6b05360ff0ce Merluzzo e finocchi in padella [171955]
+  22222222-0001-0002-0001-000000000002 Merluzzo con patate [171955]
+  44444444-0001-0002-0001-000000000002 Salmone al forno con patate [173686]
+  49049b50-9e12-4f3f-96be-40144163943b Salmone alla piastra con rucola [173686]
+  5ec9b0d2-d57e-4ab7-8c95-6fd94bd0541f Merluzzo e broccoli al forno [171955]
+  874c343d-ca14-4d9e-bdd9-c95f002c7666 Merluzzo al cartoccio con pomodorini e olive [171955]
+  a070a043-a86b-4f04-a723-19f3e89cf47b Merluzzo in padella al limone [171955]
+  b7e7d64c-3767-4ea1-8435-db3a760d2e14 Salmone e finocchi in padella [173686]
+  c2000001-0000-0000-0000-000000000003 Nasello al forno [nasello_it]
+  c2000001-0000-0000-0000-000000000005 Merluzzo al cartoccio [171955]
+  d3000001-0000-0000-0000-000000000071 Pasta integrale con salmone e broccoli [173686]
+  d5e61b0e-efec-4602-bd1b-26dbeb087076 Filetti di nasello in padella al limone [nasello_it]
+  f2000001-0000-0000-0000-000000000001 Merluzzo con carciofi [171955]
+  ffaeafc7-a2fa-4d78-8ca9-93c8ec7a4c1a Merluzzo e pomodorini in padella [171955]
+Mini-banco: 12/12 piani validi, 0 violazioni, 0 errori, media a parete 22753.040 ms, max 57156.917 ms, 0 corse da 60 s in su.
+  P01/101 | piano | 13678.942 ms | PASSA | alimenti vietati []
+  P02/101 | piano | 9229.044 ms | PASSA | alimenti vietati []
+  P03/101 | piano | 12561.543 ms | PASSA | alimenti vietati []
+  P05/101 | piano | 57073.919 ms | PASSA | alimenti vietati []
+  P08/101 | piano | 11887.102 ms | PASSA | alimenti vietati []
+  P10/101 | piano | 11963.904 ms | PASSA | alimenti vietati []
+  P11/101 | piano | 16517.000 ms | PASSA | alimenti vietati []
+  P16/101 | piano | 15770.145 ms | PASSA | alimenti vietati []
+  P19/101 | piano | 10546.750 ms | PASSA | alimenti vietati []
+  P24/101 | piano | 57156.917 ms | PASSA | alimenti vietati []
+  P28/101 | piano | 42798.169 ms | PASSA | alimenti vietati []
+  P33/101 | piano | 13853.048 ms | PASSA | alimenti vietati []
+Violazioni e riepiloghi errati: 0 su 12 corse.
+
+BANCO «TUTTI» OPZIONI SPENTE
+106/108 piani validi, 0 violazioni, 0 errori, media a parete 29078.254 ms, max 57314.105 ms, 0 corse da 60 s in su.
+Q3 opzioni spente P15/303: 3/3 piani validi, rumore.
+Sicure: 106/106 confermate dopo Q3, riferimento 106, perdite: nessuna.
+Media sicure 28545.528 ms; limite 30176,3 ms (27.433 × 1,10).
+
+Q4, Q8 E Q9
+Q4: modelli binari P01/P20, AB_0/AB_2, opzioni assenti o false; impronte identiche fra 7a95319 e il codice aggiornato.
+Q4: formato, seme e obiettivo proteico identici in 108/108 risposte. Giorni, gradino e concessioni identici in 76/105 piani confrontabili col banco storico C/D (misura separata della variabilità dei menu).
+q8-prima: 5 failed, 17 deselected in 11.46s
+q8-dopo: 22 passed in 5.53s
+q8-node-prima: # tests 3; # pass 0; # fail 3
+q8-node-dopo: # tests 3; # pass 3; # fail 0
+Q9: docs/contratto-risultati.md, Riuso degli ingredienti e Scelta sostenibile.
+Q5: 19 formati con voce, fonte e data in confezioni-riuso.json. La fotografia non contiene panna. Alimenti ittici incerti in sostenibili-dubbi.md.
+
+EXTRA P20-102 · STESSO TEST, 5 REPLICHE ISOLATE PER COMMIT
+0712b1f: 1/1 passate, 0 fallite; richieste 5 repliche.
+  Durata suite per replica: media 114.93 s, mediana 114.93 s.
+  1: 1 passed in 114.93s (0:01:54)
+7a95319: 1/1 passate, 0 fallite; richieste 5 repliche.
+  Durata suite per replica: media 114.94 s, mediana 114.94 s.
+  1: 1 passed in 114.94s (0:01:54)
