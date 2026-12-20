@@ -77,14 +77,16 @@ function confrontoCalendario(utente, { calendario }) {
   };
 }
 
-function vincoliPerPython(righe) {
+function vincoliPerPython(righe, perApp) {
   const vincoli = [];
   const motivi = [];
   for (const r of righe || []) {
-    const tipo = r.kind;
-    const severita = r.severity;
+    const tipo = perApp && !['allergia', 'intolleranza', 'non_gradito'].includes(r.kind) ? 'altro' : r.kind;
+    const severita = perApp && !(r.kind === 'non_gradito' && r.severity === 'preferibile') ? 'assoluto' : r.severity;
     const riferimento = r.food_id ? { alimento: r.food_id } : r.categoria ? { categoria: r.categoria } : null;
-    if (!['allergia', 'intolleranza', 'non_gradito'].includes(tipo) || !['assoluto', 'preferibile'].includes(severita) || !riferimento) {
+    if (perApp && !riferimento && severita === 'preferibile') continue;
+    if (!['allergia', 'intolleranza', 'non_gradito', ...(perApp ? ['altro'] : [])].includes(tipo) ||
+        !['assoluto', 'preferibile'].includes(severita) || !riferimento || (perApp && r.food_id && r.categoria)) {
       motivi.push(`vincolo non rappresentabile: ${r.subject ?? '(vuoto)'}`);
       continue;
     }
@@ -94,7 +96,7 @@ function vincoliPerPython(righe) {
 }
 
 // dati = { utente, peso_kg, minuti_forza, vincoli (righe user_constraints), target ({kcal}), adesso }
-function profiloPerPython(dati) {
+function profiloPerPython(dati, { perApp = false } = {}) {
   const { utente, peso_kg, minuti_forza = 0, target, adesso = new Date() } = dati;
   const motivi = [];
   if (!utente) return { motivi: ['utente non letto'] };
@@ -105,14 +107,14 @@ function profiloPerPython(dati) {
   const eta = adesso.getFullYear() - Number(utente.birth_year);
   if (!Number.isFinite(eta) || eta <= 0) motivi.push('anno di nascita non letto');
   const perimetro = [['eta', eta, 18, 100], ['peso_kg', Number(peso_kg), 40, 220], ['altezza_cm', Number(utente.height_cm), 140, 210], ['kcal', Number(target?.kcal), 1200, 5000]];
-  for (const [nome, valore, minimo, massimo] of perimetro) {
+  for (const [nome, valore, minimo, massimo] of perApp ? [] : perimetro) {
     if (Number.isFinite(valore) && (valore < minimo || valore > massimo)) motivi.push(`${nome} fuori dal perimetro di Python (${minimo}-${massimo}): ${valore}`);
   }
   const attrezzi = attrezziPerPython(utente.attrezzi);
   if (attrezzi.motivo) motivi.push(attrezzi.motivo);
   const campi = calendarioPerPython(utente);
   if (campi.motivo) motivi.push(campi.motivo);
-  const { vincoli, motivi: motiviVincoli } = vincoliPerPython(dati.vincoli);
+  const { vincoli, motivi: motiviVincoli } = vincoliPerPython(dati.vincoli, perApp);
   motivi.push(...motiviVincoli);
   const confronto = confrontoCalendario(utente, campi);
   if (motivi.length) return { motivi, confronto };
@@ -140,19 +142,24 @@ async function tutteLeRighe(query) {
 }
 
 // Solo letture. Stesse tabelle e stesse regole di ordinamento del generatore vecchio.
-async function raccogliDatiUtente(client, userId) {
+async function raccogliDatiUtente(client, userId, { perApp = false } = {}) {
+  const campiUtente = 'sex, birth_year, height_cm, cook_days, lunch_away, pasti_casa, evening_minutes, household_size, diet, attrezzi';
   const letture = await Promise.all([
-    client.from('users').select('sex, birth_year, height_cm, cook_days, lunch_away, pasti_casa, evening_minutes, household_size, diet, attrezzi').eq('id', userId).maybeSingle(),
-    client.from('body_measurements').select('weight_kg').eq('user_id', userId).order('measured_on', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
+    client.from('users').select(perApp ? campiUtente + ', goal' : campiUtente).eq('id', userId).maybeSingle(),
+    client.from('body_measurements').select(perApp ? 'weight_kg, body_fat_pct' : 'weight_kg').eq('user_id', userId).order('measured_on', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
     tutteLeRighe(() => client.from('training_sessions').select('activity, minutes_per_week').eq('user_id', userId).order('id')),
     tutteLeRighe(() => client.from('user_constraints').select('kind, subject, severity, food_id, categoria').eq('user_id', userId).order('declared_at').order('id')),
-    client.from('energy_targets').select('id, kcal, protein_g_min').eq('user_id', userId).order('computed_at', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
+    client.from('energy_targets').select(perApp ? 'id, kcal, protein_g_min, tdee_predetto' : 'id, kcal, protein_g_min').eq('user_id', userId).order('computed_at', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle(),
   ]);
   for (const { error } of letture) if (error) throw new Error(error.message);
   const [utente, misura, allenamenti, vincoli, target] = letture.map(l => l.data);
   return {
     utente, peso_kg: misura?.weight_kg, target, vincoli: vincoli || [],
     minuti_forza: (allenamenti || []).filter(s => s.activity === 'pesi').reduce((t, s) => t + Number(s.minutes_per_week || 0), 0),
+    ...(perApp ? {
+      body_fat_pct: misura?.body_fat_pct,
+      attivita_ore_giorno: (allenamenti || []).reduce((t, s) => t + Number(s.minutes_per_week || 0), 0) / 420,
+    } : {}),
   };
 }
 

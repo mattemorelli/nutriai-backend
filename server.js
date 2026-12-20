@@ -24,13 +24,23 @@ const cors = require('cors');
 const { createClient } = require('@supabase/supabase-js');
 const crypto = require('crypto');
 const { creaRichiedeAuth, verificaProprieta } = require('./auth-middleware');
+const pontePython = require('./generatore-app');
 
 // Il backend deve usare la service_role: con RLS attivo la chiave anon
 // non puo' leggere le tabelle personali (users, plans, ...).
 const CHIAVE = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_KEY;
-const supabase = createClient(process.env.SUPABASE_URL, CHIAVE);
+const supabase = pontePython.acceso()
+  ? createClient(process.env.SUPABASE_URL, CHIAVE, { global: { fetch: pontePython.fetchSolaLettura() } })
+  : createClient(process.env.SUPABASE_URL, CHIAVE);
+const generatoreLocale = pontePython.creaGeneratoreApp({ client: supabase });
 // Confronto in ombra con Python (blocco 5): spento salvo QUADRIO_GENERATORE_OMBRA=1; non salva nulla.
-const ombra = require('./ombra-python').creaOmbraDaAmbiente({ client: supabase });
+const ombra = require('./ombra-python').creaOmbraDaAmbiente({
+  client: supabase, ...(generatoreLocale ? { env: {} } : {}),
+});
+
+function rispondiPython(res, esito) {
+  return res.status(pontePython.statoRisposta(esito)).json(esito);
+}
 
 // Serve solo per sapere SE esiste almeno un piano, non quanti sono: un
 // limit(1) via PostgREST non soffre del troncamento a 1000 righe della
@@ -95,7 +105,18 @@ app.use(cors({
   },
 }));
 
-app.use(express.json());
+if (generatoreLocale) {
+  const postLocali = new Set(['/genera-piano', '/onboarding', '/calibra']);
+  app.use((req, res, next) => {
+    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) || (req.method === 'POST' && postLocali.has(req.path))) {
+      return next();
+    }
+    return res.status(405).json({ errore: 'modalita_locale_sola_lettura' });
+  });
+  app.use(express.json({ limit: '4mb' }));
+} else {
+  app.use(express.json());
+}
 
 const PORT = process.env.PORT || 3000;
 
@@ -678,6 +699,20 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
   try {b={...b,...validaScelte(b)};}catch(e){return res.status(400).json({errore:e.code,messaggio:e.message});}
   if('cook_days' in b && !('pasti_casa' in b) && (!Array.isArray(b.cook_days)||!b.cook_days.length||!b.cook_days.every(d=>Number.isInteger(d)&&d>=1&&d<=7)))return res.status(400).json({errore:'scelte_non_valide',messaggio:'Choose valid cooking days.'});
 
+  if (generatoreLocale) {
+    try {
+      const esito = await generatoreLocale.verificaProfilo({
+        eta: new Date().getFullYear() - Number(b.birth_year), peso_kg: Number(b.weight_kg),
+        altezza_cm: Number(b.height_cm), attivita_ore_giorno: b.attivita_ore_giorno,
+        obiettivo: b.obiettivo ?? b.goal,
+      });
+      if (esito.esito !== 'profilo_valido') return rispondiPython(res, esito);
+    } catch (err) {
+      console.error('ERRORE profilo locale /onboarding:', err);
+      return res.status(503).json({ errore: 'generatore_locale_non_disponibile' });
+    }
+  }
+
   // --- validazione ---
   const errori = [];
 
@@ -754,7 +789,7 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
 
   let vincoliDaSalvare=[],contestoIngresso;
   try {
-    contestoIngresso=await caricaContestoGenerazione(supabase,utenteId);
+    if (!generatoreLocale) contestoIngresso=await caricaContestoGenerazione(supabase,utenteId);
     if(b.constraints?.length)vincoliDaSalvare=await risolviERighe(b.constraints,utenteId,supabase);
   }catch(e){return res.status(e.status||500).json({errore:e.code||e.message,messaggio:e.message});}
 
@@ -782,6 +817,17 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
         // com'e' (NULL = non ha risposto).
         ...(Array.isArray(b.attrezzi) ? { attrezzi: b.attrezzi } : {}),
       };
+    if (generatoreLocale) {
+      const misura = { weight_kg: Number(b.weight_kg), body_fat_pct: massaGrassaValida };
+      const target = await preparaTarget(supabase, utenteId, { profilo, misura, sessioni: sessioniValide });
+      const minuti_forza = sessioniValide.filter(s => s.activity === 'pesi').reduce((n, s) => n + s.minutes_per_week, 0);
+      const attivita_ore_giorno = sessioniValide.reduce((n, s) => n + s.minutes_per_week, 0) / 420;
+      const esito = await generatoreLocale.genera(utenteId, b, {
+        utente: profilo, target, peso_kg: misura.weight_kg, body_fat_pct: misura.body_fat_pct,
+        minuti_forza, attivita_ore_giorno, vincoli: vincoliDaSalvare,
+      });
+      return rispondiPython(res, { kcal: target.kcal, tdee: target.tdee_predetto, ...esito });
+    }
     const target = await salvaDatiOnboarding(supabase,utenteId,{
       profilo,
       misura:{measured_on:oggi,weight_kg:Number(b.weight_kg),source:'utente',body_fat_pct:massaGrassaValida},
@@ -1113,6 +1159,7 @@ app.post('/consenso/revoca', richiedeAuth, async (req, res) => {
 // Rigenera il piano per chi ha gia' un profilo
 app.post('/genera-piano', richiedeAuth, async (req, res) => {
   try {
+    if (generatoreLocale) return rispondiPython(res, await generatoreLocale.genera(req.utente.id, req.body));
     if (!(await isPro(req.utente.id))) {
       if (await haPianoEsistente(req.utente.id)) return rispondiServePro(res, 'rigenerazione');
     }
@@ -1130,9 +1177,18 @@ app.post('/genera-piano', richiedeAuth, async (req, res) => {
     if (piano.plan_id) ombra.pianifica({ userId: req.utente.id, vecchio: piano, seme: piano.seed, sorgente: 'genera-piano' });
   } catch (err) {
     console.error('ERRORE /genera-piano:', err);
+    if (generatoreLocale) return res.status(503).json({ errore: 'generatore_locale_non_disponibile' });
     res.status(err.status || 500).json({ errore: err.code||err.message,...(err.code?{messaggio:err.message}:{}) });
   }
 });
+
+if (generatoreLocale) {
+  app.get('/piano-locale/:id', richiedeAuth, (req, res) => {
+    const piano = generatoreLocale.pianoLocale(req.utente.id, req.params.id);
+    if (!piano) return res.status(404).json({ errore: 'piano_locale_non_trovato' });
+    return res.json({ ...piano, salvato: true, id_locale: req.params.id });
+  });
+}
 
 // Registra cosa e' successo davvero a un piatto del piano.
 // E' il dato piu' prezioso che raccogliamo: dice se il piano regge la vita vera.
@@ -1598,9 +1654,11 @@ app.post('/peso', richiedeAuth, async (req, res) => {
 
 app.post('/calibra', richiedeAuth, async (req, res) => {
   try {
+    if (generatoreLocale) return rispondiPython(res, await generatoreLocale.calibra(req.utente.id, req.body));
     const esito = await calibra(supabase, req.utente.id);
     res.json(esito);
   } catch (e) {
+    if (generatoreLocale) return res.status(503).json({ errore: 'generatore_locale_non_disponibile' });
     res.status(e.status||500).json({ errore: e.code||e.message, ...(e.code?{messaggio:e.message}:{}) });
   }
 });
@@ -1608,6 +1666,7 @@ app.post('/calibra', richiedeAuth, async (req, res) => {
 console.log('[server] file:', __filename);
 console.log('[server] avviato', new Date().toLocaleTimeString('it-IT'));
 
-app.listen(PORT, () => {
+const ascolta = generatoreLocale ? [Number(PORT), '127.0.0.1'] : [PORT];
+app.listen(...ascolta, () => {
   console.log(`\nServer avviato sulla porta ${PORT}`);
 });
