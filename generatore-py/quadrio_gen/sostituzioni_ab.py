@@ -163,6 +163,9 @@ def prepara_da_piano(request):
     from .catalogo import carica
     from .blocchi_ab import aggiungi as applica_blocchi
     from .calendario import da_profilo, normalizza
+    if request['profilo'].get('testo_other')or request['profilo'].get('vincoli'):
+        from . import testo_other
+        request={**request,'profilo':testo_other.espandi_profilo({'profilo':request['profilo'],'fotografia':request.get('fotografia'),'fotografia_sha256':request.get('fotografia_sha256')})[0]['profilo']}
     start=time.monotonic();base=request['piano'];p=copy.deepcopy(normalizza(request['profilo']));p['kcal']=request['kcal']
     for field in('bloccati','storico_esiti'):
         if field in request:p[field]=copy.deepcopy(request[field])

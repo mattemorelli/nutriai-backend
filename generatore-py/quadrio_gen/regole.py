@@ -172,7 +172,16 @@ FRASI_CONFLITTO={
  'quota_max':'Il gruppo {gruppo} ammette al massimo {pasti} nella settimana.',
 }
 
-NOMI_CATEGORIE={'carne_rossa':'carne rossa','carne_bianca':'carne bianca','pesce':'pesce','uova':'uova','legumi':'legumi','formaggi':'formaggi','frutta_guscio':'frutta a guscio','glutine':'glutine','lattosio':'lattosio','crostacei':'crostacei','molluschi':'molluschi'}
+NOMI_CATEGORIE={'carne_rossa':'carne rossa','carne_bianca':'carne bianca','pesce':'pesce','uova':'uova','legumi':'legumi','formaggi':'formaggi','frutta_guscio':'frutta a guscio','glutine':'glutine','lattosio':'lattosio','crostacei':'crostacei','molluschi':'molluschi','arachidi':'arachidi','soia':'soia','sedano':'sedano','senape':'senape','sesamo':'sesamo','solfiti':'solfiti','lupini':'lupini','proteine_latte':'latte','latticini':'latticini','maiale':'maiale','carne_processata':'carne processata'}
+
+# Blocco 7 parte C: i 14 allergeni del Regolamento UE 1169/2011 (allegato II), con il
+# codice che hanno in categorie_alimenti (stessa fonte: CATEGORIA_ALLERGENE di genera.js:826;
+# "latte" e' la categoria proteine_latte, cioe' il latte animale e tutto cio' che lo contiene).
+ALLERGENI_UE=['glutine','crostacei','uova','pesce','arachidi','soia','proteine_latte','frutta_guscio','sedano','senape','sesamo','solfiti','lupini','molluschi']
+# Altri vincoli gia' gestiti: lattosio, gruppi di carne, legumi (e le diete: DIETE).
+ALTRI_VINCOLI=['lattosio','latticini','carne_rossa','carne_bianca','carne_processata','maiale','legumi']
+# Nomi con cui un vincolo puo' arrivare al posto del codice (genera.js CATEGORIA_ALLERGENE e alias_categoria).
+ALIAS_VINCOLO={'latte':'proteine_latte','milk':'proteine_latte','proteine latte':'proteine_latte','proteine del latte':'proteine_latte','frutta a guscio':'frutta_guscio','frutta guscio':'frutta_guscio','anidride solforosa':'solfiti','anidride solforosa e solfiti':'solfiti','solfiti e anidride solforosa':'solfiti','anidride_solforosa':'solfiti','solfiti_e_anidride_solforosa':'solfiti','lupino':'lupini','arachide':'arachidi','crostaceo':'crostacei','mollusco':'molluschi'}
 NOMI_GIORNI=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica']
 
 # Varietà del menu: decisione di progetto, 3 novembre 2026.

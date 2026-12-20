@@ -18,6 +18,13 @@ def ricette_riservate(profilo):
     return set() if esclude_glutine else {PANE_SENZA_GLUTINE_CONTORNO}
 
 
+def canonica_categoria(c):
+    """Codice categoria di un vincolo: accetta anche il nome dell'allergene ('latte', 'frutta a guscio')."""
+    if not isinstance(c,str):return c
+    k=' '.join(c.casefold().replace('_',' ').replace('-',' ').split())
+    return R.ALIAS_VINCOLO.get(k,c)
+
+
 def numero(x,contesto):
     if isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) or x<0:raise ValueError('Numero mancante o non valido: '+contesto)
     return Fraction(str(x))
@@ -48,6 +55,7 @@ class Catalogo:
             if not isinstance(reasons,dict)or not reasons or set(reasons)!=missing or not missing or any(not isinstance(v,dict)or not v.get('motivazione')for v in reasons.values()):raise ValueError('Esclusione dati non giustificata:'+fid)
             esclusi_dati.add(fid)
         self.classificazione=classificazione
+        self.categorie_note={c['codice'] for c in tab.get('categorie',{}).get('righe',[])}
         self.categorie={}
         for c in tab['categorie_alimenti']['righe']:self.categorie.setdefault(c['food_id'],[]).append(c['categoria'])
         ingredienti={}
@@ -85,11 +93,22 @@ class Catalogo:
                 if v['alimento'] not in self.foods:raise ValueError('Alimento escluso sconosciuto')
                 food.add(v['alimento'])
             else:
-                c=v['categoria']
-                if not any(c in cc for cc in self.categorie.values()):raise ValueError('Categoria esclusa vuota: '+c)
+                c=canonica_categoria(v['categoria'])
+                # Una categoria che esiste ma non ha alimenti nella fotografia (arachidi, lupini, carne processata)
+                # non esclude nulla: nessun piano puo' violarla. Una categoria sconosciuta resta un errore.
+                if not any(c in cc for cc in self.categorie.values()) and c not in self.categorie_note:raise ValueError('Categoria esclusa vuota: '+c)
                 cats.add(c)
         cats|={c2 for c in list(cats) for c2 in R.CONTENUTE.get(c,[])}
         return food|{f for f,cc in self.categorie.items() if cats.intersection(cc)}
+
+    def vincoli_senza_alimenti(self,profilo):
+        """Categorie escluse dall'utente che non hanno alimenti nella fotografia: vincolo valido, nulla da togliere."""
+        out=set()
+        for v in profilo.get('vincoli',[]):
+            if v.get('tipo')=='non_gradito' and v.get('severita')=='preferibile':continue
+            c=canonica_categoria(v.get('categoria'))
+            if c and not v.get('alimento') and not any(c in cc for cc in self.categorie.values()):out.add(c)
+        return sorted(out)
 
     def ammesse(self,profilo):
         vietati=self.vietati(profilo)

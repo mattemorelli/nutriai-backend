@@ -24,7 +24,7 @@ def assetto(profilo):
     azzerati=[gr for gr in limiti if gr not in esenti and any(v['categoria']==gr for v in scelte)]
     for gr in azzerati:
         limiti[gr]=(0,limiti[gr][1])
-        if gr!='legumi' and any(v['categoria']==gr and v.get('tipo') in ('allergia','intolleranza') for v in scelte):
+        if gr!='legumi' and any(v['categoria']==gr and v.get('tipo') in ('allergia','intolleranza','altro') for v in scelte):
             consigliate['legumi']+=consigliate[gr];consigliate[gr]=0
     non_graditi=[gr for gr in azzerati if any(v['categoria']==gr and v.get('tipo')=='non_gradito' and v.get('severita')=='preferibile' for v in scelte)]
     if 'calendario' in profilo:

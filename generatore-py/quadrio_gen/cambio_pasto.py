@@ -251,6 +251,12 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
     if type(piano['seme']) is not int or not 0 <= piano['seme'] <= 0xffffffff:
         raise ValueError('Seme del piano non valido.')
     profilo = copy.deepcopy(profilo)
+    if profilo.get('testo_other') or profilo.get('vincoli'):
+        # Stessi vincoli della generazione: testo Other e nomi alternativi diventano esclusioni prima di rigenerare.
+        from . import testo_other
+        indice = testo_other.Indice(catalogo.fotografia['tabelle']) if catalogo is not None else None
+        profilo = copy.deepcopy(testo_other.espandi_profilo(
+            {'profilo': profilo, 'fotografia': fotografia, 'fotografia_sha256': fotografia_sha256}, indice)[0]['profilo'])
     profilo['inizio_settimana'] = piano['inizio_settimana']
     cal_orig = da_profilo(profilo)
     if cal_orig.scelta != scelta:

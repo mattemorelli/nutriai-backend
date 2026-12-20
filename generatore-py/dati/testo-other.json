@@ -1,0 +1,1346 @@
+{
+ "fonte": "Blocco 7 parte D, 2026-12-20. Elenco scritto a mano per il solo campo Other del generatore Python: sinonimi italiani e inglesi correnti che il catalogo (nomi, sinonimi, alias_categoria) non copre da solo. Ogni voce dice cosa cercare nel catalogo: 'cerca' sono nomi risolti con la stessa ricerca del catalogo, 'categorie' sono codici di categorie_alimenti. Traduzioni e famiglie alimentari: nomi standard italiano/inglese; nessuna fonte esterna da citare per i nomi comuni. Le voci con 'prudente' true allargano l'esclusione oltre la parola e producono l'avviso TESTO_OTHER_ESCLUSIONE_PRUDENTE. Le voci con 'nessun_alimento' true sono cibi noti che il catalogo di lancio non contiene: nessuna esclusione, nessun avviso di parola non capita.",
+ "sinonimi": {
+  "funghi": {
+   "cerca": [
+    "funghi"
+   ]
+  },
+  "fungo": {
+   "cerca": [
+    "funghi"
+   ]
+  },
+  "mushroom": {
+   "cerca": [
+    "funghi"
+   ]
+  },
+  "mushrooms": {
+   "cerca": [
+    "funghi"
+   ]
+  },
+  "champignon": {
+   "cerca": [
+    "funghi champignon"
+   ]
+  },
+  "porcini": {
+   "cerca": [
+    "funghi porcini"
+   ]
+  },
+  "porcino": {
+   "cerca": [
+    "funghi porcini"
+   ]
+  },
+  "cremini": {
+   "cerca": [
+    "funghi cremini"
+   ]
+  },
+  "onion": {
+   "cerca": [
+    "cipolla"
+   ]
+  },
+  "onions": {
+   "cerca": [
+    "cipolla"
+   ]
+  },
+  "scallion": {
+   "cerca": [
+    "cipollotto"
+   ]
+  },
+  "scallions": {
+   "cerca": [
+    "cipollotto"
+   ]
+  },
+  "green onion": {
+   "cerca": [
+    "cipollotto"
+   ]
+  },
+  "garlic": {
+   "cerca": [
+    "aglio"
+   ]
+  },
+  "coriander": {
+   "cerca": [
+    "coriandolo"
+   ]
+  },
+  "cilantro": {
+   "cerca": [
+    "coriandolo"
+   ]
+  },
+  "parsley": {
+   "cerca": [
+    "prezzemolo"
+   ]
+  },
+  "basil": {
+   "cerca": [
+    "basilico"
+   ]
+  },
+  "mint": {
+   "cerca": [
+    "menta"
+   ]
+  },
+  "rosemary": {
+   "cerca": [
+    "rosmarino"
+   ]
+  },
+  "sage": {
+   "cerca": [
+    "salvia"
+   ]
+  },
+  "thyme": {
+   "cerca": [
+    "timo"
+   ]
+  },
+  "dill": {
+   "cerca": [
+    "aneto"
+   ]
+  },
+  "ginger": {
+   "cerca": [
+    "zenzero"
+   ]
+  },
+  "cinnamon": {
+   "cerca": [
+    "cannella"
+   ]
+  },
+  "turmeric": {
+   "cerca": [
+    "curcuma"
+   ]
+  },
+  "peperoni": {
+   "alimenti": [
+    "peperone_rosso_it",
+    "peperone_giallo_it"
+   ]
+  },
+  "peperone": {
+   "alimenti": [
+    "peperone_rosso_it",
+    "peperone_giallo_it"
+   ]
+  },
+  "bell pepper": {
+   "alimenti": [
+    "peperone_rosso_it",
+    "peperone_giallo_it"
+   ]
+  },
+  "bell peppers": {
+   "alimenti": [
+    "peperone_rosso_it",
+    "peperone_giallo_it"
+   ]
+  },
+  "peppers": {
+   "alimenti": [
+    "peperone_rosso_it",
+    "peperone_giallo_it"
+   ]
+  },
+  "pepper": {
+   "alimenti": [
+    "peperone_rosso_it",
+    "peperone_giallo_it"
+   ],
+   "cerca": [
+    "pepe nero"
+   ],
+   "prudente": true,
+   "nota": "«pepper» in inglese puo' essere il peperone o il pepe"
+  },
+  "chili": {
+   "cerca": [
+    "peperoncino"
+   ]
+  },
+  "chilli": {
+   "cerca": [
+    "peperoncino"
+   ]
+  },
+  "chili pepper": {
+   "cerca": [
+    "peperoncino"
+   ]
+  },
+  "piccante": {
+   "cerca": [
+    "peperoncino",
+    "curry"
+   ],
+   "prudente": true,
+   "nota": "«piccante» e' stato letto come peperoncino e curry"
+  },
+  "piccanti": {
+   "cerca": [
+    "peperoncino",
+    "curry"
+   ],
+   "prudente": true,
+   "nota": "«piccante» e' stato letto come peperoncino e curry"
+  },
+  "spicy": {
+   "cerca": [
+    "peperoncino",
+    "curry"
+   ],
+   "prudente": true,
+   "nota": "«spicy» e' stato letto come peperoncino e curry"
+  },
+  "hot": {
+   "cerca": [
+    "peperoncino",
+    "curry"
+   ],
+   "prudente": true,
+   "nota": "«hot» e' stato letto come peperoncino e curry"
+  },
+  "tomato": {
+   "cerca": [
+    "pomodoro",
+    "pomodorini",
+    "passata di pomodoro"
+   ],
+   "prudente": true,
+   "nota": "il pomodoro e' stato esteso a pomodorini e passata"
+  },
+  "tomatoes": {
+   "cerca": [
+    "pomodoro",
+    "pomodorini",
+    "passata di pomodoro"
+   ],
+   "prudente": true,
+   "nota": "il pomodoro e' stato esteso a pomodorini e passata"
+  },
+  "pomodoro": {
+   "cerca": [
+    "pomodoro",
+    "pomodorini",
+    "passata di pomodoro"
+   ],
+   "prudente": true,
+   "nota": "il pomodoro e' stato esteso a pomodorini e passata"
+  },
+  "pomodori": {
+   "cerca": [
+    "pomodoro",
+    "pomodorini",
+    "passata di pomodoro"
+   ],
+   "prudente": true,
+   "nota": "il pomodoro e' stato esteso a pomodorini e passata"
+  },
+  "eggplant": {
+   "cerca": [
+    "melanzane"
+   ]
+  },
+  "aubergine": {
+   "cerca": [
+    "melanzane"
+   ]
+  },
+  "melanzana": {
+   "cerca": [
+    "melanzane"
+   ]
+  },
+  "zucchini": {
+   "cerca": [
+    "zucchina"
+   ]
+  },
+  "courgette": {
+   "cerca": [
+    "zucchina"
+   ]
+  },
+  "courgettes": {
+   "cerca": [
+    "zucchina"
+   ]
+  },
+  "cabbage": {
+   "cerca": [
+    "cavolo"
+   ]
+  },
+  "cauliflower": {
+   "cerca": [
+    "cavolfiore"
+   ]
+  },
+  "spinach": {
+   "cerca": [
+    "spinaci"
+   ]
+  },
+  "carrot": {
+   "cerca": [
+    "carota"
+   ]
+  },
+  "carrots": {
+   "cerca": [
+    "carota"
+   ]
+  },
+  "celery": {
+   "categorie": [
+    "sedano"
+   ]
+  },
+  "cucumber": {
+   "cerca": [
+    "cetrioli"
+   ]
+  },
+  "cucumbers": {
+   "cerca": [
+    "cetrioli"
+   ]
+  },
+  "lettuce": {
+   "cerca": [
+    "valeriana",
+    "rucola",
+    "scarola",
+    "radicchio",
+    "indivia"
+   ],
+   "prudente": true,
+   "nota": "l'insalata verde e' stata letta come le insalate del catalogo"
+  },
+  "insalata": {
+   "cerca": [
+    "valeriana",
+    "rucola",
+    "scarola",
+    "radicchio",
+    "indivia"
+   ],
+   "prudente": true,
+   "nota": "l'insalata e' stata letta come le insalate in foglia del catalogo"
+  },
+  "beetroot": {
+   "cerca": [
+    "barbabietole"
+   ]
+  },
+  "beet": {
+   "cerca": [
+    "barbabietole"
+   ]
+  },
+  "potato": {
+   "cerca": [
+    "patate"
+   ]
+  },
+  "potatoes": {
+   "cerca": [
+    "patate"
+   ]
+  },
+  "pumpkin": {
+   "cerca": [
+    "zucca"
+   ]
+  },
+  "peas": {
+   "cerca": [
+    "piselli"
+   ]
+  },
+  "pea": {
+   "cerca": [
+    "piselli"
+   ]
+  },
+  "olives": {
+   "cerca": [
+    "olive"
+   ]
+  },
+  "olive": {
+   "cerca": [
+    "olive"
+   ]
+  },
+  "apple": {
+   "cerca": [
+    "mela"
+   ]
+  },
+  "apples": {
+   "cerca": [
+    "mela"
+   ]
+  },
+  "pear": {
+   "cerca": [
+    "pera"
+   ]
+  },
+  "pears": {
+   "cerca": [
+    "pera"
+   ]
+  },
+  "peach": {
+   "cerca": [
+    "pesche"
+   ]
+  },
+  "peaches": {
+   "cerca": [
+    "pesche"
+   ]
+  },
+  "plum": {
+   "cerca": [
+    "susine",
+    "prugna"
+   ]
+  },
+  "plums": {
+   "cerca": [
+    "susine",
+    "prugna"
+   ]
+  },
+  "cherry": {
+   "cerca": [
+    "ciliegie"
+   ]
+  },
+  "cherries": {
+   "cerca": [
+    "ciliegie"
+   ]
+  },
+  "strawberry": {
+   "cerca": [
+    "fragole"
+   ]
+  },
+  "strawberries": {
+   "cerca": [
+    "fragole"
+   ]
+  },
+  "raspberry": {
+   "cerca": [
+    "lamponi"
+   ]
+  },
+  "raspberries": {
+   "cerca": [
+    "lamponi"
+   ]
+  },
+  "blueberry": {
+   "cerca": [
+    "mirtilli"
+   ]
+  },
+  "blueberries": {
+   "cerca": [
+    "mirtilli"
+   ]
+  },
+  "grapes": {
+   "cerca": [
+    "uva"
+   ]
+  },
+  "grape": {
+   "cerca": [
+    "uva"
+   ]
+  },
+  "orange": {
+   "cerca": [
+    "arancia"
+   ]
+  },
+  "oranges": {
+   "cerca": [
+    "arancia"
+   ]
+  },
+  "lemon": {
+   "cerca": [
+    "limone"
+   ]
+  },
+  "banana": {
+   "cerca": [
+    "banana"
+   ]
+  },
+  "bananas": {
+   "cerca": [
+    "banana"
+   ]
+  },
+  "pineapple": {
+   "cerca": [
+    "ananas"
+   ]
+  },
+  "watermelon": {
+   "cerca": [
+    "anguria"
+   ]
+  },
+  "pomegranate": {
+   "cerca": [
+    "melograno"
+   ]
+  },
+  "fig": {
+   "cerca": [
+    "fichi"
+   ]
+  },
+  "figs": {
+   "cerca": [
+    "fichi"
+   ]
+  },
+  "dates": {
+   "cerca": [
+    "datteri"
+   ]
+  },
+  "apricot": {
+   "cerca": [
+    "albicocche"
+   ]
+  },
+  "apricots": {
+   "cerca": [
+    "albicocche"
+   ]
+  },
+  "persimmon": {
+   "cerca": [
+    "cachi"
+   ]
+  },
+  "rice": {
+   "cerca": [
+    "riso"
+   ]
+  },
+  "riso": {
+   "cerca": [
+    "riso"
+   ]
+  },
+  "oats": {
+   "cerca": [
+    "fiocchi di avena"
+   ],
+   "categorie": [
+    "glutine"
+   ],
+   "prudente": true,
+   "nota": "l'avena e' trattata come fonte di glutine"
+  },
+  "oat": {
+   "cerca": [
+    "fiocchi di avena"
+   ],
+   "categorie": [
+    "glutine"
+   ],
+   "prudente": true,
+   "nota": "l'avena e' trattata come fonte di glutine"
+  },
+  "avena": {
+   "cerca": [
+    "fiocchi di avena"
+   ],
+   "categorie": [
+    "glutine"
+   ],
+   "prudente": true,
+   "nota": "l'avena e' trattata come fonte di glutine"
+  },
+  "honey": {
+   "cerca": [
+    "miele"
+   ]
+  },
+  "sugar": {
+   "cerca": [
+    "zucchero"
+   ]
+  },
+  "salt": {
+   "cerca": [
+    "sale"
+   ]
+  },
+  "coffee": {
+   "cerca": [
+    "caffe"
+   ]
+  },
+  "cocoa": {
+   "cerca": [
+    "cacao"
+   ]
+  },
+  "chocolate": {
+   "cerca": [
+    "cioccolato"
+   ]
+  },
+  "cioccolato": {
+   "cerca": [
+    "cioccolato"
+   ]
+  },
+  "jam": {
+   "cerca": [
+    "marmellata"
+   ]
+  },
+  "ice cream": {
+   "cerca": [
+    "gelato"
+   ]
+  },
+  "gelati": {
+   "cerca": [
+    "gelato"
+   ]
+  },
+  "bread": {
+   "cerca": [
+    "pane"
+   ]
+  },
+  "pasta": {
+   "cerca": [
+    "pasta"
+   ]
+  },
+  "noodles": {
+   "cerca": [
+    "pasta"
+   ]
+  },
+  "biscuits": {
+   "cerca": [
+    "biscotti"
+   ]
+  },
+  "cookies": {
+   "cerca": [
+    "biscotti"
+   ]
+  },
+  "biscotti": {
+   "cerca": [
+    "biscotti"
+   ]
+  },
+  "cereali": {
+   "cerca": [
+    "cornflakes",
+    "fiocchi di mais"
+   ],
+   "prudente": true,
+   "nota": "i cereali sono stati letti come cereali da colazione"
+  },
+  "cereal": {
+   "cerca": [
+    "cornflakes",
+    "fiocchi di mais"
+   ],
+   "prudente": true,
+   "nota": "i cereali sono stati letti come cereali da colazione"
+  },
+  "chicken": {
+   "categorie": [
+    "carne_bianca"
+   ]
+  },
+  "beef": {
+   "categorie": [
+    "carne_rossa"
+   ]
+  },
+  "pork": {
+   "categorie": [
+    "maiale"
+   ]
+  },
+  "meat": {
+   "categorie": [
+    "carne_rossa",
+    "carne_bianca",
+    "carne_processata"
+   ]
+  },
+  "carne": {
+   "categorie": [
+    "carne_rossa",
+    "carne_bianca",
+    "carne_processata"
+   ]
+  },
+  "carni": {
+   "categorie": [
+    "carne_rossa",
+    "carne_bianca",
+    "carne_processata"
+   ]
+  },
+  "red meat": {
+   "categorie": [
+    "carne_rossa"
+   ]
+  },
+  "white meat": {
+   "categorie": [
+    "carne_bianca"
+   ]
+  },
+  "salumi": {
+   "categorie": [
+    "carne_processata",
+    "maiale"
+   ],
+   "prudente": true,
+   "nota": "i salumi sono stati letti come carne processata e maiale"
+  },
+  "fish": {
+   "categorie": [
+    "pesce"
+   ]
+  },
+  "pesci": {
+   "categorie": [
+    "pesce"
+   ]
+  },
+  "seafood": {
+   "categorie": [
+    "pesce",
+    "crostacei",
+    "molluschi"
+   ]
+  },
+  "frutti di mare": {
+   "categorie": [
+    "molluschi",
+    "crostacei"
+   ],
+   "prudente": true,
+   "nota": "«frutti di mare» e' stato letto come molluschi e crostacei"
+  },
+  "shellfish": {
+   "categorie": [
+    "crostacei",
+    "molluschi"
+   ],
+   "prudente": true,
+   "nota": "«shellfish» e' stato letto come crostacei e molluschi"
+  },
+  "shrimp": {
+   "categorie": [
+    "crostacei"
+   ]
+  },
+  "prawns": {
+   "categorie": [
+    "crostacei"
+   ]
+  },
+  "tuna": {
+   "categorie": [
+    "pesce"
+   ]
+  },
+  "salmon": {
+   "categorie": [
+    "pesce"
+   ]
+  },
+  "squid": {
+   "categorie": [
+    "molluschi"
+   ]
+  },
+  "mussels": {
+   "categorie": [
+    "molluschi"
+   ]
+  },
+  "clams": {
+   "categorie": [
+    "molluschi"
+   ]
+  },
+  "egg": {
+   "categorie": [
+    "uova"
+   ]
+  },
+  "eggs": {
+   "categorie": [
+    "uova"
+   ]
+  },
+  "uovo": {
+   "categorie": [
+    "uova"
+   ]
+  },
+  "formaggio": {
+   "categorie": [
+    "latticini"
+   ]
+  },
+  "formaggi": {
+   "categorie": [
+    "latticini"
+   ]
+  },
+  "cheese": {
+   "categorie": [
+    "latticini"
+   ]
+  },
+  "dairy": {
+   "categorie": [
+    "latticini"
+   ]
+  },
+  "latticini": {
+   "categorie": [
+    "latticini"
+   ]
+  },
+  "frutta secca": {
+   "categorie": [
+    "frutta_guscio"
+   ],
+   "cerca": [
+    "albicocche secche",
+    "fichi secchi",
+    "uvetta"
+   ],
+   "prudente": true,
+   "nota": "«frutta secca» e' stata letta come frutta a guscio e frutta essiccata"
+  },
+  "dried fruit": {
+   "cerca": [
+    "albicocche secche",
+    "fichi secchi",
+    "uvetta"
+   ]
+  },
+  "noci": {
+   "categorie": [
+    "frutta_guscio"
+   ],
+   "prudente": true,
+   "nota": "«noci» e' stato letto come tutta la frutta a guscio"
+  },
+  "nuts": {
+   "categorie": [
+    "frutta_guscio"
+   ]
+  },
+  "tree nuts": {
+   "categorie": [
+    "frutta_guscio"
+   ]
+  },
+  "peanut": {
+   "categorie": [
+    "arachidi"
+   ]
+  },
+  "peanuts": {
+   "categorie": [
+    "arachidi"
+   ]
+  },
+  "arachide": {
+   "categorie": [
+    "arachidi"
+   ]
+  },
+  "arachidi": {
+   "categorie": [
+    "arachidi"
+   ]
+  },
+  "noccioline": {
+   "categorie": [
+    "arachidi"
+   ]
+  },
+  "soy": {
+   "categorie": [
+    "soia"
+   ]
+  },
+  "soya": {
+   "categorie": [
+    "soia"
+   ]
+  },
+  "sesame": {
+   "categorie": [
+    "sesamo"
+   ]
+  },
+  "mustard": {
+   "categorie": [
+    "senape"
+   ]
+  },
+  "lupin": {
+   "categorie": [
+    "lupini"
+   ]
+  },
+  "lupini": {
+   "categorie": [
+    "lupini"
+   ]
+  },
+  "sulphites": {
+   "categorie": [
+    "solfiti"
+   ]
+  },
+  "sulfites": {
+   "categorie": [
+    "solfiti"
+   ]
+  },
+  "anidride solforosa": {
+   "categorie": [
+    "solfiti"
+   ]
+  },
+  "alcol": {
+   "cerca": [
+    "vino"
+   ],
+   "prudente": true,
+   "nota": "«alcol» e' stato letto come vino (l'unico alcolico nel catalogo)"
+  },
+  "alcool": {
+   "cerca": [
+    "vino"
+   ],
+   "prudente": true,
+   "nota": "«alcol» e' stato letto come vino (l'unico alcolico nel catalogo)"
+  },
+  "alcohol": {
+   "cerca": [
+    "vino"
+   ],
+   "prudente": true,
+   "nota": "«alcohol» e' stato letto come vino (l'unico alcolico nel catalogo)"
+  },
+  "wine": {
+   "cerca": [
+    "vino"
+   ]
+  },
+  "vinegar": {
+   "cerca": [
+    "aceto"
+   ]
+  },
+  "aceto": {
+   "cerca": [
+    "aceto"
+   ]
+  },
+  "oil": {
+   "cerca": [
+    "olio"
+   ]
+  },
+  "olio": {
+   "cerca": [
+    "olio"
+   ]
+  },
+  "legumes": {
+   "categorie": [
+    "legumi"
+   ]
+  },
+  "beans": {
+   "categorie": [
+    "legumi"
+   ]
+  },
+  "lentils": {
+   "categorie": [
+    "legumi"
+   ]
+  },
+  "chickpeas": {
+   "categorie": [
+    "legumi"
+   ]
+  },
+  "burro": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene burro"
+  },
+  "butter": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene burro"
+  },
+  "panna": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene panna"
+  },
+  "cream": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene panna"
+  },
+  "lardo": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene lardo"
+  },
+  "strutto": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene strutto"
+  },
+  "maionese": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene maionese"
+  },
+  "mayonnaise": {
+   "nessun_alimento": true,
+   "nota": "il catalogo di lancio non contiene maionese"
+  },
+  "latte": {
+   "categorie": [
+    "proteine_latte"
+   ],
+   "nota": "«latte» e' il latte animale e tutto cio' che lo contiene (formaggi, yogurt); i latti vegetali restano ammessi"
+  },
+  "milk": {
+   "categorie": [
+    "proteine_latte"
+   ],
+   "nota": "«milk» e' il latte animale e tutto cio' che lo contiene (formaggi, yogurt); i latti vegetali restano ammessi"
+  },
+  "frutti di bosco": {
+   "cerca": [
+    "frutti di bosco",
+    "fragole",
+    "lamponi",
+    "mirtilli",
+    "more"
+   ]
+  },
+  "frutto di bosco": {
+   "cerca": [
+    "frutti di bosco",
+    "fragole",
+    "lamponi",
+    "mirtilli",
+    "more"
+   ]
+  },
+  "berries": {
+   "cerca": [
+    "frutti di bosco",
+    "fragole",
+    "lamponi",
+    "mirtilli",
+    "more"
+   ]
+  },
+  "mixed berries": {
+   "cerca": [
+    "frutti di bosco",
+    "fragole",
+    "lamponi",
+    "mirtilli",
+    "more"
+   ]
+  },
+  "bacche": {
+   "cerca": [
+    "frutti di bosco",
+    "fragole",
+    "lamponi",
+    "mirtilli",
+    "more"
+   ]
+  }
+ },
+ "contenitori": [
+  "olio",
+  "latte",
+  "burro",
+  "farina",
+  "succo",
+  "crema",
+  "salsa",
+  "bevanda",
+  "estratto",
+  "sciroppo",
+  "aceto",
+  "polvere",
+  "semi",
+  "extract",
+  "oil",
+  "milk",
+  "butter",
+  "flour",
+  "juice",
+  "cream",
+  "sauce",
+  "syrup",
+  "powder",
+  "drink",
+  "seeds",
+  "spremuta",
+  "bibita",
+  "latte vegetale"
+ ],
+ "qualificatori": [
+  "crudo",
+  "cruda",
+  "crudi",
+  "crude",
+  "cotto",
+  "cotta",
+  "cotti",
+  "cotte",
+  "fresco",
+  "fresca",
+  "freschi",
+  "fresche",
+  "secco",
+  "secca",
+  "secchi",
+  "secche",
+  "bollito",
+  "bollita",
+  "bolliti",
+  "bollite",
+  "fritto",
+  "fritta",
+  "fritti",
+  "fritte",
+  "grigliato",
+  "grigliata",
+  "arrosto",
+  "arrostito",
+  "arrostita",
+  "surgelato",
+  "surgelata",
+  "tostato",
+  "tostata",
+  "raw",
+  "cooked",
+  "fresh",
+  "dried",
+  "boiled",
+  "fried",
+  "grilled",
+  "roasted",
+  "frozen",
+  "toasted",
+  "baked",
+  "al forno",
+  "al vapore",
+  "steamed",
+  "intero",
+  "intera",
+  "biologico",
+  "biologica",
+  "organic"
+ ],
+ "rumore": [
+  "niente",
+  "nessun",
+  "nessuno",
+  "nessuna",
+  "no",
+  "non",
+  "not",
+  "dont",
+  "don",
+  "t",
+  "do",
+  "does",
+  "doesnt",
+  "voglio",
+  "vorrei",
+  "mangio",
+  "mangiare",
+  "mangi",
+  "mangia",
+  "mi",
+  "ti",
+  "ci",
+  "piace",
+  "piacciono",
+  "piaccio",
+  "odio",
+  "detesto",
+  "senza",
+  "evito",
+  "evitare",
+  "evitiamo",
+  "sono",
+  "ho",
+  "ha",
+  "allergico",
+  "allergica",
+  "allergici",
+  "allergia",
+  "allergie",
+  "allergy",
+  "allergic",
+  "intollerante",
+  "intolleranza",
+  "intolerant",
+  "intolerance",
+  "sopporto",
+  "sopportare",
+  "tollero",
+  "tollerare",
+  "preferisco",
+  "gradisco",
+  "proprio",
+  "molto",
+  "davvero",
+  "troppo",
+  "cibo",
+  "cibi",
+  "food",
+  "foods",
+  "i",
+  "me",
+  "my",
+  "am",
+  "is",
+  "hate",
+  "hates",
+  "dislike",
+  "avoid",
+  "without",
+  "eat",
+  "can",
+  "cant",
+  "cannot",
+  "to",
+  "of",
+  "any",
+  "please",
+  "per",
+  "favore",
+  "grazie",
+  "thanks",
+  "thank",
+  "you",
+  "a",
+  "an",
+  "the",
+  "al",
+  "alla",
+  "alle",
+  "ai",
+  "agli",
+  "allo",
+  "all",
+  "il",
+  "la",
+  "le",
+  "lo",
+  "gli",
+  "un",
+  "uno",
+  "una",
+  "l",
+  "di",
+  "del",
+  "della",
+  "dei",
+  "delle",
+  "degli",
+  "dello",
+  "da",
+  "che",
+  "fa",
+  "male",
+  "gli",
+  "le",
+  "ne",
+  "sul",
+  "sui",
+  "su",
+  "in",
+  "con",
+  "with",
+  "e",
+  "ed",
+  "o",
+  "ma",
+  "but",
+  "and",
+  "or",
+  "like",
+  "piace"
+ ],
+ "positivi": [
+  "adoro",
+  "amo",
+  "love",
+  "like",
+  "likes",
+  "mi piace",
+  "mi piacciono",
+  "piace molto",
+  "i like",
+  "i love"
+ ]
+}

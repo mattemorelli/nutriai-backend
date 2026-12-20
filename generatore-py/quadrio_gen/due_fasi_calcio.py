@@ -429,8 +429,57 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
     return out
 
 
-def genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, log_tempi=None,
-                    schema_gradini=None, worker_totali=WORKER_TOTALI):
+def genera_due_fasi(request, cat0, inizio=None, **opzioni):
+    """Ingresso del generatore: prepara i vincoli dell'utente (campo Other, nomi alternativi) e cerca il piano."""
+    from . import testo_other
+    inizio = time.monotonic() if inizio is None else inizio
+    profilo = request.get('profilo', {})
+    serve = bool(testo_other._lista_testi(profilo.get('testo_other'))) or any(
+        v.get('categoria') and not v.get('alimento') for v in profilo.get('vincoli', []))
+    indice = None
+    if serve:
+        if cat0 is not None:
+            indice = testo_other.Indice(cat0.fotografia['tabelle'])
+        elif 'fotografia' in request and 'fotografia_sha256' in request:
+            indice = testo_other.indice_da_fotografia(request['fotografia'], request['fotografia_sha256'])
+    try:
+        richiesta, avvisi, interpretazioni = testo_other.espandi_profilo(request, indice)
+        if indice is not None:
+            gia = {c for a in avvisi for c in a.get('categorie', [])}
+            avvisi = avvisi + [a for a in testo_other.avvisi_vincoli_vuoti(richiesta.get('profilo', {}), indice) if a['categorie'][0] not in gia]
+    except (ValueError, KeyError, OSError) as errore:
+        raise ValueError(f'Vincoli del profilo non validi: {errore}') from errore
+    out = _genera_due_fasi(richiesta, cat0, inizio, **opzioni)
+    if testo_other._lista_testi(profilo.get('testo_other')):
+        out['testo_other'] = {'interpretazioni': interpretazioni}
+    if avvisi:
+        out['avvisi'] = list(out.get('avvisi', [])) + avvisi
+    _etichetta_vincoli_incompatibili(out, richiesta.get('profilo', {}))
+    return out
+
+
+def _scelte_assolute(profilo):
+    return profilo.get('dieta', 'onnivoro') != 'onnivoro' or any(
+        (v.get('categoria') or v.get('alimento')) and not (v.get('tipo') == 'non_gradito' and v.get('severita') == 'preferibile')
+        for v in profilo.get('vincoli', []))
+
+
+def _etichetta_vincoli_incompatibili(out, profilo):
+    """Un'impossibilita' dimostrata con scelte alimentari assolute si presenta come VINCOLI_INCOMPATIBILI (campo aggiuntivo)."""
+    motivo = out.get('motivo')
+    if out.get('esito') != 'impossibile' or not motivo or not _scelte_assolute(profilo):
+        return
+    conflitto = (motivo.get('codice') == 'vincoli_in_conflitto' and motivo.get('minimo_dimostrato')
+                 and 'scelte_utente' in motivo.get('gruppi', []))
+    if conflitto or motivo.get('chiusura') == 'impossibile_capacita':
+        motivo.update(
+            codice_app='VINCOLI_INCOMPATIBILI',
+            frase='Con le tue esclusioni alimentari e le altre regole non riusciamo a preparare una settimana di pasti.',
+            frase_en='With your food exclusions and the other rules we cannot plan a week of meals.')
+
+
+def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, log_tempi=None,
+                     schema_gradini=None, worker_totali=WORKER_TOTALI):
     inizio = time.monotonic() if inizio is None else inizio
     deadline = inizio + TOT_S - MARGINE_COORDINATORE_S
     profilo = request.get('profilo', {})

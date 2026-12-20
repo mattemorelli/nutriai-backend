@@ -37,7 +37,7 @@ def controlla(w,gruppi):
 
 def frase(w,g):
     from .modello import proteine_minime
-    scelte=[w.profilo.get('dieta','onnivoro')]+[f"{v.get('tipo','scelta').replace('_',' ')} {R.NOMI_CATEGORIE.get(v.get('categoria'),v.get('categoria') or v.get('alimento'))}" for v in w.profilo.get('vincoli',[])]
+    scelte=[w.profilo.get('dieta','onnivoro')]+[f"{v.get('tipo','scelta').replace('_',' ')} {R.NOMI_CATEGORIE.get(v.get('categoria'),v.get('categoria') or w.catalogo.foods.get(v.get('alimento'),{}).get('name_it') or v.get('alimento'))}" for v in w.profilo.get('vincoli',[])]
     dati={'scelte':', '.join(scelte),'kcal':float(w.kcal),'proteine':round(float(proteine_minime(w.profilo)),3),'cena_min':w.profilo['cena_min'],'senza_cucina':', '.join(R.NOMI_GIORNI[g-1] for g in range(1,8) if g not in w.cucina) or 'nessuno'}
     if g.startswith('quota_'):
         gr,lim=g[len('quota_'):].rsplit('_',1);dati['gruppo']=gr.replace('_',' ');dati['limite']=w.quote_limiti[gr][0 if lim=='min' else 1];dati['pasti']='un pasto' if dati['limite']==1 else str(dati['limite'])+' pasti'
