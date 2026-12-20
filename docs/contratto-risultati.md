@@ -488,10 +488,103 @@ Se un blocco di piatto è incompatibile, o la ricerca dimostra che non esiste un
 }
 ```
 
-## Da aggiungere nei blocchi successivi
+## Limiti di input e avvisi (Blocco 8)
 
-| Codice | Tipo |
+Il generatore controlla i dati dell'utente prima di cercare un piano. Per dati dentro i limiti la risposta non cambia. I campi assenti non vengono controllati. Il codice è in `generatore-py/quadrio_gen/limiti_input.py`. Le soglie sono scelte di prodotto di Matteo, non derivano da una fonte clinica.
+
+| Campo (in `profilo` o nella richiesta) | Ammesso | Fuori limite |
+|---|---|---|
+| `eta` | da 18 a 100 anni, estremi inclusi | `errore_input` / `INPUT_FUORI_LIMITE` |
+| `peso_kg` | da 40 a 220 kg, estremi inclusi | `errore_input` / `INPUT_FUORI_LIMITE` |
+| `altezza_cm` | da 140 a 210 cm, estremi inclusi | `errore_input` / `INPUT_FUORI_LIMITE` |
+| `attivita_ore_giorno` | fino a 2 ore al giorno, 2 incluso | `errore_input` / `INPUT_FUORI_LIMITE` |
+| `obiettivo` = `dimagrire` (o `dimagrimento`) | solo con BMI di almeno 18,5 (18,5 incluso) | `errore_input` / `INPUT_FUORI_LIMITE`, proposta `mantenere` |
+| BMI (peso / altezza al quadrato) | da 16 in su (16 incluso) | `impossibile` / `GRAVE_SOTTOPESO_MEDICO` |
+| `kcal` | fino a 5.000 | piano a 5.000 con avviso `LIMITE_5000_KCAL_ATLETI` |
+
+Ordine dei controlli: età, peso, altezza, attività, poi BMI sotto 16, poi `dimagrire` sotto BMI 18,5. Si segnala il primo che scatta. Il BMI è confrontato in aritmetica esatta, quindi 74 kg a 200 cm (18,5 esatto) è ammesso per dimagrire e 73,9 kg no.
+
+### `INPUT_FUORI_LIMITE` (esito `errore_input`)
+
+`motivo` contiene `codice`, `campo`, `valore`, `limite_min` e `limite_max` (per l'obiettivo `bmi_minimo_dimagrire`), `frase` in italiano, `frase_en` in inglese e `proposta`. Per l'obiettivo la proposta è `{"obiettivo": "mantenere"}`: l'app può offrire di rifare la richiesta con quel valore. Per gli altri campi la proposta è `{"azione": "correggere_il_valore"}`. Il piano non viene cercato e `giorni` è vuoto.
+
+```json
+{
+  "esito": "errore_input",
+  "giorni": [],
+  "motivo": {
+    "codice": "INPUT_FUORI_LIMITE",
+    "campo": "obiettivo",
+    "valore": "dimagrire",
+    "bmi_minimo_dimagrire": 18.5,
+    "frase": "Con il tuo peso e la tua altezza non possiamo proporre un piano per dimagrire: sarebbe meglio non perdere altro peso. Ti proponiamo un piano per mantenere il peso.",
+    "frase_en": "With your weight and height we cannot offer a weight-loss plan: it would be better not to lose more weight. We suggest a plan to maintain your weight instead.",
+    "proposta": {"obiettivo": "mantenere"}
+  }
+}
+```
+
+Esempio per un valore numerico (`eta` = 17): `campo` `eta`, `valore` 17, `limite_min` 18, `limite_max` 100, frase «Il valore di età (17 anni) è fuori dall'intervallo che possiamo gestire, da 18 a 100 anni. Controlla di averlo scritto bene.»
+
+### `GRAVE_SOTTOPESO_MEDICO` (esito `impossibile`, nessun piano)
+
+Con BMI sotto 16 il generatore non prepara un piano e consiglia un medico, con tono gentile. `stato_ricerca` vale `nessun_piano`, `giorni` è vuoto.
+
+```json
+{
+  "esito": "impossibile",
+  "stato_ricerca": "nessun_piano",
+  "giorni": [],
+  "motivo": {
+    "codice": "GRAVE_SOTTOPESO_MEDICO",
+    "bmi_soglia": 16,
+    "consiglio": "consultare_un_medico",
+    "frase": "Con il peso e l'altezza che hai indicato non ti proponiamo un piano: ti consigliamo di parlarne con un medico, che può seguirti con calma e nel modo giusto per te.",
+    "frase_en": "With the weight and height you entered we are not offering a plan: we recommend talking to a doctor, who can support you in the way that is right for you."
+  }
+}
+```
+
+### Avviso `LIMITE_5000_KCAL_ATLETI`
+
+Se `kcal` supera 5.000, la ricerca usa 5.000 e il piano contiene in `avvisi[]` (in prima posizione) `codice` `LIMITE_5000_KCAL_ATLETI`, `kcal_richieste`, `kcal_piano` (sempre 5000), `frase` e `frase_en`. Esattamente 5.000 non genera l'avviso.
+
+```json
+{"codice": "LIMITE_5000_KCAL_ATLETI", "kcal_richieste": 6200, "kcal_piano": 5000,
+ "frase": "Le calorie richieste superano le 5.000 al giorno: abbiamo preparato il piano a 5.000, il massimo che gestiamo. Se la tua attività richiede di più, valuta con un professionista.",
+ "frase_en": "The calories requested are above 5,000 per day: we prepared the plan at 5,000, the maximum we handle. If your activity needs more, please check with a professional."}
+```
+
+## Calibrazione del fabbisogno sulle pesate (Blocco 8)
+
+Funzione pura `calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=1200, basale_kcal=None)` in `generatore-py/quadrio_gen/calibrazione_fabbisogno.py`. Non tocca database né piani: l'app la chiama quando ha le pesate e decide se salvare le kcal corrette. Non è ancora collegata al generatore né a `fabbisogno.js`; il collegamento è del Blocco 9.
+
+Ingresso: `pesate` è una lista di `{"data": "AAAA-MM-GG", "kg": 80.2}` (anche `"80,2"` come testo; più pesate nello stesso giorno si mediano), `kcal_attuali` le kcal pianificate, `obiettivo` uno fra `dimagrire`, `mantenere`, `aumentare` (accettati anche `dimagrimento`, `mantenimento`, `massa` di `fabbisogno.js`).
+
+Metodo: media mobile a 7 giorni sulle pesate. La tendenza è la differenza fra la prima e l'ultima media mobile, in kg al giorno. Si moltiplica per 7.700 kcal/kg per avere il bilancio osservato. La spesa stimata è kcal attuali meno bilancio osservato. Le kcal ideali sono la spesa stimata più il bilancio voluto dall'obiettivo (dimagrire -0,6% del peso a settimana, mantenere 0, aumentare +0,25%, gli stessi ritmi di `fabbisogno.js`). La correzione è al massimo di 100 kcal al giorno per volta, arrotondata a 10 kcal, e si ignora se sotto 50 kcal. Il risultato non scende sotto 1.200 kcal (minimo clinico di `fabbisogno.js`) né sotto il basale, se fornito, e non supera 5.000.
+
+Quando NON corregge (`correzione` falso, `kcal` uguale a `kcal_attuali`):
+
+| `motivo` | Quando |
 |---|---|
-| `GRAVE_SOTTOPESO_MEDICO` | Motivo |
-| `INPUT_FUORI_LIMITE` | Motivo |
-| `LIMITE_5000_KCAL_ATLETI` | Avviso |
+| `NESSUNA_CORREZIONE_DATI_INSUFFICIENTI` | meno di 14 giorni fra la prima e l'ultima pesata, o meno di 6 pesate |
+| `NESSUNA_CORREZIONE_BUCHI` | più di 7 giorni fra due pesate consecutive |
+| `NESSUNA_CORREZIONE_DATI_STRANI` | peso fuori da 40-220 kg (refuso come 7,5 al posto di 75), salto di oltre 3 kg fra pesate a meno di 8 giorni, scarto dalla media mobile superiore a 1 kg (deviazione standard), bilancio osservato oltre 1.500 kcal al giorno |
+| `NESSUNA_CORREZIONE_GIA_IN_LINEA` | la correzione calcolata è sotto 50 kcal |
+| `NESSUNA_CORREZIONE_MINIMO_SICURO` | ridurre porterebbe sotto il minimo sicuro e le kcal attuali sono già al minimo |
+| `NESSUNA_CORREZIONE_DATI_NON_VALIDI` | pesate illeggibili, kcal non valide, obiettivo sconosciuto |
+
+Con correzione, `motivo` è `CALIBRAZIONE_APPLICATA`, `correzione` vero, `kcal` il nuovo valore e `delta_kcal` la differenza. Ogni esito ha `frase` e `frase_en` gentili, `dettagli` (tendenza in kg a settimana, bilancio osservato, spesa stimata, minimo usato) e `fonti`.
+
+```json
+{"correzione": true, "kcal": 2100, "delta_kcal": 100, "motivo": "CALIBRAZIONE_APPLICATA",
+ "frase": "Abbiamo aggiustato le tue calorie giornaliere in base all'andamento del tuo peso, con un piccolo passo.",
+ "dettagli": {"kcal_attuali": 2000, "pesate": 21, "giorni": 20, "tendenza_kg_settimana": -0.906, "bilancio_osservato_kcal": -996, "spesa_stimata_kcal": 2996, "minimo_sicuro_kcal": 1200}}
+```
+
+Fonti, verificate su Europe PMC il 2026-12-20:
+
+- Wishnofsky M. «Caloric equivalents of gained or lost weight.» Am J Clin Nutr 1958;6(5):542-546. PMID 13594881. DOI 10.1093/ajcn/6.5.542. Origine della regola di circa 7.700 kcal per kg.
+- Hall KD, Sacks G, Chandramohan D, Chow CC, Wang YC, Gortmaker SL, Swinburn BA. «Quantification of the effect of energy imbalance on bodyweight.» Lancet 2011;378(9793):826-837. PMID 21872751. DOI 10.1016/S0140-6736(11)60812-X. Mostra che la regola statica sovrastima la variazione nel lungo periodo: per questo la correzione è a passi piccoli e ripetibili.
+
+Da verificare con Matteo: i valori 100 kcal di passo massimo, 50 kcal di zona morta, 3 kg di salto, 7 giorni di buco e 1 kg di rumore sono scelte prudenziali di progetto, non ricavate da uno studio. Il numero di volume 378(9793) del Lancet non compare nei dati di Europe PMC consultati ed è scritto a memoria.

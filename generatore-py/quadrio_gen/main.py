@@ -48,7 +48,13 @@ def esegui(richiesta):
     from .catalogo import carica
     from .modello import genera
     from .formato import piano
+    inizio_limiti = time.perf_counter()
     pulisci_ambiente()
+    from .limiti_input import controlla
+    rifiuto = controlla(richiesta)
+    if rifiuto is not None:
+        rifiuto["tempo_ms"] = (time.perf_counter() - inizio_limiti) * 1000
+        return rifiuto
     seme = richiesta["seme"]
     if isinstance(seme, bool) or not isinstance(seme, int) or not 0 <= seme <= 0xffffffff:
         raise ValueError("Seme fuori intervallo uint32 del formato v1")

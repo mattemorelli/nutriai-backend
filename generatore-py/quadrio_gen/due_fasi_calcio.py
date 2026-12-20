@@ -431,8 +431,16 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
 
 def genera_due_fasi(request, cat0, inizio=None, **opzioni):
     """Ingresso del generatore: prepara i vincoli dell'utente (campo Other, nomi alternativi) e cerca il piano."""
-    from . import sostenibili, testo_other
+    from . import limiti_input, sostenibili, testo_other
     inizio = time.monotonic() if inizio is None else inizio
+    rifiuto = limiti_input.controlla(request)
+    if rifiuto is not None:
+        return rifiuto
+    request, avviso_limite = limiti_input.limita_kcal(request)
+    if avviso_limite is not None:
+        out = genera_due_fasi(request, cat0, inizio=inizio, **opzioni)
+        out['avvisi'] = [avviso_limite] + list(out.get('avvisi', []))
+        return out
     riepilogo_sostenibili = None
     if sostenibili.attivi(request):
         catalogo = cat0 if cat0 is not None else carica(request['fotografia'], request['fotografia_sha256'])
