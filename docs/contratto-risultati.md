@@ -565,7 +565,7 @@ Se `kcal` supera 5.000, la ricerca usa 5.000 e il piano contiene in `avvisi[]` (
 
 ## Calibrazione del fabbisogno sulle pesate (Blocco 8)
 
-Funzione pura `calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=1200, basale_kcal=None, ultima_correzione=None)` in `generatore-py/quadrio_gen/calibrazione_fabbisogno.py`. Non tocca database né piani: l'app la chiama quando ha le pesate e decide se salvare le kcal corrette. Non è ancora collegata al generatore né a `fabbisogno.js`; il collegamento è del Blocco 9.
+Funzione pura `calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=1200, basale_kcal=None, ultima_correzione=None)` in `generatore-py/quadrio_gen/calibrazione_fabbisogno.py`. Non tocca database né piani: l'app la chiama quando ha le pesate e decide se salvare le kcal corrette. Il Blocco 9 la collega al backend locale attraverso il servizio JSONL. La modalità precedente continua a usare `calibra.js`.
 
 Ingresso: `pesate` è una lista di `{"data": "AAAA-MM-GG", "kg": 80.2}` (anche `"80,2"` come testo; più pesate nello stesso giorno si mediano), `kcal_attuali` le kcal pianificate, `obiettivo` uno fra `dimagrire`, `mantenere`, `aumentare` (accettati anche `dimagrimento`, `mantenimento`, `massa` di `fabbisogno.js`).
 
@@ -598,3 +598,85 @@ Fonti, verificate su Europe PMC il 2026-12-20:
 - Hall KD, Sacks G, Chandramohan D, Chow CC, Wang YC, Gortmaker SL, Swinburn BA. «Quantification of the effect of energy imbalance on bodyweight.» Lancet 2011;378(9793):826-837. PMID 21872751. DOI 10.1016/S0140-6736(11)60812-X. Mostra che la regola statica sovrastima la variazione nel lungo periodo: per questo la correzione è a passi piccoli e ripetibili.
 
 Da verificare con Matteo: i valori 100 kcal di passo massimo, 50 kcal di zona morta, 3 kg di salto, 7 giorni di buco e 1 kg di rumore sono scelte prudenziali di progetto, non ricavate da uno studio.
+
+## Backend dell’app in locale (Blocco 9)
+
+Avvio dal backend con Node 22.13 o successivo e l’ambiente Python già predisposto:
+
+```sh
+QUADRIO_GENERATORE_PYTHON=1 npm start
+```
+
+Con il flag attivo, `server.js` ascolta su `127.0.0.1` e usa gli stessi token
+di sessione dell’app. Il backend legge il profilo e le pesate di quell’utente
+da Supabase. Il trasporto Supabase accetta solo GET e HEAD. Le rotte di scrittura
+sono bloccate, compresa la vecchia anteprima di Other che registra un log.
+Le anteprime locali di onboarding e generazione sono disponibili a tutti gli
+utenti autenticati. Senza il flag valgono rotte, controlli di accesso, risposte
+e salvataggi precedenti.
+
+### Richieste
+
+`POST /genera-piano` accetta questi campi al primo livello del JSON. Anche
+l’anteprima su `POST /onboarding` accetta le opzioni di generazione oltre alle
+risposte di onboarding già previste. L’anteprima non registra profilo, peso
+o dispositivo.
+
+| Campo | Valore |
+| --- | --- |
+| `seme` | Intero senza segno a 32 bit. Se omesso, lo sceglie il backend. |
+| `calendario` | Griglia completa dei giorni da 1 a 7 nel formato Python. Gli stati `fuori` e `libero` segnano rispettivamente pasti fuori casa e pasti liberi nella nuova settimana. |
+| `pasti_scelti` | `tutti`, `solo_colazione`, `solo_pranzo`, `solo_cena` o `pranzo_e_cena`. Se presente prevale su `calendario.scelta`. Senza una griglia il backend adatta le abitudini già salvate. |
+| `budget_fascia` oppure `budget_settimanale_eur` | Fascia o tetto in euro come nella sezione Budget. |
+| `sostenibili`, `riuso_ingredienti` | Booleani facoltativi per la nuova settimana. |
+| `testo_other` | Testo o lista di testi da valutare in Python, con interpretazioni e avvisi nella risposta. |
+| `vincoli` | Lista nel formato Python aggiunta ai vincoli già letti. Dieta, attrezzi, misure e target vengono dal profilo. |
+| `attivita_ore_giorno` | Numero non negativo. Se assente, ore medie degli allenamenti registrati. Python verifica il limite superiore. |
+| `obiettivo` | `dimagrire`, `mantenere` o `aumentare`. Sono accettati anche `dimagrimento`, `mantenimento` e `massa`. Se assente usa il dato salvato. Un obiettivo diverso ricalcola il target dal dispendio registrato quando disponibile. |
+| `bloccati`, `storico_esiti` | Liste nel formato Python. In una nuova generazione `mantieni_bloccati: false` esclude i blocchi inviati. |
+
+Per segnare un pasto fuori su un piano esistente, inviare a `POST /genera-piano`
+`operazione: "cambia_pasto"`, `piano_corrente`, `giorno`, `pasto` e `oggi`.
+Per segnare giorni liberi, usare `operazione: "imposta_sgarro"`, `giorni` e gli
+altri campi della sezione Sgarro. Passare sempre il piano Python ricevuto
+(per un cambio precedente, l’oggetto dentro `piano`), la scelta dei pasti,
+le opzioni originali e i blocchi e lo storico aggiornati. Si usa il target
+calorico del piano originale e, se presente nel piano, il filtro sostenibile.
+L’ottimizzazione del riuso si applica alla nuova settimana.
+Per il cambio, `giorno` e `giorni` usano indici da 0 a 6.
+
+### Risposte e salvataggio
+
+| HTTP | `esito` | Dati |
+| --- | --- | --- |
+| 200 | `piano` | Payload Python intero, con `giorni`, `avvisi`, concessioni, grammi e diagnostica quando presenti. Per cambi e sgarri, piano dentro `piano`, registrazioni e differenza della spesa nei campi originali. |
+| 422 | `nessun_piano` | Rifiuto o impossibilità dimostrata. `motivo` mantiene codice, eventuale `codice_app`, testi IT/EN e dati della prova o della proposta. |
+| 503 | `nessun_piano` | Ricerca inconclusa. Restano disponibili stato e dettagli di ricerca. |
+| 400 | `errore_input` | Richiesta non valida. Restano i campi del motivo di Python, compresa la proposta di correzione. |
+
+`/genera-piano` traduce l’etichetta Python `impossibile` in `nessun_piano`.
+Se il motivo manca di testo IT o EN, il backend completa le lingue mancanti.
+Un problema di trasporto ha un 503 con `errore: "generatore_locale_non_disponibile"`.
+
+Per impostazione predefinita i piani tornano con `salvato: false`. Con
+`QUADRIO_GENERATORE_SALVA_LOCALE=1`, dopo un esito `piano` Node registra tutta
+la risposta in un solo INSERT atomico su `dati/generatore-locale/archivio.sqlite`
+e restituisce `salvato: true` e `id_locale`. Il proprietario può rileggerla con
+`GET /piano-locale/:id`. I lettori dei piani legacy continuano a usare i propri
+identificativi. La bozza `migrazioni/2026-12-20-piani-python.sql` propone una
+tabella e una RPC remote distinte per conservare il JSON completo, riusando il
+controllo del contesto prima dell’INSERT. È fuori dal percorso di esecuzione
+locale. L’RPC legacy richiede portate per sette giorni e non rappresenta
+tutte le colazioni composte e le quantità del formato Python.
+
+### Calibrazione locale
+
+`POST /calibra` in modalità Python accetta `attivita_ore_giorno` e `obiettivo`.
+Node legge le pesate degli ultimi 28 giorni e riserva atomicamente il tentativo
+per quella persona per sette periodi di 24 ore. La riserva sopravvive al
+riavvio, vale anche per dati insufficienti o un tentativo interrotto e usa
+lo stesso SQLite anche con salvataggio dei piani spento. Python riceve anche
+`ultima_correzione`, se presente, e il basale. L’esito `calibrazione` contiene
+codice, esito della correzione, kcal, testi, dettagli e fonti quando restituiti
+da Python. La successiva generazione usa le kcal corrette per lo stesso
+target e obiettivo, purché compatibili con il basale corrente.
