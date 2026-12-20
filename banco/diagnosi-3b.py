@@ -104,7 +104,8 @@ def nucleo(modello, gruppi, seme, scadenza):
 
 def suggerimento(w, piano):
     vista = copy.copy(w)
-    vista.profilo = {**w.profilo, 'bloccati': piano['giorni']}
+    giorni = [{'giorno': giorno['giorno'], 'pasti': giorno['pasti']} for giorno in piano['giorni']]
+    vista.profilo = {**w.profilo, 'bloccati': giorni}
     vista.regola = lambda gruppo, expr: None
     try:
         blocchi_ab.aggiungi(vista)
@@ -119,6 +120,34 @@ def esito_corsa(integrali, verifica):
     if integrali and all(dato['stato'] == 'INFEASIBLE' for dato in integrali):
         return 'INFEASIBLE'
     return 'UNKNOWN'
+
+
+def risposta_integrale(req, inizio, tipo, integrali, *, tetto=None):
+    """Collega una prova del replay al formato che l'app tratta come nessun_piano."""
+    modalita = ('senza_spuntini', 'con_spuntini') if tipo == PASTI else ('con_tetto',)
+    if tuple(dato['modalita'] for dato in integrali) != modalita:
+        return None
+    passo = ab.ultimo_passo(req)
+    if any(dato['gradino'] != passo or dato['stato'] != 'INFEASIBLE' for dato in integrali):
+        return None
+
+    if tipo == PASTI:
+        frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu, anche aggiungendo spuntini.'
+        frase_en = 'We cannot put together a menu that meets your meal choices and requirements, even with added snacks.'
+        motivo = {'codice': 'VINCOLI_INCOMPATIBILI', 'codice_app': 'VINCOLI_INCOMPATIBILI'}
+    elif tipo in budget_ab.FASCE and tetto is not None:
+        frase = 'Nessun piano rispetta tutte le condizioni entro il budget settimanale indicato.'
+        frase_en = 'No plan meets all requirements within the stated weekly budget.'
+        motivo = {'codice': 'BUDGET_TROPPO_BASSO', 'limite_eur': tetto}
+    else:
+        return None
+
+    risposta = banco.df._senza_piano(req, inizio, 'INFEASIBLE')
+    risposta.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
+    risposta['motivo'].update(motivo, frase=frase, frase_en=frase_en, spiegazione=[frase],
+                              kcal_profilo=req['kcal'], gradino_provato=f'AB_{passo}')
+    risposta['diagnostica']['prove_modello_integrale'] = integrali
+    return risposta
 
 
 def replay(req, cat, tipo, secondi, archivio, cartella):
@@ -180,6 +209,8 @@ def replay(req, cat, tipo, secondi, archivio, cartella):
             'integrali': integrali, 'diagnosi': diagnosi}
     if costo is not None:
         riga['tetto_eur'] = costo
+    if stato == 'INFEASIBLE':
+        riga['risposta'] = risposta_integrale(req, t0, tipo, integrali, tetto=costo)
     if piano_verificato is not None:
         nome = f"{riga['profilo']}-{seme}-{tipo}.json.gz"
         with gzip.open(cartella / nome, 'wt', encoding='utf-8') as flusso:

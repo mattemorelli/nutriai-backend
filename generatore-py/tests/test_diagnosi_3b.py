@@ -68,11 +68,55 @@ def test_suggerimento_storico_usa_indici_del_modello_senza_fissarli(diagnosi, mo
     w = SimpleNamespace(m=m, profilo={}, hint_blocchi={})
 
     def blocchi(vista):
-        assert vista.profilo['bloccati'] == ['giorno']
+        assert vista.profilo['bloccati'] == [{'giorno': 1, 'pasti': []}]
         vista.regola('scelte_utente', v == 1)
         vista.hint_blocchi = {v.index: 1}
 
     monkeypatch.setattr(diagnosi.blocchi_ab, 'aggiungi', blocchi)
     originale = str(m.proto)
-    assert diagnosi.suggerimento(w, {'giorni': ['giorno']}) == {v.index: 1}
+    assert diagnosi.suggerimento(w, {'giorni': [{'giorno': 1, 'pasti': [], 'kcal': 1800}]}) == {v.index: 1}
     assert str(m.proto) == originale
+
+
+def test_risposta_nessun_piano_collega_le_due_prove_integrali(diagnosi):
+    req = {'seme': 202, 'kcal': 2900, 'protein_g_min': 100, 'profilo': {'id': 'P09'}}
+    integrali = [
+        {'modalita': modo, 'stato': 'INFEASIBLE', 'gradino': 6, 'solver_s': tempo}
+        for modo, tempo in (('senza_spuntini', 8.897), ('con_spuntini', 20.595))
+    ]
+    risposta = diagnosi.risposta_integrale(req, time.monotonic(), diagnosi.PASTI, integrali)
+    assert risposta['esito'] == 'impossibile'
+    assert risposta['ricerca_esaurita']
+    assert risposta['motivo']['status'] == 'INFEASIBLE'
+    assert risposta['motivo']['codice_app'] == 'VINCOLI_INCOMPATIBILI'
+    assert not risposta['motivo']['minimo_dimostrato']
+    assert risposta['motivo']['kcal_profilo'] == 2900
+    assert risposta['diagnostica']['prove_modello_integrale'] == integrali
+
+
+@pytest.mark.parametrize('modo,stato,passo', [
+    ('senza_spuntini', 'INFEASIBLE', 6),
+    ('con_spuntini', 'UNKNOWN', 6),
+    ('con_spuntini', 'INFEASIBLE', 0),
+])
+def test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi(diagnosi, modo, stato, passo):
+    req = {'seme': 202, 'kcal': 2900, 'protein_g_min': 100, 'profilo': {'id': 'P09'}}
+    integrali = [
+        {'modalita': 'senza_spuntini', 'stato': 'INFEASIBLE', 'gradino': 6},
+        {'modalita': modo, 'stato': stato, 'gradino': passo},
+    ]
+    assert diagnosi.risposta_integrale(req, time.monotonic(), diagnosi.PASTI, integrali) is None
+
+
+def test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo(diagnosi):
+    req = {'seme': 101, 'kcal': 3200, 'protein_g_min': 100, 'profilo': {'id': 'P06'}}
+    integrali = [{'modalita': 'con_tetto', 'stato': 'INFEASIBLE', 'gradino': 6}]
+    risposta = diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168)
+    motivo = risposta['motivo']
+    assert risposta['ricerca_esaurita']
+    assert motivo['codice'] == 'BUDGET_TROPPO_BASSO'
+    assert motivo['limite_eur'] == 91.168
+    assert 'costo_minimo_eur' not in motivo
+    assert not motivo['minimo_dimostrato']
+    integrali[0]['modalita'] = 'senza_tetto'
+    assert diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168) is None
