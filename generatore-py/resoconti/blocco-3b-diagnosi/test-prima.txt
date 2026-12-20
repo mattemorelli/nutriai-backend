@@ -1,0 +1,204 @@
+EEEEEEEE                                                                 [100%]
+==================================== ERRORS ====================================
+_______ ERROR at setup of test_bersagli_corrispondono_alle_41_richieste ________
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10c8463f0>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+______ ERROR at setup of test_il_rilascio_non_tocca_il_modello_originale _______
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10dd15a30>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_____ ERROR at setup of test_nucleo_sufficiente_con_tutte_le_regole_attive _____
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10dd15970>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_ ERROR at setup of test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati0-None-UNKNOWN] _
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10dd15af0>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_ ERROR at setup of test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati1-None-INFEASIBLE] _
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10dd15f10>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_ ERROR at setup of test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati2-None-UNKNOWN] _
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10dd16150>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_ ERROR at setup of test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati3-piano3-PIANO] _
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10dd16450>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_ ERROR at setup of test_suggerimento_storico_usa_indici_del_modello_senza_fissarli _
+
+    @pytest.fixture
+    def diagnosi():
+        file = Path(__file__).resolve().parents[2] / 'banco/diagnosi-3b.py'
+        spec = importlib.util.spec_from_file_location('diagnosi_3b', file)
+        modulo = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(modulo)
+
+generatore-py/tests/test_diagnosi_3b.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10dd16870>
+path = '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+=========================== short test summary info ============================
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_bersagli_corrispondono_alle_41_richieste
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_il_rilascio_non_tocca_il_modello_originale
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_nucleo_sufficiente_con_tutte_le_regole_attive
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati0-None-UNKNOWN]
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati1-None-INFEASIBLE]
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati2-None-UNKNOWN]
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_esito_richiede_tutti_i_calendari_o_un_piano_validato[stati3-piano3-PIANO]
+ERROR generatore-py/tests/test_diagnosi_3b.py::test_suggerimento_storico_usa_indici_del_modello_senza_fissarli
+8 errors in 0.29s

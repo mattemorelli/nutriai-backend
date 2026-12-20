@@ -1,0 +1,16 @@
+
+## Proposta per la nota di avanzamento
+
+La nota del vault è fuori dal perimetro di scrittura richiesto. `node strumenti/avanzamento-generatore.js --da Codex --controlla` riporta il 58% sul contenuto attuale.
+
+| Voce | Peso | Stato | Prova |
+|---|---:|---|---|
+| 33 corse pranzo+cena nel banco 4 scelte | 3 | in corso | Sei esiti erano coperti da piani storici. Questo replay aggiunge tre piani verificati per P22 e una prova integrale comune ai tre semi di P09. Restano 21 richieste. |
+| Blocco 3b · Risposta per le prove CP-SAT integrali | 1 | fatto | `b5e19a4` e `83e6857`. P09/202 produce `VINCOLI_INCOMPATIBILI` e il giudice calendario risponde `MESSAGGIO CHIARO`, senza violazioni. |
+| Blocco 3b · Ricerca con budget inconclusa in bassa e media | 3 | da fare | Tutte le 14 corse col tetto restano `UNKNOWN`. Sei profili hanno un testimone sopra il tetto. |
+| P22 pranzo+cena · Il precontrollo termina senza attivare gli spuntini | 1 | da fare | I tre menu validati nel replay usano la modalità con spuntini. Il precontrollo ordinario del seme 101 restituisce `spuntini_aggiunti: false`. |
+| P09 budget · Il solve diagnostico con suggerimento supera il limite interno | 1 | da fare | Due solve senza tetto impiegano 111,625 e 110,159 s a fronte di circa 17 s impostati. Il giudice respinge i candidati oltre 60 s. |
+
+Proposta per lo Storico
+
+- 2026-12-20 — Codex — Blocco 3b, 41 corse integrali seriali. P09 pranzo+cena provato impossibile nei due calendari ammessi e nei tre semi a modello identico. P22 validato con spuntini ai tre semi. Restano 35 richieste inconcluse, incluse tutte le 14 a budget.

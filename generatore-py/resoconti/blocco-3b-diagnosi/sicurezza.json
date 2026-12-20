@@ -1,0 +1,18 @@
+{
+  "conteggi": {
+    "piani_salvati": 1714,
+    "storici_fuori_da_ab": 850,
+    "verificati": 864,
+    "tutti": 864,
+    "budget": 22,
+    "fuori": 0,
+    "libero": 0,
+    "da_riepilogo_pasti_scelti": 300,
+    "da_riepilogo_fuori": 72,
+    "da_riepilogo_libero": 108
+  },
+  "richieste_distinte": 360,
+  "falsi_impossibili": [],
+  "file_mancanti": [],
+  "massimo_s": 4.021
+}

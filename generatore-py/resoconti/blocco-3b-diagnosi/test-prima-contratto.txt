@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo _____
+generatore-py/tests/test_diagnosi_3b.py:114: in test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo
+    assert diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168) is None
+E   AssertionError: assert {'avvisi': [], 'concessioni': [], 'diagnostica': {'prove_allentamenti': [], 'prove_modello_integrale': [{'gradino': 6, 'modalita': 'con_tetto', 'stato': 'INFEASIBLE'}], 'risolutore': 'OR-Tools CP-SAT'}, 'esito': 'impossibile', ...} is None
+E    +  where {'avvisi': [], 'concessioni': [], 'diagnostica': {'prove_allentamenti': [], 'prove_modello_integrale': [{'gradino': 6, 'modalita': 'con_tetto', 'stato': 'INFEASIBLE'}], 'risolutore': 'OR-Tools CP-SAT'}, 'esito': 'impossibile', ...} = <function risposta_integrale at 0x10de11010>({'kcal': 3200, 'profilo': {'id': 'P06'}, 'protein_g_min': 100, 'seme': 101}, 97054.723914375, 'bassa', [{'gradino': 6, 'modalita': 'con_tetto', 'stato': 'INFEASIBLE'}], tetto=91.168)
+E    +    where <function risposta_integrale at 0x10de11010> = <module 'diagnosi_3b' from '/Users/matte/Progetti/nutriai-backend-lancio/banco/diagnosi-3b.py'>.risposta_integrale
+E    +    and   97054.723914375 = <built-in function monotonic>()
+E    +      where <built-in function monotonic> = time.monotonic
+=========================== short test summary info ============================
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo
+1 failed, 13 deselected in 0.34s

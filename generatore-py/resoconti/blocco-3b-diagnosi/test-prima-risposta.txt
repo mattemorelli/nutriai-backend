@@ -1,0 +1,47 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_______ test_suggerimento_storico_usa_indici_del_modello_senza_fissarli ________
+generatore-py/tests/test_diagnosi_3b.py:77: in test_suggerimento_storico_usa_indici_del_modello_senza_fissarli
+    assert diagnosi.suggerimento(w, {'giorni': [{'giorno': 1, 'pasti': [], 'kcal': 1800}]}) == {v.index: 1}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+banco/diagnosi-3b.py:110: in suggerimento
+    blocchi_ab.aggiungi(vista)
+generatore-py/tests/test_diagnosi_3b.py:71: in blocchi
+    assert vista.profilo['bloccati'] == [{'giorno': 1, 'pasti': []}]
+E   AssertionError: assert [{'giorno': 1... 'pasti': []}] == [{'giorno': 1, 'pasti': []}]
+E     
+E     At index 0 diff: {'giorno': 1, 'pasti': [], 'kcal': 1800} != {'giorno': 1, 'pasti': []}
+E     Use -v to get more diff
+__________ test_risposta_nessun_piano_collega_le_due_prove_integrali ___________
+generatore-py/tests/test_diagnosi_3b.py:87: in test_risposta_nessun_piano_collega_le_due_prove_integrali
+    risposta = diagnosi.risposta_integrale(req, time.monotonic(), diagnosi.PASTI, integrali)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'diagnosi_3b' has no attribute 'risposta_integrale'
+_ test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi[senza_spuntini-INFEASIBLE-6] _
+generatore-py/tests/test_diagnosi_3b.py:108: in test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi
+    assert diagnosi.risposta_integrale(req, time.monotonic(), diagnosi.PASTI, integrali) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'diagnosi_3b' has no attribute 'risposta_integrale'
+_ test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi[con_spuntini-UNKNOWN-6] _
+generatore-py/tests/test_diagnosi_3b.py:108: in test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi
+    assert diagnosi.risposta_integrale(req, time.monotonic(), diagnosi.PASTI, integrali) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'diagnosi_3b' has no attribute 'risposta_integrale'
+_ test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi[con_spuntini-INFEASIBLE-0] _
+generatore-py/tests/test_diagnosi_3b.py:108: in test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi
+    assert diagnosi.risposta_integrale(req, time.monotonic(), diagnosi.PASTI, integrali) is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'diagnosi_3b' has no attribute 'risposta_integrale'
+_____ test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo _____
+generatore-py/tests/test_diagnosi_3b.py:114: in test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo
+    risposta = diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'diagnosi_3b' has no attribute 'risposta_integrale'
+=========================== short test summary info ============================
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_suggerimento_storico_usa_indici_del_modello_senza_fissarli
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_risposta_nessun_piano_collega_le_due_prove_integrali
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi[senza_spuntini-INFEASIBLE-6]
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi[con_spuntini-UNKNOWN-6]
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi[con_spuntini-INFEASIBLE-0]
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo
+6 failed, 7 deselected in 0.69s

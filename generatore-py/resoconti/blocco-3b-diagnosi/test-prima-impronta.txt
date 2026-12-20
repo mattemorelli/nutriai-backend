@@ -1,0 +1,10 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_impronta_copre_i_vincoli_indipendentemente_da_hint_e_obiettivo ______
+generatore-py/tests/test_diagnosi_3b.py:129: in test_impronta_copre_i_vincoli_indipendentemente_da_hint_e_obiettivo
+    impronta = diagnosi.impronta_integrale(m)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'diagnosi_3b' has no attribute 'impronta_integrale'. Did you mean: 'risposta_integrale'?
+=========================== short test summary info ============================
+FAILED generatore-py/tests/test_diagnosi_3b.py::test_impronta_copre_i_vincoli_indipendentemente_da_hint_e_obiettivo
+1 failed, 13 deselected in 0.80s
