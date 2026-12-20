@@ -66,8 +66,14 @@ def esegui(richiesta):
         out.setdefault('diagnostica',{})['ricette_escluse_dati_non_verificabili']=catalogo.ricette_non_verificabili
         out['tempo_ms']=(time.perf_counter()-inizio)*1000
         return out
+    # Ramo per fotografie senza origine_offline (catalogo vecchio, banco/catalogo/2026-11-0x): raggiungibile,
+    # quindi anche qui vale il tetto di 5.000 kcal con avviso (il ramo offline lo applica in genera_due_fasi).
+    from .limiti_input import limita_kcal
+    richiesta, avviso_limite = limita_kcal(richiesta)
     giorni, esaurita, motivo, diagnostica = genera(catalogo, richiesta["kcal"], seme, richiesta["profilo"], richiesta["protein_g_min"])
     out = piano(catalogo, giorni, seme, richiesta["protein_g_min"], esaurita, motivo, diagnostica, richiesta["profilo"], richiesta["kcal"])
+    if avviso_limite is not None:
+        out["avvisi"] = [avviso_limite] + list(out.get("avvisi", []))
     out["tempo_ms"] = (time.perf_counter() - inizio) * 1000
     return out
 

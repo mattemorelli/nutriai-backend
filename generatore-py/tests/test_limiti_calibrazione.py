@@ -15,6 +15,9 @@ def richiesta(**profilo):
 
 
 # ---- B: limiti di input ----
+# Valori ammessi (bordi inclusi) e valori fuori limite per ogni campo numerico.
+# Ogni caso parte da una persona "neutra" (40 anni, 70 kg, 170 cm: BMI 24,2) e cambia UN solo campo,
+# cosi' il BMI non interferisce, salvo dove e' esplicitamente detto.
 @pytest.mark.parametrize('campo,ok,fuori', [
     ('eta', [18, 19, 99, 100], [17, 17.9, 100.1, 101]),
     ('peso_kg', [40, 40.1, 219.9, 220], [39.9, 39, 220.1, 221]),
@@ -22,13 +25,9 @@ def richiesta(**profilo):
 ])
 def test_limiti_numerici(campo, ok, fuori):
     for v in ok:
-        # peso/altezza di prova scelti per non toccare i limiti di BMI
-        extra = {'peso_kg': 70} if campo != 'peso_kg' else {}
-        extra.update({'altezza_cm': 170} if campo != 'altezza_cm' else {})
-        r = richiesta(**{campo: v}, **extra)
-        if campo in ('peso_kg', 'altezza_cm'):
-            r['profilo'].update(peso_kg=r['profilo']['peso_kg'], altezza_cm=r['profilo']['altezza_cm'])
-        out = L.controlla(r)
+        out = L.controlla(richiesta(**{campo: v}))
+        # i bordi del peso/altezza possono dare un BMI estremo (per esempio peso 40 con altezza 170 = BMI 13,8):
+        # li' scatta il sottopeso grave, che e' un'altra regola, ma mai INPUT_FUORI_LIMITE
         assert out is None or out['motivo']['codice'] != 'INPUT_FUORI_LIMITE', (campo, v)
     for v in fuori:
         out = L.controlla(richiesta(**{campo: v}))
@@ -36,6 +35,12 @@ def test_limiti_numerici(campo, ok, fuori):
         m = out['motivo']
         assert m['codice'] == 'INPUT_FUORI_LIMITE' and m['campo'] == campo and m['valore'] == v
         assert m['frase'] and m['frase_en'] and 'limite_min' in m and 'limite_max' in m
+
+
+def test_peso_40_altezza_170_e_sottopeso_grave_non_fuori_limite():
+    # 40 kg e' dentro il limite del peso, ma con 170 cm il BMI e' 13,8 (< 16)
+    out = L.controlla(richiesta(peso_kg=40, altezza_cm=170))
+    assert out['esito'] == 'impossibile' and out['motivo']['codice'] == 'GRAVE_SOTTOPESO_MEDICO'
 
 
 @pytest.mark.parametrize('ore,fuori', [(0, False), (1.99, False), (2, False), (2.01, True), (3, True)])
@@ -269,3 +274,94 @@ def test_media_mobile():
     mm = cal.media_mobile([(INIZIO, 80.0), (INIZIO + datetime.timedelta(days=1), 82.0),
                            (INIZIO + datetime.timedelta(days=9), 79.0)])
     assert [round(m, 2) for _, m, _ in mm] == [80.0, 81.0, 79.0]
+
+
+# ---- correzioni del revisore sul Blocco 8 ----
+def _serie_lineare(per_settimana, kg0=80.0, giorni=21):
+    return [{'data': (INIZIO + datetime.timedelta(days=d)).isoformat(), 'kg': kg0 + per_settimana * d / 7}
+            for d in range(giorni)]
+
+
+def test_tendenza_lineare_dimagrire_ritmo_esatto_gia_in_linea():
+    # -0,48 kg/sett senza rumore, ~80 kg, 2000 kcal: il ritmo e' quello voluto (-0,6%)
+    out = cal.calibra(_serie_lineare(-0.48), 2000, 'dimagrire')
+    assert not out['correzione'] and out['kcal'] == 2000 and out['motivo'] == 'NESSUNA_CORREZIONE_GIA_IN_LINEA'
+    assert out['dettagli']['tendenza_kg_settimana'] == pytest.approx(-0.48, abs=0.005)
+
+
+def test_tendenza_lineare_mantenere_e_aumentare_gia_in_linea():
+    assert cal.calibra(_serie_lineare(0.0), 2200, 'mantenere')['motivo'] == 'NESSUNA_CORREZIONE_GIA_IN_LINEA'
+    # +0,25% di 80 kg = +0,2 kg/sett
+    out = cal.calibra(_serie_lineare(0.2), 2600, 'aumentare')
+    assert not out['correzione'] and out['motivo'] == 'NESSUNA_CORREZIONE_GIA_IN_LINEA'
+
+
+def test_tendenza_esatta_su_serie_lineare():
+    out = cal.calibra(_serie_lineare(-0.9), 2000, 'mantenere')
+    assert out['dettagli']['tendenza_kg_settimana'] == pytest.approx(-0.9, abs=0.005)
+
+
+def test_finestra_iniziale_con_meno_di_tre_pesate_non_basta():
+    # una pesata ogni 4 giorni: ogni finestra di 7 giorni ha al massimo 2 pesate
+    s = _serie_lineare(-1.0, giorni=29)[::4]
+    out = cal.calibra(s, 2000, 'mantenere')
+    assert not out['correzione'] and out['motivo'] == 'NESSUNA_CORREZIONE_DATI_INSUFFICIENTI'
+
+
+def test_data_none_o_tipo_strano_non_solleva():
+    for brutta in (None, 5, 3.5, ['2026-11-01'], {'a': 1}):
+        assert cal.calibra([{'data': brutta, 'kg': 70}], 2000, 'mantenere')['motivo'] == 'NESSUNA_CORREZIONE_DATI_NON_VALIDI'
+        mista = serie(per_settimana=-1.0) + [{'data': brutta, 'kg': 70}]
+        out = cal.calibra(mista, 2000, 'mantenere')
+        assert not out['correzione'] and out['motivo'] == 'NESSUNA_CORREZIONE_DATI_NON_VALIDI'
+    assert cal.calibra([None, 'x', 3], 2000, 'mantenere')['motivo'] == 'NESSUNA_CORREZIONE_DATI_NON_VALIDI'
+
+
+@pytest.mark.parametrize('campo', ['eta', 'peso_kg', 'altezza_cm', 'attivita_ore_giorno', 'kcal'])
+@pytest.mark.parametrize('brutto', [float('nan'), float('inf'), float('-inf')])
+def test_non_finiti_rifiutati_con_json_valido(campo, brutto):
+    import json
+    out = L.controlla(richiesta(**{campo: brutto}))
+    assert out['esito'] == 'errore_input'
+    assert out['motivo']['codice'] == 'INPUT_FUORI_LIMITE' and out['motivo']['campo'] == campo
+    assert out['motivo']['valore'] is None
+    json.dumps(out, allow_nan=False)
+
+
+def test_main_esegui_applica_tetto_5000_anche_senza_catalogo_offline(monkeypatch):
+    # ramo "non offline" di main.esegui: fotografie vecchie senza origine_offline
+    from quadrio_gen import catalogo, formato, main, modello
+    visti = []
+
+    class Cat:
+        fotografia = {}
+
+    monkeypatch.setattr(catalogo, 'carica', lambda p, s: Cat())
+
+    def finto_genera(cat, kcal, seme, profilo, prot):
+        visti.append((kcal, profilo.get('kcal')))
+        return [], False, None, {}
+    monkeypatch.setattr(modello, 'genera', finto_genera)
+    monkeypatch.setattr(formato, 'piano', lambda *a, **k: {'esito': 'piano', 'giorni': []})
+    r = richiesta(kcal=6200)
+    r.update(fotografia='x', fotografia_sha256='y')
+    out = main.esegui(r)
+    assert visti == [(5000, 5000)]
+    assert [a['codice'] for a in out['avvisi']] == ['LIMITE_5000_KCAL_ATLETI']
+    assert r['kcal'] == 6200
+
+
+def test_troppo_presto_dopo_ultima_correzione():
+    s = serie(per_settimana=-1.0)  # ultima pesata: INIZIO + 20 giorni
+    fine = INIZIO + datetime.timedelta(days=20)
+    presto = cal.calibra(s, 2000, 'mantenere', ultima_correzione=fine - datetime.timedelta(days=6))
+    assert not presto['correzione'] and presto['motivo'] == 'NESSUNA_CORREZIONE_TROPPO_PRESTO'
+    ok = cal.calibra(s, 2000, 'mantenere', ultima_correzione=(fine - datetime.timedelta(days=7)).isoformat())
+    assert ok['correzione']
+    assert cal.calibra(s, 2000, 'mantenere', ultima_correzione='boh')['motivo'] == 'NESSUNA_CORREZIONE_DATI_NON_VALIDI'
+    assert cal.calibra(s, 2000, 'mantenere', ultima_correzione=None)['correzione']
+
+
+def test_kcal_attuali_oltre_5000_non_diventa_un_taglio():
+    out = cal.calibra(serie(per_settimana=-1.0), 5200, 'mantenere')  # senza il fix: "correzione" a 5000
+    assert not out['correzione'] and out['kcal'] == 5200 and out['motivo'] == 'NESSUNA_CORREZIONE_KCAL_OLTRE_LIMITE'

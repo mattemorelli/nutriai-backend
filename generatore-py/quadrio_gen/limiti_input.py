@@ -11,6 +11,7 @@ sotto BMI 16, piano limitato a 5.000 kcal. La soglia di BMI 18,5 e' quella
 dell'OMS per il sottopeso; non e' stata riverificata qui sul testo originale.
 """
 import copy
+import math
 from fractions import Fraction
 
 ETA = (18, 100)
@@ -33,7 +34,24 @@ def _numero(v):
     return not isinstance(v, bool) and isinstance(v, (int, float))
 
 
+def _nonfinito(v):
+    return _numero(v) and not math.isfinite(v)
+
+
+def _kcal_non_valide(valore):
+    it = 'Il valore delle calorie non è valido. Controlla di averlo scritto bene.'
+    en = 'The calories value is not valid. Please check it was typed correctly.'
+    return _errore('kcal', None, it, en, {}, {'azione': 'correggere_il_valore'})
+
+
 def _fuori(codice_campo, nome_it, nome_en, valore, minimo, massimo, unita_it, unita_en):
+    # NaN/inf: nel JSON dell'errore (allow_nan=False) il valore diventa None
+    non_finito = _nonfinito(valore)
+    if non_finito:
+        valore, mostra = None, 'non valido'
+    else:
+        mostra = f'{valore} {unita_it}'
+    mostra_en = 'not valid' if non_finito else f'{valore} {unita_en}'
     if massimo is None:
         it = (f'Per ora possiamo registrare al massimo {minimo} {unita_it} di {nome_it} al giorno. '
               f'Controlla il valore: se è corretto, parlane con il tuo medico o allenatore.')
@@ -41,9 +59,9 @@ def _fuori(codice_campo, nome_it, nome_en, valore, minimo, massimo, unita_it, un
               f'Please check the value: if it is correct, talk to your doctor or coach.')
         limiti = {'limite_max': minimo}
     else:
-        it = (f'Il valore di {nome_it} ({valore} {unita_it}) è fuori dall\'intervallo che possiamo gestire, '
+        it = (f'Il valore di {nome_it} ({mostra}) è fuori dall\'intervallo che possiamo gestire, '
               f'da {minimo} a {massimo} {unita_it}. Controlla di averlo scritto bene.')
-        en = (f'The {nome_en} value ({valore} {unita_en}) is outside the range we can handle, '
+        en = (f'The {nome_en} value ({mostra_en}) is outside the range we can handle, '
               f'{minimo} to {massimo} {unita_en}. Please check it was typed correctly.')
         limiti = {'limite_min': minimo, 'limite_max': massimo}
     return _errore(codice_campo, valore, it, en, limiti,
@@ -73,12 +91,14 @@ def controlla(richiesta):
     """None se i limiti sono rispettati; altrimenti l'esito completo (errore_input o impossibile)."""
     for chiave, nome_it, nome_en, (lo, hi), u_it, u_en in _CAMPI:
         v = _valore(richiesta, chiave)
-        if _numero(v) and not lo <= v <= hi:
+        if _nonfinito(v) or (_numero(v) and not lo <= v <= hi):
             return _fuori(chiave, nome_it, nome_en, v, lo, hi, u_it, u_en)
     ore = _valore(richiesta, 'attivita_ore_giorno')
-    if _numero(ore) and ore > ATTIVITA_ORE_GIORNO_MAX:
+    if _nonfinito(ore) or (_numero(ore) and ore > ATTIVITA_ORE_GIORNO_MAX):
         return _fuori('attivita_ore_giorno', 'attività fisica', 'physical activity', ore,
                       ATTIVITA_ORE_GIORNO_MAX, None, 'ore', 'hours')
+    if _nonfinito(richiesta.get('kcal')) or _nonfinito((richiesta.get('profilo') or {}).get('kcal')):
+        return _kcal_non_valide(None)
     peso, altezza = _valore(richiesta, 'peso_kg'), _valore(richiesta, 'altezza_cm')
     if not (_numero(peso) and _numero(altezza)):
         return None
@@ -120,6 +140,7 @@ def avviso_limite_5000(kcal_richieste):
 
 def limita_kcal(richiesta):
     """(richiesta, avviso): sopra 5.000 kcal una copia con 5.000; altrimenti la stessa richiesta e None."""
+    # si guarda request['kcal'] (non profilo.kcal) perche' prepara_richiesta sovrascrive profilo.kcal con request.kcal
     kcal = richiesta.get('kcal')
     if not (_numero(kcal) and kcal > KCAL_MAX):
         return richiesta, None

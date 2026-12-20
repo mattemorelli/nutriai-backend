@@ -11,14 +11,22 @@ Metodo
    nessun salto oltre 3 kg fra pesate a meno di 8 giorni (copre i refusi tipo
    7,5 al posto di 75), nessun rumore eccessivo. Se un controllo fallisce NON
    si corregge nulla e si dice perche'.
-3. Media mobile a 7 giorni sulle pesate; la tendenza e' la variazione fra la
-   prima e l'ultima media mobile calcolabili (finestra con almeno 2 pesate).
+3. Media mobile a 7 giorni sulle pesate (solo finestre intere, cioe' interamente
+   dentro la serie, con almeno 3 pesate). La
+   tendenza e' la variazione fra la prima e l'ultima media mobile divisa per
+   il tempo fra i BARICENTRI temporali delle due finestre (data media delle
+   pesate che le compongono), non fra le date delle pesate: la media mobile
+   e' centrata circa 3 giorni prima della sua data e la prima finestra ne ha
+   meno, quindi dividere per le date sottostimava la tendenza di circa il 13%.
+   Su una serie lineare senza rumore il metodo restituisce la pendenza esatta.
 4. Bilancio osservato = tendenza (kg/giorno) * 7.700 kcal/kg. Spesa stimata =
    kcal attuali - bilancio osservato. kcal ideali = spesa stimata + bilancio
    voluto dall'obiettivo (stessi ritmi settimanali di fabbisogno.js:
    dimagrire -0,6% del peso a settimana, mantenere 0, aumentare +0,25%).
-5. La correzione e' limitata a 100 kcal al giorno per settimana di dati
-   utili (passo massimo), arrotondata a 10 kcal, ignorata se sotto 50 kcal
+5. La correzione e' limitata a 100 kcal al giorno per chiamata (passo
+   massimo; l'app deve chiamare al massimo una volta a settimana, oppure
+   passare `ultima_correzione`: se sono passati meno di 7 giorni dall'ultima
+   pesata considerata si risponde NESSUNA_CORREZIONE_TROPPO_PRESTO), arrotondata a 10 kcal, ignorata se sotto 50 kcal
    (gia' in linea) e mai sotto i minimi sicuri (1.200 kcal come in
    fabbisogno.js; il basale se fornito) ne' sopra 5.000.
 
@@ -53,6 +61,8 @@ ZONA_MORTA_KCAL = 50
 ARROTONDA_KCAL = 10
 MINIMO_SICURO_KCAL = 1200
 MASSIMO_KCAL = 5000
+GIORNI_FRA_CORREZIONI = 7
+MIN_PESATE_FINESTRA = 3
 RUMORE_MAX_KG = 1.0
 BILANCIO_MAX_KCAL = 1500
 RITMO_SETTIMANALE = {'dimagrire': -0.006, 'mantenere': 0.0, 'aumentare': 0.0025}
@@ -85,6 +95,12 @@ _TESTI = {
     'NESSUNA_CORREZIONE_MINIMO_SICURO': (
         'Per la tua sicurezza non scendiamo sotto un minimo di calorie: lasciamo il valore attuale.',
         'For your safety we do not go below a minimum amount of calories: we are keeping your current value.'),
+    'NESSUNA_CORREZIONE_TROPPO_PRESTO': (
+        'Abbiamo aggiustato le tue calorie da meno di una settimana: aspettiamo qualche giorno per vedere l\'effetto.',
+        'We adjusted your calories less than a week ago: let us wait a few days to see the effect.'),
+    'NESSUNA_CORREZIONE_KCAL_OLTRE_LIMITE': (
+        'Le calorie indicate superano le 5.000 al giorno, il massimo che gestiamo: non le modifichiamo.',
+        'The calories provided are above 5,000 per day, the maximum we handle: we are not changing them.'),
     'NESSUNA_CORREZIONE_DATI_NON_VALIDI': (
         'Non riusciamo a leggere le pesate o le calorie indicate: controlla i dati e riproviamo.',
         'We cannot read the weigh-ins or calories provided: please check the data and try again.'),
@@ -97,10 +113,20 @@ def _esito(codice, kcal, correzione=False, **dettagli):
             'motivo': codice, 'frase': it, 'frase_en': en, 'dettagli': dettagli, 'fonti': list(FONTI)}
 
 
+def _data(v):
+    if isinstance(v, datetime.datetime):
+        return v.date()
+    if isinstance(v, datetime.date):
+        return v
+    if isinstance(v, str):
+        return datetime.date.fromisoformat(v[:10])
+    raise ValueError('data non valida')
+
+
 def _leggi(pesate):
     per_giorno = {}
     for p in pesate:
-        d = datetime.date.fromisoformat(p['data'][:10]) if isinstance(p['data'], str) else p['data']
+        d = _data(p['data'])
         kg = p['kg']
         if isinstance(kg, str):
             kg = float(kg.replace(',', '.'))
@@ -119,18 +145,35 @@ def media_mobile(serie, finestra=FINESTRA_GIORNI):
     return out
 
 
-def calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=MINIMO_SICURO_KCAL, basale_kcal=None):
-    """Restituisce l'esito della calibrazione (dict). Mai un'eccezione per dati strani."""
+def baricentro(serie, data, finestra=FINESTRA_GIORNI):
+    """Giorno medio (come numero, giorni dall'ordinale) delle pesate della finestra che finisce in `data`."""
+    giorni = [dd.toordinal() for dd, _ in serie if 0 <= (data - dd).days < finestra]
+    return sum(giorni) / len(giorni)
+
+
+def calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=MINIMO_SICURO_KCAL, basale_kcal=None,
+            ultima_correzione=None):
+    """Restituisce l'esito della calibrazione (dict). Mai un'eccezione per dati strani.
+
+    `ultima_correzione` (opzionale, data o 'AAAA-MM-GG'): se sono passati meno di 7 giorni
+    fra quella data e l'ultima pesata, nessuna correzione (NESSUNA_CORREZIONE_TROPPO_PRESTO).
+    """
     obiettivo = _ALIAS.get(obiettivo, obiettivo)
     try:
         serie = _leggi(pesate)
         assert obiettivo in RITMO_SETTIMANALE
         assert not isinstance(kcal_attuali, bool) and isinstance(kcal_attuali, (int, float)) and kcal_attuali > 0
+        assert math.isfinite(kcal_attuali)
+        ultima = None if ultima_correzione is None else _data(ultima_correzione)
     except (ValueError, KeyError, TypeError, AssertionError):
         return _esito('NESSUNA_CORREZIONE_DATI_NON_VALIDI', kcal_attuali, kcal_attuali=kcal_attuali)
     base = {'kcal_attuali': kcal_attuali, 'pesate': len(serie)}
+    if kcal_attuali > MASSIMO_KCAL:
+        return _esito('NESSUNA_CORREZIONE_KCAL_OLTRE_LIMITE', kcal_attuali, **base)
     if not serie:
         return _esito('NESSUNA_CORREZIONE_DATI_INSUFFICIENTI', kcal_attuali, **base)
+    if ultima is not None and 0 <= (serie[-1][0] - ultima).days < GIORNI_FRA_CORREZIONI:
+        return _esito('NESSUNA_CORREZIONE_TROPPO_PRESTO', kcal_attuali, **base)
     fuori = [(d.isoformat(), kg) for d, kg in serie if not PESO_MIN <= kg <= PESO_MAX]
     salti = [(b[0].isoformat(), round(b[1] - a[1], 2)) for a, b in zip(serie, serie[1:])
              if (b[0] - a[0]).days <= MAX_BUCO_GIORNI and abs(b[1] - a[1]) > MAX_SALTO_KG]
@@ -146,8 +189,13 @@ def calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=MINIMO_SICURO_KCAL, 
     rumore = statistics.pstdev([kg - m for (_, kg), (_, m, _) in zip(serie, mm)])
     if rumore > RUMORE_MAX_KG:
         return _esito('NESSUNA_CORREZIONE_DATI_STRANI', kcal_attuali, rumore_kg=round(rumore, 2), **base)
-    pieni = [x for x in mm if x[2] >= 2]
-    giorni_trend = (pieni[-1][0] - pieni[0][0]).days if len(pieni) >= 2 else 0
+    # solo finestre intere (7 giorni dentro la serie) con almeno 3 pesate: una finestra parziale
+    # all'inizio non cancella il rumore e sposterebbe la tendenza
+    pieni = [x for x in mm if x[2] >= MIN_PESATE_FINESTRA and (x[0] - serie[0][0]).days >= FINESTRA_GIORNI - 1]
+    if len(pieni) >= 2:
+        giorni_trend = baricentro(serie, pieni[-1][0]) - baricentro(serie, pieni[0][0])
+    else:
+        giorni_trend = 0
     if giorni_trend < FINESTRA_GIORNI:
         return _esito('NESSUNA_CORREZIONE_DATI_INSUFFICIENTI', kcal_attuali, giorni=giorni, **base)
     tendenza = (pieni[-1][1] - pieni[0][1]) / giorni_trend  # kg al giorno

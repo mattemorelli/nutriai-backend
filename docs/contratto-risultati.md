@@ -549,7 +549,7 @@ Con BMI sotto 16 il generatore non prepara un piano e consiglia un medico, con t
 
 ### Avviso `LIMITE_5000_KCAL_ATLETI`
 
-Se `kcal` supera 5.000, la ricerca usa 5.000 e il piano contiene in `avvisi[]` (in prima posizione) `codice` `LIMITE_5000_KCAL_ATLETI`, `kcal_richieste`, `kcal_piano` (sempre 5000), `frase` e `frase_en`. Esattamente 5.000 non genera l'avviso.
+Se `kcal` supera 5.000, la ricerca usa 5.000 e il piano contiene in `avvisi[]` (in prima posizione) `codice` `LIMITE_5000_KCAL_ATLETI`, `kcal_richieste`, `kcal_piano` (sempre 5000), `frase` e `frase_en`. Esattamente 5.000 non genera l'avviso. Il tetto vale sia nel ramo offline (`genera_due_fasi`) sia nel ramo di `main.esegui` per fotografie vecchie senza `origine_offline`, dove l'avviso è aggiunto in testa a `avvisi[]`. NaN e infinito in età, peso, altezza, attività e kcal sono rifiutati come `INPUT_FUORI_LIMITE` con `valore` null.
 
 ```json
 {"codice": "LIMITE_5000_KCAL_ATLETI", "kcal_richieste": 6200, "kcal_piano": 5000,
@@ -559,22 +559,24 @@ Se `kcal` supera 5.000, la ricerca usa 5.000 e il piano contiene in `avvisi[]` (
 
 ## Calibrazione del fabbisogno sulle pesate (Blocco 8)
 
-Funzione pura `calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=1200, basale_kcal=None)` in `generatore-py/quadrio_gen/calibrazione_fabbisogno.py`. Non tocca database né piani: l'app la chiama quando ha le pesate e decide se salvare le kcal corrette. Non è ancora collegata al generatore né a `fabbisogno.js`; il collegamento è del Blocco 9.
+Funzione pura `calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=1200, basale_kcal=None, ultima_correzione=None)` in `generatore-py/quadrio_gen/calibrazione_fabbisogno.py`. Non tocca database né piani: l'app la chiama quando ha le pesate e decide se salvare le kcal corrette. Non è ancora collegata al generatore né a `fabbisogno.js`; il collegamento è del Blocco 9.
 
 Ingresso: `pesate` è una lista di `{"data": "AAAA-MM-GG", "kg": 80.2}` (anche `"80,2"` come testo; più pesate nello stesso giorno si mediano), `kcal_attuali` le kcal pianificate, `obiettivo` uno fra `dimagrire`, `mantenere`, `aumentare` (accettati anche `dimagrimento`, `mantenimento`, `massa` di `fabbisogno.js`).
 
-Metodo: media mobile a 7 giorni sulle pesate. La tendenza è la differenza fra la prima e l'ultima media mobile, in kg al giorno. Si moltiplica per 7.700 kcal/kg per avere il bilancio osservato. La spesa stimata è kcal attuali meno bilancio osservato. Le kcal ideali sono la spesa stimata più il bilancio voluto dall'obiettivo (dimagrire -0,6% del peso a settimana, mantenere 0, aumentare +0,25%, gli stessi ritmi di `fabbisogno.js`). La correzione è al massimo di 100 kcal al giorno per volta, arrotondata a 10 kcal, e si ignora se sotto 50 kcal. Il risultato non scende sotto 1.200 kcal (minimo clinico di `fabbisogno.js`) né sotto il basale, se fornito, e non supera 5.000.
+Metodo: media mobile a 7 giorni sulle pesate (solo finestre intere, con almeno 3 pesate). La tendenza è la differenza fra la prima e l'ultima media mobile divisa per il tempo fra i baricentri temporali delle due finestre (data media delle loro pesate), in kg al giorno: dividere per le date delle pesate sottostimava la tendenza di circa il 13%. Su una serie lineare senza rumore dà la pendenza esatta. Si moltiplica per 7.700 kcal/kg per avere il bilancio osservato. La spesa stimata è kcal attuali meno bilancio osservato. Le kcal ideali sono la spesa stimata più il bilancio voluto dall'obiettivo (dimagrire -0,6% del peso a settimana, mantenere 0, aumentare +0,25%, gli stessi ritmi di `fabbisogno.js`). La correzione è al massimo di 100 kcal al giorno per chiamata; l'app deve chiamare la calibrazione al massimo una volta a settimana. Per renderlo esplicito si può passare `ultima_correzione` (data o `AAAA-MM-GG`): se fra quella data e l'ultima pesata passano meno di 7 giorni, nessuna correzione (`NESSUNA_CORREZIONE_TROPPO_PRESTO`). La correzione è arrotondata a 10 kcal, e si ignora se sotto 50 kcal. Il risultato non scende sotto 1.200 kcal (minimo clinico di `fabbisogno.js`) né sotto il basale, se fornito, e non supera 5.000.
 
 Quando NON corregge (`correzione` falso, `kcal` uguale a `kcal_attuali`):
 
 | `motivo` | Quando |
 |---|---|
-| `NESSUNA_CORREZIONE_DATI_INSUFFICIENTI` | meno di 14 giorni fra la prima e l'ultima pesata, o meno di 6 pesate |
+| `NESSUNA_CORREZIONE_DATI_INSUFFICIENTI` | meno di 14 giorni fra la prima e l'ultima pesata, meno di 6 pesate, o nessuna finestra intera di 7 giorni con almeno 3 pesate |
 | `NESSUNA_CORREZIONE_BUCHI` | più di 7 giorni fra due pesate consecutive |
 | `NESSUNA_CORREZIONE_DATI_STRANI` | peso fuori da 40-220 kg (refuso come 7,5 al posto di 75), salto di oltre 3 kg fra pesate a meno di 8 giorni, scarto dalla media mobile superiore a 1 kg (deviazione standard), bilancio osservato oltre 1.500 kcal al giorno |
 | `NESSUNA_CORREZIONE_GIA_IN_LINEA` | la correzione calcolata è sotto 50 kcal |
 | `NESSUNA_CORREZIONE_MINIMO_SICURO` | ridurre porterebbe sotto il minimo sicuro e le kcal attuali sono già al minimo |
-| `NESSUNA_CORREZIONE_DATI_NON_VALIDI` | pesate illeggibili, kcal non valide, obiettivo sconosciuto |
+| `NESSUNA_CORREZIONE_TROPPO_PRESTO` | `ultima_correzione` a meno di 7 giorni dall'ultima pesata |
+| `NESSUNA_CORREZIONE_KCAL_OLTRE_LIMITE` | `kcal_attuali` già sopra 5.000: non si trasforma in un taglio |
+| `NESSUNA_CORREZIONE_DATI_NON_VALIDI` | pesate illeggibili (data mancante o di tipo non valido compresa), kcal non valide, obiettivo sconosciuto |
 
 Con correzione, `motivo` è `CALIBRAZIONE_APPLICATA`, `correzione` vero, `kcal` il nuovo valore e `delta_kcal` la differenza. Ogni esito ha `frase` e `frase_en` gentili, `dettagli` (tendenza in kg a settimana, bilancio osservato, spesa stimata, minimo usato) e `fonti`.
 
@@ -589,4 +591,4 @@ Fonti, verificate su Europe PMC il 2026-12-20:
 - Wishnofsky M. «Caloric equivalents of gained or lost weight.» Am J Clin Nutr 1958;6(5):542-546. PMID 13594881. DOI 10.1093/ajcn/6.5.542. Origine della regola di circa 7.700 kcal per kg.
 - Hall KD, Sacks G, Chandramohan D, Chow CC, Wang YC, Gortmaker SL, Swinburn BA. «Quantification of the effect of energy imbalance on bodyweight.» Lancet 2011;378(9793):826-837. PMID 21872751. DOI 10.1016/S0140-6736(11)60812-X. Mostra che la regola statica sovrastima la variazione nel lungo periodo: per questo la correzione è a passi piccoli e ripetibili.
 
-Da verificare con Matteo: i valori 100 kcal di passo massimo, 50 kcal di zona morta, 3 kg di salto, 7 giorni di buco e 1 kg di rumore sono scelte prudenziali di progetto, non ricavate da uno studio. Il numero di volume 378(9793) del Lancet non compare nei dati di Europe PMC consultati ed è scritto a memoria.
+Da verificare con Matteo: i valori 100 kcal di passo massimo, 50 kcal di zona morta, 3 kg di salto, 7 giorni di buco e 1 kg di rumore sono scelte prudenziali di progetto, non ricavate da uno studio.
