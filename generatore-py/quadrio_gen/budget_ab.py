@@ -5,7 +5,7 @@ from decimal import Decimal
 import json
 from fractions import Fraction
 from functools import lru_cache
-from math import floor, lcm
+from math import ceil, floor, lcm
 from pathlib import Path
 import time
 
@@ -164,7 +164,9 @@ def annota_modello(out, w):
 def esito_budget(request, inizio, limite, minimo, status, *, limite_capacita=None):
     from .servizio_ab import vuoto
 
-    intero, _, decimali = format(Decimal(minimo.numerator) / Decimal(minimo.denominator), 'f').partition('.')
+    cifra = (Decimal(ceil(minimo * 100)) / 100 if limite_capacita is not None
+             else Decimal(minimo.numerator) / Decimal(minimo.denominator))
+    intero, _, decimali = format(cifra, 'f').partition('.')
     decimali = decimali.rstrip('0').ljust(2, '0')
     frase = (f'Con il budget indicato non riusciamo a preparare una settimana che rispetti le tue esigenze. '
              f'Abbiamo trovato un piano da {intero},{decimali} € a settimana.')

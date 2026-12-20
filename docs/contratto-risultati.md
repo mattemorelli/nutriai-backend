@@ -10,7 +10,7 @@
 
 - `vincoli_in_conflitto` indica un conflitto dimostrato. I campi `gruppi` e `spiegazione` identificano le regole coinvolte.
 - `ricerca_non_conclusa` indica che la risposta non contiene un piano né un conflitto isolato. I campi `status` e `chiusura` distinguono una ricerca interrotta o scaduta da un'impossibilità già dimostrata senza isolare i vincoli.
-- `CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI` indica che il massimo calorico dimostrato, calcolato anche con gli spuntini, è sotto il minimo. In questo caso il generatore risponde prima della ricerca ordinaria, con HTTP 422 nel servizio locale.
+- `CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI` indica che il limite superiore calorico dimostrato, calcolato anche con gli spuntini, è sotto il minimo. In questo caso il generatore risponde prima della ricerca ordinaria, con HTTP 422 nel servizio locale.
 - `VINCOLI_INCOMPATIBILI` può indicare che il controllo di capacità ha dimostrato l'assenza di un menu compatibile con le scelte. Il messaggio spiega l'incompatibilità in italiano e inglese. In questo caso manca una quantità massima da riportare.
 
 ### Calorie non raggiungibili con i pasti scelti
@@ -347,7 +347,7 @@ effettivo. `frase` e `frase_en` comunicano il costo settimanale con
 costs €X per week». Con `minimo_dimostrato: true` il prezzo minimo è
 provato tra i gradini applicabili.
 
-Il controllo rapido del costo usa gli stessi prezzi razionali del modello e confronta gli importi in interi esatti, con tolleranza zero. Solo nel rilassamento assegna costo zero agli ingredienti senza quotazione, così il valore ottenuto è sempre un limite inferiore. Se il limite supera il tetto, la ricerca cerca comunque un piano effettivo con costo verificabile, come per la controprova ordinaria. Quando lo trova, `motivo.costo_minimo_necessario_eur` riporta il limite inferiore provato e `motivo.costo_minimo_eur` il prezzo del piano trovato. `minimo_dimostrato` distingue il prezzo ottimo del problema completo dal costo di un testimone. Se la verifica riguarda sia i pasti con spuntini sia quelli senza, l'ottimo di una sola modalità non basta per dichiarare il minimo comune.
+Il controllo rapido del costo usa gli stessi prezzi razionali del modello e confronta gli importi in interi esatti, con tolleranza zero. Solo nel rilassamento assegna costo zero agli ingredienti senza quotazione, così il valore ottenuto è sempre un limite inferiore. Se il limite supera il tetto, la ricerca cerca comunque un piano effettivo con costo verificabile, come per la controprova ordinaria. Quando lo trova, `motivo.costo_minimo_necessario_eur` riporta il limite inferiore provato e `motivo.costo_minimo_eur` il prezzo del piano trovato. In questo esito i testi IT e EN mostrano il costo del piano arrotondato per eccesso al centesimo. `minimo_dimostrato` distingue il prezzo ottimo del problema completo dal costo di un testimone. Se la verifica riguarda sia i pasti con spuntini sia quelli senza, l'ottimo di una sola modalità non basta per dichiarare il minimo comune.
 Quando anche il modello ordinario risulta impossibile senza tetto e senza
 esclusioni di listino, il risultato è quello della ricerca senza budget.
 Una ricerca interrotta o priva di una prova sufficiente conserva l'esito

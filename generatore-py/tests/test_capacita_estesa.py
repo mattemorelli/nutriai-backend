@@ -45,8 +45,8 @@ def test_risposta_budget_distingue_limite_inferiore_da_prezzo_del_piano():
     assert motivo['costo_minimo_eur'] == 0.025
     assert motivo['costo_minimo_necessario_eur'] == 0.0101
     assert not motivo['minimo_dimostrato']
-    assert '0,025' in motivo['frase']
-    assert '0.025' in motivo['frase_en']
+    assert '0,03' in motivo['frase']
+    assert '0.03' in motivo['frase_en']
 
 
 def test_limite_obiettivo_con_costante():
