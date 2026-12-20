@@ -91,7 +91,7 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
         const vincoli = ['VINCOLI_INCOMPATIBILI', 'SOSTENIBILI_INCOMPATIBILI'].includes(risultato.motivo?.codice_app);
         const provato = vincoli || (risultato.ricerca_esaurita === true &&
           (risultato.motivo?.minimo_dimostrato === true ||
-            risultato.motivo?.codice === 'BUDGET_TROPPO_BASSO'));
+            ['BUDGET_TROPPO_BASSO', 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI'].includes(risultato.motivo?.codice)));
         const messaggio = (vincoli && risultato.motivo.frase) || risultato.motivo?.spiegazione?.join(' ') ||
           (provato ? 'Nessun piano possibile.' : 'Nessun piano trovato in tempo.');
         return rispostaJSON(res, provato ? 422 : 503, { ...risultato, messaggio });

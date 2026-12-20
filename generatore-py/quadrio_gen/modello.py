@@ -53,7 +53,7 @@ class Voce:
 
 
 class Settimana:
-    def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None,*,diagnostica=False,quote_limiti=None,gruppi_attivi=None,escludi_non_graditi=False):
+    def __init__(self,catalogo,kcal,profilo,seme,protein_g_min=None,*,diagnostica=False,quote_limiti=None,gruppi_attivi=None,escludi_non_graditi=False,preferenze=True):
         profilo = normalizza(profilo)
         self.calendario = da_profilo(profilo)
         self.parziale = self.calendario.parziale
@@ -61,9 +61,10 @@ class Settimana:
         self.quote_giorni = {g: self.calendario.quota(g) for g in range(1, 8)}
         self.giorni_attivi = [g for g, quota in self.quote_giorni.items() if quota]
         self.diagnostica=diagnostica;self.gruppi_attivi=gruppi_attivi
+        self.preferenze=preferenze
         self._limiti_cache={};self._massa_cache={};self._coefficienti_base={};self._coefficienti_olio={};self._grammi_cache={}
         self.catalogo=catalogo;self.profilo=profilo;self.kcal=F(str(kcal));self.seme=seme
-        self.m=(cp_model.CpModel() if diagnostica and gruppi_attivi is None else ModelloCP());self.voci=[];self.pasti={};self.completi=[];self.rng=random.Random(seme)
+        self.m=(cp_model.CpModel() if not preferenze or diagnostica and gruppi_attivi is None else ModelloCP());self.voci=[];self.pasti={};self.completi=[];self.rng=random.Random(seme)
         self.assunzioni={g:self.m.new_bool_var("assunzione_"+g) for g in R.GRUPPI_CONFLITTO} if diagnostica else {}
         self.objective=[];self.ammessi=catalogo.ricette if diagnostica else catalogo.ammesse(profilo)
         self.vietati=catalogo.vietati(profilo)
@@ -97,11 +98,11 @@ class Settimana:
         self.avanzi();self.nutrizione();self.vincoli_blocco3()
         from .varieta import aggiungi as varieta
         varieta(self)
-        if not diagnostica:
-            from .obiettivo import aggiungi as preferenze
-            preferenze(self)
+        if not diagnostica and preferenze:
+            from .obiettivo import aggiungi as aggiungi_preferenze
+            aggiungi_preferenze(self)
             self.m.minimize(sum(self.objective))
-        else:
+        elif diagnostica:
             from .conflitti import conseguenze_disponibilita
             conseguenze_disponibilita(self)
             self.m.add_assumptions(list(self.assunzioni.values()))
@@ -185,7 +186,7 @@ class Settimana:
         self.regola("porzioni",massa>=peso_min*s)
         self.regola("porzioni",massa<=peso_max*s)
         v=Voce(g,pasto,r,s,q,oli,nut,pane,olio);self.voci.append(v)
-        self.objective.append(-self.rng.random()*R.PESO_CASUALE*s)
+        if self.preferenze:self.objective.append(-self.rng.random()*R.PESO_CASUALE*s)
         return v
 
     def piatto_in_stagione(self, ricetta, giorno):
@@ -320,7 +321,7 @@ class Settimana:
             self.regola("olio",lin([t for v in vs for t in v.olio])<=R.OLIO_GIORNO*R.SCALA_OLIO)
             pane=[t for v in vs for t in v.pane];den=lcm(*(c.denominator for _,c in pane)) if pane else 1
             self.regola("pane",lin([(q,int(c*den)) for q,c in pane])<=R.PANE_GIORNO*R.FATTORE_SCALA*den)
-            if not self.diagnostica:
+            if not self.diagnostica and self.preferenze:
                 dev=m.new_int_var(0,ceil(target*S),f'dev{g}');m.add_abs_equality(dev,kcal-round(target*S))
                 self.objective.append((1/S)*dev)
         if not self.D:return

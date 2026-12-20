@@ -227,7 +227,7 @@ def _senza_piano(request, inizio, status):
     return out
 
 
-def _esito_finale_budget(request, inizio, esiti, stati):
+def _esito_finale_budget(request, inizio, esiti, stati, *, capacita=None, due_calendari=False):
     prove = [(out['diagnostica'].get('budget_controprova', {}), out['motivo'])
              if out is not None else ({}, {}) for out in esiti]
     if all(stato == 'IMPOSSIBILE_CAPACITA' or prova.get('stato_senza_budget') == 'INFEASIBLE'
@@ -235,14 +235,16 @@ def _esito_finale_budget(request, inizio, esiti, stati):
         stato = 'IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati) else 'INFEASIBLE'
         return _senza_piano(request, inizio, stato)
 
-    if all(stato == 'IMPOSSIBILE_CAPACITA' or prova.get('stato_con_tetto') == 'INFEASIBLE'
+    if capacita is not None or all(stato == 'IMPOSSIBILE_CAPACITA' or prova.get('stato_con_tetto') == 'INFEASIBLE'
            or motivo.get('codice') == 'BUDGET_TROPPO_BASSO'
            for (prova, motivo), stato in zip(prove, stati)):
         candidati = [out for out in esiti if out is not None
                      and out['motivo']['codice'] == 'BUDGET_TROPPO_BASSO']
         if candidati:
             out = min(candidati, key=lambda candidato: candidato['motivo']['costo_minimo_eur'])
-            out['motivo']['minimo_dimostrato'] = all(
+            if capacita is not None:
+                out['motivo']['costo_minimo_necessario_eur'] = float(Fraction(capacita))
+            out['motivo']['minimo_dimostrato'] = not due_calendari and all(
                 stato == 'IMPOSSIBILE_CAPACITA' or prova.get('stato_minimo') == 'INFEASIBLE'
                 or motivo.get('codice') == 'BUDGET_TROPPO_BASSO' and motivo['minimo_dimostrato']
                 for (prova, motivo), stato in zip(prove, stati))
@@ -257,7 +259,7 @@ def _esito_finale_budget(request, inizio, esiti, stati):
 
 
 def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, lineare=False, salta_lunghe=False,
-                   riserva_controprova=RISERVA_CONTROPROVA_BUDGET_S):
+                   riserva_controprova=RISERVA_CONTROPROVA_BUDGET_S, limite_capacita=None):
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     fine_ricerca = deadline - RISERVA_USCITA_S
     fine_controprova = fine_ricerca
@@ -289,7 +291,8 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
             fine_ricerca -= riserva_controprova
 
         def chiudi(stato):
-            out = (budget_ab.concludi(w, request, t0, fine_controprova, stato)
+            opzioni_budget = {} if limite_capacita is None else {'limite_capacita': limite_capacita}
+            out = (budget_ab.concludi(w, request, t0, fine_controprova, stato, **opzioni_budget)
                    if budget_attivo else _senza_piano(request, t0, stato))
             return _diagnostica(out, t0, tentativi, tempi)
 
@@ -393,17 +396,31 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
         return chiudi(status)
 
 
-def _precontrollo_spuntini(request, cat0, step):
+def _precontrollo_spuntini(request, cat0, step, scadenza):
     if cat0 is None:
         cat0 = carica(request['fotografia'], request['fotografia_sha256'])
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
-    with ab.contesto(profilo, step, componenti):
-        senza = capacita_ab.limite(cat, profilo)
-    if not senza['impossibile'] or senza.get('criterio') not in ('giorno', 'media_settimanale'):
+    cal = da_profilo(profilo)
+    selezione = cal.scelta != 'tutti'
+
+    def controlla(fine):
+        with ab.contesto(profilo, step, componenti):
+            verifica = capacita_ab.limite(cat, profilo) if selezione else {'impossibile': False}
+            if not verifica['impossibile']:
+                estesa = capacita_ab.estesa(cat, profilo, request['protein_g_min'], step, fine)
+                if estesa['impossibile']:
+                    verifica.update(estesa)
+                verifica['prova_estesa'] = estesa
+        return verifica
+
+    # La prima prova può usare tutta la finestra se il calendario non
+    # ammette spuntini aggiunti. Negli altri casi si conserva tempo per riprovare.
+    fine_senza = min(scadenza, time.monotonic() + capacita_ab.TEMPO_SENZA_SPUNTINI_S) if selezione else scadenza
+    senza = controlla(fine_senza)
+    if not selezione or not senza['impossibile']:
         return {'spuntini_aggiunti': False, 'limite_senza_spuntini': senza, 'limite_con_spuntini': None}
     profilo[FLAG_SPUNTINI_PASTI_SCELTI] = True
-    with ab.contesto(profilo, step, componenti):
-        con = capacita_ab.limite(cat, profilo)
+    con = controlla(scadenza)
     return {'spuntini_aggiunti': not con['impossibile'],
             'limite_senza_spuntini': senza, 'limite_con_spuntini': con}
 
@@ -411,12 +428,13 @@ def _precontrollo_spuntini(request, cat0, step):
 def _calorie_non_raggiungibili(request, inizio, verifica):
     limite = verifica['limite_con_spuntini']
     frase = 'Con i pasti che hai scelto, anche aggiungendo spuntini, non riusciamo a raggiungere le calorie minime.'
+    frase_en = 'We cannot reach the minimum calorie target with your selected meals, even with added snacks.'
     out = _senza_piano(request, inizio, 'IMPOSSIBILE_CAPACITA')
     out.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
     out['motivo'].update(
         codice='CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI',
         frase=frase,
-        frase_en='We cannot reach the minimum calorie target with your selected meals, even with added snacks.',
+        frase_en=frase_en,
         spiegazione=[frase],
         criterio=limite['criterio'],
         giorno=limite['giorno'],
@@ -426,6 +444,20 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
         modalita_spuntini=True,
     )
     out['diagnostica'].update(verifica)
+    return out
+
+
+def _nessun_menu_compatibile(request, inizio, verifica):
+    frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu.'
+    frase_en = 'We cannot put together a menu that meets your meal choices and requirements.'
+    if verifica['limite_con_spuntini'] is not None:
+        frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu, anche aggiungendo spuntini.'
+        frase_en = 'We cannot put together a menu that meets your meal choices and requirements, even with added snacks.'
+    out = _senza_piano(request, inizio, 'INFEASIBLE')
+    out.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
+    out['motivo'].update(codice='VINCOLI_INCOMPATIBILI', codice_app='VINCOLI_INCOMPATIBILI',
+                         frase=frase, frase_en=frase_en, spiegazione=[frase])
+    out['diagnostica']['capacita'] = verifica
     return out
 
 
@@ -494,7 +526,7 @@ def _etichetta_vincoli_incompatibili(out, profilo):
         return
     conflitto = (motivo.get('codice') == 'vincoli_in_conflitto' and motivo.get('minimo_dimostrato')
                  and 'scelte_utente' in motivo.get('gruppi', []))
-    if conflitto or motivo.get('chiusura') == 'impossibile_capacita':
+    if conflitto or motivo.get('chiusura') == 'impossibile_capacita' and motivo.get('codice') == 'ricerca_non_conclusa':
         motivo.update(
             codice_app='VINCOLI_INCOMPATIBILI',
             frase='Con le tue esclusioni alimentari e le altre regole non riusciamo a preparare una settimana di pasti.',
@@ -532,13 +564,31 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
     budget_attivo = budget_ab.richiesta(profilo) is not None
     verifica_spuntini = None
-    if 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti':
-        verifica_spuntini = _precontrollo_spuntini(request, cat0, max(step for step, _ in gradini))
+    catalogo_disponibile = cat0 is not None or 'fotografia' in request
+    if catalogo_disponibile and (budget_attivo or 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti'):
+        verifica_spuntini = _precontrollo_spuntini(
+            request, cat0, max(step for step, _ in gradini),
+            min(deadline - RISERVA_USCITA_S, time.monotonic() + capacita_ab.TEMPO_PROVA_S),
+        )
         if log_tempi:
             registra_tempo((log_tempi, None), 'precontrollo_spuntini', **verifica_spuntini)
-        if verifica_spuntini['limite_con_spuntini'] is not None:
-            if not verifica_spuntini['spuntini_aggiunti']:
+        prova = verifica_spuntini['limite_con_spuntini'] or verifica_spuntini['limite_senza_spuntini']
+        senza = verifica_spuntini['limite_senza_spuntini']
+        con = verifica_spuntini['limite_con_spuntini']
+        usa_spuntini = con is not None
+        if prova['impossibile']:
+            prove_budget = [p for p in (senza, con) if p is not None and p['criterio'] == 'budget']
+            if not prove_budget:
+                if prova['criterio'] == 'nessun_menu_compatibile':
+                    return _nessun_menu_compatibile(request, inizio, verifica_spuntini)
                 return _calorie_non_raggiungibili(request, inizio, verifica_spuntini)
+            minimo = min(Fraction(p['limite_intero'], p['scala']) for p in prove_budget)
+            dati['limite_capacita_budget'] = str(minimo)
+            dati['due_calendari_budget'] = len(prove_budget) == 2
+            # Il testimone sopra il tetto deve provenire da una modalità
+            # ancora compatibile con le regole dei pasti.
+            usa_spuntini = con is not None and con['criterio'] == 'budget'
+        if usa_spuntini:
             dati['richiesta'] = {**request, 'profilo': {**profilo, FLAG_SPUNTINI_PASTI_SCELTI: True}}
     dati['thread_cp_sat'] = thread_per_solve(len(gradini))
     dati['salta_ricerche_lunghe'] = SALTA_RICERCHE_LUNGHE
@@ -573,7 +623,9 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
                   else 'INFEASIBLE' if prova_iniziale or all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
                   else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
         primo = next((esito for esito in esiti if esito is not None), None)
-        out = (_esito_finale_budget(request, inizio, esiti, stati) if budget_attivo
+        out = (_esito_finale_budget(request, inizio, esiti, stati,
+                                    capacita=dati.get('limite_capacita_budget'),
+                                    due_calendari=dati.get('due_calendari_budget', False)) if budget_attivo
                else _senza_piano(request, inizio, status))
         if status == 'IMPOSSIBILE_CAPACITA':
             out['motivo']['capacita_per_gradino'] = {
@@ -640,6 +692,15 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
         out['diagnostica']['suggerimento_lineare'] = True
     if verifica_spuntini and verifica_spuntini['spuntini_aggiunti']:
         out['diagnostica'].update(verifica_spuntini)
+        if verifica_spuntini['limite_senza_spuntini'].get('criterio') == 'budget':
+            for avviso in out.get('avvisi', []):
+                if avviso.get('codice') == 'SPUNTINO_AGGIUNTO':
+                    avviso.update(
+                        frase='Abbiamo aggiunto degli spuntini per rispettare il budget dei pasti scelti.',
+                        frase_en='We added snacks to stay within the budget for your selected meals.',
+                    )
+    if 'limite_capacita_budget' in dati:
+        out['diagnostica']['capacita_budget'] = verifica_spuntini
     out['tempo_ms'] = (time.monotonic() - inizio) * 1000
     return out
 
@@ -790,6 +851,7 @@ def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
     fascia, euro = spec
     calendario = da_profilo(profilo)
     limite = budget_ab.limite_persona(fascia, euro, calendario, richiesta['kcal'])
+    capacita = Fraction(dati['limite_capacita_budget']) if 'limite_capacita_budget' in dati else None
     listino = budget_ab.prezzi()
     profilo_libero = {k: v for k, v in profilo.items() if k not in ('budget_fascia', 'budget_settimanale_eur')}
     richiesta_libera = {**richiesta, 'profilo': profilo_libero, 'prepara_sostituzioni': True}
@@ -810,6 +872,13 @@ def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
                 budget_ab.annota(ordinario, fascia, calendario, limite, listino)
             except budget_ab.RicontrolloBudget:
                 dettaglio['esito'] = 'costo_non_ammesso'
+                if capacita is not None and capacita > limite:
+                    costo, scoperti = budget_ab.costo_piano(ordinario, listino)
+                    if not scoperti and costo > limite:
+                        out = budget_ab.esito_budget(richiesta, inizio, limite, costo,
+                                                     budget_ab.cp_model.FEASIBLE, limite_capacita=capacita)
+                        out['diagnostica']['budget_ricerca_ordinaria'] = dettaglio
+                        return out, traccia
             else:
                 if richiesta.get('prepara_sostituzioni') and token is not None:
                     applica_budget_sessione(ordinario, profilo)
@@ -840,6 +909,8 @@ def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
     riserva = max(MINIMA_CONTROPROVA_DOPO_ORDINARIA_S,
                   RISERVA_CONTROPROVA_BUDGET_S - (time.monotonic() - partenza))
     registra_tempo(log, 'budget_tetto_avvio', riserva_controprova_s=riserva)
+    if capacita is not None:
+        opzioni = {**opzioni, 'limite_capacita': capacita}
     with entro(deadline - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia_tetto:
         out = _cerca_gradino(richiesta, catalogo, inizio, deadline, *argomenti,
                              riserva_controprova=riserva, **opzioni)

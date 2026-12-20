@@ -1,0 +1,127 @@
+from fractions import Fraction
+from time import monotonic
+from types import SimpleNamespace
+
+import pytest
+from ortools.sat.python import cp_model
+
+from quadrio_gen import budget_ab, capacita_ab, due_fasi_calcio as df, regole
+from test_spuntini_pasti_scelti import catalogo, richiesta
+
+
+@pytest.mark.parametrize('massimo,atteso', [(99, True), (100, False), (101, False)])
+def test_prova_calorie_confine_esatto(massimo, atteso):
+    m = cp_model.CpModel()
+    energia = m.new_int_var(0, massimo, 'kcal')
+    prova = capacita_ab.prova_limite(m, energia, 100, monotonic() + 2, massimizza=True)
+    assert prova['impossibile'] is atteso
+    assert prova['limite_intero'] == massimo
+
+
+@pytest.mark.parametrize('minimo,atteso', [(999, False), (1000, False), (1001, True)])
+def test_prova_costo_tolleranza_zero(minimo, atteso):
+    m = cp_model.CpModel()
+    costo = m.new_int_var(minimo, minimo + 100, 'costo')
+    prova = capacita_ab.prova_limite(m, costo, 1000, monotonic() + 2, massimizza=False)
+    assert prova['impossibile'] is atteso
+    assert prova['limite_intero'] == minimo
+
+
+def test_prova_scaduta_non_dichiara_impossibile():
+    m = cp_model.CpModel()
+    energia = m.new_int_var(0, 0, 'kcal')
+    assert capacita_ab.prova_limite(m, energia, 100, monotonic() - 1, massimizza=True) == {
+        'impossibile': False, 'stato': 'TEMPO_ESAURITO',
+    }
+
+
+def test_risposta_budget_distingue_limite_inferiore_da_prezzo_del_piano():
+    out = budget_ab.esito_budget({'seme': 101, 'kcal': 1500, 'protein_g_min': None}, monotonic(),
+                                Fraction('0.009'), Fraction('0.025'), cp_model.FEASIBLE,
+                                limite_capacita=Fraction('0.0101'))
+    motivo = out['motivo']
+    assert out['stato_ricerca'] == 'impossibilita_dimostrata'
+    assert motivo['codice'] == 'BUDGET_TROPPO_BASSO'
+    assert motivo['costo_minimo_eur'] == 0.025
+    assert motivo['costo_minimo_necessario_eur'] == 0.0101
+    assert not motivo['minimo_dimostrato']
+    assert '0,025' in motivo['frase']
+    assert '0.025' in motivo['frase_en']
+
+
+def test_limite_obiettivo_con_costante():
+    m = cp_model.CpModel()
+    costo = m.new_int_var(10, 20, 'costo')
+    prova = capacita_ab.prova_limite(m, costo + 7, 16, monotonic() + 2, massimizza=False)
+    assert prova['impossibile']
+    assert prova['limite_intero'] == 17
+
+
+def test_costo_aritmetico_somma_coefficienti_della_stessa_quantita():
+    m = cp_model.CpModel()
+    q = m.new_int_var(0, 100, 'porzione')
+    voce = SimpleNamespace(nutrienti={'kcal': [(q, 2), (q, 3)]})
+    w = SimpleNamespace(voci=[voce], fascia_calorica_settimana=lambda: (Fraction(20, regole.SCALA_NUTRIENTI), 1))
+    assert capacita_ab.minimo_costo_aritmetico(w, 6 * q) == 24
+
+
+def test_budget_molto_basso_ha_limite_esatto_sul_catalogo(catalogo):
+    r = richiesta('P01', 'tutti')
+    r['profilo']['budget_settimanale_eur'] = 0.01
+    prova = df._precontrollo_spuntini(r, catalogo, 6, monotonic() + 3.5)
+    senza = prova['limite_senza_spuntini']
+    assert senza['impossibile']
+    assert senza['criterio'] == 'budget'
+    assert Fraction(senza['limite_intero'], senza['scala']) > Fraction('0.01')
+    assert prova['limite_con_spuntini'] is None
+
+
+def test_prova_budget_comune_senza_testimone_resta_inconclusa():
+    r = {'seme': 101, 'kcal': 1500, 'protein_g_min': None}
+    out = df._esito_finale_budget(r, monotonic(), [None], ['INTERROTTO'], capacita='2')
+    assert out['motivo']['codice'] == 'ricerca_non_conclusa'
+    assert not out['ricerca_esaurita']
+
+
+def test_due_calendari_non_confondono_il_minimo_di_un_solo_calendario():
+    r = {'seme': 101, 'kcal': 1500, 'protein_g_min': None}
+    t0 = monotonic()
+    candidato = budget_ab.esito_budget(r, t0, Fraction(1), Fraction(3), cp_model.OPTIMAL)
+    out = df._esito_finale_budget(r, t0, [candidato], ['INFEASIBLE'], capacita='2', due_calendari=True)
+    motivo = out['motivo']
+    assert motivo['costo_minimo_eur'] == 3
+    assert motivo['costo_minimo_necessario_eur'] == 2
+    assert not motivo['minimo_dimostrato']
+
+
+def test_vincoli_incompatibili_non_inventano_un_massimo_calorico():
+    r = {'seme': 101, 'kcal': 1500, 'protein_g_min': None}
+    prova = {'impossibile': True, 'criterio': 'nessun_menu_compatibile'}
+    out = df._nessun_menu_compatibile(r, monotonic(), {'limite_con_spuntini': prova})
+    assert out['ricerca_esaurita']
+    assert out['motivo']['codice'] == 'VINCOLI_INCOMPATIBILI'
+    assert 'kcal_massime_giorno' not in out['motivo']
+    assert 'spuntini' in out['motivo']['frase']
+
+
+@pytest.mark.parametrize('criterio_con', ['budget', 'nessun_menu_compatibile'])
+def test_budget_misto_cerca_il_testimone_nella_modalita_compatibile(monkeypatch, catalogo, criterio_con):
+    r = richiesta('P01', 'solo_pranzo')
+    r['profilo']['budget_settimanale_eur'] = 1
+    senza = {'impossibile': True, 'criterio': 'budget', 'limite_intero': 2, 'scala': 1}
+    con = {**senza, 'criterio': criterio_con}
+    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args: {
+        'spuntini_aggiunti': False, 'limite_senza_spuntini': senza, 'limite_con_spuntini': con,
+    })
+
+    def attendi(dati, gradini, *args):
+        assert dati['limite_capacita_budget'] == '2'
+        usa_spuntini = dati['richiesta']['profilo'].get('_spuntini_pasti_scelti', False)
+        assert usa_spuntini == (criterio_con == 'budget')
+        candidato = budget_ab.esito_budget(r, dati['inizio'], Fraction(1), Fraction(3), cp_model.OPTIMAL)
+        return {passo: (candidato, None) for passo, _ in gradini}, False
+
+    monkeypatch.setattr(df, '_attendi_gradini', attendi)
+    motivo = df.genera_due_fasi(r, catalogo)['motivo']
+    assert motivo['codice'] == 'BUDGET_TROPPO_BASSO'
+    assert motivo['minimo_dimostrato'] == (criterio_con != 'budget')

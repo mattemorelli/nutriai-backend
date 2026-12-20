@@ -192,7 +192,7 @@ def ricette_colazione_componenti(cat):
   yield fid,kind,Ricetta(d,({'food_id':fid,'grams':float(mass)},),mass,ns['kcal']/mass,True,None,None,ns,())
 
 class ModelloAB(Settimana):
- def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0,*,concesse=None):
+ def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0,*,concesse=None,preferenze=True):
   p=normalizza(p)
   self.concesse=concessioni_attive(p,step) if concesse is None else concesse
   if 'calendario' in p and da_profilo(p).parziale:
@@ -204,11 +204,12 @@ class ModelloAB(Settimana):
   if scarto:
    limiti,_,_,_=assetto(p)
    quote_limiti={gr:(max(0,lo-scarto),hi)for gr,(lo,hi)in limiti.items()}
-  super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti,escludi_non_graditi=step==0)
+  super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti,escludi_non_graditi=step==0,preferenze=preferenze)
   self.aggiungi_ab()
-  from .abbinamenti import aggiungi as aggiungi_abbinamenti
-  aggiungi_abbinamenti(self)
-  if not diagnostica:
+  if preferenze or diagnostica:
+   from .abbinamenti import aggiungi as aggiungi_abbinamenti
+   aggiungi_abbinamenti(self)
+  if not diagnostica and preferenze:
    self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
 
  def pasto(self,g,pasto):

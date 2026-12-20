@@ -10,11 +10,14 @@
 
 - `vincoli_in_conflitto` indica un conflitto dimostrato. I campi `gruppi` e `spiegazione` identificano le regole coinvolte.
 - `ricerca_non_conclusa` indica che la risposta non contiene un piano né un conflitto isolato. I campi `status` e `chiusura` distinguono una ricerca interrotta o scaduta da un'impossibilità già dimostrata senza isolare i vincoli.
-- `CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI` indica che il limite aritmetico, calcolato anche con gli spuntini, è sotto il minimo. In questo caso il generatore risponde prima della ricerca.
+- `CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI` indica che il massimo calorico dimostrato, calcolato anche con gli spuntini, è sotto il minimo. In questo caso il generatore risponde prima della ricerca ordinaria, con HTTP 422 nel servizio locale.
+- `VINCOLI_INCOMPATIBILI` può indicare che il controllo di capacità ha dimostrato l'assenza di un menu compatibile con le scelte. Il messaggio spiega l'incompatibilità in italiano e inglese. In questo caso manca una quantità massima da riportare.
 
 ### Calorie non raggiungibili con i pasti scelti
 
-Il motivo ha due testi per l'app, `frase` in italiano e `frase_en` in inglese. `kcal_massime_giorno` è il limite superiore nel giorno con il margine più basso rispetto al suo minimo. `kcal_massime_media_settimana` è il limite superiore medio sui sette giorni, compresi quelli senza pasti scelti. Sono limiti aritmetici, quindi le altre regole possono ridurre ancora le calorie ottenibili.
+Il motivo ha due testi per l'app, `frase` in italiano e `frase_en` in inglese. `kcal_massime_giorno` è il limite superiore nel giorno con il margine più basso rispetto al suo minimo. `kcal_massime_media_settimana` è il limite superiore medio sui sette giorni, compresi quelli senza pasti scelti. Sono limiti superiori provati. Le regole omesse dal controllo possono ridurre ancora le calorie ottenibili.
+
+Il controllo rapido usa prima il limite aritmetico e poi un modello intero rilassato, con una finestra di quattro secondi complessivi per la verifica e l'eventuale ripetizione con spuntini. Il modello usa le porzioni, le portate, la proteina minima del generatore, le quote settimanali, i tetti del pane e dell'olio, il numero di pasti completi e gli amidi per pasto dei gradini ammessi. Applica la stagionalità obbligatoria dei piatti e le esclusioni del profilo, il calendario e gli attrezzi. Usa il gradino più permissivo per dare una prova valida anche quando sono previste concessioni. Un tempo scaduto o un limite compatibile con l'obiettivo lascia proseguire la ricerca ordinaria.
 
 Il campo `criterio` indica quale confronto ha dimostrato l'impossibilità. `kcal_minime_richieste` si riferisce al giorno indicato da `giorno` quando il criterio è `giorno`, oppure alla media sui sette giorni quando è `media_settimanale`. `modalita_spuntini` vale `true` perché il limite finale include gli spuntini ammessi.
 
@@ -45,11 +48,12 @@ Esempio dei campi principali della risposta
 
 ## Spuntini aggiunti per i pasti scelti
 
-Il generatore può aggiungere spuntini per raggiungere il minimo calorico solo con una scelta diversa da `tutti`. Quando attiva questa modalità, può inserire al massimo 2 spuntini per giorno con pasti scelti. Il massimo sale a 3 da 3200 kcal giornaliere di profilo. Da 3300 kcal servono almeno 2 spuntini per ogni giorno con pasti scelti.
+Il generatore può provare ad aggiungere spuntini quando dimostra che la richiesta è incompatibile con i pasti scelti senza spuntini, anche quando il vincolo decisivo è il budget. Questa modalità vale per una scelta diversa da `tutti`. Può inserire al massimo 2 spuntini per giorno con pasti scelti. Il massimo sale a 3 da 3200 kcal giornaliere di profilo. Da 3300 kcal servono almeno 2 spuntini per ogni giorno con pasti scelti.
 
 ## Avvisi
 
 - `SPUNTINO_AGGIUNTO` compare in `avvisi[].codice` quando il piano parziale contiene almeno uno spuntino. Il messaggio italiano è «Abbiamo aggiunto degli spuntini per raggiungere le calorie previste per i pasti scelti.» Quello inglese, in `frase_en`, è «We added snacks to reach the calorie target for your selected meals.» Le calorie degli spuntini contano verso l'obiettivo dei pasti scelti. Le quote del 20% per la colazione e del 40% per ciascuno dei due pasti principali restano le stesse.
+- Quando la prova iniziale riguarda il budget, lo stesso avviso riporta «Abbiamo aggiunto degli spuntini per rispettare il budget dei pasti scelti.» e «We added snacks to stay within the budget for your selected meals.»
 - `spuntini_minimi` compare in `avvisi[].campo` per la scelta `tutti` quando il profilo è da almeno 3300 kcal e l'utente aveva chiesto zero o uno spuntino. Il piano porta a due il numero richiesto.
 - `TESTO_OTHER_NON_RICONOSCIUTO`, `TESTO_OTHER_ESCLUSIONE_PRUDENTE` e `VINCOLO_SENZA_ALIMENTI` compaiono in `avvisi[].codice` con `frase` e `frase_en`; i campi sono descritti in «Campo Other» e «Vincoli alimentari».
 - Gli altri avvisi già presenti riguardano obiettivi nutrizionali e dati degli ingredienti. L'app può visualizzarne il testo.
@@ -342,6 +346,8 @@ effettivo. `frase` e `frase_en` comunicano il costo settimanale con
 «Abbiamo trovato un piano da X € a settimana» e «We found a plan that
 costs €X per week». Con `minimo_dimostrato: true` il prezzo minimo è
 provato tra i gradini applicabili.
+
+Il controllo rapido del costo usa gli stessi prezzi razionali del modello e confronta gli importi in interi esatti, con tolleranza zero. Solo nel rilassamento assegna costo zero agli ingredienti senza quotazione, così il valore ottenuto è sempre un limite inferiore. Se il limite supera il tetto, la ricerca cerca comunque un piano effettivo con costo verificabile, come per la controprova ordinaria. Quando lo trova, `motivo.costo_minimo_necessario_eur` riporta il limite inferiore provato e `motivo.costo_minimo_eur` il prezzo del piano trovato. `minimo_dimostrato` distingue il prezzo ottimo del problema completo dal costo di un testimone. Se la verifica riguarda sia i pasti con spuntini sia quelli senza, l'ottimo di una sola modalità non basta per dichiarare il minimo comune.
 Quando anche il modello ordinario risulta impossibile senza tetto e senza
 esclusioni di listino, il risultato è quello della ricerca senza budget.
 Una ricerca interrotta o priva di una prova sufficiente conserva l'esito

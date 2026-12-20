@@ -118,8 +118,8 @@ def costo_piano(piano, listino):
     return totale, senza_prezzo
 
 
-def espressione_costo(w, listino):
-    """Esclude le voci scoperte e restituisce un'espressione intera esatta."""
+def espressione_costo(w, listino, *, ottimistico=False):
+    """Costo intero esatto. Nel rilassamento le voci scoperte valgono zero."""
     termini = []
     ricette = {}
     for voce in w.voci:
@@ -128,8 +128,8 @@ def espressione_costo(w, listino):
             ingredienti = [(i['food_id'], Fraction(str(i['grams'])))
                            for i in voce.ricetta.ingredienti if i['grams'] > 0]
             scoperti = set(fid for fid, _ in ingredienti).union(voce.oli).difference(listino)
-            ricette[rid] = None if scoperti else sum(
-                (g * listino[fid] for fid, g in ingredienti if fid not in voce.oli),
+            ricette[rid] = None if scoperti and not ottimistico else sum(
+                (g * listino.get(fid, Fraction(0)) for fid, g in ingredienti if fid not in voce.oli),
                 Fraction(0)) / R.FATTORE_SCALA
         coefficiente = ricette[rid]
         if coefficiente is None:
@@ -137,7 +137,7 @@ def espressione_costo(w, listino):
             continue
         if coefficiente:
             termini.append((voce.fattore, coefficiente))
-        termini.extend((var, listino[fid] / R.SCALA_OLIO) for fid, var in voce.oli.items())
+        termini.extend((var, listino[fid] / R.SCALA_OLIO) for fid, var in voce.oli.items() if fid in listino)
     scala = lcm(*(c.denominator for _, c in termini))
     return lin([(var, int(c * scala)) for var, c in termini]), scala
 
@@ -161,7 +161,7 @@ def annota_modello(out, w):
         annota(out, b.fascia, b.calendario, b.limite, prezzi())
 
 
-def esito_budget(request, inizio, limite, minimo, status):
+def esito_budget(request, inizio, limite, minimo, status, *, limite_capacita=None):
     from .servizio_ab import vuoto
 
     intero, _, decimali = format(Decimal(minimo.numerator) / Decimal(minimo.denominator), 'f').partition('.')
@@ -178,6 +178,8 @@ def esito_budget(request, inizio, limite, minimo, status):
         spiegazione=[frase], limite_eur=float(limite), costo_minimo_eur=float(minimo),
         minimo_dimostrato=status == cp_model.OPTIMAL,
     )
+    if limite_capacita is not None:
+        out['motivo']['costo_minimo_necessario_eur'] = float(limite_capacita)
     return out
 
 
@@ -219,7 +221,7 @@ def _disattiva_vincoli(modello, indici):
         vincolo.bool_and.literals.extend(())
 
 
-def concludi(w, request, inizio, scadenza, stato_tetto):
+def concludi(w, request, inizio, scadenza, stato_tetto, *, limite_capacita=None):
     """Controprova e costo minimo dopo una ricerca con tetto senza piano."""
     from .due_fasi_calcio import _senza_piano
     from .servizio_ab import completa_piano
@@ -239,14 +241,18 @@ def concludi(w, request, inizio, scadenza, stato_tetto):
     if candidato is not None:
         valore = solver.value(b.costo)
         costo = Fraction(valore, b.scala)
+        limite_solver = getattr(getattr(solver, 'response_proto', None), 'inner_objective_lower_bound', None)
+        if limite_solver is None and isinstance(solver.best_objective_bound, int):
+            limite_solver = solver.best_objective_bound
         try:
             _verifica_costo(candidato, costo, prezzi(), atteso=costo)
             prova['costo_trovato_eur'] = float(costo)
             if valore <= b.tetto:
                 out = completa_piano(request, w, inizio, scadenza, candidato, solver)
             elif (stato_tetto == 'INFEASIBLE' or stato_min == cp_model.OPTIMAL
-                  or solver.best_objective_bound > b.tetto + 1):
-                out = esito_budget(request, inizio, b.limite, costo, stato_min)
+                  or limite_solver is not None and limite_solver > b.tetto
+                  or limite_capacita is not None and limite_capacita > b.limite):
+                out = esito_budget(request, inizio, b.limite, costo, stato_min, limite_capacita=limite_capacita)
                 prova['stato_con_tetto'] = 'INFEASIBLE'
         except RicontrolloBudget:
             prova['ricontrollo_costo'] = 'non_superato'
@@ -268,8 +274,10 @@ def concludi(w, request, inizio, scadenza, stato_tetto):
                         _verifica_costo(piano_libero, costo, prezzi(), atteso=costo)
                         if valore <= b.tetto and prova['stato_con_tetto'] != 'INFEASIBLE':
                             out = completa_piano(request, w, inizio, scadenza, piano_libero, solver_libero)
-                        elif valore > b.tetto and prova['stato_con_tetto'] == 'INFEASIBLE':
-                            out = esito_budget(request, inizio, b.limite, costo, cp_model.FEASIBLE)
+                        elif valore > b.tetto and (prova['stato_con_tetto'] == 'INFEASIBLE'
+                                                   or limite_capacita is not None and limite_capacita > b.limite):
+                            out = esito_budget(request, inizio, b.limite, costo, cp_model.FEASIBLE,
+                                               limite_capacita=limite_capacita)
                     except RicontrolloBudget:
                         prova['ricontrollo_costo'] = 'non_superato'
         else:

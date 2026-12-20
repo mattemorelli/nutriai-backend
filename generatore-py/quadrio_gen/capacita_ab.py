@@ -1,11 +1,16 @@
-"""Limite aritmetico giornaliero dei gradini A-B, senza CP-SAT."""
+"""Capacità dei gradini A-B: limiti aritmetici e prove necessarie intere."""
 
+import copy
 from fractions import Fraction
 from math import ceil, floor
+from time import monotonic
 
-from . import ab, regole as R
+from ortools.sat.python import cp_model, cp_model_helper
+
+from . import ab, budget_ab, regole as R
 from .calendario import da_profilo, normalizza, spuntini_pasti_scelti
 from .metadati import minuti_pasto, pane_ammesso_a_colazione, pranzo_fuori_il
+from .modello import lin
 
 
 PROTEINA = 1
@@ -14,6 +19,133 @@ BASE = 4
 AMIDO = 8
 PANE = 16
 PASTA = 32
+TEMPO_PROVA_S = 4.0
+TEMPO_SENZA_SPUNTINI_S = 2.55
+
+
+class _ModelloCapacita(ab.ModelloAB):
+    """Conserva i vincoli necessari, con le stesse selezioni e porzioni di A-B."""
+
+    GRUPPI = frozenset({
+        'porzioni', 'tempo', 'modelli', 'scelte_utente', 'avanzi_giorni_senza_cucina',
+        'proteine_minime', 'olio', 'pane', 'amido_unico', 'spuntini', 'ripetizioni',
+    })
+
+    def __init__(self, cat, profilo, proteine, step, *, costo):
+        self.costo = costo
+        # Le stesse esclusioni assolute del generatore, applicate prima di creare
+        # le variabili. I componenti di colazione hanno attrezzi vuoti.
+        attrezzi = set(profilo.get('attrezzi', ()))
+        filtrato = copy.copy(cat)
+        filtrato.ammesse = lambda p: [
+            r for r in cat.ammesse(p)
+            if isinstance(r.riga.get('attrezzi'), list) and attrezzi.issuperset(r.riga['attrezzi'])
+            and all(cat.foods[i['food_id']].get('free_sugar_g_100g') is not None for i in r.ingredienti)
+        ]
+        super().__init__(filtrato, profilo, 0, proteine, step=step, preferenze=False)
+
+    def regola(self, gruppo, expr):
+        if gruppo in self.GRUPPI or gruppo.startswith('quota_'):
+            return super().regola(gruppo, expr)
+        if gruppo == 'calorie' and (self.costo or
+                isinstance(expr, cp_model_helper.BoundedLinearExpression) and expr.bounds.max() < cp_model.INT_MAX):
+            return super().regola(gruppo, expr)
+
+    def piatto_in_stagione(self, ricetta, giorno):
+        semplice = giorno > 5 or ricetta.riga.get('tecnica', 'semplice') == 'semplice'
+        return semplice and super().piatto_in_stagione(ricetta, giorno)
+
+    def aggiungi_ab(self):
+        # Le regole nutrizionali aggiuntive sono rilassate.
+        tutti = self.calendario.scelta == 'tutti'
+        if tutti or spuntini_pasti_scelti(self.profilo, self.calendario):
+            for giorno in self.giorni_attivi:
+                scelti = sum(v.scelta for v in self.voci
+                             if v.giorno == giorno and v.pasto.startswith('spuntino'))
+                self.m.add(scelti >= R.SPUNTINI_MIN)
+                numero = 2 if ab.spuntini_da_correggere(self.profilo) else self.profilo.get('numero_spuntini')
+                if tutti and numero is not None:
+                    self.m.add(scelti == numero)
+
+
+def prova_limite(modello, quantita, soglia, scadenza, *, massimizza):
+    """Legge solo il limite intero del solutore, con gap zero e confronto esatto."""
+    residuo = scadenza - monotonic()
+    if residuo <= 0.02:
+        return {'impossibile': False, 'stato': 'TEMPO_ESAURITO'}
+    offset = quantita if isinstance(quantita, int) else cp_model_helper.FlatIntExpr(quantita).offset
+    if massimizza:
+        modello.maximize(quantita - offset)
+    else:
+        modello.minimize(quantita - offset)
+    solver = cp_model.CpSolver()
+    solver.parameters.num_workers = 1
+    solver.parameters.max_time_in_seconds = residuo
+    solver.parameters.absolute_gap_limit = 0
+    solver.parameters.cp_model_probing_level = 0
+    solver.parameters.symmetry_level = 0
+    solver.parameters.linearization_level = 2
+    stato = solver.solve(modello)
+    prova = {'impossibile': False, 'stato': stato.name}
+    if stato in budget_ab.FATTIBILE:
+        limite = solver.response_proto.inner_objective_lower_bound
+        if massimizza:
+            limite = -limite
+        limite += offset
+        prova.update(limite_intero=limite, impossibile=limite < soglia if massimizza else limite > soglia)
+    return prova
+
+
+def minimo_costo_aritmetico(w, costo):
+    """Usa il prezzo per kcal più basso fra le quantità ammesse dal modello."""
+    if isinstance(costo, int):
+        return costo
+    costo_intero = cp_model_helper.FlatIntExpr(costo)
+    prezzi = {v.index: c for v, c in zip(costo_intero.vars, costo_intero.coeffs)}
+    energia = lin([termine for voce in w.voci for termine in voce.nutrienti['kcal']])
+    if isinstance(energia, int):
+        return 0
+    energia_intera = cp_model_helper.FlatIntExpr(energia)
+    rapporti = (Fraction(prezzi.get(var.index, 0), coefficiente)
+                for var, coefficiente in zip(energia_intera.vars, energia_intera.coeffs)
+                if coefficiente > 0)
+    energia_minima = ceil(w.fascia_calorica_settimana()[0] * R.SCALA_NUTRIENTI)
+    return ceil(min(rapporti, default=Fraction(0)) * energia_minima)
+
+
+def estesa(cat, profilo, proteine, step, scadenza):
+    """Ottimizza un rilassamento comune ai gradini fino a step.
+
+    Le concessioni pertinenti aumentano disponibilità, tetti e varietà
+    oppure abbassano le quote minime. Il controllo usa il gradino più
+    permissivo; non usa abbinamenti, preferenze o micronutrienti.
+    """
+    spec = budget_ab.richiesta(profilo)
+    if monotonic() >= scadenza or not da_profilo(profilo).D:
+        return {'impossibile': False, 'stato': 'NON_ESEGUITA'}
+    w = _ModelloCapacita(cat, profilo, proteine, step, costo=spec is not None)
+    if spec is not None:
+        tetto = budget_ab.limite_persona(*spec, w.calendario, w.kcal)
+        costo, scala = budget_ab.espressione_costo(w, budget_ab.prezzi(), ottimistico=True)
+        soglia = floor(tetto * scala)
+        minimo = minimo_costo_aritmetico(w, costo)
+        prova = {'impossibile': True, 'stato': 'LIMITE_ARITMETICO', 'limite_intero': minimo}
+        if minimo <= soglia:
+            prova = prova_limite(w.m, costo, soglia, scadenza, massimizza=False)
+            if prova['stato'] == 'INFEASIBLE':
+                return {**prova, 'impossibile': True, 'criterio': 'nessun_menu_compatibile'}
+            prova['limite_intero'] = max(minimo, prova.get('limite_intero', 0))
+        return {**prova, 'criterio': 'budget', 'limite_eur': float(tetto), 'scala': scala}
+    energia = lin([termine for v in w.voci for termine in v.nutrienti['kcal']])
+    scala = R.SCALA_NUTRIENTI
+    # Il margine interno del solutore non è parte della soglia pubblica.
+    minimo = (w.fascia_calorica_settimana()[0] - R.MARGINE_KCAL * w.D) * scala
+    prova = prova_limite(w.m, energia, ceil(minimo), scadenza, massimizza=True)
+    if prova['stato'] == 'INFEASIBLE':
+        return {**prova, 'impossibile': True, 'criterio': 'nessun_menu_compatibile'}
+    return {**prova, 'criterio': 'media_settimanale', 'minimo_media_kcal': float(minimo / (7 * scala)),
+            'limite_media_kcal': float(Fraction(prova['limite_intero'], 7 * scala))
+            if 'limite_intero' in prova else None}
 
 
 def _portata(cat, ricetta, unico):
