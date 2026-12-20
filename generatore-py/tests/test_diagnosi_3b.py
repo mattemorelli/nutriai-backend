@@ -111,15 +111,18 @@ def test_risposta_nessun_piano_richiede_entrambi_i_modelli_completi(diagnosi, mo
 def test_risposta_budget_dal_modello_con_tetto_senza_inventare_un_minimo(diagnosi):
     req = {'seme': 101, 'kcal': 3200, 'protein_g_min': 100, 'profilo': {'id': 'P06'}}
     integrali = [{'modalita': 'con_tetto', 'stato': 'INFEASIBLE', 'gradino': 6}]
-    risposta = diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168)
+    assert diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168) is None
+    risposta = diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali,
+                                          tetto=91.168, costo_testimone=99.99)
     motivo = risposta['motivo']
     assert risposta['ricerca_esaurita']
     assert motivo['codice'] == 'BUDGET_TROPPO_BASSO'
     assert motivo['limite_eur'] == 91.168
-    assert 'costo_minimo_eur' not in motivo
+    assert motivo['costo_minimo_eur'] == 99.99
     assert not motivo['minimo_dimostrato']
     integrali[0]['modalita'] = 'senza_tetto'
-    assert diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali, tetto=91.168) is None
+    assert diagnosi.risposta_integrale(req, time.monotonic(), 'bassa', integrali,
+                                      tetto=91.168, costo_testimone=99.99) is None
 
 
 def test_impronta_copre_i_vincoli_indipendentemente_da_hint_e_obiettivo(diagnosi):

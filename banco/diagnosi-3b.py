@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import copy
+from fractions import Fraction
 import gzip
 from hashlib import sha256
 import importlib.util
@@ -131,7 +132,7 @@ def esito_corsa(integrali, verifica):
     return 'UNKNOWN'
 
 
-def risposta_integrale(req, inizio, tipo, integrali, *, tetto=None):
+def risposta_integrale(req, inizio, tipo, integrali, *, tetto=None, costo_testimone=None):
     """Collega una prova del replay al formato che l'app tratta come nessun_piano."""
     modalita = ('senza_spuntini', 'con_spuntini') if tipo == PASTI else ('con_tetto',)
     if tuple(dato['modalita'] for dato in integrali) != modalita:
@@ -143,18 +144,19 @@ def risposta_integrale(req, inizio, tipo, integrali, *, tetto=None):
     if tipo == PASTI:
         frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu, anche aggiungendo spuntini.'
         frase_en = 'We cannot put together a menu that meets your meal choices and requirements, even with added snacks.'
-        motivo = {'codice': 'VINCOLI_INCOMPATIBILI', 'codice_app': 'VINCOLI_INCOMPATIBILI'}
-    elif tipo in budget_ab.FASCE and tetto is not None:
-        frase = 'Nessun piano rispetta tutte le condizioni entro il budget settimanale indicato.'
-        frase_en = 'No plan meets all requirements within the stated weekly budget.'
-        motivo = {'codice': 'BUDGET_TROPPO_BASSO', 'limite_eur': tetto}
+        risposta = banco.df._senza_piano(req, inizio, 'INFEASIBLE')
+        risposta.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
+        risposta['motivo'].update(codice='VINCOLI_INCOMPATIBILI', codice_app='VINCOLI_INCOMPATIBILI',
+                                  frase=frase, frase_en=frase_en, spiegazione=[frase])
+    elif tipo in budget_ab.FASCE and tetto is not None and costo_testimone is not None:
+        tetto, costo_testimone = Fraction(str(tetto)), Fraction(str(costo_testimone))
+        if costo_testimone <= tetto:
+            return None
+        risposta = budget_ab.esito_budget(req, inizio, tetto, costo_testimone, cp_model.FEASIBLE)
     else:
         return None
 
-    risposta = banco.df._senza_piano(req, inizio, 'INFEASIBLE')
-    risposta.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
-    risposta['motivo'].update(motivo, frase=frase, frase_en=frase_en, spiegazione=[frase],
-                              kcal_profilo=req['kcal'], gradino_provato=f'AB_{passo}')
+    risposta['motivo'].update(kcal_profilo=req['kcal'], gradino_provato=f'AB_{passo}')
     risposta['diagnostica']['prove_modello_integrale'] = integrali
     return risposta
 
@@ -167,7 +169,7 @@ def replay(req, cat, tipo, secondi, archivio, cartella):
     passo = ab.ultimo_passo(req)
     integrali, diagnosi, verifica = [], [], None
     piano_verificato = None
-    costo = None
+    costo = costo_testimone = None
     for spuntini in ((False, True) if tipo == PASTI else (False,)):
         profilo = {**req['profilo'], FLAG_SPUNTINI_PASTI_SCELTI: spuntini}
         cat_ab, profilo, componenti = servizio_ab.prepara_richiesta({**req, 'profilo': profilo}, cat)
@@ -212,7 +214,21 @@ def replay(req, cat, tipo, secondi, archivio, cartella):
                 sol, esito = risolvi(copia, seme, min(fine, time.monotonic() + 8))
                 diagnosi.append({**esito, 'modalita': modalita, 'regola_tolta': gruppo})
                 if esito['stato'] in SOLUZIONI and hasattr(w, 'budget'):
-                    esito['costo_eur'] = float(sol.value(w.budget.costo) / w.budget.scala)
+                    valore = Fraction(sol.value(w.budget.costo), w.budget.scala)
+                    esito['costo_eur'] = float(valore)
+                    if dato['stato'] == 'INFEASIBLE' and valore > w.budget.limite:
+                        testimone = servizio_ab.verifica_e_formatta(
+                            req, w, t0, [], ab.scelte_risolte(w, sol), sol, sol.response_proto.status,
+                        )
+                        try:
+                            budget_ab._verifica_costo(testimone, valore, budget_ab.prezzi(), atteso=valore)
+                            esito['verifica'] = banco.valida_piano_bersaglio(
+                                req, testimone, 'tutti', (time.monotonic() - t0) * 1000,
+                            )
+                            if esito['verifica']['esito'] == 'PASSA':
+                                costo_testimone = valore
+                        except budget_ab.RicontrolloBudget as exc:
+                            esito['verifica'] = {'esito': 'FALLISCE', 'violazioni': [str(exc)]}
     stato = esito_corsa(integrali, verifica)
     riga = {'profilo': req['profilo']['id'], 'seme': seme, 'tipo': tipo,
             'stato': stato, 'tempo_s': round(time.monotonic() - t0, 3),
@@ -220,7 +236,9 @@ def replay(req, cat, tipo, secondi, archivio, cartella):
     if costo is not None:
         riga['tetto_eur'] = costo
     if stato == 'INFEASIBLE':
-        riga['risposta'] = risposta_integrale(req, t0, tipo, integrali, tetto=costo)
+        risposta = risposta_integrale(req, t0, tipo, integrali, tetto=costo, costo_testimone=costo_testimone)
+        if risposta is not None:
+            riga['risposta'] = risposta
     if piano_verificato is not None:
         nome = f"{riga['profilo']}-{seme}-{tipo}.json.gz"
         with gzip.open(cartella / nome, 'wt', encoding='utf-8') as flusso:
