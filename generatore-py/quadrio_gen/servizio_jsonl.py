@@ -5,6 +5,36 @@ import time
 from .main import blocca_rete,esegui
 
 
+def operazione_app(operazione, richiesta):
+    from .limiti_input import controlla
+
+    rifiuto = controlla(richiesta)
+    if rifiuto is not None:
+        return rifiuto
+    if operazione == 'controlla_profilo':
+        return {'esito': 'profilo_valido'}
+    if operazione == 'calibra':
+        from .calibrazione_fabbisogno import calibra
+
+        esito = calibra(richiesta['pesate'], richiesta['kcal'], richiesta['profilo']['obiettivo'],
+                        basale_kcal=richiesta.get('basale_kcal'),
+                        ultima_correzione=richiesta.get('ultima_correzione'))
+        return {'esito': 'calibrazione', 'codice': esito['motivo'], **esito}
+
+    comuni = {k: richiesta[k] for k in (
+        'piano_corrente', 'oggi', 'profilo', 'kcal', 'fotografia', 'fotografia_sha256',
+        'bloccati', 'storico_esiti', 'pasto',
+    ) if k in richiesta}
+    if operazione == 'cambia_pasto':
+        from .cambio_pasto import cambia_pasto
+
+        return cambia_pasto(**comuni, giorno=richiesta.get('giorno'),
+                            nuovo_stato=richiesta.get('nuovo_stato', 'fuori'))
+    from .sgarro import imposta_sgarro
+
+    return imposta_sgarro(**comuni, giorni=richiesta.get('giorni'))
+
+
 def esegui_linea(raw):
     start=time.monotonic()
     try:
@@ -24,6 +54,8 @@ def esegui_linea(raw):
         elif operation=='prepara_sostituzioni':
             from .sostituzioni_ab import prepara_da_piano
             out=prepara_da_piano(request)
+        elif operation in ('cambia_pasto', 'imposta_sgarro', 'calibra', 'controlla_profilo'):
+            out=operazione_app(operation, request)
         else:raise ValueError('Operazione non riconosciuta')
     except Exception as error:
         out={'esito':'errore_richiesta','tipo':type(error).__name__,'messaggio':str(error)[:500]}
