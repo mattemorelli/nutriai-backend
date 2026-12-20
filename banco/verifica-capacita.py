@@ -1,6 +1,7 @@
 """Verifica offline sui piani salvati, oppure sulle richieste bersaglio del Blocco 3b."""
 import argparse
 from collections import Counter
+from datetime import datetime, timedelta
 import gzip
 import json
 from pathlib import Path
@@ -8,6 +9,7 @@ import re
 import subprocess
 import sys
 import time
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'generatore-py'))
@@ -57,6 +59,14 @@ def archivi(radici):
 
 def catalogo(meta):
     return carica(ROOT / meta['file'], meta['sha256'])
+
+
+def settimana_archivio(data):
+    momento = datetime.fromisoformat(data)
+    if momento.tzinfo is not None:
+        momento = momento.astimezone(ZoneInfo('Europe/Rome'))
+    giorno = momento.date()
+    return (giorno - timedelta(days=giorno.weekday())).isoformat()
 
 
 def profilo_corsa(base, piano, scelta=None):
@@ -189,6 +199,8 @@ def verifica(radici, archivi_budget, profili, *, riepiloghi=False):
         for corsa in d.get('generazioni', d.get('corse', [])):
             idp, seme = corsa['profilo'], corsa['seme']
             profilo = storici.get(idp, profili.get(idp))
+            if d.get('data') and 'inizio_settimana' not in profilo:
+                profilo = {**profilo, 'inizio_settimana': settimana_archivio(d['data'])}
             piano = corsa.get('piano')
             if corsa.get('file'):
                 riferimento = file.parent / corsa['file']
