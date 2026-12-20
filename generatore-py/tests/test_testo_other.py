@@ -48,7 +48,7 @@ FRASI = [
     ('no pomodori', [], ['Passata di pomodoro', 'Pomodorini', 'Pomodoro'], ['ESCLUSIONE_PRUDENTE'], []),
     ('non voglio il sedano', ['sedano'], [], [], []),
     ('allergia al sesamo', ['sesamo'], [], [], []),
-    ('intollerante alle noci', ['frutta_guscio'], [], ['ESCLUSIONE_PRUDENTE'], []),
+    ('intollerante alle noci', ['frutta_guscio'], ['Noce moscata'], ['ESCLUSIONE_PRUDENTE'], []),  # «noce» e' nel nome: per prudenza fuori, e lo si dice
     ('pomodro', [], ['Passata di pomodoro', 'Pomodorini', 'Pomodoro'], ['ESCLUSIONE_PRUDENTE'], []),
     ('brocoli', [], ['Broccoli'], ['ESCLUSIONE_PRUDENTE'], []),
     ('spinnaci', [], ['Spinaci'], ['ESCLUSIONE_PRUDENTE'], []),
@@ -154,7 +154,7 @@ def test_nessuna_parola_viene_ignorata_in_silenzio(ix):
 
 def test_una_frase_con_una_parte_capita_e_una_no_esclude_e_avvisa(ix):
     _, c, a, cod, par = riassunto('torta di mele', ix)
-    assert a == ['Mela', 'Mela Fuji'] and par == ['torta'] and 'ESCLUSIONE_PRUDENTE' in cod
+    assert a == ['Aceto di mele', 'Mela', 'Mela Fuji', 'Succo di mela'] and par == ['torta'] and 'ESCLUSIONE_PRUDENTE' in cod
 
 
 def test_una_preferenza_positiva_non_esclude(ix):
@@ -163,10 +163,18 @@ def test_una_preferenza_positiva_non_esclude(ix):
     assert r['avvisi'][0]['codice'] == T.CODICE_NON_RICONOSCIUTO
 
 
-def test_testo_vuoto_o_solo_rumore_non_produce_niente(ix):
-    for t in ('', '   ', 'niente', 'no grazie'):
+def test_testo_vuoto_non_produce_niente(ix):
+    for t in ('', '   '):
         r = T.interpreta(t, ix)
         assert r['categorie'] == [] and r['alimenti'] == [] and r['avvisi'] == []
+
+
+@pytest.mark.parametrize('frase', ['niente', 'no grazie', 'nessun cibo', 'no a', 'no nessun', 'I hate'])
+def test_una_frase_senza_cibi_non_e_silenzio_ma_un_avviso_con_la_frase(ix, frase):
+    r = T.interpreta(frase, ix)
+    assert r['categorie'] == [] and r['alimenti'] == []
+    assert [(a['codice'], a['parola']) for a in r['avvisi']] == [(T.CODICE_NON_RICONOSCIUTO, T.pulisci(frase))]
+    assert T.pulisci(frase) in r['avvisi'][0]['frase']
 
 
 def test_testo_non_valido_e_un_errore_di_input(ix):
@@ -257,3 +265,204 @@ def test_il_cambio_pasto_espande_testo_other_prima_di_rigenerare(monkeypatch):
                                profilo={'dieta': 'onnivoro', 'testo_other': 'niente funghi'},
                                kcal=2100, fotografia=str(FOTO), fotografia_sha256=SHA)
     assert chiamate == ['niente funghi']
+
+
+# ---------------------------------------------------------------------------------------------
+# Correzioni dopo la revisione (Q8: ognuna di queste prove falliva prima della correzione)
+# ---------------------------------------------------------------------------------------------
+
+PAROLE_COMUNI = (
+    # carni
+    'pollo tacchino manzo vitello maiale agnello coniglio anatra cinghiale prosciutto '
+    'chicken turkey beef veal pork lamb rabbit '
+    # pesci e frutti di mare
+    'tonno salmone merluzzo trota orata branzino nasello platessa sgombro sardine sardina gamberi gamberetti cozze vongole polpo seppia seppie baccala '
+    'tuna salmon cod trout shrimp mussels clams octopus '
+    # latticini e formaggi
+    'mozzarella parmigiano pecorino ricotta mascarpone yogurt formaggio latte burro cheese milk butter '
+    # verdure
+    'pomodoro pomodori pomodorini cipolla cipolle aglio carota carote sedano zucca zucchina zucchine patata patate broccoli cavolo cavolfiore spinaci rucola '
+    'peperone peperoni melanzana melanzane cetriolo cetrioli finocchi asparagi carciofo porri fagiolini bietola '
+    'tomato tomatoes onion onions garlic carrot carrots celery pumpkin zucchini potato potatoes cabbage spinach pepper cucumber fennel leeks '
+    # frutta
+    'mela mele pera pere pesca pesche banana arancia arance limone limoni fragola fragole lampone lamponi mirtilli uva ciliegie fichi datteri ananas kiwi mango melone anguria albicocche prugna prugne susine '
+    'apple apples pear peach peaches orange oranges lemon strawberries raspberries grapes cherries figs dates pineapple melon apricots plums '
+    # cereali
+    'riso pasta pane farina avena orzo farro mais couscous polenta spelta rice bread flour oats barley corn spelt '
+    # legumi, uova
+    'ceci lenticchie fagioli piselli fave soia tofu tempeh chickpeas lentils beans peas uovo uova egg eggs '
+    # frutta a guscio e semi
+    'mandorle noci nocciole pistacchi anacardi arachidi sesamo lino almonds walnuts hazelnuts pistachios cashews peanuts sesame flax '
+    # condimenti ed erbe
+    'olio oliva miele zucchero sale pepe cannella basilico prezzemolo rosmarino salvia timo menta origano cumino curry paprika zenzero vaniglia cacao cioccolato aceto vino '
+    'oil honey sugar salt basil parsley mint ginger vanilla chocolate vinegar wine').split()
+
+
+def _foods_con_la_parola(ix, parola):
+    """Gli alimenti il cui nome (italiano o inglese) contiene la parola o una sua forma singolare/plurale.
+
+    Si salta il caso in cui la parola e' il CONTENITORE e non la fonte: "Latte di mandorla" per "latte" (contenitore
+    in testa, poi "di"), "Almond milk" per "milk" (contenitore in coda): non contengono la fonte "latte".
+    """
+    forme = set(T.varianti(parola))
+    trovati = []
+    for fid, f in ix.foods.items():
+        for nome in (f.get('name_it'), f.get('name_en')):
+            tk = T.pulisci(nome or '').split()
+            hit = False
+            for i, t in enumerate(tk):
+                if t not in forme:
+                    continue
+                if t in T.CONTENITORI and len(tk) > 1 and ((i == 0 and tk[1] in T.PREPOSIZIONI) or i == len(tk) - 1):
+                    continue
+                hit = True
+            if hit:
+                trovati.append(fid)
+                break
+    return trovati
+
+
+def _coperti(r, ix):
+    fs = set(r['alimenti'])
+    for c in r['categorie']:
+        fs |= ix.foods_per_cat.get(c, set())
+        for dentro in T.CONTENUTE_IN.get(c, []):
+            fs |= ix.foods_per_cat.get(dentro, set())
+    return fs
+
+
+def mancanti_sistematico(ix):
+    """(parole con almeno un alimento, coppie parola-alimento, [(parola, id, nome) non esclusi])."""
+    parole, coppie, mancanti = 0, 0, []
+    for w in PAROLE_COMUNI:
+        fl = _foods_con_la_parola(ix, w)
+        if not fl:
+            continue
+        parole += 1
+        cop = _coperti(T.interpreta('no ' + w, ix), ix)
+        for fid in fl:
+            coppie += 1
+            if fid not in cop:
+                mancanti.append((w, fid, ix.nome(fid)))
+    return parole, coppie, mancanti
+
+
+def test_controllo_sistematico_ogni_alimento_con_la_parola_nel_nome_e_escluso(ix):
+    parole, coppie, mancanti = mancanti_sistematico(ix)
+    assert parole >= 60 and coppie >= 150
+    assert mancanti == []
+
+
+def test_pollo_esclude_anche_il_petto_e_vitello_anche_il_fegato(ix):
+    assert riassunto('pollo', ix)[2] == ['Coscia di pollo', 'Petto di pollo']
+    assert 'Fegato di vitello' in riassunto('vitello', ix)[2]
+    assert 'Vitello' in riassunto('veal', ix)[2] or 'carne_rossa' in riassunto('veal', ix)[1]
+
+
+def test_derivati_con_la_fonte_dopo_di_si_escludono_con_la_fonte(ix):
+    assert 'Succo di mela' in riassunto('mela', ix)[2] and 'Aceto di mele' in riassunto('mela', ix)[2]
+    assert 'Farina di ceci' in riassunto('ceci', ix)[2] + [ix.nome(f) for f in ix.foods_per_cat.get('legumi', ())]
+    assert 'Succo di limone' in riassunto('limone', ix)[2]
+
+
+def test_la_regola_della_fonte_non_riporta_l_errore_opposto(ix):
+    assert riassunto('latte di cocco', ix)[1:3] == ([], [])      # il latte resta ammesso
+    assert 'Latte di mandorla' not in riassunto('latte', ix)[2]
+    assert riassunto('olio di arachide', ix)[1] == ['arachidi']
+
+
+def test_i_nomi_inglesi_degli_alimenti_si_capiscono(ix):
+    assert riassunto('rabbit', ix)[2] == ['Coniglio']
+    assert riassunto('trout', ix)[2] == ['Trota']
+    assert riassunto('leeks', ix)[2] == ['Porri']
+
+
+def test_olio_di_semi_di_arachide_si_risolve_parola_per_parola(ix):
+    for f in ('no olio di semi di arachide', 'senza olio di semi di arachidi', 'no peanut seed oil'):
+        r, c, a, cod, par = riassunto(f, ix)
+        assert c == ['arachidi'] and par == [], f
+
+
+@pytest.mark.parametrize('frase,categorie', [
+    ("I'm allergic to peanuts", ['arachidi']),
+    ('I am allergic to peanuts', ['arachidi']),
+    ('intolerant to lactose', ['lattosio']),
+    ('allergy to sesame', ['sesamo']),
+    ("can't eat gluten", ['glutine']),
+    ('I cant eat shellfish', ['crostacei', 'molluschi']),
+    ("i don't eat pork", ['maiale']),
+    ('sono allergico a sedano', ['sedano']),
+    ('intollerante al lattosio', ['lattosio']),
+    ('non posso mangiare il sedano', ['sedano']),
+    ('non mi piace il sedano', ['sedano']),
+    ('non mi piacciono le uova', ['uova']),
+])
+def test_il_rumore_della_frase_non_diventa_parole_non_capite(ix, frase, categorie):
+    r, c, a, cod, par = riassunto(frase, ix)
+    assert par == [] and c == categorie, (frase, par)
+
+
+def test_no_more_non_e_il_frutto_more(ix):
+    r, c, a, cod, par = riassunto('no more eggs', ix)
+    assert c == ['uova'] and a == [] and par == []
+    assert riassunto('more', ix)[2] == ['More']
+
+
+@pytest.mark.parametrize('frase,dieta', [
+    ('vegano', 'vegano'), ('vegana', 'vegano'), ('vegan', 'vegano'), ('sono vegano', 'vegano'), ("I'm vegan", 'vegano'),
+    ('dieta vegana', 'vegano'),
+    ('vegetariano', 'vegetariano'), ('vegetariana', 'vegetariano'), ('vegetarian', 'vegetariano'), ('I am vegetarian', 'vegetariano'),
+    ('pescetariano', 'pescetariano'), ('pescatarian', 'pescetariano'), ('pescetariana', 'pescetariano'),
+])
+def test_le_diete_nel_campo_other_valgono_come_le_diete_del_profilo(ix, frase, dieta):
+    from quadrio_gen import regole as R
+    r = T.interpreta(frase, ix)
+    assert r['categorie'] == sorted(R.DIETE[dieta])
+    assert set(R.FOOD_DIETA.get(dieta, [])) <= set(r['alimenti'])
+    assert [a['parola'] for a in r['avvisi'] if 'parola' in a] == []
+    prud = [a for a in r['avvisi'] if a['codice'] == T.CODICE_PRUDENTE]
+    assert len(prud) == 1 and any('interpretato come dieta ' + dieta in m for m in prud[0]['motivo'])
+
+
+def test_non_sono_vegano_non_e_una_dieta(ix):
+    r = T.interpreta('non sono vegano', ix)
+    assert r['categorie'] == [] and r['alimenti'] == []
+    assert [a['codice'] for a in r['avvisi']] == [T.CODICE_NON_RICONOSCIUTO]
+
+
+@pytest.mark.parametrize('frase', ['gluten free', 'gluten-free', 'senza glutine', 'no gluten', 'celiaco'])
+def test_senza_glutine_e_gluten_free_sono_la_categoria_glutine(ix, frase):
+    r = T.interpreta(frase, ix)
+    assert r['categorie'] == ['glutine'] and r['alimenti'] == [], frase
+
+
+@pytest.fixture(scope='module')
+def cat_vero():
+    from quadrio_gen.ab import prepara_catalogo
+    from quadrio_gen.catalogo import carica
+    return prepara_catalogo(carica(FOTO, SHA))
+
+
+@pytest.mark.parametrize('frase,dieta', [('vegano', 'vegano'), ('I am vegetarian', 'vegetariano'), ('pescatarian', 'pescetariano')])
+def test_il_catalogo_con_la_dieta_scritta_in_other_non_ammette_alimenti_vietati(ix, cat_vero, frase, dieta):
+    req = {'profilo': {'dieta': 'onnivoro', 'vincoli': [], 'testo_other': frase}, 'fotografia': str(FOTO), 'fotografia_sha256': SHA}
+    nuova, avvisi, _ = T.espandi_profilo(req, ix)
+    vietati = cat_vero.vietati({'dieta': dieta, 'vincoli': []})
+    assert vietati and vietati <= cat_vero.vietati(nuova['profilo'])
+    ammesse = cat_vero.ammesse(nuova['profilo'])
+    assert ammesse
+    assert not [r.riga['name'] for r in ammesse if any(i['food_id'] in vietati for i in r.ingredienti)]
+    assert any('interpretato come dieta ' + dieta in ' '.join(a.get('motivo', [])) for a in avvisi)
+
+
+def test_un_refuso_non_diventa_un_altro_cibo_se_la_parola_e_un_alimento_noto(ix):
+    for parola in ('pesto', 'pizza', 'sushi'):
+        r = T.interpreta(parola, ix)
+        assert r['categorie'] == [] and r['alimenti'] == [], parola
+        assert [a['parola'] for a in r['avvisi']] == [parola]
+
+
+def test_un_refuso_ambiguo_avvisa_con_la_parola_originale_e_le_interpretazioni(ix):
+    r = T.interpreta('pasto', ix)   # vicino sia a "pasta" sia ad altro: mai in silenzio
+    for a in r['avvisi']:
+        assert 'pasto' in a['frase']

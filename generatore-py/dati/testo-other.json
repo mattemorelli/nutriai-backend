@@ -167,7 +167,8 @@
     "peperone_giallo_it"
    ],
    "cerca": [
-    "pepe nero"
+    "pepe nero",
+    "peperoncino fresco"
    ],
    "prudente": true,
    "nota": "«pepper» in inglese puo' essere il peperone o il pepe"
@@ -963,7 +964,8 @@
     "vino"
    ],
    "prudente": true,
-   "nota": "«alcol» e' stato letto come vino (l'unico alcolico nel catalogo)"
+   "nota": "«alcol» e' stato letto come vino (l'unico alcolico nel catalogo)",
+   "senza_derivati": true
   },
   "alcool": {
    "cerca": [
@@ -977,7 +979,8 @@
     "vino"
    ],
    "prudente": true,
-   "nota": "«alcohol» e' stato letto come vino (l'unico alcolico nel catalogo)"
+   "nota": "«alcohol» e' stato letto come vino (l'unico alcolico nel catalogo)",
+   "senza_derivati": true
   },
   "wine": {
    "cerca": [
@@ -1112,6 +1115,29 @@
     "mirtilli",
     "more"
    ]
+  },
+  "corn": {
+   "cerca": [
+    "mais",
+    "corn salad"
+   ],
+   "prudente": true,
+   "nota": "«corn» in inglese e' il mais (il «corn salad» e' la valeriana)"
+  },
+  "gluten free": {
+   "categorie": [
+    "glutine"
+   ]
+  },
+  "gluten-free": {
+   "categorie": [
+    "glutine"
+   ]
+  },
+  "glutenfree": {
+   "categorie": [
+    "glutine"
+   ]
   }
  },
  "contenitori": [
@@ -1142,7 +1168,8 @@
   "seeds",
   "spremuta",
   "bibita",
-  "latte vegetale"
+  "latte vegetale",
+  "seed"
  ],
  "qualificatori": [
   "crudo",
@@ -1329,7 +1356,17 @@
   "and",
   "or",
   "like",
-  "piace"
+  "piace",
+  "m",
+  "s",
+  "posso",
+  "possiamo",
+  "puoi",
+  "puo",
+  "piu",
+  "anymore",
+  "mai",
+  "never"
  ],
  "positivi": [
   "adoro",
@@ -1342,5 +1379,140 @@
   "piace molto",
   "i like",
   "i love"
+ ],
+ "diete": {
+  "vegano": [
+   "vegano",
+   "vegana",
+   "vegani",
+   "vegane",
+   "vegan",
+   "vegans",
+   "veganismo"
+  ],
+  "vegetariano": [
+   "vegetariano",
+   "vegetariana",
+   "vegetariani",
+   "vegetariane",
+   "vegetarian",
+   "vegetarians",
+   "veggie"
+  ],
+  "pescetariano": [
+   "pescetariano",
+   "pescetariana",
+   "pescetariani",
+   "pescatariano",
+   "pescatariana",
+   "pescatarian",
+   "pescetarian",
+   "pescitariano"
+  ]
+ },
+ "diete_parole_neutre": [
+  "dieta",
+  "diet",
+  "alimentazione",
+  "regime",
+  "following",
+  "follow",
+  "seguo",
+  "seguendo",
+  "sto",
+  "una",
+  "un",
+  "a",
+  "am",
+  "strict",
+  "rigorosa",
+  "stretta",
+  "una",
+  "solo",
+  "only",
+  "fully",
+  "totally",
+  "completamente",
+  "sono",
+  "sempre"
+ ],
+ "alimenti_noti": [
+  "besciamella",
+  "bresaola",
+  "brioche",
+  "budino",
+  "burger",
+  "burrito",
+  "carbonara",
+  "carpaccio",
+  "cornetto",
+  "cotoletta",
+  "crackers",
+  "croissant",
+  "edamame",
+  "falafel",
+  "focaccia",
+  "frittata",
+  "fusilli",
+  "gnocchi",
+  "grissini",
+  "guanciale",
+  "hamburger",
+  "hummus",
+  "humus",
+  "insalata",
+  "ketchup",
+  "kimchi",
+  "lasagna",
+  "lasagne",
+  "maionese",
+  "merendine",
+  "minestra",
+  "minestrone",
+  "miso",
+  "mortadella",
+  "muffin",
+  "noodles",
+  "nugget",
+  "nuggets",
+  "nutella",
+  "pancake",
+  "pancetta",
+  "pancotto",
+  "panini",
+  "panino",
+  "panna",
+  "patatine",
+  "penne",
+  "pesto",
+  "piadina",
+  "pizza",
+  "polpette",
+  "popcorn",
+  "ragu",
+  "ramen",
+  "ravioli",
+  "risotto",
+  "salame",
+  "salsiccia",
+  "sandwich",
+  "sashimi",
+  "sorbetto",
+  "spaghetti",
+  "speck",
+  "sushi",
+  "tacos",
+  "tagliatelle",
+  "tartare",
+  "tempura",
+  "tiramisu",
+  "torta",
+  "torte",
+  "tortellini",
+  "tortilla",
+  "waffle",
+  "wasabi",
+  "wurstel",
+  "zuppa"
  ]
 }

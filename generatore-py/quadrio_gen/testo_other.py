@@ -19,6 +19,8 @@ import re
 import unicodedata
 from pathlib import Path
 
+from . import regole as R
+
 DATI = json.loads((Path(__file__).parents[1] / 'dati' / 'testo-other.json').read_text())
 MAX_TESTO = 200
 MAX_TESTI = 10
@@ -34,6 +36,11 @@ PREPOSIZIONI = {'di', 'd', 'del', 'della', 'dei', 'delle', 'degli', 'dello', 'al
 POSITIVI = [['adoro'], ['amo'], ['love'], ['like'], ['mi', 'piace'], ['mi', 'piacciono'], ['i', 'like'], ['i', 'love'], ['piace']]
 SEPARATORI = re.compile(r'[,;/+&\n]+|\s+(?:e|ed|o|oppure|and|or|ne|ni|ma|but)\s+')
 CONTENUTE_IN = {'carne_rossa': ['maiale'], 'latticini': ['lattosio']}  # genera.js:953
+ALIMENTI_NOTI = {w for p in DATI.get('alimenti_noti', []) for w in [p]}  # cibi veri ma fuori catalogo: mai "corretti" in altri cibi
+DIETE = {parola: dieta for dieta, parole in DATI.get('diete', {}).items() for parola in parole}
+DIETA_NEUTRE = set(DATI.get('diete_parole_neutre', []))
+NEGAZIONI = {'non', 'not', 'no', 'dont', 'don', 'isnt', 'isn', 'aren', 'arent', 'mai', 'never'}
+SENZA = {'senza', 'without', 'free'}  # "senza glutine", "gluten free": il nome dice che la parola NON c'e'
 
 
 def normalizza(s):
@@ -118,6 +125,7 @@ class Trovato:
         self.prudente = prudente
         self.note = [nota] if nota else []
         self.nessun_alimento = nessun_alimento
+        self.incerti = set()
 
     def unisci(self, altro):
         self.categorie |= altro.categorie
@@ -125,6 +133,7 @@ class Trovato:
         self.prudente = self.prudente or altro.prudente
         self.note += [n for n in altro.note if n not in self.note]
         self.nessun_alimento = self.nessun_alimento and altro.nessun_alimento
+        self.incerti |= altro.incerti
         return self
 
     def chiave(self):
@@ -150,11 +159,13 @@ class Indice:
         for a in tabelle.get('alias_categoria', {}).get('righe', []):
             self._cat(self.alias_categoria, a['alias'], a['codice'])
         for fid, f in self.foods.items():
-            for nome in [f.get('name_it'), f.get('name'), *(f.get('sinonimi') or []), *(f.get('aliases') or [])]:
+            for nome in [f.get('name_it'), f.get('name'), f.get('name_en'), *(f.get('sinonimi') or []), *(f.get('aliases') or [])]:
                 k = pulisci(nome or '')
                 if k:
                     self.nomi_alimento.setdefault(k, set()).add(fid)
         self.curati = {pulisci(k): v for k, v in CURATI.items()}
+        # I nomi (italiano e inglese) a parole, per "Petto di pollo" -> pollo.
+        self.nomi_parole = {fid: [(lingua, pulisci(f.get(lingua) or '').split()) for lingua in ('name_it', 'name_en')] for fid, f in self.foods.items()}
         self._chiavi_refuso = None
 
     @property
@@ -179,8 +190,36 @@ class Indice:
     def cat_di(self, fid):
         return self.cat_per_food.get(fid, set())
 
+    def contenenti(self, chiave):
+        """Gli alimenti che CONTENGONO la parola nel nome, ovunque: "Petto di pollo" per "pollo", "Fegato di vitello".
+
+        {id: certo}: certo se in un nome italiano la parola segue una preposizione ("di pollo", "alla vaniglia"),
+        cioe' e' la fonte; incerto altrove ("Salt cod", "Kummel (cumino dei prati)"): si esclude lo stesso, con avviso.
+        Non contano: il CONTENITORE ("Latte di mandorla" per "latte", "Almond milk" per "milk": la fonte e' un'altra),
+        e il nome che dice di NON averla ("Pane senza glutine", "Gluten free bread").
+        """
+        k = chiave.split()
+        if len(chiave) < 3 or chiave in PREPOSIZIONI or chiave in RUMORE or chiave in QUALIFICATORI or any(t in SENZA for t in k):
+            return {}
+        n = len(k)
+        trovati = {}
+        for fid, nomi in self.nomi_parole.items():
+            for lingua, tk in nomi:
+                for i in range(len(tk) - n + 1):
+                    if tk[i:i + n] != k:
+                        continue
+                    if n == 1 and chiave in CONTENITORI and len(tk) > 1:
+                        if (lingua == 'name_it' and i == 0 and tk[1] in PREPOSIZIONI) or (lingua == 'name_en' and i == len(tk) - 1):
+                            continue
+                    if (i > 0 and tk[i - 1] in SENZA) or (i + n < len(tk) and tk[i + n] == 'free'):
+                        continue
+                    certo = lingua == 'name_it' and i > 0 and tk[i - 1] in PREPOSIZIONI
+                    trovati[fid] = trovati.get(fid, False) or certo
+        return trovati
+
     def fratelli(self, chiave, ids, inclusivo=False):
-        """I nomi che cominciano con la parola ("funghi" -> "Funghi porcini"); "X di Y" e' un'altra cosa, salvo inclusivo."""
+        """I nomi che cominciano con la parola ("funghi" -> "Funghi porcini") e quelli che la contengono
+        ("Petto di pollo"); "X di Y" in testa e' un'altra cosa ("latte di cocco"), salvo inclusivo."""
         tutti = set(ids)
         comuni = None
         for fid in ids:
@@ -197,6 +236,16 @@ class Indice:
                     continue
                 tutti.add(fid)
         return tutti
+
+    def estendi(self, r, chiavi, incerti):
+        """Aggiunge a un risultato gli alimenti che portano la parola (o una sua forma) nel nome."""
+        for chiave in chiavi:
+            for fid, certo in self.contenenti(chiave).items():
+                if fid not in r.foods:
+                    r.foods.add(fid)
+                    if not certo:
+                        incerti.add(fid)
+        return r
 
     def coerenti(self, ids):
         insiemi = [self.cat_di(i) for i in ids]
@@ -235,7 +284,7 @@ class Indice:
             t.note.append(f'«{chiave}» e\' anche il nome di una categoria: esclusi tutti gli alimenti della categoria ({", ".join(sorted(categorie))})')
         return t
 
-    def cerca_curato(self, chiave):
+    def cerca_curato(self, chiave, incerti=None):
         v = self.curati.get(chiave)
         if v is None:
             return None
@@ -247,21 +296,32 @@ class Indice:
             if fid in self.foods:
                 t.foods.add(fid)
         for nome in v.get('cerca', []):
-            r = self.cerca(pulisci(nome), curato=False, refuso=False, inclusivo=True)
+            r = self.cerca(pulisci(nome), curato=False, refuso=False, inclusivo=True, _inc=incerti, derivati=not v.get('senza_derivati'))
             if r:
                 t.categorie |= r.categorie
                 t.foods |= r.foods
         if not t.categorie and not t.foods and not t.nessun_alimento:
             return None
+        if not v.get('senza_derivati'):
+            self.estendi(t, varianti_frase(chiave), incerti if incerti is not None else set())
         return t
 
-    def cerca(self, base, *, curato=True, refuso=True, inclusivo=False):
+    def cerca(self, base, *, curato=True, refuso=True, inclusivo=False, _inc=None, derivati=True):
         """Cerca una frase gia' pulita. Il testo identico a un nome vince sulle sue varianti."""
         if not base:
             return None
-        for chiave in varianti_frase(base):
+        radice = _inc is None
+        inc = set() if radice else _inc
+        r = self._cerca(base, curato, refuso, inclusivo, inc, derivati)
+        if r and radice:
+            r.incerti |= inc & r.foods  # alimenti col la parola nel nome ma in modo non sicuro: esclusi, e lo si dice
+        return r
+
+    def _cerca(self, base, curato, refuso, inclusivo, inc, derivati):
+        variantif = varianti_frase(base)
+        for chiave in variantif:
             if curato:
-                r = self.cerca_curato(chiave)
+                r = self.cerca_curato(chiave, inc)
                 if r:
                     return r
             for livello in ('categoria', 'alimento', 'inizio', 'alias', 'misto'):
@@ -270,15 +330,21 @@ class Indice:
                     if livello == 'alimento':
                         # "cipolle" trova "Cipolle" e, con la variante "cipolla", anche "Cipolla rossa".
                         # Una variante che e' il nome di una categoria e' un altro concetto ("pesca" -> "pesce"): no.
-                        for altra in varianti_frase(base):
+                        for altra in variantif:
                             if altra not in self.nomi_categoria and altra not in self.alias_categoria:
                                 r.foods |= self.fratelli(altra, r.foods, inclusivo)
+                    # "Petto di pollo", "Succo di mela", "Fegato di vitello": la parola dentro il nome (anche per categoria).
+                    self.estendi(r, [] if not derivati else [chiave, *(a for a in variantif if a not in self.nomi_categoria and a not in self.alias_categoria or _plurale_inglese(chiave, a))], inc)
                     return r
-        if refuso and len(base) >= 5 and ' ' not in base:
+        # Nessun nome comincia con la parola: restano quelli che la contengono ("mais" -> "Farina di mais").
+        r = self.estendi(Trovato(), variantif if derivati else [], inc)
+        if r.foods:
+            return r
+        if refuso and len(base) >= 5 and ' ' not in base and not (set(varianti(base)) & ALIMENTI_NOTI):
             vicini = {n for n in self.chiavi_refuso if len(n) >= 5 and n[0] == base[0] and distanza(base, n) == 1}
             trovati = {}
             for n in sorted(vicini):
-                r = self.cerca(n, curato=curato, refuso=False, inclusivo=inclusivo)
+                r = self.cerca(n, curato=curato, refuso=False, inclusivo=inclusivo, _inc=inc)
                 if r:
                     trovati[r.chiave()] = (n, r)
             # Un solo nome vicino: errore di battitura. Fino a tre nomi diversi: in dubbio si esclude tutto e lo si dice.
@@ -293,9 +359,18 @@ class Indice:
         return None
 
 
+def _plurale_inglese(a, b):
+    """b e' il singolare/plurale inglese di a ("almonds"/"almond"): non e' un altro concetto, anche se e' il nome di una categoria."""
+    return a != b and (a + 's' == b or b + 's' == a or a + 'es' == b or b + 'es' == a
+                       or (a.endswith('ies') and b == a[:-3] + 'y') or (b.endswith('ies') and a == b[:-3] + 'y'))
+
+
 def _senza_rumore(tokens):
     i, j = 0, len(tokens)
     while i < j and tokens[i] in RUMORE:
+        i += 1
+    # "no more eggs", "non piu uova": "more" qui e' "ancora", non il frutto (che da solo resta "more").
+    if 0 < i < j - 1 and tokens[i] in ('more', 'piu', 'anymore') and any(t in NEGAZIONI for t in tokens[:i]):
         i += 1
     while j > i and tokens[j - 1] in RUMORE:
         j -= 1
@@ -306,14 +381,52 @@ def _positivo(tokens):
     return any(tokens[:len(p)] == p for p in POSITIVI)
 
 
+def _dieta(tokens):
+    """Il nome di una dieta se il pezzo e' solo quello ("sono vegano", "dieta vegana", "I am vegetarian"); altrimenti None.
+
+    Una negazione ("non sono vegano") non e' una dieta: torna ('negata', dieta) e il pezzo resta non capito.
+    """
+    trovate = [DIETE[t] for t in tokens if t in DIETE]
+    if len(set(trovate)) != 1 or any(t not in DIETE and t not in RUMORE and t not in DIETA_NEUTRE for t in tokens):
+        return None
+    return ('negata' if any(t in NEGAZIONI for t in tokens) else 'si'), trovate[0]
+
+
+def _per_parola(util, indice):
+    """Parola per parola, dal gruppo di parole piu' lungo. -> (Trovato|None, parole non capite)."""
+    unite, non_capite, i = None, [], 0
+    while i < len(util):
+        for n in range(min(3, len(util) - i), 0, -1):
+            r = indice.cerca(' '.join(util[i:i + n]), refuso=(n == 1))
+            if r:
+                if unite is None:
+                    unite = Trovato(nessun_alimento=True)
+                unite.unisci(r)
+                i += n
+                break
+        else:
+            non_capite.append(util[i])
+            i += 1
+    return unite, non_capite
+
+
 def _risolvi_pezzo(pezzo, indice):
     """Un pezzo di frase -> (Trovato|None, parole non capite, note prudenti)."""
-    tokens = pezzo.split()
-    if _positivo(tokens):
-        return None, [' '.join(tokens)], ['sembra una cosa che ti piace, non una esclusione']
-    tokens = _senza_rumore(tokens)
+    originali = pezzo.split()
+    if _positivo(originali):
+        return None, [' '.join(originali)], ['sembra una cosa che ti piace, non una esclusione']
+    dieta = _dieta(originali)
+    if dieta and dieta[0] == 'negata':
+        return None, [' '.join(originali)], []
+    if dieta:
+        nome = dieta[1]
+        r = Trovato(categorie=R.DIETE[nome], foods=[f for f in R.FOOD_DIETA.get(nome, []) if f in indice.foods],
+                    prudente=True, nota=f'interpretato come dieta {nome}: escluso quello che la dieta {nome} esclude nel profilo')
+        return r, [], []
+    tokens = _senza_rumore(originali)
     if not tokens:
-        return None, [], []
+        # Solo rumore ("nessun cibo", "no a", "niente"): non abbiamo capito nulla e lo diciamo, con la frase.
+        return None, [' '.join(originali)], []
     base = ' '.join(tokens)
     r = indice.cerca(base)
     if r:
@@ -343,22 +456,17 @@ def _risolvi_pezzo(pezzo, indice):
             r.prudente = True
             r.note.append(f'«{base}» e\' stato letto come «{fonte}»: un derivato si esclude con la sua fonte')
             return r, [], []
-        return None, fonte.split(), []
-    # Parola per parola, dal gruppo di parole piu' lungo.
-    util = [t for t in tokens if t not in PREPOSIZIONI]
-    unite, non_capite, i = None, [], 0
-    while i < len(util):
-        for n in range(min(3, len(util) - i), 0, -1):
-            r = indice.cerca(' '.join(util[i:i + n]), refuso=(n == 1))
-            if r:
-                if unite is None:
-                    unite = Trovato(nessun_alimento=True)
-                unite.unisci(r)
-                i += n
-                break
-        else:
-            non_capite.append(util[i])
-            i += 1
+        # "olio di semi di arachide": la fonte intera non e' un nome, ma le sue parole si'. I contenitori ("semi")
+        # e le preposizioni si tolgono: ne restano le fonti vere ("arachide").
+        util = [t for t in fonte.split() if t not in PREPOSIZIONI and t not in CONTENITORI and t not in RUMORE]
+        unite, non_capite = _per_parola(util, indice)
+        if unite is not None:
+            unite.prudente = True
+            unite.note.append(f'«{base}» e\' stato letto come «{" ".join(util)}»: un derivato si esclude con la sua fonte')
+        return unite, non_capite or ([] if unite is not None else fonte.split()), []
+    # Parola per parola, dal gruppo di parole piu' lungo ("torta di mele": torta non capita, mele si').
+    util = [t for t in tokens if t not in PREPOSIZIONI and t not in RUMORE]
+    unite, non_capite = _per_parola(util, indice)
     if unite is not None:
         unite.prudente = True
         unite.note.append(f'«{base}» e\' stato letto parola per parola')
@@ -405,6 +513,10 @@ def interpreta(testo, indice):
             voce = {'testo': pezzo, 'categorie': [], 'alimenti': [], 'non_capite': non_capite, 'prudente': False}
             if r is not None:
                 cs, fs = _semplifica(r.categorie, r.foods, indice)
+                dubbi = sorted(indice.nome(f) for f in r.incerti & set(fs))
+                if dubbi:
+                    r.prudente = True
+                    r.note.append(f'«{pezzo}» compare anche nel nome di: {", ".join(dubbi)} (esclusi per prudenza)')
                 categorie |= set(cs)
                 foods |= set(fs)
                 voce.update(categorie=cs, alimenti=[{'id': f, 'nome_it': indice.nome(f)} for f in fs],
