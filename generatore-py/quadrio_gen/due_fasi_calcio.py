@@ -508,7 +508,8 @@ def genera_due_fasi(request, cat0, inizio=None, **opzioni):
     _etichetta_vincoli_incompatibili(out, richiesta.get('profilo', {}))
     if riepilogo_sostenibili is not None:
         out['sostenibili'] = riepilogo_sostenibili
-        if out['esito'] == 'impossibile':
+        if out['esito'] == 'impossibile' and out['motivo']['codice'] not in (
+                'BUDGET_TROPPO_BASSO', 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI'):
             sostenibili.annota_mancanza(out, piatti_bloccati=blocchi_incompatibili)
     return out
 

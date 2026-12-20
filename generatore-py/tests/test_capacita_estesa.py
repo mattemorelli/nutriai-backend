@@ -125,3 +125,16 @@ def test_budget_misto_cerca_il_testimone_nella_modalita_compatibile(monkeypatch,
     motivo = df.genera_due_fasi(r, catalogo)['motivo']
     assert motivo['codice'] == 'BUDGET_TROPPO_BASSO'
     assert motivo['minimo_dimostrato'] == (criterio_con != 'budget')
+
+
+@pytest.mark.parametrize('codice', ['BUDGET_TROPPO_BASSO', 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI'])
+def test_sostenibili_preserva_il_messaggio_specifico(monkeypatch, catalogo, codice):
+    r = richiesta('P01', 'solo_pranzo') | {'sostenibili': True}
+    motivo = {'codice': codice, 'chiusura': 'impossibile_capacita',
+              'frase': 'Motivo specifico.', 'frase_en': 'Specific reason.'}
+    monkeypatch.setattr(df, '_genera_due_fasi', lambda *args, **kwargs: {
+        'esito': 'impossibile', 'motivo': motivo.copy(), 'giorni': [],
+    })
+    out = df.genera_due_fasi(r, catalogo)
+    assert out['motivo'] == motivo
+    assert 'sostenibili' in out
