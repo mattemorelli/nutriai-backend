@@ -80,10 +80,11 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
     try {
       const risultato = await azioni[req.url](await leggiRichiesta(req));
       if (risultato.esito === 'impossibile') {
-        const provato = risultato.ricerca_esaurita === true &&
+        const vincoli = risultato.motivo?.codice_app === 'VINCOLI_INCOMPATIBILI';
+        const provato = vincoli || (risultato.ricerca_esaurita === true &&
           (risultato.motivo?.minimo_dimostrato === true ||
-            risultato.motivo?.codice === 'BUDGET_TROPPO_BASSO');
-        const messaggio = risultato.motivo?.spiegazione?.join(' ') ||
+            risultato.motivo?.codice === 'BUDGET_TROPPO_BASSO'));
+        const messaggio = (vincoli && risultato.motivo.frase) || risultato.motivo?.spiegazione?.join(' ') ||
           (provato ? 'Nessun piano possibile.' : 'Nessun piano trovato in tempo.');
         return rispostaJSON(res, provato ? 422 : 503, { ...risultato, messaggio });
       }

@@ -51,6 +51,7 @@ Il generatore può aggiungere spuntini per raggiungere il minimo calorico solo c
 
 - `SPUNTINO_AGGIUNTO` compare in `avvisi[].codice` quando il piano parziale contiene almeno uno spuntino. Il messaggio italiano è «Abbiamo aggiunto degli spuntini per raggiungere le calorie previste per i pasti scelti.» Quello inglese, in `frase_en`, è «We added snacks to reach the calorie target for your selected meals.» Le calorie degli spuntini contano verso l'obiettivo dei pasti scelti. Le quote del 20% per la colazione e del 40% per ciascuno dei due pasti principali restano le stesse.
 - `spuntini_minimi` compare in `avvisi[].campo` per la scelta `tutti` quando il profilo è da almeno 3300 kcal e l'utente aveva chiesto zero o uno spuntino. Il piano porta a due il numero richiesto.
+- `TESTO_OTHER_NON_RICONOSCIUTO`, `TESTO_OTHER_ESCLUSIONE_PRUDENTE` e `VINCOLO_SENZA_ALIMENTI` compaiono in `avvisi[].codice` con `frase` e `frase_en`; i campi sono descritti in «Campo Other» e «Vincoli alimentari».
 - Gli altri avvisi già presenti riguardano obiettivi nutrizionali e dati degli ingredienti. L'app può visualizzarne il testo.
 
 ## Cambiare un pasto
@@ -368,11 +369,90 @@ Esempio illustrativo per un tetto di 24 € e un piano verificato a 27,42 €.
 }
 ```
 
+## Vincoli alimentari
+
+`profilo.vincoli` è una lista. Ogni voce ha `tipo` (`allergia`, `intolleranza`, `altro`, `non_gradito`), `severita` (`assoluto`, oppure `preferibile` per `non_gradito`) e `categoria` o `alimento` (un id della fotografia). Una voce assoluta toglie dal piano ogni piatto che contiene l'alimento o un alimento della categoria. Il piano non viola mai un vincolo assoluto.
+
+Le categorie accettate sono i 14 allergeni del Regolamento UE 1169/2011, più lattosio, latticini, i gruppi di carne e i legumi. Il codice è quello della fotografia: `glutine`, `crostacei`, `uova`, `pesce`, `arachidi`, `soia`, `proteine_latte`, `frutta_guscio`, `sedano`, `senape`, `sesamo`, `solfiti`, `lupini`, `molluschi`, `lattosio`, `latticini`, `carne_rossa`, `carne_bianca`, `carne_processata`, `maiale`, `legumi`. L'ingresso accetta anche il nome dell'allergene: `latte` e `milk` valgono `proteine_latte` (latte animale e tutto ciò che lo contiene: formaggi, yogurt; i latti vegetali restano ammessi), `frutta a guscio` vale `frutta_guscio`, `anidride solforosa` e `anidride solforosa e solfiti` valgono `solfiti`. Il glutine segue la linea prudente: avena, orzo, farro, spelta, couscous e pangrattato sono esclusi; i prodotti senza glutine restano ammessi.
+
+Una categoria che esiste ma non ha alimenti nella fotografia di lancio (oggi `arachidi`, `lupini`, `carne_processata`) è un vincolo valido che non toglie niente. L'avviso `VINCOLO_SENZA_ALIMENTI` lo dice. Una categoria sconosciuta resta un errore di validazione.
+
+Avviso `VINCOLO_SENZA_ALIMENTI`: compare in `avvisi[]` con `codice`, `categorie` (la lista con il codice), `testo`, `frase` in italiano e `frase_en` in inglese.
+
+```json
+{"codice": "VINCOLO_SENZA_ALIMENTI", "categorie": ["arachidi"], "testo": "arachidi",
+ "frase": "Nel catalogo non ci sono alimenti con arachidi: per questa scelta non c'è niente da togliere.",
+ "frase_en": "The catalogue has no foods with arachidi: there is nothing to remove for this choice."}
+```
+
+### Nessun piano per le esclusioni alimentari
+
+Quando la persona ha scelte alimentari assolute (una dieta diversa da `onnivoro` o un vincolo assoluto) e l'impossibilità è dimostrata, `motivo` ha in più `codice_app: "VINCOLI_INCOMPATIBILI"`, `frase` e `frase_en`. Vale per un conflitto minimo che include le scelte (`motivo.codice` resta `vincoli_in_conflitto`) e per il limite di capacità certificato (`motivo.codice` resta `ricerca_non_conclusa`, `chiusura` `impossibile_capacita`). Il servizio locale risponde 422 con `messaggio` uguale a `frase`. Una ricerca finita senza prova non riceve il campo. Il cambio di un pasto usa già `VINCOLI_INCOMPATIBILI` come `motivo.codice`.
+
+```json
+{
+  "esito": "impossibile",
+  "giorni": [],
+  "motivo": {
+    "codice": "ricerca_non_conclusa",
+    "chiusura": "impossibile_capacita",
+    "codice_app": "VINCOLI_INCOMPATIBILI",
+    "frase": "Con le tue esclusioni alimentari e le altre regole non riusciamo a preparare una settimana di pasti.",
+    "frase_en": "With your food exclusions and the other rules we cannot plan a week of meals."
+  }
+}
+```
+
+## Campo Other (`profilo.testo_other`)
+
+`profilo.testo_other` è un testo libero (massimo 200 caratteri) o una lista di al massimo 10 testi, per esempio `"niente funghi, odio il coriandolo"`. Un campo assente, vuoto o fatto di sole parole di cortesia lascia la richiesta identica a prima. Un valore che non è un testo o una lista di testi dà un errore di validazione.
+
+Il generatore trasforma il testo in esclusioni assolute (voci `tipo: "altro"`, `origine: "testo_other"`). Usa nomi, sinonimi e categorie della fotografia, singolare e plurale, italiano e inglese, maiuscole e un errore di battitura, più l'elenco scritto a mano `generatore-py/dati/testo-other.json` (con la fonte). Non c'è un modello di linguaggio. Il testo si divide in pezzi (`e`, `o`, virgola, `and`). Il rumore all'inizio e alla fine ("niente", "odio il", "allergico alle", "I hate") si toglie. Un derivato si esclude con la sua fonte: «olio di arachide» è `arachidi`, mentre «latte di cocco» non esclude il latte (il cocco non è nel catalogo e l'avviso nomina «cocco»).
+
+Regola prudente: in dubbio si esclude e lo si dice. Compare `TESTO_OTHER_ESCLUSIONE_PRUDENTE` quando l'esclusione è più larga della parola: «cipolla cruda» toglie tutte le cipolle, «pomodoro» toglie anche pomodorini e passata, un errore di battitura è stato corretto, un derivato è letto come la sua fonte. Una parola che il catalogo non capisce non viene ignorata: torna come `TESTO_OTHER_NON_RICONOSCIUTO` con la `parola`. Gli avvisi non bloccano il piano. Una frase che sembra una preferenza positiva ("mi piace il pesce") non esclude e torna come non riconosciuta.
+
+Con il testo presente la risposta ha anche `testo_other.interpretazioni`: per ogni pezzo `testo`, `categorie`, `alimenti` (`id` e `nome_it`), `non_capite`, `prudente`, `note`. La stessa espansione vale per il cambio pasto e per la preparazione delle sostituzioni, che ricevono il profilo originale.
+
+Richiesta e risposta di esempio (campi abbreviati):
+
+```json
+{"profilo": {"dieta": "onnivoro", "testo_other": "niente funghi, allergico alle arachidi, latte di cocco"}}
+```
+
+```json
+{
+  "esito": "piano",
+  "testo_other": {"interpretazioni": [
+    {"testo": "niente funghi", "categorie": [], "prudente": false, "non_capite": [],
+     "alimenti": [{"id": "168434", "nome_it": "Funghi cremini"},
+                  {"id": "funghi_champignon_it", "nome_it": "Funghi champignon"},
+                  {"id": "funghi_porcini_it", "nome_it": "Funghi porcini"}]},
+    {"testo": "allergico alle arachidi", "categorie": ["arachidi"], "alimenti": [], "prudente": false, "non_capite": []},
+    {"testo": "latte di cocco", "categorie": [], "alimenti": [], "non_capite": ["cocco"]}]},
+  "avvisi": [
+    {"codice": "VINCOLO_SENZA_ALIMENTI", "categorie": ["arachidi"], "testo": "allergico alle arachidi",
+     "frase": "Nel catalogo non ci sono alimenti con arachidi: per questa scelta non c'è niente da togliere.",
+     "frase_en": "The catalogue has no foods with arachidi: there is nothing to remove for this choice."},
+    {"codice": "TESTO_OTHER_NON_RICONOSCIUTO", "parola": "cocco", "testo": "latte di cocco",
+     "frase": "Non abbiamo capito «cocco»: per questa parola non abbiamo escluso nulla. Puoi sceglierla dall'elenco.",
+     "frase_en": "We did not understand \"cocco\": nothing was excluded for this word. You can pick it from the list."}]
+}
+```
+
+Esempio di esclusione prudente (`"no peperoni e cipolla cruda"`):
+
+```json
+{"codice": "TESTO_OTHER_ESCLUSIONE_PRUDENTE", "testo": "cipolla cruda", "categorie": [],
+ "esclusi": ["Cipolle", "Cipolla rossa"],
+ "motivo": ["«cruda» non cambia l'esclusione: abbiamo tolto tutto «cipolla», anche cotto o crudo"],
+ "frase": "Per sicurezza, da «cipolla cruda» abbiamo escluso: Cipolle, Cipolla rossa. «cruda» non cambia l'esclusione: abbiamo tolto tutto «cipolla», anche cotto o crudo.",
+ "frase_en": "To be safe, from \"cipolla cruda\" we excluded: Cipolle, Cipolla rossa."}
+```
+
 ## Da aggiungere nei blocchi successivi
 
 | Codice | Tipo |
 |---|---|
 | `GRAVE_SOTTOPESO_MEDICO` | Motivo |
 | `INPUT_FUORI_LIMITE` | Motivo |
-| `TESTO_OTHER_NON_RICONOSCIUTO` | Avviso |
 | `LIMITE_5000_KCAL_ATLETI` | Avviso |

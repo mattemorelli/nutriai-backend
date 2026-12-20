@@ -45,6 +45,16 @@ test('BUDGET_TROPPO_BASSO senza ricerca_esaurita risponde 503', async () => {
   assert.equal(stato, 503);
 });
 
+test('VINCOLI_INCOMPATIBILI (esclusioni alimentari senza piano) risponde 422 col messaggio per l\'utente', async () => {
+  const frase = 'Con le tue esclusioni alimentari e le altre regole non riusciamo a preparare una settimana di pasti.';
+  const { stato, corpo } = await chiedi({
+    esito: 'impossibile', giorni: [], ricerca_esaurita: false,
+    motivo: { codice: 'ricerca_non_conclusa', codice_app: 'VINCOLI_INCOMPATIBILI', frase, spiegazione: ['Limite aritmetico.'] },
+  });
+  assert.equal(stato, 422);
+  assert.equal(corpo.messaggio, frase);
+});
+
 test('Un conflitto dimostrato anche senza il tetto risponde 422', async () => {
   const spiegazione = 'I vincoli del profilo sono in conflitto.';
   const { stato, corpo } = await chiedi({
