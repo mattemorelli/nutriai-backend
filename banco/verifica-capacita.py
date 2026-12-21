@@ -21,7 +21,8 @@ from quadrio_gen.catalogo import carica
 RISULTATI = ROOT / 'banco/risultati'
 FOTO_LANCIO = {
     'file': 'banco/catalogo/2026-12-18-lancio-italia.json',
-    'sha256': '12ba6f8c86ed3cbcb75154552eecd922e23ee50200ca83345f8d4ef31bcf8783',
+    # ba69906 ha aggiornato la sola impronta di fabbisogno.js nella fotografia.
+    'sha256': '029f6ba91bc5979e824fd16be12038a56900c4f61cad92326a0a4aeae4f68edf',
 }
 DATA_BERSAGLI = '2026-12-14'
 PROFILI_BUDGET = ('P06', 'P07', 'P09', 'P13', 'P20', 'P25', 'P34')
