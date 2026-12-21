@@ -60,6 +60,7 @@ function contesto(percorso, opzioni = {}) {
   assert.ok(da>=0&&a>da);
   vm.runInNewContext(sorgente.slice(da,a),{
     app:{post:(_,auth,fn)=>{handler=fn;}},richiedeAuth:()=>{},supabase,console,
+    generatoreLocale: null,
     ...fabbisogno,...validazione,...validazioneTarget,...require('./onboarding'),...require('./validazione-scelte'),...require('./salvataggio-generazione'),
     GOAL_VALIDI:['dimagrimento','mantenimento','massa'],DIET_VALIDI:['onnivoro','vegetariano','vegano','pescetariano'],
     KIND_VALIDI:['allergia','intolleranza','non_gradito'],eSanitario:k=>['allergia','intolleranza'].includes(k),consensoAttivo:async()=>true,
