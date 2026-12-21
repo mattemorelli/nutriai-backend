@@ -25,6 +25,7 @@ const { createClient } = require('@supabase/supabase-js');
 const crypto = require('crypto');
 const { creaRichiedeAuth, verificaProprieta } = require('./auth-middleware');
 const pontePython = require('./generatore-app');
+const { vistaPianoPython, PREFISSO_PIANO_LOCALE } = require('./lettura-piano-python');
 
 // Il backend deve usare la service_role: con RLS attivo la chiave anon
 // non puo' leggere le tabelle personali (users, plans, ...).
@@ -394,6 +395,8 @@ app.get('/dishes/:id', async (req, res) => {
 // ---------- PIANI (protetti) ----------
 
 app.get('/piano-corrente', richiedeAuth, async (req, res) => {
+  const idLocale = generatoreLocale?.ultimoPianoLocale(req.utente.id);
+  if (idLocale) return res.json({ plan_id: PREFISSO_PIANO_LOCALE + idLocale });
   const { data, error } = await supabase
     .from('plans')
     .select('id')
@@ -414,6 +417,13 @@ app.get('/piano-corrente', richiedeAuth, async (req, res) => {
 app.get('/piano/:planId', richiedeAuth, async (req, res) => {
   try {
     const { planId } = req.params;
+
+    if (generatoreLocale && planId.startsWith(PREFISSO_PIANO_LOCALE)) {
+      const risultato = generatoreLocale.pianoLocale(req.utente.id, planId.slice(PREFISSO_PIANO_LOCALE.length));
+      const piano = vistaPianoPython(risultato, planId);
+      if (!piano) return res.status(404).json({ errore: 'Piano non trovato' });
+      return res.json(piano);
+    }
 
     const { data: piano, error: errPiano } = await supabase
       .from('plans')

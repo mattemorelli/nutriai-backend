@@ -203,6 +203,7 @@ function creaGeneratoreApp({
       return risultato;
     },
     pianoLocale: (utente, id) => salvaLocale ? memoria().leggiPiano(utente, id) : null,
+    ultimoPianoLocale: utente => salvaLocale ? memoria().ultimoPiano(utente) : null,
   };
 }
 

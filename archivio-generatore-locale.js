@@ -22,6 +22,7 @@ function creaArchivioLocale(percorso) {
   `);
   const salva = db.prepare('INSERT INTO piani (id, utente, risultato) VALUES (?, ?, ?)');
   const leggi = db.prepare('SELECT risultato FROM piani WHERE id = ? AND utente = ?');
+  const ultimo = db.prepare('SELECT id FROM piani WHERE utente = ? ORDER BY rowid DESC LIMIT 1');
   const riserva = db.prepare(`
     INSERT INTO calibrazioni (utente, tentativo) VALUES (?, ?)
     ON CONFLICT(utente) DO UPDATE SET tentativo = excluded.tentativo
@@ -44,6 +45,7 @@ function creaArchivioLocale(percorso) {
       const riga = leggi.get(id, utente);
       return riga ? JSON.parse(riga.risultato) : null;
     },
+    ultimoPiano: utente => ultimo.get(utente)?.id ?? null,
     riservaCalibrazione(utente, adesso) {
       return riserva.get(utente, adesso, adesso - SETTE_GIORNI_MS);
     },
