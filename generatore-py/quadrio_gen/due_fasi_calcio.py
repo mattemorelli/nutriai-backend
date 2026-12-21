@@ -17,12 +17,15 @@ import time
 
 _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
+from ortools.sat.python import cp_model
+
 from . import ab, budget_ab, capacita_ab, servizio_ab, solve_scadenza
 from .calendario import FLAG_SPUNTINI_PASTI_SCELTI, da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
 from .ripara_punto_ab import cerca as ripara_punto
 from .solve_scadenza import ENV_LOG_TEMPI, PREFISSO_PROVA_NON_VALIDA, entro, registra_tempo, tempo_gradino
+from .varieta_colazioni import aggiungi as aggiungi_varieta_colazioni
 
 CALCIO = 'calcium_mg_100g'
 TOT_S = 60.0
@@ -42,6 +45,9 @@ MINIMO_FASE2_S = 1.0
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
 TEMPO_PRECONTROLLO_PASTI_SCELTI_S = 1.0
+MARGINE_CAPACITA_PRANZO_CENA = 1.18
+SEME_PROVA_PRANZO_CENA = 202
+FINESTRE_INTEGRALE_PRANZO_CENA_S = (29, 26)
 RISERVA_CONTROPROVA_BUDGET_S = 20.0
 RICERCA_ORDINARIA_BUDGET_S = 9.0
 RICERCA_VICINO_AL_PIANO_S = 3.0
@@ -448,18 +454,77 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
     return out
 
 
-def _nessun_menu_compatibile(request, inizio, verifica):
+def _nessun_menu_compatibile(request, inizio, verifica=None, *, spuntini_provati=False):
     frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu.'
     frase_en = 'We cannot put together a menu that meets your meal choices and requirements.'
-    if verifica['limite_con_spuntini'] is not None:
+    if spuntini_provati or verifica and verifica['limite_con_spuntini'] is not None:
         frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu, anche aggiungendo spuntini.'
         frase_en = 'We cannot put together a menu that meets your meal choices and requirements, even with added snacks.'
     out = _senza_piano(request, inizio, 'INFEASIBLE')
     out.update(stato_ricerca='impossibilita_dimostrata', ricerca_esaurita=True)
     out['motivo'].update(codice='VINCOLI_INCOMPATIBILI', codice_app='VINCOLI_INCOMPATIBILI',
                          frase=frase, frase_en=frase_en, spiegazione=[frase])
-    out['diagnostica']['capacita'] = verifica
+    if verifica is not None:
+        out['diagnostica']['capacita'] = verifica
     return out
+
+
+def _risolvi_pranzo_cena(request, cat0, inizio, fine, passo, spuntini, seme):
+    avvio = time.monotonic()
+    profilo = {**request['profilo'], FLAG_SPUNTINI_PASTI_SCELTI: spuntini}
+    cat, profilo, componenti = servizio_ab.prepara_richiesta({**request, 'profilo': profilo}, cat0)
+    with ab.contesto(profilo, passo, componenti), entro(fine):
+        w = ab.ModelloAB(cat, profilo, request['seme'], request['protein_g_min'], step=passo)
+        if w.varieta_colazioni_metodo == 'tagli_validi':
+            aggiungi_varieta_colazioni(w)
+            w.varieta_colazioni_metodo = 'codice'
+        costruzione = time.monotonic() - avvio
+        solver = solve_scadenza.nuovo_solver(thread=6)
+        parametri = solver.parameters
+        parametri.num_workers = 6
+        parametri.interleave_search = True
+        parametri.share_binary_clauses = False
+        parametri.random_seed = seme
+        if not spuntini:
+            parametri.randomize_search = True
+            parametri.permute_variable_randomly = True
+            parametri.linearization_level = 2
+        with ab.sola_fattibilita(w.m):
+            stato = solver.solve(w.m)
+        if stato == cp_model.MODEL_INVALID:
+            raise ValueError(w.m.validate() or solver.solution_info())
+        esito = {'stato': stato.name, 'spuntini': spuntini, 'gradino': passo,
+                 'costruzione_ms': costruzione * 1000, 'solve_ms': solver.wall_time * 1000,
+                 'seme_solver': seme, 'tempo_deterministico': solver.deterministic_time,
+                 'arresto': solver.diagnostica_stop['arresto']}
+        if stato in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            out = servizio_ab.verifica_e_formatta(
+                request, w, inizio, [], ab.scelte_risolte(w, solver), solver, stato)
+            if _rispetta_ar_calcio(out, cat, profilo):
+                out = servizio_ab.completa_piano(request, w, inizio, fine, out, solver)
+                if _rispetta_ar_calcio(out, cat, profilo):
+                    esito['stato'] = 'PIANO'
+                    return out, esito
+            esito['stato'] = 'RICONTROLLO_NON_SUPERATO'
+        return None, esito
+
+
+def _integrale_pranzo_cena(request, cat0, inizio, deadline, passo):
+    tentativi = []
+    for spuntini, finestra in zip((False, True), FINESTRE_INTEGRALE_PRANZO_CENA_S):
+        # La prova usa un ordine fisso. Quando resta da cercare un piano con
+        # spuntini, il seme richiesto può produrre un menu diverso.
+        seme = SEME_PROVA_PRANZO_CENA
+        if spuntini and tentativi[0]['stato'] != 'INFEASIBLE':
+            seme = request['seme'] % 2147483648
+        fine = min(deadline - RISERVA_USCITA_S, time.monotonic() + finestra)
+        out, tentativo = _risolvi_pranzo_cena(request, cat0, inizio, fine, passo, spuntini, seme)
+        tentativi.append(tentativo)
+        if out is not None:
+            return out, tentativi
+    if all(t['stato'] == 'INFEASIBLE' for t in tentativi):
+        return _nessun_menu_compatibile(request, inizio, spuntini_provati=True), tentativi
+    return None, tentativi
 
 
 def genera_due_fasi(request, cat0, inizio=None, **opzioni):
@@ -566,6 +631,7 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
     gradini, gruppi = gradini_e_partenze(request['kcal'], schema_gradini, worker_totali)
     budget_attivo = budget_ab.richiesta(profilo) is not None
     verifica_spuntini = None
+    tentativi_integrali = []
     catalogo_disponibile = cat0 is not None or 'fotografia' in request
     # Il precontrollo serve a scegliere se cercare con gli spuntini aggiunti.
     # Con «tutti», tetto e controprova del budget sono già nei gradini.
@@ -594,6 +660,16 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
             usa_spuntini = con is not None and con['criterio'] == 'budget'
         if usa_spuntini:
             dati['richiesta'] = {**request, 'profilo': {**profilo, FLAG_SPUNTINI_PASTI_SCELTI: True}}
+        minimo = senza.get('minimo_media_kcal', 0)
+        if (not budget_attivo and not variante and not lineare and not senza['impossibile'] and minimo > 0
+                and da_profilo(profilo).scelta == 'pranzo_e_cena'
+                and senza['limite_media_kcal'] <= MARGINE_CAPACITA_PRANZO_CENA * minimo):
+            catalogo = cat0 if cat0 is not None else carica(request['fotografia'], request['fotografia_sha256'])
+            out, tentativi_integrali = _integrale_pranzo_cena(
+                request, catalogo, inizio, deadline, max(step for step, _ in gradini))
+            if out is not None:
+                out['diagnostica']['prove_modello_integrale'] = tentativi_integrali
+                return out
     dati['thread_cp_sat'] = thread_per_solve(len(gradini))
     dati['salta_ricerche_lunghe'] = SALTA_RICERCHE_LUNGHE
     partenze = {'gruppi': gruppi, 'non_avviati': set()} if len(gruppi) > 1 else None
@@ -716,6 +792,8 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
                     )
     if 'limite_capacita_budget' in dati:
         out['diagnostica']['capacita_budget'] = verifica_spuntini
+    if tentativi_integrali:
+        out['diagnostica']['prove_modello_integrale'] = tentativi_integrali
     out['tempo_ms'] = (time.monotonic() - inizio) * 1000
     return out
 
