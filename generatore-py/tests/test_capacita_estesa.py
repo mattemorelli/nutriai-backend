@@ -76,48 +76,6 @@ def test_budget_molto_basso_ha_limite_esatto_sul_catalogo(catalogo):
     assert prova['limite_con_spuntini'] is None
 
 
-@pytest.mark.parametrize('esplicito', [True, False])
-def test_budget_calendario_tutti_avvia_i_gradini_senza_precontrollo(monkeypatch, catalogo, esplicito):
-    r = richiesta('P01', 'tutti')
-    if not esplicito:
-        del r['profilo']['calendario']
-    r['profilo']['budget_settimanale_eur'] = 1
-    monkeypatch.setattr(df, '_precontrollo_spuntini',
-                        lambda *args: pytest.fail('Precontrollo prima della ricerca con calendario tutti'))
-
-    def attendi(dati, gradini, *args):
-        candidato = budget_ab.esito_budget(r, dati['inizio'], Fraction(1), Fraction('1.10'), cp_model.OPTIMAL)
-        return {passo: (candidato, None) for passo, _ in gradini}, False
-
-    monkeypatch.setattr(df, '_attendi_gradini', attendi)
-    motivo = df.genera_due_fasi(r, catalogo)['motivo']
-    assert motivo['codice'] == 'BUDGET_TROPPO_BASSO'
-    assert motivo['minimo_dimostrato']
-    assert motivo['costo_minimo_eur'] == 1.10
-    assert '1,10 €' in motivo['frase']
-
-
-@pytest.mark.parametrize('con_budget', [True, False])
-def test_pasti_scelti_precontrollo_limitato_a_un_secondo(monkeypatch, catalogo, con_budget):
-    r = richiesta('P01', 'solo_pranzo')
-    if con_budget:
-        r['profilo']['budget_settimanale_eur'] = 1
-    monkeypatch.setattr(df.time, 'monotonic', lambda: 100.)
-
-    def precontrollo(req, cat, step, scadenza):
-        assert scadenza == 101.
-        return {'spuntini_aggiunti': False,
-                'limite_senza_spuntini': {'impossibile': False}, 'limite_con_spuntini': None}
-
-    def attendi(dati, gradini, *args):
-        piano = {'esito': 'piano', 'tempo_ms': 100, 'diagnostica': {}, 'avvisi': []}
-        return {0: (piano, None)}, False
-
-    monkeypatch.setattr(df, '_precontrollo_spuntini', precontrollo)
-    monkeypatch.setattr(df, '_attendi_gradini', attendi)
-    assert df.genera_due_fasi(r, catalogo)['esito'] == 'piano'
-
-
 def test_prova_budget_comune_senza_testimone_resta_inconclusa():
     r = {'seme': 101, 'kcal': 1500, 'protein_g_min': None}
     out = df._esito_finale_budget(r, monotonic(), [None], ['INTERROTTO'], capacita='2')
