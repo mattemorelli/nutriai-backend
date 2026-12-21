@@ -180,3 +180,25 @@ def test_sostenibili_preserva_il_messaggio_specifico(monkeypatch, catalogo, codi
     out = df.genera_due_fasi(r, catalogo)
     assert out['motivo'] == motivo
     assert 'sostenibili' in out
+
+
+@pytest.mark.parametrize('stato_gradino', ['INFEASIBLE', 'UNKNOWN'])
+def test_pranzo_e_cena_senza_prova_completa_invita_a_riprovare(monkeypatch, catalogo, stato_gradino):
+    r = richiesta('P09', 'pranzo_e_cena')
+    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args: {
+        'spuntini_aggiunti': False,
+        'limite_senza_spuntini': {'impossibile': False, 'limite_media_kcal': 2400, 'minimo_media_kcal': 1900},
+        'limite_con_spuntini': None,
+    })
+
+    def attendi(dati, gradini, *args):
+        return {passo: (df._senza_piano(r, dati['inizio'], stato_gradino), None)
+                for passo, _ in gradini}, False
+
+    monkeypatch.setattr(df, '_attendi_gradini', attendi)
+    out = df.genera_due_fasi(r, catalogo)
+    assert out['motivo']['status'] == 'UNKNOWN'
+    assert out['motivo']['codice'] == 'ricerca_non_conclusa'
+    assert not out['ricerca_esaurita']
+    assert 'riprova' in out['motivo']['frase']
+    assert 'try again' in out['motivo']['frase_en']

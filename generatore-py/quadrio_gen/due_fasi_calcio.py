@@ -626,6 +626,12 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
         status = ('IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati)
                   else 'INFEASIBLE' if prova_iniziale or all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
                   else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
+        # Se il precontrollo ha lasciato aperti entrambi i calendari,
+        # l'esito del solo modello ordinario non basta per escludere gli spuntini.
+        if (not budget_attivo and verifica_spuntini and da_profilo(profilo).scelta == 'pranzo_e_cena'
+                and verifica_spuntini['limite_con_spuntini'] is None
+                and status in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA')):
+            status = 'UNKNOWN'
         primo = next((esito for esito in esiti if esito is not None), None)
         out = (_esito_finale_budget(request, inizio, esiti, stati,
                                     capacita=dati.get('limite_capacita_budget'),
@@ -637,6 +643,11 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
             }
             if any(cap.get('certificato') for cap in out['motivo']['capacita_per_gradino'].values()):
                 out['motivo']['spiegazione'] = ['Nessun gradino supera i controlli di capacità verificati.']
+        if verifica_spuntini and status in ('UNKNOWN', 'INTERROTTO') and out['motivo']['codice'] == 'ricerca_non_conclusa':
+            out['motivo'].update(
+                frase='Non abbiamo potuto confermare un piano per i pasti che hai scelto. Puoi riprovare.',
+                frase_en='We could not confirm a plan for your selected meals. You can try again.',
+            )
         if primo is not None:
             if budget_attivo:
                 out['diagnostica'] = {**primo['diagnostica'], **out['diagnostica']}
