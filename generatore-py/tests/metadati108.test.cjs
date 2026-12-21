@@ -1,8 +1,17 @@
 // Verifica indipendente dopo l'esecuzione completa, su ogni piano prodotto.
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {createHash}=require('node:crypto');
 const {caricaClassificazione}=require('../strumenti/carica-classificazione.cjs');
 const ROOT=path.resolve(__dirname,'../..');
+
+function categorieAttese(alimento,categorie){
+ const attese=new Set(categorie);
+ // Il catalogo A-B riconosce la farina di ceci come legume anche nella fotografia storica.
+ if(alimento.id==='farina_ceci_it'&&/ceci/i.test(alimento.name_it??''))attese.add('legumi');
+ return [...attese];
+}
+
 test('G5: metadati Python identici al banco su tutte le 108 generazioni',()=>{
  assert.ok(process.env.QUADRIO_RISULTATI,'Indicare QUADRIO_RISULTATI');
  const r=JSON.parse(fs.readFileSync(process.env.QUADRIO_RISULTATI));
@@ -22,12 +31,31 @@ test('G5: metadati Python identici al banco su tutte le 108 generazioni',()=>{
   for(const giorno of g.piano.giorni)for(const m of giorno.pasti){
    for(const d of m.piatti){piatti++;
     if(String(d.dish_id).startsWith('colazione_composta:')){
-     // Colazione composta: non e' un piatto del catalogo; si controlla ogni ingrediente sull'alimento.
-     assert.ok(d.ingredienti.length>0,d.dish_id);
+     // La colazione sintetica si ricostruisce dai componenti della fotografia.
+     assert.equal(m.tipo,'colazione');
+     assert.equal(d.ingredienti.length,3,d.dish_id);
+     const ids=d.ingredienti.map(i=>i.food_id);
+     assert.equal(new Set(ids).size,ids.length,d.dish_id);
+     assert.deepEqual(d.componenti_colazione,ids,d.dish_id);
+     const impronta=createHash('sha256').update([...ids].sort().join('|')).digest('hex').slice(0,20);
+     assert.equal(d.dish_id,'colazione_composta:'+impronta);
+     const metadati={slot:'colazione',minuti:0,componente_pronto:true,avanzo:false,
+      paese:'italia',profilo:'neutro',generico:false,gruppo_proteico:null,
+      ruoli_coperti:['latticino','base_amidacea','frutta']};
+     for(const [k,v] of Object.entries(metadati))assert.deepEqual(d[k],v,`${d.dish_id} ${k}`);
      for(const i of d.ingredienti){const f=idx.alimenti.get(i.food_id);assert.ok(f,i.food_id);
+      assert.equal(f.componente_colazione,true,i.food_id);
+      assert.ok(Number.isFinite(i.grammi)&&i.grammi>0,i.food_id);
       assert.equal(i.gruppo,uso[f.id]?uso[f.id].gruppo:gruppoIngrediente(f,idx.categorie[f.id]),`${i.food_id} gruppo`);
-      assert.deepEqual(i.categorie,[...(idx.categorie[f.id]||[])],`${i.food_id} categorie`);
-      for(const [k,c] of Object.entries(CAMPI))assert.equal(i.nutrienti_100g[k],f[c],`${i.food_id} ${k}`);}
+      assert.deepEqual(i.categorie,categorieAttese(f,idx.categorie[f.id]),`${i.food_id} categorie`);
+      const nutrienti=Object.fromEntries(Object.entries(CAMPI).map(([k,c])=>[k,f[c]]));
+      assert.deepEqual(i.nutrienti_100g,nutrienti,`${i.food_id} nutrienti_100g`);}
+     const peso=d.ingredienti.reduce((somma,i)=>somma+i.grammi,0);
+     assert.ok(Math.abs(d.porzione_g-peso)<1e-8,`${d.dish_id} porzione_g`);
+     for(const k of Object.keys(CAMPI)){
+      const totale=d.ingredienti.reduce((somma,i)=>somma+i.grammi*i.nutrienti_100g[k]/100,0);
+      assert.ok(Math.abs(d.totali[k]-totale)<1e-8,`${d.dish_id} ${k}`);
+     }
      continue;}
     const b=ricostruisci({dish_id:d.dish_id,slot:d.slot,portion_g:d.porzione_g,avanzi:d.avanzo},idx);
     // Regola Python (ab.py: pronto = pronto OR freddo): un piatto freddo senza cottura conta come pronto per il tempo di cucina.
@@ -38,7 +66,13 @@ test('G5: metadati Python identici al banco su tutte le 108 generazioni',()=>{
      if(derivato&&['minuti','componente_pronto'].includes(k))continue;
      assert.deepEqual(d[k],b[k],`${d.dish_id} ${k}`);}
     assert.equal(d.ingredienti.length,b.ingredienti.length);
-    for(const i of d.ingredienti){const a=b.ingredienti.find(x=>x.food_id===i.food_id);assert.ok(a);for(const k of ['gruppo','categorie','nutrienti_100g']){if(k==='gruppo'&&uso[i.food_id]){assert.equal(i.gruppo,uso[i.food_id].gruppo,`${i.food_id} gruppo`);continue;}assert.deepEqual(i[k],a[k],`${i.food_id} ${k}`);}}
+    for(const i of d.ingredienti){
+     const a=b.ingredienti.find(x=>x.food_id===i.food_id);
+     assert.ok(a,i.food_id);
+     assert.equal(i.gruppo,uso[i.food_id]?uso[i.food_id].gruppo:a.gruppo,`${i.food_id} gruppo`);
+     assert.deepEqual(i.categorie,categorieAttese(idx.alimenti.get(i.food_id),a.categorie),`${i.food_id} categorie`);
+     assert.deepEqual(i.nutrienti_100g,a.nutrienti_100g,`${i.food_id} nutrienti_100g`);
+    }
    }
    // 'freddo_veloce' e' un modello solo Python (ab.py: pasto freddo, <=10 min, con base amidacea).
    if(m.modello==='freddo_veloce'){assert.ok(['pranzo','cena'].includes(m.tipo));continue;}
