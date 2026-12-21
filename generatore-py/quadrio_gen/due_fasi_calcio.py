@@ -41,6 +41,7 @@ MINIMO_ULTIMO_SOLVE_S = 0.75
 MINIMO_FASE2_S = 1.0
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
+TEMPO_PRECONTROLLO_PASTI_SCELTI_S = 1.0
 RISERVA_CONTROPROVA_BUDGET_S = 20.0
 RICERCA_ORDINARIA_BUDGET_S = 9.0
 RICERCA_VICINO_AL_PIANO_S = 3.0
@@ -566,10 +567,12 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
     budget_attivo = budget_ab.richiesta(profilo) is not None
     verifica_spuntini = None
     catalogo_disponibile = cat0 is not None or 'fotografia' in request
-    if catalogo_disponibile and (budget_attivo or 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti'):
+    # Il precontrollo serve a scegliere se cercare con gli spuntini aggiunti.
+    # Con «tutti», tetto e controprova del budget sono già nei gradini.
+    if catalogo_disponibile and 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti':
         verifica_spuntini = _precontrollo_spuntini(
             request, cat0, max(step for step, _ in gradini),
-            min(deadline - RISERVA_USCITA_S, time.monotonic() + capacita_ab.TEMPO_PROVA_S),
+            min(deadline - RISERVA_USCITA_S, time.monotonic() + TEMPO_PRECONTROLLO_PASTI_SCELTI_S),
         )
         if log_tempi:
             registra_tempo((log_tempi, None), 'precontrollo_spuntini', **verifica_spuntini)
