@@ -70,3 +70,15 @@ with (Path(sys.argv[1]) / 'eventi.jsonl').open('w', buffering=1) as f:
         assert next(recuperati).value(x) == 2
         assert traccia[0]['candidato_usato'] == 1
     assert list(tmp_path.iterdir()) == []
+
+
+def test_solve_supervisionato_accetta_i_worker_del_tentativo(monkeypatch, tmp_path):
+    def avvia(cartella, scadenza, log):
+        assert (cartella / 'thread').read_text() == '6'
+        return None, monotonic(), 'budget_esaurito'
+
+    monkeypatch.setattr(solve_scadenza, '_supervisiona', avvia)
+    modello = cp_model.CpModel()
+    with solve_scadenza.entro(monotonic() + 2, tmp_path):
+        solver = solve_scadenza.nuovo_solver(thread=6)
+        assert solver.solve(modello) == cp_model.UNKNOWN

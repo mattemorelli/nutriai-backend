@@ -40,12 +40,13 @@ def entro(scadenza, scambio=None, *, log=None):
         _contesto.reset(token)
 
 
-def nuovo_solver(scadenza=None):
+def nuovo_solver(scadenza=None, *, thread=None):
     contesto = _contesto.get()
     if contesto is None:
         return cp_model.CpSolver()
     limite, traccia, scambio, log = contesto
-    return SolverConScadenza(limite if scadenza is None else min(limite, scadenza), traccia, scambio, log)
+    return SolverConScadenza(limite if scadenza is None else min(limite, scadenza),
+                             traccia, scambio, log, thread=thread)
 
 
 def registra_tempo(log, evento, *, istante=None, obbligatorio=False, **dati):
@@ -77,12 +78,13 @@ def _risposta(testo):
 
 
 class SolverConScadenza(cp_model.CpSolver):
-    def __init__(self, scadenza, traccia, scambio, log):
+    def __init__(self, scadenza, traccia, scambio, log, *, thread=None):
         super().__init__()
         self.scadenza = scadenza
         self.traccia = traccia
         self.scambio = scambio
         self.log = log
+        self.thread = thread
         self.diagnostica_stop = None
         self._risposta = None
         self._pubblicati = []
@@ -123,7 +125,7 @@ class SolverConScadenza(cp_model.CpSolver):
                 if not model.export_to_file(str(cartella / 'modello.pbtxt')):
                     raise ValueError('Esportazione del modello CP-SAT fallita')
                 (cartella / 'parametri').write_text(str(self.parameters))
-                (cartella / 'thread').write_text(str(thread_per_solve or THREAD_CP_SAT))
+                (cartella / 'thread').write_text(str(self.thread or thread_per_solve or THREAD_CP_SAT))
                 registra_tempo(self.log, 'esportazione_fine', solve=cartella.name)
             if monotonic() < self.scadenza:
                 inizio, termine, stop = _supervisiona(cartella, self.scadenza, self.log)
