@@ -22,5 +22,6 @@ Claude outputs/
 
 # Ambiente locale e cache del generatore Python
 generatore-py/.venv/
+banco/**/__pycache__/
 generatore-py/**/__pycache__/
 generatore-py/.pytest_cache/
