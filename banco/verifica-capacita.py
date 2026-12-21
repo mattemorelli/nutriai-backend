@@ -3,11 +3,13 @@ import argparse
 from collections import Counter
 from datetime import datetime, timedelta
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from zoneinfo import ZoneInfo
 
@@ -59,7 +61,20 @@ def archivi(radici):
 
 
 def catalogo(meta):
-    return carica(ROOT / meta['file'], meta['sha256'])
+    file = ROOT / meta['file']
+    if hashlib.sha256(file.read_bytes()).hexdigest() == meta['sha256']:
+        return carica(file, meta['sha256'])
+    # Risultati vecchi: la fotografia aveva un'impronta diversa (cambia solo il blocco «codice»).
+    # Si cerca nella storia di git la versione con l'impronta registrata, senza mascherare nulla.
+    storia = subprocess.check_output(['git', 'log', '--format=%H', '--', meta['file']], cwd=ROOT, text=True).split()
+    for commit in storia:
+        grezzo = subprocess.check_output(['git', 'show', f'{commit}:{meta["file"]}'], cwd=ROOT)
+        if hashlib.sha256(grezzo).hexdigest() == meta['sha256']:
+            with tempfile.TemporaryDirectory() as cartella:
+                copia = Path(cartella) / file.name
+                copia.write_bytes(grezzo)
+                return carica(copia, meta['sha256'])
+    raise ValueError(f'Fotografia con impronta {meta["sha256"][:12]} non trovata nella storia di git')
 
 
 def settimana_archivio(data):
