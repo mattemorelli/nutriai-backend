@@ -4,7 +4,7 @@ const { readFileSync } = require('node:fs');
 const { createRequire } = require('node:module');
 const { runInThisContext } = require('node:vm');
 
-function avviaBackendLocale({ leggi, archivio, servizio, adesso, salva = true }) {
+function avviaBackendLocale({ leggi, archivio, servizio, adesso, fotografia, salva = true }) {
   const file = require.resolve('../../server');
   const carica = createRequire(file);
   const generatore = carica('./generatore-app');
@@ -40,7 +40,7 @@ function avviaBackendLocale({ leggi, archivio, servizio, adesso, salva = true })
       ...generatore,
       acceso: () => true,
       creaGeneratoreApp: opzioni => generatore.creaGeneratoreApp({
-        ...opzioni, archivio, servizio, adesso, env: {
+        ...opzioni, archivio, servizio, adesso, ...(fotografia ? { fotografia } : {}), env: {
           QUADRIO_GENERATORE_PYTHON: '1', QUADRIO_GENERATORE_SALVA_LOCALE: salva ? '1' : '0',
         },
       }),
