@@ -16,6 +16,10 @@ CREATE TABLE public.quadrio_piani_python (
   )
 );
 
+-- Per leggere l'ultimo piano di una persona e per cancellare in cascata l'utente.
+CREATE INDEX quadrio_piani_python_utente_idx
+  ON public.quadrio_piani_python (user_id, salvato_il DESC);
+
 ALTER TABLE public.quadrio_piani_python ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.quadrio_piani_python FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT ON public.quadrio_piani_python TO service_role;
