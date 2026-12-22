@@ -198,11 +198,14 @@ function settimanaTipica(grammiProteici) {
 // costruisciReparti, fattorizzate sotto): una sulla settimana intera
 // sempre, una sul giorno solo quando serve - invece di un solo calcolo con
 // un if infilato dentro la logica di raggruppamento.
-async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
+// locale: righe e ricette di un piano Python (SQLite), al posto di quelle di Supabase.
+async function listaSpesa(supabase, userId, planId, giornoSolo = null, locale = null) {
   // il piano più recente se non ne viene chiesto uno preciso
   let id = planId;
   let weekStart = null;
-  if (!id) {
+  if (locale) {
+    weekStart = locale.weekStart;
+  } else if (!id) {
     const { data: p, error: ePiano } = await supabase
       .from('plans').select('id, week_start')
       .eq('user_id', userId)
@@ -222,7 +225,7 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
 
   // Le porzioni da mangiare comprendono anche gli avanzi: vanno preparate
   // in anticipo, ma i loro ingredienti devono comunque essere acquistati.
-  const righe = await leggiRighePiano(supabase,id);
+  const righe = locale ? locale.righe : await leggiRighePiano(supabase,id);
   const attive = righe.filter(r=>r.stato!=='saltato');
   if (!attive.length) return { plan_id: id, week_start: weekStart, reparti: [] };
 
@@ -236,7 +239,7 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
 
   // ingredienti di tutti i piatti coinvolti (sempre l'intera settimana:
   // servono anche per il calcolo "settimana intera" che non si filtra mai)
-  const salvate=await caricaRicetteSalvate(supabase,attive);
+  const salvate=locale ? locale.ricette : await caricaRicetteSalvate(supabase,attive);
   const dishIds = [...new Set(attive.filter(r=>!r.recipe_snapshot_id).map(r => r.dish_id))];
   const ing = dishIds.length ? await paginaTutto((da,a)=>supabase.from('dish_ingredients')
     .select('dish_id, food_id, grams, foods (name, name_en, name_it, unita, peso_pezzo_g, reparto, green_score, categoria_impatto)')
@@ -298,7 +301,7 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
   // motivo per cui non entra nella lista, non importa per quanto tempo.
   const [inCasa, inCasaSettimana] = await Promise.all([
     paginaTutto((da,a)=>supabase.from('pantry_items').select('food_id').eq('user_id',userId).order('food_id').range(da,a)),
-    paginaTutto((da,a)=>supabase.from('scorte_settimana').select('food_id').eq('user_id',userId).eq('plan_id',id).order('food_id').range(da,a)),
+    locale ? [] : paginaTutto((da,a)=>supabase.from('scorte_settimana').select('food_id').eq('user_id',userId).eq('plan_id',id).order('food_id').range(da,a)),
   ]);
   const posseduti = new Set([
     ...(inCasa || []).map(r => r.food_id),
@@ -441,7 +444,8 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null) {
       }
       if (co2 > peggioreCo2) { peggioreCo2 = co2; peggioreRiga = r; }
     }
-    if (peggioreRiga && peggioreCo2 > 0) {
+    // Il cambio suggerito dalla spesa usa le righe di Supabase: per un piano locale non c'e'.
+    if (!locale && peggioreRiga && peggioreCo2 > 0) {
       try {
         const risposta = await trovaProposte(supabase, userId, peggioreRiga.id);
         let migliore = null, migliorCo2 = peggioreCo2;

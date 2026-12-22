@@ -3,7 +3,8 @@
 // Le rotte dell'app per un piano Python salvato in locale (SQLite). Montate
 // solo con l'interruttore acceso. Supabase qui si legge e basta.
 const { PREFISSO_PIANO_LOCALE } = require('./lettura-piano-python');
-const { formattaIngredienti } = require('./spesa');
+const { formattaIngredienti, listaSpesa } = require('./spesa');
+const { chiaveRicetta } = require('./ricette-salvate');
 
 const errore = (status, code, message) => Object.assign(new Error(message), { status, code });
 
@@ -82,6 +83,42 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     if (await giornoBloccato(req.utente.id, x.stato, x.giorno.giorno)) return rispondiServePro(res, 'giorno_bloccato');
     const alimenti = await alimentiDi(x.piatto.ingredienti.map(i => i.food_id));
     res.json({ ingredienti: formattaIngredienti(righeIngredienti(x.piatto, alimenti)) });
+  }));
+
+  // Il piano chiesto, o l'ultimo se la richiesta non ne indica uno. null: non e' locale.
+  function pianoChiesto(utente, planId) {
+    if (planId && !String(planId).startsWith(PREFISSO_PIANO_LOCALE)) return null;
+    const id = planId ? String(planId).slice(PREFISSO_PIANO_LOCALE.length) : locale.ultimoPianoLocale(utente);
+    if (!id) return null;
+    const stato = locale.statoPianoLocale(utente, id);
+    if (!stato) throw errore(404, 'nessun_piano', 'Plan not found.');
+    return { id, stato, piano: interno(stato.piano) };
+  }
+
+  app.get('/spesa', auth, rotta(async (req, res, next) => {
+    const utente = req.utente.id;
+    const x = pianoChiesto(utente, req.query.plan_id);
+    if (!x) return next();
+    const pro = await isPro(utente);
+    if (!pro && locale.ultimoPianoLocale(utente) !== x.id) return rispondiServePro(res, 'storico');
+    const tutte = [...portate(x.piano)];
+    const alimenti = await alimentiDi([...new Set(tutte.flatMap(p => p.piatto.ingredienti.map(i => i.food_id)))]);
+    // Ogni portata e' una ricetta a se', con i grammi esatti del piano.
+    const ricette = new Map();
+    const righe = tutte.map(({ giorno, piatto }) => {
+      const riga = {
+        id: piatto.plan_item_id, dish_id: piatto.dish_id, recipe_snapshot_id: piatto.plan_item_id,
+        day_of_week: giorno.giorno, stato: piatto.stato ?? 'previsto', bloccato: piatto.bloccato === true,
+        ingredient_grams: null, portion_g: piatto.ingredienti.reduce((s, i) => s + i.grammi, 0),
+      };
+      ricette.set(chiaveRicetta(riga), {
+        piatto: { name: piatto.nome, name_en: piatto.nome_en ?? null }, ingredienti: righeIngredienti(piatto, alimenti),
+      });
+      return riga;
+    });
+    const risposta = await listaSpesa(supabase, utente, PREFISSO_PIANO_LOCALE + x.id,
+      pro ? null : x.stato.contesto?.giorno_gratis ?? null, { weekStart: x.piano.inizio_settimana ?? null, righe, ricette });
+    res.json(risposta);
   }));
 }
 
