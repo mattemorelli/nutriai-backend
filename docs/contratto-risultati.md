@@ -11,6 +11,7 @@
 - `vincoli_in_conflitto` indica un conflitto dimostrato. I campi `gruppi` e `spiegazione` identificano le regole coinvolte.
 - `ricerca_non_conclusa` indica che la risposta non contiene un piano né un conflitto isolato. I campi `status` e `chiusura` distinguono una ricerca interrotta o scaduta da un'impossibilità già dimostrata senza isolare i vincoli.
 - `CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI` indica che il limite superiore calorico dimostrato, calcolato anche con gli spuntini, è sotto il minimo. In questo caso il generatore risponde prima della ricerca ordinaria, con HTTP 422 nel servizio locale.
+- `VINCOLI_INCOMPATIBILI` con una scelta diversa da `tutti` è una risposta definitiva: sono stati esclusi sia il calendario senza spuntini sia quello con spuntini. `stato_ricerca` vale `impossibilita_dimostrata`.
 - `VINCOLI_INCOMPATIBILI` può indicare che il controllo di capacità ha dimostrato l'assenza di un menu compatibile con le scelte. Il messaggio spiega l'incompatibilità in italiano e inglese. In questo caso manca una quantità massima da riportare.
 
 ### Calorie non raggiungibili con i pasti scelti
@@ -48,7 +49,7 @@ Esempio dei campi principali della risposta
 
 ## Spuntini aggiunti per i pasti scelti
 
-Il generatore può provare ad aggiungere spuntini quando dimostra che la richiesta è incompatibile con i pasti scelti senza spuntini, anche quando il vincolo decisivo è il budget. Questa modalità vale per una scelta diversa da `tutti`. Può inserire al massimo 2 spuntini per giorno con pasti scelti. Il massimo sale a 3 da 3200 kcal giornaliere di profilo. Da 3300 kcal servono almeno 2 spuntini per ogni giorno con pasti scelti.
+Il generatore può provare ad aggiungere spuntini quando dimostra che la richiesta è incompatibile con i pasti scelti senza spuntini, anche quando il vincolo decisivo è il budget. Se la prova del calendario senza spuntini arriva dalla ricerca (senza budget), le altre ricerche si fermano e il tempo rimasto va alla variante con spuntini. In questo caso `diagnostica.ordinario_impossibile_dimostrato` vale `true`. Se la variante con spuntini resta aperta, la risposta invita a riprovare. Questa modalità vale per una scelta diversa da `tutti`. Può inserire al massimo 2 spuntini per giorno con pasti scelti. Il massimo sale a 3 da 3200 kcal giornaliere di profilo. Da 3300 kcal servono almeno 2 spuntini per ogni giorno con pasti scelti.
 
 ## Avvisi
 
@@ -650,8 +651,8 @@ Per il cambio, `giorno` e `giorni` usano indici da 0 a 6.
 | HTTP | `esito` | Dati |
 | --- | --- | --- |
 | 200 | `piano` | Payload Python intero, con `giorni`, `avvisi`, concessioni, grammi e diagnostica quando presenti. Per cambi e sgarri, piano dentro `piano`, registrazioni e differenza della spesa nei campi originali. |
-| 422 | `nessun_piano` | Rifiuto o impossibilità dimostrata. `motivo` mantiene codice, eventuale `codice_app`, testi IT/EN e dati della prova o della proposta. |
-| 503 | `nessun_piano` | Ricerca inconclusa. Restano disponibili stato e dettagli di ricerca. |
+| 422 | `nessun_piano` | Rifiuto o impossibilità dimostrata, anche quando la prova è solo in `motivo.chiusura` (`impossibilita_dimostrata`, `impossibile_capacita`). `motivo` mantiene codice, eventuale `codice_app`, testi IT/EN e dati della prova o della proposta. |
+| 503 | `nessun_piano` | Ricerca inconclusa. Restano disponibili stato e dettagli di ricerca. Il client riconosce `esito` nel corpo e mostra `motivo.frase`: non è un server in avvio e non va ripetuta da sola. |
 | 400 | `errore_input` | Richiesta non valida. Restano i campi del motivo di Python, compresa la proposta di correzione. |
 
 `/genera-piano` traduce l’etichetta Python `impossibile` in `nessun_piano`.

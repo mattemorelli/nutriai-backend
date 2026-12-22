@@ -459,6 +459,13 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
     return out
 
 
+def _gradino_piu_largo_impossibile(risultati, passo):
+    """La prova del modello integrale vale solo sul gradino con piu' concessioni."""
+    out = risultati.get(passo, (None, None))[0]
+    return bool(out) and out['esito'] != 'piano' and out['diagnostica'].get('due_fasi_tempi', {}).get(
+        'integrale_iniziale', {}).get('esito') == 'INFEASIBLE'
+
+
 def _nessun_menu_compatibile(request, inizio, verifica=None, *, spuntini_provati=False):
     frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu.'
     frase_en = 'We cannot put together a menu that meets your meal choices and requirements.'
@@ -637,6 +644,7 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
     budget_attivo = budget_ab.richiesta(profilo) is not None
     verifica_spuntini = None
     tentativi_integrali = []
+    ordinario_impossibile = False
     catalogo_disponibile = cat0 is not None or 'fotografia' in request
     scelta = da_profilo(profilo).scelta if catalogo_disponibile and 'calendario' in profilo else 'tutti'
     # Il precontrollo serve a scegliere se cercare con gli spuntini aggiunti.
@@ -682,15 +690,36 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
             if out is not None:
                 out['diagnostica']['prove_modello_integrale'] = tentativi_integrali
                 return out
+            if tentativi_integrali[0]['stato'] == 'INFEASIBLE':
+                ordinario_impossibile = True
+                dati['richiesta'] = {**request, 'profilo': {**profilo, FLAG_SPUNTINI_PASTI_SCELTI: True}}
     dati['thread_cp_sat'] = thread_per_solve(len(gradini))
     dati['salta_ricerche_lunghe'] = SALTA_RICERCHE_LUNGHE
     partenze = {'gruppi': gruppi, 'non_avviati': set()} if len(gruppi) > 1 else None
     with TemporaryDirectory(prefix='quadrio-gradini-') as scambio:
         dati['scambio_solve'] = scambio
+        # Se il calendario ordinario e' impossibile e gli spuntini sono ancora
+        # possibili, il tempo rimasto va alla variante con spuntini.
+        spuntini_da_provare = (verifica_spuntini is not None and not budget_attivo and not variante and not lineare
+                               and verifica_spuntini['limite_con_spuntini'] is None and not ordinario_impossibile)
+        piu_largo = max(step for step, _ in gradini)
+        # Escluso il gradino piu' largo, gli altri non possono dare un piano: inutile far aspettare.
+        if verifica_spuntini is not None and not budget_attivo and not variante and not lineare:
+            dati['fermati_se_impossibile'] = piu_largo
         if partenze is None:
             risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S)
         else:
             risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S, partenze)
+        if (spuntini_da_provare and not any(out and out['esito'] == 'piano' for out, _ in risultati.values())
+                and not any(errore for _, errore in risultati.values())
+                and _gradino_piu_largo_impossibile(risultati, piu_largo)):
+            ordinario_impossibile = True
+            dati['richiesta'] = {**request, 'profilo': {**profilo, FLAG_SPUNTINI_PASTI_SCELTI: True}}
+            if partenze is None:
+                risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S)
+            else:
+                partenze = {'gruppi': gruppi, 'non_avviati': set()}
+                risultati, troncati = _attendi_gradini(dati, gradini, deadline - RISERVA_FASE_S, partenze)
         prove_non_valide = sorted(Path(scambio).glob(f'{PREFISSO_PROVA_NON_VALIDA}*'))
         if prove_non_valide:
             dettagli = ' / '.join(p.read_text() for p in prove_non_valide)
@@ -720,11 +749,18 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
                                     due_calendari=dati.get('due_calendari_budget', False)) if budget_attivo
                else _senza_piano(request, inizio, status))
         # L'esito del solo modello ordinario non esclude un piano con spuntini.
-        if (scelta in ('solo_pranzo', 'solo_cena', 'pranzo_e_cena')
-                and verifica_spuntini['limite_con_spuntini'] is None
+        if (verifica_spuntini is not None and verifica_spuntini['limite_con_spuntini'] is None
+                and not ordinario_impossibile
                 and out['motivo']['status'] in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA')):
             status = 'UNKNOWN'
             out = _senza_piano(request, inizio, status)
+        # Entrambi i calendari sono esclusi: e' una risposta definitiva, non una ricerca da ripetere.
+        if (verifica_spuntini is not None and not budget_attivo
+                and out['motivo']['status'] in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA')):
+            capacita_esaurita = status == 'IMPOSSIBILE_CAPACITA'
+            out = _nessun_menu_compatibile(request, inizio, spuntini_provati=True)
+            if capacita_esaurita:
+                out['motivo'].update(status='IMPOSSIBILE_CAPACITA', chiusura='impossibile_capacita')
         if status == 'IMPOSSIBILE_CAPACITA':
             out['motivo']['capacita_per_gradino'] = {
                 f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini
@@ -793,6 +829,8 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
         out['diagnostica']['esperimento_ricerca_lunga'] = variante
     if lineare:
         out['diagnostica']['suggerimento_lineare'] = True
+    if ordinario_impossibile:
+        out['diagnostica'].update(verifica_spuntini, spuntini_aggiunti=True, ordinario_impossibile_dimostrato=True)
     if verifica_spuntini and verifica_spuntini['spuntini_aggiunti']:
         out['diagnostica'].update(verifica_spuntini)
         if verifica_spuntini['limite_senza_spuntini'].get('criterio') == 'budget':
@@ -843,6 +881,7 @@ def _attendi_gradini(dati, gradini, scadenza, partenze=None):
     ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
     file_log = dati.get('log_tempi')
     conserva = dati['richiesta'].get('prepara_sostituzioni') is True
+    fermati_se_impossibile = dati.get('fermati_se_impossibile')
     comando = [sys.executable, '-B', '-m', 'quadrio_gen.due_fasi_calcio',
                '--sessione' if conserva else '--lavoratore']
     cartella = Path(__file__).resolve().parents[1]
@@ -892,6 +931,10 @@ def _attendi_gradini(dati, gradini, scadenza, partenze=None):
                     if file_log:
                         registra_tempo((file_log, step), 'gradino_ricevuto', istante=conclusi[step][0])
                 if con_piano(0):
+                    break
+                if (fermati_se_impossibile is not None
+                        and _gradino_piu_largo_impossibile(
+                            {s: (o, e) for s, (_, o, e) in conclusi.items()}, fermati_se_impossibile)):
                     break
                 if gruppi and time.monotonic() >= prossimo:
                     _, membri, controllati = gruppi.pop(0)
