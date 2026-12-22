@@ -24,8 +24,40 @@ function creaArchivioLocale(percorso) {
     CREATE TABLE IF NOT EXISTS calibrazioni_in_corso (
       utente TEXT PRIMARY KEY, riserva TEXT NOT NULL, scadenza INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS portate (id TEXT PRIMARY KEY, piano TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS esiti (
+      utente TEXT NOT NULL, portata TEXT NOT NULL, piano TEXT NOT NULL, dish_id TEXT NOT NULL,
+      status TEXT NOT NULL, skip_reason TEXT, liked INTEGER, quando TEXT NOT NULL,
+      PRIMARY KEY (utente, portata)
+    );
+    CREATE TABLE IF NOT EXISTS proposte (
+      piano TEXT NOT NULL, portata TEXT NOT NULL, versione INTEGER NOT NULL,
+      dish_id TEXT NOT NULL, risultato TEXT NOT NULL,
+      PRIMARY KEY (piano, portata, dish_id)
+    );
   `);
-  const salva = db.prepare('INSERT INTO piani (id, utente, risultato) VALUES (?, ?, ?)');
+  // Gli archivi creati prima non hanno la versione ne' il contesto di generazione.
+  const colonne = new Set(db.prepare('PRAGMA table_info(piani)').all().map(c => c.name));
+  if (!colonne.has('versione')) db.exec('ALTER TABLE piani ADD COLUMN versione INTEGER NOT NULL DEFAULT 1');
+  if (!colonne.has('contesto')) db.exec('ALTER TABLE piani ADD COLUMN contesto TEXT');
+  const salva = db.prepare('INSERT INTO piani (id, utente, risultato, contesto) VALUES (?, ?, ?, ?)');
+  const segnaPortata = db.prepare('INSERT OR IGNORE INTO portate (id, piano) VALUES (?, ?)');
+  const stato = db.prepare('SELECT risultato, contesto, versione FROM piani WHERE id = ? AND utente = ?');
+  const aggiorna = db.prepare(`UPDATE piani SET risultato = ?, versione = versione + 1
+    WHERE id = ? AND utente = ? AND versione = ?`);
+  const dellaPortata = db.prepare(`SELECT p.id FROM portate r JOIN piani p ON p.id = r.piano
+    WHERE r.id = ? AND p.utente = ?`);
+  const segnaEsito = db.prepare(`INSERT INTO esiti (utente, portata, piano, dish_id, status, skip_reason, liked, quando)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(utente, portata) DO UPDATE SET dish_id = excluded.dish_id, status = excluded.status,
+      skip_reason = excluded.skip_reason, liked = excluded.liked, quando = excluded.quando`);
+  const esitiPiano = db.prepare('SELECT portata, dish_id, status, skip_reason FROM esiti WHERE utente = ? AND piano = ?');
+  const esitiUtente = db.prepare('SELECT dish_id, status, skip_reason FROM esiti WHERE utente = ? ORDER BY quando, portata');
+  const togliProposte = db.prepare('DELETE FROM proposte WHERE piano = ? AND portata = ?');
+  const segnaProposta = db.prepare('INSERT INTO proposte (piano, portata, versione, dish_id, risultato) VALUES (?, ?, ?, ?, ?)');
+  const proposta = db.prepare('SELECT versione, risultato FROM proposte WHERE piano = ? AND portata = ? AND dish_id = ?');
+  const portateDi = risultato => (risultato.piano ?? risultato).giorni?.flatMap(g => (g.pasti ?? [])
+    .flatMap(m => (m.piatti ?? []).map(d => d.plan_item_id))).filter(Boolean) ?? [];
   const leggi = db.prepare('SELECT risultato FROM piani WHERE id = ? AND utente = ?');
   const ultimo = db.prepare('SELECT id FROM piani WHERE utente = ? ORDER BY rowid DESC LIMIT 1');
   const riserva = db.prepare(`
@@ -43,11 +75,36 @@ function creaArchivioLocale(percorso) {
   `);
   const calibrazione = db.prepare('SELECT tentativo, ultima_correzione, target, obiettivo, kcal FROM calibrazioni WHERE utente = ?');
   return {
-    salvaPiano(utente, piano) {
+    salvaPiano(utente, piano, contesto = null) {
       // Un solo INSERT atomico conserva anche giorni vuoti, componenti e grammi.
       const id = randomUUID();
-      salva.run(id, utente, JSON.stringify(piano));
+      salva.run(id, utente, JSON.stringify(piano), contesto && JSON.stringify(contesto));
+      for (const portata of portateDi(piano)) segnaPortata.run(portata, id);
       return id;
+    },
+    statoPiano(utente, id) {
+      const riga = stato.get(id, utente);
+      return riga ? { piano: JSON.parse(riga.risultato), contesto: JSON.parse(riga.contesto ?? 'null'), versione: riga.versione } : null;
+    },
+    // Si scrive solo se nessuno ha cambiato il piano dopo la lettura.
+    aggiornaPiano(utente, id, versione, piano) {
+      if (aggiorna.run(JSON.stringify(piano), id, utente, versione).changes !== 1) return false;
+      for (const portata of portateDi(piano)) segnaPortata.run(portata, id);
+      return true;
+    },
+    pianoDellaPortata: (utente, portata) => dellaPortata.get(portata, utente)?.id ?? null,
+    segnaEsito(utente, portata, piano, dishId, status, motivo, liked, quando) {
+      segnaEsito.run(utente, portata, piano, dishId, status, motivo, liked, quando);
+    },
+    esitiPiano: (utente, piano) => esitiPiano.all(utente, piano),
+    esitiUtente: utente => esitiUtente.all(utente),
+    salvaProposte(piano, portata, versione, alternative) {
+      togliProposte.run(piano, portata);
+      for (const [dishId, risultato] of alternative) segnaProposta.run(piano, portata, versione, dishId, JSON.stringify(risultato));
+    },
+    proposta(piano, portata, dishId) {
+      const riga = proposta.get(piano, portata, dishId);
+      return riga ? { versione: riga.versione, piano: JSON.parse(riga.risultato) } : null;
     },
     leggiPiano(utente, id) {
       const riga = leggi.get(id, utente);

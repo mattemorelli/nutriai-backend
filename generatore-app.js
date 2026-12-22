@@ -1,6 +1,6 @@
 'use strict';
 
-const { createHash, randomBytes } = require('node:crypto');
+const { createHash, randomBytes, randomUUID } = require('node:crypto');
 const { existsSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { profiloPerPython, raccogliDatiUtente } = require('./ombra-python');
@@ -33,6 +33,23 @@ function fetchSolaLettura(fetch = globalThis.fetch) {
 function campiPresenti(origine, campi) {
   return Object.fromEntries(campi.filter(k => Object.hasOwn(origine, k)).map(k => [k, origine[k]]));
 }
+
+// Ogni portata, anche la colazione composta, riceve un identificativo che resta
+// lo stesso quando viene bloccata, saltata, spostata o sostituita.
+function conIdentificativi(risultato) {
+  const piano = risultato.piano ?? risultato;
+  const conPasti = g => (g.pasti ? { ...g, pasti: g.pasti.map(m => (m.piatti ? {
+    ...m, piatti: m.piatti.map(d => ({ ...d, plan_item_id: d.plan_item_id ?? randomUUID() })),
+  } : m)) } : g);
+  const copia = { ...piano, ...(piano.giorni ? { giorni: piano.giorni.map(conPasti) } : {}) };
+  return risultato.piano ? { ...risultato, piano: copia } : copia;
+}
+
+const giornoCorrente = data => data.getDay() || 7;
+
+// Le scelte fatte alla generazione, da ripassare al generatore per ogni modifica.
+const CAMPI_CONTESTO = ['budget_fascia', 'budget_settimanale_eur', 'testo_other', 'calendario', 'pasti_scelti',
+  'attivita_ore_giorno', 'obiettivo', 'vincoli'];
 
 function erroreInput(dettaglio) {
   return { esito: 'errore_input', motivo: {
@@ -176,8 +193,14 @@ function creaGeneratoreApp({
       }
       const risultato = await invia(richiesta);
       if (risultato.esito !== 'piano' || !salvaLocale) return { ...risultato, salvato: false };
-      const id_locale = memoria().salvaPiano(utente, risultato);
-      return { ...risultato, salvato: true, id_locale };
+      const data = adesso();
+      const salvato = conIdentificativi(risultato);
+      const id_locale = memoria().salvaPiano(utente, salvato, {
+        corpo: campiPresenti(corpo, CAMPI_CONTESTO), kcal, protein_g_min, seme: richiesta.seme ?? null,
+        sostenibili: richiesta.sostenibili ?? false, giorno_gratis: giornoCorrente(data),
+        dati_onboarding: datiOnboarding ?? null,
+      });
+      return { ...salvato, salvato: true, id_locale };
     },
     async calibra(utente, corpo = {}) {
       if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) return erroreInput('Serve un oggetto JSON');
