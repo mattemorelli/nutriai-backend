@@ -3,6 +3,7 @@
 // Le rotte dell'app per un piano Python salvato in locale (SQLite). Montate
 // solo con l'interruttore acceso. Supabase qui si legge e basta.
 const { PREFISSO_PIANO_LOCALE } = require('./lettura-piano-python');
+const { formattaIngredienti } = require('./spesa');
 
 const errore = (status, code, message) => Object.assign(new Error(message), { status, code });
 
@@ -29,7 +30,7 @@ function soloGiornoGratis(vista, giornoGratis) {
   };
 }
 
-function montaRotteLocali(app, { locale, auth, isPro, rispondiServePro }) {
+function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro }) {
   // Trova la portata di questo utente; null se non e' di un piano locale.
   function cerca(utente, itemId) {
     const archivio = locale.archivio();
@@ -59,7 +60,29 @@ function montaRotteLocali(app, { locale, auth, isPro, rispondiServePro }) {
     }
   };
 
-  return { rotta, cerca, giornoBloccato };
+  // Nomi e reparti degli alimenti, in sola lettura. Un alimento assente resta col nome del piano.
+  async function alimentiDi(ids) {
+    const trovati = new Map();
+    for (let da = 0; da < ids.length; da += 200) {
+      const { data, error } = await supabase.from('foods')
+        .select('id, name, name_en, name_it, unita, peso_pezzo_g, reparto, green_score, categoria_impatto')
+        .in('id', ids.slice(da, da + 200)).order('id');
+      if (error) throw new Error('lettura foods: ' + error.message);
+      for (const f of data) trovati.set(f.id, f);
+    }
+    return trovati;
+  }
+  const righeIngredienti = (piatto, alimenti) => piatto.ingredienti.map(i => ({
+    food_id: i.food_id, grams: i.grammi, foods: alimenti.get(i.food_id) ?? { name: i.nome },
+  }));
+
+  app.get('/piatto/:planItemId', auth, rotta(async (req, res, next) => {
+    const x = cerca(req.utente.id, req.params.planItemId);
+    if (!x) return next();
+    if (await giornoBloccato(req.utente.id, x.stato, x.giorno.giorno)) return rispondiServePro(res, 'giorno_bloccato');
+    const alimenti = await alimentiDi(x.piatto.ingredienti.map(i => i.food_id));
+    res.json({ ingredienti: formattaIngredienti(righeIngredienti(x.piatto, alimenti)) });
+  }));
 }
 
 module.exports = { montaRotteLocali, soloGiornoGratis, portate, interno, errore, PREFISSO_PIANO_LOCALE };

@@ -532,8 +532,11 @@ async function ingredientiPiatto(supabase, dishId, portionG, riga=null) {
     .eq('dish_id', dishId);
   if (error) throw new Error(error.message);
 
-  const righe = ingredientiPorzionati({...riga,portion_g:portionG},ing || []);
+  return formattaIngredienti(ingredientiPorzionati({...riga,portion_g:portionG},ing || []));
+}
 
+// La forma degli ingredienti di un piatto, a grammi gia' decisi.
+function formattaIngredienti(righe) {
   return righe
     .filter(r=>r.grams>0)
     .slice()
@@ -976,4 +979,4 @@ async function classificaInsegne(supabase, paese = 'italy') {
   };
 }
 
-module.exports = { listaSpesa, repartoDi, ingredientiPiatto, dispensa, cambiaDispensa, nascondiPerSettimana, marchePer, sceltePer, classificaInsegne };
+module.exports = { listaSpesa, repartoDi, ingredientiPiatto, formattaIngredienti, dispensa, cambiaDispensa, nascondiPerSettimana, marchePer, sceltePer, classificaInsegne };

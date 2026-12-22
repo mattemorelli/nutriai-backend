@@ -277,6 +277,11 @@ function rispondiServePro(res, dettaglio) {
   return res.status(403).json({ errore: ERRORE_SERVE_PRO, dettaglio });
 }
 
+// Le rotte del piano Python locale vengono prima di quelle di Supabase.
+if (generatoreLocale) {
+  rottePianoLocale.montaRotteLocali(app, { locale: generatoreLocale, supabase, auth: richiedeAuth, isPro, rispondiServePro });
+}
+
 // Vero se, per un non Pro, QUESTO plan_item appartiene a un giorno diverso
 // dal giorno_gratis del suo piano - va controllato PRIMA di restituire
 // qualunque dato di un piatto preso singolarmente (ingredienti, nome,
