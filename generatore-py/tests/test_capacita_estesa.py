@@ -98,8 +98,9 @@ def test_budget_calendario_tutti_avvia_i_gradini_senza_precontrollo(monkeypatch,
 
 
 @pytest.mark.parametrize('con_budget', [True, False])
-def test_pasti_scelti_precontrollo_limitato_a_un_secondo(monkeypatch, catalogo, con_budget):
-    r = richiesta('P01', 'solo_pranzo')
+@pytest.mark.parametrize('scelta', ['solo_colazione', 'pranzo_e_cena'])
+def test_pasti_scelti_precontrollo_limitato_a_un_secondo(monkeypatch, catalogo, con_budget, scelta):
+    r = richiesta('P01', scelta)
     if con_budget:
         r['profilo']['budget_settimanale_eur'] = 1
     monkeypatch.setattr(df.time, 'monotonic', lambda: 100.)
@@ -152,7 +153,7 @@ def test_budget_misto_cerca_il_testimone_nella_modalita_compatibile(monkeypatch,
     r['profilo']['budget_settimanale_eur'] = 1
     senza = {'impossibile': True, 'criterio': 'budget', 'limite_intero': 2, 'scala': 1}
     con = {**senza, 'criterio': criterio_con}
-    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args: {
+    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args, **kwargs: {
         'spuntini_aggiunti': False, 'limite_senza_spuntini': senza, 'limite_con_spuntini': con,
     })
 
@@ -183,22 +184,54 @@ def test_sostenibili_preserva_il_messaggio_specifico(monkeypatch, catalogo, codi
 
 
 @pytest.mark.parametrize('stato_gradino', ['INFEASIBLE', 'UNKNOWN'])
-def test_pranzo_e_cena_senza_prova_completa_invita_a_riprovare(monkeypatch, catalogo, stato_gradino):
-    r = richiesta('P09', 'pranzo_e_cena')
-    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args: {
+@pytest.mark.parametrize('scelta', ['solo_pranzo', 'solo_cena', 'pranzo_e_cena'])
+@pytest.mark.parametrize('con_budget', [True, False])
+def test_pasti_scelti_senza_prova_completa_invita_a_riprovare(monkeypatch, catalogo, stato_gradino, scelta, con_budget):
+    r = richiesta('P09', scelta)
+    if con_budget:
+        r['profilo']['budget_settimanale_eur'] = 1
+    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args, **kwargs: {
         'spuntini_aggiunti': False,
         'limite_senza_spuntini': {'impossibile': False, 'limite_media_kcal': 2400, 'minimo_media_kcal': 1900},
         'limite_con_spuntini': None,
     })
 
     def attendi(dati, gradini, *args):
-        return {passo: (df._senza_piano(r, dati['inizio'], stato_gradino), None)
-                for passo, _ in gradini}, False
+        out = df._senza_piano(r, dati['inizio'], stato_gradino)
+        if con_budget:
+            out['diagnostica']['budget_controprova'] = {'stato_senza_budget': stato_gradino}
+        return {passo: (out, None) for passo, _ in gradini}, False
 
     monkeypatch.setattr(df, '_attendi_gradini', attendi)
     out = df.genera_due_fasi(r, catalogo)
     assert out['motivo']['status'] == 'UNKNOWN'
     assert out['motivo']['codice'] == 'ricerca_non_conclusa'
+    assert out['motivo']['chiusura'] == 'tempo_esaurito'
     assert not out['ricerca_esaurita']
     assert 'riprova' in out['motivo']['frase']
     assert 'try again' in out['motivo']['frase_en']
+
+
+@pytest.mark.parametrize('scelta', ['solo_pranzo', 'solo_cena'])
+@pytest.mark.parametrize('limite', [1189, 1500])
+def test_finestra_estesa_per_il_pasto_singolo_vicino_al_minimo(monkeypatch, catalogo, scelta, limite):
+    r = richiesta('P09', scelta)
+    monkeypatch.setattr(df.time, 'monotonic', lambda: 100.)
+    monkeypatch.setattr(capacita_ab, 'limite', lambda *args: {
+        'impossibile': False, 'limite_media_kcal': limite, 'minimo_media_kcal': 1125,
+    })
+    scadenze = []
+
+    def prova_estesa(cat, profilo, proteine, gradino, scadenza):
+        scadenze.append(scadenza)
+        ordinario = not profilo.get(df.FLAG_SPUNTINI_PASTI_SCELTI)
+        return {'impossibile': ordinario and scadenza > 101., 'criterio': 'media_settimanale'}
+
+    def attendi(dati, gradini, *args):
+        assert bool(dati['richiesta']['profilo'].get(df.FLAG_SPUNTINI_PASTI_SCELTI)) == (limite == 1189)
+        return {0: ({'esito': 'piano', 'tempo_ms': 100, 'diagnostica': {}, 'avvisi': []}, None)}, False
+
+    monkeypatch.setattr(capacita_ab, 'estesa', prova_estesa)
+    monkeypatch.setattr(df, '_attendi_gradini', attendi)
+    assert df.genera_due_fasi(r, catalogo)['esito'] == 'piano'
+    assert scadenze == ([102.55, 104.] if limite == 1189 else [101.])

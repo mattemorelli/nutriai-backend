@@ -45,7 +45,8 @@ MINIMO_FASE2_S = 1.0
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
 TEMPO_PRECONTROLLO_PASTI_SCELTI_S = 1.0
-MARGINE_CAPACITA_PRANZO_CENA = 1.18
+MARGINE_CAPACITA_PASTI_SCELTI = 1.18
+PASTI_SINGOLI_CON_PRECONTROLLO_ESTESO = ('solo_pranzo', 'solo_cena')
 SEME_PROVA_PRANZO_CENA = 202
 FINESTRE_INTEGRALE_PRANZO_CENA_S = (29, 26)
 RISERVA_CONTROPROVA_BUDGET_S = 20.0
@@ -403,17 +404,21 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
         return chiudi(status)
 
 
-def _precontrollo_spuntini(request, cat0, step, scadenza):
+def _precontrollo_spuntini(request, cat0, step, scadenza, *, fine_breve=None):
     if cat0 is None:
         cat0 = carica(request['fotografia'], request['fotografia_sha256'])
     cat, profilo, componenti = servizio_ab.prepara_richiesta(request, cat0)
     cal = da_profilo(profilo)
     selezione = cal.scelta != 'tutti'
 
-    def controlla(fine):
+    def controlla(fine, *, ordinario=False):
         with ab.contesto(profilo, step, componenti):
             verifica = capacita_ab.limite(cat, profilo) if selezione else {'impossibile': False}
             if not verifica['impossibile']:
+                if ordinario and fine_breve is not None:
+                    minimo = verifica['minimo_media_kcal']
+                    if not minimo or verifica['limite_media_kcal'] > MARGINE_CAPACITA_PASTI_SCELTI * minimo:
+                        fine = min(fine, fine_breve)
                 estesa = capacita_ab.estesa(cat, profilo, request['protein_g_min'], step, fine)
                 if estesa['impossibile']:
                     verifica.update(estesa)
@@ -423,7 +428,7 @@ def _precontrollo_spuntini(request, cat0, step, scadenza):
     # La prima prova può usare tutta la finestra se il calendario non
     # ammette spuntini aggiunti. Negli altri casi si conserva tempo per riprovare.
     fine_senza = min(scadenza, time.monotonic() + capacita_ab.TEMPO_SENZA_SPUNTINI_S) if selezione else scadenza
-    senza = controlla(fine_senza)
+    senza = controlla(fine_senza, ordinario=True)
     if not selezione or not senza['impossibile']:
         return {'spuntini_aggiunti': False, 'limite_senza_spuntini': senza, 'limite_con_spuntini': None}
     profilo[FLAG_SPUNTINI_PASTI_SCELTI] = True
@@ -633,12 +638,19 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
     verifica_spuntini = None
     tentativi_integrali = []
     catalogo_disponibile = cat0 is not None or 'fotografia' in request
+    scelta = da_profilo(profilo).scelta if catalogo_disponibile and 'calendario' in profilo else 'tutti'
     # Il precontrollo serve a scegliere se cercare con gli spuntini aggiunti.
     # Con «tutti», tetto e controprova del budget sono già nei gradini.
-    if catalogo_disponibile and 'calendario' in profilo and da_profilo(profilo).scelta != 'tutti':
+    if scelta != 'tutti':
+        ora = time.monotonic()
+        fine_breve = min(deadline - RISERVA_USCITA_S, ora + TEMPO_PRECONTROLLO_PASTI_SCELTI_S)
+        fine_precontrollo = fine_breve
+        opzioni_precontrollo = {}
+        if scelta in PASTI_SINGOLI_CON_PRECONTROLLO_ESTESO:
+            fine_precontrollo = min(deadline - RISERVA_USCITA_S, ora + capacita_ab.TEMPO_PROVA_S)
+            opzioni_precontrollo['fine_breve'] = fine_breve
         verifica_spuntini = _precontrollo_spuntini(
-            request, cat0, max(step for step, _ in gradini),
-            min(deadline - RISERVA_USCITA_S, time.monotonic() + TEMPO_PRECONTROLLO_PASTI_SCELTI_S),
+            request, cat0, max(step for step, _ in gradini), fine_precontrollo, **opzioni_precontrollo,
         )
         if log_tempi:
             registra_tempo((log_tempi, None), 'precontrollo_spuntini', **verifica_spuntini)
@@ -662,8 +674,8 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
             dati['richiesta'] = {**request, 'profilo': {**profilo, FLAG_SPUNTINI_PASTI_SCELTI: True}}
         minimo = senza.get('minimo_media_kcal', 0)
         if (not budget_attivo and not variante and not lineare and not senza['impossibile'] and minimo > 0
-                and da_profilo(profilo).scelta == 'pranzo_e_cena'
-                and senza['limite_media_kcal'] <= MARGINE_CAPACITA_PRANZO_CENA * minimo):
+                and scelta == 'pranzo_e_cena'
+                and senza['limite_media_kcal'] <= MARGINE_CAPACITA_PASTI_SCELTI * minimo):
             catalogo = cat0 if cat0 is not None else carica(request['fotografia'], request['fotografia_sha256'])
             out, tentativi_integrali = _integrale_pranzo_cena(
                 request, catalogo, inizio, deadline, max(step for step, _ in gradini))
@@ -702,17 +714,17 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
         status = ('IMPOSSIBILE_CAPACITA' if all(s == 'IMPOSSIBILE_CAPACITA' for s in stati)
                   else 'INFEASIBLE' if prova_iniziale or all(s in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA') for s in stati)
                   else 'INTERROTTO' if 'INTERROTTO' in stati else 'UNKNOWN')
-        # Se il precontrollo ha lasciato aperti entrambi i calendari,
-        # l'esito del solo modello ordinario non basta per escludere gli spuntini.
-        if (not budget_attivo and verifica_spuntini and da_profilo(profilo).scelta == 'pranzo_e_cena'
-                and verifica_spuntini['limite_con_spuntini'] is None
-                and status in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA')):
-            status = 'UNKNOWN'
         primo = next((esito for esito in esiti if esito is not None), None)
         out = (_esito_finale_budget(request, inizio, esiti, stati,
                                     capacita=dati.get('limite_capacita_budget'),
                                     due_calendari=dati.get('due_calendari_budget', False)) if budget_attivo
                else _senza_piano(request, inizio, status))
+        # L'esito del solo modello ordinario non esclude un piano con spuntini.
+        if (scelta in ('solo_pranzo', 'solo_cena', 'pranzo_e_cena')
+                and verifica_spuntini['limite_con_spuntini'] is None
+                and out['motivo']['status'] in ('INFEASIBLE', 'IMPOSSIBILE_CAPACITA')):
+            status = 'UNKNOWN'
+            out = _senza_piano(request, inizio, status)
         if status == 'IMPOSSIBILE_CAPACITA':
             out['motivo']['capacita_per_gradino'] = {
                 f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini
