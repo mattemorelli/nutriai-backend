@@ -7,7 +7,7 @@ const { profiloPerPython, raccogliDatiUtente } = require('./ombra-python');
 const { ServizioPythonLocale } = require('./servizio-python-locale');
 const { creaArchivioLocale } = require('./archivio-generatore-locale');
 const { dataLocale, finestraCalibrazione } = require('./date-locali');
-const { interno, calendarioDi } = require('./piano-locale');
+const { interno, calendarioDi, blocchiDi, portate, storicoDa } = require('./piano-locale');
 const { calcolaBMR, applicaObiettivo } = require('./fabbisogno');
 
 const OBIETTIVI = new Map([
@@ -47,6 +47,29 @@ function conIdentificativi(risultato) {
 }
 
 const giornoCorrente = data => data.getDay() || 7;
+
+function lunediDi(data) {
+  const giorno = new Date(data);
+  giorno.setDate(giorno.getDate() - (giornoCorrente(data) - 1));
+  return dataLocale(giorno);
+}
+
+// Rigenerando la stessa settimana, i piatti tenuti restano dove sono.
+function tenutiPrecedenti(memoria, utente, data) {
+  const id = memoria.ultimoPiano(utente);
+  const piano = id && interno(memoria.leggiPiano(utente, id));
+  return piano?.inizio_settimana === lunediDi(data) ? piano : null;
+}
+
+// Riporta sul piano nuovo identificativo e blocco dei piatti tenuti.
+function riportaTenuti(risultato, precedente) {
+  const tenuti = new Map([...portate(precedente)].filter(x => x.piatto.bloccato === true)
+    .map(x => [[x.giorno.giorno, x.pasto.id, x.piatto.dish_id].join('|'), x.piatto]));
+  for (const x of portate(interno(risultato))) {
+    const prima = tenuti.get([x.giorno.giorno, x.pasto.id, x.piatto.dish_id].join('|'));
+    if (prima) Object.assign(x.piatto, { plan_item_id: prima.plan_item_id, bloccato: true });
+  }
+}
 
 // Le scelte fatte alla generazione, da ripassare al generatore per ogni modifica.
 const CAMPI_CONTESTO = ['budget_fascia', 'budget_settimanale_eur', 'testo_other', 'calendario', 'pasti_scelti',
@@ -189,13 +212,21 @@ function creaGeneratoreApp({
         richiesta.seme = corpo.seme ?? randomBytes(4).readUInt32BE();
         richiesta.prepara_sostituzioni = false;
         if (corpo.mantieni_bloccati === false) delete richiesta.bloccati;
-      } else {
+      }
+      const precedente = operazione === 'genera' && salvaLocale && !datiOnboarding && corpo.mantieni_bloccati !== false
+        ? tenutiPrecedenti(memoria(), utente, adesso()) : null;
+      if (precedente && !Object.hasOwn(richiesta, 'bloccati')) {
+        const tenuti = blocchiDi(precedente);
+        if (tenuti.length) richiesta.bloccati = tenuti;
+      }
+      if (operazione !== 'genera') {
         Object.assign(richiesta, campiPresenti(corpo, CAMPI_CAMBIO));
       }
       const risultato = await invia(richiesta);
       if (risultato.esito !== 'piano' || !salvaLocale) return { ...risultato, salvato: false };
       const data = adesso();
       const salvato = conIdentificativi(risultato);
+      if (precedente) riportaTenuti(salvato, precedente);
       const id_locale = memoria().salvaPiano(utente, salvato, {
         corpo: campiPresenti(corpo, CAMPI_CONTESTO), kcal, protein_g_min, seme: richiesta.seme ?? null,
         sostenibili: richiesta.sostenibili ?? false, giorno_gratis: giornoCorrente(data),

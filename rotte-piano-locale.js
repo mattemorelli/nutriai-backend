@@ -171,6 +171,34 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
   const NON_VERIFICABILE = () => errore(422, 'piano_non_verificabile',
     'We could not check this week against your current choices. Build a new week and try again.');
 
+  app.post('/blocca', auth, rotta(async (req, res) => {
+    const utente = req.utente.id;
+    if (!(await isPro(utente))) return rispondiServePro(res, 'piatto_tenuto');
+    const { plan_item_id, bloccato, day_of_week } = req.body || {};
+    const perGiorno = day_of_week !== undefined;
+    if (typeof bloccato !== 'boolean' || (perGiorno && plan_item_id !== undefined) ||
+        (!perGiorno && typeof plan_item_id !== 'string') ||
+        (perGiorno && !(Number.isInteger(day_of_week) && day_of_week >= 1 && day_of_week <= 7))) {
+      throw errore(400, 'blocco_non_valido', 'Choose a dish or day and try again.');
+    }
+    let x;
+    if (perGiorno) {
+      x = pianoChiesto(utente, null);
+      if (!x) throw errore(404, 'piano_non_trovato', 'Build a week before keeping a day.');
+      x = { ...x, stato: locale.statoPianoLocale(utente, x.id) };
+    } else {
+      x = await daModificare(req, plan_item_id);
+    }
+    const piano = structuredClone(x.piano);
+    const scelte = [...portate(piano)].filter(y => (perGiorno ? y.giorno.giorno === day_of_week
+      : y.piatto.plan_item_id === plan_item_id));
+    if (!scelte.length) throw errore(404, 'riga_non_trovata', 'This dish or day is no longer in the plan.');
+    const daCambiare = scelte.filter(y => Boolean(y.piatto.bloccato) !== bloccato);
+    for (const y of daCambiare) y.piatto.bloccato = bloccato;
+    if (daCambiare.length) scrivi(utente, x, piano);
+    res.json({ ok: true });
+  }));
+
   app.post('/sostituisci', auth, rotta(async (req, res) => {
     const utente = req.utente.id;
     const x = await daModificare(req, req.body?.item_id);
