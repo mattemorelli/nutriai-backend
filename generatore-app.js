@@ -186,21 +186,26 @@ function creaGeneratoreApp({
       if (preparato.esito) return preparato;
       const pesate = await leggiPesate(utente, data);
       const db = memoria();
-      const precedente = db.riservaCalibrazione(utente, data.getTime());
-      if (!precedente) {
+      const riserva = db.riservaCalibrazione(utente, data.getTime());
+      if (!riserva) {
         return { esito: 'calibrazione', codice: 'NESSUNA_CORREZIONE_TROPPO_PRESTO', correzione: false,
           frase: 'La calibrazione può essere eseguita una volta ogni sette giorni.',
           frase_en: 'Calibration can run once every seven days.' };
       }
-      const kcal = kcalDopoCalibrazione(preparato, dati.target, precedente);
-      const risultato = await invia({
-        operazione: 'calibra', profilo: preparato.profilo, pesate, kcal, basale_kcal: preparato.basale,
-        ultima_correzione: precedente.ultima_correzione,
-      });
-      if (risultato.correzione && !db.registraCorrezione(
-        utente, data.getTime(), dataLocale(data), dati.target.id ?? null, preparato.goal, risultato.kcal,
-      )) throw new Error('Calibrazione locale non confermata');
-      return risultato;
+      try {
+        const { id, precedente } = riserva;
+        const kcal = kcalDopoCalibrazione(preparato, dati.target, precedente);
+        const risultato = await invia({
+          operazione: 'calibra', profilo: preparato.profilo, pesate, kcal, basale_kcal: preparato.basale,
+          ultima_correzione: precedente.ultima_correzione,
+        });
+        if (risultato.codice === 'CALIBRAZIONE_APPLICATA' && !db.registraCorrezione(
+          utente, id, data.getTime(), dataLocale(data), dati.target.id ?? null, preparato.goal, risultato.kcal,
+        )) throw new Error('Calibrazione locale non confermata');
+        return risultato;
+      } finally {
+        db.liberaCalibrazione(utente, riserva.id);
+      }
     },
     pianoLocale: (utente, id) => salvaLocale ? memoria().leggiPiano(utente, id) : null,
     ultimoPianoLocale: utente => salvaLocale ? memoria().ultimoPiano(utente) : null,

@@ -673,9 +673,11 @@ tutte le colazioni composte e le quantità del formato Python.
 
 `POST /calibra` in modalità Python accetta `attivita_ore_giorno` e `obiettivo`.
 Node legge le pesate degli ultimi 28 giorni e riserva atomicamente il tentativo
-per quella persona per sette periodi di 24 ore. La riserva sopravvive al
-riavvio, vale anche per dati insufficienti o un tentativo interrotto e usa
-lo stesso SQLite anche con salvataggio dei piani spento. Python riceve anche
+per quella persona mentre attende Python. La riserva usa lo stesso SQLite
+anche con salvataggio dei piani spento e scade dopo due minuti in caso di
+interruzione. Solo `CALIBRAZIONE_APPLICATA` avvia l’attesa di sette periodi
+di 24 ore. A ogni altro esito o errore Node libera la riserva in corso.
+Python riceve anche
 `ultima_correzione`, se presente, e il basale. L’esito `calibrazione` contiene
 codice, esito della correzione, kcal, testi, dettagli e fonti quando restituiti
 da Python. La successiva generazione usa le kcal corrette per lo stesso

@@ -161,3 +161,51 @@ test('salvataggio locale conserva il risultato intero in una riga e salta i rifi
   assert.equal(rifiuto.salvato, false);
   assert.equal(rifiuto.id_locale, undefined);
 });
+
+for (const codice of [
+  'NESSUNA_CORREZIONE_DATI_INSUFFICIENTI', 'NESSUNA_CORREZIONE_GIA_IN_LINEA',
+  'NESSUNA_CORREZIONE_TROPPO_PRESTO', 'errore_input', 'errore Python',
+]) {
+  test(`un tentativo senza correzione (${codice}) permette di riprovare subito`, async t => {
+    const { mkdtempSync, rmSync } = require('node:fs');
+    const { tmpdir } = require('node:os');
+    const { join } = require('node:path');
+    const cartella = mkdtempSync(join(tmpdir(), 'calibrazione-'));
+    t.after(() => rmSync(cartella, { recursive: true, force: true }));
+    const percorso = join(cartella, 'archivio.sqlite');
+    const { creaArchivioLocale } = modulo();
+    const adesso = () => new Date('2026-12-10T12:00:00Z');
+    let termina;
+    let inizio;
+    const iniziata = new Promise(resolve => { inizio = resolve; });
+    const prima = dispositivo(esitoPiano, {
+      archivio: creaArchivioLocale(percorso), adesso,
+      servizio: { richiedi: () => new Promise((resolve, reject) => {
+        termina = () => {
+          if (codice === 'errore Python') reject(new Error(codice));
+          else if (codice === 'errore_input') resolve({ esito: codice });
+          else resolve({ esito: 'calibrazione', codice, correzione: false });
+        };
+        inizio();
+      }) },
+    }).app;
+    let richieste = 0;
+    const seconda = dispositivo(esitoPiano, {
+      archivio: creaArchivioLocale(percorso), adesso,
+      servizio: { richiedi: async () => {
+        richieste++;
+        return { esito: 'calibrazione', codice: 'CALIBRAZIONE_APPLICATA', correzione: true, kcal: 2150 };
+      } },
+    }).app;
+    const attesa = prima.calibra('u');
+    await iniziata;
+    assert.equal((await seconda.calibra('u')).codice, 'NESSUNA_CORREZIONE_TROPPO_PRESTO');
+    assert.equal(richieste, 0);
+    termina();
+    if (codice === 'errore Python') await assert.rejects(attesa, /errore Python/);
+    else assert.equal((await attesa).esito, codice === 'errore_input' ? codice : 'calibrazione');
+    assert.equal((await seconda.calibra('u')).codice, 'CALIBRAZIONE_APPLICATA');
+    assert.equal((await prima.calibra('u')).codice, 'NESSUNA_CORREZIONE_TROPPO_PRESTO');
+    assert.equal(richieste, 1);
+  });
+}
