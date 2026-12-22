@@ -95,6 +95,18 @@ test('nessun piano ed errore input mantengono motivi, lingue e diagnostica', asy
   assert.equal(modulo().statoRisposta(errore), 400);
 });
 
+test('una prova di impossibilità risponde 422 con una frase definitiva, una ricerca aperta 503', async () => {
+  for (const [status, chiusura] of [['INFEASIBLE', 'impossibilita_dimostrata'], ['IMPOSSIBILE_CAPACITA', 'impossibile_capacita']]) {
+    const esito = await dispositivo({ esito: 'impossibile', stato_ricerca: 'ricerca_inconclusa',
+      motivo: { codice: 'ricerca_non_conclusa', status, chiusura } }).app.genera('u', {});
+    assert.equal(modulo().statoRisposta(esito), 422);
+    assert.equal(esito.motivo.frase, 'Con queste scelte non possiamo preparare un piano.');
+  }
+  const aperta = await dispositivo({ esito: 'impossibile', stato_ricerca: 'ricerca_inconclusa',
+    motivo: { codice: 'ricerca_non_conclusa', status: 'UNKNOWN', chiusura: 'tempo_esaurito' } }).app.genera('u', {});
+  assert.equal(modulo().statoRisposta(aperta), 503);
+});
+
 test('JSON senza oggetto e nessun piano senza motivo hanno un esito leggibile', async () => {
   const { app, chiamate } = dispositivo({ esito: 'impossibile', motivo: null });
   assert.equal((await app.genera('u', [])).esito, 'errore_input');

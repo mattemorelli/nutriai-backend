@@ -49,6 +49,7 @@ function statoRisposta(risultato) {
   const motivo = risultato.motivo ?? {};
   const codice = motivo.codice_app ?? motivo.codice;
   if (stato_ricerca === 'impossibilita_dimostrata' || motivo.minimo_dimostrato === true ||
+      ['impossibilita_dimostrata', 'impossibile_capacita'].includes(motivo.chiusura) ||
       ['VINCOLI_INCOMPATIBILI', 'SOSTENIBILI_INCOMPATIBILI', 'BUDGET_TROPPO_BASSO',
         'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI', 'GRAVE_SOTTOPESO_MEDICO'].includes(codice)) return 422;
   return 503;
