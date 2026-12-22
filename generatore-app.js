@@ -7,6 +7,7 @@ const { profiloPerPython, raccogliDatiUtente } = require('./ombra-python');
 const { ServizioPythonLocale } = require('./servizio-python-locale');
 const { creaArchivioLocale } = require('./archivio-generatore-locale');
 const { dataLocale, finestraCalibrazione } = require('./date-locali');
+const { interno, calendarioDi } = require('./piano-locale');
 const { calcolaBMR, applicaObiettivo } = require('./fabbisogno');
 
 const OBIETTIVI = new Map([
@@ -232,6 +233,25 @@ function creaGeneratoreApp({
       }
     },
     archivio: memoria,
+    // Sostituzioni: il servizio risponde con esiti suoi, che qui passano come sono.
+    richiedi: richiesta => (servizio ??= new ServizioPythonLocale()).richiedi(richiesta),
+    // La richiesta al generatore per controllare una modifica: dati e vincoli di
+    // ADESSO, scelte e calorie di quando il piano e' nato.
+    async richiestaModifica(utente, contesto, salvato) {
+      const piano = interno(salvato);
+      let dati = await leggiDati(utente);
+      if (contesto.dati_onboarding) {
+        dati = { ...contesto.dati_onboarding,
+          vincoli: [...contesto.dati_onboarding.vincoli, ...(dati.vincoli ?? [])] };
+      }
+      const preparato = preparaProfilo(dati, contesto.corpo, adesso());
+      if (preparato.esito) return preparato;
+      const profilo = { ...preparato.profilo, kcal: contesto.kcal };
+      profilo.calendario = calendarioDi(profilo.calendario, piano.copertura);
+      if (piano.diagnostica?.spuntini_aggiunti) profilo._spuntini_pasti_scelti = true;
+      return { ...catalogo(), profilo, kcal: contesto.kcal, protein_g_min: contesto.protein_g_min,
+        sostenibili: contesto.sostenibili };
+    },
     statoPianoLocale: (utente, id) => salvaLocale ? memoria().statoPiano(utente, id) : null,
     pianoLocale: (utente, id) => salvaLocale ? memoria().leggiPiano(utente, id) : null,
     ultimoPianoLocale: utente => salvaLocale ? memoria().ultimoPiano(utente) : null,

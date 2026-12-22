@@ -5,19 +5,9 @@
 const { PREFISSO_PIANO_LOCALE } = require('./lettura-piano-python');
 const { formattaIngredienti, listaSpesa } = require('./spesa');
 const { chiaveRicetta } = require('./ricette-salvate');
+const { interno, riavvolgi, portate, blocchiDi, storicoDa } = require('./piano-locale');
 
 const errore = (status, code, message) => Object.assign(new Error(message), { status, code });
-
-// Il piano puo' essere avvolto (cambio di un pasto, sgarro): si lavora su quello interno.
-const interno = salvato => salvato.piano ?? salvato;
-
-function* portate(piano) {
-  for (const giorno of piano.giorni ?? []) {
-    for (const pasto of giorno.pasti ?? []) {
-      for (const [posizione, piatto] of (pasto.piatti ?? []).entries()) yield { giorno, pasto, posizione, piatto };
-    }
-  }
-}
 
 // Il piano gratis vede solo il giorno in cui ha generato, come nel vecchio.
 function soloGiornoGratis(vista, giornoGratis) {
@@ -120,6 +110,117 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
       pro ? null : x.stato.contesto?.giorno_gratis ?? null, { weekStart: x.piano.inizio_settimana ?? null, righe, ricette });
     res.json(risposta);
   }));
+
+  // ---------- modifiche ----------
+
+  // La portata da modificare. Le POST non passano mai alle rotte di Supabase.
+  async function daModificare(req, itemId) {
+    if (!itemId) throw errore(400, 'item_id_mancante', 'Choose a dish first.');
+    const x = cerca(req.utente.id, itemId);
+    if (!x) throw errore(405, 'modalita_locale_sola_lettura', 'This plan cannot be changed here.');
+    return x;
+  }
+
+  // Un piatto legato a degli avanzi non si cambia da solo.
+  const legatoAdAvanzi = x => x.piatto.avanzo === true || [...portate(x.piano)].some(y =>
+    y.piatto.avanzo === true && y.piatto.dish_id === x.piatto.dish_id && y.giorno.giorno > x.giorno.giorno);
+
+  function modificabile(x, { salto = false } = {}) {
+    if (x.piatto.bloccato) throw errore(422, 'piatto_bloccato', 'Unlock this dish before changing it.');
+    if (!salto && x.piatto.stato === 'saltato') {
+      throw errore(422, 'piatto_saltato', 'Put this dish back in the plan before changing it.');
+    }
+  }
+
+  function scrivi(utente, x, piano) {
+    if (!locale.archivio().aggiornaPiano(utente, x.id, x.stato.versione, riavvolgi(x.stato.piano, piano))) {
+      throw errore(409, 'piano_modificato', 'The plan changed while you were editing. Refresh it and try again.');
+    }
+  }
+
+  // Il giudice: il modello Python ricontrolla l'intera settimana con i vincoli di adesso.
+  async function conferma(utente, x, piano) {
+    const richiesta = await locale.richiestaModifica(utente, x.stato.contesto, piano);
+    if (richiesta.esito) throw errore(422, 'piano_non_verificabile', 'Your profile changed. Build a new week.');
+    const storico_esiti = storicoDa(locale.archivio().esitiUtente(utente));
+    const risposta = await locale.richiedi({
+      ...richiesta, operazione: 'prepara_sostituzioni', piano, bloccati: blocchiDi(piano), storico_esiti,
+    });
+    return risposta.esito === 'piano_preparato' ? risposta : null;
+  }
+
+  // Riporta identificativi, blocchi e salti sul piano ricostruito dal generatore.
+  function conSegni(nuovo, vecchio, sostituita = null) {
+    const segni = new Map([...portate(vecchio)].map(y => [[y.giorno.giorno, y.pasto.id, y.piatto.dish_id].join('|'), y.piatto]));
+    return {
+      ...vecchio, ...nuovo, sessione_sostituzioni: undefined,
+      avvisi: nuovo.avvisi?.length ? nuovo.avvisi : vecchio.avvisi,
+      diagnostica: { ...vecchio.diagnostica, ...nuovo.diagnostica },
+      giorni: nuovo.giorni.map(g => ({ ...g, pasti: g.pasti.map(m => ({ ...m, piatti: m.piatti.map(d => {
+        const prima = segni.get([g.giorno, m.id, d.dish_id].join('|'));
+        if (prima) {
+          const { plan_item_id, bloccato, stato, ripristino_salto } = prima;
+          return { ...d, plan_item_id, bloccato, stato, ripristino_salto };
+        }
+        return { ...d, plan_item_id: sostituita.piatto.plan_item_id, stato: 'sostituito',
+          sostituito_da_dish_id: sostituita.piatto.dish_id };
+      }) })) })),
+    };
+  }
+
+  const NON_VERIFICABILE = () => errore(422, 'piano_non_verificabile',
+    'We could not check this week against your current choices. Build a new week and try again.');
+
+  app.post('/sostituisci', auth, rotta(async (req, res) => {
+    const utente = req.utente.id;
+    const x = await daModificare(req, req.body?.item_id);
+    if (await giornoBloccato(utente, x.stato, x.giorno.giorno)) return rispondiServePro(res, 'giorno_bloccato');
+    modificabile(x);
+    if (legatoAdAvanzi(x)) throw errore(422, 'avanzi_collegati', 'This dish is linked to leftovers. Change those meals first.');
+    const preparato = await conferma(utente, x, x.piano);
+    if (!preparato) throw NON_VERIFICABILE();
+    const pasto = preparato.piano.giorni.find(g => g.giorno === x.giorno.giorno).pasti.find(m => m.id === x.pasto.id);
+    const risposta = await locale.richiedi({
+      operazione: 'sostituisci', sessione_sostituzioni: preparato.sessione_sostituzioni, piano: preparato.piano,
+      casella: { giorno: x.giorno.giorno, pasto: x.pasto.id,
+        posizione: pasto.piatti.findIndex(d => d.dish_id === x.piatto.dish_id) },
+    });
+    if (risposta.esito !== 'alternative') {
+      throw errore(503, 'sostituzione_non_disponibile', 'We could not look for other dishes. Try again.');
+    }
+    locale.archivio().salvaProposte(x.id, x.piatto.plan_item_id, x.stato.versione,
+      risposta.proposte.map(p => [p.piatto.dish_id, conSegni(p.piano, x.piano, x)]));
+    res.json({
+      item_id: x.piatto.plan_item_id,
+      originale: x.piatto.nome,
+      proposte: risposta.proposte.map(p => ({
+        dish_id: p.piatto.dish_id, nome: p.piatto.nome, minuti: p.piatto.minuti, voto: null,
+        gruppo: p.piatto.gruppo_proteico, portion_g: p.piatto.porzione_g,
+      })),
+      allargato: false,
+      poche: risposta.proposte.length < 3,
+    });
+  }));
+
+  app.post('/sostituisci/applica', auth, rotta(async (req, res) => {
+    const utente = req.utente.id;
+    const { item_id, dish_id, portion_g } = req.body || {};
+    if (!dish_id) throw errore(400, 'dish_id_mancante', 'Choose a dish first.');
+    const x = await daModificare(req, item_id);
+    if (await giornoBloccato(utente, x.stato, x.giorno.giorno)) return rispondiServePro(res, 'giorno_bloccato');
+    modificabile(x);
+    const proposta = locale.archivio().proposta(x.id, item_id, dish_id);
+    if (!proposta || proposta.versione !== x.stato.versione) {
+      throw errore(409, 'piano_modificato', 'The plan changed while you were editing. Refresh it and try again.');
+    }
+    const scelta = [...portate(proposta.piano)].find(y => y.piatto.plan_item_id === item_id);
+    if (portion_g != null && Math.abs(Number(portion_g) - scelta.piatto.porzione_g) > 0.5) {
+      throw errore(422, 'porzione_non_valida', 'This portion does not match the suggestion.');
+    }
+    if (!await conferma(utente, x, proposta.piano)) throw NON_VERIFICABILE();
+    scrivi(utente, x, proposta.piano);
+    res.json({ ok: true, item_id, nuovo_dish_id: dish_id });
+  }));
 }
 
-module.exports = { montaRotteLocali, soloGiornoGratis, portate, interno, errore, PREFISSO_PIANO_LOCALE };
+module.exports = { montaRotteLocali, soloGiornoGratis };

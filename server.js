@@ -117,7 +117,7 @@ app.use(cors({
 }));
 
 if (generatoreLocale) {
-  const postLocali = new Set(['/genera-piano', '/onboarding', '/calibra']);
+  const postLocali = new Set(['/genera-piano', '/onboarding', '/calibra', '/sostituisci', '/sostituisci/applica']);
   app.use((req, res, next) => {
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) || (req.method === 'POST' && postLocali.has(req.path))) {
       return next();
