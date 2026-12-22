@@ -219,6 +219,10 @@ function creaGeneratoreApp({
         const tenuti = blocchiDi(precedente);
         if (tenuti.length) richiesta.bloccati = tenuti;
       }
+      if (operazione === 'genera' && salvaLocale && !Object.hasOwn(richiesta, 'storico_esiti')) {
+        const storico = storicoDa(memoria().esitiUtente(utente));
+        if (storico.length) richiesta.storico_esiti = storico;
+      }
       if (operazione !== 'genera') {
         Object.assign(richiesta, campiPresenti(corpo, CAMPI_CAMBIO));
       }

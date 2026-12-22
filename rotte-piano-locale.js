@@ -7,6 +7,7 @@ const { formattaIngredienti, listaSpesa } = require('./spesa');
 const { chiaveRicetta } = require('./ricette-salvate');
 const { interno, riavvolgi, portate, blocchiDi, storicoDa } = require('./piano-locale');
 
+const SOGLIA_RIFIUTO = 2; // la stessa di genera.js
 const errore = (status, code, message) => Object.assign(new Error(message), { status, code });
 
 // Il piano gratis vede solo il giorno in cui ha generato, come nel vecchio.
@@ -159,8 +160,8 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
       giorni: nuovo.giorni.map(g => ({ ...g, pasti: g.pasti.map(m => ({ ...m, piatti: m.piatti.map(d => {
         const prima = segni.get([g.giorno, m.id, d.dish_id].join('|'));
         if (prima) {
-          const { plan_item_id, bloccato, stato, ripristino_salto } = prima;
-          return { ...d, plan_item_id, bloccato, stato, ripristino_salto };
+          const { plan_item_id, bloccato, stato, ripristino_salto, spostato_da_giorno, sostituito_da_dish_id } = prima;
+          return { ...d, plan_item_id, bloccato, stato, ripristino_salto, spostato_da_giorno, sostituito_da_dish_id };
         }
         return { ...d, plan_item_id: sostituita.piatto.plan_item_id, stato: 'sostituito',
           sostituito_da_dish_id: sostituita.piatto.dish_id };
@@ -234,6 +235,69 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     res.json({ ok: true, item_id: piatto.plan_item_id, stato: piatto.stato });
   }));
 
+  app.post('/sposta', auth, rotta(async (req, res) => {
+    const utente = req.utente.id;
+    const { item_id, giorno } = req.body || {};
+    if (!Number.isInteger(giorno) || giorno < 1 || giorno > 7) {
+      throw errore(400, 'giorno_non_valido', 'Choose a day from Monday to Sunday.');
+    }
+    const x = await daModificare(req, item_id);
+    if (await giornoBloccato(utente, x.stato, x.giorno.giorno, giorno)) return rispondiServePro(res, 'giorno_bloccato');
+    if (giorno === x.giorno.giorno) throw errore(400, 'stesso_giorno', 'This dish is already on that day.');
+    modificabile(x);
+    if (legatoAdAvanzi(x)) throw errore(422, 'avanzi_collegati', 'This dish is linked to leftovers. Change those meals first.');
+    // Si prova lo scambio con ogni piatto dello stesso posto nel giorno scelto.
+    const candidati = [...portate(x.piano)].filter(y => y.giorno.giorno === giorno && y.pasto.id === x.pasto.id &&
+      y.piatto.slot === x.piatto.slot && y.piatto.dish_id !== x.piatto.dish_id && !y.piatto.bloccato &&
+      y.piatto.stato !== 'saltato' && !legatoAdAvanzi({ ...y, piano: x.piano }));
+    for (const y of candidati) {
+      const piano = structuredClone(x.piano);
+      const tutte = [...portate(piano)];
+      const a = tutte.find(z => z.piatto.plan_item_id === item_id);
+      const b = tutte.find(z => z.piatto.plan_item_id === y.piatto.plan_item_id);
+      const uno = { ...a.piatto, stato: 'spostato', spostato_da_giorno: a.giorno.giorno };
+      const due = { ...b.piatto, stato: 'spostato', spostato_da_giorno: b.giorno.giorno };
+      a.pasto.piatti[a.posizione] = due;
+      b.pasto.piatti[b.posizione] = uno;
+      const confermato = await conferma(utente, x, piano);
+      if (!confermato) continue;
+      scrivi(utente, x, conSegni(confermato.piano, piano));
+      return res.json({ ok: true, scambiato: true, con_item: y.piatto.plan_item_id });
+    }
+    throw errore(422, 'spostamento_non_compatibile',
+      'No compatible swap was found for that day. Your plan has not changed.');
+  }));
+
+  // Quante volte la persona ha saltato questo piatto perche' non le piace.
+  const rifiuti = (utente, dishId) => locale.archivio().esitiUtente(utente)
+    .filter(e => e.dish_id === dishId && e.status === 'saltato' && e.skip_reason === 'gusto').length;
+
+  app.post('/esito', auth, rotta(async (req, res) => {
+    const utente = req.utente.id;
+    const b = req.body || {};
+    if (!b.plan_item_id) throw errore(400, 'plan_item_id_mancante', 'Choose a dish first.');
+    if (!['cucinato', 'modificato', 'saltato'].includes(b.status)) throw errore(400, 'stato_non_valido', 'Invalid status.');
+    if (b.skip_reason && !['tempo', 'gusto', 'ingredienti', 'fuori_casa', 'altro'].includes(b.skip_reason)) {
+      throw errore(400, 'motivo_non_valido', 'Invalid reason.');
+    }
+    const x = await daModificare(req, b.plan_item_id);
+    locale.archivio().segnaEsito(utente, x.piatto.plan_item_id, x.id, x.piatto.dish_id, b.status,
+      b.status === 'saltato' ? (b.skip_reason || 'altro') : null, b.liked ? Number(b.liked) : null,
+      new Date().toISOString());
+    const gusto = b.status === 'saltato' && b.skip_reason === 'gusto';
+    res.json({ ok: true, rifiuti_gusto: gusto ? rifiuti(utente, x.piatto.dish_id) : 0 });
+  }));
+
+  app.get('/esiti', auth, rotta(async (req, res, next) => {
+    const utente = req.utente.id;
+    if (!req.query.plan_id) return next();
+    const x = pianoChiesto(utente, req.query.plan_id);
+    if (!x) return next();
+    res.json({ ok: true, esiti: locale.archivio().esitiPiano(utente, x.id).map(e => ({
+      plan_item_id: e.portata, status: e.status, skip_reason: e.skip_reason, rifiuti_gusto: rifiuti(utente, e.dish_id),
+    })) });
+  }));
+
   app.post('/sostituisci', auth, rotta(async (req, res) => {
     const utente = req.utente.id;
     const x = await daModificare(req, req.body?.item_id);
@@ -251,17 +315,18 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     if (risposta.esito !== 'alternative') {
       throw errore(503, 'sostituzione_non_disponibile', 'We could not look for other dishes. Try again.');
     }
+    const proposte = risposta.proposte.filter(p => rifiuti(utente, p.piatto.dish_id) < SOGLIA_RIFIUTO);
     locale.archivio().salvaProposte(x.id, x.piatto.plan_item_id, x.stato.versione,
-      risposta.proposte.map(p => [p.piatto.dish_id, conSegni(p.piano, x.piano, x)]));
+      proposte.map(p => [p.piatto.dish_id, conSegni(p.piano, x.piano, x)]));
     res.json({
       item_id: x.piatto.plan_item_id,
       originale: x.piatto.nome,
-      proposte: risposta.proposte.map(p => ({
+      proposte: proposte.map(p => ({
         dish_id: p.piatto.dish_id, nome: p.piatto.nome, minuti: p.piatto.minuti, voto: null,
         gruppo: p.piatto.gruppo_proteico, portion_g: p.piatto.porzione_g,
       })),
       allargato: false,
-      poche: risposta.proposte.length < 3,
+      poche: proposte.length < 3,
     });
   }));
 
