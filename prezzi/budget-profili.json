@@ -1,0 +1,207 @@
+{
+ "metodo": "Fase 5: crea i file profili con il budget settimanale (basso, medio, alto).\n\nIl budget di ogni profilo viene dalla distribuzione della fase 4: per la sua fascia\ndi kcal si prende il 10°, 50° e 90° percentile del costo per 1000 kcal al giorno\n(media italiana) delle settimane di base, moltiplicato per le kcal del profilo x 7.\nArrotondato a 0,50 euro. coefficiente_prezzi = 1 (media italiana).\nUso: python3 prezzi/budget_profili.py   (legge prezzi/analisi-fase4.json)",
+ "percentili_eur_per_1000_kcal_giorno": {
+  "0": {
+   "basso": 4.375,
+   "medio": 4.711,
+   "alto": 5.262
+  },
+  "1800": {
+   "basso": 3.516,
+   "medio": 3.967,
+   "alto": 4.61
+  },
+  "2300": {
+   "basso": 3.604,
+   "medio": 3.882,
+   "alto": 4.36
+  },
+  "2800": {
+   "basso": 3.323,
+   "medio": 3.622,
+   "alto": 4.172
+  }
+ },
+ "budget": {
+  "P01": {
+   "basso": 46.0,
+   "medio": 49.5,
+   "alto": 55.5
+  },
+  "P02": {
+   "basso": 44.5,
+   "medio": 50.0,
+   "alto": 58.0
+  },
+  "P03": {
+   "basso": 51.5,
+   "medio": 58.5,
+   "alto": 68.0
+  },
+  "P04": {
+   "basso": 60.5,
+   "medio": 65.0,
+   "alto": 73.0
+  },
+  "P05": {
+   "basso": 65.0,
+   "medio": 71.0,
+   "alto": 82.0
+  },
+  "P06": {
+   "basso": 74.5,
+   "medio": 81.0,
+   "alto": 93.5
+  },
+  "P07": {
+   "basso": 81.5,
+   "medio": 88.5,
+   "alto": 102.0
+  },
+  "P08": {
+   "basso": 49.0,
+   "medio": 55.5,
+   "alto": 64.5
+  },
+  "P09": {
+   "basso": 67.5,
+   "medio": 73.5,
+   "alto": 84.5
+  },
+  "P10": {
+   "basso": 49.0,
+   "medio": 55.5,
+   "alto": 64.5
+  },
+  "P11": {
+   "basso": 67.5,
+   "medio": 73.5,
+   "alto": 84.5
+  },
+  "P12": {
+   "basso": 49.0,
+   "medio": 55.5,
+   "alto": 64.5
+  },
+  "P13": {
+   "basso": 67.5,
+   "medio": 73.5,
+   "alto": 84.5
+  },
+  "P14": {
+   "basso": 49.0,
+   "medio": 55.5,
+   "alto": 64.5
+  },
+  "P15": {
+   "basso": 67.5,
+   "medio": 73.5,
+   "alto": 84.5
+  },
+  "P16": {
+   "basso": 54.0,
+   "medio": 61.0,
+   "alto": 71.0
+  },
+  "P17": {
+   "basso": 54.0,
+   "medio": 61.0,
+   "alto": 71.0
+  },
+  "P18": {
+   "basso": 60.5,
+   "medio": 65.0,
+   "alto": 73.0
+  },
+  "P19": {
+   "basso": 44.5,
+   "medio": 50.0,
+   "alto": 58.0
+  },
+  "P20": {
+   "basso": 74.5,
+   "medio": 81.0,
+   "alto": 93.5
+  },
+  "P21": {
+   "basso": 65.5,
+   "medio": 70.5,
+   "alto": 79.5
+  },
+  "P22": {
+   "basso": 60.5,
+   "medio": 65.0,
+   "alto": 73.0
+  },
+  "P23": {
+   "basso": 44.5,
+   "medio": 50.0,
+   "alto": 58.0
+  },
+  "P24": {
+   "basso": 60.5,
+   "medio": 65.0,
+   "alto": 73.0
+  },
+  "P25": {
+   "basso": 74.5,
+   "medio": 81.0,
+   "alto": 93.5
+  },
+  "P26": {
+   "basso": 54.0,
+   "medio": 61.0,
+   "alto": 71.0
+  },
+  "P27": {
+   "basso": 60.5,
+   "medio": 65.0,
+   "alto": 73.0
+  },
+  "P28": {
+   "basso": 60.5,
+   "medio": 65.0,
+   "alto": 73.0
+  },
+  "P29": {
+   "basso": 54.0,
+   "medio": 61.0,
+   "alto": 71.0
+  },
+  "P30": {
+   "basso": 60.5,
+   "medio": 65.0,
+   "alto": 73.0
+  },
+  "P31": {
+   "basso": 49.0,
+   "medio": 55.5,
+   "alto": 64.5
+  },
+  "P32": {
+   "basso": 49.0,
+   "medio": 53.0,
+   "alto": 59.0
+  },
+  "P33": {
+   "basso": 65.5,
+   "medio": 70.5,
+   "alto": 79.5
+  },
+  "P34": {
+   "basso": 81.5,
+   "medio": 88.5,
+   "alto": 102.0
+  },
+  "P35": {
+   "basso": 67.5,
+   "medio": 73.5,
+   "alto": 84.5
+  },
+  "P36": {
+   "basso": 51.5,
+   "medio": 58.5,
+   "alto": 68.0
+  }
+ }
+}

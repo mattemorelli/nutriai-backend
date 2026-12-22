@@ -1,0 +1,1256 @@
+{
+ "gruppo": "carne-pesce",
+ "data_consegna": "2026-12-10",
+ "prezzi": [
+  {
+   "food_id": "171077",
+   "name_it": "Petto di pollo",
+   "prezzo_eur": 14.33,
+   "unita": "kg",
+   "peso_pezzo_g": 170,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-filiera-qualita-petto-di-pollo-a-fette/2113342000000.html",
+     "prodotto": "Filiera Qualita Petto di pollo a fette 350 g",
+     "prezzo_eur": 15.29,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/pollame-e-tacchino_5465",
+     "prodotto": "Petto di pollo a fette 400 g",
+     "prezzo_eur": 13.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/POLLO-TACCHINO-E-ALTRI-CARNI-BIANCHE/PETTI-POL-FET-COK/p/P_0141200",
+     "prodotto": "Petto di pollo a fette 300 g",
+     "prezzo_eur": 13.79,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Petto di pollo fresco a fette, prodotto standard (no bio, no senza antibiotici). Prezzi online delle schede prodotto, senza offerte. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "171955",
+   "name_it": "Merluzzo",
+   "prezzo_eur": 12.25,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/p/conad-filetti-di-merluzzo-pescati-nelloceano-atlantico-surgelati-500-g--162045",
+     "prodotto": "Filetti di merluzzo surgelati 500 g",
+     "prezzo_eur": 9.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-extra-4-filetti-di-merluzzo-sudafricano-senza-spine-surgelato-400-g/3560070202331.html",
+     "prodotto": "Carrefour Extra 4 filetti di merluzzo sudafricano surgelati 400 g",
+     "prezzo_eur": 12.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/SURGELATI-E-GELATI/PESCE-SURGELATO/PESCE-AL-NATURALE/FI-TTI-MERLUZZO-BENNET/p/P_0745810",
+     "prodotto": "Filetti merluzzo surgelati 400 g",
+     "prezzo_eur": 14.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "FILETTI SURGELATI (non pesce intero), prezzo al kg del prodotto confezionato. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "171098",
+   "name_it": "Petto di tacchino senza pelle",
+   "prezzo_eur": 13.94,
+   "unita": "kg",
+   "peso_pezzo_g": 170,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/i-freschi-di-carrefour-fesa-tacchino-a-fette/2008827000000.html",
+     "prodotto": "I Freschi di Carrefour Fesa tacchino a fette 800 g",
+     "prezzo_eur": 12.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/POLLO-TACCHINO-E-ALTRI-CARNI-BIANCHE/FESA-FETTE-TACCHINO/p/P_0145953",
+     "prodotto": "Fesa di tacchino a fette 300 g",
+     "prezzo_eur": 14.89,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Fesa (petto) di tacchino fresca a fette. Pam a Casa indicava 13,50 EUR/kg (660 g) ma senza link di prodotto verificato, non inclusa. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "gamberetti_it",
+   "name_it": "Gamberetti",
+   "prezzo_eur": 17.91,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/portello/mare-vivo-gamberi-indopacifici-sgusciati-scottati-e-congelati-300-g",
+     "prodotto": "Mare Vivo gamberi indopacifici sgusciati scottati congelati 300 g (Portello)",
+     "prezzo_eur": 15.33,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/SURGELATI-E-GELATI/PESCE-SURGELATO/CROSTACEI-E-MOLLUSCHI-SURGELATI/GAMBERI-INDIANI-SGUSC/p/P_0731414",
+     "prodotto": "Gamberi indiani sgusciati precotti 400 g (promo Oggi Pesce)",
+     "prezzo_eur": 16.8,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/varese/marevivo-gamberetti-boreali-sgusciati-cotti-e-surgelati-180-g",
+     "prodotto": "Mare Vivo gamberetti boreali sgusciati cotti surgelati 180 g",
+     "prezzo_eur": 21.61,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "SURGELATO sgusciato e cotto (gamberetti/gamberi piccoli). Il prezzo Bennet sembra promozionale, il prezzo Iper potrebbe essere scontato: dato indicativo. Specie molto diverse tra le rilevazioni. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "branzino_it",
+   "name_it": "Branzino",
+   "prezzo_eur": 14.9,
+   "unita": "kg",
+   "peso_pezzo_g": 350,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/38121/prodotto/pesce-fresco-branzino-466088",
+     "prodotto": "Branzino allevato fresco 350 g",
+     "prezzo_eur": 13.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://bennet.com/Categories/CARNE-E-PESCE/PESCE/BRANZINO/30-BRANZINO(CROAZIA)/p/P_0868224",
+     "prodotto": "Branzino allevato Croazia 600 g",
+     "prezzo_eur": 14.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/branzino-300%2F400/2002032000000.html",
+     "prodotto": "Banco Pescheria Branzino 300/400 intero",
+     "prezzo_eur": 15.91,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "PESCE INTERO fresco allevato (non filetto). Il branzino italiano/Orbetello costa 20-24 EUR/kg (non usato). Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "platessa_it",
+   "name_it": "Platessa",
+   "prezzo_eur": 19.25,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/SURGELATI-E-GELATI/PESCE-SURGELATO/PESCE-AL-NATURALE/F-PLATESSA-NAT-BENNET/p/P_0734509",
+     "prodotto": "Filetti di platessa naturali surgelati 300 g",
+     "prezzo_eur": 19.97,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-extra-filetti-di-platessa-senza-spine-surgelato-300-g/3560070227259.html",
+     "prodotto": "Carrefour Extra filetti di platessa surgelati 300 g",
+     "prezzo_eur": 19.97,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/portello/filetto-platessa-iper-600g",
+     "prodotto": "Iper filetti di platessa surgelati 600 g",
+     "prezzo_eur": 17.82,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "FILETTI SURGELATI (platessa fresca non trovata online). Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "173686",
+   "name_it": "Salmone",
+   "prezzo_eur": 19.9,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/filetto-di-salmone-allevato/2061043000000.html",
+     "prodotto": "Banco Pescheria Filetto di salmone allevato",
+     "prezzo_eur": 17.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/PESCE/SALMONE/85-F-TTO-SALMONE-K10/p/P_0869099",
+     "prodotto": "Filetto di salmone fresco norvegese 300 g",
+     "prezzo_eur": 21.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/pam-salmone-norvegese-353322",
+     "prodotto": "Salmone norvegese fresco 300 g",
+     "prezzo_eur": 19.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "FILETTO/trancio di salmone FRESCO allevato. Il prezzo Bennet era segnalato con un'offerta 6-8 novembre. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "orata_it",
+   "name_it": "Orata",
+   "prezzo_eur": 12.57,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/orata-allevata-italia-400%2F600-g-filiera-qualita-carrefour/2008803000000.html",
+     "prodotto": "Filiera Qualita Orata allevata Italia 400/600 g",
+     "prezzo_eur": 12.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/pesce-fresco-orata-466089",
+     "prodotto": "Orata allevata fresca",
+     "prezzo_eur": 12.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/PESCE/ORATA/61ORATA(ALBANIA)/p/P_0875781",
+     "prodotto": "Orata allevata Albania",
+     "prezzo_eur": 11.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "PESCE INTERO fresco allevato (non filetto). Pam a Casa riportava anche 11,90 su un'altra scheda. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "vitello_magro_it",
+   "name_it": "Vitello magro",
+   "prezzo_eur": 24.6,
+   "unita": "kg",
+   "peso_pezzo_g": 120,
+   "rilevazioni": [
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/CARNE-DI-VITELLO/101-FESA-FETTE-VIT-FVB/p/P_0121442",
+     "prodotto": "Fesa a fette di vitello Filiera Valore 300 g",
+     "prezzo_eur": 25.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/portello/bovino-e-vitello",
+     "prodotto": "Fettine fesa di vitello (Portello)",
+     "prezzo_eur": 23.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/00139/prodotto/carne-fresca-fettine-sceltissime-di-vitello-412292",
+     "prodotto": "Fettine sceltissime di vitello 300 g",
+     "prezzo_eur": 23.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Fettine di fesa di vitello fresche. Stesse rilevazioni usate per 'Vitello'. Iper Seriate 18,90 e Carrefour 23,98 (non disponibile) non incluse. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "vitello_it",
+   "name_it": "Vitello",
+   "prezzo_eur": 24.6,
+   "unita": "kg",
+   "peso_pezzo_g": 120,
+   "rilevazioni": [
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/CARNE-DI-VITELLO/101-FESA-FETTE-VIT-FVB/p/P_0121442",
+     "prodotto": "Fesa a fette di vitello Filiera Valore 300 g",
+     "prezzo_eur": 25.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/portello/bovino-e-vitello",
+     "prodotto": "Fettine fesa di vitello (Portello)",
+     "prezzo_eur": 23.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/00139/prodotto/carne-fresca-fettine-sceltissime-di-vitello-412292",
+     "prodotto": "Fettine sceltissime di vitello 300 g",
+     "prezzo_eur": 23.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Fettine di vitello (fesa), stesse rilevazioni di 'Vitello magro'. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "sardine_it",
+   "name_it": "Sardine",
+   "prezzo_eur": 12.59,
+   "unita": "kg",
+   "peso_pezzo_g": 120,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/rio-mare-sardine-all-olio-di-oliva-120-g/8004030010000.html",
+     "prodotto": "Rio Mare sardine all'olio di oliva 120 g",
+     "prezzo_eur": 12.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-classic-sardine-in-olio-di-oliva-120-g/8012666045501.html",
+     "prodotto": "Carrefour Classic sardine in olio di oliva 120 g",
+     "prezzo_eur": 12.42,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/10149/tonno-e-pesce-in-scatola_5568?d=1&sort=asc",
+     "prodotto": "Sardine in olio di oliva 120 g",
+     "prezzo_eur": 12.42,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "SARDINE IN SCATOLA all'olio di oliva, prezzo al kg del PESO NETTO. Le pagine Carrefour erano segnalate 'non disponibili'. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "quaglia_it",
+   "name_it": "Quaglia",
+   "prezzo_eur": 12.49,
+   "unita": "kg",
+   "peso_pezzo_g": 130,
+   "rilevazioni": [
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/POLLO-TACCHINO-E-ALTRI-CARNI-BIANCHE/QUAGLIE-S-ANTIB-FILIER/p/P_0146811",
+     "prodotto": "Quaglie senza antibiotici 700 g",
+     "prezzo_eur": 11.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/gran-podere-quaglie-/2231130000000.html",
+     "prodotto": "Gran Podere Quaglie 650 g",
+     "prezzo_eur": 12.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Quaglie intere fresche. Pagina Carrefour segnalata 'non disponibile'. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "171988",
+   "name_it": "Tonno in scatola",
+   "prezzo_eur": 22.8,
+   "unita": "kg",
+   "peso_pezzo_g": 170,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/34143/prodotto/rio-mare-tonno-all-olio-di-oliva-80g-x-4-348200",
+     "prodotto": "Rio Mare tonno all'olio di oliva 4x80 g",
+     "prezzo_eur": 18.59,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/tonno-e-pesce-in-scatola/tonno-sott-olio/",
+     "prodotto": "Rio Mare tonno all'olio di oliva multipack 80 g",
+     "prezzo_eur": 20.69,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/DISPENSA/PESCE-E-CARNE-IN-SCATOLA/TONNO-IN-SCATOLA/TONNO-RIO-O-O-80X3/p/P_2389930",
+     "prodotto": "Rio Mare tonno all'olio di oliva 3x80 g",
+     "prezzo_eur": 29.13,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "TONNO IN SCATOLA all'olio di oliva, prezzo al kg del PESO NETTO (non sgocciolato; lo sgocciolato e' circa 2/3-3/4 del netto, quindi al kg di sgocciolato costa di piu'). Solo marca Rio Mare; esistono marche piu' economiche (Carrefour, Esselunga) non rilevate. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "polpo_it",
+   "name_it": "Polpo",
+   "prezzo_eur": 22.23,
+   "unita": "kg",
+   "peso_pezzo_g": 800,
+   "rilevazioni": [
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/PESCE/CROSTACEI-E-MOLLUSCHI/188-POLPO-DECONGELATO/p/P_0865436",
+     "prodotto": "Polpo decongelato",
+     "prezzo_eur": 21.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/polpo-marocco-decongelato--/2060441000000.html",
+     "prodotto": "Banco Pescheria Polpo Marocco decongelato (prezzo pieno, ora in offerta a 17,90)",
+     "prezzo_eur": 21.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/polpo-fresco-410942",
+     "prodotto": "Polpo fresco",
+     "prezzo_eur": 22.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Polpo intero DECONGELATO (Bennet, Carrefour) e fresco (Pam). Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "seppie_it",
+   "name_it": "Seppia",
+   "prezzo_eur": 22.11,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/seppie-pulite-pescate-oceano-atlantico-con-ami-e-palangarie/2061073000000.html",
+     "prodotto": "Seppie pulite pescate Oceano Atlantico 0,5 kg",
+     "prezzo_eur": 27.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/pam-seppie-pulite-354864",
+     "prodotto": "Seppie pulite surgelate 360 g",
+     "prezzo_eur": 21.53,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/varese/seppia-indopacifica-decongelata-(pulita-in-salamoia)-500-g",
+     "prodotto": "Seppia indopacifica decongelata pulita 500 g (Varese)",
+     "prezzo_eur": 16.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Seppie PULITE (non intere): Carrefour fresca/pulita, Pam surgelata, Iper decongelata. Forme diverse, prezzo indicativo. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "tonno_fresco_it",
+   "name_it": "Tonno fresco",
+   "prezzo_eur": 29.4,
+   "unita": "kg",
+   "peso_pezzo_g": 180,
+   "rilevazioni": [
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/seriate/filetti-e-tranci-3074457345616711687-4",
+     "prodotto": "Trancio di tonno pinne gialle decongelato (Seriate)",
+     "prezzo_eur": 32.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/filetto-di-tonno-pinne-gialle-decongelato/2078900000000.html",
+     "prodotto": "Filetto di tonno pinne gialle decongelato",
+     "prezzo_eur": 25.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Tonno DECONGELATO (tranci/filetto), non fresco mai congelato. Pagina Carrefour segnalata 'non disponibile'. Solo 2 rilevazioni. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "anatra_petto_it",
+   "name_it": "Petto di anatra",
+   "prezzo_eur": 22.9,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/20135/prodotto/aia-petto-anatra-sottovuoto-361224",
+     "prodotto": "Aia petto d'anatra sottovuoto 400 g",
+     "prezzo_eur": 23.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/seriate/petto-di-anatra",
+     "prodotto": "Petto di anatra (Seriate)",
+     "prezzo_eur": 21.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Petto d'anatra crudo, sottovuoto/al banco. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "maiale_lonza_it",
+   "name_it": "Lonza di maiale",
+   "prezzo_eur": 10.74,
+   "unita": "kg",
+   "peso_pezzo_g": 180,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/lonza-di-suino-a-tranci-confezione-risparmio/2100850000000.html",
+     "prodotto": "Banco Macelleria Lonza di suino a tranci conf. risparmio 0,9 kg",
+     "prezzo_eur": 8.58,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/CARNE-DI-MAIALE/LONZA-A-FETTE-SUINO-FV/p/P_0132365",
+     "prodotto": "Lonza a fette suino italiano Filiera Valore",
+     "prezzo_eur": 10.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/seriate/suino",
+     "prodotto": "Lonza fette di suino",
+     "prezzo_eur": 10.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/c/maiale--020301",
+     "prodotto": "Lonza fettine sottili 200 g",
+     "prezzo_eur": 12.5,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Lonza di suino a fette/tranci, fresca. Esclusi i prezzi in offerta (Carrefour 9,00 promo; Pam 9,40 promo). Pam a Casa 13,00 non incluso. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "cozze_it",
+   "name_it": "Cozze",
+   "prezzo_eur": 6.6,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/cozze-1-kg/8033182390326.html",
+     "prodotto": "Banco Pescheria Cozze 1 kg",
+     "prezzo_eur": 5.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/PESCE/CROSTACEI-E-MOLLUSCHI/COZZE-ATM/p/P_0867382",
+     "prodotto": "Cozze ATM 1 kg",
+     "prezzo_eur": 6.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Esselunga spesa online",
+     "link": "https://spesaonline.esselunga.it/commerce/nav/supermercato/store/prodotto/731599/cozza-o-mitilo-1-kg",
+     "prodotto": "Cozza o Mitilo 1 kg",
+     "prezzo_eur": 6.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Cozze fresche con guscio, prezzo al kg lordo (guscio incluso). Esselunga letto dai risultati di ricerca (pagina non apribile). Pam a Casa 4,30-6,50. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "nasello_it",
+   "name_it": "Nasello",
+   "prezzo_eur": 15.06,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/20147/prodotto/pam-nasello-i-pescherecci-412759",
+     "prodotto": "Nasello I Pescherecci fresco 400 g",
+     "prezzo_eur": 17.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-extra-6-cuori-di-nasello-sudafricano-senza-spine-surgelato-300-g/3560070825998.html",
+     "prodotto": "Carrefour Extra cuori di nasello sudafricano surgelati 300 g",
+     "prezzo_eur": 14.5,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/portello/pesce-surgelato",
+     "prodotto": "Marevivo filetti di nasello congelati 540 g",
+     "prezzo_eur": 12.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Mix di forme: Pam FRESCO (intero/pezzi), Carrefour e Iper FILETTI SURGELATI. Prezzo indicativo. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "vongole_it",
+   "name_it": "Vongole",
+   "prezzo_eur": 27.6,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/consorzio-pescatori-di-goro-vongole-veraci-500-g/8030416000037.html",
+     "prodotto": "Consorzio Pescatori di Goro vongole veraci 500 g",
+     "prezzo_eur": 23.8,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/PESCE/CROSTACEI-E-MOLLUSCHI/VONGOLE-VERACI-ATM/p/P_0867390",
+     "prodotto": "Vongole veraci 500 g",
+     "prezzo_eur": 35.8,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/arese/vongole-veraci-0321000262-4",
+     "prodotto": "Vongole veraci allevate Italia",
+     "prezzo_eur": 26.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/20147/prodotto/vongole-veraci-grandi-0-5-kg-410980",
+     "prodotto": "Vongole veraci grandi 0,5 kg",
+     "prezzo_eur": 23.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Vongole veraci fresche con guscio, prezzo al kg lordo. Forbice ampia (18,90-35,80). Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "175154",
+   "name_it": "Trota",
+   "prezzo_eur": 9.23,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/PESCE/TROTA/471TROTA-IRID-SALM-BEN/p/P_0872432",
+     "prodotto": "Trota iridea salmonata Filiera Valore 400 g",
+     "prezzo_eur": 7.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/pam-trota-iridea-salmonata-566504",
+     "prodotto": "Trota iridea salmonata 400 g",
+     "prezzo_eur": 7.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/trota-salmonata-il-mercato/2005630000000.html",
+     "prodotto": "Filiera Qualita Trota salmonata 0,5 kg",
+     "prezzo_eur": 11.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "TROTA INTERA fresca di allevamento (iridea salmonata). Esclusa la trota Trentino IGP (11,90-22,90). Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "171796",
+   "name_it": "Carne macinata di manzo",
+   "prezzo_eur": 13.26,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/macinato-di-bovino-adulto-filiera-qualita-carrefour/2100170000000.html",
+     "prodotto": "Filiera Qualita Macinato di bovino adulto 500 g",
+     "prezzo_eur": 12.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/carne-fresca-macinato-sceltissimo-di-bovino-adulto-415136",
+     "prodotto": "Macinato di bovino adulto",
+     "prezzo_eur": 10.5,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/CARNE-DI-MANZO/CARNE-MACINATA-SCEL-BA/p/P_0117473",
+     "prodotto": "Carne macinata scelta di bovino adulto",
+     "prezzo_eur": 14.39,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/arese/carne-e-salumi",
+     "prodotto": "Macinato di bovino adulto 400 g",
+     "prezzo_eur": 15.25,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Macinato di bovino adulto fresco. Carrefour segnalato 'non disponibile'. Prezzi Pam variano molto tra schede (9,40-17,50). Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "pollo_coscia_it",
+   "name_it": "Coscia di pollo",
+   "prezzo_eur": 6.26,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/sovraccosce-di-pollo-700-g/2001513000000.html",
+     "prodotto": "Banco Macelleria Sovraccosce di pollo 700 g",
+     "prezzo_eur": 5.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/pam-panorama-sovracosce-di-pollo-x6-348700",
+     "prodotto": "Pam sovraccosce di pollo",
+     "prezzo_eur": 5.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/POLLO-TACCHINO-E-ALTRI-CARNI-BIANCHE/SOVRACOSCE-POLLO-BANCH/p/P_0191270",
+     "prodotto": "Sovraccosce di pollo 500 g",
+     "prezzo_eur": 6.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo delle SOVRACCOSCE di pollo con osso (la coscia intera non e' stata trovata come voce a parte). Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "scampi_it",
+   "name_it": "Scampi",
+   "prezzo_eur": 24.9,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/scampi-pescati-oceano-atlantico-con-reti-da-traino/2060946000000.html",
+     "prodotto": "Scampi pescati Oceano Atlantico 0,3 kg",
+     "prezzo_eur": 27.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/20147/prodotto/scampi-piccoli-410996",
+     "prodotto": "Scampi piccoli 250 g",
+     "prezzo_eur": 21.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Scampi piccoli/medi. Bennet scampi 26/28 congelati (taglia grande) a 53,80-61,80 EUR/kg non inclusi. Solo 2 rilevazioni. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "coniglio_it",
+   "name_it": "Coniglio",
+   "prezzo_eur": 9.93,
+   "unita": "kg",
+   "peso_pezzo_g": 1200,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/pam-coniglio-intero-360822",
+     "prodotto": "Coniglio intero 1650 g",
+     "prezzo_eur": 9.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/CARNE-DI-CONIGLIO/CONIGLIO-BANCHETTO/p/P_0145938",
+     "prodotto": "Coniglio 1500 g",
+     "prezzo_eur": 9.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/brembate/coniglio-intero",
+     "prodotto": "Coniglio intero (Brembate)",
+     "prezzo_eur": 9.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Coniglio intero fresco, prezzo al kg comprensivo di ossa e parti non edibili. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "rombo_it",
+   "name_it": "Rombo",
+   "prezzo_eur": 26.57,
+   "unita": "kg",
+   "peso_pezzo_g": 180,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/rombo-chiodato-allevato-411166",
+     "prodotto": "Rombo chiodato allevato 750 g",
+     "prezzo_eur": 24.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/seriate/rombo-chiodato",
+     "prodotto": "Rombo chiodato (Seriate)",
+     "prezzo_eur": 21.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/rombo-chiodato-1-kg/2073500000000.html",
+     "prodotto": "Rombo chiodato 1 kg (Portogallo)",
+     "prezzo_eur": 32.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Rombo chiodato INTERO fresco. Pagina Carrefour segnalata 'non disponibile'. Iper varia 15,90-23,90 tra negozi. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "baccala_it",
+   "name_it": "Baccalà",
+   "prezzo_eur": 32.33,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/filetto-di-baccala-ammollato/2121309000000.html",
+     "prodotto": "Banco Pescheria Filetto di baccala' ammollato",
+     "prezzo_eur": 29.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/PESCE/BACCALA-E-ALTRI-PESCI-SALATI/F-TO-BACCALA-AMM-MONTI/p/P_0855635",
+     "prodotto": "Filetto baccala' ammollato Monti 400 g (13,90 EUR)",
+     "prezzo_eur": 34.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "FILETTO di baccala' AMMOLLATO (pronto da cuocere). Solo 2 rilevazioni. Baccala' secco con spina 17,90-22,90. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "168249",
+   "name_it": "Lonza maiale magra",
+   "prezzo_eur": 10.74,
+   "unita": "kg",
+   "peso_pezzo_g": 180,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/lonza-di-suino-a-tranci-confezione-risparmio/2100850000000.html",
+     "prodotto": "Banco Macelleria Lonza di suino a tranci conf. risparmio 0,9 kg",
+     "prezzo_eur": 8.58,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/CARNE-DI-MAIALE/LONZA-A-FETTE-SUINO-FV/p/P_0132365",
+     "prodotto": "Lonza a fette suino italiano Filiera Valore",
+     "prezzo_eur": 10.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/seriate/suino",
+     "prodotto": "Lonza fette di suino",
+     "prezzo_eur": 10.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/c/maiale--020301",
+     "prodotto": "Lonza fettine sottili 200 g",
+     "prezzo_eur": 12.5,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Lonza di maiale magra: stesse rilevazioni di 'Lonza di maiale'. Il filetto di suino (tenderloin) non ha un prezzo trovato online. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "capesante_it",
+   "name_it": "Capesante",
+   "prezzo_eur": 21.9,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/prodotto/cappesante-atlantiche-mezzo-guscio-2-pezzi-410892",
+     "prodotto": "Cappesante atlantiche mezzo guscio 2 pezzi 350 g",
+     "prezzo_eur": 23.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/cappesante-atlantiche-mezzo-guscio-pescato-oceano-atlantico-con-draghe/2002657000000.html",
+     "prodotto": "Cappesante atlantiche mezzo guscio",
+     "prezzo_eur": 19.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Capesante a MEZZO GUSCIO (peso lordo con guscio, la polpa e' molto meno). Pam variava 23,90-27,90 tra schede. Carrefour 'non disponibile'. Solo 2 rilevazioni. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "granchio_it",
+   "name_it": "Granchio",
+   "prezzo_eur": 22.43,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/20135/prodotto/captain-byrd-polpa-di-granchio-al-naturale-346839",
+     "prodotto": "Captain Byrd polpa di granchio al naturale 200 g",
+     "prezzo_eur": 24.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/captain-byrd-polpa-di-granchio-al-naturale-200-g/5410238001048.html",
+     "prodotto": "Captain Byrd polpa di granchio al naturale",
+     "prezzo_eur": 19.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": true,
+   "stagionale": false,
+   "note": "POLPA di granchio in scatola al naturale usata come analogia (granchio fresco/cotto non trovato). Bennet Smeralda 46,47, altre marche fino a 64. Solo 2 rilevazioni. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "fegato_vitello_it",
+   "name_it": "Fegato di vitello",
+   "prezzo_eur": 17.26,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Bennet spesa online",
+     "link": "https://www.bennet.com/Categories/CARNE-E-PESCE/CARNE/CARNE-DI-VITELLO/FEGATO-VLL-PREZZO-BASS/p/P_0127373",
+     "prodotto": "Fegato di vitello 500 g",
+     "prezzo_eur": 14.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/20147/carne_5361?sort=description",
+     "prodotto": "Fegato di vitello 300 g",
+     "prezzo_eur": 18.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Iper Drive",
+     "link": "https://iperdrive.iper.it/spesa-online/it/solbiate/fegato-di-vitello",
+     "prodotto": "Fegato di vitello (Solbiate)",
+     "prezzo_eur": 17.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Fegato di vitello fresco. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  },
+  {
+   "food_id": "tacchino_macinato_it",
+   "name_it": "Tacchino macinato",
+   "prezzo_eur": 11.44,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/carne/tacchino-e-coniglio/",
+     "prodotto": "Amadori macinato fine di tacchino 270 g (2,99 EUR, promo da 3,99)",
+     "prezzo_eur": 11.07,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Pam a Casa",
+     "link": "https://pamacasa.pampanorama.it/spesa-consegna-domicilio/16144/carne_5361?d=1&sort=umprice",
+     "prodotto": "Amadori macinato di tacchino senza glutine 270 g",
+     "prezzo_eur": 11.81,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Macinato di tacchino Amadori 270 g (solo marca di marca). Il prezzo Carrefour e' in promozione (prezzo pieno 3,99 EUR per 270 g = 14,78 EUR/kg). Solo 2 rilevazioni. Mese rilevazione: dicembre 2026 (schede prodotto lette online, senza data di pubblicazione)."
+  }
+ ],
+ "senza_prezzo": [
+  {
+   "food_id": "sgombro_it",
+   "name_it": "Sgombro",
+   "motivo": "Solo sgombro in scatola trovato (6-46 EUR/kg); nessun prezzo per sgombro fresco intero su Carrefour, Bennet, Pam, Iper, Conad."
+  },
+  {
+   "food_id": "salmone_selvaggio_it",
+   "name_it": "Salmone selvaggio",
+   "motivo": "Solo salmone selvaggio affumicato/carpaccio/in scatola (60-100 EUR/kg); nessun filetto fresco di salmone selvaggio trovato su Carrefour, Bennet, Pam, Iper."
+  },
+  {
+   "food_id": "manzo_magro_arg_it",
+   "name_it": "Manzo magro",
+   "motivo": "'Taglio argentino' non e' un taglio identificabile in vendita; nessuna scheda prodotto corrispondente trovata."
+  },
+  {
+   "food_id": "cinghiale_it",
+   "name_it": "Cinghiale",
+   "motivo": "Nessuna carne di cinghiale cruda fresca trovata; solo ragu' pronti e bocconcini surgelati (Bennet, 26,98 EUR/kg, una sola fonte e preparato non chiaramente crudo)."
+  },
+  {
+   "food_id": "acciughe_it",
+   "name_it": "Acciughe",
+   "motivo": "Alici fresche non trovate. Filetti sott'olio solo su Carrefour (40,96-47,60 EUR/kg), una sola catena e forma incerta (fresche o sott'olio) per la ricetta."
+  }
+ ],
+ "fonti_usate": [
+  "carrefour.it spesa online: schede prodotto e categorie carne e pesce con prezzo al kg (molte schede segnalate non disponibili ma con prezzo)",
+  "bennet.com spesa online: schede prodotto carne, pesce fresco e surgelato, scatolame",
+  "pamacasa.pampanorama.it (Pam a Casa): schede prodotto, prezzi a peso variabile; alcune pagine mostrano prezzi diversi tra negozi",
+  "iperdrive.iper.it (Iper): schede prodotto carne e pesce, prezzi variabili per punto vendita",
+  "spesaonline.conad.it: categorie pesce surgelato e maiale",
+  "spesaonline.esselunga.it: scheda cozze 1 kg (letta dai risultati di ricerca, pagina non apribile)",
+  "Nota: osservaprezzi MIMIT/ISMEA/ISTAT cercati ma senza prezzi al kg al consumo per questi prodotti"
+ ]
+}

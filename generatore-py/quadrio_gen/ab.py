@@ -185,6 +185,8 @@ class ModelloAB(Settimana):
   super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti,escludi_non_graditi=step==0)
   self.aggiungi_ab()
   if not diagnostica:
+   from .budget_ab import aggiungi_vincolo as vincolo_budget
+   vincolo_budget(self)
    self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
 
  def pasto(self,g,pasto):

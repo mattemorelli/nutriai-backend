@@ -1,0 +1,127 @@
+[
+ {
+  "food_id": "ciliegie_it",
+  "name_it": "Ciliegie",
+  "motivo": "nessun prezzo medio al consumo trovato. Coldiretti Verona (giugno 2026) cita confezioni fino a 13,30 euro/kg in alcuni negozi (valore massimo, non medio) e vendita diretta a circa 5 euro/kg; ingrosso nazionale 2-5 euro/kg (27 giugno 2026) non usabile. Nessuna scheda Everli o Carrefour di ciliegie fresche."
+ },
+ {
+  "food_id": "170419",
+  "name_it": "Piselli freschi",
+  "motivo": "nessuna fonte al consumo trovata dopo ricerca su Carrefour online, Everli, Open Food Facts Prices, articoli di stampa 2026: i soli prezzi 2026 sono all'ingrosso (listino camerale maggio 2026 4,00-5,00 euro/kg, borsa Caserta) e non vanno usati."
+ },
+ {
+  "food_id": "crescione_it",
+  "name_it": "Crescione",
+  "motivo": "nessuna fonte trovata: assente su Carrefour online e Everli (nessun prezzo letto) e su Open Food Facts Prices Italia."
+ },
+ {
+  "food_id": "anguria_it",
+  "name_it": "Anguria",
+  "motivo": "nessun prezzo pieno al consumo trovato. Solo offerte estate 2026 da volantini citati nei risultati di ricerca, non aperti direttamente: Conad 0,59 euro/kg (giugno 2026), Lidl Perla Nera 1,15 euro a pezzo in sconto. Everli 'Anguria a fette' 1,65 euro a pezzo senza peso. Prezzi all'ingrosso 0,70-0,90 euro/kg non usati."
+ },
+ {
+  "food_id": "cavolo_rapa_it",
+  "name_it": "Cavolo rapa",
+  "motivo": "nessuna fonte italiana al consumo: scheda Everli senza prezzo; Open Food Facts Prices ha solo prezzi di Germania e Francia."
+ },
+ {
+  "food_id": "taccole_it",
+  "name_it": "Taccole",
+  "motivo": "nessuna fonte trovata: scheda Everli 'Fagioli taccole verdi' senza prezzo; assenti su Carrefour online."
+ },
+ {
+  "food_id": "funghi_porcini_it",
+  "name_it": "Funghi porcini freschi",
+  "motivo": "nessun prezzo letto: Cortilia ha porcini freschi italiani 500 g ma la pagina carica il prezzo via JavaScript; Everli 'Funghi Porcini a fette' e 'Porcini' senza prezzo; Carrefour solo surgelati (non lo stesso prodotto)."
+ },
+ {
+  "food_id": "salmone_selvaggio_it",
+  "name_it": "Salmone selvaggio",
+  "motivo": "Solo salmone selvaggio affumicato/carpaccio/in scatola (60-100 EUR/kg); nessun filetto fresco di salmone selvaggio trovato su Carrefour, Bennet, Pam, Iper."
+ },
+ {
+  "food_id": "manzo_magro_arg_it",
+  "name_it": "Manzo magro",
+  "motivo": "'Taglio argentino' non e' un taglio identificabile in vendita; nessuna scheda prodotto corrispondente trovata."
+ },
+ {
+  "food_id": "asparagi_it",
+  "name_it": "Asparagi verdi",
+  "motivo": "nessun prezzo al consumo 2026 trovato: schede Everli (Coop, Conad, Futuragri) senza prezzo; scheda 'Asparagi Italia' a 2,15 euro per 1,5 kg palesemente incoerente, non usata; solo listini all'ingrosso (aprile 2026, 10-13 euro/kg) non utilizzabili."
+ },
+ {
+  "food_id": "cinghiale_it",
+  "name_it": "Cinghiale",
+  "motivo": "Nessuna carne di cinghiale cruda fresca trovata; solo ragu' pronti e bocconcini surgelati (Bennet, 26,98 EUR/kg, una sola fonte e preparato non chiaramente crudo)."
+ },
+ {
+  "food_id": "acciughe_it",
+  "name_it": "Acciughe",
+  "motivo": "Alici fresche non trovate. Filetti sott'olio solo su Carrefour (40,96-47,60 EUR/kg), una sola catena e forma incerta (fresche o sott'olio) per la ricetta."
+ },
+ {
+  "food_id": "friselle_it",
+  "name_it": "Friselle",
+  "motivo": "Solo Friselline bio Libera Terra 250 g in offerta (7,96/kg, da 9,96) su Coop; prodotto bio e scontato, non usato."
+ },
+ {
+  "food_id": "albicocche_secche_it",
+  "name_it": "Albicocche secche",
+  "motivo": "Nessuna albicocca secca trovata nei listini Carrefour (frutta secca) e Coop aperti; prezzo non verificabile."
+ },
+ {
+  "food_id": "semi_lino_it",
+  "name_it": "Semi di lino",
+  "motivo": "Carrefour ha solo semi di lino tostati bio senza prezzo letto; Coop non aperto; nessuna rilevazione."
+ },
+ {
+  "food_id": "crema_riso_it",
+  "name_it": "Crema di riso, in polvere",
+  "motivo": "Crema di riso in polvere: nessun prodotto trovato nei listini aperti."
+ },
+ {
+  "food_id": "cocco_it",
+  "name_it": "Cocco fresco",
+  "motivo": "su Carrefour solo 'Cocco da bere' (McGarlet, 6,10 euro/kg, noce verde per bere), prodotto diverso dal cocco fresco; altre fonti non trovate"
+ },
+ {
+  "food_id": "167557",
+  "name_it": "Gallette di riso sesamo",
+  "motivo": "Gallette di riso al sesamo non trovate nei listini aperti (Carrefour, Coop)."
+ },
+ {
+  "food_id": "maggiorana_it",
+  "name_it": "Maggiorana",
+  "motivo": "maggiorana fresca: non presente nei listini di Coop a casa, Carrefour, Despar."
+ },
+ {
+  "food_id": "scorza_limone_it",
+  "name_it": "Scorza di limone",
+  "motivo": "non e un prodotto venduto a parte; derivabile dal limone ma nessuna fonte di resa verificata"
+ },
+ {
+  "food_id": "171719",
+  "name_it": "Ciliegie dolci",
+  "motivo": "come ciliegie_it: nessun prezzo medio al consumo trovato (solo massimo 13,30 euro/kg citato da Coldiretti Verona, giugno 2026, e prezzi all'ingrosso)."
+ },
+ {
+  "food_id": "169092",
+  "name_it": "Melone cantalupo",
+  "motivo": "su Carrefour solo melone gialletto (venduto come 'Melone'); cantalupo assente a dicembre, nessuna altra fonte"
+ },
+ {
+  "food_id": "fichi_it",
+  "name_it": "Fichi freschi",
+  "motivo": "assenti nel catalogo Carrefour del 2026-12-10 (fuori stagione); nessun'altra fonte trovata"
+ },
+ {
+  "food_id": "papaya_it",
+  "name_it": "Papaya",
+  "motivo": "assente nel catalogo Carrefour del 2026-12-10; nessun'altra fonte trovata"
+ },
+ {
+  "food_id": "173177",
+  "name_it": "Proteine del siero di latte",
+  "motivo": "Nessun isolato di siero in polvere da 400 g con prezzo chiaro nei supermercati online (Carrefour, Coop, Conad, Esselunga). Trovati solo Enervit 100% Whey concentrato 420 g a circa 58-60 EUR/kg (Carrefour), prodotto diverso: non usato."
+ }
+]

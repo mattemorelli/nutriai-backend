@@ -31,6 +31,8 @@ def prepara_richiesta(request,cat):
  if 'prepara_sostituzioni'in request and not isinstance(request['prepara_sostituzioni'],bool):raise ValueError('prepara_sostituzioni deve essere un booleano')
  if 'riuso_ingredienti'in request and not isinstance(request['riuso_ingredienti'],bool):raise ValueError('riuso_ingredienti deve essere un booleano')
  p=copy.deepcopy(request['profilo']);p['kcal']=request['kcal'];verifica_profilo(p)
+ from .budget_ab import leggi_richiesta as verifica_budget
+ verifica_budget(p)
  if 'bloccati'in request:p['bloccati']=copy.deepcopy(request['bloccati'])
  from .blocchi_ab import normalizza as normalizza_blocchi
  normalizza_blocchi(p.get('bloccati',[]))
@@ -92,6 +94,10 @@ def completa_piano(request,w,start,scadenza,out,solver):
   from .riuso_ab import ottimizza as riuso_ingredienti
   out,solver=riuso_ingredienti(w,solver,out,scadenza)
   out['tempo_ms']=(time.monotonic()-start)*1000
+ if 'budget_settimanale_eur'in w.profilo:
+  # Budget facoltativo, spento di default: vedi budget_ab.py.
+  from .budget_ab import annota as annota_budget
+  out=annota_budget(out,w.profilo)
  if request.get('prepara_sostituzioni',False):
   from .sostituzioni_ab import registra as prepara_sessione
   out['sessione_sostituzioni']=prepara_sessione(w,solver,out)

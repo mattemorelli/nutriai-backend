@@ -1,0 +1,12 @@
+basso=banco/risultati/2026-12-10-1704
+basso=banco/risultati/2026-12-10-1722
+basso=banco/risultati/2026-12-10-1739
+basso=banco/risultati/2026-12-10-1758
+medio=banco/risultati/2026-12-10-1815
+medio=banco/risultati/2026-12-10-1828
+medio=banco/risultati/2026-12-10-1842
+medio=banco/risultati/2026-12-10-1857
+alto=banco/risultati/2026-12-10-1910
+alto=banco/risultati/2026-12-10-1924
+alto=banco/risultati/2026-12-10-1938
+alto=banco/risultati/2026-12-10-1953

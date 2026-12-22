@@ -1,0 +1,122 @@
+[
+ {
+  "catena": "Eurospin",
+  "coefficiente": 0.865,
+  "indice_altroconsumo": 100,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, diretto. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Lidl",
+  "coefficiente": 0.882,
+  "indice_altroconsumo": 102,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, diretto. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Aldi",
+  "coefficiente": 0.891,
+  "indice_altroconsumo": 103,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, diretto. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "MD",
+  "coefficiente": 0.908,
+  "indice_altroconsumo": 105,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, diretto. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Penny",
+  "coefficiente": 0.934,
+  "indice_altroconsumo": 108,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, diretto. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Coop",
+  "coefficiente": 1.042,
+  "indice_altroconsumo": 120.5,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, media formati: Coop 124, Ipercoop 117. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Esselunga",
+  "coefficiente": 1.046,
+  "indice_altroconsumo": 121,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, media formati: Esselunga 122, Superstore 120. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Despar",
+  "coefficiente": 1.089,
+  "indice_altroconsumo": 126,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, media formati: Interspar 118, Eurospar 134. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Conad",
+  "coefficiente": 1.101,
+  "indice_altroconsumo": 127.3,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, media formati: Conad 130, Spazio Conad 123, Superstore 129. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Selex",
+  "coefficiente": 1.12,
+  "indice_altroconsumo": 129.5,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, gruppo: indice di Famila (socio Selex). Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Carrefour",
+  "coefficiente": 1.124,
+  "indice_altroconsumo": 130,
+  "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/news/indagine-supermercati-convenienti-2026",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, media formati: Carrefour 125, Market 135. Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Iper",
+  "coefficiente": 1.163,
+  "indice_altroconsumo": 134.5,
+  "fonte": "migrazioni/2026-09-29-rilevazioni-prezzi.sql",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, rilevazione Quadrio 2026-09-29 (tabella rilevazioni_prezzi). Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Unes",
+  "coefficiente": 1.242,
+  "indice_altroconsumo": 143.7,
+  "fonte": "migrazioni/2026-09-29-rilevazioni-prezzi.sql",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, rilevazione Quadrio 2026-09-29 (tabella rilevazioni_prezzi). Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Crai",
+  "coefficiente": 1.566,
+  "indice_altroconsumo": 181.1,
+  "fonte": "migrazioni/2026-09-29-rilevazioni-prezzi.sql",
+  "anno": 2026,
+  "note": "Indice classifica 'prodotti più economici' 2026, rilevazione Quadrio 2026-09-29 (tabella rilevazioni_prezzi). Coefficiente = indice / media degli 11 indici Altroconsumo (115.66)."
+ },
+ {
+  "catena": "Listini rilevati",
+  "coefficiente": 1.097,
+  "indice_altroconsumo": 126.88,
+  "fonte": "calcolo da prezzi/ricerca",
+  "anno": 2026,
+  "note": "Livello dei listini da cui vengono i prezzi di prezzi_alimenti (media degli indici delle catene, pesata sulle 441 rilevazioni con indice). prezzo medio italiano = prezzo_eur / questo coefficiente."
+ }
+]

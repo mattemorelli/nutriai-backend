@@ -1,0 +1,602 @@
+{
+ "gruppo": "latticini-uova",
+ "data_consegna": "2026-12-10",
+ "prezzi": [
+  {
+   "food_id": "latte_ps_it",
+   "name_it": "Latte parzialmente scremato",
+   "prezzo_eur": 1.08,
+   "unita": "litro",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/p/conad-buono-dal-gusto-leggero-latte-uht-parzialmente-scremato-1-l--262867",
+     "prodotto": "Conad latte UHT parzialmente scremato 1 L",
+     "prezzo_eur": 0.89,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/latte/lunga-conservazione/",
+     "prodotto": "Coop latte UHT parzialmente scremato 1 lt",
+     "prezzo_eur": 0.97,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/uova-latte-e-latticini/latte/latte-uht/",
+     "prodotto": "Carrefour Classic latte UHT parzialmente scremato 1 L",
+     "prezzo_eur": 1.39,
+     "unita": "litro",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "UHT marca del distributore, 1 L. Carrefour Classic e Conad segnati 'non disponibile' sulla pagina online ma con prezzo esposto. Controllo: Altroconsumo aprile 2025 Conad 0,99, Esselunga circa 1,17, Carrefour circa 1,19. Il Conad a 0,89 e' prezzo basso (possibile promo)."
+  },
+  {
+   "food_id": "uovo_grande_it",
+   "name_it": "Uovo",
+   "prezzo_eur": 0.26,
+   "unita": "pezzo",
+   "peso_pezzo_g": 58,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/uova-latte-e-latticini/uova/",
+     "prodotto": "Carrefour Classic 6 uova fresche categoria A Medie (1,69 EUR/6)",
+     "prezzo_eur": 0.2817,
+     "unita": "pezzo",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/p/conad-percorso-qualita-6-uova-fresche-medie-da-galline-allevate-a-terra--349582",
+     "prodotto": "Conad Percorso Qualita' 6 uova fresche medie a terra (1,79 EUR/6)",
+     "prezzo_eur": 0.2983,
+     "unita": "pezzo",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/uova/",
+     "prodotto": "L'Uovo del Podere 10 uova medie a terra (2,09 EUR/10)",
+     "prezzo_eur": 0.209,
+     "unita": "pezzo",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni, prezzo per 1 uovo",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Calcolato da confezioni di uova medie (M, 53-63 g) allevate a terra: Carrefour 6 uova 1,69; Conad 6 uova 1,79 (pagina 'esaurito'); Coop L'Uovo del Podere 10 uova 2,09. Il catalogo dice 'uovo grande' ma il peso 55 g corrisponde alla M. Altre: Carrefour Classic L 6 uova 1,89, le Naturelle M 6 uova 1,59 (offerta), Coop 6 grandi 2,17. MIMIT/Il Fatto Alimentare: primo prezzo 6 uova Milano 1,99 (dic 2025-mar 2026). Prezzi in rialzo per aviaria."
+  },
+  {
+   "food_id": "169868",
+   "name_it": "Latte scremato",
+   "prezzo_eur": 1.2,
+   "unita": "litro",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/c/latte--0404",
+     "prodotto": "CONAD Buono e Senza Grassi latte UHT scremato 1 L",
+     "prezzo_eur": 0.89,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/latte/lunga-conservazione/",
+     "prodotto": "Coop latte scremato a lunga conservazione 500 ml (1,50 EUR/L)",
+     "prezzo_eur": 1.5,
+     "unita": "litro",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni (1,195 arrotondato a 1,20)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Coop solo in formato 500 ml (piu' caro al litro): sposta la media verso l'alto. Carrefour: nessun scremato a marchio proprio in pagina."
+  },
+  {
+   "food_id": "latte_capra_it",
+   "name_it": "Latte di capra",
+   "prezzo_eur": 2.98,
+   "unita": "litro",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-classic-latte-uht-di-capra-parzialmente-scremato-1000-ml/8012666072309.html",
+     "prodotto": "Carrefour Classic latte UHT di capra parzialmente scremato 1 L",
+     "prezzo_eur": 2.99,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/latte/lunga-conservazione/0100103518600.html",
+     "prodotto": "Latte di capra intero UHT 1 lt",
+     "prezzo_eur": 2.97,
+     "unita": "litro",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "UHT. Carrefour parzialmente scremato, Coop intero. Un risultato di ricerca indicava Coop PS a 1,99/L ma non confermato, non usato. Carrefour segnato non disponibile."
+  },
+  {
+   "food_id": "latte_soia_it",
+   "name_it": "Latte di soia non zuccherato",
+   "prezzo_eur": 1.84,
+   "unita": "litro",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-sensation-zero-zuccheri-soia-1-l/8012666071074.html",
+     "prodotto": "Carrefour Sensation Zero Zuccheri Soia 1 L",
+     "prezzo_eur": 1.89,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/acqua-succhi-e-bibite/bevande-vegetali/soia/",
+     "prodotto": "Alpro bevanda di soia senza zuccheri 1 lt",
+     "prezzo_eur": 1.78,
+     "unita": "litro",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni (1,835 arrotondato a 1,84)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Marca del distributore (Carrefour) e marca nota in sconto (Alpro su Coop). Alpro su Carrefour 2,69/L."
+  },
+  {
+   "food_id": "latte_mandorla_it",
+   "name_it": "Latte di mandorla",
+   "prezzo_eur": 2.01,
+   "unita": "litro",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/uova-latte-e-latticini/latte/bevande-vegetali/",
+     "prodotto": "Carrefour Sensation Zero Zuccheri Mandorla Tostata 1 L",
+     "prezzo_eur": 1.89,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/acqua-succhi-e-bibite/bevande-vegetali/mandorla/",
+     "prodotto": "Coop bevanda di mandorla barista senza zuccheri aggiunti 1 lt",
+     "prezzo_eur": 1.99,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/acqua-succhi-e-bibite/bevande-vegetali/mandorla/",
+     "prodotto": "Alpro bevanda di mandorla senza zuccheri 1 lt",
+     "prezzo_eur": 2.15,
+     "unita": "litro",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prodotti senza zuccheri; Alpro/Bjorg su Carrefour 3,05-3,19/L (non usati). Conad Barista Mandorla 1,69 (non usato, tipo barista)."
+  },
+  {
+   "food_id": "171284",
+   "name_it": "Yogurt bianco",
+   "prezzo_eur": 2.39,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-classic-yogurt-intero-bianco-al-naturale-500-g/8012666043569.html",
+     "prodotto": "Carrefour Classic yogurt intero bianco 500 g",
+     "prezzo_eur": 2.58,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/uova-latte-e-latticini/yogurt/yogurt-bianco/",
+     "prodotto": "Simpl yogurt bianco intero 500 g",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/yogurt-e-dessert/yogurt-intero-bianco/",
+     "prodotto": "Coop yogurt intero bianco 500 gr",
+     "prezzo_eur": 2.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni (2,3867)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Yogurt intero bianco vasetto 500 g, marche del distributore. Prezzo al kg."
+  },
+  {
+   "food_id": "yogurt_magro_it",
+   "name_it": "Yogurt magro",
+   "prezzo_eur": 2.62,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-classic-yogurt-magro-bianco-2-x-125-g/8012666012176.html",
+     "prodotto": "Carrefour Classic yogurt magro bianco 2 x 125 g",
+     "prezzo_eur": 3.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/yogurt-e-dessert/yogurt-magro-bianco/",
+     "prodotto": "Coop yogurt bianco magro 2 pz da 125 gr (0,56 EUR)",
+     "prezzo_eur": 2.24,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg da confezione 2 x 125 g. Coop 2,24 da risultato di ricerca (anche 2,76 per altra confezione Coop). Sterzing Vipiteno 3,56."
+  },
+  {
+   "food_id": "171304",
+   "name_it": "Yogurt greco",
+   "prezzo_eur": 6.44,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/yogurt-e-dessert/yogurt-greco/",
+     "prodotto": "Coop Fior Fiore yogurt greco intero bianco 150 g",
+     "prezzo_eur": 4.93,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/uova-latte-e-latticini/yogurt/yogurt-bianco/",
+     "prodotto": "Carrefour Extra yogurt greco intero bianco 170 g",
+     "prezzo_eur": 7.94,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni (6,435 arrotondato a 6,44)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": true,
+   "stagionale": false,
+   "note": "Solo vasetti piccoli (150-170 g): al kg costano piu' dei formati da 500 g (Carrefour Extra magro 500 g 5,98/kg; 1 kg 4,99/kg). Prezzo probabilmente sovrastimato per il formato 500 g del catalogo, ma letto da fonte."
+  },
+  {
+   "food_id": "yogurt_soia_it",
+   "name_it": "Yogurt di soia",
+   "prezzo_eur": 5.12,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/uova-latte-e-latticini/yogurt-e-dessert/yogurt-salutistici-e-proteici/0100692630300.html",
+     "prodotto": "Coop alternativa vegetale allo yogurt di soia bianco cremoso 2 x 125 g",
+     "prezzo_eur": 3.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/valsoia-bonta-e-salute-yosoi-bianco-cremoso-2-x-125-g/8006040414069.html",
+     "prodotto": "Valsoia Yosoi bianco cremoso 2 x 125 g",
+     "prezzo_eur": 6.36,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg da confezione 2 x 125 g. Carrefour segnato non disponibile."
+  },
+  {
+   "food_id": "ricotta_it",
+   "name_it": "Ricotta",
+   "prezzo_eur": 4.36,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/salumi-e-formaggi/formaggi/ricotta-e-formaggi-spalmabili/",
+     "prodotto": "Optimus ricotta fresca 250 g",
+     "prezzo_eur": 5.56,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/salumi-e-formaggi/formaggi-confezionati/ricotta/",
+     "prodotto": "Coop ricotta 250 gr",
+     "prezzo_eur": 3.16,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/p/conad-ricotta-250-g--296138",
+     "prodotto": "Conad ricotta fresca 250 g",
+     "prezzo_eur": 4.36,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Ricotta vaschetta 250 g, prezzo al kg. Carrefour Optimus e Galbani 5,56; Coop Galbani 3,24."
+  },
+  {
+   "food_id": "mascarpone_it",
+   "name_it": "Mascarpone",
+   "prezzo_eur": 8.95,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/salumi-e-formaggi/formaggi-confezionati/mascarpone/",
+     "prodotto": "Coop mascarpone 250 g (2,23 EUR)",
+     "prezzo_eur": 8.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/salumi-e-formaggi/formaggi/ricotta-e-formaggi-spalmabili/",
+     "prodotto": "Polenghi Lombardo mascarpone 250 g",
+     "prezzo_eur": 8.76,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/salumi-e-formaggi/formaggi/ricotta-e-formaggi-spalmabili/",
+     "prodotto": "Terre d'Italia mascarpone 250 g",
+     "prezzo_eur": 9.16,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni (8,9467)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Vaschetta 250 g. Coop da risultato di ricerca. Optimus 250 g 11,96; Coop Spesotti 6,32. Solo 2 catene."
+  },
+  {
+   "food_id": "170845",
+   "name_it": "Mozzarella",
+   "prezzo_eur": 12.29,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/salumi-e-formaggi/formaggi/mozzarella/",
+     "prodotto": "Carrefour Classic mozzarella 3 x 125 g",
+     "prezzo_eur": 7.97,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/vallelata-fior-di-latte-mozzarella-125-g/0000080483113.html",
+     "prodotto": "Vallelata fior di latte 125 g",
+     "prezzo_eur": 14.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/salumi-e-formaggi/formaggi-confezionati/mozzarelle/",
+     "prodotto": "Vallelata mozzarella fior di latte 125 g",
+     "prezzo_eur": 12.72,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/salumi-e-formaggi/formaggi-confezionati/mozzarelle/0100112738000.html",
+     "prodotto": "Mila mozzarella fior di latte 125 g",
+     "prezzo_eur": 14.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni (12,2925)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Mozzarella vaccina/fior di latte da busta, escluse bufala e senza lattosio. Range ampio 7,97-14,48 tra marca propria e marche nazionali; Galbani Santa Lucia 12,24."
+  },
+  {
+   "food_id": "170848",
+   "name_it": "Parmigiano Reggiano",
+   "prezzo_eur": 26.58,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/salumi-e-formaggi/formaggi-confezionati/grana-e-parmigiano/0100448166900.html",
+     "prodotto": "Parmigiano Reggiano DOP oltre 24 mesi 300 g",
+     "prezzo_eur": 26.53,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-parmigiano-reggiano-dop-stagionatura-minimo-24-mesi-300-g/8012666048373.html",
+     "prodotto": "Carrefour Extra Parmigiano Reggiano DOP min. 24 mesi 300 g",
+     "prezzo_eur": 26.63,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Pezzo confezionato 300 g stagionato 24+ mesi. Controllo: Coop 250 g 23,88; Carrefour Banco 22 mesi 1 kg 19,90; Conad 100 g 21,90 (pagina Conad 24 mesi senza prezzo). Carrefour segnato non disponibile."
+  },
+  {
+   "food_id": "parmigiano_it",
+   "name_it": "Parmigiano",
+   "prezzo_eur": 26.58,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/salumi-e-formaggi/formaggi-confezionati/grana-e-parmigiano/0100448166900.html",
+     "prodotto": "Parmigiano Reggiano DOP oltre 24 mesi 300 g",
+     "prezzo_eur": 26.53,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carrefour-parmigiano-reggiano-dop-stagionatura-minimo-24-mesi-300-g/8012666048373.html",
+     "prodotto": "Carrefour Extra Parmigiano Reggiano DOP min. 24 mesi 300 g",
+     "prezzo_eur": 26.63,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Stesso prodotto di 'Parmigiano Reggiano' (170848): stesse rilevazioni."
+  },
+  {
+   "food_id": "pecorino_it",
+   "name_it": "Pecorino",
+   "prezzo_eur": 21.93,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/salumi-e-formaggi/formaggi/formaggi-stagionati/",
+     "prodotto": "Carrefour Pecorino Romano DOP 300 g",
+     "prezzo_eur": 22.5,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/salumi-e-formaggi/formaggi-confezionati/formaggi-stagionati/0100685862400.html",
+     "prodotto": "Pecorino Romano DOP 250 gr (5,34 EUR)",
+     "prezzo_eur": 21.36,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni (21,93)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Pecorino Romano DOP a pezzo. Altri pecorini Carrefour (Terre d'Italia dolce/maturo/toscano) 21,50-24,50. Coop da risultato di ricerca."
+  },
+  {
+   "food_id": "gelato_it",
+   "name_it": "Gelato alla vaniglia",
+   "prezzo_eur": 7.99,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "UniCoop Firenze (Coop)",
+     "link": "https://prenotalaspesa.coopfirenze.it/surgelati-e-gelati/gelati/barattoli-e-vaschette/0100489476600.html",
+     "prodotto": "Gelato alla vaniglia 300 gr",
+     "prezzo_eur": 10.83,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/p/carte-d-or-la-gelateria-vaniglia-nocciola-1-kg/8711327576193.html",
+     "prodotto": "Carte d'Or vaniglia nocciola 1 kg",
+     "prezzo_eur": 7.15,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Conad spesa online",
+     "link": "https://spesaonline.conad.it/c/vaschette--110803",
+     "prodotto": "Conad Panna vaschetta 500 g",
+     "prezzo_eur": 5.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni (7,99)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": true,
+   "stagionale": false,
+   "note": "Vaschetta. Nessuna vaniglia Conad con prezzo: usata la panna Conad come analogo. Coop 300 g (formato piccolo, caro); Conad assortiti crema 1 kg 3,99. Range 5,98-10,83."
+  }
+ ],
+ "senza_prezzo": [
+  {
+   "food_id": "173177",
+   "name_it": "Proteine del siero di latte",
+   "motivo": "Nessun isolato di siero in polvere da 400 g con prezzo chiaro nei supermercati online (Carrefour, Coop, Conad, Esselunga). Trovati solo Enervit 100% Whey concentrato 420 g a circa 58-60 EUR/kg (Carrefour), prodotto diverso: non usato."
+  }
+ ],
+ "fonti_usate": [
+  "carrefour.it spesa online: listini latte UHT, uova, yogurt, ricotta/mascarpone, mozzarella, formaggi stagionati, bevande vegetali (prezzo e prezzo al kg; molti prodotti segnati 'non disponibile' ma con prezzo esposto)",
+  "prenotalaspesa.coopfirenze.it (UniCoop Firenze): listini latte, uova, yogurt, ricotta, grana/parmigiano, bevande vegetali, gelati",
+  "spesaonline.conad.it: latte, ricotta, uova, gelati, grana (prezzi di molte schede non mostrati)",
+  "ilfattoalimentare.it (uova, dati MIMIT; parmigiano grattugiato): solo controllo",
+  "altroconsumo.it test latte aprile 2025: solo controllo"
+ ]
+}

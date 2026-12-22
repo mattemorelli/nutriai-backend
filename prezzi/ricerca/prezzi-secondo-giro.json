@@ -1,0 +1,502 @@
+{
+  "gruppo": "secondo-giro",
+  "data_consegna": "2026-12-10",
+  "prezzi": [
+    {
+      "food_id": "169205",
+      "name_it": "Carciofo",
+      "prezzo_eur": 0.76,
+      "unita": "pezzo",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Everli (pagina prodotto) - Conad",
+          "link": "https://it.everli.com/it/p/prodotti/358504-carciofo",
+          "prodotto": "Ortofin Carciofo, 1 pz",
+          "prezzo_eur": 0.69,
+          "unita": "pezzo",
+          "data": "2026-11-10"
+        },
+        {
+          "fonte": "Everli (pagina prodotto)",
+          "link": "https://it.everli.com/it/p/prodotti/358502-carciofi-mammole-romane",
+          "prodotto": "Ortofin Carciofi Mammole Romane, 1 pz",
+          "prezzo_eur": 0.73,
+          "unita": "pezzo",
+          "data": "2026-11-10"
+        },
+        {
+          "fonte": "Everli (pagina prodotto) - Famila",
+          "link": "https://it.everli.com/it/p/prodotti/1231878-carciofi-mammole",
+          "prodotto": "Carciofi Mammole, 1 pz",
+          "prezzo_eur": 0.69,
+          "unita": "pezzo",
+          "data": "2026-11-10"
+        },
+        {
+          "fonte": "Everli (pagina prodotto)",
+          "link": "https://it.everli.com/it/p/prodotti/1258846-carciofi-mazzo",
+          "prodotto": "Carciofi Mazzo, 3 pezzi a 2,79 euro = 0,93 a pezzo",
+          "prezzo_eur": 0.93,
+          "unita": "pezzo",
+          "data": "2026-11-10"
+        }
+      ],
+      "metodo": "media semplice di 4 rilevazioni a pezzo",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": true,
+      "note": "Carciofi freschi a pezzo, spesa online via Everli (negozi Conad, Famila e altri), pagine datate 10 nov 2026; la stagione dei carciofi va da fine inverno a primavera, a dicembre i prezzi sono in genere piu alti: stagionale si. Altre schede Everli: mammole 0,55 euro per confezione da 150 g; carciofi senza spine 0,82 per 150 g; 10 pezzi a 4,00 euro. Il peso di un pezzo non e dichiarato in modo certo (le schede mostrano 150 g per un pezzo di mammola): peso_pezzo_g lasciato vuoto. Un articolo QuiFinanza (senza data) parla di circa 1,50 euro a pezzo al supermercato, non usato perche senza catena ne data."
+    },
+    {
+      "food_id": "rape_rosse_it",
+      "name_it": "Rape rosse",
+      "prezzo_eur": 3.41,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/ghisetti-i-presto-pronti-rape-rosse-pelate-500-g/8004458110061.html",
+          "prodotto": "Ghisetti I Presto Pronti Rape Rosse Pelate 500 g (precotte sottovuoto)",
+          "prezzo_eur": 3.1,
+          "unita": "kg",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Cortilia (scheda letta nei risultati di ricerca)",
+          "link": "https://www.cortilia.it/prodotti/barbabietole_068PROD1219",
+          "prodotto": "Barbabietole rosse con foglia fresche bio Italia 800 g, 3,72 euro/kg",
+          "prezzo_eur": 3.72,
+          "unita": "kg",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "media semplice di 2 rilevazioni (una precotta, una fresca bio)",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": true,
+      "stagionale": true,
+      "note": "Barbabietole/rape rosse: una rilevazione e precotta sottovuoto (Carrefour, 3,10 euro/kg), l'altra e fresca ma bio (Cortilia, 3,72 euro/kg, letta nel testo del risultato di ricerca perche la pagina e caricata via JavaScript). Media dei due, quindi prezzo_stimato true. Everli: Bianchi Barbabietole Rosse 1,29 euro a confezione (peso non indicato), non usata. Stesso prodotto per i due food_id."
+    },
+    {
+      "food_id": "barbabietole_it",
+      "name_it": "Barbabietole",
+      "prezzo_eur": 3.41,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/ghisetti-i-presto-pronti-rape-rosse-pelate-500-g/8004458110061.html",
+          "prodotto": "Ghisetti I Presto Pronti Rape Rosse Pelate 500 g (precotte sottovuoto)",
+          "prezzo_eur": 3.1,
+          "unita": "kg",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Cortilia (scheda letta nei risultati di ricerca)",
+          "link": "https://www.cortilia.it/prodotti/barbabietole_068PROD1219",
+          "prodotto": "Barbabietole rosse con foglia fresche bio Italia 800 g, 3,72 euro/kg",
+          "prezzo_eur": 3.72,
+          "unita": "kg",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "media semplice di 2 rilevazioni (una precotta, una fresca bio)",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": true,
+      "stagionale": true,
+      "note": "Barbabietole/rape rosse: una rilevazione e precotta sottovuoto (Carrefour, 3,10 euro/kg), l'altra e fresca ma bio (Cortilia, 3,72 euro/kg, letta nel testo del risultato di ricerca perche la pagina e caricata via JavaScript). Media dei due, quindi prezzo_stimato true. Everli: Bianchi Barbabietole Rosse 1,29 euro a confezione (peso non indicato), non usata. Stesso prodotto per i due food_id."
+    },
+    {
+      "food_id": "pesche_it",
+      "name_it": "Pesche",
+      "prezzo_eur": 2.12,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Open Food Facts Prices - Esselunga Marore (PR)",
+          "link": "https://prices.openfoodfacts.org/api/v1/prices/325924",
+          "prodotto": "Pesca polpa gialla O' Henry",
+          "prezzo_eur": 1.98,
+          "unita": "kg",
+          "data": "2026-09-05"
+        },
+        {
+          "fonte": "Open Food Facts Prices - Esselunga Marore (PR)",
+          "link": "https://prices.openfoodfacts.org/api/v1/prices/323402",
+          "prodotto": "Esselunga Pesche bianche",
+          "prezzo_eur": 2.25,
+          "unita": "kg",
+          "data": "2026-08-30"
+        }
+      ],
+      "metodo": "media semplice di 2 rilevazioni (pesca gialla e bianca, stessa catena)",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": true,
+      "note": "Prezzi al consumo non in offerta rilevati in negozio Esselunga a fine agosto e inizio settembre 2026 e inseriti da utenti di Open Food Facts Prices. Una sola catena. Stagionale si (estate)."
+    },
+    {
+      "food_id": "169928",
+      "name_it": "Pesche gialle",
+      "prezzo_eur": 1.98,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Open Food Facts Prices - Esselunga Marore (PR)",
+          "link": "https://prices.openfoodfacts.org/api/v1/prices/325924",
+          "prodotto": "Pesca polpa gialla O' Henry",
+          "prezzo_eur": 1.98,
+          "unita": "kg",
+          "data": "2026-09-05"
+        }
+      ],
+      "metodo": "1 rilevazione",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": true,
+      "note": "Pesca polpa gialla Esselunga, 5 settembre 2026, da Open Food Facts Prices (non in offerta). Una sola rilevazione. Stagionale si (estate). Per la pesca bianca vedi pesche_it."
+    },
+    {
+      "food_id": "174285",
+      "name_it": "Fagioli rossi",
+      "prezzo_eur": 6.64,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/bonduelle-legumeria-fagioli-rossi-3-x-160-g/3083680045087.html",
+          "prodotto": "Bonduelle Legumeria Fagioli Rossi 3 x 160 g, prezzo pieno barrato 2,49 euro su 375 g sgocciolati = 6,64 euro/kg (in offerta 1,99 euro = 5,31 euro/kg fino al 26/12/2026)",
+          "prezzo_eur": 6.64,
+          "unita": "kg",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "1 rilevazione, prezzo pieno barrato",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": false,
+      "note": "Fagioli rossi (kidney) in scatola/vasetto. Prezzo PIENO barrato (2,49 euro) diviso per il peso sgocciolato 375 g: 6,64 euro/kg di peso sgocciolato, cioe sciacquati e scolati. L'offerta attuale e 1,99 euro (5,31 euro/kg). Una sola rilevazione. Non usati: Cerreto Kidney Bio 500 g 7,16 euro/kg (bio); Esselunga fagioli rossi 3x380 g (prezzo non leggibile, pagina JavaScript)."
+    },
+    {
+      "food_id": "fagioli_rossi_scatola_sciacquati_it",
+      "name_it": "Fagioli rossi in scatola sciacquati",
+      "prezzo_eur": 6.64,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/bonduelle-legumeria-fagioli-rossi-3-x-160-g/3083680045087.html",
+          "prodotto": "Bonduelle Legumeria Fagioli Rossi 3 x 160 g, prezzo pieno barrato 2,49 euro su 375 g sgocciolati = 6,64 euro/kg (in offerta 1,99 euro = 5,31 euro/kg fino al 26/12/2026)",
+          "prezzo_eur": 6.64,
+          "unita": "kg",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "1 rilevazione, prezzo pieno barrato, per kg sgocciolato",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": false,
+      "note": "Fagioli rossi (kidney) in scatola/vasetto. Prezzo PIENO barrato (2,49 euro) diviso per il peso sgocciolato 375 g: 6,64 euro/kg di peso sgocciolato, cioe sciacquati e scolati. L'offerta attuale e 1,99 euro (5,31 euro/kg). Una sola rilevazione. Non usati: Cerreto Kidney Bio 500 g 7,16 euro/kg (bio); Esselunga fagioli rossi 3x380 g (prezzo non leggibile, pagina JavaScript)."
+    },
+    {
+      "food_id": "sgombro_it",
+      "name_it": "Sgombro fresco intero",
+      "prezzo_eur": 30.68,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online (banco pescheria)",
+          "link": "https://www.carrefour.it/p/filetti-di-sgombro/2118587000000.html",
+          "prodotto": "Filetti di Sgombro freschi, confezione 0,40 kg a 9,96 euro",
+          "prezzo_eur": 24.9,
+          "unita": "kg",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Cortilia (scheda letta nei risultati di ricerca)",
+          "link": "https://www.cortilia.it/prodotti/filetti-di-sgombro-freschi_111PROD1021",
+          "prodotto": "Filetti di sgombro freschi 200 g a 7,29 euro = 36,45 euro/kg",
+          "prezzo_eur": 36.45,
+          "unita": "kg",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "media semplice di 2 rilevazioni (filetti, non intero)",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": true,
+      "stagionale": false,
+      "note": "ATTENZIONE: sono prezzi di FILETTI freschi, non di sgombro intero (sgombro intero fresco non trovato in nessuna catena online). Il prezzo dell'intero sara piu basso: serve la resa del filetto, a cura dell'orchestratore. La scheda Carrefour risultava 'non disponibile' al momento della lettura. Filetti di sgombro marinati Carrefour (36,87 euro/kg) non usati."
+    },
+    {
+      "food_id": "albicocche_it",
+      "name_it": "Albicocche",
+      "prezzo_eur": 4.37,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Everli (pagina prodotto)",
+          "link": "https://it.everli.com/it/p/prodotti/1448094-albicocche-extra",
+          "prodotto": "Albicocche Extra, confezione 650 g a 2,84 euro",
+          "prezzo_eur": 4.37,
+          "unita": "kg",
+          "data": "2026-11-10"
+        }
+      ],
+      "metodo": "1 rilevazione (2,84 euro / 0,65 kg)",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": true,
+      "stagionale": true,
+      "note": "Albicocche fresche Extra, vaschetta 650 g a 2,84 euro = 4,37 euro/kg, scheda Everli indicizzata il 10 nov 2026; la fonte non dice il mese del prezzo, quasi certamente di stagione (estate 2026). Una sola rilevazione, per questo prezzo_stimato true. Stagionale si. Dato Lidl Leini 2,69 euro/kg era in offerta, non usato. Prezzi all'ingrosso (1,60-2,00 euro/kg, luglio 2026) non usati."
+    },
+    {
+      "food_id": "kale_it",
+      "name_it": "Cavolo riccio (kale)",
+      "prezzo_eur": 2.98,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/cavolo-nero-sfuso-origine-italia-categoria-i/2134060000000.html",
+          "prodotto": "Cavolo nero sfuso origine Italia cat. I",
+          "prezzo_eur": 2.98,
+          "unita": "kg",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "1 rilevazione",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": true,
+      "note": "Cavolo nero (toscano) sfuso Italia, Carrefour online dicembre 2026; la scheda risultava 'non disponibile' al momento della lettura ma il prezzo e quello di listino. In busta OrtoRomi Cavolo Nero 400 g costa 7,20 euro/kg (non usato: formato confezionato). Stagionale si (autunno-inverno)."
+    },
+    {
+      "food_id": "more_it",
+      "name_it": "More",
+      "prezzo_eur": 19.92,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Everli (pagina prodotto) - Conad",
+          "link": "https://it.everli.com/it/p/prodotti/1338474-frutti-di-bosco-mora-messico",
+          "prodotto": "Conad Frutti di Bosco Mora Messico, vaschetta 125 g a 2,49 euro",
+          "prezzo_eur": 19.92,
+          "unita": "kg",
+          "data": "2026-11-10"
+        }
+      ],
+      "metodo": "1 rilevazione (2,49 euro / 0,125 kg)",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": true,
+      "note": "More (di importazione, Messico) in vaschetta 125 g, Everli/Conad, pagina del 10 nov 2026. In estate le more italiane costano in genere meno, ma non ho trovato una fonte. Una sola rilevazione. Stagionale si. Per confronto: lamponi Conad 125 g a 2,59 euro, mirtilli 3,15 euro."
+    },
+    {
+      "food_id": "169745",
+      "name_it": "Spelta",
+      "prezzo_eur": 4.79,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Everli (pagina prodotto)",
+          "link": "https://it.everli.com/it/p/prodotti/144970-pedon-farro",
+          "prodotto": "Pedon Farro 500 g a 1,80 euro",
+          "prezzo_eur": 3.6,
+          "unita": "kg",
+          "data": "2026-11-10"
+        },
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/carrefour-farro-perlato-500-g/8012666048182.html",
+          "prodotto": "Carrefour Farro perlato 500 g",
+          "prezzo_eur": 3.9,
+          "unita": "kg",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Everli (pagina prodotto)",
+          "link": "https://it.everli.com/it/p/prodotti/79862-farro-umbro-perlato",
+          "prodotto": "Bartolini Farro Umbro Perlato 500 g a 2,59 euro",
+          "prezzo_eur": 5.18,
+          "unita": "kg",
+          "data": "2026-11-10"
+        },
+        {
+          "fonte": "Everli (pagina prodotto)",
+          "link": "https://it.everli.com/it/p/prodotti/388277-farro-italiano",
+          "prodotto": "Barilla Farro Italiano 400 g a 2,59 euro",
+          "prezzo_eur": 6.48,
+          "unita": "kg",
+          "data": "2026-11-10"
+        }
+      ],
+      "metodo": "media semplice di 4 rilevazioni di farro in chicchi",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": true,
+      "stagionale": false,
+      "note": "Non ho trovato 'spelta' venduta con questo nome: in Italia il farro in chicchi (perlato) e il prodotto equivalente. Media di 4 farri perlati/in chicchi non bio di marche diverse (prezzo secco). Prezzo_stimato true per l'analogia farro/spelta. Barilla Farro in offerta su Carrefour a 2,85 euro (prezzo pieno 3,55 euro = 8,88 euro/kg) non usato."
+    },
+    {
+      "food_id": "succo_limone_it",
+      "name_it": "Succo di limone",
+      "prezzo_eur": 5.98,
+      "unita": "litro",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/carrefour-classic-succo-di-limone-200-ml/8012666057528.html",
+          "prodotto": "Carrefour Classic Succo di Limone 200 ml a 1,29 euro",
+          "prezzo_eur": 6.45,
+          "unita": "litro",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/limmi-succo-di-limoni-di-sicilia-500-ml/8020542113015.html",
+          "prodotto": "Limmi Succo di Limoni di Sicilia 500 ml a 2,75 euro (99,9% succo piu olio essenziale)",
+          "prezzo_eur": 5.5,
+          "unita": "litro",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "media semplice di 2 rilevazioni (stessa catena)",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": false,
+      "note": "Entrambe Carrefour online, dicembre 2026. Che il Carrefour Classic sia 100% succo non e stato verificato sull'etichetta. Altri formati: Limmi 125 ml 7,76 euro/l, Limmi 250 ml 8,60 euro/l, Carrefour Bio 25 cl 7,56 euro/l, ReaLemon 1 l a 2,49 euro (da concentrato, non usato)."
+    },
+    {
+      "food_id": "172475",
+      "name_it": "Tofu sodo",
+      "prezzo_eur": 9.56,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/carrefour-bio-tofu-al-naturale-2-x-125-g/8012666070251.html",
+          "prodotto": "Carrefour Bio Tofu al naturale 2 x 125 g a 2,39 euro",
+          "prezzo_eur": 9.56,
+          "unita": "kg",
+          "data": "2026-12-10"
+        }
+      ],
+      "metodo": "1 rilevazione",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": false,
+      "note": "Tofu al naturale 250 g (2x125 g), unico trovato in vendita online; e bio e la scheda risultava 'non disponibile' al momento della lettura. Volantini locali Carrefour Express citati nei risultati di ricerca: stessa confezione a 2,09-2,35 euro (8,36-9,40 euro/kg), non letti direttamente, non usati."
+    },
+    {
+      "food_id": "pane_senza_glutine_it",
+      "name_it": "Pane senza glutine",
+      "prezzo_eur": 13.5,
+      "unita": "kg",
+      "peso_pezzo_g": null,
+      "rilevazioni": [
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/carrefour-no-gluten-pan-bauletto-300-g/8012666058013.html",
+          "prodotto": "Carrefour No Gluten Pan Bauletto 300 g a 3,99 euro",
+          "prezzo_eur": 13.3,
+          "unita": "kg",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/sch%C3%A4r-mastro-panettiere-classico-330-g/8008698027400.html",
+          "prodotto": "Schaer Mastro Panettiere Classico 330 g a 4,39 euro",
+          "prezzo_eur": 13.3,
+          "unita": "kg",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Carrefour spesa online",
+          "link": "https://www.carrefour.it/p/cereal-pane-fibre-e-proteine-senza-glutine-integrale-senza-olio-di-palma-e-senza-lattosio---240g/3175681272835.html",
+          "prodotto": "Cereal Pane Fibre e Proteine senza glutine 240 g a 3,35 euro",
+          "prezzo_eur": 13.96,
+          "unita": "kg",
+          "data": "2026-12-10"
+        },
+        {
+          "fonte": "Everli (scheda letta nei risultati di ricerca)",
+          "link": "https://it.everli.com/en/it/p/prodotti/136532-senza-glutine-pane-a-fette-senza-lattosio-pane-gluten-free-con-lievito-madre",
+          "prodotto": "Cereal Senza Glutine Pane a fette 200 g a 2,69 euro",
+          "prezzo_eur": 13.45,
+          "unita": "kg",
+          "data": "2026-11-10"
+        }
+      ],
+      "metodo": "media semplice di 4 rilevazioni",
+      "data_rilevazione": "2026-12-10",
+      "prezzo_stimato": false,
+      "stagionale": false,
+      "note": "Pane a fette/in cassetta senza glutine confezionato. Prezzi molto stabili tra le marche (circa 13,3-14 euro/kg). Schaer Pane Casereccio 240 g a 17,08 euro/kg non usato (prodotto piu premium). Tre rilevazioni su quattro sono della stessa catena (Carrefour)."
+    }
+  ],
+  "senza_prezzo": [
+    {
+      "food_id": "170419",
+      "name_it": "Piselli freschi",
+      "motivo": "nessuna fonte al consumo trovata dopo ricerca su Carrefour online, Everli, Open Food Facts Prices, articoli di stampa 2026: i soli prezzi 2026 sono all'ingrosso (listino camerale maggio 2026 4,00-5,00 euro/kg, borsa Caserta) e non vanno usati."
+    },
+    {
+      "food_id": "crescione_it",
+      "name_it": "Crescione",
+      "motivo": "nessuna fonte trovata: assente su Carrefour online e Everli (nessun prezzo letto) e su Open Food Facts Prices Italia."
+    },
+    {
+      "food_id": "anguria_it",
+      "name_it": "Anguria",
+      "motivo": "nessun prezzo pieno al consumo trovato. Solo offerte estate 2026 da volantini citati nei risultati di ricerca, non aperti direttamente: Conad 0,59 euro/kg (giugno 2026), Lidl Perla Nera 1,15 euro a pezzo in sconto. Everli 'Anguria a fette' 1,65 euro a pezzo senza peso. Prezzi all'ingrosso 0,70-0,90 euro/kg non usati."
+    },
+    {
+      "food_id": "cavolo_rapa_it",
+      "name_it": "Cavolo rapa",
+      "motivo": "nessuna fonte italiana al consumo: scheda Everli senza prezzo; Open Food Facts Prices ha solo prezzi di Germania e Francia."
+    },
+    {
+      "food_id": "taccole_it",
+      "name_it": "Taccole",
+      "motivo": "nessuna fonte trovata: scheda Everli 'Fagioli taccole verdi' senza prezzo; assenti su Carrefour online."
+    },
+    {
+      "food_id": "asparagi_it",
+      "name_it": "Asparagi verdi",
+      "motivo": "nessun prezzo al consumo 2026 trovato: schede Everli (Coop, Conad, Futuragri) senza prezzo; scheda 'Asparagi Italia' a 2,15 euro per 1,5 kg palesemente incoerente, non usata; solo listini all'ingrosso (aprile 2026, 10-13 euro/kg) non utilizzabili."
+    },
+    {
+      "food_id": "ciliegie_it",
+      "name_it": "Ciliegie",
+      "motivo": "nessun prezzo medio al consumo trovato. Coldiretti Verona (giugno 2026) cita confezioni fino a 13,30 euro/kg in alcuni negozi (valore massimo, non medio) e vendita diretta a circa 5 euro/kg; ingrosso nazionale 2-5 euro/kg (27 giugno 2026) non usabile. Nessuna scheda Everli o Carrefour di ciliegie fresche."
+    },
+    {
+      "food_id": "171719",
+      "name_it": "Ciliegie dolci",
+      "motivo": "come ciliegie_it: nessun prezzo medio al consumo trovato (solo massimo 13,30 euro/kg citato da Coldiretti Verona, giugno 2026, e prezzi all'ingrosso)."
+    },
+    {
+      "food_id": "funghi_porcini_it",
+      "name_it": "Funghi porcini freschi",
+      "motivo": "nessun prezzo letto: Cortilia ha porcini freschi italiani 500 g ma la pagina carica il prezzo via JavaScript; Everli 'Funghi Porcini a fette' e 'Porcini' senza prezzo; Carrefour solo surgelati (non lo stesso prodotto)."
+    }
+  ],
+  "fonti_usate": [
+    "Carrefour spesa online (carrefour.it, categorie e schede prodotto, lette il 2026-12-10): ortofrutta sfusa, legumi, succhi, pane senza glutine, tofu, farro, pesce fresco.",
+    "Everli (it.everli.com, schede prodotto indicizzate il 2026-11-10): prezzi di carciofi, more, albicocche, farro, pane senza glutine; il negozio di riferimento e indicato solo in alcune schede (Conad, Famila).",
+    "Open Food Facts Prices (prices.openfoodfacts.org): pesche Esselunga agosto-settembre 2026; per le altre categorie solo prezzi non italiani.",
+    "Cortilia: solo testo dei risultati di ricerca (pagine JavaScript non leggibili) per barbabietole bio e filetti di sgombro.",
+    "Non leggibili in modo utile: Esselunga spesa online, Conad spesa online (prezzi legati al punto vendita), Bennet (403), Easycoop, Cortilia (JavaScript). Listini camerali/ISMEA/BMTI trovati ma all'ingrosso, quindi scartati."
+  ]
+}

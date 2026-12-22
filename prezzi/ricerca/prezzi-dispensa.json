@@ -1,0 +1,2325 @@
+{
+ "gruppo": "dispensa",
+ "data_consegna": "2026-12-10",
+ "prezzi": [
+  {
+   "food_id": "171413",
+   "name_it": "Olio di oliva",
+   "prezzo_eur": 7.55,
+   "unita": "litro",
+   "peso_pezzo_g": 1000,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/olio/",
+     "prodotto": "Carrefour Extra EVO 1 L",
+     "prezzo_eur": 6.55,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/olio/",
+     "prodotto": "Monini Classico EVO 1 L",
+     "prezzo_eur": 8.79,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/olio/olio-di-olive/",
+     "prodotto": "Olio extravergine di oliva Coop bottiglia 1 L",
+     "prezzo_eur": 6.49,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/olio/olio-di-olive/",
+     "prodotto": "Olio extravergine Monini 1 L",
+     "prezzo_eur": 9.29,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Aldi.it",
+     "link": "https://www.aldi.it/prodotti/dispensa/aceto-olio-e-salse/k/158816141856710006040",
+     "prodotto": "Olio extravergine di oliva 750 ml (6,65 EUR/l)",
+     "prezzo_eur": 6.65,
+     "unita": "litro",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 5 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Olio extravergine comune (non 100% italiano, non bio, non DOP). Prezzo al litro. Gli EVO 100% italiani costano di piu' (8,89-12,50 EUR/l). Carrefour mostrava anche prodotti scontati (es. Clemente 4,69, -61%) non usati. Mese: dicembre 2026."
+  },
+  {
+   "food_id": "lenticchie_cotte_it",
+   "name_it": "Lenticchie cotte",
+   "prezzo_eur": 2.79,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Delverde Legumi di Gusto Lenticchie 3 x 400 g (prezzo al kg su peso sgocciolato 750 g totali)",
+     "prezzo_eur": 2.79,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prodotto gia' pronto in scatola/vasetto. Prezzo al kg del PESO SGOCCIOLATO (Carrefour calcola il kg sul sgocciolato: es. 400 g netto = 240-250 g sgocciolato). Altri dati: Bonduelle Lenticchie piccole 310 g (265 g sgocc.) 3,36/kg e Carrefour Bio 400 g (240 g sgocc.) 3,96/kg, entrambi con prezzo marcato 'fino al 26/12' (possibile promo), non usati. Coop Fior Fiore vasetto 220 g sgocc. 9,05/kg (premium, non usato). Una sola rilevazione."
+  },
+  {
+   "food_id": "ceci_scatola_sciacquati_it",
+   "name_it": "Ceci in scatola, scolati e sciacquati",
+   "prezzo_eur": 4.2,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Carrefour Bio Ceci 400 g (240 g sgocc.)",
+     "prezzo_eur": 4.54,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Valfrutta Ceci Italiani 3 x 400 g (720 g sgocc.)",
+     "prezzo_eur": 4.43,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/sottoli-e-sottaceti/",
+     "prodotto": "Ceci Valfrutta 230 g sgocc.",
+     "prezzo_eur": 4.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/sottoli-e-sottaceti/",
+     "prodotto": "Ceci lessati Coop brick 3 x 230 g (690 g sgocc.)",
+     "prezzo_eur": 2.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg del PESO SGOCCIOLATO (etichetta netto 400 g circa, sgocciolato 230-240 g). Il risciacquo non cambia il prezzo di acquisto. Escluse offerte (Delverde, Valfrutta 360 g -29%, Bonduelle)."
+  },
+  {
+   "food_id": "175206",
+   "name_it": "Ceci",
+   "prezzo_eur": 2.7,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Carrefour Bio Ceci 400 g netto: 1,09 EUR / 0,4 kg",
+     "prezzo_eur": 2.73,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Valfrutta Ceci Italiani 3 x 400 g netto: 3,19 EUR / 1,2 kg",
+     "prezzo_eur": 2.66,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg del PESO NETTO totale (liquido incluso), calcolato da prezzo confezione / peso netto in etichetta (400 g e 3 x 400 g); lo sgocciolato e' ~240 g per 400 g (vedi Ceci scolati). Calcolo semplice, nessuna stima."
+  },
+  {
+   "food_id": "fagioli_cannellini_it",
+   "name_it": "Fagioli cannellini",
+   "prezzo_eur": 4.09,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Carrefour Bio Fagioli Cannellini 400 g (240 g sgocc.)",
+     "prezzo_eur": 4.54,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Valfrutta Cannellini 3 x 400 g (750 g sgocc.)",
+     "prezzo_eur": 4.47,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Delverde Legumi di Gusto Cannellini 3 x 400 g (750 g sgocc.)",
+     "prezzo_eur": 3.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/sottoli-e-sottaceti/",
+     "prodotto": "Fagioli cannellini Valfrutta 250 g sgocc.",
+     "prezzo_eur": 4.56,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/sottoli-e-sottaceti/",
+     "prodotto": "Fagioli cannellini lessati Coop 3 x 230 g (690 g sgocc.)",
+     "prezzo_eur": 2.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 5 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg del PESO SGOCCIOLATO (netto etichetta 400 g, sgocciolato 240-250 g). Escluse offerte."
+  },
+  {
+   "food_id": "fagioli_borlotti_it",
+   "name_it": "Fagioli borlotti",
+   "prezzo_eur": 4.14,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Carrefour Bio Fagioli Borlotti 400 g (240 g sgocc.)",
+     "prezzo_eur": 4.54,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Valfrutta Borlotti Italiani 3 x 400 g (750 g sgocc.)",
+     "prezzo_eur": 4.47,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sottaceti-sottoli-legumi-e-verdure-in-scatola/",
+     "prodotto": "Delverde Legumi di Gusto Borlotti 3 x 400 g (750 g sgocc.)",
+     "prezzo_eur": 2.79,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/sottoli-e-sottaceti/",
+     "prodotto": "Fagioli borlotti Valfrutta 240 g sgocc.",
+     "prezzo_eur": 4.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg del PESO SGOCCIOLATO (netto etichetta 400 g, sgocciolato ~240 g). Escluse offerte."
+  },
+  {
+   "food_id": "169736",
+   "name_it": "Pasta secca",
+   "prezzo_eur": 1.59,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/pasta-di-grano/",
+     "prodotto": "Carrefour Classic Spaghettini N.3 500 g",
+     "prezzo_eur": 1.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/pasta-di-grano/",
+     "prodotto": "Barilla Spaghetti n.5 500 g",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/pasta-di-semola/classica/",
+     "prodotto": "Pasta semola spaghetti Barilla n.5 500 g",
+     "prezzo_eur": 1.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Altroconsumo comparatore (prezzo medio)",
+     "link": "https://www.altroconsumo.it/alimentazione/pasta/comparatore/conad-spaghetti-n-5/221/124927",
+     "prodotto": "Conad Spaghetti n.5 500 g (prezzo medio Altroconsumo, test gen 2026)",
+     "prezzo_eur": 1.18,
+     "unita": "kg",
+     "data": "gennaio 2026"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzi non in offerta, prodotto standard (marca distributore o marca comune, non bio). Escluse La Molisana/Delverde/Pezzullo con etichetta offerta."
+  },
+  {
+   "food_id": "pasta_integrale_it",
+   "name_it": "Pasta integrale",
+   "prezzo_eur": 2.23,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/pasta-integrale/",
+     "prodotto": "Barilla Pasta Integrale Spaghetti 500 g",
+     "prezzo_eur": 2.58,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/pasta-integrale/",
+     "prodotto": "Carrefour Classic Spaghetti Integrali N.89 500 g",
+     "prezzo_eur": 1.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/pasta-di-semola/integrale/",
+     "prodotto": "Spaghetti integrali Barilla 500 g",
+     "prezzo_eur": 2.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/pasta-di-semola/integrale/",
+     "prodotto": "Spaghetti integrali Coop grano 100% italiano 500 g",
+     "prezzo_eur": 1.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzi non in offerta, prodotto standard (marca distributore o marca comune, non bio)."
+  },
+  {
+   "food_id": "168877",
+   "name_it": "Riso bianco",
+   "prezzo_eur": 2.08,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/riso/",
+     "prodotto": "Carrefour Classic Riso Originario 1 kg",
+     "prezzo_eur": 2.25,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/riso/classico/",
+     "prodotto": "Riso Coop originario sottovuoto 1 kg",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/riso/classico/",
+     "prodotto": "Riso a chicco lungo B Coop sottovuoto 1 kg",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Riso a chicco lungo/originario comune. Prezzi non in offerta, prodotto standard (marca distributore o marca comune, non bio)."
+  },
+  {
+   "food_id": "169703",
+   "name_it": "Riso integrale",
+   "prezzo_eur": 3.66,
+   "unita": "kg",
+   "peso_pezzo_g": 1000,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/riso/speciali/",
+     "prodotto": "Riso integrale lungo B Coop cottura rapida 1 kg",
+     "prezzo_eur": 2.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/riso/",
+     "prodotto": "Riso Scotti Integrale 10' 1 kg",
+     "prezzo_eur": 4.1,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/riso/speciali/",
+     "prodotto": "Riso parboiled integrale 10 min Scotti 1 kg",
+     "prezzo_eur": 3.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Riso integrale non bio. Intervallo 2,99-4,10 EUR/kg."
+  },
+  {
+   "food_id": "riso_basmati_it",
+   "name_it": "Riso basmati",
+   "prezzo_eur": 3.39,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/riso/",
+     "prodotto": "Carrefour Riso Basmati 1 kg",
+     "prezzo_eur": 3.79,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/riso/speciali/",
+     "prodotto": "Riso basmati Coop Fior Fiore sottovuoto 500 g (prezzo non soci)",
+     "prezzo_eur": 3.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Aldi.it",
+     "link": "https://www.aldi.it/prodotti/dispensa/riso-e-cereali/k/158816141856710006044",
+     "prodotto": "Riso Basmati 1 kg",
+     "prezzo_eur": 2.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Altroconsumo comparatore (prezzo medio)",
+     "link": "https://www.altroconsumo.it/alimentazione/riso/comparatore",
+     "prodotto": "Conad Riso Basmati 500 g (Altroconsumo, nov 2025)",
+     "prezzo_eur": 3.48,
+     "unita": "kg",
+     "data": "novembre 2025"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzi non in offerta, prodotto standard (marca distributore o marca comune, non bio)."
+  },
+  {
+   "food_id": "riso_venere_it",
+   "name_it": "Riso venere",
+   "prezzo_eur": 6.24,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/riso/",
+     "prodotto": "Riso Scotti Riso Integrale Venere 500 g",
+     "prezzo_eur": 6.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/riso/speciali/",
+     "prodotto": "Riso Venere Scotti astuccio sottovuoto 500 g",
+     "prezzo_eur": 5.7,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzi non in offerta, prodotto standard (marca distributore o marca comune, non bio)."
+  },
+  {
+   "food_id": "riso_integrale_cotto_it",
+   "name_it": "Riso integrale cotto",
+   "prezzo_eur": 10.95,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/riso/",
+     "prodotto": "Riso Scotti Apri Scalda e gusta Riso Integrale 200 g (pronto, 2,19 EUR)",
+     "prezzo_eur": 10.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prodotto gia' pronto (busta microonde da 200 g, 2,19 EUR). Una sola rilevazione; per i gusti basmati/venere 10,45 EUR/kg. Molto piu' caro del secco cotto in casa."
+  },
+  {
+   "food_id": "passata_pomodoro_it",
+   "name_it": "Passata di pomodoro",
+   "prezzo_eur": 2.11,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/passate-sughi-e-salse/passata-di-pomodoro/",
+     "prodotto": "Mutti Passata di Pomodoro 700 g",
+     "prezzo_eur": 2.93,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/passate-sughi-e-salse/passata-di-pomodoro/",
+     "prodotto": "Valfrutta Passata 700 g",
+     "prezzo_eur": 2.5,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/passate-sughi-e-salse/passata-di-pomodoro/",
+     "prodotto": "Pomi Passata di Pomodoro 700 g",
+     "prezzo_eur": 2.13,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/passate-sughi-e-salse/passata-di-pomodoro/",
+     "prodotto": "Carrefour Classic Passata Rustica 690 g",
+     "prezzo_eur": 1.43,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/conserve-di-pomodoro/",
+     "prodotto": "Passata di pomodoro italiano densa Origine Coop 700 g",
+     "prezzo_eur": 1.41,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/conserve-di-pomodoro/",
+     "prodotto": "Passata di pomodoro Mutti 700 g",
+     "prezzo_eur": 2.13,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/conserve-di-pomodoro/",
+     "prodotto": "Passata di pomodoro verace Cirio 700 g",
+     "prezzo_eur": 2.27,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 7 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Passata in bottiglia/brick, prezzo al kg. Conferma Altroconsumo giugno 2025: Conad 1,21, Eurospin 1,16, Pomi 1,87, Mutti 2,61 EUR/kg (non nella media)."
+  },
+  {
+   "food_id": "pane_comune_crea",
+   "name_it": "Pane",
+   "prezzo_eur": 3.05,
+   "unita": "kg",
+   "peso_pezzo_g": 50,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/pane-e-panini/",
+     "prodotto": "Pane t/o grande impero Reges ~650 g",
+     "prezzo_eur": 2.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/pane-e-panini/",
+     "prodotto": "Filone di Terni Gruppo Novelli 600 g",
+     "prezzo_eur": 3.2,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pane-e-snack-salati/pane-fresco/",
+     "prodotto": "Carrefour Baguette 250 g (0,75 EUR)",
+     "prezzo_eur": 3.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Pane fresco del banco/confezionato, prezzo al kg; il pezzo da 50 g dell'app e' una fetta/porzione. Pane sfuso di panetteria vera non rilevato."
+  },
+  {
+   "food_id": "pane_integrale_it",
+   "name_it": "Pane integrale",
+   "prezzo_eur": 3.98,
+   "unita": "kg",
+   "peso_pezzo_g": 50,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pane-e-snack-salati/pane-a-fette-e-pancarre/",
+     "prodotto": "Carrefour Classic Pane Integrale 400 g",
+     "prezzo_eur": 2.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pane-e-snack-salati/pane-a-fette-e-pancarre/",
+     "prodotto": "Mulino Bianco Pan Bauletto Integrale 400 g",
+     "prezzo_eur": 3.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/sostituti-del-pane/",
+     "prodotto": "Pane affettato integrale Interpan 350 g",
+     "prezzo_eur": 5.57,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Pane integrale a fette confezionato, non bio, non in offerta."
+  },
+  {
+   "food_id": "pane_segale_it",
+   "name_it": "Pane di segale",
+   "prezzo_eur": 4.35,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pane-e-snack-salati/pane-a-fette-e-pancarre/",
+     "prodotto": "DailyBread Segale Pane Rustico 500 g",
+     "prezzo_eur": 4.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/sostituti-del-pane/",
+     "prodotto": "Pane di segale a fette Daily Bread 500 g",
+     "prezzo_eur": 4.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/sostituti-del-pane/",
+     "prodotto": "Pane Pema integrale di segale 500 g",
+     "prezzo_eur": 4.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Pane di segale confezionato a fette."
+  },
+  {
+   "food_id": "orzo_it",
+   "name_it": "Orzo perlato",
+   "prezzo_eur": 2.26,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdure-legumi-e-cereali-secchi/orzo-perlato/",
+     "prodotto": "Orzo perlato Gli Spesotti Coop 500 g",
+     "prezzo_eur": 1.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdure-legumi-e-cereali-secchi/orzo-perlato/",
+     "prodotto": "Orzo Coop 100% Italia 500 g",
+     "prezzo_eur": 2.56,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola catena (Coop). Bio Vivi Verde 3,20/kg non usato."
+  },
+  {
+   "food_id": "couscous_integrale_it",
+   "name_it": "Couscous integrale",
+   "prezzo_eur": 4.95,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/semi-legumi-secchi-e-cereali/",
+     "prodotto": "Nuova Terra Cous Cous Integrale 400 g",
+     "prezzo_eur": 4.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione. Cous cous non integrale: Carrefour 800 g 3,10/kg, Aldi 1 kg 1,49/kg, Coop Italia 400 g 4,70/kg."
+  },
+  {
+   "food_id": "grano_saraceno_it",
+   "name_it": "Grano saraceno",
+   "prezzo_eur": 5.3,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/semi-legumi-secchi-e-cereali/",
+     "prodotto": "Carrefour Grano Saraceno 500 g",
+     "prezzo_eur": 5.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione (bio Carrefour 9,94/kg non usato)."
+  },
+  {
+   "food_id": "farro_perlato_it",
+   "name_it": "Farro perlato",
+   "prezzo_eur": 3.9,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/semi-legumi-secchi-e-cereali/",
+     "prodotto": "Carrefour Farro Perlato 500 g",
+     "prezzo_eur": 3.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione. Controllo: Coop Viviverde bio 400 g 4,70/kg."
+  },
+  {
+   "food_id": "miglio_it",
+   "name_it": "Miglio",
+   "prezzo_eur": 4.96,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/semi-legumi-secchi-e-cereali/",
+     "prodotto": "Carrefour Miglio Decorticato 500 g",
+     "prezzo_eur": 4.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "avena_it",
+   "name_it": "Fiocchi di avena",
+   "prezzo_eur": 1.9,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Open Food Facts Prices (scontrino Lidl)",
+     "link": "https://prices.openfoodfacts.org/",
+     "prodotto": "Fiocchi di avena integrali 500 g Crownfield (Lidl), 0,95 EUR",
+     "prezzo_eur": 1.9,
+     "unita": "kg",
+     "data": "2026-03-22"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione, da scontrino caricato su Open Food Facts Prices (22/03/2026), prezzo 0,95 EUR per 500 g. Controllo bio: Coop Viviverde 3,98/kg, Carrefour Stella bio 3,38/kg (promo)."
+  },
+  {
+   "food_id": "fave_it",
+   "name_it": "Fave",
+   "prezzo_eur": 4.46,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/semi-legumi-secchi-e-cereali/",
+     "prodotto": "Carrefour Mezze Fave 400 g",
+     "prezzo_eur": 4.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdure-legumi-e-cereali-secchi/fave-secche/",
+     "prodotto": "Fave spezzate 100% Italia Coop 500 g",
+     "prezzo_eur": 3.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Interpretate come fave secche (mezze fave decorticate), pacco 400 g. Se invece sono fave in scatola: Bonduelle Legumeria Fave 310 g (265 g sgocc.) 7,51/kg."
+  },
+  {
+   "food_id": "fave_secche_it",
+   "name_it": "Fave secche",
+   "prezzo_eur": 4.46,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/semi-legumi-secchi-e-cereali/",
+     "prodotto": "Carrefour Mezze Fave 400 g",
+     "prezzo_eur": 4.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdure-legumi-e-cereali-secchi/fave-secche/",
+     "prodotto": "Fave spezzate 100% Italia Coop 500 g",
+     "prezzo_eur": 3.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Stesse rilevazioni della voce Fave (fave secche decorticate)."
+  },
+  {
+   "food_id": "polenta_taragna_it",
+   "name_it": "Farina di mais per polenta",
+   "prezzo_eur": 1.52,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/farina/",
+     "prodotto": "Carrefour Classic Farina di Mais per Polenta Bramata 1 kg",
+     "prezzo_eur": 1.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/pure-e-altri-preparati/",
+     "prodotto": "Castello Polenta Gialla Casareccia 1 kg",
+     "prezzo_eur": 1.29,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Farina di mais per polenta (non taragna). Una sola catena (Carrefour)."
+  },
+  {
+   "food_id": "farina_mais_it",
+   "name_it": "Farina di mais",
+   "prezzo_eur": 1.52,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/farina/",
+     "prodotto": "Carrefour Classic Farina di Mais per Polenta Bramata 1 kg",
+     "prezzo_eur": 1.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/pure-e-altri-preparati/",
+     "prodotto": "Castello Polenta Gialla Casareccia 1 kg",
+     "prezzo_eur": 1.29,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Stesse rilevazioni di 'Farina di mais per polenta'. Una sola catena."
+  },
+  {
+   "food_id": "polenta_it",
+   "name_it": "Polenta cotta",
+   "prezzo_eur": 5.56,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/farina/",
+     "prodotto": "Polenta Valsugana pronta gialla 375 g",
+     "prezzo_eur": 5.28,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/pure-e-altri-preparati/",
+     "prodotto": "Polenta Valsugana la Classica 375 g",
+     "prezzo_eur": 5.84,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prodotto gia' pronto (polenta precotta in confezione). Non derivata dal secco. Polenta istantanea secca Carrefour 500 g 2,78/kg non usata."
+  },
+  {
+   "food_id": "lupini_pronti_it",
+   "name_it": "Lupini pronti in salamoia, sgocciolati",
+   "prezzo_eur": 8.98,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/olive-e-lupini/",
+     "prodotto": "Terre d'Italia Lupini della Puglia in salamoia 220 g",
+     "prezzo_eur": 9.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/olive/",
+     "prodotto": "Carrefour Lupini Il Mercato 500 g",
+     "prezzo_eur": 8.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg come stampato sul sito: il sito non indica se riferito a netto o sgocciolato (peso 220 g / 500 g). Una sola catena."
+  },
+  {
+   "food_id": "mandorle_it",
+   "name_it": "Mandorle",
+   "prezzo_eur": 17.96,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "Carrefour il Mercato Mandorle sgusciate 250 g",
+     "prezzo_eur": 20.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-secca-e-disidratata/",
+     "prodotto": "Mandorle sgusciate Coop 250 g",
+     "prezzo_eur": 15.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Mandorle sgusciate/pelate, non salate. Altri formati piccoli da 30-150 g sono molto piu' cari (19,87-33 EUR/kg)."
+  },
+  {
+   "food_id": "noci_it",
+   "name_it": "Noci",
+   "prezzo_eur": 19.74,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "Carrefour il Mercato Noci sgusciate 170 g",
+     "prezzo_eur": 29.41,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "noberasco Noci Sgusciate 500 g",
+     "prezzo_eur": 14.56,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-secca-e-disidratata/",
+     "prodotto": "Noci sgusciate Coop 170 g",
+     "prezzo_eur": 21.06,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-secca-e-disidratata/",
+     "prodotto": "Noci sgusciate Gli Spesotti Coop 250 g",
+     "prezzo_eur": 13.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Noci sgusciate; forte variabilita' per formato (13,92-29,41 EUR/kg)."
+  },
+  {
+   "food_id": "nocciole_it",
+   "name_it": "Nocciole",
+   "prezzo_eur": 32.3,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "Fatina Nocciole Sgusciate Tostate 150 g",
+     "prezzo_eur": 33.2,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "life Nocciole Sgusciate e Tostate 200 g",
+     "prezzo_eur": 31.4,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Nocciole sgusciate tostate (non trovate al naturale a 200 g). Una sola catena."
+  },
+  {
+   "food_id": "pistacchi_it",
+   "name_it": "Pistacchio",
+   "prezzo_eur": 25.32,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "Carrefour il Mercato Pistacchi tostati e salati 220 g",
+     "prezzo_eur": 22.73,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "noberasco che pistacchio! Pistacchi tostati e salati 200 g",
+     "prezzo_eur": 27.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Solo pistacchi tostati e salati nei formati da 150-300 g; non trovati al naturale in formato simile. Una sola catena."
+  },
+  {
+   "food_id": "anacardi_it",
+   "name_it": "Anacardi",
+   "prezzo_eur": 19.6,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "Carrefour il Mercato Anacardi tostati e salati 250 g",
+     "prezzo_eur": 20.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-secca-e-disidratata/",
+     "prodotto": "Anacardi non salati Coop 150 g",
+     "prezzo_eur": 19.2,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo per anacardi sgusciati; Carrefour salati/tostati, Coop non salati."
+  },
+  {
+   "food_id": "datteri_it",
+   "name_it": "Datteri",
+   "prezzo_eur": 7.39,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "Ventura Delizie del Deserto Datteri Deglet Nour 250 g",
+     "prezzo_eur": 5.52,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "La Nostra Terra Datteri Deglet Nour con nocciolo 500 g",
+     "prezzo_eur": 4.76,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "La Nostra Terra Datteri Deglet Nour 350 g",
+     "prezzo_eur": 9.37,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "noberasco Datteri Senza Nocciolo 200 g",
+     "prezzo_eur": 9.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola catena. Variabilita' alta (4,76-9,90 EUR/kg) tra con nocciolo e snocciolati."
+  },
+  {
+   "food_id": "fichi_secchi_it",
+   "name_it": "Fichi secchi",
+   "prezzo_eur": 10.4,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "La Nostra Terra Fichi Spagna Morbidi 250 g",
+     "prezzo_eur": 10.4,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "uvetta_it",
+   "name_it": "Uvetta",
+   "prezzo_eur": 7.12,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "life Uva Sultanina 250 g",
+     "prezzo_eur": 7.12,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione (Coop bio 150 g 10,53/kg non usata)."
+  },
+  {
+   "food_id": "prugne_it",
+   "name_it": "Prugna",
+   "prezzo_eur": 15.48,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "noberasco Viva la Prugna Denocciolate 400 g",
+     "prezzo_eur": 16.2,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta-secca-e-disidratata/",
+     "prodotto": "Saratoga Prugne Secche Denocciolate 250 g",
+     "prezzo_eur": 18.32,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/frutta-secca-e-disidratata/",
+     "prodotto": "Prugne secche italiane senza nocciolo Coop 250 g",
+     "prezzo_eur": 11.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Interpretate come prugne secche (reparto dispensa, pacco 300 g). Se si intendono prugne fresche il prezzo non e' valido."
+  },
+  {
+   "food_id": "farina_00_it",
+   "name_it": "Farina 00",
+   "prezzo_eur": 0.9,
+   "unita": "kg",
+   "peso_pezzo_g": 1000,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/farina/",
+     "prodotto": "Carrefour Classic Farina Tipo 00 1 kg",
+     "prezzo_eur": 0.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/farina/",
+     "prodotto": "Carrefour Classic Tipo 00 Antigrumi 1 kg",
+     "prezzo_eur": 1.05,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/farina/",
+     "prodotto": "Farina di grano tenero tipo 00 Coop 1 kg",
+     "prezzo_eur": 0.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/farina/",
+     "prodotto": "Farina tipo 00 Barilla 1 kg",
+     "prezzo_eur": 1.05,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzi non in offerta, prodotto standard (marca distributore o marca comune, non bio)."
+  },
+  {
+   "food_id": "farina_ceci_it",
+   "name_it": "Farina di ceci",
+   "prezzo_eur": 3.78,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/farina/",
+     "prodotto": "Carrefour Classic Farina di Ceci 500 g",
+     "prezzo_eur": 3.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "farina_riso_it",
+   "name_it": "Farina di riso",
+   "prezzo_eur": 2.9,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pasta-riso-e-farina/farina/",
+     "prodotto": "Carrefour Classic Farina di Riso 500 g",
+     "prezzo_eur": 2.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "pangrattato_it",
+   "name_it": "Pangrattato",
+   "prezzo_eur": 3.23,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/pane-e-panini/",
+     "prodotto": "Pangrattato Mulino Bianco 400 g",
+     "prezzo_eur": 3.23,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "172791",
+   "name_it": "Pasta fillo",
+   "prezzo_eur": 6.3,
+   "unita": "kg",
+   "peso_pezzo_g": 340,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/basi-per-preparazioni/",
+     "prodotto": "Pasta fillo Coop 300 g",
+     "prezzo_eur": 6.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione (Coop, pasta fillo refrigerata)."
+  },
+  {
+   "food_id": "savoiardi_it",
+   "name_it": "Savoiardi",
+   "prezzo_eur": 9.95,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/biscotti-e-wafer/",
+     "prodotto": "Savoiardi Vicenzovo Vicenzi 200 g",
+     "prezzo_eur": 9.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "cornflakes_it",
+   "name_it": "Cornflakes",
+   "prezzo_eur": 6.99,
+   "unita": "kg",
+   "peso_pezzo_g": 375,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/cereali-e-muesli/",
+     "prodotto": "Kellogg's Corn Flakes 375 g",
+     "prezzo_eur": 7.07,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/cereali/",
+     "prodotto": "Corn flakes Kellogg's 375 g",
+     "prezzo_eur": 6.91,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Solo marca Kellogg's."
+  },
+  {
+   "food_id": "fiocchi_mais_sg_it",
+   "name_it": "Fiocchi di mais senza glutine",
+   "prezzo_eur": 6.53,
+   "unita": "kg",
+   "peso_pezzo_g": 375,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/cereali-e-muesli/",
+     "prodotto": "GO FREE Corn Flakes senza glutine 375 g",
+     "prezzo_eur": 6.53,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "fette_biscottate_it",
+   "name_it": "Fette biscottate",
+   "prezzo_eur": 4.46,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/fette-biscottate/",
+     "prodotto": "Delverde Granfetta Classica 40 fette 300 g",
+     "prezzo_eur": 4.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/fette-biscottate/",
+     "prodotto": "Mulino Bianco Fette Biscottate Rigate 315 g",
+     "prezzo_eur": 6.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/fette-biscottate/",
+     "prodotto": "Fette biscottate Mulino Bianco dorate 72 pz 630 g",
+     "prezzo_eur": 4.27,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/fette-biscottate/",
+     "prodotto": "Fette biscottate dorate Coop 72 fette 640 g",
+     "prezzo_eur": 3.27,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Fette biscottate classiche. Il prezzo scende con i formati grandi (3,27-4,30 EUR/kg per 600+ g, 6,00 per 315 g)."
+  },
+  {
+   "food_id": "biscotti_secchi_it",
+   "name_it": "Biscotti secchi",
+   "prezzo_eur": 4.65,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/biscotti-e-wafer/",
+     "prodotto": "Biscotti Oro Classico Saiwa 500 g",
+     "prezzo_eur": 4.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/biscotti-secchi-e-frollini/",
+     "prodotto": "Mulino Bianco Macine Biscotti con Panna Fresca 800 g",
+     "prezzo_eur": 4.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/biscotti-secchi-e-frollini/",
+     "prodotto": "Mulino Bianco Galletti Biscotti con Latte Fresco 800 g",
+     "prezzo_eur": 4.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Biscotti secchi semplici, prezzo al kg."
+  },
+  {
+   "food_id": "gallette_riso_it",
+   "name_it": "Gallette di riso",
+   "prezzo_eur": 10.33,
+   "unita": "kg",
+   "peso_pezzo_g": 130,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/pane-e-snack-salati/gallette/",
+     "prodotto": "Riso Scotti Risette Snack 100% Riso 150 g",
+     "prezzo_eur": 10.33,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione (gallette di riso semplici). Bio Coop Viviverde riso integrale 8,33/kg non usate."
+  },
+  {
+   "food_id": "marmellata_it",
+   "name_it": "Marmellata",
+   "prezzo_eur": 6.3,
+   "unita": "kg",
+   "peso_pezzo_g": 350,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/marmellate-e-confetture/",
+     "prodotto": "Marmellata di arance Coop 380 g",
+     "prezzo_eur": 4.71,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/marmellate-e-confetture/",
+     "prodotto": "Confettura extra di fragole Coop 370 g",
+     "prezzo_eur": 4.84,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/marmellate-e-creme-spalmabili/",
+     "prodotto": "Zuegg I frutteti di Oswald Fragole 320 g",
+     "prezzo_eur": 9.34,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Marmellata/confettura di frutta. Carrefour Classic albicocca 5,23/kg aveva etichetta 'fino al 26/12' e non e' stata usata. Fascia 4,7-9,3 EUR/kg."
+  },
+  {
+   "food_id": "zucchero_it",
+   "name_it": "Zucchero",
+   "prezzo_eur": 1.26,
+   "unita": "kg",
+   "peso_pezzo_g": 1000,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/ingredienti-e-preparati-per-dolci/",
+     "prodotto": "Carrefour Classic Zucchero Semolato 1 kg",
+     "prezzo_eur": 1.09,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/ingredienti-e-preparati-per-dolci/",
+     "prodotto": "Italia Zuccheri zucchero semolato 100% italiano 1 kg",
+     "prezzo_eur": 1.69,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/",
+     "prodotto": "Zucchero semolato Italia Zuccheri 1 kg",
+     "prezzo_eur": 0.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzi non in offerta, prodotto standard (marca distributore o marca comune, non bio)."
+  },
+  {
+   "food_id": "miele_it",
+   "name_it": "Miele",
+   "prezzo_eur": 9.98,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/miele-e-sciroppi/",
+     "prodotto": "Carrefour Classic Miele Millefiori dosatore 400 g",
+     "prezzo_eur": 8.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/miele-e-sciroppi/",
+     "prodotto": "Terre d'Italia Miele Millefiori 400 g",
+     "prezzo_eur": 13.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/miele/",
+     "prodotto": "Miele millefiori 100% italiano Coop 500 g",
+     "prezzo_eur": 9.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/miele/",
+     "prodotto": "Miele Coop millefiori Europa 1 kg",
+     "prezzo_eur": 7.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Miele millefiori (non acacia). Miele di acacia 14-18 EUR/kg."
+  },
+  {
+   "food_id": "cioccolato_fondente_it",
+   "name_it": "Cioccolato fondente",
+   "prezzo_eur": 24.25,
+   "unita": "kg",
+   "peso_pezzo_g": 100,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/dolciumi-e-snack/",
+     "prodotto": "Tavoletta cioccolato fondente 85% Coop 100 g",
+     "prezzo_eur": 19.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/dolciumi-e-snack/",
+     "prodotto": "Novi fondente nero 72% 100 g (prezzo di listino 2,86 EUR)",
+     "prezzo_eur": 28.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Tavoletta fondente da 100 g. Il catalogo indica 70%: fonti con 70-85%. Parecchie marche (Lindt, Perugina, Ritter) erano scontate su Carrefour e non usate."
+  },
+  {
+   "food_id": "cacao_it",
+   "name_it": "Cacao in polvere",
+   "prezzo_eur": 35.2,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/ingredienti-e-preparati-per-dolci/",
+     "prodotto": "Perugina Cacao Amaro in Polvere 75 g",
+     "prezzo_eur": 35.87,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/ingredienti-e-preparati-per-dolci/",
+     "prodotto": "Perugina Extra Dark Cacao Amaro 75 g",
+     "prezzo_eur": 34.53,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola catena e marca; formato 75 g (il catalogo indica 250 g)."
+  },
+  {
+   "food_id": "caffe_it",
+   "name_it": "Caffè espresso",
+   "prezzo_eur": 19.72,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/dolci-e-prima-colazione/caffe/",
+     "prodotto": "Top Pellini Originale Macinato Moka 250 g",
+     "prezzo_eur": 27.16,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/caffe/",
+     "prodotto": "Caffe' arabica 100% Coop macinato 250 g",
+     "prezzo_eur": 17.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/caffe/",
+     "prodotto": "Caffe' macinato per moka Gli Spesotti Coop 250 g",
+     "prezzo_eur": 10.76,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/colazione-caffe-e-infusi/caffe/",
+     "prodotto": "Caffe' Lavazza Qualita' Rossa macinato 2 x 250 g",
+     "prezzo_eur": 23.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Caffe' macinato per moka/espresso, non in capsule. Fascia ampia 10,76-27,16 EUR/kg."
+  },
+  {
+   "food_id": "aceto_vino_it",
+   "name_it": "Aceto di vino",
+   "prezzo_eur": 1.01,
+   "unita": "litro",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+     "prodotto": "Carrefour Classic Aceto di Vino Bianco 1 L",
+     "prezzo_eur": 0.85,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+     "prodotto": "Ponti Aceto di Vino Bianco 1 L",
+     "prezzo_eur": 1.19,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+     "prodotto": "Aceto di vino bianco Coop 1 L",
+     "prezzo_eur": 0.89,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+     "prodotto": "Aceto di vino classico bianco Ponti 1 L",
+     "prezzo_eur": 1.09,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al litro."
+  },
+  {
+   "food_id": "172240",
+   "name_it": "Aceto di vino rosso",
+   "prezzo_eur": 1.02,
+   "unita": "litro",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+     "prodotto": "Carrefour Classic Aceto di Vino Rosso 1 L",
+     "prezzo_eur": 0.85,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+     "prodotto": "Ponti Aceto di Vino Rosso 1 L",
+     "prezzo_eur": 1.19,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al litro. Una sola catena."
+  },
+  {
+   "food_id": "173469",
+   "name_it": "Aceto di mele",
+   "prezzo_eur": 2.95,
+   "unita": "litro",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+     "prodotto": "Carrefour Aceto di mele 500 ml",
+     "prezzo_eur": 2.58,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+     "prodotto": "Ponti Aceto di Mele 500 ml",
+     "prezzo_eur": 4.1,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+     "prodotto": "Aceto di mele PET Coop 500 ml",
+     "prezzo_eur": 2.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al litro (formato 500 ml). Bio Coop/Carrefour 3,78 EUR/l non usati."
+  },
+  {
+   "food_id": "aceto_balsamico_it",
+   "name_it": "Aceto balsamico",
+   "prezzo_eur": 4.85,
+   "unita": "litro",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/aceto-e-altri-condimenti/",
+     "prodotto": "Ponti Aceto Balsamico di Modena IGP 500 ml",
+     "prezzo_eur": 6.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+     "prodotto": "Aceto balsamico di Modena IGP Coop 500 ml",
+     "prezzo_eur": 3.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/aceto/",
+     "prodotto": "Aceto balsamico di Modena IGP Ponti 500 ml",
+     "prezzo_eur": 4.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al litro, balsamico IGP base (non invecchiato). Quelli da 250 ml invecchiati costano 23-31 EUR/l."
+  },
+  {
+   "food_id": "173468",
+   "name_it": "Sale",
+   "prezzo_eur": 0.52,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sale-spezie-e-aromi/",
+     "prodotto": "Carrefour Classic Sale Marino Fino Iodato 1 kg",
+     "prezzo_eur": 0.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/pepe-sale-e-spezie/",
+     "prodotto": "Sale iodato marino fino Coop 1 kg",
+     "prezzo_eur": 0.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/pepe-sale-e-spezie/",
+     "prodotto": "Sale di Sicilia Italkali fino iodato 1 kg",
+     "prezzo_eur": 0.59,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Sale fino da cucina 1 kg."
+  },
+  {
+   "food_id": "pepe_nero_it",
+   "name_it": "Pepe nero",
+   "prezzo_eur": 31.8,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sale-spezie-e-aromi/",
+     "prodotto": "Carrefour Classic Pepe Nero Macinato 50 g",
+     "prezzo_eur": 31.8,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione, pepe macinato in vasetto da 50 g. Pepe in grani con macinino Carrefour 56,33 EUR/kg non usato."
+  },
+  {
+   "food_id": "cannella_it",
+   "name_it": "Cannella",
+   "prezzo_eur": 61.94,
+   "unita": "kg",
+   "peso_pezzo_g": 40,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sale-spezie-e-aromi/",
+     "prodotto": "Carrefour Classic Cannella Macinata 33 g",
+     "prezzo_eur": 48.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sale-spezie-e-aromi/",
+     "prodotto": "Italpepe Cannella Macinata 38 g",
+     "prezzo_eur": 76.05,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/olio-sughi-e-condimenti/pepe-sale-e-spezie/",
+     "prodotto": "Cannella macinata Cannamela serie oro 25 g",
+     "prezzo_eur": 61.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Cannella macinata in bustina/vasetto, prezzo al kg molto alto per formati piccoli."
+  },
+  {
+   "food_id": "171328",
+   "name_it": "Origano secco",
+   "prezzo_eur": 122.31,
+   "unita": "kg",
+   "peso_pezzo_g": 30,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/sale-spezie-e-aromi/",
+     "prodotto": "Carrefour Classic Origano Foglie 13 g",
+     "prezzo_eur": 122.31,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione, bustina da 13 g (1,59 EUR); il catalogo indica 30 g."
+  },
+  {
+   "food_id": "169094",
+   "name_it": "Olive",
+   "prezzo_eur": 10.28,
+   "unita": "kg",
+   "peso_pezzo_g": 350,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/olive/",
+     "prodotto": "Carrefour Classic Olive Nere Denocciolate in Salamoia 345 g (150 g sgocc.)",
+     "prezzo_eur": 10.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/condimenti-e-conserve/olive/",
+     "prodotto": "Carrefour Olive Nere Il Mercato 500 g",
+     "prezzo_eur": 9.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Olive nere. Il primo prezzo e' al kg del peso sgocciolato (345 g netto = 150 g sgocciolato); il secondo su 500 g come stampato. Una sola catena."
+  },
+  {
+   "food_id": "vino_bianco_it",
+   "name_it": "Vino bianco",
+   "prezzo_eur": 1.69,
+   "unita": "litro",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/vini-da-tavola/bianchi/",
+     "prodotto": "Vino bianco da tavola Coop brick 1 L",
+     "prezzo_eur": 1.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/vini-da-tavola/bianchi/",
+     "prodotto": "Tavernello vino da tavola bianco brick 1 L",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/vini-da-tavola/bianchi/",
+     "prodotto": "Vino bianco da tavola Coop bag in box 5 L (7,99 EUR)",
+     "prezzo_eur": 1.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Vino bianco da cucina (da tavola). Prezzo al litro. Una sola catena (Coop)."
+  },
+  {
+   "food_id": "pane_carasau_it",
+   "name_it": "Pane carasau",
+   "prezzo_eur": 11.63,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/pane-farina-e-pasticceria/sostituti-del-pane/specialita-tipiche-e-regionali/",
+     "prodotto": "Pane carasau Fior Fiore Coop 300 g (prezzo non soci 3,49 EUR)",
+     "prezzo_eur": 11.63,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 1 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione (Fior Fiore, fascia premium)."
+  },
+  {
+   "food_id": "lenticchie_rosse_cotte_it",
+   "name_it": "Lenticchie rosse cotte",
+   "prezzo_eur": null,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/semi-legumi-secchi-e-cereali/",
+     "prodotto": "Carrefour Lenticchie rosse 500 g",
+     "prezzo_eur": 3.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Unicoop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdure-legumi-e-cereali-secchi/",
+     "prodotto": "Lenticchie rosse decorticate 100% Italia Coop 500 g",
+     "prezzo_eur": 3.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Aldi.it",
+     "link": "https://www.aldi.it/prodotti/dispensa/riso-e-cereali/k/158816141856710006044",
+     "prodotto": "Lenticchie rosse mignon 500 g",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "derivato dal secco (calcolo a carico dell'orchestratore)",
+   "metodo_dettaglio": "derivato dal secco: prezzo secco medio 3,30 EUR/kg (media di 3,96; 3,96; 1,98), resa circa 2,5 volte il peso secco (60 g secche = 150 g cotte; fonte: scheda Dietometro Accu-Chek, indicata da una ricerca web, generica sulle lenticchie, non verificata per le decorticate rosse; link non aperto). Lenticchie rosse gia' pronte non trovate. Se si usa resa 2,5: circa 1,32 EUR/kg cotte (calcolo spetta all'orchestratore).",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": true,
+   "stagionale": false,
+   "note": ""
+  }
+ ],
+ "senza_prezzo": [
+  {
+   "food_id": "174285",
+   "name_it": "Fagioli rossi",
+   "motivo": "Fagioli rossi in scatola: su Carrefour solo con sconto (Delverde Rossi 400 g -34%, Bonduelle 3x160 g -20%), su Coop e Aldi non trovati; prezzo non in offerta non verificabile."
+  },
+  {
+   "food_id": "fagioli_rossi_scatola_sciacquati_it",
+   "name_it": "Fagioli rossi in scatola, scolati e sciacquati",
+   "motivo": "Stesso prodotto dei Fagioli rossi in scatola: solo prezzi in offerta trovati (Carrefour), nessuna fonte a prezzo pieno."
+  },
+  {
+   "food_id": "pane_senza_glutine_it",
+   "name_it": "Pane senza glutine",
+   "motivo": "Non ho aperto le pagine senza glutine di Carrefour/Coop con prezzi leggibili; nessuna rilevazione affidabile."
+  },
+  {
+   "food_id": "169745",
+   "name_it": "Spelta",
+   "motivo": "Spelta: nessun prodotto 'spelta' trovato a listino Carrefour/Coop/Aldi (solo farro perlato, voce a parte)."
+  },
+  {
+   "food_id": "albicocche_secche_it",
+   "name_it": "Albicocche secche",
+   "motivo": "Nessuna albicocca secca trovata nei listini Carrefour (frutta secca) e Coop aperti; prezzo non verificabile."
+  },
+  {
+   "food_id": "semi_lino_it",
+   "name_it": "Semi di lino",
+   "motivo": "Carrefour ha solo semi di lino tostati bio senza prezzo letto; Coop non aperto; nessuna rilevazione."
+  },
+  {
+   "food_id": "167557",
+   "name_it": "Gallette di riso sesamo",
+   "motivo": "Gallette di riso al sesamo non trovate nei listini aperti (Carrefour, Coop)."
+  },
+  {
+   "food_id": "172475",
+   "name_it": "Tofu sodo",
+   "motivo": "Tofu sodo: visto solo 'Carrefour Bio Tofu al naturale' senza prezzo letto; nessuna rilevazione."
+  },
+  {
+   "food_id": "friselle_it",
+   "name_it": "Friselle",
+   "motivo": "Solo Friselline bio Libera Terra 250 g in offerta (7,96/kg, da 9,96) su Coop; prodotto bio e scontato, non usato."
+  },
+  {
+   "food_id": "crema_riso_it",
+   "name_it": "Crema di riso, in polvere",
+   "motivo": "Crema di riso in polvere: nessun prodotto trovato nei listini aperti."
+  }
+ ],
+ "fonti_usate": [
+  "Carrefour spesa online (carrefour.it/spesa-online): listini per categoria con prezzo al kg/litro, letti il 10/12/2026 (senza negozio selezionato, prodotti marcati 'non disponibile' ma prezzi mostrati; i legumi in scatola sono al kg di peso sgocciolato).",
+  "Coop a casa Unicoop Etruria (coopacasa.coopetruria.coop.it): listini con prezzo al kg/litro, prezzi non soci, 10/12/2026.",
+  "Aldi.it (aldi.it/prodotti/dispensa): olio, riso, pasta, 10/12/2026.",
+  "Altroconsumo comparatore (altroconsumo.it/alimentazione/.../comparatore): prezzi medi per marca del distributore (pasta gen 2026, riso nov 2025, passata giu 2025).",
+  "Open Food Facts Prices (prices.openfoodfacts.org): scontrini caricati da utenti, usato solo per i fiocchi di avena Lidl.",
+  "Non raggiungibili da automazione: Esselunga, Conad, Lidl, Eurospin, Pam, Tigros, MIMIT/ISMEA (pagine dinamiche o bloccate)."
+ ]
+}

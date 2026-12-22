@@ -1,0 +1,1605 @@
+{
+ "gruppo": "verdura",
+ "data_consegna": "2026-12-10",
+ "prezzi": [
+  {
+   "food_id": "170457",
+   "name_it": "Pomodoro",
+   "prezzo_eur": 3.93,
+   "unita": "kg",
+   "peso_pezzo_g": 180,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/pomodori/",
+     "prodotto": "Pomodori rosso grappolo it sfusi",
+     "prezzo_eur": 3.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/pomodori-e-pomodorini/",
+     "prodotto": "Carrefour Pomodoro tondo grappolo I cat. Italia",
+     "prezzo_eur": 4.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Pomodoro da insalata/grappolo. stagionale: si, prezzo rilevato a dicembre 2026. Il prezzo invernale e' piu' alto di quello estivo. Carrefour: pagina segnata 'prodotto al momento non disponibile' ma con prezzo esposto."
+  },
+  {
+   "food_id": "170028",
+   "name_it": "Patate bianche",
+   "prezzo_eur": 1.78,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/patate-e-funghi/patate/",
+     "prodotto": "Patate gialle Coop it 45-75 (2 kg)",
+     "prezzo_eur": 1.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/patate-e-funghi/",
+     "prodotto": "Patate sfuse origine Italia",
+     "prezzo_eur": 1.85,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Patate tutti gli usi PDP 1,5 kg",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Patate a pasta gialla standard, non bio. Carrefour: pagina 'non disponibile' ma con prezzo."
+  },
+  {
+   "food_id": "169291",
+   "name_it": "Zucchina",
+   "prezzo_eur": 3.25,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/zucchine/",
+     "prodotto": "Zucchine scure it 14-21 sfuse",
+     "prezzo_eur": 3.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/altre-verdure-1/",
+     "prodotto": "Zucchine Italia I cat. calibro 14/21",
+     "prezzo_eur": 2.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Zucchine verdi 1a",
+     "prezzo_eur": 3.29,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Prezzo invernale, stagionale: si (piu' economiche in estate). Il peso del pezzo e' nell'elenco. Lidl volantino 3-6 dic: 1,29 euro/kg in offerta, non usato."
+  },
+  {
+   "food_id": "finocchi_it",
+   "name_it": "Finocchi",
+   "prezzo_eur": 2.24,
+   "unita": "kg",
+   "peso_pezzo_g": 350,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/finocchi/",
+     "prodotto": "Finocchi it 8-10 sfusi",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Finocchi 1 kg cat. I calibro 80-100",
+     "prezzo_eur": 2.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet (risultato di ricerca)",
+     "link": "https://www.bennet.com/Categories/FRUTTA-E-VERDURA/VERDURA/ALTRE-VERDURE-E-ORTAGGI/FINOCCHI-SFUSI/p/P_0918409",
+     "prodotto": "Finocchi sfusi (400 g a 1,02 euro = 2,55 euro/kg)",
+     "prezzo_eur": 2.55,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si (autunno-inverno). Bennet letto nel risultato di ricerca (pagina non apribile)."
+  },
+  {
+   "food_id": "finocchio_it",
+   "name_it": "Finocchio",
+   "prezzo_eur": 2.24,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/finocchi/",
+     "prodotto": "Finocchi it 8-10 sfusi",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Finocchi 1 kg cat. I calibro 80-100",
+     "prezzo_eur": 2.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Bennet (risultato di ricerca)",
+     "link": "https://www.bennet.com/Categories/FRUTTA-E-VERDURA/VERDURA/ALTRE-VERDURE-E-ORTAGGI/FINOCCHI-SFUSI/p/P_0918409",
+     "prodotto": "Finocchi sfusi (400 g a 1,02 euro = 2,55 euro/kg)",
+     "prezzo_eur": 2.55,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stesso prodotto di 'Finocchi' (stesse rilevazioni). Stagionale: si."
+  },
+  {
+   "food_id": "170379",
+   "name_it": "Broccoli",
+   "prezzo_eur": 3.63,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cavoli/",
+     "prodotto": "Cavoli broccoli it film etichettato 500 g",
+     "prezzo_eur": 3.56,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/cavoli-cavolfiori-e-broccoli/",
+     "prodotto": "Broccoli 500 g",
+     "prezzo_eur": 3.7,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Broccolo in vaschetta/confezione. Carrefour broccoli romani sfusi 2,38 euro/kg e Lidl 500 g in offerta (1,98 euro/kg) non usati. Stagionale: si."
+  },
+  {
+   "food_id": "170393",
+   "name_it": "Carota",
+   "prezzo_eur": 1.48,
+   "unita": "kg",
+   "peso_pezzo_g": 70,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/carote/",
+     "prodotto": "Carote Coop it 750 g",
+     "prezzo_eur": 1.57,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Carote sfuse origine Italia cat. I",
+     "prezzo_eur": 1.49,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Ipertriscount spesa online (risultato di ricerca)",
+     "link": "https://www.ipertriscountspesaonline.it/product/carote-1-kg",
+     "prodotto": "Carote 1 kg",
+     "prezzo_eur": 1.39,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Carote standard, non bio. Ipertriscount letto nel risultato di ricerca."
+  },
+  {
+   "food_id": "spinaci_it",
+   "name_it": "Spinaci",
+   "prezzo_eur": 3.27,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/verdure-in-foglia/",
+     "prodotto": "Spinaci it sfusi (550 g)",
+     "prezzo_eur": 2.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/",
+     "prodotto": "Carrefour il Mercato Spinaci 500 g",
+     "prezzo_eur": 4.36,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Formato diverso: Coop sfusi a mazzo/sacchetto, Carrefour in busta lavata. Il nostro formato e' una confezione da 200 g: la media e' indicativa. Stagionale: si (inverno)."
+  },
+  {
+   "food_id": "170000",
+   "name_it": "Cipolle",
+   "prezzo_eur": 1.43,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cipolle-e-aglio/",
+     "prodotto": "Cipolle dorate Coop it 1 kg",
+     "prezzo_eur": 1.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/",
+     "prodotto": "Simpl Cipolle dorate 1 kg",
+     "prezzo_eur": 1.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Cipolle dorate standard."
+  },
+  {
+   "food_id": "cavolo_verza_it",
+   "name_it": "Cavolo verza",
+   "prezzo_eur": 1.48,
+   "unita": "kg",
+   "peso_pezzo_g": 900,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cavoli/",
+     "prodotto": "Cavolo verza verde it sfuso",
+     "prezzo_eur": 1.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/",
+     "prodotto": "Verza scura cat. I origine Italia",
+     "prezzo_eur": 1.28,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Cavolo verza 1a",
+     "prezzo_eur": 1.79,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si (inverno)."
+  },
+  {
+   "food_id": "cavolfiore_it",
+   "name_it": "Cavolfiore",
+   "prezzo_eur": 1.98,
+   "unita": "kg",
+   "peso_pezzo_g": 800,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cavoli/",
+     "prodotto": "Cavolfiore it 11-15 sfuso (1,1 kg)",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Una sola rilevazione a prezzo pieno. Carrefour mostra 1,25 euro/kg ma in offerta (-47%): non usato. Stagionale: si."
+  },
+  {
+   "food_id": "168434",
+   "name_it": "Funghi cremini",
+   "prezzo_eur": 5.06,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/patate-e-funghi/funghi/",
+     "prodotto": "Funghi champignon grande 450 g",
+     "prezzo_eur": 3.89,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "CraiGO (risultato di ricerca)",
+     "link": "https://craigo.it/spesa-ritiro-negozio/via-bibano-di-sotto-1/prodotto/funghi-bianchi-champignon-confezionati-400-g-1459395",
+     "prodotto": "Funghi bianchi champignon confezionati 400 g (2,49 euro = 6,23 euro/kg)",
+     "prezzo_eur": 6.23,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": true,
+   "stagionale": false,
+   "note": "Stima per analogia: i cremini (champignon bruni) non si distinguono nei listini, uso il prezzo degli champignon. Crai letto nel risultato di ricerca."
+  },
+  {
+   "food_id": "peperone_giallo_it",
+   "name_it": "Peperone giallo",
+   "prezzo_eur": 3.54,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/peperoni/",
+     "prodotto": "Peperoni dolci gialli it sfusi (650 g)",
+     "prezzo_eur": 3.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/altre-verdure-1/",
+     "prodotto": "Peperoni gialli 1 kg",
+     "prezzo_eur": 3.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Carrefour: prezzo con indicazione di promozione fino al 26/12/2026, potrebbe essere scontato."
+  },
+  {
+   "food_id": "peperone_rosso_it",
+   "name_it": "Peperone rosso",
+   "prezzo_eur": 3.54,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/peperoni/",
+     "prodotto": "Peperoni dolci rossi it sfusi (650 g)",
+     "prezzo_eur": 3.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/altre-verdure-1/",
+     "prodotto": "Peperoni rossi 1 kg",
+     "prezzo_eur": 3.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Carrefour: prezzo con indicazione di promozione fino al 26/12/2026, potrebbe essere scontato."
+  },
+  {
+   "food_id": "zucca_delicata_it",
+   "name_it": "Zucca delicata",
+   "prezzo_eur": 2.27,
+   "unita": "kg",
+   "peso_pezzo_g": 600,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/verdura-di-stagione/",
+     "prodotto": "Zucca Delica tonda sfusa origine Italia cat. I",
+     "prezzo_eur": 1.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Zucca delica 1a",
+     "prezzo_eur": 2.79,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si (autunno-inverno)."
+  },
+  {
+   "food_id": "168448",
+   "name_it": "Zucca",
+   "prezzo_eur": 1.43,
+   "unita": "kg",
+   "peso_pezzo_g": 600,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/zucche/",
+     "prodotto": "Zucca tonda gialla it sfusa",
+     "prezzo_eur": 1.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/verdura-di-stagione/",
+     "prodotto": "Zucca Mantovana sfusa Italia cat. I",
+     "prezzo_eur": 1.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Zucca intera. Stagionale: si."
+  },
+  {
+   "food_id": "rucola_it",
+   "name_it": "Rucola",
+   "prezzo_eur": 6.67,
+   "unita": "kg",
+   "peso_pezzo_g": 100,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/insalata/",
+     "prodotto": "Rucola 150 g",
+     "prezzo_eur": 6.67,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione standard (rucola in busta). Coop ha solo rucola bio a 9,80 euro/kg, non usata."
+  },
+  {
+   "food_id": "pomodorini_it",
+   "name_it": "Pomodorini",
+   "prezzo_eur": 6.04,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/pomodori/",
+     "prodotto": "Pomodori ciliegino it vaschetta 500 g",
+     "prezzo_eur": 5.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/pomodori-e-pomodorini/",
+     "prodotto": "Carrefour Pomodoro Datterino 250 g",
+     "prezzo_eur": 5.52,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Pomodorini datterino giallo sgrappolati 300 g",
+     "prezzo_eur": 6.63,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Prezzo invernale alto. Stagionale: si."
+  },
+  {
+   "food_id": "cavolini_bruxelles_it",
+   "name_it": "Cavolini di Bruxelles",
+   "prezzo_eur": 5.92,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cavoli/",
+     "prodotto": "Cavoli di Bruxelles 350 g",
+     "prezzo_eur": 5.66,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/verdura-di-stagione/",
+     "prodotto": "Cavoletti di Bruxelles 370 g",
+     "prezzo_eur": 5.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Cavoletti di Bruxelles 350 g",
+     "prezzo_eur": 7.11,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si (inverno)."
+  },
+  {
+   "food_id": "radicchio_it",
+   "name_it": "Radicchio",
+   "prezzo_eur": 2.88,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/insalate-e-radicchi/",
+     "prodotto": "Radicchio tondo rosso it sfuso",
+     "prezzo_eur": 2.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/insalata/",
+     "prodotto": "Radicchio rosso tondo sfuso origine Italia cat. I",
+     "prezzo_eur": 2.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si."
+  },
+  {
+   "food_id": "bietola_it",
+   "name_it": "Bietola",
+   "prezzo_eur": 2.12,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/verdure-in-foglia/",
+     "prodotto": "Bietoline it mazzo sfuso (800 g)",
+     "prezzo_eur": 2.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/verdura-di-stagione/",
+     "prodotto": "Coste sfuse cat. I origine Italia",
+     "prezzo_eur": 1.75,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Bietola da coste/foglia."
+  },
+  {
+   "food_id": "funghi_champignon_it",
+   "name_it": "Funghi champignon",
+   "prezzo_eur": 5.06,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/patate-e-funghi/funghi/",
+     "prodotto": "Funghi champignon grande 450 g",
+     "prezzo_eur": 3.89,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "CraiGO (risultato di ricerca)",
+     "link": "https://craigo.it/spesa-ritiro-negozio/via-bibano-di-sotto-1/prodotto/funghi-bianchi-champignon-confezionati-400-g-1459395",
+     "prodotto": "Funghi bianchi champignon confezionati 400 g (2,49 euro = 6,23 euro/kg)",
+     "prezzo_eur": 6.23,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Crai letto nel risultato di ricerca. Dispersione alta tra i due prezzi."
+  },
+  {
+   "food_id": "scarola_it",
+   "name_it": "Scarola",
+   "prezzo_eur": 3.43,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/insalate-e-radicchi/",
+     "prodotto": "Indivia scarola aperta it sfusa",
+     "prezzo_eur": 3.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/insalata/",
+     "prodotto": "Scarola sfusa cat. I",
+     "prezzo_eur": 2.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si."
+  },
+  {
+   "food_id": "cetrioli_it",
+   "name_it": "Cetrioli",
+   "prezzo_eur": 1.92,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cetrioli/",
+     "prodotto": "Cetrioli it sfusi (600 g)",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/verdura-di-stagione/",
+     "prodotto": "Cetrioli sfusi cat. I calibro 1 Italia",
+     "prezzo_eur": 1.85,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": ""
+  },
+  {
+   "food_id": "topinambur_it",
+   "name_it": "Topinambur",
+   "prezzo_eur": 5.96,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Topinambur 500 g",
+     "prezzo_eur": 5.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Una sola rilevazione. Stagionale: si (autunno-inverno)."
+  },
+  {
+   "food_id": "169975",
+   "name_it": "Cavolo",
+   "prezzo_eur": 1.74,
+   "unita": "kg",
+   "peso_pezzo_g": 900,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cavoli/",
+     "prodotto": "Cavolo cappuccio bianco it sfuso",
+     "prezzo_eur": 1.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Cavolo cappuccio 1a",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Cavolo cappuccio bianco. Stagionale: si."
+  },
+  {
+   "food_id": "sedano_it",
+   "name_it": "Sedano",
+   "prezzo_eur": 2.75,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/sedano/",
+     "prodotto": "Sedano verde Coop 500 g",
+     "prezzo_eur": 2.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Sedano verde Brunelli 500 g",
+     "prezzo_eur": 3.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Sedano 1a",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": ""
+  },
+  {
+   "food_id": "cicoria_it",
+   "name_it": "Cicoria",
+   "prezzo_eur": 1.81,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/verdure-in-foglia/",
+     "prodotto": "Cicoria mazzo it sfusa",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/verdura-di-stagione/",
+     "prodotto": "Cicoria catalogna sfusa cat. I (cespo)",
+     "prezzo_eur": 1.45,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Cicorietta 1a",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si."
+  },
+  {
+   "food_id": "fagiolini_it",
+   "name_it": "Fagiolini",
+   "prezzo_eur": 5.07,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/legumi-freschi/fagiolini/",
+     "prodotto": "Fagiolini medi es sfusi 450 g",
+     "prezzo_eur": 4.58,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/verdura-di-stagione/",
+     "prodotto": "Giorgini Fagiolini fini spuntati 350 g",
+     "prezzo_eur": 5.56,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Fagiolini freschi, origine estera in inverno. Stagionale: si (estate piu' economici)."
+  },
+  {
+   "food_id": "169230",
+   "name_it": "Aglio",
+   "prezzo_eur": 9.1,
+   "unita": "kg",
+   "peso_pezzo_g": 50,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cipolle-e-aglio/",
+     "prodotto": "Aglio secco it 200 g",
+     "prezzo_eur": 8.3,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Condifresco Aglio rosato 200 g",
+     "prezzo_eur": 9.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Aglio a testa, confezione 150-200 g."
+  },
+  {
+   "food_id": "porri_it",
+   "name_it": "Porri",
+   "prezzo_eur": 3.33,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cipolle-e-aglio/",
+     "prodotto": "Porri 60 cm it sfusi 450 g",
+     "prezzo_eur": 3.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Porri sfusi",
+     "prezzo_eur": 2.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Stesse rilevazioni per 'Porri' e 'Porro' (stesso prodotto)."
+  },
+  {
+   "food_id": "porro_it",
+   "name_it": "Porro",
+   "prezzo_eur": 3.33,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cipolle-e-aglio/",
+     "prodotto": "Porri 60 cm it sfusi 450 g",
+     "prezzo_eur": 3.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Porri sfusi",
+     "prezzo_eur": 2.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Stesse rilevazioni per 'Porri' e 'Porro' (stesso prodotto)."
+  },
+  {
+   "food_id": "rape_it",
+   "name_it": "Rape",
+   "prezzo_eur": 1.77,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Rape fresche sfuse 300 g",
+     "prezzo_eur": 1.77,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Una sola rilevazione (rapa bianca/rape fresche). Stagionale: si."
+  },
+  {
+   "food_id": "rapa_it",
+   "name_it": "Rapa",
+   "prezzo_eur": 1.77,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Rape fresche sfuse 300 g",
+     "prezzo_eur": 1.77,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stesso prodotto di 'Rape' (stessa rilevazione). Stagionale: si."
+  },
+  {
+   "food_id": "indivia_it",
+   "name_it": "Indivia",
+   "prezzo_eur": 3.42,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/insalata/",
+     "prodotto": "Indivia riccia sfusa origine Italia cat. I",
+     "prezzo_eur": 2.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/insalate-e-radicchi/",
+     "prodotto": "Cicoria witloof (indivia belga) 500 g",
+     "prezzo_eur": 3.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Mix di indivia riccia (Carrefour) e belga (Coop). Stagionale: si."
+  },
+  {
+   "food_id": "piselli_surgelati_it",
+   "name_it": "Piselli surgelati",
+   "prezzo_eur": 3.36,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/surgelati-e-gelati/verdure-e-minestroni/legumi-surgelati/",
+     "prodotto": "Piselli finissimi surgelati Coop 450 g",
+     "prezzo_eur": 3.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/surgelati-e-gelati/verdure-e-minestroni/legumi-surgelati/",
+     "prodotto": "Piselli finissimi surgelati Coop 750 g",
+     "prezzo_eur": 3.32,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/surgelati-e-gelati/verdure-e-minestroni/legumi-surgelati/",
+     "prodotto": "Piselli novelli surgelati Coop 1 kg",
+     "prezzo_eur": 2.79,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 formati Coop a marchio",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola catena (Coop, marchio proprio, 3 formati). Prodotto surgelato."
+  },
+  {
+   "food_id": "valeriana_it",
+   "name_it": "Valeriana",
+   "prezzo_eur": 11.91,
+   "unita": "kg",
+   "peso_pezzo_g": 100,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/",
+     "prodotto": "Carrefour il Mercato Songino 125 g",
+     "prezzo_eur": 10.24,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/",
+     "prodotto": "Simpl Songino 70 g",
+     "prezzo_eur": 13.57,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola catena (Carrefour, 2 formati). Coop ha solo valeriana bio a 9,80 euro/kg, non usata."
+  },
+  {
+   "food_id": "ravanelli_it",
+   "name_it": "Ravanelli",
+   "prezzo_eur": 6.46,
+   "unita": "kg",
+   "peso_pezzo_g": 25,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/altre-verdure/",
+     "prodotto": "Ravanelli it 125 g",
+     "prezzo_eur": 5.44,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/carote-sedano-e-finocchi/",
+     "prodotto": "Ravanelli Snack 200 g",
+     "prezzo_eur": 7.4,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Ravanelli in cono 130 g",
+     "prezzo_eur": 6.54,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": ""
+  },
+  {
+   "food_id": "scalogno_it",
+   "name_it": "Scalogno",
+   "prezzo_eur": 5.92,
+   "unita": "kg",
+   "peso_pezzo_g": 40,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cipolle-e-aglio/",
+     "prodotto": "Scalogno es 250 g",
+     "prezzo_eur": 5.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione."
+  },
+  {
+   "food_id": "cipolla_rossa_it",
+   "name_it": "Cipolla rossa",
+   "prezzo_eur": 1.93,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cipolle-e-aglio/",
+     "prodotto": "Cipolle rosse Coop it 1 kg",
+     "prezzo_eur": 1.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Cipolle rosse 750 g",
+     "prezzo_eur": 2.37,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Cipolla rossa standard (non Tropea IGP, esclusa a 4,59 euro/kg da Despar)."
+  },
+  {
+   "food_id": "basilico_it",
+   "name_it": "Basilico fresco",
+   "prezzo_eur": 39.67,
+   "unita": "kg",
+   "peso_pezzo_g": 20,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/aromi/",
+     "prodotto": "Basilico vassoio 30 g",
+     "prezzo_eur": 46.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Ascheri Basilico 30 g",
+     "prezzo_eur": 33.33,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Basilico Despar 30 g (1,19 euro)",
+     "prezzo_eur": 39.67,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg dell'etichetta di vaschette da 30 g."
+  },
+  {
+   "food_id": "cipollotto_it",
+   "name_it": "Cipollotto",
+   "prezzo_eur": 4.24,
+   "unita": "kg",
+   "peso_pezzo_g": 100,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/cipolle-e-aglio/",
+     "prodotto": "Cipollotti freschi bianchi it mazzo 300 g",
+     "prezzo_eur": 3.47,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Conor Milano Cipollotti 200 g",
+     "prezzo_eur": 5.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": ""
+  },
+  {
+   "food_id": "prezzemolo_it",
+   "name_it": "Prezzemolo",
+   "prezzo_eur": 15.5,
+   "unita": "kg",
+   "peso_pezzo_g": 30,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/aromi/",
+     "prodotto": "Prezzemolo Coop 100 g",
+     "prezzo_eur": 13.8,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Aromi Prezzemolo a mazzi 100 g",
+     "prezzo_eur": 19.8,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Prezzemolo Despar 100 g",
+     "prezzo_eur": 12.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg dell'etichetta di mazzetti da 100 g."
+  },
+  {
+   "food_id": "rosmarino_it",
+   "name_it": "Rosmarino",
+   "prezzo_eur": 38.17,
+   "unita": "kg",
+   "peso_pezzo_g": 20,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Aromi Rosmarino 30 g",
+     "prezzo_eur": 33.33,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Rosmarino Despar 30 g",
+     "prezzo_eur": 43.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg dell'etichetta di vaschette da 30 g."
+  },
+  {
+   "food_id": "salvia_it",
+   "name_it": "Salvia",
+   "prezzo_eur": 33.17,
+   "unita": "kg",
+   "peso_pezzo_g": 15,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Aromi Salvia 30 g",
+     "prezzo_eur": 33.33,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Salvia Despar 30 g",
+     "prezzo_eur": 33.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg dell'etichetta di vaschette da 30 g."
+  },
+  {
+   "food_id": "timo_it",
+   "name_it": "Timo fresco",
+   "prezzo_eur": 33.33,
+   "unita": "kg",
+   "peso_pezzo_g": 20,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Aromi Timo 30 g",
+     "prezzo_eur": 33.33,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola rilevazione, vaschetta da 30 g."
+  },
+  {
+   "food_id": "peperoncino_it",
+   "name_it": "Peperoncino fresco",
+   "prezzo_eur": 11.43,
+   "unita": "kg",
+   "peso_pezzo_g": 15,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/altre-verdure-1/",
+     "prodotto": "Peperoncini piccanti mix 200 g",
+     "prezzo_eur": 10.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Peperoncino bouquet 250 g",
+     "prezzo_eur": 11.96,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": ""
+  },
+  {
+   "food_id": "menta_it",
+   "name_it": "Menta fresca",
+   "prezzo_eur": 38.17,
+   "unita": "kg",
+   "peso_pezzo_g": 20,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/aglio-cipolle-e-aromi/",
+     "prodotto": "Aromi Menta 30 g",
+     "prezzo_eur": 33.33,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Menta Despar 30 g",
+     "prezzo_eur": 43.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg dell'etichetta di vaschette da 30 g."
+  },
+  {
+   "food_id": "melanzana_it",
+   "name_it": "Melanzane",
+   "prezzo_eur": 2.18,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Coop a casa (Coop Etruria)",
+     "link": "https://coopacasa.coopetruria.coop.it/frutta-verdura-e-legumi/verdura-fresca/melanzane/",
+     "prodotto": "Melanzane globose it sfuse",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/verdura/altre-verdure-1/",
+     "prodotto": "Melanzane viola sfuse cat. I",
+     "prezzo_eur": 2.58,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Despar shop (Interspar Rende)",
+     "link": "https://shop.despar.com/spesa-ritiro-negozio/rende-interspar-via-silvio-pellico-18/verdura-fresca-e-ortaggi_139",
+     "prodotto": "Melanzane tonde 1a",
+     "prezzo_eur": 1.99,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagionale: si (inverno piu' care)."
+  }
+ ],
+ "senza_prezzo": [
+  {
+   "food_id": "169205",
+   "name_it": "Carciofo",
+   "motivo": "carciofi: Coop a casa senza risultati; Despar solo carciofi puliti in conf. 4 pezzi senza peso; nessun prezzo al kg di un listino al consumo trovato. Stagionale (primavera)."
+  },
+  {
+   "food_id": "kale_it",
+   "name_it": "Cavolo riccio",
+   "motivo": "cavolo riccio/kale: nessun prezzo italiano al consumo trovato (Coop e Carrefour vendono solo cavolo nero, prodotto diverso: Coop 2,38 e Carrefour 2,98 euro/kg)."
+  },
+  {
+   "food_id": "barbabietole_it",
+   "name_it": "Barbabietole",
+   "motivo": "nessun prezzo al kg trovato per barbabietole fresche in un listino al consumo (solo precotte in offerta Lidl a 1,96 euro/kg, non fresche; piccoli gruppi d'acquisto non usati)."
+  },
+  {
+   "food_id": "rape_rosse_it",
+   "name_it": "Rape rosse",
+   "motivo": "nessun prezzo al kg trovato per barbabietole fresche in un listino al consumo (solo precotte in offerta Lidl a 1,96 euro/kg, non fresche; piccoli gruppi d'acquisto non usati)."
+  },
+  {
+   "food_id": "170419",
+   "name_it": "Piselli",
+   "motivo": "piselli freschi in baccello/sgranati: nessun prezzo trovato (Coop e Carrefour non li hanno a dicembre). Stagionale (primavera)."
+  },
+  {
+   "food_id": "crescione_it",
+   "name_it": "Crescione",
+   "motivo": "nessun listino al consumo trovato dopo ricerca su Coop a casa, Carrefour, Despar."
+  },
+  {
+   "food_id": "cavolo_rapa_it",
+   "name_it": "Cavolo rapa",
+   "motivo": "nessun listino al consumo trovato dopo ricerca su Coop a casa, Carrefour, Despar."
+  },
+  {
+   "food_id": "taccole_it",
+   "name_it": "Taccole",
+   "motivo": "nessun listino al consumo trovato dopo ricerca su Coop a casa, Carrefour, Despar."
+  },
+  {
+   "food_id": "funghi_porcini_it",
+   "name_it": "Funghi porcini",
+   "motivo": "porcini freschi: solo secchi nei listini (Despar, Coop), non confrontabili con i freschi."
+  },
+  {
+   "food_id": "asparagi_it",
+   "name_it": "Asparagi",
+   "motivo": "asparagi: nessun prezzo trovato (fuori stagione, Coop a casa senza risultati). Stagionale (primavera)."
+  },
+  {
+   "food_id": "maggiorana_it",
+   "name_it": "Maggiorana",
+   "motivo": "maggiorana fresca: non presente nei listini di Coop a casa, Carrefour, Despar."
+  }
+ ],
+ "fonti_usate": [
+  "Coop a casa (coopacasa.coopetruria.coop.it): listino spesa online Coop, categorie verdura fresca, funghi, patate, surgelati, rilevato il 2026-12-10",
+  "Carrefour spesa online (carrefour.it/spesa-online/frutta-e-verdura): listini verdura, patate e funghi, aglio-cipolle-aromi; molti prodotti segnati 'non disponibile' ma con prezzo al kg esposto",
+  "Despar shop Interspar Rende (shop.despar.com): listino verdura fresca e ortaggi, funghi",
+  "Risultati di ricerca: Bennet (finocchi), CraiGO (champignon), Ipertriscount (carote)",
+  "Volantini Lidl/Aldi dicembre 2026 (anteprimavolantino.it): solo controllo, prezzi in offerta non usati",
+  "MIMIT/ISMEA/ISTAT: nessun dato al consumo per singolo ortaggio trovato"
+ ]
+}

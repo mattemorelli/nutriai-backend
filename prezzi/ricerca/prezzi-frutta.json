@@ -1,0 +1,742 @@
+{
+ "gruppo": "frutta",
+ "data_consegna": "2026-12-10",
+ "prezzi": [
+  {
+   "food_id": "mela_it",
+   "name_it": "Mela",
+   "prezzo_eur": 2.17,
+   "unita": "kg",
+   "peso_pezzo_g": 180,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Carrefour il Mercato Mele Golden Delicious 2 kg",
+     "prezzo_eur": 1.24,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Mele golden FQC sfuse cat. I",
+     "prezzo_eur": 2.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Mele Gala sfuse cat. I Filiera Qualita",
+     "prezzo_eur": 2.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Mele Red Delicious FQC cat. I",
+     "prezzo_eur": 2.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Mele Fuji cat. I",
+     "prezzo_eur": 1.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 5 varieta comuni (Golden sacco, Golden sfusa, Gala, Red Delicious, Fuji) sullo stesso sito",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Rilevato solo su Carrefour (le altre catene non sono leggibili senza JavaScript/login). Esclusi Cosmic/Envy/Pink e marchi premium. Controllo: Lidl volantino 7-9 dic Mele Fuji Alto Adige IGP 750 g a 1,39 (promo, 1,85 euro/kg); Esselunga Verona feb 2026 'altre varieta' circa 1,50-3,00 euro/kg (Il Fatto Alimentare)."
+  },
+  {
+   "food_id": "167793",
+   "name_it": "Mela Fuji",
+   "prezzo_eur": 1.95,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Mele Fuji cat. I Italia calibro 80-85/85-90",
+     "prezzo_eur": 1.95,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Una sola catena. Controllo Lidl volantino 7-9 dic: Fuji Alto Adige IGP 1,85 euro/kg in promo (non usato)."
+  },
+  {
+   "food_id": "banana_it",
+   "name_it": "Banana",
+   "prezzo_eur": 1.99,
+   "unita": "kg",
+   "peso_pezzo_g": 120,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Banane Chiquita sfuse",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/banane-e-frutta-esotica/",
+     "prodotto": "Banane (sfuse)",
+     "prezzo_eur": 2.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Rilevato solo su Carrefour (le altre catene non sono leggibili senza JavaScript/login). Escluso il vassoio Chiquita (2,98). Controllo: volantino Conad Nord 2026 (data non chiara) Banane Chiquita cat. I 1,49 euro/kg in promo."
+  },
+  {
+   "food_id": "limone_it",
+   "name_it": "Limone",
+   "prezzo_eur": 3.04,
+   "unita": "kg",
+   "peso_pezzo_g": 100,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/arance-limoni-e-agrumi/",
+     "prodotto": "Limoni 750 g",
+     "prezzo_eur": 3.04,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Una sola catena, formato retina 750 g. Controllo: Lidl volantino 3-6 dic limoni Italia 1 kg a 1,79 (promo con Lidl Plus), non usato."
+  },
+  {
+   "food_id": "pera_it",
+   "name_it": "Pera",
+   "prezzo_eur": 2.88,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Pere Williams 1 kg",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Pere Abate Convenienza 1 kg",
+     "prezzo_eur": 2.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Pere Kaiser sfuse",
+     "prezzo_eur": 3.38,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Pere Abate sfuse 1 kg cat. I",
+     "prezzo_eur": 3.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 4 rilevazioni (Williams, Abate x2, Kaiser)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Rilevato solo su Carrefour (le altre catene non sono leggibili senza JavaScript/login). Escluse Decana con ceralacca (4,58) e Williams bianche 2,98 sfuse (altra variante). Controllo: Eurospin volantino 10-24 dic pere Conference 1,99 euro/kg in promo."
+  },
+  {
+   "food_id": "arancia_it",
+   "name_it": "Arancia",
+   "prezzo_eur": 2.23,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/arance-limoni-e-agrumi/",
+     "prodotto": "Arance Navelinas 1,5 kg",
+     "prezzo_eur": 2.19,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/arance-limoni-e-agrumi/",
+     "prodotto": "Arance Navel Rosaria 1,5 kg",
+     "prezzo_eur": 2.65,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Arance con foglia 1 kg Italia cat. I calibro 3-4",
+     "prezzo_eur": 1.85,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 3 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Rilevato solo su Carrefour (le altre catene non sono leggibili senza JavaScript/login). Stagione agrumi (picco dic-mar). Controllo: Lidl volantino 7-9 dic arance con foglia 1,49 euro/kg promo Lidl Plus."
+  },
+  {
+   "food_id": "169097",
+   "name_it": "Arance",
+   "prezzo_eur": 2.23,
+   "unita": "kg",
+   "peso_pezzo_g": 180,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/arance-limoni-e-agrumi/",
+     "prodotto": "Arance Navelinas 1,5 kg",
+     "prezzo_eur": 2.19,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/arance-limoni-e-agrumi/",
+     "prodotto": "Arance Navel Rosaria 1,5 kg",
+     "prezzo_eur": 2.65,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Arance con foglia 1 kg Italia cat. I calibro 3-4",
+     "prezzo_eur": 1.85,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "stesse 3 rilevazioni di Arancia (stesso prodotto)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Rilevato solo su Carrefour (le altre catene non sono leggibili senza JavaScript/login). Stagione agrumi."
+  },
+  {
+   "food_id": "kiwi_it",
+   "name_it": "Kiwi",
+   "prezzo_eur": 3.93,
+   "unita": "kg",
+   "peso_pezzo_g": 80,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Kiwi Hayward I categoria Italia 1 kg",
+     "prezzo_eur": 4.88,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Coop (Extracoop Bologna), via Il Fatto Alimentare/Fruitbook",
+     "link": "https://ilfattoalimentare.it/kiwi-supermercato-prezzo.html",
+     "prodotto": "Kiwi verde sfuso Origine Coop cal. 105-115 g",
+     "prezzo_eur": 2.98,
+     "unita": "kg",
+     "data": "2026-02 (articolo del 2026-03-04)"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni (Carrefour dic 2026, Coop feb 2026)",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Kiwi verde. La rilevazione Coop e di febbraio 2026 (sfuso 2,98; vassoio 500 g 4,96), non di dicembre. Esclusi Zespri e kiwi gialli (piu cari)."
+  },
+  {
+   "food_id": "cachi_it",
+   "name_it": "Cachi",
+   "prezzo_eur": 3.59,
+   "unita": "kg",
+   "peso_pezzo_g": 190,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/banane-e-frutta-esotica/",
+     "prodotto": "Cachi 750 g",
+     "prezzo_eur": 3.59,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Una sola catena. Stagione ott-dic. Controllo: Lidl volantino 3-6 dic cachi Italia 700 g a 1,79 (promo, 2,56 euro/kg), non usato."
+  },
+  {
+   "food_id": "ananas_it",
+   "name_it": "Ananas",
+   "prezzo_eur": 2.07,
+   "unita": "kg",
+   "peso_pezzo_g": 1200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/banane-e-frutta-esotica/",
+     "prodotto": "Ananas extra Costa Rica (prezzo al kg, pezzo da 1,6 kg)",
+     "prezzo_eur": 1.65,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/banane-e-frutta-esotica/",
+     "prodotto": "Ananas Extra Premium (prezzo al kg, pezzo da 1,55 kg)",
+     "prezzo_eur": 2.48,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Prezzo al kg dell'ananas intero, come si compra (a pezzo, peso circa 1,5 kg). Stessa catena."
+  },
+  {
+   "food_id": "uva_it",
+   "name_it": "Uva",
+   "prezzo_eur": 7.16,
+   "unita": "kg",
+   "peso_pezzo_g": 500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Uva bianca senza semi 500 g",
+     "prezzo_eur": 7.16,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Una sola catena; uva senza semi in vaschetta, probabilmente piu cara dell'uva con semi. Fuori stagione (importata)."
+  },
+  {
+   "food_id": "mirtilli_it",
+   "name_it": "Mirtilli",
+   "prezzo_eur": 15.6,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/fragole-e-frutti-di-bosco/",
+     "prodotto": "Mirtilli 125 g",
+     "prezzo_eur": 15.6,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Vaschetta da 125 g (altri formati: 250 g a 25,12 euro/kg, Gourmet 31,04, non usati). Fuori stagione, prezzi alti."
+  },
+  {
+   "food_id": "lamponi_it",
+   "name_it": "Lamponi",
+   "prezzo_eur": 23.84,
+   "unita": "kg",
+   "peso_pezzo_g": 125,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/fragole-e-frutti-di-bosco/",
+     "prodotto": "i Piccoli Lamponi 125 g",
+     "prezzo_eur": 23.84,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Vaschetta da 125 g (Gourmet 28,64 escluso). Fuori stagione."
+  },
+  {
+   "food_id": "167755",
+   "name_it": "Lampone",
+   "prezzo_eur": 23.84,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/fragole-e-frutti-di-bosco/",
+     "prodotto": "i Piccoli Lamponi 125 g",
+     "prezzo_eur": 23.84,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "stessa rilevazione di Lamponi",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Vaschetta da 125 g. Fuori stagione."
+  },
+  {
+   "food_id": "fragole_it",
+   "name_it": "Fragole",
+   "prezzo_eur": 19.92,
+   "unita": "kg",
+   "peso_pezzo_g": 250,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/fragole-e-frutti-di-bosco/",
+     "prodotto": "Fragole Gourmet 250 g",
+     "prezzo_eur": 19.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Unica vaschetta di fragole trovata a dicembre (linea Gourmet, probabilmente sopra la media). Fuori stagione, import."
+  },
+  {
+   "food_id": "167762",
+   "name_it": "Fragola",
+   "prezzo_eur": 19.92,
+   "unita": "kg",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/fragole-e-frutti-di-bosco/",
+     "prodotto": "Fragole Gourmet 250 g",
+     "prezzo_eur": 19.92,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "stessa rilevazione di Fragole",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Unica vaschetta trovata (linea Gourmet). Fuori stagione."
+  },
+  {
+   "food_id": "frutti_bosco_it",
+   "name_it": "Frutti di bosco",
+   "prezzo_eur": 30.53,
+   "unita": "kg",
+   "peso_pezzo_g": 150,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/fragole-e-frutti-di-bosco/",
+     "prodotto": "F.lli Orsero Mix Piccoli Frutti 150 g",
+     "prezzo_eur": 30.53,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Mix piccoli frutti 150 g. Fuori stagione."
+  },
+  {
+   "food_id": "clementine_it",
+   "name_it": "Clementine",
+   "prezzo_eur": 2.34,
+   "unita": "kg",
+   "peso_pezzo_g": 75,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Clementine con foglia 1 kg",
+     "prezzo_eur": 2.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Clementine in rete 2 kg",
+     "prezzo_eur": 1.69,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagione ott-gen. Escluse offerte (1,65 con sconto del 31% da 2,38) e IGP Calabria (2,50). Controllo: Eurospin volantino 10-24 dic clementine con foglia 1,49 promo; Lidl 3-9 dic cassetta 2 kg 2,49 promo."
+  },
+  {
+   "food_id": "melone_it",
+   "name_it": "Melone",
+   "prezzo_eur": 2.68,
+   "unita": "kg",
+   "peso_pezzo_g": 1500,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Melone Gialletto sfuso",
+     "prezzo_eur": 2.68,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Melone gialletto (varieta invernale). Una sola catena."
+  },
+  {
+   "food_id": "pompelmo_it",
+   "name_it": "Pompelmo",
+   "prezzo_eur": 1.98,
+   "unita": "kg",
+   "peso_pezzo_g": 400,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Pompelmi rosa sfusi cat. I cal. 40 origine Israele",
+     "prezzo_eur": 1.98,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Pompelmo rosa sfuso, una sola catena."
+  },
+  {
+   "food_id": "melagrana_it",
+   "name_it": "Melograno",
+   "prezzo_eur": 2.9,
+   "unita": "kg",
+   "peso_pezzo_g": 300,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Terre d'Italia Melagrane sfuse",
+     "prezzo_eur": 2.9,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stagione ott-dic."
+  },
+  {
+   "food_id": "169949",
+   "name_it": "Susine",
+   "prezzo_eur": 2.48,
+   "unita": "kg",
+   "peso_pezzo_g": 70,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Susine 1 kg",
+     "prezzo_eur": 2.18,
+     "unita": "kg",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/",
+     "prodotto": "Prugne nere sfuse cat. I cal. 45+ origine Italia",
+     "prezzo_eur": 2.78,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": true,
+   "note": "Stessa catena. Fuori stagione (la pagina le mostra comunque)."
+  },
+  {
+   "food_id": "mango_it",
+   "name_it": "Mango",
+   "prezzo_eur": 14.0,
+   "unita": "kg",
+   "peso_pezzo_g": 200,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/frutta-e-verdura/frutta/banane-e-frutta-esotica/",
+     "prodotto": "Carrefour Selection Mango (prezzo al kg)",
+     "prezzo_eur": 14.0,
+     "unita": "kg",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "singola rilevazione Carrefour",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Linea Selection (pronto da mangiare, premium), una sola catena: probabile sovrastima rispetto al mango standard. Controllo: Lidl volantino 3-6 dic mango 0,99 euro al pezzo in promo."
+  },
+  {
+   "food_id": "succo_arancia_it",
+   "name_it": "Succo di arancia",
+   "prezzo_eur": 1.79,
+   "unita": "litro",
+   "peso_pezzo_g": null,
+   "rilevazioni": [
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/acqua-e-analcolici/succhi-di-frutta/",
+     "prodotto": "Santal Succo di frutta Arancia senza zuccheri aggiunti 1 L",
+     "prezzo_eur": 1.59,
+     "unita": "litro",
+     "data": "2026-12-10"
+    },
+    {
+     "fonte": "Carrefour spesa online",
+     "link": "https://www.carrefour.it/spesa-online/acqua-e-analcolici/succhi-di-frutta/",
+     "prodotto": "Zuegg Skipper Arancia senza zuccheri aggiunti 1 L",
+     "prezzo_eur": 1.99,
+     "unita": "litro",
+     "data": "2026-12-10"
+    }
+   ],
+   "metodo": "media semplice di 2 rilevazioni",
+   "data_rilevazione": "2026-12-10",
+   "prezzo_stimato": false,
+   "stagionale": false,
+   "note": "Succo di frutta brik/bottiglia da 1 L, non spremuta fresca. Stessa catena. Escluse bevande all'arancia."
+  }
+ ],
+ "senza_prezzo": [
+  {
+   "food_id": "pesche_it",
+   "name_it": "Pesche",
+   "motivo": "frutto estivo, assente (fuori stagione) nel catalogo frutta Carrefour del 2026-12-10 e senza altra fonte di prezzo al consumo trovata; nessun prezzo inventato"
+  },
+  {
+   "food_id": "albicocche_it",
+   "name_it": "Albicocche",
+   "motivo": "frutto estivo, assente (fuori stagione) nel catalogo frutta Carrefour del 2026-12-10 e senza altra fonte di prezzo al consumo trovata; nessun prezzo inventato"
+  },
+  {
+   "food_id": "ciliegie_it",
+   "name_it": "Ciliegie",
+   "motivo": "frutto estivo, assente (fuori stagione) nel catalogo frutta Carrefour del 2026-12-10 e senza altra fonte di prezzo al consumo trovata; nessun prezzo inventato"
+  },
+  {
+   "food_id": "anguria_it",
+   "name_it": "Anguria",
+   "motivo": "frutto estivo, assente (fuori stagione) nel catalogo frutta Carrefour del 2026-12-10 e senza altra fonte di prezzo al consumo trovata; nessun prezzo inventato"
+  },
+  {
+   "food_id": "171719",
+   "name_it": "Ciliegie dolci",
+   "motivo": "frutto estivo, assente (fuori stagione) nel catalogo frutta Carrefour del 2026-12-10 e senza altra fonte di prezzo al consumo trovata; nessun prezzo inventato"
+  },
+  {
+   "food_id": "169928",
+   "name_it": "Pesche gialle",
+   "motivo": "frutto estivo, assente (fuori stagione) nel catalogo frutta Carrefour del 2026-12-10 e senza altra fonte di prezzo al consumo trovata; nessun prezzo inventato"
+  },
+  {
+   "food_id": "more_it",
+   "name_it": "More",
+   "motivo": "non presenti nel catalogo Carrefour del 2026-12-10 (fuori stagione); nessuna altra fonte al consumo trovata"
+  },
+  {
+   "food_id": "succo_limone_it",
+   "name_it": "Succo di limone",
+   "motivo": "nessun prodotto 'succo di limone' puro trovato nel catalogo Carrefour succhi; altre catene non leggibili"
+  },
+  {
+   "food_id": "cocco_it",
+   "name_it": "Cocco fresco",
+   "motivo": "su Carrefour solo 'Cocco da bere' (McGarlet, 6,10 euro/kg, noce verde per bere), prodotto diverso dal cocco fresco; altre fonti non trovate"
+  },
+  {
+   "food_id": "scorza_limone_it",
+   "name_it": "Scorza di limone",
+   "motivo": "non e un prodotto venduto a parte; derivabile dal limone ma nessuna fonte di resa verificata"
+  },
+  {
+   "food_id": "169092",
+   "name_it": "Melone cantalupo",
+   "motivo": "su Carrefour solo melone gialletto (venduto come 'Melone'); cantalupo assente a dicembre, nessuna altra fonte"
+  },
+  {
+   "food_id": "fichi_it",
+   "name_it": "Fichi freschi",
+   "motivo": "assenti nel catalogo Carrefour del 2026-12-10 (fuori stagione); nessun'altra fonte trovata"
+  },
+  {
+   "food_id": "papaya_it",
+   "name_it": "Papaya",
+   "motivo": "assente nel catalogo Carrefour del 2026-12-10; nessun'altra fonte trovata"
+  }
+ ],
+ "fonti_usate": [
+  "Carrefour spesa online (carrefour.it/spesa-online/frutta-e-verdura/frutta/ e sottocategorie, succhi): catalogo con prezzo al kg/litro, letto il 2026-12-10; escluse offerte con sconto",
+  "Il Fatto Alimentare, articolo del 2026-03-04 (dati Fruitbook, Extracoop Bologna): kiwi sfuso Coop 2,98 euro/kg",
+  "Controlli non usati nei calcoli (prezzi promo): volantini Lidl 3-9 dic 2026 (anteprimavolantino.it), Eurospin 10-24 dic 2026 (anteprimavolantino/confrontavolantini), Conad Nord 2026"
+ ]
+}
