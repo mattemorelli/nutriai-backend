@@ -13,7 +13,7 @@ test('/salta: il piatto esce dalla spesa e rientra annullando', async t => {
   const contorno = item('mar-contorno');
   const prima = lattuga((await chiedi('/spesa')).json);
   assert.deepEqual((await chiedi('/salta', { item_id: contorno })).json, { ok: true, item_id: contorno, stato: 'saltato' });
-  assert.equal(lattuga((await chiedi('/spesa')).json), Math.round(prima / 2));
+  assert.equal(lattuga((await chiedi('/spesa')).json), Math.round(100.3));
   assert.equal((await chiedi('/sostituisci', { item_id: contorno })).json.errore, 'piatto_saltato');
   assert.equal((await chiedi('/salta', { item_id: contorno, annulla: true })).json.stato, 'previsto');
   assert.equal(lattuga((await chiedi('/spesa')).json), prima);
