@@ -1,11 +1,13 @@
 // Collaudo HTTP del piano Python nell'app: server.js vero, Python vero, archivio
 // SQLite in memoria, database finto in sola lettura. Non tocca Supabase.
 //   node scripts/collaudo-piano-locale.js [P01,P06,P08,P10,P19]
-const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), { once } = require('node:events');
+const fs = require('node:fs'), path = require('node:path'), Module = require('node:module'), crypto = require('node:crypto'), { once } = require('node:events');
 const { avviaBackendLocale } = require('../test/fixtures/backend-locale.cjs');
 const { creaArchivioLocale } = require('../archivio-generatore-locale');
 const { ServizioPythonLocale } = require('../servizio-python-locale');
 const { valuta } = require('../banco/criteri');
+const { valuta: valutaCalendario } = require('../banco/criteri-calendario');
+const { indici } = require('../banco/catalogo');
 
 const radice = path.join(__dirname, '..');
 const file = path.join(radice, 'banco/catalogo/2026-12-18-lancio-italia.json');
@@ -14,8 +16,22 @@ const foto = JSON.parse(fs.readFileSync(file, 'utf8'));
 const alimenti = foto.tabelle.foods.righe;
 const profili = require('../banco/profili.json');
 const scelti = (process.argv[2] || 'P01,P06,P08,P10,P19').split(',');
+// I giudici dei banchi, senza lanciare i banchi e senza modificarli.
+function giudice(nome, coda, esporta) {
+  const f = path.join(radice, 'banco', nome), testo = fs.readFileSync(f, 'utf8'), taglio = testo.indexOf(coda);
+  if (taglio < 0) throw new Error('Giudice non riconosciuto: ' + nome);
+  const m = new Module(f, module); m.filename = f; m.paths = module.paths;
+  m._compile(testo.slice(0, taglio) + `\nmodule.exports = {${esporta}};`, f);
+  return m.exports;
+}
+const cambi = giudice('esegui-cambi.js', '\nesegui().catch', 'verifica');
+const sgarro = giudice('esegui-sgarro.js', '\ntry {\n  esegui();', 'verifica');
+const budget = giudice('esegui-budget.js', '\nasync function main()', 'costo, listino');
+const SEGNI = ['plan_item_id', 'bloccato', 'stato', 'ripristino_salto', 'spostato_da_giorno', 'sostituito_da_dish_id'];
+const senzaSegni = x => JSON.parse(JSON.stringify(x, (k, v) => (SEGNI.includes(k) ? undefined : v)));
 const adesso = () => new Date('2026-12-22T10:00:00');
 const SEME = 101;
+const idx = indici(foto), prezzi = budget.listino();
 
 async function collauda(p) {
   const archivio = creaArchivioLocale(':memory:'), servizio = new ServizioPythonLocale();
@@ -125,13 +141,80 @@ async function collauda(p) {
     r = await chiedi('/esito', { plan_item_id: piatti().find(d => d.g === 2).plan_item_id, status: 'saltato', skip_reason: 'fuori_casa' });
     nota('esito mangio fuori', r.stato === 200);
 
-    r = await chiedi('/genera-piano', { operazione: 'cambia_pasto', seme: SEME, piano_corrente: salvato(), oggi: 2, giorno: 5, pasto: 'cena', nuovo_stato: 'fuori' });
-    nota('mangio fuori venerdi sera', r.stato === 200, `${r.stato} ${r.json.errore ?? ''} ${r.ms} ms`);
-    if (r.stato === 200) { id = r.json.id_locale; await giudica('mangio fuori'); await controllaSpesa('dopo mangio fuori'); }
+    // Il piatto tenuto si libera: il cambio puo' riguardare anche lui.
+    r = await chiedi('/blocca', { plan_item_id: tenuto.plan_item_id, bloccato: false });
+    nota('sblocca', r.stato === 200, r.json.errore ?? '');
 
-    r = await chiedi('/genera-piano', { operazione: 'imposta_sgarro', seme: SEME, piano_corrente: salvato(), oggi: 2, giorno: 6, pasto: 'cena' });
-    nota('sgarro sabato sera', r.stato === 200, `${r.stato} ${r.json.errore ?? ''} ${r.ms} ms`);
-    if (r.stato === 200) { id = r.json.id_locale; await giudica('sgarro'); await controllaSpesa('dopo sgarro'); }
+    // Giorni da 0 a 6: oggi martedi' = 1.
+    let base = salvato();
+    r = await chiedi('/genera-piano', { operazione: 'cambia_pasto', piano_corrente: base, oggi: 1, giorno: 4, pasto: 'cena', nuovo_stato: 'fuori' });
+    nota('mangio fuori venerdi sera', r.stato === 200, `${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`);
+    if (r.stato === 200) {
+      id = r.json.id_locale;
+      const v = await cambi.verifica(senzaSegni(base), { out: senzaSegni(r.json), parete_ms: r.ms }, { oggi: 1, giorno: 4, pasto: 'cena' }, p, foto, idx);
+      nota('giudice dei cambi', v.violazioni.length === 0, v.violazioni.slice(0, 3).map(x => `${x.criterio}: ${x.messaggio}`).join('; '));
+      await controllaSpesa('dopo mangio fuori');
+      const altro = piatti().find(d => d.g === 6 && d.pasto === 'cena' && !d.avanzo);
+      r = await chiedi('/sostituisci', { item_id: altro.plan_item_id });
+      nota('sostituisci dopo mangio fuori', r.stato === 200, `${r.stato} ${r.json.errore ?? r.json.proposte.length + ' proposte'} ${r.ms} ms`);
+    }
+
+    base = salvato();
+    r = await chiedi('/genera-piano', { operazione: 'imposta_sgarro', piano_corrente: base, oggi: 1, giorni: [5], pasto: 'cena' });
+    nota('sgarro sabato sera', r.stato === 200, `${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`);
+    if (r.stato === 200) {
+      id = r.json.id_locale;
+      let motivo = '';
+      try { sgarro.verifica(senzaSegni(base), senzaSegni(r.json), [5], p.kcal, idx.alimenti); } catch (e) { motivo = e.message.slice(0, 200); }
+      nota('giudice degli sgarri', !motivo, motivo);
+      await controllaSpesa('dopo sgarro');
+    }
+
+    // Due «non mi piace»: uno dato con il generatore vecchio, uno ora. Stesso seme, il piatto sparisce.
+    r = await chiedi('/genera-piano', { seme: SEME, mantieni_bloccati: false });
+    if (r.stato === 200) {
+      id = r.json.id_locale;
+      const no = piatti().find(d => d.pasto === 'cena' && !d.avanzo);
+      tabelle.meal_outcomes = [{ dish_id: no.dish_id, status: 'saltato', skip_reason: 'gusto' }];
+      await chiedi('/esito', { plan_item_id: no.plan_item_id, status: 'saltato', skip_reason: 'gusto' });
+      const vicino = piatti().find(d => d.g === 6 && d.pasto === 'cena' && !d.avanzo && d.dish_id !== no.dish_id);
+      r = await chiedi('/sostituisci', { item_id: vicino.plan_item_id });
+      nota('due no: gli altri piatti si cambiano, quello non si propone', r.stato === 200 && r.json.proposte.every(x => x.dish_id !== no.dish_id), `${r.stato} ${r.json.errore ?? r.json.proposte.length + ' proposte'}`);
+      r = await chiedi('/genera-piano', { seme: SEME, mantieni_bloccati: false });
+      if (r.stato === 200) id = r.json.id_locale;
+      nota('due no: non torna nella settimana nuova', r.stato === 200 && !piatti().some(d => d.dish_id === no.dish_id), `${no.nome}; ${r.stato} ${r.ms} ms`);
+      if (r.stato === 200) await giudica('due non mi piace');
+      tabelle.meal_outcomes = [];
+    } else nota('due no: settimana di partenza', false, `${r.stato} ${r.ms} ms`);
+
+    r = await chiedi('/genera-piano', { seme: SEME, mantieni_bloccati: false, budget_fascia: 'medio' });
+    nota('budget medio', r.stato === 200, `${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`);
+    if (r.stato === 200) {
+      id = r.json.id_locale;
+      const limite = salvato().budget_limite_euro_settimana, spende = () => budget.costo(salvato(), prezzi);
+      nota('budget: spesa entro il limite', spende().euro <= limite + 1e-8 && !spende().mancanti.length, `${spende().euro.toFixed(2)} su ${limite.toFixed(2)} euro`);
+      await giudica('budget');
+      for (const d of piatti().filter(x => x.pasto === 'cena' && !x.avanzo).slice(0, 4)) {
+        r = await chiedi('/sostituisci', { item_id: d.plan_item_id });
+        if (r.stato === 200 && !r.json.proposte.length) continue;
+        const q = r.stato === 200 ? r.json.proposte[0] : null;
+        const a = q ? await chiedi('/sostituisci/applica', { item_id: d.plan_item_id, dish_id: q.dish_id, portion_g: q.portion_g }) : r;
+        nota('budget: cambio ancora entro il limite', a.stato === 200 && spende().euro <= limite + 1e-8, `${a.stato} ${a.json.errore ?? ''} ${spende().euro.toFixed(2)} euro`);
+        break;
+      }
+    }
+
+    for (const scelta of ['pranzo_e_cena', 'solo_cena']) {
+      r = await chiedi('/genera-piano', { seme: SEME, mantieni_bloccati: false, pasti_scelti: scelta });
+      if (r.stato !== 200) { nota('pasti scelti ' + scelta, [422, 503].includes(r.stato) && !!r.json.motivo?.frase, `senza piano: ${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`); continue; }
+      id = r.json.id_locale;
+      const v = valutaCalendario(p, scelta, senzaSegni(salvato()), foto, r.ms);
+      nota('pasti scelti ' + scelta, v.violazioni.length === 0, `${r.ms} ms ${v.violazioni.slice(0, 3).map(x => x.criterio + ': ' + x.messaggio).join('; ')}`);
+      await controllaSpesa(scelta);
+      const d = piatti().find(x => x.pasto === 'cena' && !x.avanzo);
+      const c = await chiedi('/sostituisci', { item_id: d.plan_item_id });
+      nota('sostituisci con ' + scelta, c.stato === 200, `${c.stato} ${c.json.errore ?? c.json.proposte.length + ' proposte'} ${c.ms} ms`);
+    }
 
     nota('database solo in lettura', richiesteDb.every(x => x.metodo === 'GET' || x.metodo === 'HEAD'));
   } finally {
