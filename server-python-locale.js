@@ -89,15 +89,16 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
       const risultato = await azioni[req.url](await leggiRichiesta(req));
       if (risultato.esito === 'impossibile') {
         const vincoli = ['VINCOLI_INCOMPATIBILI', 'SOSTENIBILI_INCOMPATIBILI'].includes(risultato.motivo?.codice_app);
-        const provato = vincoli || (risultato.ricerca_esaurita === true &&
+        const rifiutoMedico = risultato.motivo?.codice === 'GRAVE_SOTTOPESO_MEDICO';
+        const provato = rifiutoMedico || vincoli || (risultato.ricerca_esaurita === true &&
           (risultato.motivo?.minimo_dimostrato === true ||
             ['BUDGET_TROPPO_BASSO', 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI'].includes(risultato.motivo?.codice)));
-        const messaggio = (vincoli && risultato.motivo.frase) || risultato.motivo?.spiegazione?.join(' ') ||
+        const messaggio = ((vincoli || rifiutoMedico) && risultato.motivo.frase) || risultato.motivo?.spiegazione?.join(' ') ||
           (provato ? 'Nessun piano possibile.' : 'Nessun piano trovato in tempo.');
         return rispostaJSON(res, provato ? 422 : 503, { ...risultato, messaggio });
       }
       const stati = {
-        errore_richiesta: 400, piano_non_preparabile: 422, sessione_scaduta: 409,
+        errore_input: 400, errore_richiesta: 400, piano_non_preparabile: 422, sessione_scaduta: 409,
       };
       rispostaJSON(res, stati[risultato.esito] ?? 200, risultato);
     } catch (errore) {

@@ -64,3 +64,20 @@ test('Un conflitto dimostrato anche senza il tetto risponde 422', async () => {
   assert.equal(stato, 422);
   assert.equal(corpo.messaggio, spiegazione);
 });
+
+test('errore_input di Python risponde 400 e conserva il motivo', async () => {
+  const risultato = { esito: 'errore_input', motivo: { codice: 'INPUT_FUORI_LIMITE', campo: 'eta' } };
+  const { stato, corpo } = await chiedi(risultato);
+  assert.equal(stato, 400);
+  assert.deepEqual(corpo, risultato);
+});
+
+test('GRAVE_SOTTOPESO_MEDICO risponde 422 con la spiegazione', async () => {
+  const frase = 'Consulta un medico.';
+  const { stato, corpo } = await chiedi({
+    esito: 'impossibile', stato_ricerca: 'nessun_piano', ricerca_esaurita: true,
+    motivo: { codice: 'GRAVE_SOTTOPESO_MEDICO', frase, spiegazione: [frase] },
+  });
+  assert.equal(stato, 422);
+  assert.equal(corpo.messaggio, frase);
+});
