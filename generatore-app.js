@@ -61,13 +61,16 @@ function tenutiPrecedenti(memoria, utente, data) {
   return piano?.inizio_settimana === lunediDi(data) ? piano : null;
 }
 
-// Riporta sul piano nuovo identificativo e blocco dei piatti tenuti.
-function riportaTenuti(risultato, precedente) {
-  const tenuti = new Map([...portate(precedente)].filter(x => x.piatto.bloccato === true)
-    .map(x => [[x.giorno.giorno, x.pasto.id, x.piatto.dish_id].join('|'), x.piatto]));
+// Riporta sul piano nuovo identificativo, blocco e salto dei piatti rimasti al loro
+// posto: tutti dopo un cambio, solo quelli tenuti dopo una nuova generazione.
+const SEGNI = ['plan_item_id', 'bloccato', 'stato', 'ripristino_salto', 'spostato_da_giorno', 'sostituito_da_dish_id'];
+function riportaSegni(risultato, precedente, soloTenuti) {
+  const chiave = x => [x.giorno.giorno, x.pasto.id, x.piatto.dish_id].join('|');
+  const prima = new Map([...portate(precedente)].filter(x => !soloTenuti || x.piatto.bloccato === true)
+    .map(x => [chiave(x), x.piatto]));
   for (const x of portate(interno(risultato))) {
-    const prima = tenuti.get([x.giorno.giorno, x.pasto.id, x.piatto.dish_id].join('|'));
-    if (prima) Object.assign(x.piatto, { plan_item_id: prima.plan_item_id, bloccato: true });
+    const vecchio = prima.get(chiave(x));
+    if (vecchio) Object.assign(x.piatto, campiPresenti(vecchio, soloTenuti ? ['plan_item_id', 'bloccato'] : SEGNI));
   }
 }
 
@@ -168,6 +171,8 @@ async function pesatePerPython(client, utente, adesso) {
 function creaGeneratoreApp({
   client, env = process.env, servizio, fotografia, archivio, adesso = () => new Date(),
   leggiDati = id => raccogliDatiUtente(client, id, { perApp: true }),
+  // I «non mi piace» dati finora con il generatore vecchio contano anche qui.
+  leggiSaltati = async id => (client ? (await require('./genera').caricaEsiti(client, id)).saltati : {}),
   leggiPesate = (id, data) => pesatePerPython(client, id, data),
 } = {}) {
   if (!acceso(env)) return null;
@@ -184,7 +189,14 @@ function creaGeneratoreApp({
     return fotografia;
   }
 
+  async function storico(utente) {
+    const vecchi = Object.entries(await leggiSaltati(utente))
+      .flatMap(([dish_id, n]) => Array(n).fill({ dish_id, esito: 'non_piaciuto' }));
+    return [...vecchi, ...storicoDa(memoria().esitiUtente(utente))];
+  }
+
   return {
+    storico,
     async verificaProfilo(profilo) {
       return invia({ operazione: 'controlla_profilo', profilo });
     },
@@ -195,6 +207,11 @@ function creaGeneratoreApp({
       const operazione = corpo.operazione ?? 'genera';
       if (!OPERAZIONI.includes(operazione) || (datiOnboarding && operazione !== 'genera')) {
         return { ...erroreInput('operazione non valida'), salvato: false };
+      }
+      if (operazione !== 'genera' && salvaLocale) {
+        // Un cambio parte dalle scelte con cui la settimana e' nata.
+        const id = memoria().ultimoPiano(utente);
+        corpo = { ...(id ? memoria().statoPiano(utente, id).contesto?.corpo : {}), ...corpo };
       }
       const dati = datiOnboarding ?? await leggiDati(utente);
       const preparato = preparaProfilo(dati, corpo, adesso());
@@ -213,15 +230,20 @@ function creaGeneratoreApp({
         richiesta.prepara_sostituzioni = false;
         if (corpo.mantieni_bloccati === false) delete richiesta.bloccati;
       }
-      const precedente = operazione === 'genera' && salvaLocale && !datiOnboarding && corpo.mantieni_bloccati !== false
-        ? tenutiPrecedenti(memoria(), utente, adesso()) : null;
+      let precedente = null;
+      if (salvaLocale && operazione !== 'genera') {
+        precedente = Array.isArray(corpo.piano_corrente?.giorni) ? corpo.piano_corrente : null;
+      }
+      else if (salvaLocale && !datiOnboarding && corpo.mantieni_bloccati !== false) {
+        precedente = tenutiPrecedenti(memoria(), utente, adesso());
+      }
       if (precedente && !Object.hasOwn(richiesta, 'bloccati')) {
         const tenuti = blocchiDi(precedente);
         if (tenuti.length) richiesta.bloccati = tenuti;
       }
-      if (operazione === 'genera' && salvaLocale && !Object.hasOwn(richiesta, 'storico_esiti')) {
-        const storico = storicoDa(memoria().esitiUtente(utente));
-        if (storico.length) richiesta.storico_esiti = storico;
+      if (salvaLocale && !datiOnboarding && !Object.hasOwn(richiesta, 'storico_esiti')) {
+        const esiti = await storico(utente);
+        if (esiti.length) richiesta.storico_esiti = esiti;
       }
       if (operazione !== 'genera') {
         Object.assign(richiesta, campiPresenti(corpo, CAMPI_CAMBIO));
@@ -230,7 +252,7 @@ function creaGeneratoreApp({
       if (risultato.esito !== 'piano' || !salvaLocale) return { ...risultato, salvato: false };
       const data = adesso();
       const salvato = conIdentificativi(risultato);
-      if (precedente) riportaTenuti(salvato, precedente);
+      if (precedente) riportaSegni(salvato, precedente, operazione === 'genera');
       const id_locale = memoria().salvaPiano(utente, salvato, {
         corpo: campiPresenti(corpo, CAMPI_CONTESTO), kcal, protein_g_min, seme: richiesta.seme ?? null,
         sostenibili: richiesta.sostenibili ?? false, giorno_gratis: giornoCorrente(data),

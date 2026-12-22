@@ -172,11 +172,14 @@ def prepara_da_piano(request):
     for field in('bloccati','storico_esiti'):
         if field in request:p[field]=copy.deepcopy(request[field])
     verifica_profilo(p)
+    p.pop('_piatti_presenti',None)
     if base.get('esito')!='piano'or not isinstance(base.get('giorni'),list)or {d.get('giorno')for d in base['giorni']}!=set(range(1,8))or len(base['giorni'])!=7:
         raise ValueError('La preparazione richiede una settimana completa')
     seed=base.get('seme')
     if isinstance(seed,bool)or not isinstance(seed,int)or not 0<=seed<=0xffffffff:raise ValueError('Seme del piano non valido')
     p['inizio_settimana']=base['inizio_settimana']
+    # Un piatto rifiutato dopo la nascita del piano non impedisce di modificare gli altri.
+    p['_piatti_presenti']=[(d['giorno'],m['id'],x['dish_id'])for d in base['giorni']for m in d['pasti']for x in m['piatti']]
     cat=prepara_catalogo(carica(request['fotografia'],request['fotografia_sha256']))
     riepilogo_sostenibili = None
     if sostenibili.attivi({'sostenibili': request.get('sostenibili', 'sostenibili' in base)}):

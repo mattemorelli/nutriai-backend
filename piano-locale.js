@@ -38,7 +38,11 @@ function calendarioDi(calendario, copertura) {
   return { ...calendario, scelta: copertura.scelta ?? calendario.scelta, stati };
 }
 
-const STORICO = { cucinato: 'cucinato', modificato: 'cambiato', saltato: 'saltato' };
-const storicoDa = esiti => esiti.map(e => ({ dish_id: e.dish_id, esito: STORICO[e.status] }));
+// Come nel generatore vecchio, contro un piatto conta solo «non mi piace»:
+// tempo, ingredienti, «ero fuori» e altri motivi non dicono niente sul piatto.
+const storicoDa = esiti => esiti.flatMap(e => {
+  if (e.status === 'cucinato') return [{ dish_id: e.dish_id, esito: 'cucinato' }];
+  return e.status === 'saltato' && e.skip_reason === 'gusto' ? [{ dish_id: e.dish_id, esito: 'non_piaciuto' }] : [];
+});
 
 module.exports = { interno, riavvolgi, portate, blocchiDi, calendarioDi, storicoDa };

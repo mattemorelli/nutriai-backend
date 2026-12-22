@@ -634,7 +634,7 @@ o dispositivo.
 | `vincoli` | Lista nel formato Python aggiunta ai vincoli già letti. Dieta, attrezzi, misure e target vengono dal profilo. |
 | `attivita_ore_giorno` | Numero non negativo. Se assente, ore medie degli allenamenti registrati. Python verifica il limite superiore. |
 | `obiettivo` | `dimagrire`, `mantenere` o `aumentare`. Sono accettati anche `dimagrimento`, `mantenimento` e `massa`. Se assente usa il dato salvato. Un obiettivo diverso ricalcola il target dal dispendio registrato quando disponibile. |
-| `bloccati`, `storico_esiti` | Liste nel formato Python. In una nuova generazione `mantieni_bloccati: false` esclude i blocchi inviati. |
+| `bloccati`, `storico_esiti` | Liste nel formato Python. Un evento di `storico_esiti` è `cucinato`, `cambiato`, `saltato` o `non_piaciuto`: dopo due `non_piaciuto` il piatto non viene più proposto, salvo dove è bloccato o già nel piano da modificare. In una nuova generazione `mantieni_bloccati: false` esclude i blocchi inviati. |
 
 Per segnare un pasto fuori su un piano esistente, inviare a `POST /genera-piano`
 `operazione: "cambia_pasto"`, `piano_corrente`, `giorno`, `pasto` e `oggi`.

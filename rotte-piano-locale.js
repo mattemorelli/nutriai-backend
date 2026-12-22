@@ -5,9 +5,8 @@
 const { PREFISSO_PIANO_LOCALE } = require('./lettura-piano-python');
 const { formattaIngredienti, listaSpesa } = require('./spesa');
 const { chiaveRicetta } = require('./ricette-salvate');
-const { interno, riavvolgi, portate, blocchiDi, storicoDa } = require('./piano-locale');
+const { interno, riavvolgi, portate, blocchiDi } = require('./piano-locale');
 
-const SOGLIA_RIFIUTO = 2; // la stessa di genera.js
 const errore = (status, code, message) => Object.assign(new Error(message), { status, code });
 
 // Il piano gratis vede solo il giorno in cui ha generato, come nel vecchio.
@@ -143,7 +142,7 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
   async function conferma(utente, x, piano) {
     const richiesta = await locale.richiestaModifica(utente, x.stato.contesto, piano);
     if (richiesta.esito) throw errore(422, 'piano_non_verificabile', 'Your profile changed. Build a new week.');
-    const storico_esiti = storicoDa(locale.archivio().esitiUtente(utente));
+    const storico_esiti = await locale.storico(utente);
     const risposta = await locale.richiedi({
       ...richiesta, operazione: 'prepara_sostituzioni', piano, bloccati: blocchiDi(piano), storico_esiti,
     });
@@ -196,6 +195,11 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     if (!scelte.length) throw errore(404, 'riga_non_trovata', 'This dish or day is no longer in the plan.');
     const daCambiare = scelte.filter(y => Boolean(y.piatto.bloccato) !== bloccato);
     for (const y of daCambiare) y.piatto.bloccato = bloccato;
+    // La diagnostica del generatore elenca i piatti tenuti: segue la scelta della persona.
+    if (!bloccato && piano.diagnostica?.blocchi) {
+      piano.diagnostica.blocchi = piano.diagnostica.blocchi.filter(b => !daCambiare.some(y =>
+        y.giorno.giorno === b.giorno && y.pasto.id === b.pasto && y.piatto.dish_id === b.dish_id));
+    }
     if (daCambiare.length) scrivi(utente, x, piano);
     res.json({ ok: true });
   }));
@@ -315,7 +319,7 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     if (risposta.esito !== 'alternative') {
       throw errore(503, 'sostituzione_non_disponibile', 'We could not look for other dishes. Try again.');
     }
-    const proposte = risposta.proposte.filter(p => rifiuti(utente, p.piatto.dish_id) < SOGLIA_RIFIUTO);
+    const { proposte } = risposta;
     locale.archivio().salvaProposte(x.id, x.piatto.plan_item_id, x.stato.versione,
       proposte.map(p => [p.piatto.dish_id, conSegni(p.piano, x.piano, x)]));
     res.json({

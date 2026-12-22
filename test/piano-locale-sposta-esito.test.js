@@ -36,7 +36,7 @@ test('/sposta: senza conferma del generatore il piano non cambia', async t => {
 
 test('/esito e /esiti: rifiuti per gusto contati e passati alla generazione', async t => {
   const risposte = [r => {
-    assert.deepEqual(r.storico_esiti, [{ dish_id: 'uova', esito: 'saltato' }, { dish_id: 'uova', esito: 'saltato' }]);
+    assert.deepEqual(r.storico_esiti, [{ dish_id: 'uova', esito: 'non_piaciuto' }, { dish_id: 'uova', esito: 'non_piaciuto' }]);
     return pianoEsempio();
   }];
   const { chiedi, nuovoPiano, item } = await avvia(t, { risposte });

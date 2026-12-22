@@ -295,6 +295,9 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
     profilo['calendario'] = cal.come_dict()
     profilo[FLAG_SPUNTINI_PASTI_SCELTI] = scelta != 'tutti' and any(
         p.startswith('spuntino_') for _, p in pasti)
+    # I pasti già passati restano com'erano anche se il piatto è stato poi rifiutato.
+    profilo['_piatti_presenti'] = [(g, p, d['dish_id']) for g, p in fissi & set(pasti)
+                                   for d in pasti[g, p]['piatti']]
     req = {'profilo': profilo, 'kcal': kcal, 'seme': piano['seme'], 'protein_g_min': piano['protein_g_min'],
            'bloccati': blocchi}
     if storico_esiti is not None:
