@@ -104,13 +104,13 @@ def minimo_costo_aritmetico(w, costo):
     prezzi = {v.index: c for v, c in zip(costo_intero.vars, costo_intero.coeffs)}
     energia = lin([termine for voce in w.voci for termine in voce.nutrienti['kcal']])
     if isinstance(energia, int):
-        return 0
+        return costo_intero.offset
     energia_intera = cp_model_helper.FlatIntExpr(energia)
     rapporti = (Fraction(prezzi.get(var.index, 0), coefficiente)
                 for var, coefficiente in zip(energia_intera.vars, energia_intera.coeffs)
                 if coefficiente > 0)
     energia_minima = ceil(w.fascia_calorica_settimana()[0] * R.SCALA_NUTRIENTI)
-    return ceil(min(rapporti, default=Fraction(0)) * energia_minima)
+    return costo_intero.offset + ceil(min(rapporti, default=Fraction(0)) * energia_minima)
 
 
 def estesa(cat, profilo, proteine, step, scadenza):

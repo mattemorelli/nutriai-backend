@@ -57,12 +57,13 @@ def test_limite_obiettivo_con_costante():
     assert prova['limite_intero'] == 17
 
 
-def test_costo_aritmetico_somma_coefficienti_della_stessa_quantita():
+@pytest.mark.parametrize('offset', [0, 7, -7])
+def test_costo_aritmetico_somma_coefficienti_della_stessa_quantita(offset):
     m = cp_model.CpModel()
     q = m.new_int_var(0, 100, 'porzione')
     voce = SimpleNamespace(nutrienti={'kcal': [(q, 2), (q, 3)]})
     w = SimpleNamespace(voci=[voce], fascia_calorica_settimana=lambda: (Fraction(20, regole.SCALA_NUTRIENTI), 1))
-    assert capacita_ab.minimo_costo_aritmetico(w, 6 * q) == 24
+    assert capacita_ab.minimo_costo_aritmetico(w, 6 * q + offset) == 24 + offset
 
 
 def test_budget_molto_basso_ha_limite_esatto_sul_catalogo(catalogo):
