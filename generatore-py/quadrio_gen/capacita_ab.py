@@ -88,6 +88,8 @@ def prova_limite(modello, quantita, soglia, scadenza, *, massimizza):
     stato = solver.solve(modello)
     prova = {'impossibile': False, 'stato': stato.name}
     if stato in budget_ab.FATTIBILE:
+        # Con OR-Tools fissato nei requisiti, il limite interno è sul modello
+        # senza offset, in unità intere e orientato alla minimizzazione.
         limite = solver.response_proto.inner_objective_lower_bound
         if massimizza:
             limite = -limite

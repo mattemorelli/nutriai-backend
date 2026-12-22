@@ -1,2 +1,3 @@
+# Versione verificata per scala e segno di inner_objective_lower_bound (test_capacita_estesa.py).
 ortools==9.15.6755
 pytest==9.0.2

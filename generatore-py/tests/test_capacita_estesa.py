@@ -57,6 +57,38 @@ def test_limite_obiettivo_con_costante():
     assert prova['limite_intero'] == 17
 
 
+@pytest.mark.parametrize('massimizza,estremo', [(True, 47), (False, -43)])
+@pytest.mark.parametrize('interrotto', [False, True])
+def test_limite_intero_con_ottimo_noto(monkeypatch, massimizza, estremo, interrotto):
+    modello = cp_model.CpModel()
+    x = modello.new_int_var(-5, 5, 'x')
+    y = modello.new_int_var(-5, 5, 'y')
+    modello.add(x + y == 1)  # da x=-4, y=5 a x=5, y=-4
+    offset = 2 ** 53 + 1
+    obiettivo = 7 * x - 3 * y + offset
+    ottimo = offset + estremo
+    solver = cp_model.CpSolver()
+    if interrotto:
+        # Fermarsi sul primo testimone subottimo evita di dipendere dal carico della macchina.
+        modello.add_hint(x, 0)
+        modello.add_hint(y, 1)
+        solver.parameters.cp_model_presolve = False
+        solver.parameters.search_branching = cp_model.HINT_SEARCH
+        solver.parameters.stop_after_first_solution = True
+    monkeypatch.setattr(cp_model, 'CpSolver', lambda: solver)
+    prova = capacita_ab.prova_limite(modello, obiettivo, ottimo, monotonic() + 0.5,
+                                    massimizza=massimizza)
+    assert prova['stato'] == ('FEASIBLE' if interrotto else 'OPTIMAL')
+    limite = prova['limite_intero']
+    assert type(limite) is int
+    assert not prova['impossibile']
+    if interrotto:
+        testimone = solver.value(obiettivo)
+        assert testimone < ottimo <= limite if massimizza else limite <= ottimo < testimone
+    else:
+        assert limite == ottimo
+
+
 @pytest.mark.parametrize('offset', [0, 7, -7])
 def test_costo_aritmetico_somma_coefficienti_della_stessa_quantita(offset):
     m = cp_model.CpModel()
