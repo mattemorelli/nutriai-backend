@@ -199,6 +199,41 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     res.json({ ok: true });
   }));
 
+  app.post('/salta', auth, rotta(async (req, res) => {
+    const utente = req.utente.id;
+    const annulla = req.body?.annulla === true;
+    const x = await daModificare(req, req.body?.item_id);
+    if (await giornoBloccato(utente, x.stato, x.giorno.giorno)) return rispondiServePro(res, 'giorno_bloccato');
+    const piano = structuredClone(x.piano);
+    const tutte = [...portate(piano)];
+    const { piatto, giorno } = tutte.find(y => y.piatto.plan_item_id === x.piatto.plan_item_id);
+    const attuale = piatto.stato ?? 'previsto';
+    if (annulla ? attuale !== 'saltato' : attuale === 'saltato') {
+      return res.json({ ok: true, item_id: piatto.plan_item_id, stato: attuale });
+    }
+    modificabile(x, { salto: true });
+    const stessa = tutte.filter(y => y.piatto.dish_id === piatto.dish_id);
+    if (!annulla) {
+      // Saltando la preparazione mancherebbero gli avanzi dei giorni dopo.
+      if (stessa.some(y => y.piatto.avanzo === true && y.giorno.giorno > giorno.giorno && y.piatto.stato !== 'saltato')) {
+        throw errore(422, 'avanzi_collegati', 'This dish is linked to leftovers. Change those meals first.');
+      }
+      piatto.ripristino_salto = attuale;
+      piatto.stato = 'saltato';
+    } else {
+      const origine = stessa.filter(y => y.piatto.avanzo !== true && y.giorno.giorno < giorno.giorno).at(-1);
+      if (piatto.avanzo === true && (!origine || origine.piatto.stato === 'saltato')) {
+        throw errore(422, 'avanzi_collegati', 'Put the original preparation back before restoring these leftovers.');
+      }
+      // La settimana con il piatto rimesso deve ancora rispettare le scelte di adesso.
+      piatto.stato = piatto.ripristino_salto ?? 'previsto';
+      delete piatto.ripristino_salto;
+      if (!await conferma(utente, x, piano)) throw NON_VERIFICABILE();
+    }
+    scrivi(utente, x, piano);
+    res.json({ ok: true, item_id: piatto.plan_item_id, stato: piatto.stato });
+  }));
+
   app.post('/sostituisci', auth, rotta(async (req, res) => {
     const utente = req.utente.id;
     const x = await daModificare(req, req.body?.item_id);
