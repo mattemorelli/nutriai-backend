@@ -365,3 +365,22 @@ def test_troppo_presto_dopo_ultima_correzione():
 def test_kcal_attuali_oltre_5000_non_diventa_un_taglio():
     out = cal.calibra(serie(per_settimana=-1.0), 5200, 'mantenere')  # senza il fix: "correzione" a 5000
     assert not out['correzione'] and out['kcal'] == 5200 and out['motivo'] == 'NESSUNA_CORREZIONE_KCAL_OLTRE_LIMITE'
+
+
+@pytest.mark.parametrize('obiettivo', [[], {}])
+def test_calibrazione_obiettivo_non_hashable(obiettivo):
+    out = cal.calibra([], 2200, obiettivo)
+    assert out['motivo'] == 'NESSUNA_CORREZIONE_DATI_NON_VALIDI'
+    assert out['correzione'] is False
+    assert out['kcal'] == 2200
+
+
+@pytest.mark.parametrize('obiettivo', [[], {}])
+def test_servizio_calibrazione_obiettivo_non_hashable(obiettivo):
+    import json
+    from quadrio_gen.servizio_jsonl import esegui_linea
+
+    r = richiesta(obiettivo=obiettivo) | {'operazione': 'calibra', 'pesate': []}
+    out = esegui_linea(json.dumps(r))
+    assert out['esito'] == 'errore_input'
+    assert out['motivo']['campo'] == 'obiettivo'

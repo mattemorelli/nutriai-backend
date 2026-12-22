@@ -158,8 +158,8 @@ def calibra(pesate, kcal_attuali, obiettivo, *, minimo_kcal=MINIMO_SICURO_KCAL, 
     `ultima_correzione` (opzionale, data o 'AAAA-MM-GG'): se sono passati meno di 7 giorni
     fra quella data e l'ultima pesata, nessuna correzione (NESSUNA_CORREZIONE_TROPPO_PRESTO).
     """
-    obiettivo = _ALIAS.get(obiettivo, obiettivo)
     try:
+        obiettivo = _ALIAS.get(obiettivo, obiettivo)
         serie = _leggi(pesate)
         assert obiettivo in RITMO_SETTIMANALE
         assert not isinstance(kcal_attuali, bool) and isinstance(kcal_attuali, (int, float)) and kcal_attuali > 0

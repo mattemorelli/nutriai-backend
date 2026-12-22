@@ -16,7 +16,14 @@ def operazione_app(operazione, richiesta):
     if operazione == 'calibra':
         from .calibrazione_fabbisogno import calibra
 
-        esito = calibra(richiesta['pesate'], richiesta['kcal'], richiesta['profilo']['obiettivo'],
+        obiettivo = richiesta['profilo']['obiettivo']
+        if isinstance(obiettivo, (list, dict)):
+            return {'esito': 'errore_input', 'motivo': {
+                'codice': 'INPUT_NON_VALIDO', 'campo': 'obiettivo',
+                'frase': 'Indica un obiettivo di calibrazione valido.',
+                'frase_en': 'Please specify a valid calibration goal.',
+            }}
+        esito = calibra(richiesta['pesate'], richiesta['kcal'], obiettivo,
                         basale_kcal=richiesta.get('basale_kcal'),
                         ultima_correzione=richiesta.get('ultima_correzione'))
         return {'esito': 'calibrazione', 'codice': esito['motivo'], **esito}
