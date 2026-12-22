@@ -37,6 +37,7 @@ function server(attivo) {
       calibra: async () => ({ esito: 'calibrazione' }),
       verificaProfilo: async () => ({ esito: 'profilo_valido' }),
     } : null },
+    './rotte-piano-locale': { montaRotteLocali: () => {}, soloGiornoGratis: v => v },
     './ombra-python': { SPENTA: { pianifica: () => {} }, creaOmbraDaAmbiente: () => ({ pianifica: () => {} }) },
     './generazione-coda': { generaESalvaSeparato: async () => { traccia.push('legacy'); return { plan_id: 'p' }; } },
     './validazione-scelte': { validaScelte: () => ({}) },
@@ -71,7 +72,7 @@ test('interruttore acceso collega la rotta effettiva, blocca le scritture e asco
   const r = await richiesta(rotte.get('POST /genera-piano'), body);
   assert.equal(r.status, 200);
   assert.deepEqual(r.json, piano);
-  assert.deepEqual(traccia[2], ['python', 'u', body]);
+  assert.deepEqual(traccia.find(x => x[0] === 'python'), ['python', 'u', body]);
   assert.equal((await richiesta(rotte.get('POST /calibra'), {})).json.esito, 'calibrazione');
   assert.ok(!traccia.includes('legacy'));
   const blocco = await richiesta((req, res) => middleware[1](

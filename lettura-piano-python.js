@@ -13,7 +13,8 @@ function vistaPianoPython(risultato, planId) {
       const { totali = {} } = piatto;
       return {
         ...piatto,
-        plan_item_id: null,
+        plan_item_id: piatto.plan_item_id ?? null,
+        stato: piatto.stato ?? 'previsto',
         pasto: pasto.id?.startsWith('spuntino_') ? 'spuntino' : pasto.id,
         piatto: piatto.nome,
         piatto_en: piatto.nome_en ?? null,

@@ -231,6 +231,8 @@ function creaGeneratoreApp({
         db.liberaCalibrazione(utente, riserva.id);
       }
     },
+    archivio: memoria,
+    statoPianoLocale: (utente, id) => salvaLocale ? memoria().statoPiano(utente, id) : null,
     pianoLocale: (utente, id) => salvaLocale ? memoria().leggiPiano(utente, id) : null,
     ultimoPianoLocale: utente => salvaLocale ? memoria().ultimoPiano(utente) : null,
   };
