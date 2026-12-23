@@ -37,6 +37,7 @@ NON_FATTIBILE = object()
 FASE1_S = (6.0, 1.5)  # finestre lunghe a 6 s: con più di 5 s residui si apre il ramo della proiezione (decisione D1, 20/11/2026)
 FASE2_S = 5.0
 INTEGRALE_INIZIALE_S = 28.0
+PROVA_CON_SPUNTINI_S = 30.0  # il massimo di una singola ricerca CP-SAT (solve_scadenza.MAX_SOLVE_S)
 SOGLIA_INTEGRALE_INIZIALE_KCAL = 1800
 RILASSAMENTO_S = 8.0
 MINIMO_TENTATIVO_S = 4.0
@@ -322,6 +323,11 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
         if not variante and not lineare and step in (0, ab.PASSO_C) and (profilo['kcal'] < SOGLIA_INTEGRALE_INIZIALE_KCAL or 'calendario' in profilo and da_profilo(profilo).parziale):
             inizio_integrale = time.monotonic()
             budget = min(INTEGRALE_INIZIALE_S, (fine_ricerca - inizio_integrale) / 2)
+            # Con un pasto solo e gli spuntini gia' aggiunti resta un'unica risposta possibile oltre al piano:
+            # la prova sul gradino piu' largo. A meta' tempo spesso non finisce. Il piano lo cercano gli altri gradini.
+            if (step == ab.PASSO_C and not budget_attivo and profilo.get(FLAG_SPUNTINI_PASTI_SCELTI)
+                    and da_profilo(profilo).scelta in PASTI_SINGOLI_CON_PRECONTROLLO_ESTESO):
+                budget = min(PROVA_CON_SPUNTINI_S, fine_ricerca - inizio_integrale)
             if budget >= MINIMO_TENTATIVO_S:
                 tempo_gradino('integrale_iniziale_avvio')
                 out = servizio_ab.esegui_modello(
