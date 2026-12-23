@@ -9,7 +9,7 @@ const { createRequire } = require('node:module');
 const file = require.resolve('../server');
 const requireServer = createRequire(file);
 
-function server(attivo) {
+function server(attivo, ambiente = {}) {
   const traccia = [];
   const rotte = new Map();
   const middleware = [];
@@ -48,7 +48,7 @@ function server(attivo) {
   runInNewContext(readFileSync(file, 'utf8'), {
     require: nome => moduli[nome] ?? (nome.startsWith('node:') || nome === 'crypto' ? requireServer(nome) : {}),
     __filename: file, console: { log() {}, warn() {}, error() {} },
-    process: { env: { SUPABASE_KEY: 'finta', QUADRIO_GENERATORE_PYTHON: attivo ? '1' : '0' } },
+    process: { env: { SUPABASE_KEY: 'finta', QUADRIO_GENERATORE_PYTHON: attivo ? '1' : '0', ...ambiente } },
   });
   return { traccia, rotte, piano, middleware };
 }
@@ -80,6 +80,14 @@ test('interruttore acceso collega la rotta effettiva, blocca le scritture e asco
     () => assert.fail('L’anteprima legacy scrive su Supabase'),
   ));
   assert.equal(blocco.status, 405);
+});
+
+test('la rete locale si apre solo con la richiesta esplicita, per provare sul telefono', () => {
+  const indirizzo = (attivo, valore) => server(attivo, { QUADRIO_GENERATORE_RETE_LOCALE: valore })
+    .traccia.find(x => x[0] === 'listen')[2];
+  assert.equal(indirizzo(true, '1'), '0.0.0.0');
+  for (const valore of [undefined, '', '0', 'true']) assert.equal(indirizzo(true, valore), '127.0.0.1');
+  assert.equal(indirizzo(false, '1'), undefined);
 });
 
 test('interruttore spento mantiene risposta e chiamata legacy', async () => {

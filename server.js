@@ -1702,7 +1702,9 @@ app.post('/calibra', richiedeAuth, async (req, res) => {
 console.log('[server] file:', __filename);
 console.log('[server] avviato', new Date().toLocaleTimeString('it-IT'));
 
-const ascolta = generatoreLocale ? [Number(PORT), '127.0.0.1'] : [PORT];
+// Di norma il generatore locale risponde solo al Mac. Il telefono sul Wi-Fi si apre con una richiesta esplicita.
+const reteLocale = process.env.QUADRIO_GENERATORE_RETE_LOCALE === '1';
+const ascolta = generatoreLocale ? [Number(PORT), reteLocale ? '0.0.0.0' : '127.0.0.1'] : [PORT];
 app.listen(...ascolta, () => {
   console.log(`\nServer avviato sulla porta ${PORT}`);
 });

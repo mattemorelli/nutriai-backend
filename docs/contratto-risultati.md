@@ -609,7 +609,9 @@ QUADRIO_GENERATORE_PYTHON=1 npm start
 ```
 
 Con il flag attivo, `server.js` ascolta su `127.0.0.1` e usa gli stessi token
-di sessione dell’app. Il backend legge il profilo e le pesate di quell’utente
+di sessione dell’app. Per provare su un telefono nella stessa rete Wi-Fi si aggiunge
+`QUADRIO_GENERATORE_RETE_LOCALE=1`: il server ascolta su `0.0.0.0`, con gli stessi
+controlli di accesso. Il backend legge il profilo e le pesate di quell’utente
 da Supabase. Il trasporto Supabase accetta solo GET e HEAD. Le rotte di scrittura
 sono bloccate, compresa la vecchia anteprima di Other che registra un log.
 Le anteprime locali di onboarding e generazione sono disponibili a tutti gli
