@@ -195,6 +195,15 @@ function creaGeneratoreApp({
     return [...vecchi, ...storicoDa(memoria().esitiUtente(utente))];
   }
 
+  // In locale l'ingresso non arriva a Supabase: finche' la persona non lo rifa', valgono i dati dichiarati li'.
+  // Le esclusioni si sommano: nel dubbio una in piu', mai una in meno.
+  const conIngresso = (dati, ingresso) => (ingresso
+    ? { ...ingresso, vincoli: [...ingresso.vincoli, ...(dati.vincoli ?? [])] } : dati);
+  function ingressoSalvato(utente) {
+    const id = salvaLocale ? memoria().ultimoPiano(utente) : null;
+    return id ? memoria().statoPiano(utente, id).contesto?.dati_onboarding ?? null : null;
+  }
+
   return {
     storico,
     async verificaProfilo(profilo) {
@@ -213,7 +222,8 @@ function creaGeneratoreApp({
         const id = memoria().ultimoPiano(utente);
         corpo = { ...(id ? memoria().statoPiano(utente, id).contesto?.corpo : {}), ...corpo };
       }
-      const dati = datiOnboarding ?? await leggiDati(utente);
+      const ingresso = datiOnboarding ?? ingressoSalvato(utente);
+      const dati = datiOnboarding ?? conIngresso(await leggiDati(utente), ingresso);
       const preparato = preparaProfilo(dati, corpo, adesso());
       if (preparato.esito) return { ...preparato, salvato: false };
       const { profilo, protein_g_min } = preparato;
@@ -241,7 +251,7 @@ function creaGeneratoreApp({
         const tenuti = blocchiDi(precedente);
         if (tenuti.length) richiesta.bloccati = tenuti;
       }
-      if (salvaLocale && !datiOnboarding && !Object.hasOwn(richiesta, 'storico_esiti')) {
+      if (salvaLocale && !Object.hasOwn(richiesta, 'storico_esiti')) {
         const esiti = await storico(utente);
         if (esiti.length) richiesta.storico_esiti = esiti;
       }
@@ -256,7 +266,7 @@ function creaGeneratoreApp({
       const id_locale = memoria().salvaPiano(utente, salvato, {
         corpo: campiPresenti(corpo, CAMPI_CONTESTO), kcal, protein_g_min, seme: richiesta.seme ?? null,
         sostenibili: richiesta.sostenibili ?? false, giorno_gratis: giornoCorrente(data),
-        dati_onboarding: datiOnboarding ?? null,
+        dati_onboarding: ingresso,
       });
       return { ...salvato, salvato: true, id_locale };
     },
@@ -296,11 +306,7 @@ function creaGeneratoreApp({
     // ADESSO, scelte e calorie di quando il piano e' nato.
     async richiestaModifica(utente, contesto, salvato) {
       const piano = interno(salvato);
-      let dati = await leggiDati(utente);
-      if (contesto.dati_onboarding) {
-        dati = { ...contesto.dati_onboarding,
-          vincoli: [...contesto.dati_onboarding.vincoli, ...(dati.vincoli ?? [])] };
-      }
+      const dati = conIngresso(await leggiDati(utente), contesto.dati_onboarding);
       const preparato = preparaProfilo(dati, contesto.corpo, adesso());
       if (preparato.esito) return preparato;
       const profilo = { ...preparato.profilo, kcal: contesto.kcal };
