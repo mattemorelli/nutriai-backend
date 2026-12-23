@@ -140,6 +140,7 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
 
   // Il giudice: il modello Python ricontrolla l'intera settimana con i vincoli di adesso.
   async function conferma(utente, x, piano) {
+    if (!x.stato.contesto) throw NON_VERIFICABILE(); // piano salvato prima che il contesto esistesse
     const richiesta = await locale.richiestaModifica(utente, x.stato.contesto, piano);
     if (richiesta.esito) throw errore(422, 'piano_non_verificabile', 'Your profile changed. Build a new week.');
     const storico_esiti = await locale.storico(utente);
@@ -273,8 +274,8 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
   }));
 
   // Quante volte la persona ha saltato questo piatto perche' non le piace.
-  const rifiuti = (utente, dishId) => locale.archivio().esitiUtente(utente)
-    .filter(e => e.dish_id === dishId && e.status === 'saltato' && e.skip_reason === 'gusto').length;
+  // Contano anche i rifiuti dati con il generatore vecchio, come nella generazione.
+  const rifiuti = (storico, dishId) => storico.filter(e => e.dish_id === dishId && e.esito === 'non_piaciuto').length;
 
   app.post('/esito', auth, rotta(async (req, res) => {
     const utente = req.utente.id;
@@ -289,7 +290,7 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
       b.status === 'saltato' ? (b.skip_reason || 'altro') : null, b.liked ? Number(b.liked) : null,
       new Date().toISOString());
     const gusto = b.status === 'saltato' && b.skip_reason === 'gusto';
-    res.json({ ok: true, rifiuti_gusto: gusto ? rifiuti(utente, x.piatto.dish_id) : 0 });
+    res.json({ ok: true, rifiuti_gusto: gusto ? rifiuti(await locale.storico(utente), x.piatto.dish_id) : 0 });
   }));
 
   app.get('/esiti', auth, rotta(async (req, res, next) => {
@@ -297,8 +298,11 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     if (!req.query.plan_id) return next();
     const x = pianoChiesto(utente, req.query.plan_id);
     if (!x) return next();
-    res.json({ ok: true, esiti: locale.archivio().esitiPiano(utente, x.id).map(e => ({
-      plan_item_id: e.portata, status: e.status, skip_reason: e.skip_reason, rifiuti_gusto: rifiuti(utente, e.dish_id),
+    // Solo gli esiti dei piatti che ci sono adesso: quello di un piatto sostituito non passa al nuovo.
+    const presenti = new Set([...portate(x.piano)].map(y => y.piatto.plan_item_id + '|' + y.piatto.dish_id));
+    const storico = await locale.storico(utente);
+    res.json({ ok: true, esiti: locale.archivio().esitiPiano(utente, x.id).filter(e => presenti.has(e.portata + '|' + e.dish_id)).map(e => ({
+      plan_item_id: e.portata, status: e.status, skip_reason: e.skip_reason, rifiuti_gusto: rifiuti(storico, e.dish_id),
     })) });
   }));
 

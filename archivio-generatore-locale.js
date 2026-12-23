@@ -28,7 +28,7 @@ function creaArchivioLocale(percorso) {
     CREATE TABLE IF NOT EXISTS esiti (
       utente TEXT NOT NULL, portata TEXT NOT NULL, piano TEXT NOT NULL, dish_id TEXT NOT NULL,
       status TEXT NOT NULL, skip_reason TEXT, liked INTEGER, quando TEXT NOT NULL,
-      PRIMARY KEY (utente, portata)
+      PRIMARY KEY (utente, portata, dish_id)
     );
     CREATE TABLE IF NOT EXISTS proposte (
       piano TEXT NOT NULL, portata TEXT NOT NULL, versione INTEGER NOT NULL,
@@ -40,8 +40,24 @@ function creaArchivioLocale(percorso) {
   const colonne = new Set(db.prepare('PRAGMA table_info(piani)').all().map(c => c.name));
   if (!colonne.has('versione')) db.exec('ALTER TABLE piani ADD COLUMN versione INTEGER NOT NULL DEFAULT 1');
   if (!colonne.has('contesto')) db.exec('ALTER TABLE piani ADD COLUMN contesto TEXT');
+  // Prima c'era un esito solo per portata: cambiando piatto si perdeva il «non mi piace» di quello tolto.
+  if (!db.prepare('PRAGMA table_info(esiti)').all().find(c => c.name === 'dish_id').pk) {
+    db.exec(`BEGIN;
+      ALTER TABLE esiti RENAME TO esiti_prima;
+      CREATE TABLE esiti (
+        utente TEXT NOT NULL, portata TEXT NOT NULL, piano TEXT NOT NULL, dish_id TEXT NOT NULL,
+        status TEXT NOT NULL, skip_reason TEXT, liked INTEGER, quando TEXT NOT NULL,
+        PRIMARY KEY (utente, portata, dish_id)
+      );
+      INSERT INTO esiti SELECT utente, portata, piano, dish_id, status, skip_reason, liked, quando FROM esiti_prima;
+      DROP TABLE esiti_prima;
+      COMMIT;`);
+  }
   const salva = db.prepare('INSERT INTO piani (id, utente, risultato, contesto) VALUES (?, ?, ?, ?)');
   const segnaPortata = db.prepare('INSERT OR IGNORE INTO portate (id, piano) VALUES (?, ?)');
+  // Una portata rimasta al suo posto in una settimana nuova appartiene a quella, non piu' alla vecchia.
+  const passaPortata = db.prepare(`INSERT INTO portate (id, piano) VALUES (?, ?)
+    ON CONFLICT(id) DO UPDATE SET piano = excluded.piano`);
   const stato = db.prepare('SELECT risultato, contesto, versione FROM piani WHERE id = ? AND utente = ?');
   const aggiorna = db.prepare(`UPDATE piani SET risultato = ?, versione = versione + 1
     WHERE id = ? AND utente = ? AND versione = ?`);
@@ -49,9 +65,10 @@ function creaArchivioLocale(percorso) {
     WHERE r.id = ? AND p.utente = ?`);
   const segnaEsito = db.prepare(`INSERT INTO esiti (utente, portata, piano, dish_id, status, skip_reason, liked, quando)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(utente, portata) DO UPDATE SET dish_id = excluded.dish_id, status = excluded.status,
+    ON CONFLICT(utente, portata, dish_id) DO UPDATE SET status = excluded.status,
       skip_reason = excluded.skip_reason, liked = excluded.liked, quando = excluded.quando`);
-  const esitiPiano = db.prepare('SELECT portata, dish_id, status, skip_reason FROM esiti WHERE utente = ? AND piano = ?');
+  const esitiPiano = db.prepare(`SELECT portata, dish_id, status, skip_reason FROM esiti
+    WHERE utente = ? AND (piano = ? OR portata IN (SELECT id FROM portate WHERE piano = ?))`);
   const esitiUtente = db.prepare('SELECT dish_id, status, skip_reason FROM esiti WHERE utente = ? ORDER BY quando, portata');
   const togliProposte = db.prepare('DELETE FROM proposte WHERE piano = ? AND portata = ?');
   const segnaProposta = db.prepare('INSERT INTO proposte (piano, portata, versione, dish_id, risultato) VALUES (?, ?, ?, ?, ?)');
@@ -79,7 +96,7 @@ function creaArchivioLocale(percorso) {
       // Un solo INSERT atomico conserva anche giorni vuoti, componenti e grammi.
       const id = randomUUID();
       salva.run(id, utente, JSON.stringify(piano), contesto && JSON.stringify(contesto));
-      for (const portata of portateDi(piano)) segnaPortata.run(portata, id);
+      for (const portata of portateDi(piano)) passaPortata.run(portata, id);
       return id;
     },
     statoPiano(utente, id) {
@@ -96,7 +113,7 @@ function creaArchivioLocale(percorso) {
     segnaEsito(utente, portata, piano, dishId, status, motivo, liked, quando) {
       segnaEsito.run(utente, portata, piano, dishId, status, motivo, liked, quando);
     },
-    esitiPiano: (utente, piano) => esitiPiano.all(utente, piano),
+    esitiPiano: (utente, piano) => esitiPiano.all(utente, piano, piano),
     esitiUtente: utente => esitiUtente.all(utente),
     salvaProposte(piano, portata, versione, alternative) {
       togliProposte.run(piano, portata);
