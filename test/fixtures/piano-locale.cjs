@@ -27,7 +27,7 @@ function pianoEsempio() {
   return { esito: 'piano', inizio_settimana: '2026-12-21', seme: 101, giorni: [giorno(2, 'mar'), giorno(3, 'mer')] };
 }
 
-async function avvia(t, { pro = true, risposte = [], persone = 1 } = {}) {
+async function avvia(t, { pro = true, risposte = [], persone = 1, alimenti = [] } = {}) {
   const archivio = creaArchivioLocale(':memory:');
   const richieste = [];
   const { server, richiesteDb } = avviaBackendLocale({
@@ -44,7 +44,7 @@ async function avvia(t, { pro = true, risposte = [], persone = 1 } = {}) {
       if (tabella === 'users') return [{ is_pro: pro, sex: 'F', birth_year: 1990, height_cm: 170, diet: 'onnivoro', goal: 'mantenimento', household_size: persone }];
       if (tabella === 'body_measurements') return [{ weight_kg: 70 }];
       if (tabella === 'energy_targets') return [{ id: 'target', kcal: 2000 }];
-      if (tabella === 'foods') return [{ id: 'olio', name: 'Olive oil', name_en: 'Olive oil', unita: 'peso' }];
+      if (tabella === 'foods') return [{ id: 'olio', name: 'Olive oil', name_en: 'Olive oil', unita: 'peso' }, ...alimenti];
       return [];
     },
   });

@@ -27,6 +27,8 @@ const REPARTI = [
   ['Pantry',    /rice|riso|pasta|spaghett|penne|farro|spelt|orzo|quinoa|couscous|cous|bulgur|polenta|mais|corn|grano|bread|pane|tortilla|flour|farina|oat|avena|fiocchi|cereal|lentil|lenticch|bean|fagiol|ceci|chickpea|hummus|lupini|soia|soy|tofu|tempeh|edamame|passata|pelati|oil|olio|vinegar|aceto|salt|sale|pepe|sugar|zucchero|honey|miele|datter|uvetta|spice|spezi|paprika|curcuma|cumin|curry|origan|peperoncin|noci|almond|mandorl|nut|arachid|anacard|cashew|acai|cacao|cocoa|seed|semi|oliv|caper|capper|broth|brodo|stock|salsa|sauce|senape|mustard|tahini|miso/i],
 ];
 
+const ORDINE_REPARTI = ['Produce', 'Meat & fish', 'Dairy & eggs', 'Pantry', 'Other'];
+
 function repartoDi(nome) {
   for (const [reparto, rx] of REPARTI) {
     if (rx.test(nome || '')) return reparto;
@@ -329,7 +331,9 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null, locale = 
     for (const v of Object.values(totali)) {
       if (posseduti.has(v.food_id)) continue;
 
-      const rep = v.reparto || repartoDi(v.nome);
+      // Un reparto fuori dall'elenco farebbe sparire la voce (pane senza glutine, «Bakery»). Solo nel
+      // piano locale: con l'interruttore spento la lista resta quella di sempre.
+      const rep = v.reparto && (!locale || ORDINE_REPARTI.includes(v.reparto)) ? v.reparto : repartoDi(v.nome);
       const g = Math.round(v.grammi);
       const { quantita, quantita_nota } = quantitaLeggibile(v, g);
       (perReparto[rep] ||= []).push({
@@ -352,8 +356,7 @@ async function listaSpesa(supabase, userId, planId, giornoSolo = null, locale = 
       });
     }
 
-    const ordine = ['Produce', 'Meat & fish', 'Dairy & eggs', 'Pantry', 'Other'];
-    const reparti = ordine
+    const reparti = ORDINE_REPARTI
       .filter(r => perReparto[r])
       .map(r => ({
         reparto: r,

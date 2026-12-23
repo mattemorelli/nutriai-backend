@@ -134,8 +134,19 @@ async function collauda(p) {
     nota('rimetti', r.stato === 200, r.json.errore ?? `${r.ms} ms`);
 
     const daSpostare = piatti().find(d => d.g === 5 && d.pasto.startsWith('cena') && !d.avanzo);
-    r = await chiedi('/sposta', { item_id: daSpostare.plan_item_id, giorno: 6 });
-    nota('sposta', r.stato === 200 || r.json.errore === 'spostamento_non_compatibile' || r.json.errore === 'avanzi_collegati', `${r.stato} ${r.json.errore ?? ''} ${r.ms} ms`);
+    // Non ogni coppia di giorni e' compatibile: si provano piu' piatti finche' uno scambio riesce.
+    let mosso = null, prove = 0;
+    for (const d of piatti().filter(x => ['pranzo', 'cena'].includes(x.pasto) && !x.avanzo && !x.bloccato && x.g >= 2)) {
+      for (const giorno of [2, 3, 5, 6, 7].filter(g => g !== d.g)) {
+        r = await chiedi('/sposta', { item_id: d.plan_item_id, giorno });
+        prove++;
+        if (r.stato === 200) { mosso = { d, giorno }; break; }
+        if (!['spostamento_non_compatibile', 'avanzi_collegati'].includes(r.json.errore)) { nota('sposta: risposta inattesa', false, `${r.stato} ${r.json.errore}`); break; }
+      }
+      if (mosso || prove >= 60) break;
+    }
+    nota('sposta', !!mosso && piatti().some(d => d.plan_item_id === mosso.d.plan_item_id && d.g === mosso.giorno),
+      mosso ? `${mosso.d.nome}: giorno ${mosso.d.g} -> ${mosso.giorno}; ${prove} tentativi; ${r.ms} ms` : `nessuno su ${prove}; ultimo ${r.json.errore}`);
     await giudica('sposta');
 
     r = await chiedi('/esito', { plan_item_id: piatti().find(d => d.g === 2).plan_item_id, status: 'saltato', skip_reason: 'fuori_casa' });

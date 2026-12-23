@@ -30,3 +30,14 @@ test('/spesa: il piano gratis vede solo il giorno aperto e mai un piano vecchio'
   assert.equal(grammi(r.json).pasta_secca, 80);
   assert.equal((await chiedi('/spesa?plan_id=' + vecchio)).json.dettaglio, 'storico');
 });
+
+test('/spesa: un alimento con un reparto che la lista non conosce si vede lo stesso', async t => {
+  // Caso vero: il pane senza glutine ha reparto «Bakery» e spariva dalla spesa di chi e' celiaco.
+  const { chiedi, nuovoPiano } = await avvia(t, { alimenti: [
+    { id: 'pasta_secca', name: 'Gluten-free bread', name_en: 'Gluten-free bread', reparto: 'Bakery', unita: 'peso' },
+  ] });
+  nuovoPiano(pianoEsempio());
+  const r = await chiedi('/spesa');
+  assert.equal(grammi(r.json).pasta_secca, 160);
+  assert.ok(r.json.reparti.find(x => x.reparto === 'Pantry').voci.some(v => v.food_id === 'pasta_secca'));
+});
