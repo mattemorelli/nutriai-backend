@@ -58,3 +58,42 @@ def test_id_sconosciuti_sono_dichiarati_senza_inventare_un_piatto():
     w = NS(profilo={'storico_esiti': [{'dish_id': 'assente', 'esito': 'saltato'}]}, m=cp_model.CpModel(), preferenze_ab=[], voci=[])
     aggiungi(w)
     assert w.storico_non_riconosciuti == ['assente'] and w.storico_termini == []
+
+
+def _modello_rifiuti(eventi, **profilo):
+    m = cp_model.CpModel(); a = m.new_bool_var('a'); b = m.new_bool_var('b'); m.add(a + b == 1); m.minimize(b)
+    w = NS(profilo={'storico_esiti': eventi, **profilo}, m=m, preferenze_ab=[], voci=[
+        NS(scelta=x, giorno=1, pasto='cena', ricetta=NS(riga={'id': rid})) for x, rid in [(a, 'a'), (b, 'b')]])
+    aggiungi(w); solver = cp_model.CpSolver()
+    return solver.solve(m), solver, a
+
+
+def test_due_non_mi_piace_vietano_il_piatto_uno_solo_no():
+    no = {'dish_id': 'a', 'esito': 'non_piaciuto'}
+    stato, solver, a = _modello_rifiuti([no])
+    assert stato == cp_model.OPTIMAL and solver.value(a) == 1
+    stato, solver, a = _modello_rifiuti([no, no])
+    assert stato == cp_model.OPTIMAL and solver.value(a) == 0
+
+
+def test_piatto_rifiutato_resta_se_bloccato_o_gia_nel_piano():
+    no = [{'dish_id': 'a', 'esito': 'non_piaciuto'}] * 2
+    blocco = {'giorno': 1, 'pasto': 'cena', 'posizione': 0,
+              'piatto': {'dish_id': 'a', 'ingredienti': [{'food_id': 'x', 'grammi': 1}]}}
+    assert _modello_rifiuti(no, bloccati=[blocco])[1].value(_modello_rifiuti(no, bloccati=[blocco])[2]) == 1
+    _, solver, a = _modello_rifiuti(no, _piatti_presenti=[(1, 'cena', 'a')])
+    assert solver.value(a) == 1
+    _, solver, a = _modello_rifiuti(no, _piatti_presenti=[(2, 'cena', 'a')])
+    assert solver.value(a) == 0
+
+
+def test_colazione_composta_rifiutata_due_volte():
+    import hashlib
+    m = cp_model.CpModel(); choices = {fid: m.new_bool_var(fid) for fid in ['milk', 'base', 'apple', 'pear']}
+    m.add(choices['milk'] == 1); m.add(choices['base'] == 1); m.add(choices['apple'] == 1)
+    rid = 'colazione_composta:' + hashlib.sha256('|'.join(sorted(['milk', 'base', 'apple'])).encode()).hexdigest()[:20]
+    componenti = [NS(giorno=1, pasto='colazione', scelta=x, ricetta=NS(riga={'id': 'componente:' + fid, '_ab_componente': fid})) for fid, x in choices.items()]
+    w = NS(profilo={'storico_esiti': [{'dish_id': rid, 'esito': 'non_piaciuto'}] * 2}, m=m, preferenze_ab=[], voci=componenti, componenti=componenti,
+           catalogo=NS(classificazione={fid: {'gruppo': 'latte' if fid == 'milk' else 'cereali_colazione' if fid == 'base' else 'frutta_fresca'} for fid in choices}))
+    aggiungi(w)
+    assert cp_model.CpSolver().solve(m) == cp_model.INFEASIBLE

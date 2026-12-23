@@ -388,7 +388,9 @@ class ModelloAB(Settimana):
     from .colazioni_proiezione_ab import aggiungi as colazioni_proiezione
     colazioni_proiezione(self,pm,idx)
     from .preferenze_hint_ab import applica as preferenze_hint
-    if (len(self.m.proto.variables)<=20000 and self.profilo['kcal']<=2800)or self.profilo.get('principali_recenti')or self.profilo.get('storico_esiti'):preferenze_hint(self,pm,idx)
+    # Gli esiti passati non bastano ad accenderle nei modelli grandi: la ricerca restava inconclusa (P06 con un «cucinato»).
+    # Lì contano nella riparazione del punto e nell'obiettivo; il divieto dopo due rifiuti è un vincolo.
+    if (len(self.m.proto.variables)<=20000 and self.profilo['kcal']<=2800)or self.profilo.get('principali_recenti'):preferenze_hint(self,pm,idx)
     remaining=deadline-time.monotonic()
     if remaining<=0:return None
     ps=solve_scadenza.nuovo_solver();ps.parameters.num_search_workers=1;ps.parameters.random_seed=self.seme%2147483648

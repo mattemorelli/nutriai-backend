@@ -26,6 +26,7 @@ const crypto = require('crypto');
 const { creaRichiedeAuth, verificaProprieta } = require('./auth-middleware');
 const pontePython = require('./generatore-app');
 const { vistaPianoPython, PREFISSO_PIANO_LOCALE } = require('./lettura-piano-python');
+const rottePianoLocale = require('./rotte-piano-locale');
 
 // Il backend deve usare la service_role: con RLS attivo la chiave anon
 // non puo' leggere le tabelle personali (users, plans, ...).
@@ -38,6 +39,15 @@ const generatoreLocale = pontePython.creaGeneratoreApp({ client: supabase });
 const ombra = require('./ombra-python').creaOmbraDaAmbiente({
   client: supabase, ...(generatoreLocale ? { env: {} } : {}),
 });
+
+// La risposta di una generazione non deve mostrare al piano gratis i giorni bloccati.
+async function soloVisibile(utente, esito) {
+  const piano = esito.piano ?? esito;
+  if (esito.esito !== 'piano' || !piano.giorni?.length || await isPro(utente)) return esito;
+  const oggi = new Date().getDay() || 7;
+  const giorni = piano.giorni.filter(g => g.giorno === oggi);
+  return esito.piano ? { ...esito, piano: { ...piano, giorni } } : { ...esito, giorni };
+}
 
 function rispondiPython(res, esito) {
   return res.status(pontePython.statoRisposta(esito)).json(esito);
@@ -107,7 +117,7 @@ app.use(cors({
 }));
 
 if (generatoreLocale) {
-  const postLocali = new Set(['/genera-piano', '/onboarding', '/calibra']);
+  const postLocali = new Set(['/genera-piano', '/onboarding', '/calibra', '/sostituisci', '/sostituisci/applica', '/blocca', '/salta', '/sposta', '/esito']);
   app.use((req, res, next) => {
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) || (req.method === 'POST' && postLocali.has(req.path))) {
       return next();
@@ -267,6 +277,11 @@ function rispondiServePro(res, dettaglio) {
   return res.status(403).json({ errore: ERRORE_SERVE_PRO, dettaglio });
 }
 
+// Le rotte del piano Python locale vengono prima di quelle di Supabase.
+if (generatoreLocale) {
+  rottePianoLocale.montaRotteLocali(app, { locale: generatoreLocale, supabase, auth: richiedeAuth, isPro, rispondiServePro });
+}
+
 // Vero se, per un non Pro, QUESTO plan_item appartiene a un giorno diverso
 // dal giorno_gratis del suo piano - va controllato PRIMA di restituire
 // qualunque dato di un piatto preso singolarmente (ingredienti, nome,
@@ -419,10 +434,14 @@ app.get('/piano/:planId', richiedeAuth, async (req, res) => {
     const { planId } = req.params;
 
     if (generatoreLocale && planId.startsWith(PREFISSO_PIANO_LOCALE)) {
-      const risultato = generatoreLocale.pianoLocale(req.utente.id, planId.slice(PREFISSO_PIANO_LOCALE.length));
-      const piano = vistaPianoPython(risultato, planId);
-      if (!piano) return res.status(404).json({ errore: 'Piano non trovato' });
-      return res.json(piano);
+      const id = planId.slice(PREFISSO_PIANO_LOCALE.length);
+      const stato = generatoreLocale.statoPianoLocale(req.utente.id, id);
+      const vista = stato && vistaPianoPython(stato.piano, planId);
+      if (!vista) return res.status(404).json({ errore: 'Piano non trovato' });
+      if (await isPro(req.utente.id)) return res.json(vista);
+      // Come nel vecchio: senza Pro niente storico e un solo giorno.
+      if (generatoreLocale.ultimoPianoLocale(req.utente.id) !== id) return rispondiServePro(res, 'storico');
+      return res.json(rottePianoLocale.soloGiornoGratis(vista, stato.contesto?.giorno_gratis));
     }
 
     const { data: piano, error: errPiano } = await supabase
@@ -836,7 +855,7 @@ app.post('/onboarding', richiedeAuth, async (req, res) => {
         utente: profilo, target, peso_kg: misura.weight_kg, body_fat_pct: misura.body_fat_pct,
         minuti_forza, attivita_ore_giorno, vincoli: vincoliDaSalvare,
       });
-      return rispondiPython(res, { kcal: target.kcal, tdee: target.tdee_predetto, ...esito });
+      return rispondiPython(res, { kcal: target.kcal, tdee: target.tdee_predetto, ...await soloVisibile(utenteId, esito) });
     }
     const target = await salvaDatiOnboarding(supabase,utenteId,{
       profilo,
@@ -1169,7 +1188,13 @@ app.post('/consenso/revoca', richiedeAuth, async (req, res) => {
 // Rigenera il piano per chi ha gia' un profilo
 app.post('/genera-piano', richiedeAuth, async (req, res) => {
   try {
-    if (generatoreLocale) return rispondiPython(res, await generatoreLocale.genera(req.utente.id, req.body));
+    if (generatoreLocale) {
+      const utente = req.utente.id;
+      if (!(await isPro(utente)) && (generatoreLocale.ultimoPianoLocale(utente) || await haPianoEsistente(utente))) {
+        return rispondiServePro(res, 'rigenerazione');
+      }
+      return rispondiPython(res, await soloVisibile(utente, await generatoreLocale.genera(utente, req.body)));
+    }
     if (!(await isPro(req.utente.id))) {
       if (await haPianoEsistente(req.utente.id)) return rispondiServePro(res, 'rigenerazione');
     }
@@ -1193,7 +1218,8 @@ app.post('/genera-piano', richiedeAuth, async (req, res) => {
 });
 
 if (generatoreLocale) {
-  app.get('/piano-locale/:id', richiedeAuth, (req, res) => {
+  app.get('/piano-locale/:id', richiedeAuth, async (req, res) => {
+    if (!(await isPro(req.utente.id))) return rispondiServePro(res, 'storico');
     const piano = generatoreLocale.pianoLocale(req.utente.id, req.params.id);
     if (!piano) return res.status(404).json({ errore: 'piano_locale_non_trovato' });
     return res.json({ ...piano, salvato: true, id_locale: req.params.id });
@@ -1676,7 +1702,9 @@ app.post('/calibra', richiedeAuth, async (req, res) => {
 console.log('[server] file:', __filename);
 console.log('[server] avviato', new Date().toLocaleTimeString('it-IT'));
 
-const ascolta = generatoreLocale ? [Number(PORT), '127.0.0.1'] : [PORT];
+// Di norma il generatore locale risponde solo al Mac. Il telefono sul Wi-Fi si apre con una richiesta esplicita.
+const reteLocale = process.env.QUADRIO_GENERATORE_RETE_LOCALE === '1';
+const ascolta = generatoreLocale ? [Number(PORT), reteLocale ? '0.0.0.0' : '127.0.0.1'] : [PORT];
 app.listen(...ascolta, () => {
   console.log(`\nServer avviato sulla porta ${PORT}`);
 });

@@ -22,7 +22,7 @@ test('i lettori esistenti aprono il piano Python locale anche con campi opzional
     archivio, servizio: { richiedi: async () => esiti.shift() },
     leggi: (url, auth) => {
       if (url.pathname === '/auth/v1/user') return { id: auth.slice(7) };
-      if (url.pathname === '/rest/v1/users') return [{ sex: 'F', birth_year: 1990, height_cm: 170, diet: 'onnivoro', goal: 'mantenimento' }];
+      if (url.pathname === '/rest/v1/users') return [{ is_pro: true, sex: 'F', birth_year: 1990, height_cm: 170, diet: 'onnivoro', goal: 'mantenimento' }];
       if (url.pathname === '/rest/v1/body_measurements') return [{ weight_kg: 70 }];
       if (url.pathname === '/rest/v1/energy_targets') return [{ kcal: 2000 }];
       if (url.pathname === '/rest/v1/plans') return [{ id: 'legacy' }];

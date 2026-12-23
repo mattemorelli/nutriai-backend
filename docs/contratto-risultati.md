@@ -609,7 +609,9 @@ QUADRIO_GENERATORE_PYTHON=1 npm start
 ```
 
 Con il flag attivo, `server.js` ascolta su `127.0.0.1` e usa gli stessi token
-di sessione dell’app. Il backend legge il profilo e le pesate di quell’utente
+di sessione dell’app. Per provare su un telefono nella stessa rete Wi-Fi si aggiunge
+`QUADRIO_GENERATORE_RETE_LOCALE=1`: il server ascolta su `0.0.0.0`, con gli stessi
+controlli di accesso. Il backend legge il profilo e le pesate di quell’utente
 da Supabase. Il trasporto Supabase accetta solo GET e HEAD. Le rotte di scrittura
 sono bloccate, compresa la vecchia anteprima di Other che registra un log.
 Le anteprime locali di onboarding e generazione sono disponibili a tutti gli
@@ -634,7 +636,7 @@ o dispositivo.
 | `vincoli` | Lista nel formato Python aggiunta ai vincoli già letti. Dieta, attrezzi, misure e target vengono dal profilo. |
 | `attivita_ore_giorno` | Numero non negativo. Se assente, ore medie degli allenamenti registrati. Python verifica il limite superiore. |
 | `obiettivo` | `dimagrire`, `mantenere` o `aumentare`. Sono accettati anche `dimagrimento`, `mantenimento` e `massa`. Se assente usa il dato salvato. Un obiettivo diverso ricalcola il target dal dispendio registrato quando disponibile. |
-| `bloccati`, `storico_esiti` | Liste nel formato Python. In una nuova generazione `mantieni_bloccati: false` esclude i blocchi inviati. |
+| `bloccati`, `storico_esiti` | Liste nel formato Python. Un evento di `storico_esiti` è `cucinato`, `cambiato`, `saltato` o `non_piaciuto`: dopo due `non_piaciuto` il piatto non viene più proposto, salvo dove è bloccato o già nel piano da modificare. In una nuova generazione `mantieni_bloccati: false` esclude i blocchi inviati. |
 
 Per segnare un pasto fuori su un piano esistente, inviare a `POST /genera-piano`
 `operazione: "cambia_pasto"`, `piano_corrente`, `giorno`, `pasto` e `oggi`.
