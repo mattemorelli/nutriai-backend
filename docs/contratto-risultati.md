@@ -78,10 +78,9 @@ e `fotografia_sha256` usati per generare il piano. La funzione Python
 `cambia_pasto` accetta anche il catalogo già caricato come `catalogo`.
 
 L'app deve ripassare `storico_esiti` e `bloccati` aggiornati a ogni cambio. Un piatto con esito `cambiato` nello storico non rientra nei pasti rigenerati (i pasti fissi, già passati, restano intatti).
-Se omette lo storico, un piatto già rifiutato può tornare. Anche con lo
-storico presente, il cambio può mantenere un piatto con esito `cambiato`
-o `saltato`, perché il solutore cerca di conservare gli identificativi
-già pianificati. `bloccati` indica i piatti da conservare nella posizione
+Se omette lo storico, un piatto già rifiutato può tornare. Dopo due esiti
+`non_piaciuto` il piatto è vietato anche qui, salvo dove è bloccato o già
+passato. Un piatto con esito `saltato` per altri motivi può restare. `bloccati` indica i piatti da conservare nella posizione
 e con le quantità indicate.
 
 | Esito | Significato |
@@ -136,6 +135,19 @@ incompatibili con il cambio.
   "tempo_ms": 1240
 }
 ```
+
+### Modificare una settimana già cambiata
+
+Dopo un cambio o uno sgarro, `prepara_sostituzioni` deve ricevere anche
+`calendario_origine`, il calendario con cui la settimana è nata, oltre a
+`profilo.calendario` con lo stato attuale. Se la settimana era nata intera, la
+fascia calorica per singolo pasto vale solo nei giorni con un pasto tolto. Ogni
+giorno resta entro il 10% del suo obiettivo. La media settimanale resta nella
+sua fascia oppure, se ne era già fuori, non può allontanarsene. Senza
+`calendario_origine` la fascia per pasto vale per tutta la settimana e la
+risposta può essere `piano_non_preparabile`.
+
+Uno sgarro impostato dopo un «mangio fuori» conserva i pasti rimasti com'erano.
 
 ### Contenuto del piano rigenerato
 

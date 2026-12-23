@@ -191,6 +191,16 @@ async function collauda(p) {
       else console.log(p.id, '    fuori dal giudice:', motivo || 'nessuna differenza', `; piatti invariati ${r.json.cambio?.piatti_invariati ?? r.json.piatti_invariati}/${r.json.cambio?.piatti_totali_modificabili ?? r.json.piatti_totali_modificabili}`);
       nota('sabato sera senza piatti ' + caso, !piatti().some(d => d.g === 6 && d.pasto === 'cena'));
       await controllaSpesa('dopo sgarro ' + caso);
+      const altro = piatti().find(d => d.g === 7 && d.pasto === 'cena' && !d.avanzo);
+      if (altro) {
+        r = await chiedi('/sostituisci', { item_id: altro.plan_item_id });
+        nota('sostituisci dopo sgarro ' + caso, r.stato === 200, `${r.stato} ${r.json.errore ?? r.json.proposte.length + ' proposte'} ${r.ms} ms`);
+        const q = r.stato === 200 && r.json.proposte[0];
+        if (q) {
+          const a = await chiedi('/sostituisci/applica', { item_id: altro.plan_item_id, dish_id: q.dish_id, portion_g: q.portion_g });
+          nota('applica dopo sgarro ' + caso, a.stato === 200 && !piatti().some(d => d.g === 6 && d.pasto === 'cena'), `${a.stato} ${a.json.errore ?? ''}`);
+        }
+      }
     }
 
     // Due «non mi piace»: uno dato con il generatore vecchio, uno ora. Stesso seme, il piatto sparisce.

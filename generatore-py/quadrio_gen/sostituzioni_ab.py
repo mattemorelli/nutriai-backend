@@ -68,7 +68,7 @@ class Sessione:
                     if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
                 view=copy.copy(w);view.m=m
                 if duplicati_colazioni(view,days):continue
-                out=formato(w.catalogo,days,w.seme,self.base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal'])
+                out=formato(w.catalogo,days,w.seme,self.base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal'],calorie_modificabili=getattr(w,'calorie_modificabili',None))
                 out=metadati_nutrizionali(out,w.catalogo,w.profilo);out=riordina(out,w.blocchi_applicati)
                 out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
                 out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi);out['inizio_settimana']=self.base['inizio_settimana']
@@ -165,6 +165,7 @@ def prepara_da_piano(request):
     from .catalogo import carica
     from .blocchi_ab import aggiungi as applica_blocchi
     from .calendario import da_profilo, normalizza
+    from .dopo_cambio import Calorie, ModelloDopoCambio, nata_intera
     if request['profilo'].get('testo_other')or request['profilo'].get('vincoli'):
         from . import testo_other
         request={**request,'profilo':testo_other.espandi_profilo({'profilo':request['profilo'],'fotografia':request.get('fotografia'),'fotografia_sha256':request.get('fotografia_sha256')})[0]['profilo']}
@@ -216,7 +217,11 @@ def prepara_da_piano(request):
     if step==0 and non_graditi_dichiarati:
         raise ValueError('Concessione non gradito vietata nel gradino A')
     with contesto(p,step,ids,concesse=concesse):
-        w=ModelloAB(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse)
+        calorie=None
+        if nata_intera(request,p):
+            calorie=Calorie(da_profilo(p),p['kcal'],base)
+            w=ModelloDopoCambio(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse,calorie=calorie)
+        else:w=ModelloAB(cat,p,seed,request['protein_g_min'],False,step,concesse=concesse)
         budget_ab.applica(w)
         view=copy.copy(w);view.m=w.m.clone();view.m.clear_hints();view.m.clear_objective()
         full=[{'giorno':d['giorno'],'pasti':d['pasti']}for d in base['giorni']]
@@ -232,7 +237,7 @@ def prepara_da_piano(request):
             if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
         if duplicati_colazioni(view,days):
             return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Le ripetizioni della colazione non rispettano la regola originale.'}
-        out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal']);out=metadati_nutrizionali(out,cat,p)
+        out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal'],calorie_modificabili=calorie);out=metadati_nutrizionali(out,cat,p)
         out=riordina(out,view.blocchi_applicati);verifica_piano(out,full)
         out['concessioni']=dichiarazioni(concesse,step,out,cat,w.sgraditi)
         quote_effettive=[(c['gruppo'],c['porzioni_mancanti'])for c in out['concessioni']if c['regola']=='quota_minima']

@@ -86,3 +86,15 @@ test('un archivio vecchio si apre senza perdere gli esiti', () => {
   assert.equal(creaArchivioLocale(file).esitiUtente('u').length, 2);
   require('node:fs').rmSync(cartella, { recursive: true });
 });
+
+test('chi giudica una modifica sa con quale calendario la settimana era nata', async () => {
+  const { archivio, generatore } = app();
+  const { id_locale } = await generatore.genera('u', {});
+  const { contesto } = archivio.statoPiano('u', id_locale);
+  const piano = archivio.leggiPiano('u', id_locale);
+  piano.copertura = { scelta: 'tutti', giorni: [1, 2, 3, 4, 5, 6, 7].map(giorno => ({ giorno, da_portare: [], non_richiesto: [],
+    richiesti: giorno === 5 ? ['colazione', 'pranzo'] : ['colazione', 'pranzo', 'cena'], fuori: giorno === 5 ? ['cena'] : [] })) };
+  const r = await generatore.richiestaModifica('u', contesto, piano);
+  assert.equal(r.profilo.calendario.stati[5].cena, 'fuori');
+  assert.equal(r.calendario_origine.stati[5].cena, 'a_casa');
+});

@@ -346,3 +346,32 @@ def test_preparazione_sostituzioni_accetta_budget_originale_in_ab_1(base, monkey
     assert out['piano']['gradino']['id'] == 'AB_1'
     assert out['piano']['budget']['limite_eur'] == 1000
     assert out['piano']['budget']['costo_eur'] <= 1000
+
+
+@pytest.mark.parametrize('giorno', [3, 4, 5, 6])
+def test_settimana_cambiata_resta_modificabile(base, giorno):
+    """Dopo «mangio fuori» il giudice delle sostituzioni riconosce la settimana appena confermata."""
+    from quadrio_gen.calendario import da_profilo
+    from quadrio_gen.sostituzioni_ab import esegui_richiesta, prepara_da_piano, _SESSIONI
+
+    piano, opzioni = base
+    out = cambia_pasto(piano, giorno, 'cena', oggi=1, **opzioni)
+    assert out['esito'] == 'piano', out.get('motivo')
+    origine = da_profilo(opzioni['profilo']).come_dict()
+    calendario = copy.deepcopy(origine)
+    calendario['stati'][next(k for k in calendario['stati'] if int(k) == giorno + 1)]['cena'] = 'fuori'
+    req = richiesta_profilo('P01', piano['protein_g_min'], True)
+    req.update(piano=out['piano'], profilo={**opzioni['profilo'], 'calendario': calendario},
+               calendario_origine=origine)
+    preparato = prepara_da_piano(req)
+    assert preparato['esito'] == 'piano_preparato', preparato
+    token = preparato['sessione_sostituzioni']
+    altro = next(g for g in range(7, 0, -1) if g != giorno + 1)
+    scelta = esegui_richiesta({'sessione_sostituzioni': token, 'piano': preparato['piano'],
+                               'casella': {'giorno': altro, 'pasto': 'cena', 'posizione': 0}})
+    assert scelta['esito'] == 'alternative', scelta
+    for proposta in scelta['proposte']:
+        for g in proposta['piano']['giorni']:
+            obiettivo = proposta['piano']['copertura']['giorni'][g['giorno']-1]['quota'] * opzioni['kcal']
+            assert .9 * obiettivo <= g['totali']['kcal'] <= 1.1 * obiettivo
+    _SESSIONI.clear()

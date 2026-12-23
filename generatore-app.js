@@ -310,10 +310,12 @@ function creaGeneratoreApp({
       const preparato = preparaProfilo(dati, contesto.corpo, adesso());
       if (preparato.esito) return preparato;
       const profilo = { ...preparato.profilo, kcal: contesto.kcal };
+      // Il calendario con cui la settimana e' nata: dice al giudice se un pasto e' stato tolto dopo.
+      const calendario_origine = structuredClone(profilo.calendario);
       profilo.calendario = calendarioDi(profilo.calendario, piano.copertura);
       if (piano.diagnostica?.spuntini_aggiunti) profilo._spuntini_pasti_scelti = true;
       return { ...catalogo(), profilo, kcal: contesto.kcal, protein_g_min: contesto.protein_g_min,
-        sostenibili: contesto.sostenibili };
+        sostenibili: contesto.sostenibili, calendario_origine };
     },
     statoPianoLocale: (utente, id) => salvaLocale ? memoria().statoPiano(utente, id) : null,
     pianoLocale: (utente, id) => salvaLocale ? memoria().leggiPiano(utente, id) : null,
