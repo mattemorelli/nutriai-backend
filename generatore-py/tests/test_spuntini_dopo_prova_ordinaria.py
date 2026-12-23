@@ -1,4 +1,6 @@
 """Se il calendario ordinario è impossibile, gli spuntini vanno provati prima di dire di no."""
+from types import SimpleNamespace
+
 import pytest
 
 from quadrio_gen import due_fasi_calcio as df
@@ -68,3 +70,28 @@ def test_senza_prova_del_gradino_largo_non_si_dichiara_impossibile(monkeypatch, 
     out = df.genera_due_fasi(richiesta('P21', scelta), catalogo)
     assert giri == [False]
     assert out['motivo']['status'] == 'UNKNOWN'
+
+
+@pytest.mark.parametrize('scelta,spuntini,step,attesa', [
+    ('solo_cena', True, 6, 29.65),      # la prova con gli spuntini sul gradino largo usa tutto il tempo rimasto
+    ('solo_pranzo', True, 6, 29.65),
+    ('solo_cena', True, 0, 14.825),     # gli altri gradini cercano il piano come prima
+    ('solo_cena', False, 6, 14.825),
+    ('pranzo_e_cena', True, 6, 14.825),
+])
+def test_finestra_della_prova_con_spuntini(monkeypatch, catalogo, scelta, spuntini, step, attesa):
+    istante, finestre = 100., []
+
+    def esegui(request, w, inizio, scadenza, prove, **opzioni):
+        nonlocal istante
+        finestre.append(scadenza - istante)
+        istante = scadenza
+        return None
+
+    monkeypatch.setattr(df, 'time', SimpleNamespace(monotonic=lambda: istante))
+    monkeypatch.setattr(df.ab, 'ModelloAB', lambda *args: SimpleNamespace())
+    monkeypatch.setattr(df.servizio_ab, 'esegui_modello', esegui)
+    r = richiesta('P06', scelta)
+    r['profilo'][FLAG] = spuntini
+    df._cerca_gradino(r, catalogo, 100., 130., step, 3)
+    assert finestre == [pytest.approx(attesa)]
