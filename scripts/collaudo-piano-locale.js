@@ -38,7 +38,7 @@ async function collauda(p) {
   const vincoli = p.vincoli.map(v => ({ kind: v.tipo, severity: v.severita, categoria: v.categoria ?? null, food_id: v.food_id ?? null, subject: v.soggetto ?? null }));
   const tabelle = {
     users: [{ is_pro: true, sex: p.sesso, birth_year: 2026 - p.eta, height_cm: p.altezza_cm, diet: p.dieta, goal: 'mantenimento',
-      household_size: 1, cook_days: p.giorni_cucina, lunch_away: p.pranzo_fuori, evening_minutes: p.cena_min, attrezzi: p.attrezzi }],
+      household_size: 1, cook_days: p.giorni_cucina, lunch_away: p.pranzo_fuori, evening_minutes: p.cena_min, attrezzi: p.attrezzi.filter(a => a !== 'piano cottura') }],
     body_measurements: [{ weight_kg: p.peso_kg }],
     training_sessions: p.forza_min_settimana ? [{ activity: 'pesi', minutes_per_week: p.forza_min_settimana }] : [],
     user_constraints: vincoli,
@@ -69,7 +69,7 @@ async function collauda(p) {
   try {
     const corpoPiano = { seme: SEME };
     let r = await chiedi('/genera-piano', corpoPiano);
-    if (r.stato !== 200) { nota('genera', false, `${r.stato} ${r.json.errore} ${(r.json.motivo?.frase) ?? ''} ${r.ms} ms`); return passi; }
+    if (r.stato !== 200) { nota('genera', false, `${r.stato} ${r.json.errore ?? ''} ${r.json.motivo?.frase ?? ''} ${JSON.stringify(r.json.motivo?.dettaglio ?? '')} ${r.ms} ms`); return passi; }
     let id = r.json.id_locale;
     nota('genera', true, `${r.ms} ms`);
     const interno = x => x.piano ?? x;
@@ -159,15 +159,27 @@ async function collauda(p) {
       nota('sostituisci dopo mangio fuori', r.stato === 200, `${r.stato} ${r.json.errore ?? r.json.proposte.length + ' proposte'} ${r.ms} ms`);
     }
 
-    base = salvato();
-    r = await chiedi('/genera-piano', { operazione: 'imposta_sgarro', piano_corrente: base, oggi: 1, giorni: [5], pasto: 'cena' });
-    nota('sgarro sabato sera', r.stato === 200, `${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`);
-    if (r.stato === 200) {
+    // Sgarro sulla settimana gia' cambiata: il generatore tiene i pasti com'erano, quindi il giudice degli
+    // sgarri (che da un piano parziale vuole la fascia per pasto anche nei giorni non toccati) non si applica.
+    // Poi lo stesso sgarro su una settimana appena creata, con il giudice intero.
+    for (const nuova of [false, true]) {
+      const caso = nuova ? 'su settimana nuova' : 'dopo mangio fuori';
+      if (nuova) {
+        r = await chiedi('/genera-piano', { seme: SEME, mantieni_bloccati: false });
+        if (r.stato !== 200) { nota('settimana nuova per lo sgarro', false, `${r.stato} ${r.ms} ms`); break; }
+        id = r.json.id_locale;
+      }
+      base = salvato();
+      r = await chiedi('/genera-piano', { operazione: 'imposta_sgarro', piano_corrente: base, oggi: 1, giorni: [5], pasto: 'cena' });
+      nota('sgarro sabato sera ' + caso, r.stato === 200, `${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`);
+      if (r.stato !== 200) continue;
       id = r.json.id_locale;
       let motivo = '';
       try { sgarro.verifica(senzaSegni(base), senzaSegni(r.json), [5], p.kcal, idx.alimenti); } catch (e) { motivo = e.message.slice(0, 200); }
-      nota('giudice degli sgarri', !motivo, motivo);
-      await controllaSpesa('dopo sgarro');
+      if (nuova) nota('giudice degli sgarri', !motivo, motivo);
+      else console.log(p.id, '    fuori dal giudice:', motivo || 'nessuna differenza', `; piatti invariati ${r.json.cambio?.piatti_invariati ?? r.json.piatti_invariati}/${r.json.cambio?.piatti_totali_modificabili ?? r.json.piatti_totali_modificabili}`);
+      nota('sabato sera senza piatti ' + caso, !piatti().some(d => d.g === 6 && d.pasto === 'cena'));
+      await controllaSpesa('dopo sgarro ' + caso);
     }
 
     // Due «non mi piace»: uno dato con il generatore vecchio, uno ora. Stesso seme, il piatto sparisce.
@@ -187,8 +199,8 @@ async function collauda(p) {
       tabelle.meal_outcomes = [];
     } else nota('due no: settimana di partenza', false, `${r.stato} ${r.ms} ms`);
 
-    r = await chiedi('/genera-piano', { seme: SEME, mantieni_bloccati: false, budget_fascia: 'medio' });
-    nota('budget medio', r.stato === 200, `${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`);
+    r = await chiedi('/genera-piano', { seme: SEME, mantieni_bloccati: false, budget_fascia: 'media' });
+    nota('budget fascia media', r.stato === 200, `${r.stato} ${r.json.motivo?.frase ?? ''} ${r.ms} ms`);
     if (r.stato === 200) {
       id = r.json.id_locale;
       const limite = salvato().budget_limite_euro_settimana, spende = () => budget.costo(salvato(), prezzi);
