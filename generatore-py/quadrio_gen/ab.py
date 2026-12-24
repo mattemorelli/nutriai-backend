@@ -16,6 +16,7 @@ from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
 from .calendario import da_profilo, normalizza, spuntini_pasti_scelti
+from .cibo_vero import TETTI_ALIMENTO
 from .alimenti_ab import aggiungi_tetto_frutta,frutta_verdura,succo
 from .metadati import minuti_pasto, pane_ammesso_a_colazione
 
@@ -118,6 +119,7 @@ def contesto(p,step,component_ids=(),*,concesse=None):
   'SALE_GIORNO':5,'SALE_MEDIA':5,'SATURI_GIORNO':F(1,10),'SATURI_MEDIA':F(1,10),
   # CREA, Linee guida 2018, tabella 9.1: una porzione di frutta fresca.
   'FRUTTA_FRESCA_PASTO':150,
+  'TETTI_ALIMENTO':TETTI_ALIMENTO,
   'PANE_GIORNO':125 if p['kcal']<1750 else 175 if p['kcal']<=2250 else 225,
   'TOLLERANZA_MEDIA':F(5 if 'calorie_media' in concesse else 3,100),
   'VARIETA_SETTIMANALE':3 if 'varieta_settimanale' in concesse else 2,
@@ -267,6 +269,8 @@ class ModelloAB(Settimana):
   sicurezza_alimenti(self)
   if R.FRUTTA_FRESCA_PASTO is not None:
    aggiungi_tetto_frutta(self)
+  from .cibo_vero import aggiungi as cibo_vero
+  cibo_vero(self)
   from .disponibilita_ab import aggiungi as disponibilita
   self.capacita_pronti_ab=disponibilita(self)
   from .varieta_colazioni import aggiungi as varieta_colazioni

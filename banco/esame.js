@@ -1,0 +1,79 @@
+'use strict';
+// Esame finale (E10): dai file grezzi dei banchi stampa una sola tabella.
+// Uso: node banco/esame.js <cartella> [<cartella> ...]   (--casi elenca ogni corsa non riuscita)
+// Riconosce le cartelle di esegui.js, esegui-calendario.js ed esegui-budget.js. Non si fida dei riassunti:
+// il giudice di buon senso è rifatto qui su ogni piano.
+const fs = require('node:fs');
+const path = require('node:path');
+const {ROOT, carica} = require('./util');
+const {valuta: buonSenso} = require('./buon-senso');
+const {fotografiaCorrente} = require('./catalogo-corrente');
+const profiliBanco = require('./profili.json');
+
+const LIMITE_MS = 60000;
+const foto = new Map();
+const fotografia = file => {
+  const f = path.resolve(ROOT, file);
+  if (!foto.has(f)) foto.set(f, carica(f));
+  return foto.get(f);
+};
+
+function leggi(dir) {
+  const esiste = f => fs.existsSync(path.join(dir, f));
+  if (esiste('risultati.json') || esiste('checkpoint.json')) {
+    const r = carica(path.join(dir, esiste('risultati.json') ? 'risultati.json' : 'checkpoint.json'));
+    if (r.generazioni) {
+      const persone = new Map([...profiliBanco, ...r.profili].map(p => [p.id, p]));
+      const attese = r.checkpoint?.previste ?? r.profili.length*r.semi.length;
+      return {banco:'tutti', commit:r.codice_commit, attese, catalogo:r.catalogo.file,
+        corse:r.generazioni.map(g => ({nome:`${g.profilo}/${g.seme}`, profilo:persone.get(g.profilo), piano:g.piano,
+          ms:Math.max(g.tempi?.parete_ms ?? Infinity, g.piano?.tempo_ms ?? 0), violazioni:g.valutazione?.violazioni || [], errore:g.errore}))};
+    }
+    const persone = new Map((r.persone || profiliBanco).map(p => [p.id, p]));
+    return {banco:'scelte', commit:r.commit, catalogo:r.catalogo,
+      attese:r.previste ?? r.config.profili.length*r.config.scelte.length*r.config.semi.length,
+      corse:r.corse.map(c => ({nome:`${c.profilo}/${c.scelta}/${c.seme}`, profilo:persone.get(c.profilo),
+        piano:c.file ? carica(path.join(dir, c.file)).piano : null, ms:c.parete_ms, violazioni:c.violazioni || [],
+        errore:c.file ? undefined : 'nessuna risposta'}))};
+  }
+  if (esiste('corse-budget.json')) {
+    const r = carica(path.join(dir, 'corse-budget.json')), persone = new Map(profiliBanco.map(p => [p.id, p]));
+    return {banco:'budget', commit:r.commit, attese:r.attese, catalogo:r.catalogo,
+      corse:r.corse.map(c => ({...c, nome:`${c.profilo}/${c.fascia}`, profilo:persone.get(c.profilo),
+        piano:fs.existsSync(path.join(dir, `${c.profilo}-${c.fascia}.json`)) ? carica(path.join(dir, `${c.profilo}-${c.fascia}.json`)) : null}))};
+  }
+  throw new Error('Cartella senza risultati riconosciuti: '+dir);
+}
+
+function conta(r) {
+  const catalogo = fotografia(r.catalogo || path.relative(ROOT, fotografiaCorrente()));
+  const out = {banco:r.banco, commit:(r.commit || '?').slice(0,7), attese:r.attese, corse:r.corse.length,
+    senza_piano:0, violazioni:0, buon_senso:0, oltre_60s:0, max_s:0, casi:[]};
+  for (const c of r.corse) {
+    const piano = c.piano?.esito === 'piano';
+    const bocciature = piano ? buonSenso(c.profilo, c.piano, catalogo) : [];
+    if (!piano) out.senza_piano++;
+    if (piano && c.violazioni.length) out.violazioni++;
+    if (bocciature.length) out.buon_senso++;
+    if (!(c.ms <= LIMITE_MS)) out.oltre_60s++;
+    out.max_s = Math.max(out.max_s, c.ms/1000);
+    const m = c.piano?.motivo;
+    if (!piano) out.casi.push(`${c.nome}: SENZA PIANO ${c.errore ? String(c.errore).split('\n')[0] : [m?.codice, m?.status].join(' ')}`);
+    else if (c.violazioni.length) out.casi.push(`${c.nome}: VIOLA ${[...new Set(c.violazioni.map(v => v.criterio))].join(', ')}`);
+    if (bocciature.length) out.casi.push(`${c.nome}: BUON SENSO ${[...new Set(bocciature.map(b => [b.criterio, b.alimento].filter(Boolean).join(' ')))].slice(0,4).join(', ')}`);
+  }
+  return out;
+}
+
+if (require.main === module) {
+  const args = process.argv.slice(2), dirs = args.filter(a => !a.startsWith('--'));
+  if (!dirs.length) throw new Error('Uso: node banco/esame.js <cartella> [...] [--casi]');
+  const righe = dirs.map(d => ({cartella:d, ...conta(leggi(path.resolve(d)))}));
+  const campi = ['banco','commit','attese','corse','senza_piano','violazioni','buon_senso','oltre_60s','max_s','cartella'];
+  console.log('| '+campi.join(' | ')+' |\n|'+campi.map(() => '---').join('|')+'|');
+  for (const r of righe) console.log('| '+campi.map(k => k === 'max_s' ? r[k].toFixed(1) : r[k]).join(' | ')+' |');
+  if (args.includes('--casi')) for (const r of righe) for (const c of r.casi) console.log(`${r.banco} ${c}`);
+  if (righe.some(r => r.corse !== r.attese || r.senza_piano || r.violazioni || r.buon_senso || r.oltre_60s)) process.exitCode = 1;
+}
+
+module.exports = {leggi, conta};

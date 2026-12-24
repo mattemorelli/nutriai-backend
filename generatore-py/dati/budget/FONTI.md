@@ -13,3 +13,5 @@ Il conteggio iniziale è 174/232 per identificativo, dopo l'esclusione delle ott
 Il ricontrollo del 19 dicembre 2026 sulla fotografia `banco/catalogo/2026-12-18-lancio-italia.json` conferma 227 alimenti con prezzo su 232. Uno dei cinque alimenti scoperti compare in ricette Italia: **Lenticchie rosse cotte**, in **Pasta con lenticchie rosse** (1 piatto su 390). Le due schede di supermercato annotate in `senza-prezzo.json` riguardano il prodotto secco e un prodotto cotto di varietà non dichiarata. La voce resta senza prezzo.
 
 L'isolato di proteine del siero (ID `173177`) costa 0,05367501 €/g nel listino, pari a 53,68 €/kg arrotondati dopo ×0,9116 sul prezzo osservato di 58,88 €/kg. [Decathlon Italia](https://www.decathlon.it/p/isolato-di-proteine-del-siero-di-latte-al-100percent-gusto-neutro-900-g/361888/g78m8941118)
+
+Aggiornamento del 24 dicembre 2026: **Lenticchie rosse cotte** ha un prezzo derivato dal secco (3,30 €/kg, media di Carrefour, Coop e Aldi, divisa per una resa in cottura prudente di 2,5). Con questa voce la copertura è 228/232 e nessun piatto del lancio resta senza prezzo.

@@ -86,6 +86,8 @@ def verifica_e_formatta(request,w,start,proofs,days,solver,status,*,calorie_modi
  from .formato import piano
  verifica_abbinamenti(days)
  out=piano(cat,days,request['seme'],request['protein_g_min'],False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'],calorie_modificabili=calorie_modificabili)
+ from .cibo_vero import verifica as verifica_cibo_vero
+ verifica_cibo_vero(out,cat,p,pasti_minimi=calorie_modificabili is None)
  out=metadati_nutrizionali(out,cat,p)
  from .blocchi_ab import riordina,verifica_piano as verifica_blocchi
  out=riordina(out,w.blocchi_applicati);verifica_blocchi(out,p.get('bloccati',[]))

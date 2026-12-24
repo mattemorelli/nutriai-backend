@@ -514,6 +514,16 @@
     "prodotto": "Semi interi di carvi Sonnentor 60 g a €3,20",
     "url": "https://www.cristaldi.it/erbe-e-spezie/1213-cumino-dei-prati-semi-interi-carvi-bio-60g-sonnentor.html"
   },
+  "lenticchie_rosse_cotte_it": {
+    "data_osservazione": "2026-12-10",
+    "eur_per_g": 0.00120331,
+    "eur_per_kg": 1.32,
+    "fonte": "Derivato dal secco: media di Carrefour, Coop e Aldi per lenticchie rosse secche 3,30 €/kg, divisa per la resa in cottura 2,5",
+    "normalizzazione": 0.9116,
+    "prodotto": "Lenticchie rosse secche 500 g, peso da cotte",
+    "nota": "La resa 2,5 è prudente: dai valori nutrizionali della fotografia (106 kcal da cotte, circa 350 da secche) risulta circa 3,3, che darebbe un prezzo più basso.",
+    "url": "https://www.carrefour.it/p/carrefour-lenticchie-rosse-500-g/8012666048212.html"
+  },
   "maggiorana_it": {
     "data_osservazione": "2026-12-19",
     "eur_per_g": 0.06046643,

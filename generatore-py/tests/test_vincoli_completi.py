@@ -16,7 +16,7 @@ from quadrio_gen.ab import prepara_catalogo
 from quadrio_gen.catalogo import Catalogo, canonica_categoria, carica, ricette_riservate
 
 ROOT = Path(__file__).resolve().parents[2]
-FOTO = ROOT / 'banco/catalogo/2026-12-18-lancio-italia.json'
+FOTO = ROOT / 'banco/catalogo/2026-12-24-cibo-vero.json'
 SHA = hashlib.sha256(FOTO.read_bytes()).hexdigest()
 VINCOLI = [*R.ALLERGENI_UE, *R.ALTRI_VINCOLI]
 

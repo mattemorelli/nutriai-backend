@@ -10,7 +10,7 @@ const { valuta: valutaCalendario } = require('../banco/criteri-calendario');
 const { indici } = require('../banco/catalogo');
 
 const radice = path.join(__dirname, '..');
-const file = path.join(radice, 'banco/catalogo/2026-12-18-lancio-italia.json');
+const file = path.join(radice, 'banco/catalogo/2026-12-24-cibo-vero.json');
 const sha = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const foto = JSON.parse(fs.readFileSync(file, 'utf8'));
 const alimenti = foto.tabelle.foods.righe;

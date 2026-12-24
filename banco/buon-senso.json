@@ -1,0 +1,1924 @@
+{
+ "versione": 1,
+ "data": "2026-12-24",
+ "fonte_porzioni": "Multipli delle porzioni standard CREA 2018 (tabella 9.1), non oltre circa 2 porzioni a pasto; per condimenti ed erbe la quantità più alta che si usa in una ricetta per una persona.",
+ "kcal_minime": {
+  "colazione": 200,
+  "pranzo": 300,
+  "cena": 300
+ },
+ "proteine_giorno": {
+  "g_per_kg": 2.2,
+  "frazione_energia": 0.27,
+  "fonte": "AFSSA (oggi ANSES) 2007, Apport en protéines: consommation, qualité, besoins et recommandations: per l'adulto 0,83-2,2 g/kg al giorno, cioè 10-27% dell'energia. Per chi mangia molto vale il 27%, per chi mangia poco 2,2 g/kg."
+ },
+ "alimenti": {
+  "167557": {
+   "nome": "Gallette di riso sesamo",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 45
+  },
+  "167755": {
+   "nome": "Lampone",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "167762": {
+   "nome": "Fragola",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "167787": {
+   "nome": "Succo melagrana",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "167793": {
+   "nome": "Mela Fuji",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "168249": {
+   "nome": "Lonza maiale magra",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 125
+  },
+  "168434": {
+   "nome": "Funghi cremini",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "168448": {
+   "nome": "Zucca",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "168877": {
+   "nome": "Riso bianco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "169092": {
+   "nome": "Melone cantalupo",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "169094": {
+   "nome": "Olive",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 30
+  },
+  "169097": {
+   "nome": "Arance",
+   "pasti": [
+    "colazione",
+    "spuntino",
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 150
+  },
+  "169205": {
+   "nome": "Carciofo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "169230": {
+   "nome": "Aglio",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 10
+  },
+  "169291": {
+   "nome": "Zucchina",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "169736": {
+   "nome": "Pasta secca",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "169745": {
+   "nome": "Spelta",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "169868": {
+   "nome": "Latte scremato",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "169928": {
+   "nome": "Pesche gialle",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "169949": {
+   "nome": "Susine",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "169975": {
+   "nome": "Cavolo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "170000": {
+   "nome": "Cipolle",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 200
+  },
+  "170028": {
+   "nome": "Patate bianche",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 375
+  },
+  "170075": {
+   "nome": "Erba cipollina disidratata",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 5
+  },
+  "170379": {
+   "nome": "Broccoli",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "170393": {
+   "nome": "Carota",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "170419": {
+   "nome": "Piselli",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "170457": {
+   "nome": "Pomodoro",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "170845": {
+   "nome": "Mozzarella",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 125
+  },
+  "170848": {
+   "nome": "Parmigiano Reggiano",
+   "pasti": [
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 60
+  },
+  "170917": {
+   "nome": "Alloro",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "170923": {
+   "nome": "Semi di cumino",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 5
+  },
+  "170929": {
+   "nome": "Senape in polvere",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 5
+  },
+  "171077": {
+   "nome": "Petto di pollo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 185
+  },
+  "171098": {
+   "nome": "Petto di tacchino senza pelle",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 185
+  },
+  "171284": {
+   "nome": "Yogurt bianco",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "171304": {
+   "nome": "Yogurt greco",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "171315": {
+   "nome": "Pepe della Giamaica",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "171321": {
+   "nome": "Chiodi di garofano",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "171323": {
+   "nome": "Semi di finocchio",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 5
+  },
+  "171328": {
+   "nome": "Origano secco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "171329": {
+   "nome": "Paprika",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "171413": {
+   "nome": "Olio di oliva",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 15
+  },
+  "171719": {
+   "nome": "Ciliegie dolci",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "171796": {
+   "nome": "Carne macinata di manzo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 125
+  },
+  "171955": {
+   "nome": "Merluzzo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "171988": {
+   "nome": "Tonno in scatola",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 100
+  },
+  "172475": {
+   "nome": "Tofu sodo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "172738": {
+   "nome": "Sfoglia",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 80
+  },
+  "173177": {
+   "nome": "Proteine del siero di latte",
+   "pasti": [],
+   "max_g": 0
+  },
+  "173468": {
+   "nome": "Sale",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 3
+  },
+  "173469": {
+   "nome": "Aceto di mele",
+   "pasti": [],
+   "max_g": 0
+  },
+  "173471": {
+   "nome": "Estratto di vaniglia",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 3
+  },
+  "173475": {
+   "nome": "Menta verde",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 10
+  },
+  "173686": {
+   "nome": "Salmone",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "174285": {
+   "nome": "Fagioli rossi",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "175154": {
+   "nome": "Trota",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "175206": {
+   "nome": "Ceci",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "aceto_balsamico_it": {
+   "nome": "Aceto balsamico",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 25
+  },
+  "aceto_vino_it": {
+   "nome": "Aceto di vino",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 25
+  },
+  "albicocche_it": {
+   "nome": "Albicocche",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "albicocche_secche_it": {
+   "nome": "Albicocche secche",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "anacardi_it": {
+   "nome": "Anacardi",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "ananas_it": {
+   "nome": "Ananas",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "aneto_it": {
+   "nome": "Aneto",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "anguria_it": {
+   "nome": "Anguria",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "anice_stellato_it": {
+   "nome": "Anice stellato",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "arancia_it": {
+   "nome": "Arancia",
+   "pasti": [
+    "colazione",
+    "spuntino",
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 150
+  },
+  "asparagi_it": {
+   "nome": "Asparagi",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "avena_it": {
+   "nome": "Fiocchi di avena",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 70
+  },
+  "baccala_it": {
+   "nome": "Baccalà",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "banana_it": {
+   "nome": "Banana",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "barbabietole_it": {
+   "nome": "Barbabietole",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "basilico_it": {
+   "nome": "Basilico fresco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 15
+  },
+  "basilico_thai_it": {
+   "nome": "Basilico thai",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "bietola_it": {
+   "nome": "Bietola",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "biscotti_secchi_it": {
+   "nome": "Biscotti secchi",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 55
+  },
+  "branzino_it": {
+   "nome": "Branzino",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "cacao_it": {
+   "nome": "Cacao in polvere",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 20
+  },
+  "cachi_it": {
+   "nome": "Cachi",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "caffe_it": {
+   "nome": "Caffè espresso",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 60
+  },
+  "cannella_it": {
+   "nome": "Cannella",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 3
+  },
+  "cardamomo_it": {
+   "nome": "Cardamomo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "cavolfiore_it": {
+   "nome": "Cavolfiore",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "cavolo_verza_it": {
+   "nome": "Cavolo verza",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "ceci_scatola_sciacquati_it": {
+   "nome": "Ceci in scatola, scolati e sciacquati",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "cetrioli_it": {
+   "nome": "Cetrioli",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "cicoria_it": {
+   "nome": "Cicoria",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "ciliegie_it": {
+   "nome": "Ciliegie",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "cinghiale_it": {
+   "nome": "Cinghiale",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 125
+  },
+  "cioccolato_fondente_it": {
+   "nome": "Cioccolato fondente",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 25
+  },
+  "cipolla_rossa_it": {
+   "nome": "Cipolla rossa",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 200
+  },
+  "cipollotto_it": {
+   "nome": "Cipollotto",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "citronella_it": {
+   "nome": "Citronella",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "clementine_it": {
+   "nome": "Clementine",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "coniglio_it": {
+   "nome": "Coniglio",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 185
+  },
+  "coriandolo_it": {
+   "nome": "Coriandolo fresco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "cornflakes_it": {
+   "nome": "Cornflakes",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 70
+  },
+  "couscous_integrale_it": {
+   "nome": "Couscous integrale",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "cozze_it": {
+   "nome": "Cozze",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "crema_riso_it": {
+   "nome": "Crema di riso, in polvere",
+   "pasti": [],
+   "max_g": 0
+  },
+  "curcuma_it": {
+   "nome": "Curcuma in polvere",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "curry_it": {
+   "nome": "Curry in polvere",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "datteri_it": {
+   "nome": "Datteri",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "erba_cipollina_it": {
+   "nome": "Erba cipollina",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 10
+  },
+  "estragone_it": {
+   "nome": "Estragone fresco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "fagioli_borlotti_it": {
+   "nome": "Fagioli borlotti",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "fagioli_cannellini_it": {
+   "nome": "Fagioli cannellini",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "fagioli_rossi_scatola_sciacquati_it": {
+   "nome": "Fagioli rossi in scatola, scolati e sciacquati",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "fagiolini_it": {
+   "nome": "Fagiolini",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "farina_00_it": {
+   "nome": "Farina 00",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 120
+  },
+  "farina_ceci_it": {
+   "nome": "Farina di ceci",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 50
+  },
+  "farina_mais_it": {
+   "nome": "Farina di mais",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 120
+  },
+  "farina_riso_it": {
+   "nome": "Farina di riso",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 120
+  },
+  "farro_perlato_it": {
+   "nome": "Farro perlato",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "fave_it": {
+   "nome": "Fave",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "fave_secche_it": {
+   "nome": "Fave secche",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 80
+  },
+  "fegato_vitello_it": {
+   "nome": "Fegato di vitello",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 125
+  },
+  "fette_biscottate_it": {
+   "nome": "Fette biscottate",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 45
+  },
+  "fette_biscottate_sg_it": {
+   "nome": "Fette biscottate senza glutine",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 45
+  },
+  "fichi_it": {
+   "nome": "Fichi freschi",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "fichi_secchi_it": {
+   "nome": "Fichi secchi",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "finocchi_it": {
+   "nome": "Finocchi",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "fiocchi_mais_sg_it": {
+   "nome": "Fiocchi di mais senza glutine",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 70
+  },
+  "fragole_it": {
+   "nome": "Fragole",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "friselle_it": {
+   "nome": "Friselle",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 60
+  },
+  "frutti_bosco_it": {
+   "nome": "Frutti di bosco",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "funghi_champignon_it": {
+   "nome": "Funghi champignon",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "funghi_porcini_it": {
+   "nome": "Funghi porcini",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "gallette_riso_it": {
+   "nome": "Gallette di riso",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 45
+  },
+  "gamberetti_it": {
+   "nome": "Gamberetti",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "gelato_it": {
+   "nome": "Gelato alla vaniglia",
+   "pasti": [],
+   "max_g": 0
+  },
+  "guava_it": {
+   "nome": "Guava",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "indivia_it": {
+   "nome": "Indivia",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "kale_it": {
+   "nome": "Cavolo riccio",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "kiwi_it": {
+   "nome": "Kiwi",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "kummel_it": {
+   "nome": "Kümmel (cumino dei prati)",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "lamponi_it": {
+   "nome": "Lamponi",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "latte_capra_it": {
+   "nome": "Latte di capra",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "latte_mandorla_it": {
+   "nome": "Latte di mandorla",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "latte_ps_it": {
+   "nome": "Latte parzialmente scremato",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "latte_soia_it": {
+   "nome": "Latte di soia non zuccherato",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "lenticchie_cotte_it": {
+   "nome": "Lenticchie cotte",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "lenticchie_rosse_cotte_it": {
+   "nome": "Lenticchie rosse cotte",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "limone_it": {
+   "nome": "Limone",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 60
+  },
+  "maggiorana_it": {
+   "nome": "Maggiorana",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "maiale_lonza_it": {
+   "nome": "Lonza di maiale",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 125
+  },
+  "mandorle_it": {
+   "nome": "Mandorle",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "mango_it": {
+   "nome": "Mango",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "marmellata_it": {
+   "nome": "Marmellata",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 25
+  },
+  "mascarpone_it": {
+   "nome": "Mascarpone",
+   "pasti": [
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 60
+  },
+  "mela_it": {
+   "nome": "Mela",
+   "pasti": [
+    "colazione",
+    "spuntino",
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 150
+  },
+  "melagrana_it": {
+   "nome": "Melograno",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "melanzana_it": {
+   "nome": "Melanzane",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "melone_it": {
+   "nome": "Melone",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "menta_it": {
+   "nome": "Menta fresca",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 10
+  },
+  "miele_it": {
+   "nome": "Miele",
+   "pasti": [
+    "colazione",
+    "spuntino",
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 15
+  },
+  "mirtilli_it": {
+   "nome": "Mirtilli",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "more_it": {
+   "nome": "More",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "nasello_it": {
+   "nome": "Nasello",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "nocciole_it": {
+   "nome": "Nocciole",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "noce_moscata_it": {
+   "nome": "Noce moscata",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "noci_it": {
+   "nome": "Noci",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "orata_it": {
+   "nome": "Orata",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "orzo_it": {
+   "nome": "Orzo perlato",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "pane_carasau_it": {
+   "nome": "Pane carasau",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 90
+  },
+  "pane_comune_crea": {
+   "nome": "Pane",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 90
+  },
+  "pane_integrale_it": {
+   "nome": "Pane integrale",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 90
+  },
+  "pane_segale_it": {
+   "nome": "Pane di segale",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 90
+  },
+  "pane_senza_glutine_it": {
+   "nome": "Pane senza glutine",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 90
+  },
+  "pangrattato_it": {
+   "nome": "Pangrattato",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 50
+  },
+  "papaya_it": {
+   "nome": "Papaya",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "parmigiano_it": {
+   "nome": "Parmigiano",
+   "pasti": [
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 60
+  },
+  "passata_pomodoro_it": {
+   "nome": "Passata di pomodoro",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "pasta_integrale_it": {
+   "nome": "Pasta integrale",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "pecorino_it": {
+   "nome": "Pecorino",
+   "pasti": [
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 60
+  },
+  "pepe_nero_it": {
+   "nome": "Pepe nero",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "peperoncino_it": {
+   "nome": "Peperoncino fresco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 10
+  },
+  "peperone_giallo_it": {
+   "nome": "Peperone giallo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "peperone_rosso_it": {
+   "nome": "Peperone rosso",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "pera_it": {
+   "nome": "Pera",
+   "pasti": [
+    "colazione",
+    "spuntino",
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 150
+  },
+  "pesche_it": {
+   "nome": "Pesche",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "piselli_surgelati_it": {
+   "nome": "Piselli surgelati",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "pistacchi_it": {
+   "nome": "Pistacchio",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "platessa_it": {
+   "nome": "Platessa",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "polenta_it": {
+   "nome": "Polenta cotta",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 350
+  },
+  "polenta_taragna_it": {
+   "nome": "Farina di mais per polenta",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 120
+  },
+  "pollo_coscia_it": {
+   "nome": "Coscia di pollo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 185
+  },
+  "polpo_it": {
+   "nome": "Polpo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "pomodorini_it": {
+   "nome": "Pomodorini",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "pompelmo_it": {
+   "nome": "Pompelmo",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "porri_it": {
+   "nome": "Porri",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "prezzemolo_it": {
+   "nome": "Prezzemolo",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 20
+  },
+  "prugne_it": {
+   "nome": "Prugna",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "radicchio_it": {
+   "nome": "Radicchio",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "ravanelli_it": {
+   "nome": "Ravanelli",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "ricotta_it": {
+   "nome": "Ricotta",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 125
+  },
+  "riso_integrale_cotto_it": {
+   "nome": "Riso integrale cotto",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "riso_venere_it": {
+   "nome": "Riso venere",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 160
+  },
+  "rosmarino_it": {
+   "nome": "Rosmarino",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "rucola_it": {
+   "nome": "Rucola",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 100
+  },
+  "salmone_selvaggio_it": {
+   "nome": "Salmone selvaggio",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "salvia_it": {
+   "nome": "Salvia",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "sardine_it": {
+   "nome": "Sardine",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "savoiardi_it": {
+   "nome": "Savoiardi",
+   "pasti": [
+    "spuntino"
+   ],
+   "max_g": 40
+  },
+  "scarola_it": {
+   "nome": "Scarola",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "scorza_limone_it": {
+   "nome": "Scorza di limone",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 5
+  },
+  "sedano_it": {
+   "nome": "Sedano",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "semi_lino_it": {
+   "nome": "Semi di lino",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 15
+  },
+  "seppie_it": {
+   "nome": "Seppia",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "sgombro_it": {
+   "nome": "Sgombro",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "spinaci_it": {
+   "nome": "Spinaci",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "succo_arancia_it": {
+   "nome": "Succo di arancia",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "succo_limone_it": {
+   "nome": "Succo di limone",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 30
+  },
+  "succo_mela_it": {
+   "nome": "Succo di mela",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "tempeh_it": {
+   "nome": "Tempeh",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "timo_it": {
+   "nome": "Timo fresco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "tofu_it": {
+   "nome": "Tofu",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 250
+  },
+  "tonno_fresco_it": {
+   "nome": "Tonno fresco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "uovo_grande_it": {
+   "nome": "Uovo",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 125
+  },
+  "uva_it": {
+   "nome": "Uva",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 150
+  },
+  "uvetta_it": {
+   "nome": "Uvetta",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "valeriana_it": {
+   "nome": "Valeriana",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 100
+  },
+  "vaniglia_it": {
+   "nome": "Vaniglia",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 3
+  },
+  "vino_bianco_it": {
+   "nome": "Vino bianco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 60
+  },
+  "vitello_it": {
+   "nome": "Vitello",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 125
+  },
+  "vongole_it": {
+   "nome": "Vongole",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 225
+  },
+  "yogurt_magro_it": {
+   "nome": "Yogurt magro",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "yogurt_soia_it": {
+   "nome": "Yogurt di soia",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
+  "zenzero_it": {
+   "nome": "Zenzero fresco",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 8
+  },
+  "zucca_delicata_it": {
+   "nome": "Zucca delicata",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 300
+  },
+  "zucchero_it": {
+   "nome": "Zucchero",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 15
+  }
+ }
+}

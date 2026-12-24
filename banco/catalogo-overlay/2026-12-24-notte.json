@@ -1,0 +1,10 @@
+{
+  "data": "2026-12-24",
+  "decisione": "Istruzioni v5, Fase 1: solo cibo vero. Modifiche solo in questa fotografia locale, niente su Supabase.",
+  "foods": {
+    "173177": {"componente_colazione": false, "componente_colazione_motivo": "Polvere proteica (integratore), non un latte."},
+    "173469": {"componente_colazione": false, "componente_colazione_motivo": "Aceto, non un frutto."},
+    "crema_riso_it": {"componente_colazione": false, "componente_colazione_motivo": "Farina di riso in polvere per pappe: non si mangia con yogurt e frutta."},
+    "friselle_it": {"componente_colazione": false, "componente_colazione_motivo": "Pane biscottato salato: si mangia col pomodoro a pranzo o cena, non con latte e frutta."}
+  }
+}

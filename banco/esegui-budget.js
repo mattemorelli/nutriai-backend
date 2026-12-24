@@ -14,7 +14,7 @@ const SEME = 101;
 const FASCE = {bassa: 10, media: 50, alta: 90};
 const CONCESSIONI = ['calorie_media', 'varieta_settimanale', 'olio_minimo', 'modelli',
   'ingrediente_giornaliero', 'spuntini', 'amido_unico'];
-const FOTOGRAFIA = path.join(__dirname, 'catalogo', '2026-12-18-lancio-italia.json');
+const FOTOGRAFIA = require('./catalogo-corrente').fotografiaCorrente();
 const DATI = path.join(ROOT, 'generatore-py', 'dati', 'budget');
 const FOTO = carica(FOTOGRAFIA);
 const SHA = sha(fs.readFileSync(FOTOGRAFIA));
@@ -233,4 +233,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = {verificaScalaStandard};
+module.exports = {verificaScalaStandard, listino, costo};

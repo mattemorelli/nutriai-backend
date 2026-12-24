@@ -79,7 +79,13 @@ def nome_alimento(alimento):
 def e_pasta(alimento):
     return bool(re.search(r'\b(past[ae]|spaghett\w*|penne|fusill\w*|farfalle|tagliatell\w*|lasagn\w*|noodle\w*|soba|raviol\w*|tortellin\w*)\b',nome_alimento(alimento),re.I))
 
+TETTI_ALIMENTO={}  # Attivato dal contesto A-B: porzioni credibili di singoli alimenti (cibo_vero.TETTI_ALIMENTO).
+
 def tetto_porzione(gruppo,alimento,unico=False,*,gruppo_colazione=None):
+    tetto=_tetto_gruppo(gruppo,alimento,unico,gruppo_colazione)
+    return min(tetto,TETTI_ALIMENTO.get(alimento.get('id'),tetto))
+
+def _tetto_gruppo(gruppo,alimento,unico,gruppo_colazione):
     if gruppo_colazione in ('latte', 'yogurt'):
         return RUOLI_COLAZIONE['tetto_latte_yogurt_g']
     gruppo = gruppo_colazione or gruppo

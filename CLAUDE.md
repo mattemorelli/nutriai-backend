@@ -39,7 +39,7 @@ Prima di creare o modificare piatti leggi docs/regole-catalogo.md (contiene le r
 Il lancio è solo Italia. Gli altri paesi sono fuori dal lavoro attuale.
 
 ## Priorità attuale
-- Seguire `/Users/matte/Desktop/claude/02 Aree/Generatore — istruzioni lavoro finale v4.md`; stato in `/Users/matte/Desktop/claude/02 Aree/Generatore — lavoro finale.md`.
+- Seguire `/Users/matte/Desktop/claude/02 Aree/Generatore — istruzioni lavoro finale v5.md`; stato in `/Users/matte/Desktop/claude/02 Aree/Generatore — lavoro finale.md`.
 - Prima si misura, poi si decide, poi si scrive. Le decisioni di disegno le prende Matteo: chi esegue si ferma e chiede quando un numero non torna.
 
 ## Avanzamento del generatore (a fine di ogni lavoro)
