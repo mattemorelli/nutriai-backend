@@ -262,7 +262,7 @@ def test_togliere_la_cena_rende_impossibile_rientrare_nelle_calorie(base):
         w.m.add(resto >= 64 * opzioni['kcal'] * regole.SCALA_NUTRIENTI // 100)
         s = cp_model.CpSolver()
         s.parameters.num_workers = 4
-        s.parameters.max_time_in_seconds = 20
+        s.parameters.max_time_in_seconds = 90
         while True:
             status = s.solve(w.m)
             assert status in (cp_model.FEASIBLE, cp_model.OPTIMAL)

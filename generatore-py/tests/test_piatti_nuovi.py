@@ -37,6 +37,20 @@ def test_piatto_nella_fotografia(p):
     assert d['prep_min'] <= 25 and d['health_score'] >= 6 and p['fonte'].startswith('https://')
 
 
+def test_gli_attrezzi_di_base_non_si_elencano():
+    # Il giudice conta il piano cottura come sempre presente: elencarlo faceva risultare 102 settimane su 108 «senza attrezzo».
+    assert not {a for d in PIATTI.values() for a in d['attrezzi'] or ()} & {'piano cottura', 'piano_cottura', 'padella', 'pentola'}
+
+
+def test_ogni_piatto_nuovo_sta_nei_pasti_giusti():
+    tabella = json.loads((ROOT / 'banco/buon-senso.json').read_text())
+    regole = tabella.get('alimenti', tabella)
+    pasti = {'colazione': {'colazione'}, 'spuntino': {'spuntino'}}
+    for p in OVERLAY['piatti']:
+        for f in p['ingredienti']:
+            assert pasti.get(p['meal_slot'], {'pranzo', 'cena'}) <= set(regole[f]['pasti']), (p['name'], f)
+
+
 @pytest.mark.parametrize('evita', [{'glutine'}, {'lattosio'}, {'glutine', 'lattosio'}, {'frutta_guscio'},
                                    {'glutine', 'lattosio', 'frutta_guscio'}, {'uova', 'glutine'}])
 def test_colazione_sostanziosa_anche_con_allergie(evita):

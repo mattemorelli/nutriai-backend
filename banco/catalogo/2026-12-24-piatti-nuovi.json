@@ -25314,7 +25314,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 418,
+      "conteggio": 422,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -45188,9 +45188,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -45230,7 +45228,7 @@
             "Aggiungi il latte poco alla volta mescolando, perché versato tutto insieme lascerebbe il cacao in superficie.",
             "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto diventa cremoso e non si attacca al fondo.",
             "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
-            "Versa in una tazza e completa con la banana e il miele, messi alla fine perché restino ben distinti al gusto."
+            "Versa in una tazza e completa con la banana, messa alla fine perché resti ben distinta al gusto."
           ],
           "steps_detailed_at": null,
           "steps_en": [
@@ -45238,7 +45236,7 @@
             "Add the milk a little at a time while stirring, because poured in all at once it would leave the cocoa on top.",
             "Cook over low heat for 5 min, stirring often, until the mixture turns creamy and does not stick to the bottom.",
             "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
-            "Pour into a bowl and top with the banana and honey, added last so their flavour stays distinct."
+            "Pour into a bowl and top with the banana, added last so its flavour stays distinct."
           ],
           "steps_en_backup": null,
           "tecnica": "semplice",
@@ -45247,9 +45245,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -45348,7 +45344,7 @@
             "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
             "Trita grossolanamente le nocciole, così ogni cucchiaio ha una parte croccante.",
             "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
-            "Finisci con il miele a filo, perché messo per ultimo si sente bene anche in poca quantità."
+            "Lascia riposare 2 min prima di mangiare, così i sapori si uniscono e lo yogurt è meno freddo."
           ],
           "steps_detailed_at": null,
           "steps_en": [
@@ -45357,7 +45353,7 @@
             "Slice the banana only now, because it turns dark if cut too early.",
             "Roughly chop the hazelnuts, so every spoonful has something crunchy.",
             "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
-            "Finish with a drizzle of honey, because added last you taste it well even in a small amount."
+            "Let it rest for 2 min before eating, so the flavours blend and the yogurt is less cold."
           ],
           "steps_en_backup": null,
           "tecnica": "semplice",
@@ -45483,9 +45479,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -45527,7 +45521,7 @@
             "Scalda una padella con l'olio a fuoco medio-basso, perché con il fuoco alto la banana brucia prima che l'interno sia cotto.",
             "Versa la pastella a cucchiaiate e cuoci 3 min, finché compaiono le bolle in superficie.",
             "Gira i pancake con una spatola e cuoci altri 2 min, finché anche il secondo lato è dorato.",
-            "Servi i pancake caldi con il miele sopra, perché il calore lo rende più fluido e ne basta poco."
+            "Servi i pancake appena fatti, perché da caldi restano soffici e la banana si sente di più."
           ],
           "steps_detailed_at": null,
           "steps_en": [
@@ -45537,7 +45531,7 @@
             "Heat a pan with the oil over medium-low heat, because on high heat the banana burns before the inside is cooked.",
             "Drop in spoonfuls of batter and cook for 3 min, until bubbles appear on the surface.",
             "Turn the pancakes with a spatula and cook for another 2 min, until the second side is golden too.",
-            "Serve the pancakes warm with the honey on top, because the heat makes it runnier and a little is enough."
+            "Serve the pancakes freshly made, because while warm they stay soft and the banana comes through more."
           ],
           "steps_en_backup": null,
           "tecnica": "semplice",
@@ -45546,9 +45540,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -45563,13 +45555,13 @@
           "ha_amido": true,
           "ha_proteina": true,
           "health_score": 7.5,
-          "id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
+          "id": "f9430c54-43e6-57e8-97a9-f88de4b1c65e",
           "meal_slot": "colazione",
           "mercati": [
             "it"
           ],
-          "name": "Pancake di avena e banana",
-          "name_en": "Oat and banana pancakes",
+          "name": "Pancake di avena, banana e uvetta",
+          "name_en": "Oat, banana and raisin pancakes",
           "note_conservazione": null,
           "note_ingredienti": null,
           "occasione": "quotidiano",
@@ -45587,20 +45579,22 @@
             "Schiaccia la banana con una forchetta fino a ottenere una purea, perché è lei a dare dolcezza all'impasto.",
             "Unisci l'uovo alla banana e sbatti bene, così l'impasto prende aria e i pancake restano morbidi.",
             "Aggiungi i fiocchi di avena tritati fini poco alla volta con uno o due cucchiai di acqua, finché la pastella scende lenta dal cucchiaio.",
+            "Unisci l'uvetta alla pastella, perché da sola addolcisce e non serve zucchero.",
             "Scalda una padella con l'olio a fuoco medio-basso, perché con il fuoco alto la banana brucia prima che l'interno sia cotto.",
             "Versa la pastella a cucchiaiate e cuoci 3 min, finché compaiono le bolle in superficie.",
             "Gira i pancake con una spatola e cuoci altri 2 min, finché anche il secondo lato è dorato.",
-            "Servi i pancake caldi con il miele sopra, perché il calore lo rende più fluido e ne basta poco."
+            "Servi i pancake appena fatti, perché da caldi restano soffici e la banana si sente di più."
           ],
           "steps_detailed_at": null,
           "steps_en": [
             "Mash the banana with a fork into a purée, because it is what sweetens the batter.",
             "Add the egg to the banana and beat well, so the batter takes in air and the pancakes stay soft.",
             "Add the finely chopped oats a little at a time with one or two spoonfuls of water, until the batter falls slowly from the spoon.",
+            "Add the raisins to the batter, because they sweeten it on their own and no sugar is needed.",
             "Heat a pan with the oil over medium-low heat, because on high heat the banana burns before the inside is cooked.",
             "Drop in spoonfuls of batter and cook for 3 min, until bubbles appear on the surface.",
             "Turn the pancakes with a spatula and cook for another 2 min, until the second side is golden too.",
-            "Serve the pancakes warm with the honey on top, because the heat makes it runnier and a little is enough."
+            "Serve the pancakes freshly made, because while warm they stay soft and the banana comes through more."
           ],
           "steps_en_backup": null,
           "tecnica": "semplice",
@@ -45609,9 +45603,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -45626,13 +45618,13 @@
           "ha_amido": true,
           "ha_proteina": true,
           "health_score": 7.2,
-          "id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
+          "id": "117f6a44-8d9d-507d-b344-51f595429949",
           "meal_slot": "colazione",
           "mercati": [
             "it"
           ],
-          "name": "Crespelle di riso con ricotta e marmellata",
-          "name_en": "Rice flour crepes with ricotta and jam",
+          "name": "Crespelle di riso con ricotta e uvetta",
+          "name_en": "Rice flour crepes with ricotta and raisins",
           "note_conservazione": null,
           "note_ingredienti": null,
           "occasione": "quotidiano",
@@ -45653,7 +45645,7 @@
             "Versa un mestolo di pastella ruotando la padella e cuoci 2 min, finché i bordi si staccano da soli.",
             "Gira la crespella e cuoci 1 min, giusto il tempo di asciugare il secondo lato senza seccarla.",
             "Mentre cuoci le altre crespelle, lavora la ricotta con un cucchiaio per renderla cremosa e facile da spalmare.",
-            "Farcisci con la ricotta e la marmellata e piega in quattro, così il ripieno resta dentro."
+            "Farcisci con la ricotta e l'uvetta e piega in quattro, così il ripieno resta dentro."
           ],
           "steps_detailed_at": null,
           "steps_en": [
@@ -45663,11 +45655,195 @@
             "Pour in a ladle of batter while tilting the pan and cook for 2 min, until the edges lift by themselves.",
             "Turn the crepe and cook for 1 min, just long enough to dry the second side without making it brittle.",
             "While you cook the other crepes, work the ricotta with a spoon to make it creamy and easy to spread.",
-            "Fill with the ricotta and jam and fold into quarters, so the filling stays inside."
+            "Fill with the ricotta and raisins and fold into quarters, so the filling stays inside."
           ],
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7,
+          "id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake di riso con banana, uvetta e fichi secchi",
+          "name_en": "Egg-free rice pancakes with banana, raisins and dried figs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Schiaccia la banana matura fino a ottenere una purea liscia, perché qui è lei a legare l'impasto al posto dell'uovo.",
+            "Aggiungi la farina di riso, la cannella e i semi di lino tritati, perché bagnandosi i semi legano come farebbe l'uovo.",
+            "Versa acqua a cucchiaiate mescolando, finché la pastella scende lenta dal cucchiaio.",
+            "Unisci l'uvetta e i fichi secchi tagliati a pezzetti, perché così la frutta secca arriva in ogni boccone.",
+            "Scalda una padella antiaderente con l'olio a fuoco medio-basso, perché con il fuoco alto la banana brucia prima che l'interno sia cotto.",
+            "Versa la pastella in piccoli dischi e cuoci 4 min, finché i bordi sono asciutti e si staccano da soli.",
+            "Gira i pancake con una spatola e cuoci altri 3 min, finché anche il secondo lato è dorato.",
+            "Servi i pancake appena fatti, perché raffreddandosi la farina di riso diventa più asciutta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mash the ripe banana into a smooth purée, because here it binds the batter in place of the egg.",
+            "Add the rice flour, cinnamon and ground flax seeds, because once wet the seeds bind as an egg would.",
+            "Stir in water by the spoonful, until the batter falls slowly from the spoon.",
+            "Add the raisins and the dried figs cut into small pieces, because this way every bite gets some dried fruit.",
+            "Heat a non-stick pan with the oil over medium-low heat, because on high heat the banana burns before the inside is cooked.",
+            "Pour the batter into small rounds and cook for 4 min, until the edges are dry and come away on their own.",
+            "Turn the pancakes with a spatula and cook for another 3 min, until the second side is golden too.",
+            "Serve the pancakes freshly made, because rice flour turns drier as it cools."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7,
+          "id": "7c97b5c1-721e-5041-af86-a842a3986755",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Frittelle di mele e uvetta con farina di riso",
+          "name_en": "Apple and raisin fritters with rice flour",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Metti l'uvetta in acqua ben calda per 5 min, perché così torna morbida e non brucia in padella.",
+            "Mentre l'uvetta è a bagno, grattugia la mela con i fori grandi, così cuoce in fretta e dà umidità all'impasto.",
+            "Mescola la farina di riso, la cannella e i semi di lino tritati con acqua a cucchiaiate, finché ottieni una pastella densa che resta unita.",
+            "Unisci alla pastella la mela e l'uvetta scolata, così la frutta si distribuisce in ogni frittella.",
+            "Scalda una padella antiaderente con l'olio a fuoco medio, perché serve un fondo caldo per fare la crosta.",
+            "Versa l'impasto a cucchiaiate e cuoci 4 min, finché il lato sotto è dorato e compatto.",
+            "Gira le frittelle con una spatola e cuoci altri 3 min, finché anche il secondo lato è dorato.",
+            "Servi le frittelle calde, perché così l'uvetta è più morbida e la crosta resta croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the raisins in hot water for 5 min, because this makes them soft again and stops them burning in the pan.",
+            "While the raisins soak, grate the apple on the large holes, so it cooks fast and adds moisture to the batter.",
+            "Mix the rice flour, cinnamon and ground flax seeds with water by the spoonful, until you have a thick batter that holds together.",
+            "Add the apple and the drained raisins to the batter, so the fruit is spread through every fritter.",
+            "Heat a non-stick pan with the oil over medium heat, because a hot base is needed to form the crust.",
+            "Drop in the batter by the spoonful and cook for 4 min, until the underside is golden and firm.",
+            "Turn the fritters with a spatula and cook for another 3 min, until the second side is golden too.",
+            "Serve the fritters warm, because this way the raisins are softer and the crust stays crisp."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7,
+          "id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pinza veneta in padella con pere, fichi e uvetta",
+          "name_en": "Venetian corn cake in a pan with pear, figs and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa acqua bollente sulla farina di mais fine mescolando, finché ottieni una polentina densa, perché così la farina si ammorbidisce subito.",
+            "Taglia la pera a cubetti piccoli, così si cuoce insieme all'impasto e lo tiene umido.",
+            "Taglia i fichi secchi a pezzetti, perché interi resterebbero duri.",
+            "Unisci pera, fichi, uvetta e cannella alla polentina, così la frutta dà tutta la dolcezza e non serve zucchero.",
+            "Scalda una padella antiaderente con l'olio a fuoco medio, perché serve un fondo caldo per fare la crosta.",
+            "Stendi l'impasto alto circa un dito e cuoci 5 min, finché il lato sotto è dorato e compatto.",
+            "Gira la pinza con l'aiuto di un piatto e cuoci altri 4 min, finché anche il secondo lato è dorato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour boiling water over the fine corn flour while stirring, until you have a thick mush, because this softens the flour straight away.",
+            "Cut the pear into small cubes, so it cooks with the mixture and keeps it moist.",
+            "Cut the dried figs into small pieces, because whole ones would stay hard.",
+            "Add the pear, figs, raisins and cinnamon to the mush, so the fruit gives all the sweetness and no sugar is needed.",
+            "Heat a non-stick pan with the oil over medium heat, because a hot base is needed to form the crust.",
+            "Spread the mixture about a finger thick and cook for 5 min, until the underside is golden and firm.",
+            "Turn the cake with the help of a plate and cook for another 4 min, until the second side is golden too."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
           "stagione_piatto": "sempre"
         },
         {
@@ -46014,8 +46190,67 @@
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": true,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "1fa51b56-8133-5179-bb61-c5be88e22d5e",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Coppa di yogurt greco, fiocchi di mais, banana e nocciole",
+          "name_en": "Greek yogurt cup with corn flakes, banana and hazelnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa lo yogurt greco in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
+            "Aggiungi i fiocchi di mais e mescola piano, perché prendano un po' di umidità senza rompersi.",
+            "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
+            "Trita grossolanamente le nocciole, così ogni cucchiaio ha una parte croccante.",
+            "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
+            "Lascia riposare 2 min prima di mangiare, così i sapori si uniscono e lo yogurt è meno freddo."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the Greek yogurt into a wide bowl, so the other ingredients spread out evenly.",
+            "Add the corn flakes and stir gently, so they take up a little moisture without breaking.",
+            "Slice the banana only now, because it turns dark if cut too early.",
+            "Roughly chop the hazelnuts, so every spoonful has something crunchy.",
+            "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
+            "Let it rest for 2 min before eating, so the flavours blend and the yogurt is less cold."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
           "contiene_lattosio": false,
           "cucina": "europea",
           "famiglia": "neutra",
@@ -46025,13 +46260,13 @@
           "ha_amido": true,
           "ha_proteina": false,
           "health_score": 8.0,
-          "id": "fb94f121-ac72-5bd7-b334-bd9d9676a1c3",
+          "id": "15cbe522-0598-50eb-be2e-8d530e9afc6b",
           "meal_slot": "spuntino",
           "mercati": [
             "it"
           ],
-          "name": "Pane, olio e pomodoro",
-          "name_en": "Bread with olive oil and tomato",
+          "name": "Coppa di yogurt di soia, fiocchi di mais, banana e noci",
+          "name_en": "Soy yogurt cup with corn flakes, banana and walnuts",
           "note_conservazione": null,
           "note_ingredienti": null,
           "occasione": "quotidiano",
@@ -46039,25 +46274,27 @@
           "prep_min": 5,
           "profilo": "neutro",
           "ruoli_coperti": [
-            "verdura",
+            "frutta",
             "base_amidacea"
           ],
-          "ruolo_primario": "verdura",
+          "ruolo_primario": "frutta",
           "salsa_industriale": false,
           "steps": [
-            "Taglia il pane a fette spesse circa un dito, così assorbono il succo senza rompersi.",
-            "Dividi il pomodoro a metà e strofinalo sul pane, perché così il succo entra nella mollica.",
-            "Taglia il resto del pomodoro a fette sottili e sistemale sopra, per avere anche un po' di polpa.",
-            "Condisci con l'olio a filo su tutta la superficie, perché è lui a legare pane e pomodoro.",
-            "Spezza il basilico con le mani e aspetta 2 min, così il pane prende il profumo."
+            "Versa lo yogurt di soia in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
+            "Aggiungi i fiocchi di mais e mescola piano, perché prendano un po' di umidità senza rompersi.",
+            "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
+            "Trita grossolanamente le noci, così ogni cucchiaio ha una parte croccante.",
+            "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
+            "Aggiungi l'uvetta per ultima, perché con la sua dolcezza non serve altro zucchero."
           ],
           "steps_detailed_at": null,
           "steps_en": [
-            "Cut the bread into slices about a finger thick, so they soak up the juice without breaking.",
-            "Halve the tomato and rub it over the bread, because this way the juice gets into the crumb.",
-            "Slice the rest of the tomato thinly and lay it on top, to have some of the flesh too.",
-            "Drizzle the oil over the whole surface, because it is what binds bread and tomato.",
-            "Tear the basil by hand and wait 2 min, so the bread takes on its scent."
+            "Pour the soy yogurt into a wide bowl, so the other ingredients spread out evenly.",
+            "Add the corn flakes and stir gently, so they take up a little moisture without breaking.",
+            "Slice the banana only now, because it turns dark if cut too early.",
+            "Roughly chop the walnuts, so every spoonful has something crunchy.",
+            "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
+            "Add the raisins last, because their sweetness means no extra sugar is needed."
           ],
           "steps_en_backup": null,
           "tecnica": "semplice",
@@ -46066,9 +46303,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46127,9 +46362,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46188,9 +46421,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46249,9 +46480,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46309,9 +46538,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46370,9 +46597,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46430,9 +46655,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46490,9 +46713,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46664,9 +46885,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46725,9 +46944,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -46786,9 +47003,7 @@
         },
         {
           "alt_dish_id": null,
-          "attrezzi": [
-            "piano cottura"
-          ],
+          "attrezzi": [],
           "attrezzi_da_controllare": false,
           "attrezzi_stimato": false,
           "base_amidacea": false,
@@ -47574,7 +47789,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1505,
+      "conteggio": 1526,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -54470,17 +54685,17 @@
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
           "food_id": "avena_it",
-          "grams": 45
+          "grams": 54
         },
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
           "food_id": "latte_ps_it",
-          "grams": 250
+          "grams": 190
         },
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
           "food_id": "banana_it",
-          "grams": 130
+          "grams": 115
         },
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
@@ -54488,34 +54703,29 @@
           "grams": 6
         },
         {
-          "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
-          "food_id": "miele_it",
-          "grams": 5
-        },
-        {
           "dish_id": "625fb332-12a7-5294-b195-d982b4fa3bb8",
           "food_id": "avena_it",
-          "grams": 45
+          "grams": 54
         },
         {
           "dish_id": "625fb332-12a7-5294-b195-d982b4fa3bb8",
           "food_id": "latte_soia_it",
-          "grams": 250
+          "grams": 190
         },
         {
           "dish_id": "625fb332-12a7-5294-b195-d982b4fa3bb8",
           "food_id": "mela_it",
-          "grams": 140
+          "grams": 115
         },
         {
           "dish_id": "625fb332-12a7-5294-b195-d982b4fa3bb8",
           "food_id": "mandorle_it",
-          "grams": 25
+          "grams": 23
         },
         {
           "dish_id": "625fb332-12a7-5294-b195-d982b4fa3bb8",
           "food_id": "uvetta_it",
-          "grams": 20
+          "grams": 23
         },
         {
           "dish_id": "625fb332-12a7-5294-b195-d982b4fa3bb8",
@@ -54525,152 +54735,237 @@
         {
           "dish_id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
           "food_id": "171304",
-          "grams": 170
+          "grams": 145
         },
         {
           "dish_id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
           "food_id": "avena_it",
-          "grams": 45
+          "grams": 54
         },
         {
           "dish_id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
           "food_id": "banana_it",
-          "grams": 100
+          "grams": 115
         },
         {
           "dish_id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
           "food_id": "nocciole_it",
-          "grams": 25
-        },
-        {
-          "dish_id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
-          "food_id": "miele_it",
-          "grams": 5
+          "grams": 23
         },
         {
           "dish_id": "21d5093b-349d-585d-b644-05a6c52a1481",
           "food_id": "171304",
-          "grams": 170
+          "grams": 145
         },
         {
           "dish_id": "21d5093b-349d-585d-b644-05a6c52a1481",
           "food_id": "fiocchi_mais_sg_it",
-          "grams": 45
+          "grams": 54
         },
         {
           "dish_id": "21d5093b-349d-585d-b644-05a6c52a1481",
           "food_id": "banana_it",
-          "grams": 120
+          "grams": 115
         },
         {
           "dish_id": "21d5093b-349d-585d-b644-05a6c52a1481",
           "food_id": "noci_it",
-          "grams": 25
+          "grams": 23
         },
         {
           "dish_id": "7dc3434c-13b2-5b8c-82d1-a0f6368924c7",
           "food_id": "yogurt_soia_it",
-          "grams": 180
+          "grams": 145
         },
         {
           "dish_id": "7dc3434c-13b2-5b8c-82d1-a0f6368924c7",
           "food_id": "fiocchi_mais_sg_it",
-          "grams": 45
+          "grams": 54
         },
         {
           "dish_id": "7dc3434c-13b2-5b8c-82d1-a0f6368924c7",
           "food_id": "banana_it",
-          "grams": 120
+          "grams": 115
         },
         {
           "dish_id": "7dc3434c-13b2-5b8c-82d1-a0f6368924c7",
           "food_id": "mandorle_it",
-          "grams": 25
+          "grams": 23
         },
         {
           "dish_id": "7dc3434c-13b2-5b8c-82d1-a0f6368924c7",
           "food_id": "uvetta_it",
-          "grams": 20
+          "grams": 23
         },
         {
           "dish_id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
           "food_id": "farina_riso_it",
-          "grams": 75
+          "grams": 85
         },
         {
           "dish_id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
           "food_id": "uovo_grande_it",
-          "grams": 75
+          "grams": 80
         },
         {
           "dish_id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
           "food_id": "banana_it",
-          "grams": 140
+          "grams": 110
         },
         {
           "dish_id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
           "food_id": "171413",
-          "grams": 7
+          "grams": 10
         },
         {
-          "dish_id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
-          "food_id": "miele_it",
-          "grams": 5
-        },
-        {
-          "dish_id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
+          "dish_id": "f9430c54-43e6-57e8-97a9-f88de4b1c65e",
           "food_id": "avena_it",
-          "grams": 45
+          "grams": 55
         },
         {
-          "dish_id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
+          "dish_id": "f9430c54-43e6-57e8-97a9-f88de4b1c65e",
           "food_id": "uovo_grande_it",
-          "grams": 90
+          "grams": 85
         },
         {
-          "dish_id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
+          "dish_id": "f9430c54-43e6-57e8-97a9-f88de4b1c65e",
           "food_id": "banana_it",
-          "grams": 130
+          "grams": 115
         },
         {
-          "dish_id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
+          "dish_id": "f9430c54-43e6-57e8-97a9-f88de4b1c65e",
+          "food_id": "uvetta_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "f9430c54-43e6-57e8-97a9-f88de4b1c65e",
           "food_id": "171413",
-          "grams": 5
+          "grams": 8
         },
         {
-          "dish_id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
-          "food_id": "miele_it",
-          "grams": 5
-        },
-        {
-          "dish_id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
+          "dish_id": "117f6a44-8d9d-507d-b344-51f595429949",
           "food_id": "farina_riso_it",
-          "grams": 60
+          "grams": 75
         },
         {
-          "dish_id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
+          "dish_id": "117f6a44-8d9d-507d-b344-51f595429949",
           "food_id": "uovo_grande_it",
-          "grams": 60
+          "grams": 70
         },
         {
-          "dish_id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
+          "dish_id": "117f6a44-8d9d-507d-b344-51f595429949",
           "food_id": "latte_ps_it",
-          "grams": 100
+          "grams": 95
         },
         {
-          "dish_id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
+          "dish_id": "117f6a44-8d9d-507d-b344-51f595429949",
           "food_id": "ricotta_it",
           "grams": 90
         },
         {
-          "dish_id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
-          "food_id": "marmellata_it",
-          "grams": 10
+          "dish_id": "117f6a44-8d9d-507d-b344-51f595429949",
+          "food_id": "uvetta_it",
+          "grams": 15
         },
         {
-          "dish_id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
+          "dish_id": "117f6a44-8d9d-507d-b344-51f595429949",
           "food_id": "171413",
           "grams": 5
+        },
+        {
+          "dish_id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "food_id": "farina_riso_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "food_id": "banana_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "food_id": "uvetta_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "food_id": "fichi_secchi_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "food_id": "semi_lino_it",
+          "grams": 8
+        },
+        {
+          "dish_id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+          "food_id": "cannella_it",
+          "grams": 2
+        },
+        {
+          "dish_id": "7c97b5c1-721e-5041-af86-a842a3986755",
+          "food_id": "farina_riso_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "7c97b5c1-721e-5041-af86-a842a3986755",
+          "food_id": "mela_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "7c97b5c1-721e-5041-af86-a842a3986755",
+          "food_id": "uvetta_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "7c97b5c1-721e-5041-af86-a842a3986755",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "7c97b5c1-721e-5041-af86-a842a3986755",
+          "food_id": "semi_lino_it",
+          "grams": 8
+        },
+        {
+          "dish_id": "7c97b5c1-721e-5041-af86-a842a3986755",
+          "food_id": "cannella_it",
+          "grams": 2
+        },
+        {
+          "dish_id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+          "food_id": "farina_mais_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+          "food_id": "pera_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+          "food_id": "uvetta_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+          "food_id": "fichi_secchi_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+          "food_id": "cannella_it",
+          "grams": 2
         },
         {
           "dish_id": "8494696a-9449-5a89-b3a3-02fc1637a90d",
@@ -54773,24 +55068,49 @@
           "grams": 25
         },
         {
-          "dish_id": "fb94f121-ac72-5bd7-b334-bd9d9676a1c3",
-          "food_id": "pane_comune_crea",
-          "grams": 60
+          "dish_id": "1fa51b56-8133-5179-bb61-c5be88e22d5e",
+          "food_id": "171304",
+          "grams": 165
         },
         {
-          "dish_id": "fb94f121-ac72-5bd7-b334-bd9d9676a1c3",
-          "food_id": "170457",
-          "grams": 100
+          "dish_id": "1fa51b56-8133-5179-bb61-c5be88e22d5e",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 38
         },
         {
-          "dish_id": "fb94f121-ac72-5bd7-b334-bd9d9676a1c3",
-          "food_id": "171413",
-          "grams": 10
+          "dish_id": "1fa51b56-8133-5179-bb61-c5be88e22d5e",
+          "food_id": "banana_it",
+          "grams": 110
         },
         {
-          "dish_id": "fb94f121-ac72-5bd7-b334-bd9d9676a1c3",
-          "food_id": "basilico_it",
-          "grams": 2
+          "dish_id": "1fa51b56-8133-5179-bb61-c5be88e22d5e",
+          "food_id": "nocciole_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "15cbe522-0598-50eb-be2e-8d530e9afc6b",
+          "food_id": "yogurt_soia_it",
+          "grams": 165
+        },
+        {
+          "dish_id": "15cbe522-0598-50eb-be2e-8d530e9afc6b",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 38
+        },
+        {
+          "dish_id": "15cbe522-0598-50eb-be2e-8d530e9afc6b",
+          "food_id": "banana_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "15cbe522-0598-50eb-be2e-8d530e9afc6b",
+          "food_id": "noci_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "15cbe522-0598-50eb-be2e-8d530e9afc6b",
+          "food_id": "uvetta_it",
+          "grams": 15
         },
         {
           "dish_id": "33ebfc47-960d-556a-a069-c88536ee4743",

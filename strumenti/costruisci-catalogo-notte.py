@@ -20,6 +20,8 @@ def serializza(dati):
 
 
 SPAZIO_ID = uuid.UUID('5f0c1d5e-2412-4c0b-9a51-20261224a000')
+# Presenti in ogni cucina: nel catalogo non si elencano (stessa lista di attrezziUtente in banco/criteri-ab.js).
+ATTREZZI_DI_BASE = {'piano cottura', 'piano_cottura', 'padella', 'pentola'}
 CAMPI_PIATTO = {'name', 'name_en', 'meal_slot', 'prep_min', 'tecnica', 'health_score', 'ruolo_primario', 'ruoli_coperti',
                 'trasportabile', 'freddo', 'attrezzi', 'stagione_piatto', 'steps', 'steps_en', 'ingredienti', 'fonte'}
 
@@ -32,11 +34,12 @@ def piatto(p, alimenti, categorie, colonne, esistenti):
         raise ValueError('Piatto doppio: ' + p['name'])
     if not p['fonte'].startswith('https://') or len(p['steps']) != len(p['steps_en']) or not p['steps']:
         raise ValueError('Fonte o passaggi mancanti: ' + p['name'])
+    if ATTREZZI_DI_BASE & set(p['attrezzi']):
+        raise ValueError('Attrezzi di base da non elencare: ' + p['name'])
     ignoti = set(p['ingredienti']) - set(alimenti)
     if ignoti:
         raise ValueError(f"{p['name']}: alimenti inesistenti {sorted(ignoti)}")
     presenti = {c for fid in p['ingredienti'] for c in categorie.get(fid, ())}
-    secca = any(alimenti[fid].get('categoria_impatto') == 'frutta_secca' for fid in p['ingredienti'])
     amido = 'base_amidacea' in p['ruoli_coperti']
     riga = dict.fromkeys(colonne)
     riga.update({k: v for k, v in p.items() if k not in ('ingredienti', 'fonte')})
@@ -44,7 +47,7 @@ def piatto(p, alimenti, categorie, colonne, esistenti):
         id=str(uuid.uuid5(SPAZIO_ID, p['name'])), paese='italia', cucina='europea', mercati=['it'], profilo='neutro',
         famiglia='neutra', occasione='quotidiano', ha_amido=amido, ha_proteina='proteina_principale' in p['ruoli_coperti'],
         base_amidacea=False, salsa_industriale=False, contiene_glutine='glutine' in presenti,
-        contiene_lattosio='lattosio' in presenti, contiene_frutta_secca=secca or 'frutta_guscio' in presenti,
+        contiene_lattosio='lattosio' in presenti, contiene_frutta_secca='frutta_guscio' in presenti,
         attrezzi_stimato=False, freddo_stimato=False, attrezzi_da_controllare=False)
     return riga, [{'dish_id': riga['id'], 'food_id': fid, 'grams': g} for fid, g in p['ingredienti'].items()]
 

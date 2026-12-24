@@ -18,6 +18,12 @@ def catalogo():
     return carica_fotografia(ROOT / puntatore['file'])
 
 
+@pytest.fixture(scope='module')
+def catalogo_povero():
+    # Prima dei piatti sostanziosi del 24/12: qui la quota centrale è davvero fuori portata anche a pranzo e a cena.
+    return carica_fotografia(ROOT / 'banco/catalogo/2026-12-24-cibo-vero.json')
+
+
 def richiesta(id_profilo, scelta, *, solo_primo_giorno=False):
     profilo = next(p for p in json.loads((ROOT / 'banco/profili.json').read_text()) if p['id'] == id_profilo)
     cal = da_profilo_banco(profilo, scelta=scelta).come_dict()
@@ -62,7 +68,7 @@ def test_p01_limite_sufficiente_output_invariato(monkeypatch, catalogo, tmp_path
     ('P20', 'solo_pranzo', 5000, 'media_settimanale', 7),
     ('P13', 'solo_colazione', 4200, 'media_settimanale', 7),
 ])
-def test_limite_porta_tutti_i_gradini_alla_quota_minima(monkeypatch, catalogo, id_profilo, scelta, kcal, criterio, step):
+def test_limite_porta_tutti_i_gradini_alla_quota_minima(monkeypatch, catalogo_povero, id_profilo, scelta, kcal, criterio, step):
     r = richiesta(id_profilo, scelta)
     r['kcal'] = kcal
 
@@ -72,13 +78,25 @@ def test_limite_porta_tutti_i_gradini_alla_quota_minima(monkeypatch, catalogo, i
         assert json.loads(json.dumps(req))['profilo'][QUOTA] is True
 
     sostituisci_gradini(monkeypatch, verifica)
-    risultato = df.genera_due_fasi(r, catalogo)
+    risultato = df.genera_due_fasi(r, catalogo_povero)
     diag = risultato['diagnostica']
     assert diag['quota_minima'] is True
     assert diag['limite_quota_centrale']['criterio'] == criterio
     assert not diag['limite_quota_minima']['impossibile']
     assert QUOTA not in r['profilo']
     assert f'"{QUOTA}"' not in json.dumps(risultato)
+
+
+@pytest.mark.parametrize('id_profilo', ['P01', 'P08', 'P10'])
+@pytest.mark.parametrize('evita', [(), ('glutine',), ('uova',), ('glutine', 'lattosio'), ('glutine', 'lattosio', 'uova'),
+                                   ('glutine', 'lattosio', 'uova', 'frutta_guscio')], ids='-'.join)
+def test_solo_colazione_a_5000_kcal_non_e_impossibile(monkeypatch, catalogo, id_profilo, evita):
+    # Prima delle colazioni nuove nessuna superava 755 kcal: ne servono almeno 776 di media.
+    r = richiesta(id_profilo, 'solo_colazione')
+    r['kcal'] = 5000
+    r['profilo']['vincoli'] = [{'categoria': c, 'tipo': 'allergia', 'severita': 'assoluto'} for c in evita]
+    sostituisci_gradini(monkeypatch, lambda *_: None)
+    assert df.genera_due_fasi(r, catalogo)['esito'] == 'piano'
 
 
 @pytest.mark.parametrize('kcal,minimo,massimo', [(3199, 0, 2), (3200, 0, 3), (3299, 0, 3), (3300, 2, 3)])

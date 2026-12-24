@@ -5,15 +5,19 @@ import pytest
 from ortools.sat.python import cp_model
 
 from quadrio_gen import regole as R
-from quadrio_gen.calendario import da_profilo_banco
+from quadrio_gen.calendario import da_profilo_banco, percentuali_pasti
 from quadrio_gen.energia_disponibile import aggiungi
 from quadrio_gen.modello import Settimana, proteine_minime
 from test_conflitti import PROFILI, catalogo, leggi
 
 
+# Quote centrali misurate per la fascia di P11 (dati/quote-pasti.json), al posto delle vecchie 20/40/40.
+QUOTE_P11 = {pasto: Fraction(n, 100) for pasto, n in percentuali_pasti(PROFILI["P11"]["kcal"]).items()}
+
+
 @pytest.fixture(scope="module", params=[
     ("tutti", (), Fraction(1)),
-    ("pranzo_e_cena", (7,), Fraction(4, 5)),
+    ("pranzo_e_cena", (7,), QUOTE_P11["pranzo"] + QUOTE_P11["cena"]),
     ("solo_pranzo", tuple(range(1, 8)), Fraction(0)),
 ], ids=["tutti", "pranzo-e-cena-con-giorno-vuoto", "nessun-pasto"])
 def proiezione(request, catalogo):
@@ -87,8 +91,11 @@ def test_fasce_caloriche_per_pasto(proiezione):
     guardia = idx[w.assunzioni["calorie"].index].index
     minimi = {leggi(c.vars)[0]: leggi(c.domain)[0] for c in vincoli_lineari(m, {guardia})
               if len(c.vars) == 1 and c.vars[0] in pasti}
-    obiettivo = PROFILI["P11"]["kcal"] * Fraction(2, 5)
-    assert set(minimi.values()) == {ceil((obiettivo*Fraction(4, 5)+R.MARGINE_KCAL)*1000)}
-    assert {leggi(v.domain)[-1] for v in pasti.values()} == {
-        ceil((obiettivo*Fraction(6, 5)-R.MARGINE_KCAL)*1000)
-    }
+    for pasto in ("pranzo", "cena"):
+        obiettivo = PROFILI["P11"]["kcal"] * QUOTE_P11[pasto]
+        indici = {i for i, v in pasti.items() if v.name.endswith(pasto)}
+        assert indici <= set(minimi)
+        assert {minimi[i] for i in indici} == {ceil((obiettivo*Fraction(4, 5)+R.MARGINE_KCAL)*1000)}
+        assert {leggi(pasti[i].domain)[-1] for i in indici} == {
+            ceil((obiettivo*Fraction(6, 5)-R.MARGINE_KCAL)*1000)
+        }
