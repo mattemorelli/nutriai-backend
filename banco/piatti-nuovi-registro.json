@@ -1,0 +1,3629 @@
+[
+ {
+  "id": "b10bb575-0b02-55e2-9b54-670108a380e2",
+  "nome": "Couscous con lenticchie e carote",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lacucinastregatadiste/ricetta-cous-cous-con-carote-e-lenticchie/",
+    "titolo": "Cous Cous con Carote e Lenticchie",
+    "ingredienti_letti": [
+     "160 g couscous crudo",
+     "3 carote (julienne)",
+     "100 g lenticchie",
+     "2 cucchiai da tavola olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. noce moscata",
+     "1 cucchiaino semi di lino",
+     "1 cucchiaino timo (secco)",
+     "1 cucchiaino paprika dolce",
+     "2 cucchiai da tavola salsa di soia",
+     "q.b. aglio in polvere"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/catiaincucina/ricetta-couscous-con-le-lenticchie-nere/",
+    "titolo": "Couscous con le lenticchie nere",
+    "ingredienti_letti": [
+     "couscous precotto",
+     "lenticchie nere",
+     "trito di carote e cipolla",
+     "peperoncino",
+     "rosmarino e timo",
+     "olio extravergine d'oliva"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Lenticchie già cotte; tolte le spezie della prima fonte.",
+  "casi": []
+ },
+ {
+  "id": "c59cd56a-7427-51d0-8f36-b122524daa42",
+  "nome": "Couscous con pollo e verdure",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/cous-cous-di-pollo-ricetta/",
+    "titolo": "Cous cous con pollo",
+    "ingredienti_letti": [
+     "Cous cous, 200 gr",
+     "Petto di pollo, 200 gr",
+     "Peperone rosso, 1",
+     "Zucchine, 2 medie",
+     "Carote, 2",
+     "Cipollotto, 1",
+     "Olio extravergine di oliva, q.b.",
+     "pepe, q.b.",
+     "pepe, q.b."
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-cous-cous-di-pollo-con-verdure/",
+    "titolo": "Cous Cous di Pollo e Verdure: la Ricetta Facile in Padella",
+    "ingredienti_letti": [
+     "200 g couscous cotto (precotto)",
+     "200 ml acqua (bollente)",
+     "curcuma in polvere (1 cucchiaino)",
+     "sale (1 pizzico)",
+     "1 cucchiaio olio extravergine d'oliva",
+     "400 g petto di pollo",
+     "125 g piselli surgelati",
+     "100 g peperoni (rossi o gialli)",
+     "100 g zucchine",
+     "125 g pomodorini (ciliegini, datterini, o cuore di bue)",
+     "1 cipollotto fresco",
+     "1 cucchiaio olio extravergine d'oliva",
+     "q.b. sale"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza spezie.",
+  "casi": []
+ },
+ {
+  "id": "1fe40294-9698-548f-b25d-3a65cda62593",
+  "nome": "Couscous con tonno e ceci",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinadichicca/cous-cous-con-tonno-e-ceci/",
+    "titolo": "Cous cous con tonno e ceci",
+    "ingredienti_letti": [
+     "230 g Cous cous",
+     "150 g Ceci precotti",
+     "200 g Pomodorini",
+     "150 g Scamorza (provola)",
+     "200 g Tonno sott'olio",
+     "q.b. Basilico",
+     "q.b. Olio extravergine d'oliva",
+     "Sale"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://primochef.it/cous-cous-con-tonno-e-ceci/cucina-naturale/",
+    "titolo": "Cous cous con tonno e ceci",
+    "ingredienti_letti": [
+     "200 g Cous cous",
+     "200 g Acqua",
+     "240 g Ceci",
+     "200 g Tonno",
+     "1 ciuffo Prezzemolo fresco",
+     "q.b. Sale fino",
+     "q.b. Pepe nero (facoltativo)",
+     "2 cucchiai Succo di limone (facoltativo)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolta la scamorza della prima fonte.",
+  "casi": [],
+  "spiegazione": "Le fonti contano anche il raffreddamento; il couscous si reidrata in 5 minuti."
+ },
+ {
+  "id": "8631eebe-4e38-508a-9fa2-9a579bf3f0e6",
+  "nome": "Crespelle di riso con ricotta e marmellata",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/creandosiimpara/ricetta-crepes-con-farina-di-riso/",
+    "titolo": "Crepes con farina di riso",
+    "ingredienti_letti": [
+     "100 g farina di riso",
+     "200 g latte vegetale",
+     "1 uovo",
+     "2 cucchiai olio extravergine d'oliva",
+     "1 pizzico sale"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/crepes-con-ricotta-e-marmellata/",
+    "titolo": "Crepes con ricotta e marmellata",
+    "ingredienti_letti": [
+     "uova 2",
+     "zucchero 30 g",
+     "farina 00 130 g",
+     "latte 250 ml",
+     "ricotta 250 g",
+     "zucchero 50 g",
+     "marmellata di albicocche",
+     "marmellata di fragole",
+     "zucchero a velo"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Le crespelle vengono dalla prima fonte, il ripieno dalla seconda.",
+  "casi": []
+ },
+ {
+  "id": "d9f31318-aa8c-508e-b69e-45d5ed70c512",
+  "nome": "Crespelle dolci con ricotta e miele",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/profumodivanigliadipaola/crespelle-dolci-alla-ricotta/",
+    "titolo": "CRESPELLE DOLCI ALLA RICOTTA",
+    "ingredienti_letti": [
+     "50 g Farina 0",
+     "1 Uovo",
+     "150 ml Latte",
+     "10 g Zucchero",
+     "250 g Ricotta",
+     "60 g Zucchero",
+     "125 g Mirtilli",
+     "6 cucchiaini Miele"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.salepepe.it/ricette/dolci-dessert/crepes-con-ricotta-miele-e-cardamomo/",
+    "titolo": "Crèpes con ricotta, miele e cardamomo",
+    "ingredienti_letti": [
+     "80 g di Farina",
+     "1.3 dl di Latte intero",
+     "250 g di Ricotta",
+     "2 Cucchiai di Caffe' macinato",
+     "3 Cucchiai di Miele di acacia",
+     "2 Bacche di cardamomo",
+     "2 Uova",
+     "40 g di Zucchero di canna",
+     "40 g di Burro",
+     "Sale"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza zucchero e senza burro.",
+  "casi": [],
+  "spiegazione": "La fonte conta 30 minuti di riposo della pastella; qui la dose è per una persona e la pastella si usa subito."
+ },
+ {
+  "id": "31218e8f-b845-5e6b-ad90-e66c178bcb13",
+  "nome": "Farro con tonno e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.ricettedellanonna.net/insalata-di-farro-e-tonno/",
+    "titolo": "Insalata di farro e tonno",
+    "ingredienti_letti": [
+     "200 g di farro",
+     "150 g di tonno in scatola",
+     "150 g di mais dolce",
+     "200 g di pomodorini",
+     "1 zucchine",
+     "1 cetriolo",
+     "0 cipolla di Tropea",
+     "prezzemolo qb",
+     "basilico qb",
+     "olio extravergine d'oliva qb",
+     "succo di limone qb",
+     "sale qb",
+     "pepe qb"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/insalata-di-farro-e-tonno-ricetta/",
+    "titolo": "Insalata di farro e tonno",
+    "ingredienti_letti": [
+     "Farro perlato, 320 gr",
+     "Tonno sott’olio, 200 gr",
+     "Pomodorini ciliegino, 200 gr",
+     "Bocconcini di mozzarella, 150 gr",
+     "Mais precotto, 150 gr",
+     "Olive snocciolate, 120 gr",
+     "Basilico, 6 foglie",
+     "Olio extravergine di oliva, q.b.",
+     "Sale, q.b."
+    ],
+    "minuti": 70,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti mais, mozzarella e olive delle fonti.",
+  "casi": []
+ },
+ {
+  "id": "718180c0-e1e4-5203-8150-410540c06b57",
+  "nome": "Fichi secchi con noci",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.ricettedalmondo.it/fichi-secchi-con-noci-ricoperti-di-cioccolato.html",
+    "titolo": "Fichi secchi con noci ricoperti di cioccolato",
+    "ingredienti_letti": [
+     "12 fichi secchi",
+     "6 noci",
+     "80 gr di cioccolato fondente"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cuordiricetta/ricetta-fichi-ripieni-di-noci-e-ricoperti-di-cioccolato/",
+    "titolo": "Fichi ripieni di noci e ricoperti di cioccolato",
+    "ingredienti_letti": [
+     "12 fichi secchi",
+     "6 noci",
+     "100 g cioccolato fondente al 75%"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza la copertura di cioccolato.",
+  "casi": [],
+  "spiegazione": "Senza la copertura di cioccolato, che richiede fusione e raffreddamento."
+ },
+ {
+  "id": "bcf4edd0-c241-5668-9e6a-24ea8a7c635b",
+  "nome": "Frullato di banana e cacao",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/frullato-banana-e-cioccolato-ricetta/",
+    "titolo": "Frullato banana e cioccolato",
+    "ingredienti_letti": [
+     "Banane, 2",
+     "Latte, 150 ml",
+     "Cacao amaro in polvere, 15 gr",
+     "Zucchero semolato, 12 gr",
+     "Cubetti di ghiaccio, 6",
+     "Cacao amaro in polvere, q.b."
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza zucchero.",
+  "casi": []
+ },
+ {
+  "id": "0da5158e-94f6-5ca2-8c2b-2fcfc403022c",
+  "nome": "Insalata di barbabietole, arance e noci",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-insalata-di-barbabietole-e-arance/",
+    "titolo": "Insalata di barbabietole e arance",
+    "ingredienti_letti": [
+     "200 g barbabietole cotte",
+     "2 arance",
+     "rucola (o valeriana)",
+     "noci",
+     "olio extravergine d'oliva",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/insalata-barbabietole-e-arance.htm",
+    "titolo": "Insalata barbabietole e arance",
+    "ingredienti_letti": [
+     "2 arance",
+     "1 barbabietola rossa",
+     "50 gr di rucola",
+     "1 cucchiaio di semi di sesamo",
+     "1 lime",
+     "sale",
+     "pepe rosa",
+     "olio di oliva extravergine"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolta la rucola.",
+  "casi": [],
+  "spiegazione": "Barbabietole già cotte. Calorie: la fonte dichiara 166 kcal a porzione, noi 241, ricalcolate dagli ingredienti. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "34131299-9089-59b7-b77e-e743fe45f032",
+  "nome": "Insalata di finocchi, mele e noci",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lericettedibea/finocchi-in-insalata-con-mela-e-noci/",
+    "titolo": "Finocchi in insalata con mela e noci",
+    "ingredienti_letti": [
+     "1 finocchio (medio grande)",
+     "1 mela (medio grande, la mia una Mela Pinova)",
+     "10 noci (solo il gheriglio)",
+     "1 cucchiaio olio extravergine d'oliva (abbondante)",
+     "1 pizzico sale",
+     "1 pizzico pepe nero"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/neltegamesulfuoco/insalata-con-mele/",
+    "titolo": "INSALATA CON MELE, radicchio, finocchi e noci con salsa alla senape",
+    "ingredienti_letti": [
+     "1 Mele verdi",
+     "1 cespo Radicchio (piccolo)",
+     "1 Finocchi",
+     "8 Noci",
+     "3 cucchiai olio extra vergine di oliva",
+     "2 cucchiaini Senape dolce",
+     "Mezzo Limoni",
+     "2 pizzichi Sale",
+     "1 pizzico Pepe nero"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolto il radicchio della seconda fonte.",
+  "casi": []
+ },
+ {
+  "id": "47ff9af6-0bda-507f-bec5-76b55594f47b",
+  "nome": "Insalata di radicchio, arance e noci",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/melacannellaefantasia/insalata-radicchio-arance-e-noci/",
+    "titolo": "Insalata radicchio arance e noci tostate",
+    "ingredienti_letti": [
+     "1 cespo radicchio rosso di Treviso IGP, precoce (va bene anche il tardivo se ti piace il gusto più amarognolo)",
+     "2 arance (grandi da pelare a vivo)",
+     "1 arancia (da spremerne il succo per il condimento)",
+     "1 cucchiaino senape (solo se piace)",
+     "1 cucchiaino miele",
+     "olio extravergine d'oliva (un cucchiaio abbondante a testa)",
+     "sale",
+     "1 pizzico pepe nero in grani (solo se piace)",
+     "80 g gherigli di noci (oppure altra frutta secca)"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ortaggichepassionebysara/insalata-di-radicchio-rosso-ricetta/",
+    "titolo": "Insalata di radicchio rosso – antipasto light",
+    "ingredienti_letti": [
+     "1 cespo radicchio rosso di Treviso IGP, tardivo (o indivia belga)",
+     "1 arancia (Navel)",
+     "10 Noci (Lara)",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti senape e miele della prima fonte.",
+  "casi": []
+ },
+ {
+  "id": "4bc3e61c-f49a-55f2-b39b-821f331f957c",
+  "nome": "Insalata di radicchio, mele e noci",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-insalata-di-radicchio-mele-e-noci/",
+    "titolo": "Insalata di radicchio, mele e noci",
+    "ingredienti_letti": [
+     "1 cespo radicchio rosso di Treviso IGP, precoce (o tardivo)",
+     "1 mela",
+     "6 noci",
+     "50 g speck (facoltativo)",
+     "olio extravergine d'oliva",
+     "aceto di mele",
+     "1 cucchiaio senape (a piacere)",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 12,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/neltegamesulfuoco/insalata-con-mele/",
+    "titolo": "INSALATA CON MELE, radicchio, finocchi e noci con salsa alla senape",
+    "ingredienti_letti": [
+     "1 Mele verdi",
+     "1 cespo Radicchio (piccolo)",
+     "1 Finocchi",
+     "8 Noci",
+     "3 cucchiai olio extra vergine di oliva",
+     "2 cucchiaini Senape dolce",
+     "Mezzo Limoni",
+     "2 pizzichi Sale",
+     "1 pizzico Pepe nero"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti speck e senape.",
+  "casi": []
+ },
+ {
+  "id": "f3945508-83a6-51bc-ac98-557eb4d33537",
+  "nome": "Insalata di radicchio, pere e noci",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/millegrammi/ricetta-insalata-di-radicchio-noci-e-pera/",
+    "titolo": "Insalata di radicchio, noci e pera",
+    "ingredienti_letti": [
+     "1 radicchio (rosso, lungo o tondo)",
+     "1 pera",
+     "gherigli di noci (una manciata a piacere)",
+     "olio extravergine d'oliva (un giro)",
+     "1 pizzico sale fino",
+     "glassa all'aceto balsamico (un giro)"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/asilannablu/insalata-tiepida-radicchio-pere-noci/",
+    "titolo": "Insalata tiepida di radicchio, pere e noci",
+    "ingredienti_letti": [
+     "2 cespi radicchio rosso di Treviso IGP, tardivo",
+     "2 pere (mature William o Kaiser)",
+     "60 g gherigli di noci",
+     "40 g raspadura (o parmigiano tagliato col pelapatate)",
+     "30 g burro (oppure 2 cucchiai di olio extravergine d'oliva)",
+     "1 cucchiaino miele di acacia (anche un cucchiaio anche millefiori)",
+     "2 cucchiai glassa di aceto balsamico",
+     "q.b. sale",
+     "q.b. pepe"
+    ],
+    "minuti": 13,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza formaggio, burro e miele.",
+  "casi": []
+ },
+ {
+  "id": "40fe597c-33f4-5d36-8dcb-dfca90451e03",
+  "nome": "Insalata di riso classica",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/dulcisinforno/insalata-di-riso/",
+    "titolo": "Insalata di riso",
+    "ingredienti_letti": [
+     "320 g Riso per insalate o Parboiled",
+     "180 g Tonno sott'olio",
+     "150 g Formaggio (Emmental, fontina)",
+     "120 g Pisellini fini",
+     "120 g Prosciutto cotto",
+     "2 Uova sode",
+     "2 Carote (piccole)",
+     "70 g Peperone giallo",
+     "70 g Peperone rosso",
+     "15 Olive nere snocciolate",
+     "10 cetriolini",
+     "q.b. Olio extravergine d'oliva",
+     "q.b. Sale"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.tavolartegusto.it/ricetta/insalata-di-riso-classica/",
+    "titolo": "Insalata di riso : Ricetta classica e Varianti",
+    "ingredienti_letti": [
+     "320 gr di riso per insalate ( leggi consigli*)",
+     "320 gr di tonno sott’olio (meglio se in vetro)",
+     "100 gr di lattuga incappucciata",
+     "12 pomodorini piccadilly o ciliegina",
+     "350 gr di verdure sott’olio miste o singoli (carciofini, pisellini, carote, peperoni, funghetti, cipolline)",
+     "100 gr di olive verdi",
+     "50 gr di olive nere snocciolate",
+     "80 gr di prosciutto cotto a dadini",
+     "80 gr di fontina o altro formaggio a pasta filante",
+     "2 giri di olio extravergine",
+     "2 pizzichi di sale",
+     "3 cucchiai di aceto di mele oppure di succo di limone (molto freddi di frigo)",
+     "4 uova"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti prosciutto cotto, formaggio e sottaceti.",
+  "casi": []
+ },
+ {
+  "id": "b25b5f12-7fdc-5356-8ae7-a9a666817781",
+  "nome": "Insalata di riso con ceci e pomodorini",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-di-riso-venere-con-ceci-mais-olive-e-pomodorini/",
+    "titolo": "Insalata di riso venere con ceci, mais, olive e pomodorini",
+    "ingredienti_letti": [
+     "200 g riso venere",
+     "200 g ceci precotti",
+     "150 g mais, dolce, in scatola, sgocciolato",
+     "q.b. rucola",
+     "50 g olive taggiasche",
+     "15 pomodorini",
+     "q.b. sale",
+     "q.b. olio extravergine d'oliva",
+     "q.b. basilico"
+    ],
+    "minuti": 50,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/emanu74/ricetta-insalata-di-riso-integrale-con-pomodorini-e-ceci/",
+    "titolo": "Insalata di riso integrale con pomodorini e ceci",
+    "ingredienti_letti": [
+     "320 g riso integrale",
+     "6 g sale grosso",
+     "120 g pomodorini gialli",
+     "200 g pomodorini ciliegino",
+     "100 g mozzarelline ciliegine (o perline)",
+     "100 g olive verdi (denocciolate)",
+     "200 g ceci in scatola",
+     "2 g origano secco",
+     "2 g sale fino",
+     "q.b. basilico",
+     "3 cucchiai olio extravergine d'oliva"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Riso bianco invece di venere o integrale; tolti mais, rucola e mozzarella.",
+  "casi": [],
+  "spiegazione": "Riso bianco (15 minuti) invece di venere o integrale (30-45)."
+ },
+ {
+  "id": "0f00a179-ef1b-5493-a52d-ebc290d1b745",
+  "nome": "Insalata di riso con ceci e zucchine",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/unaricciachepasticcia/ricetta-insalata-di-riso-con-ceci-e-verdure/",
+    "titolo": "Insalata di riso con ceci e verdure",
+    "ingredienti_letti": [
+     "350 g riso Basmati",
+     "230 g zucchina (1 grande)",
+     "100 g carote (1 media)",
+     "250 g ceci (precotti)",
+     "50 g olio di oliva",
+     "q.b. sale",
+     "q.b. pepe"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-insalata-di-riso-con-ceci-e-zucchine-al-curry/",
+    "titolo": "Insalata di riso con ceci e zucchine al curry",
+    "ingredienti_letti": [
+     "140 g riso Basmati (o altra qualità a piacere)",
+     "2 zucchine",
+     "230 g ceci in scatola",
+     "1 cucchiaino curry",
+     "1 spicchio aglio",
+     "1 pizzico zenzero (facoltativo)",
+     "prezzemolo",
+     "olio extravergine d'oliva",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolto il curry della seconda fonte.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 257 kcal a porzione, noi 686, ricalcolate dagli ingredienti. La fonte dà 70-88 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "33ebfc47-960d-556a-a069-c88536ee4743",
+  "nome": "Insalata di riso con tonno e cannellini",
+  "esito": "corretto",
+  "motivo": "Dosi e ingredienti riportati alla ricetta vera.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-riso-tonno-e-fagioli/",
+    "titolo": "INSALATA DI RISO TONNO E FAGIOLI",
+    "ingredienti_letti": [
+     "340 g riso parboiled",
+     "250 g fagioli cannellini",
+     "240 g tonno sott'olio",
+     "prezzemolo",
+     "olio extravergine d'oliva",
+     "sale"
+    ],
+    "minuti": 22,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ricettechepassione/ricetta-insalata-di-riso-con-tonno-e-fagioli/",
+    "titolo": "Insalata di riso con tonno e fagioli veloce e sfiziosa",
+    "ingredienti_letti": [
+     "250 g riso da insalata",
+     "200 g pomodoro ciliegino",
+     "120 g tonno all'olio di oliva",
+     "400 g fagioli di spagna precotti",
+     "1 cipolla rossa di Tropea",
+     "4 uova sode",
+     "q.b. olio evo",
+     "q.b. sale",
+     "1 bicchiere aceto di mele",
+     "q.b. pepe nero",
+     "q.b. menta fresca",
+     "q.b. origano secco",
+     "q.b. peperoncino",
+     "1 cucchiaino zucchero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolte le uova sode e la cipolla della seconda fonte.",
+  "casi": []
+ },
+ {
+  "id": "adabaa5b-97c4-53ba-a440-71d0f540ea39",
+  "nome": "Insalata di riso e lenticchie",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/piovonoricette/ricetta-insalata-di-riso-e-lenticchie/",
+    "titolo": "Insalata di riso e lenticchie",
+    "ingredienti_letti": [
+     "200 g lenticchie secche",
+     "150 g riso Basmati",
+     "200 g patate",
+     "100 g sedano",
+     "100 g carote",
+     "q.b. prezzemolo",
+     "q.b. succo di limone",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale",
+     "1 foglia alloro",
+     "q.b. olio extravergine d'oliva",
+     "2 spicchi aglio",
+     "q.b. peperoncino dolce",
+     "q.b. gambi prezzemolo",
+     "Mezzo cucchiaino curcuma"
+    ],
+    "minuti": 60,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/patcarchia/insalata-di-riso-con-lenticchie-e-pomodorini/",
+    "titolo": "Insalata di riso con lenticchie e pomodorini",
+    "ingredienti_letti": [
+     "220 g riso",
+     "10 pomodorini",
+     "1 cucchiaio olio extravergine d'oliva",
+     "q.b. sale",
+     "220 g lenticchie (in barattolo)",
+     "1 bicchiere acqua",
+     "2 cucchiai passata di pomodoro"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolte le patate della prima fonte; lenticchie già cotte.",
+  "casi": []
+ },
+ {
+  "id": "90231bb2-1d9e-50ca-bd25-8977294d2e1e",
+  "nome": "Macedonia di banana, kiwi e arancia",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/macedonia-di-frutta/",
+    "titolo": "Macedonia di frutta",
+    "ingredienti_letti": [
+     "melone 1",
+     "fragole 200 g",
+     "banane 1",
+     "kiwi 1",
+     "mango 1",
+     "mirtilli 100 g",
+     "arance 1 il succo",
+     "limoni 0,5 il succo",
+     "semi di papavero 1 cucchiaino",
+     "zucchero 30 g",
+     "menta"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Macedonia.html",
+    "titolo": "Macedonia",
+    "ingredienti_letti": [
+     "Fragole 200 g",
+     "Melone polpa 100 g",
+     "Succo di limone 1",
+     "Ananas 150 g",
+     "Kiwi 200 g",
+     "Banane polpa 150 g",
+     "Zucchero 40 g",
+     "Menta q.b."
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Solo la frutta di stagione fra quella delle fonti; senza zucchero.",
+  "casi": [],
+  "spiegazione": "Una porzione sola."
+ },
+ {
+  "id": "4f13368c-6bfa-5ff7-ae9c-f6e2811bde3a",
+  "nome": "Mele cotte con uvetta e cannella",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Mele-cotte.html",
+    "titolo": "Mele cotte",
+    "ingredienti_letti": [
+     "Mele Red Delicious 2",
+     "Burro 15 g",
+     "Zucchero di canna 30 g",
+     "Uvetta 20 g",
+     "Succo di limone ½",
+     "Cannella in polvere 1 pizzico",
+     "Acqua 20 g"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza burro e senza zucchero.",
+  "casi": [],
+  "spiegazione": "Una mela sola; senza burro e zucchero ha meno calorie. Senza burro e zucchero ha meno calorie."
+ },
+ {
+  "id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
+  "nome": "Pancake di avena e banana",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alla-banana-e-farina-davena-senza-zucchero/",
+    "titolo": "Pancake alla banana e farina d’avena senza zucchero",
+    "ingredienti_letti": [
+     "2 banane (mature e non troppo grandi)",
+     "1 uovo",
+     "80 g farina d'avena",
+     "80 g latte (80/100 grammi)",
+     "1 cucchiaino lievito in polvere per dolci",
+     "mirtilli (e gocce di cioccolato)"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://primochef.it/pancake-con-fiocchi-di-avena/gluten-free/",
+    "titolo": "Pancake con fiocchi di avena",
+    "ingredienti_letti": [
+     "150 g Fiocchi di avena",
+     "1 cucchiaio Zucchero semolato",
+     "1 cucchiaio (+ quello per la padella) Olio di semi",
+     "125 ml Latte intero (o vegetale)",
+     "1 Uova",
+     "1/2 bustina Lievito per dolci",
+     "1 pizzico Sale fino",
+     "1 Banana",
+     "4 cucchiaini Miele",
+     "40 g Noci"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza lievito e senza zucchero.",
+  "casi": []
+ },
+ {
+  "id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
+  "nome": "Pancake di riso e banana",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/",
+    "titolo": "Pancake alla banana",
+    "ingredienti_letti": [
+     "1 banana (matura, pari a 130 g di polpa)",
+     "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
+     "35 ml latte (vaccino o vegetale)",
+     "1 uovo (medio)",
+     "1 pizzico cannella in polvere",
+     "1/2 cucchiaino scorza di limone (grattugiata)",
+     "1 cucchiaino lievito in polvere per dolci",
+     "1 filo olio di semi di girasole (oppure una noce di burro)",
+     "q.b. sciroppo di acero"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html",
+    "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
+    "ingredienti_letti": [
+     "sale 1 pizzico",
+     "latte 50 ml",
+     "yogurt greco Alimento senza glutine: 90 g",
+     "lievito per dolci Alimento senza glutine: 5 g",
+     "uova 60 g (1 medio)",
+     "banana 100 g di polpa matura",
+     "farina di riso 100 g",
+     "more Q.b.",
+     "sciroppo d'acero Q.b.",
+     "olio di arachide 2 cucchiai"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza latte e senza lievito.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 184-238 kcal a porzione, noi 612, ricalcolate dagli ingredienti. La fonte dà 30-33 g di cereali a testa, noi 85 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "c6f4fe3a-02b6-5438-a607-047ab2e659e2",
+  "nome": "Pancake di riso e banana senza uova",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alle-banane-senza-uova/",
+    "titolo": "Pancake alle banane senza uova",
+    "ingredienti_letti": [
+     "2 banane (mature)",
+     "1 cucchiaio olio di semi di girasole",
+     "1 cucchiaino miele",
+     "q.b. cannella",
+     "70 g farina d'avena (consentita)",
+     "50 g farina di riso (consentita)",
+     "1 cucchiaino lievito per dolci",
+     "100 g latte",
+     "q.b. gocce di cioccolato"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/pancake-senza-uova/",
+    "titolo": "PANCAKE SENZA UOVA",
+    "ingredienti_letti": [
+     "250 ml latte",
+     "200 g farina 00",
+     "60 g zucchero",
+     "1 banana",
+     "1 cucchiaino lievito in polvere per dolci"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Solo farina di riso (la prima fonte la mescola con avena); bevanda di soia al posto del latte.",
+  "casi": []
+ },
+ {
+  "id": "40544bba-915c-5929-a819-84159d5eba72",
+  "nome": "Pane con marmellata",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna.",
+  "casi": []
+ },
+ {
+  "id": "362757b8-3749-57d9-9b51-c0df8f9ac8b3",
+  "nome": "Pane con ricotta e miele",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+    "titolo": "Merenda dei bambini: gli abbinamenti furbi per evitare il pieno di zuccheri e i capricci del pomeriggio",
+    "frasi_lette": [
+     "nazioni pratiche per tutta la famiglia: Pane integrale con ricotta e miele + una mela a fette Unisce carboidrati, proteine del latte e",
+     "dopo la scuola. Yogurt bianco intero + pezzi di banana + un cucchiaino di fiocchi d’avena Merenda cremosa, saziante,",
+     "dolce veloce Una fetta di pane tostato, ricotta o formaggio spalmabile, sopra fettine di banana o mela e un pizzico di cannella. Croccante, profumato, con"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pane comune al posto di quello integrale.",
+  "casi": []
+ },
+ {
+  "id": "9894b514-6132-5481-9e94-4a2de936ecab",
+  "nome": "Pane e cioccolato",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna: la fonte lo propone così.",
+  "casi": []
+ },
+ {
+  "id": "c5f5ece7-1ad9-51cf-b400-27ab28557479",
+  "nome": "Pane senza glutine con ricotta e miele",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+    "titolo": "Merenda dei bambini: gli abbinamenti furbi per evitare il pieno di zuccheri e i capricci del pomeriggio",
+    "frasi_lette": [
+     "nazioni pratiche per tutta la famiglia: Pane integrale con ricotta e miele + una mela a fette Unisce carboidrati, proteine del latte e",
+     "dopo la scuola. Yogurt bianco intero + pezzi di banana + un cucchiaino di fiocchi d’avena Merenda cremosa, saziante,",
+     "dolce veloce Una fetta di pane tostato, ricotta o formaggio spalmabile, sopra fettine di banana o mela e un pizzico di cannella. Croccante, profumato, con"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine.",
+  "casi": []
+ },
+ {
+  "id": "96a5a145-8742-5897-8c62-e276f574198f",
+  "nome": "Pane tostato con ricotta e banana",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+    "titolo": "Merenda dei bambini: gli abbinamenti furbi per evitare il pieno di zuccheri e i capricci del pomeriggio",
+    "frasi_lette": [
+     "nazioni pratiche per tutta la famiglia: Pane integrale con ricotta e miele + una mela a fette Unisce carboidrati, proteine del latte e",
+     "dopo la scuola. Yogurt bianco intero + pezzi di banana + un cucchiaino di fiocchi d’avena Merenda cremosa, saziante,",
+     "dolce veloce Una fetta di pane tostato, ricotta o formaggio spalmabile, sopra fettine di banana o mela e un pizzico di cannella. Croccante, profumato, con"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna: la fonte lo propone così.",
+  "casi": []
+ },
+ {
+  "id": "3b0fec30-e879-5594-aa63-efcb8577a5fa",
+  "nome": "Pasta al ragù di lenticchie",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pasta-con-ragu-di-lenticchie.htm",
+    "titolo": "Pasta con ragù di lenticchie",
+    "ingredienti_letti": [
+     "300 gr di pasta",
+     "1/2 cipolla",
+     "1 carota",
+     "1 costa di sedano",
+     "200 gr di lenticchie",
+     "400 gr di passata di pomodoro",
+     "500 ml di acqua",
+     "sale",
+     "olio di oliva extravergine",
+     "timo"
+    ],
+    "minuti": 80,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.ricettedellanonna.net/ragu-di-lenticchie/",
+    "titolo": "Ragù di lenticchie",
+    "ingredienti_letti": [
+     "carote",
+     "lenticchie",
+     "pasta",
+     "pomodori pelati",
+     "timo"
+    ],
+    "minuti": 50,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/azuccherozero/ragu-di-lenticchie-light-e-veloce/",
+    "titolo": "Ragù di lenticchie light e veloce | vegan ricco di gusto",
+    "ingredienti_letti": [
+     "lenticchie cotte (o lenticchie in scatola per 2 persone)",
+     "250 ml salsa di pomodoro (fatta in casa)",
+     "2 g preparato per aglio olio e peperoncino (o un pizzico di aglio in polvere)",
+     "1 pizzico sale",
+     "1 pizzico pepe misto in grani (con macinino)",
+     "1 filo olio extravergine d'oliva (a crudo)",
+     "q.b. basilico (o pesto di basilico)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Lenticchie già cotte, per questo bastano 25 minuti.",
+  "casi": [],
+  "spiegazione": "Lenticchie già cotte; le fonti partono da quelle secche."
+ },
+ {
+  "id": "25e24ded-45ba-51f4-a2f0-b302925ba5e8",
+  "nome": "Pasta alla carbonara di zucchine",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/carbonara-con-zucchine.htm",
+    "titolo": "Carbonara con zucchine",
+    "ingredienti_letti": [
+     "360 gr di linguine",
+     "300 gr di zucchine",
+     "50 gr di formaggio",
+     "3 uova",
+     "1 spicchio di aglio",
+     "olio evo",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.ricettedellanonna.net/carbonara-di-zucchine/",
+    "titolo": "Carbonara di zucchine",
+    "ingredienti_letti": [
+     "180 g di spaghetti",
+     "200 g di zucchine",
+     "10 fiori di zucca",
+     "2 tuorli d'uovo",
+     "20 g di parmigiano reggiano",
+     "20 g di pecorino romano",
+     "olio extravergine d'oliva qb",
+     "sale qb",
+     "pepe qb"
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Uova intere come nella prima fonte.",
+  "casi": [],
+  "spiegazione": "Zucchine e pasta cuociono insieme, per una porzione."
+ },
+ {
+  "id": "610a7635-8411-59d7-a19a-441d7ea9341c",
+  "nome": "Pasta cacio e pepe",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/cacio-e-pepe/",
+    "titolo": "Cacio e pepe",
+    "ingredienti_letti": [
+     "spaghetti 320 g",
+     "pecorino romano 200 g",
+     "pepe nero in grani 2 cucchiaini"
+    ],
+    "minuti": 23,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.tavolartegusto.it/ricetta/cacio-e-pepe-ricetta-originale/",
+    "titolo": "Cacio e pepe: Ricetta originale e Trucchi per Pasta cacio e pepe cremosa!",
+    "ingredienti_letti": [
+     "320 gr di Spaghetti ( oppure Tonnarelli)",
+     "2 - 3 cucchiai di pepe nero in grani (io uso pepe nero di sichuan)",
+     "200 gr di pecorino romano dop",
+     "sale"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Meno pecorino delle fonti, per il sale.",
+  "casi": [],
+  "spiegazione": "Solo la cottura della pasta più la crema, per una porzione."
+ },
+ {
+  "id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+  "nome": "Pasta con ceci e tonno",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/patcarchia/pasta-ceci-e-tonno/",
+    "titolo": "Pasta ceci e tonno",
+    "ingredienti_letti": [
+     "300 g Pasta",
+     "160 g Tonno sott'olio",
+     "1 vasetto Ceci",
+     "3 Filetti di acciughe",
+     "1 spicchio Aglio",
+     "q.b. Olio extravergine d'oliva",
+     "1 bicchiere Acqua"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/adryincucina/pasta-tonno-e-ceci/",
+    "titolo": "Pasta tonno e ceci cremosa facile veloce",
+    "ingredienti_letti": [
+     "320 g Pasta",
+     "200 g Tonno sott'olio",
+     "q.b. Sale",
+     "q.b. Erba cipollina",
+     "180 g ceci lessati",
+     "Mezza Cipolle",
+     "2 cucchiai Olio extravergine d'oliva"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pomodorini al posto di acciughe e vino.",
+  "casi": []
+ },
+ {
+  "id": "57536c0a-4ff1-57b7-b8de-c4c54636b32b",
+  "nome": "Pasta con la mollica",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.ricettedellanonna.net/pasta-con-la-mollica/",
+    "titolo": "Pasta con la mollica",
+    "ingredienti_letti": [
+     "450 g di spaghetti",
+     "180 g di pane raffermo la mollica",
+     "2 spicchi di aglio in camicia",
+     "olio extravergine d'oliva qb",
+     "sale qb",
+     "1 rametto di prezzemolo"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/pasta-con-la-mollica-la-ricetta/",
+    "titolo": "Pasta con la mollica (pasta ca muddica)",
+    "ingredienti_letti": [
+     "Spaghetti, 320 gr",
+     "Mollica di pane, 200 gr",
+     "Grana grattugiato, 20 gr",
+     "Aglio, 2 spicchi",
+     "Olio extravergine di oliva, q.b.",
+     "Sale fino, q.b.",
+     "Prezzemolo fresco, q.b."
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pangrattato al posto della mollica sbriciolata; senza formaggio.",
+  "casi": []
+ },
+ {
+  "id": "cd2d7a24-8e0b-5130-bd0f-05588a9e34bb",
+  "nome": "Pasta con peperoni e tonno",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Pasta-peperoni-e-tonno.html",
+    "titolo": "Pasta peperoni e tonno",
+    "ingredienti_letti": [
+     "Tortiglioni 320 g",
+     "Tonno al naturale (peso sgocciolato) 200 g",
+     "Peperoni rossi 1",
+     "Aglio 1 spicchio",
+     "Olio extravergine d'oliva 20 g",
+     "Prezzemolo 1 ciuffo",
+     "Sale fino q.b.",
+     "Pepe nero q.b."
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-tonno-e-peperoni/",
+    "titolo": "Pasta tonno e peperoni",
+    "ingredienti_letti": [
+     "pasta 320 g",
+     "peperoni 2",
+     "cipolle 0,5",
+     "robiola 100 g",
+     "tonno sott'olio 200 g",
+     "olive taggiasche 100 g",
+     "olio d'oliva",
+     "sale fino",
+     "prezzemolo"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolte la robiola e le olive della seconda fonte.",
+  "casi": []
+ },
+ {
+  "id": "56427e12-925c-5a32-8879-24510c268ac7",
+  "nome": "Pasta con piselli e ricotta",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/gessincucina/ricetta-pasta-con-piselli-e-crema-di-ricotta-alla-menta/",
+    "titolo": "Pasta con piselli e crema di ricotta alla menta",
+    "ingredienti_letti": [
+     "180 g pasta corta",
+     "100 g ricotta",
+     "100 g piselli surgelati",
+     "Qualche foglia menta",
+     "q.b. sale"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/pasta-ricotta-e-piselli/",
+    "titolo": "Pasta ricotta e piselli",
+    "ingredienti_letti": [
+     "Pasta corta tipo fusilli bucati, 400 gr",
+     "Piselli (freschi o surgelati), 400 gr",
+     "Ricotta, 200 gr",
+     "Cipolla bianca, 1/2",
+     "Limone, 1",
+     "Olio extravergine di oliva, q.b.",
+     "Sale, q.b.",
+     "pepe (a piacere), q.b."
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna, a parte le dosi.",
+  "casi": []
+ },
+ {
+  "id": "ea044715-87c9-54bf-b8d1-8b981f13f5c4",
+  "nome": "Pasta con pomodorini e cannellini",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+    "titolo": "PASTA CON POMODORINI E CANNELLINI Piatto Unico 100% Vegetale",
+    "ingredienti_letti": [
+     "300 g pomodorini",
+     "200 g fagioli cannellini",
+     "160 g pasta",
+     "q.b. olio extravergine d'oliva",
+     "1 spicchio aglio"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://lospicchiodaglio.it/ricetta/pasta-fagioli-pomodorini",
+    "titolo": "Pasta fagioli e pomodorini",
+    "ingredienti_letti": [
+     "200 g di pomodorini",
+     "Sale",
+     "125 g di fagioli borlotti già cotti (peso sgocciolato)",
+     "1 cucchiaio di olio extravergine di oliva",
+     "2 spicchi di aglio",
+     "1 rametto di rosmarino",
+     "Pepe nero macinato al momento",
+     "160 g di pasta"
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Basilico al posto del rosmarino della seconda fonte.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 410 kcal a porzione, noi 672, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno.",
+  "non_doppione": "Pasta asciutta con pomodorini freschi e cannellini; «Pasta e fagioli» è una minestra di borlotti e passata."
+ },
+ {
+  "id": "0fb03a82-25ed-5688-a2d2-5a523b9f3b85",
+  "nome": "Pasta con pomodorini e mozzarella",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.ricettedellanonna.net/pasta-pomodorini-e-mozzarella/",
+    "titolo": "Pasta pomodorini e mozzarella",
+    "ingredienti_letti": [
+     "400 g di penne rigate",
+     "200 g di mozzarella fresca",
+     "300 g di pomodorini ciliegino",
+     "2 spicchi di aglio",
+     "4 cucchiai di olio extravergine d'oliva",
+     "sale qb",
+     "pepe qb",
+     "basilico fresco qb"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-fredda-pomodoro-e-mozzarella/",
+    "titolo": "Pasta fredda pomodoro e mozzarella",
+    "ingredienti_letti": [
+     "farfalle 200 g",
+     "pomodori datterini 300 g o altri pomodorini",
+     "ciliegine di mozzarella 150 g oppure intera a pezzi",
+     "basilico",
+     "olio extravergine di oliva",
+     "sale fino"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna, a parte le dosi.",
+  "casi": []
+ },
+ {
+  "id": "90244bc6-8aa2-5049-aa40-cf73f3ee7603",
+  "nome": "Pasta con ricotta e noci",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-ricotta-e-noci/",
+    "titolo": "Pasta ricotta e noci",
+    "ingredienti_letti": [
+     "pasta 360 g",
+     "ricotta 250 g",
+     "noci 80 g",
+     "limoni 0,5 la scorza grattugiata",
+     "olio d'oliva 2 cucchiai",
+     "pepe",
+     "sale fino"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Pasta-ricotta-e-noci.html",
+    "titolo": "Pasta ricotta e noci",
+    "ingredienti_letti": [
+     "Fusilli 320 g",
+     "Ricotta vaccina 400 g",
+     "Gherigli di noci 50 g",
+     "Olio extravergine d'oliva 20 g",
+     "Sale fino q.b.",
+     "Pepe nero q.b.",
+     "Timo 2 rametti",
+     "Scorza di limone 1"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolta la scorza di limone.",
+  "casi": []
+ },
+ {
+  "id": "18cc9534-53bb-5007-99fe-0a5b997c0cf7",
+  "nome": "Pasta con ricotta e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Pasta-ricotta-e-pomodorini.html",
+    "titolo": "Pasta ricotta e pomodorini",
+    "ingredienti_letti": [
+     "Cellentani 320 g",
+     "Pomodorini ciliegino 500 g",
+     "Pomodorini datterini 300 g",
+     "Ricotta vaccina 200 g",
+     "Cipollotti 60 g",
+     "Pecorino Romano DOP (da grattugiare) 50 g",
+     "Basilico q.b.",
+     "Olio extravergine d'oliva q.b.",
+     "Sale fino q.b.",
+     "Pepe nero q.b."
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/pasta-ricotta-pomodorini/",
+    "titolo": "Pasta con ricotta e pomodorini, la ricetta leggera e cremosa",
+    "ingredienti_letti": [
+     "400 g Pasta",
+     "150 g Pomodori ciliegino",
+     "150 g Ricotta vaccina",
+     "5 Cucchiai Olio extravergine di oliva",
+     "1 Spicchio Aglio",
+     "1 ciuffo Basilico fresco",
+     "q.b. Sale fino",
+     "q.b. Pepe nero macinato"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolto il pecorino della prima fonte.",
+  "casi": []
+ },
+ {
+  "id": "dfda978a-a791-57b4-ac62-9f395ade2018",
+  "nome": "Pasta con ricotta e spinaci",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-ricotta-e-spinaci/",
+    "titolo": "Pasta ricotta e spinaci",
+    "ingredienti_letti": [
+     "fusilli 320 g o altra pasta",
+     "spinaci congelati 400 g",
+     "ricotta 250 g",
+     "acqua 0,5 bicchiere scarso",
+     "aglio 1 spicchio",
+     "formaggio grattugiato",
+     "olio extravergine di oliva",
+     "noce moscata",
+     "pepe",
+     "sale fino"
+    ],
+    "minuti": 22,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/pasta-ricotta-spinaci/",
+    "titolo": "Pasta ricotta e spinaci, la ricetta cremosa",
+    "ingredienti_letti": [
+     "400 Pasta corta",
+     "400 g Spinaci freschi",
+     "1 Spicchio Aglio",
+     "5 Cucchiai Olio extravergine di oliva",
+     "Sale fino",
+     "Pepe nero",
+     "200 g Ricotta vaccina",
+     "Parmigiano reggiano grattugiato"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolta la noce moscata.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 320 kcal a porzione, noi 622, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "1bf78053-31aa-5da0-ad57-aa24409ce9df",
+  "nome": "Pasta con salmone e zucchine",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-salmone-e-zucchine/",
+    "titolo": "Pasta salmone e zucchine",
+    "ingredienti_letti": [
+     "penne rigate 320 g",
+     "zucchine 2",
+     "salmone 200 g fresco e abbattuto",
+     "aglio 1 spicchio",
+     "olio extravergine di oliva",
+     "pepe",
+     "sale fino",
+     "prezzemolo"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/pasta-salmone-e-zucchine/",
+    "titolo": "Pasta salmone e zucchine, la ricetta per farla cremosa ma light",
+    "ingredienti_letti": [
+     "400 g Pasta semi integrale",
+     "1 Cipollotto",
+     "200 g Zucchine",
+     "100 g Salmone affumicato a fette",
+     "3 Foglia Basilico fresco",
+     "1 Limone",
+     "8 Cucchiai Olio extravergine di oliva",
+     "Sale fino",
+     "Pepe nero macinato"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Salmone fresco, come nella prima fonte; la seconda usa quello affumicato.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 360 kcal a porzione, noi 619, ricalcolate dagli ingredienti. La fonte dà 80-100 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "18d55c53-66cd-5324-ae21-ef90a3917cf6",
+  "nome": "Pasta con sarde e pomodorini",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/alimentazionesalute/pasta-integrale-con-le-sarde/",
+    "titolo": "Pasta integrale con le sarde: ricetta facile con pomodorini e pangrattato",
+    "ingredienti_letti": [
+     "240 strozzapreti (integrali)",
+     "500 g sarde",
+     "10 pomodorini ciliegino",
+     "4 filetti acciughe sott'olio",
+     "1 spicchio aglio",
+     "3 cucchiai passata di pomodoro",
+     "30 g pangrattato",
+     "q.b. prezzemolo",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lhofattoio/pasta-con-sardine-e-pomodorini/",
+    "titolo": "Pasta con sardine e pomodorini",
+    "ingredienti_letti": [
+     "300 g pasta (formatto spaghetti o vostra preferita)",
+     "Qualche pomodorino datterino (molto maturo oppure in scatola, una decina)",
+     "1 spicchio aglio",
+     "6 cucchiai olio extravergine d'oliva",
+     "1 cucchiaio capperi",
+     "1/2 cipolla",
+     "1 confezione sardine sott'olio",
+     "1 ciuffo prezzemolo",
+     "100 g pane raffermo (in briciole)",
+     "q.b. sale",
+     "q.b. pepe"
+    ],
+    "minuti": 60,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta normale; tolte le acciughe.",
+  "casi": [],
+  "spiegazione": "La fonte conta 60 minuti con la pulizia per 4 persone; qui è una porzione, con 13 minuti di cottura."
+ },
+ {
+  "id": "c5168151-500c-56f9-9f37-693fee7914a5",
+  "nome": "Pasta con sgombro e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/azuccherozero/ricetta-pasta-con-sgombro-e-pomodorini/",
+    "titolo": "Pasta con sgombro e pomodorini | insalata di pasta leggera e mediterranea",
+    "ingredienti_letti": [
+     "160 g mezze penne rigate integrali",
+     "1 filo olio extravergine d'oliva (a crudo)",
+     "q.b. succo di limone",
+     "1 pizzico pepe misto in grani (con macinino)",
+     "12 pomodorini (ciliegino o datterino)",
+     "12 olive nere infornate (denocciolate)",
+     "q.b. capperi sotto sale",
+     "foglie basilico",
+     "1 pizzico pepe misto in grani (con macinino)",
+     "foglie timo limonato"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/pasta-con-sgombro/",
+    "titolo": "Pasta con sgombro: la ricetta del primo piatto mediterraneo fresco e gustoso",
+    "ingredienti_letti": [
+     "Fusilli, 240 gr",
+     "Olive taggiasche snocciolate, 100 gr",
+     "Pomodorini, 350 gr",
+     "Filetti di sgombro sgocciolati, 200 gr",
+     "Aglio, 1 spicchio",
+     "Olio extravergine di oliva, q.b.",
+     "Origano, q.b.",
+     "Sale, q.b.",
+     "pepe, q.b."
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolte le olive.",
+  "casi": []
+ },
+ {
+  "id": "7f01ba23-3a2f-5c4e-94b3-4a73119c69b1",
+  "nome": "Pasta con tonno e piselli",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-tonno-e-piselli/",
+    "titolo": "Pasta tonno e piselli",
+    "ingredienti_letti": [
+     "spaghetti 320 g",
+     "tonno sott'olio 200 g sgocciolato",
+     "piselli 250 g freschi o surgelati",
+     "cipolle 1",
+     "vino bianco 150 ml",
+     "acqua 100 ml",
+     "peperoncino",
+     "olio d'oliva",
+     "sale fino"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://primochef.it/pasta-tonno-e-piselli/ricette/",
+    "titolo": "Pasta tonno e piselli",
+    "ingredienti_letti": [
+     "320 g di pasta corta",
+     "350 g di piselli",
+     "300 g di tonno sgocciolato",
+     "1 scalogno",
+     "olio extra vergine d'oliva q.b.",
+     "pepe q.b.",
+     "sale q.b."
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna, a parte le dosi.",
+  "casi": [],
+  "spiegazione": "Pasta e condimento cuociono insieme, non uno dopo l’altro."
+ },
+ {
+  "id": "8b2c150f-ca10-522c-903a-da0200649d56",
+  "nome": "Pasta con zucca e ceci",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-ceci-con-zucca/",
+    "titolo": "Pasta e ceci con zucca",
+    "ingredienti_letti": [
+     "230 g ceci in scatola",
+     "140 g zucca (al netto degli scarti)",
+     "80 g pasta",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "q.b. brodo vegetale",
+     "olio extravergine d'oliva",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lacucinadiloredana/ricetta-pasta-con-zucca-e-ceci/",
+    "titolo": "PASTA CON ZUCCA E CECI cremosa e squisita",
+    "ingredienti_letti": [
+     "320 g pasta mista",
+     "500 g zucca",
+     "250 g ceci cotti",
+     "Mezza cipolla (media)",
+     "q.b. olio extravergine d'oliva",
+     "Mezzo cucchiaino noce moscata",
+     "q.b. sale",
+     "q.b. pepe",
+     "1 rametto rosmarino"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna, a parte le dosi.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 217-248 kcal a porzione, noi 684, ricalcolate dagli ingredienti. La fonte dà 40-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "bb013cdd-0470-5fc7-8fdd-29162b92488e",
+  "nome": "Pasta con zucca e fagioli",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/inventaricette/pasta-zucca-e-fagioli/",
+    "titolo": "PASTA ZUCCA E FAGIOLI",
+    "ingredienti_letti": [
+     "250 g pasta mista",
+     "400 g zucca",
+     "250 g fagioli borlotti in scatola (o cannellini)",
+     "4 cucchiai passata di pomodoro",
+     "Mezza cipolla",
+     "q.b. olio di oliva",
+     "q.b. rosmarino",
+     "q.b. peperoncino (facoltativo)",
+     "8 cucchiai parmigiano Reggiano DOP",
+     "q.b. sale"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-zucca-e-fagioli/",
+    "titolo": "Pasta zucca e fagioli",
+    "ingredienti_letti": [
+     "600 ml brodo vegetale",
+     "300 g zucca (pulita)",
+     "240 g pasta mista",
+     "250 g fagioli borlotti",
+     "olio extravergine d'oliva",
+     "sale"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti la passata e il parmigiano della prima fonte.",
+  "casi": []
+ },
+ {
+  "id": "4dc70e0e-e415-574e-80db-3faaad26e3ea",
+  "nome": "Pasta con zucchine e ceci",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.nostrofiglio.it/famiglia/ricette/pasta-zucchine-e-ceci",
+    "titolo": "Pasta con zucchine e ceci: il trucco della pasta cremosa",
+    "ingredienti_letti": [
+     "prima solo pochi cucchiai di crema di ceci e zucchine, ben amalgamata alla pasta",
+     "220 g di pasta corta",
+     "2 zucchine medie",
+     "200 g di ceci già cotti (sciacquati se in barattolo)",
+     "2-3 cucchiai di olio extravergine di oliva",
+     "1 piccolo pezzo di cipolla o ½ spicchio d’aglio da rimuovere"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-ceci-e-zucchine/",
+    "titolo": "Pasta fredda ceci e zucchine",
+    "ingredienti_letti": [
+     "150 g pasta corta",
+     "2 zucchine",
+     "120 g ceci in scatola",
+     "10 pomodorini ciliegino",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale"
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti i pomodorini della seconda fonte.",
+  "casi": [],
+  "spiegazione": "La fonte conta anche il raffreddamento della pasta fredda; si serve calda."
+ },
+ {
+  "id": "00b9ee9a-6568-5be5-a275-cb6823d8ec0f",
+  "nome": "Pasta e fagioli veloce",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/melacannellaefantasia/pasta-e-fagioli-cremosa-ricetta-veloce/",
+    "titolo": "Pasta e fagioli cremosa ricetta veloce",
+    "ingredienti_letti": [
+     "800 g Fagioli cannellini precotti (ovvero 2 lattine da 400 gr, peso sgocciolato per ogni lattina 240 gr)",
+     "250 g Quadrucci all'uovo (o pasta corta a piacere)",
+     "1 Carote",
+     "q.b. Cipolle rosse di Tropea",
+     "q.b. Prezzemolo",
+     "q.b. Rosmarino",
+     "q.b. Sale",
+     "q.b. Pepe (o peperoncino)",
+     "q.b. Olio di oliva"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Pasta-e-fagioli.html",
+    "titolo": "Pasta e fagioli",
+    "ingredienti_letti": [
+     "Ditaloni Rigati 320 g",
+     "Fagioli borlotti secchi 200 g",
+     "Passata di pomodoro 250 g",
+     "Lardo 80 g",
+     "Prosciutto crudo 80 g",
+     "Cipolle 30 g",
+     "Sedano 30 g",
+     "Carote 30 g",
+     "Aglio 1 spicchio",
+     "Alloro 2 foglie",
+     "Rosmarino q.b.",
+     "Olio extravergine d'oliva 10 g",
+     "Sale fino q.b.",
+     "Pepe nero q.b."
+    ],
+    "minuti": 125,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Fagioli già cotti; tolti lardo e prosciutto.",
+  "casi": []
+ },
+ {
+  "id": "7a6cc291-ff4f-5b6c-9fe0-af4f1a0f6961",
+  "nome": "Pasta e piselli",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-con-i-piselli/",
+    "titolo": "Pasta con i piselli",
+    "ingredienti_letti": [
+     "pasta 320 g",
+     "piselli 500 g freschi o surgelati",
+     "cipolle 1 grande",
+     "formaggio grattugiato 50 g",
+     "vino bianco 100 ml",
+     "olio extravergine di oliva 2 cucchiai",
+     "brodo vegetale 350 ml",
+     "sale fino",
+     "pepe"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Pasta-e-piselli.html",
+    "titolo": "Pasta e piselli",
+    "ingredienti_letti": [
+     "Ditaloni Rigati 320 g",
+     "Pisellini freschi interi da sgranare 1 kg",
+     "Cipollotto fresco 100 g",
+     "Olio extravergine d'oliva 30 g",
+     "Parmigiano Reggiano DOP grattugiato 30 g",
+     "Pepe nero q.b.",
+     "Sale fino q.b."
+    ],
+    "minuti": 50,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza formaggio.",
+  "casi": []
+ },
+ {
+  "id": "e0a09e59-5c09-5a31-ba0d-71b11c6fb22c",
+  "nome": "Pasta fagioli e cozze",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-fagioli-e-cozze/",
+    "titolo": "Pasta fagioli e cozze",
+    "ingredienti_letti": [
+     "pasta 200 g",
+     "fagioli cannellini 240 g lessi",
+     "cozze 1 kg",
+     "prezzemolo 3 gambi",
+     "aglio 2 spicchi",
+     "peperoncino 1",
+     "passata di pomodoro 300 g",
+     "olio d'oliva",
+     "sale fino",
+     "prezzemolo"
+    ],
+    "minuti": 65,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.melarossa.it/ricette/per-categoria/pasta-fagioli-e-cozze/",
+    "titolo": "Pasta fagioli e cozze: la ricetta napoletana facile e saporita",
+    "ingredienti_letti": [
+     "280 g di pasta mista",
+     "800 g di cozze con il guscio",
+     "400 g di fagioli cannellini già lessati e scolati",
+     "150 g di pomodorini",
+     "2 cucchiai di olio EVO",
+     "1 spicchio d'aglio",
+     "prezzemolo fresco (q.b.)",
+     "sale (q.b.)",
+     "pepe (q.b.)",
+     "peperoncino ((facoltativo))"
+    ],
+    "minuti": 50,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/pasta-fagioli-e-cozze-ricetta/",
+    "titolo": "Pasta fagioli e cozze",
+    "ingredienti_letti": [
+     "Cozze, 1 Kg",
+     "fagioli cannellini precotti, 400 gr",
+     "Pasta mista, 400 gr",
+     "Pomodori pelati, 400 gr",
+     "Aglio, 2 spicchi",
+     "Peperoncino, 1",
+     "Prezzemolo, q.b.",
+     "Olio extravergine di oliva, q.b.",
+     "Sale, q.b."
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolto il peperoncino. Le cozze sono pesate sgusciate.",
+  "casi": []
+ },
+ {
+  "id": "62227ded-5027-5f09-9677-41044e58f574",
+  "nome": "Polenta con borlotti al pomodoro",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Polenta-e-fagioli.html",
+    "titolo": "Polenta e fagioli",
+    "ingredienti_letti": [
+     "Farina di mais per polenta 250 g",
+     "Acqua 1 l",
+     "Olio extravergine d'oliva 6 g",
+     "Sale grosso 3 g",
+     "Fagioli borlotti secchi 500 g",
+     "Pomodori San Marzano 400 g",
+     "Acqua 1,5 l",
+     "Scalogno 40 g",
+     "Alloro q.b.",
+     "Rosmarino q.b.",
+     "Origano secco q.b.",
+     "Olio extravergine d'oliva 30 g",
+     "Sale fino q.b.",
+     "Pepe nero q.b."
+    ],
+    "minuti": 170,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/polenta-e-fagioli-la-ricetta/",
+    "titolo": "Polenta e fagioli",
+    "ingredienti_letti": [
+     "Farina di mais, 350 gr",
+     "Acqua, 1,5 l",
+     "Sale, q.b.",
+     "Pomodori pelati, 400 gr",
+     "fagioli cannellini precotti, 400 gr",
+     "Cipolla, 1/2",
+     "Olio extravergine di oliva, q.b.",
+     "Peperoncino, q.b.",
+     "pepe, q.b.",
+     "Sale, q.b.",
+     "Prezzemolo tritato, q.b."
+    ],
+    "minuti": 80,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Borlotti già cotti e farina istantanea.",
+  "casi": [],
+  "spiegazione": "Farina istantanea e borlotti già cotti; la fonte usa farina bramata e fagioli secchi. Calorie: la fonte dichiara 300 kcal a porzione, noi 671, ricalcolate dagli ingredienti. La fonte dà 42-88 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
+  "nome": "Polenta con lenticchie in umido",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/ricetta-lenticchie-in-umido-con-polenta/",
+    "titolo": "Lenticchie in umido con polenta",
+    "ingredienti_letti": [
+     "100 g lenticchie",
+     "2 cucchiai olio extravergine d'oliva",
+     "1 spicchio aglio",
+     "5 cucchiai passata di pomodoro",
+     "1 foglia alloro",
+     "1 cucchiaino sale marino integrale",
+     "300 g brodo vegetale",
+     "2 cucchiai misto per soffritto",
+     "100 g polenta istantanea",
+     "10 asparagi (verdi)"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-polenta-con-ragu-di-lenticchie/",
+    "titolo": "Polenta con ragù di lenticchie",
+    "ingredienti_letti": [
+     "500 g polenta, cotta",
+     "100 g lenticchie",
+     "1 carota",
+     "Mezza costa sedano",
+     "Mezza cipolla",
+     "30 g pancetta affumicata (a piacere)",
+     "200 g polpa di pomodoro",
+     "q.b. brodo vegetale (o acqua)",
+     "prezzemolo (a piacere)",
+     "olio extravergine d'oliva",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 55,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Lenticchie già cotte e farina istantanea; tolti asparagi e pancetta.",
+  "casi": [],
+  "spiegazione": "Farina istantanea e lenticchie già cotte. Calorie: la fonte dichiara 333 kcal a porzione, noi 659, ricalcolate dagli ingredienti. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "7d6f81e5-6844-543f-a4df-acd9d94b2af9",
+  "nome": "Porridge con mele e cannella",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/creandosiimpara/ricetta-porridge-mele-e-cannella/",
+    "titolo": "Porridge mele cannella e noci ricetta veg",
+    "ingredienti_letti": [
+     "200 g fiocchi di avena",
+     "350 ml acqua (o latte vegetale)",
+     "2 mele",
+     "3 cucchiai sciroppo di agave",
+     "1 pizzico sale",
+     "1 cucchiaino cannella in polvere",
+     "60 g gherigli di noci"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cosacucinoggi/porridge-cremoso-mela-e-cannella/",
+    "titolo": "Porridge cremoso mela e cannella con Monsieur Cuisine",
+    "ingredienti_letti": [
+     "50 g fiocchi d'avena",
+     "180 ml latte",
+     "130 g mela (peso già pulita senza buccia e torsolo)",
+     "8 g miele",
+     "1/2 cucchiaino cannella",
+     "1 pizzico sale"
+    ],
+    "minuti": 13,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Con bevanda di soia come alternativa vegetale della prima fonte; tolti noci e dolcificante.",
+  "casi": []
+ },
+ {
+  "id": "51bc4a36-8665-514f-9d23-10661fefbf92",
+  "nome": "Porridge di avena con banana e cacao",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinaprediletta/porridge-alla-banana-con-cacao/",
+    "titolo": "Porridge alla banana con cacao",
+    "ingredienti_letti": [
+     "400 g Latte",
+     "100 g Fiocchi di avena",
+     "2 Banane",
+     "2 cucchiaini Cacao amaro in polvere",
+     "2 cucchiaini Zucchero",
+     "1 pizzico Sale",
+     "q.b. Granella di nocciole"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconlucy/ricetta-porridge-con-banana-e-cacao/",
+    "titolo": "Porridge con banana e cacao",
+    "ingredienti_letti": [
+     "350 g latte intero",
+     "100 g fiocchi di avena",
+     "2 cucchiaini cacao amaro in polvere",
+     "1 cucchiaino zucchero (raso)",
+     "2 banane (medie)",
+     "q.b. gocce di cioccolato"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza zucchero.",
+  "casi": []
+ },
+ {
+  "id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
+  "nome": "Porridge di avena con banana e noci",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
+    "titolo": "OVERNIGHT OATS BANANA",
+    "ingredienti_letti": [
+     "1 banana (matura circa 100 g tagliata a fette)",
+     "50 g fiocchi di avena",
+     "120 ml latte (vegetale o latte parzialmente scremato)",
+     "2 cucchiaini sciroppo di acero (o miele)",
+     "1 cucchiaino vaniglia (estratto o essenza)",
+     "2 cucchiai yogurt greco 0% di grassi",
+     "1/4 cucchiaino cannella in polvere",
+     "30 g noci",
+     "banana (a fettine)",
+     "noci",
+     "miele"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/",
+    "titolo": "Porridge alla banana e burro di arachidi: cremoso ed energizzante",
+    "ingredienti_letti": [
+     "60 g fiocchi di avena",
+     "250 ml latte (vaccino o vegetale)",
+     "1 banana (matura)",
+     "1 cucchiaio burro di arachidi (o di mandorle)",
+     "1 cucchiaio frutta secca (noci o mandorle)",
+     "1 pizzico sale",
+     "1 cucchiaio sciroppo di acero (o miele o altro dolcificante)",
+     "q.b. frutta fresca (a piacere, facoltativo)",
+     "1 cucchiaio gocce di cioccolato (facoltativo)"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Cotto sul fuoco e non lasciato in frigo la notte; tolti miele e burro di arachidi.",
+  "casi": []
+ },
+ {
+  "id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+  "nome": "Riso con ceci e zucca",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/valeriaciccotti/risotto-con-ceci-e-zucca/",
+    "titolo": "RISOTTO CON CECI E ZUCCA",
+    "ingredienti_letti": [
+     "250 g Riso",
+     "200 g Zucca (pesata già pulita)",
+     "1 Scalogno",
+     "200 g Ceci",
+     "1 l Brodo vegetale",
+     "q.b. Olio extravergine d'oliva",
+     "q.b. Sale",
+     "q.b. Prezzemolo"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/loti64/risotto-zucca-e-ceci-ricetta/",
+    "titolo": "RISOTTO ZUCCA e CECI ricetta",
+    "ingredienti_letti": [
+     "300 g riso (per risotti)",
+     "250 g zucca gialla (peso già pulito)",
+     "150 g ceci in scatola",
+     "3 cucchiai olio extravergine d'oliva",
+     "Mezza cipolla",
+     "q.b. brodo vegetale",
+     "q.b. sale",
+     "1 bustina zafferano (in polvere)"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Salvia al posto del prezzemolo; senza zafferano.",
+  "casi": []
+ },
+ {
+  "id": "275062b4-7aec-531d-8347-7e271000b6f7",
+  "nome": "Riso con pollo alle mandorle",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinacongiorgia/pollo-alle-mandorle-con-riso/",
+    "titolo": "Pollo alle mandorle con riso",
+    "ingredienti_letti": [
+     "500 g petto di pollo",
+     "1/2 cipolla",
+     "50 g farina (o fecola di patate)",
+     "q.b. salsa di soia",
+     "100 g mandorle pelate",
+     "1/2 bicchiere acqua",
+     "250 g riso Basmati"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pollo-alle-mandorle/",
+    "titolo": "Pollo alle mandorle",
+    "ingredienti_letti": [
+     "bocconcini di pollo 500 g",
+     "farina",
+     "cipolle 0,5",
+     "carote 1",
+     "coste di sedano 2",
+     "salsa di soia 30 g",
+     "acqua 0,5 bicchiere",
+     "lamelle di mandorle 20 g",
+     "olio di semi"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza salsa di soia (non è tra i nostri alimenti) e senza la farina della panatura.",
+  "casi": []
+ },
+ {
+  "id": "6305872e-8a81-5e6c-9207-8d7aa3606dc3",
+  "nome": "Riso con pollo e piselli",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/ricetta-riso-con-pollo-e-piselli/",
+    "titolo": "Riso con pollo e piselli",
+    "ingredienti_letti": [
+     "500 g Piselli",
+     "1 Pezzetto Cipolla",
+     "200 g Pollo petti",
+     "150 g Riso basmati",
+     "4 Cucchiai Olio extravergine di oliva",
+     "3 Cucchiaino Curry",
+     "1 Cucchiaino Curcuma",
+     "Sale fino",
+     "Pepe nero"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/annatorte/riso-basmati-pollo-e-piselli-in-insalata/",
+    "titolo": "Riso basmati pollo e piselli in insalata",
+    "ingredienti_letti": [
+     "250 g petto di pollo",
+     "320 g riso Basmati",
+     "100 g piselli surgelati (o freschi)",
+     "2 pizzichi sale",
+     "2 pizzichi pepe",
+     "2 cucchiai olio extravergine d'oliva"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolte le spezie (curry e curcuma) della prima fonte.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 236-323 kcal a porzione, noi 643, ricalcolate dagli ingredienti. La fonte dà 75-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "cd597639-1cc8-540b-b3e9-effca5615de3",
+  "nome": "Riso con salmone e zucchine",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://primochef.it/risotto-salmone-e-zucchine/ricette/",
+    "titolo": "Risotto con salmone e zucchine",
+    "ingredienti_letti": [
+     "320 g Riso Carnaroli",
+     "2 Zucchine",
+     "200 g Salmone",
+     "1,5 l Brodo vegetale",
+     "1 Scalogno",
+     "1/2 bicchiere Vino bianco secco",
+     "2 cucchiai Olio extravergine di oliva",
+     "1 noce Burro",
+     "q.b. Sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/letortedigessica/ricetta-insalata-di-riso-con-salmone-e-zucchine/",
+    "titolo": "INSALATA DI RISO CON SALMONE E ZUCCHINE",
+    "ingredienti_letti": [
+     "200 g riso per insalate",
+     "3 zucchine",
+     "240 g salmone (fresco o surgelato, filetto)",
+     "1 spicchio aglio",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale",
+     "1 ciuffo prezzemolo tritato",
+     "20 g mandorle pelate"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza burro e senza le mandorle della seconda fonte.",
+  "casi": [],
+  "spiegazione": "Il riso si lessa mentre si cuoce il condimento, invece di fare il risotto."
+ },
+ {
+  "id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+  "nome": "Riso e borlotti",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/riso-e-fagioli.htm",
+    "titolo": "Riso e fagioli",
+    "ingredienti_letti": [
+     "230 gr di riso",
+     "250 gr di fagioli borlotti precotti",
+     "200 gr di pomodori",
+     "1 spicchio di aglio",
+     "basilico",
+     "olio di oliva extravergine",
+     "250 gr di brodo vegetale",
+     "sale"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/riso-e-fagioli/",
+    "titolo": "Riso e fagioli, la ricetta tradizionale e cremosa",
+    "ingredienti_letti": [
+     "250 g Riso Arborio",
+     "250 g Fagiolo Borlotti secchi",
+     "1 Costa Sedano",
+     "1 Carota",
+     "1 Cipolla bianca piccola",
+     "1 Foglia Alloro",
+     "1 Spicchio Aglio",
+     "5 Cucchiai Olio extravergine di oliva",
+     "0.5 Bicchiere Vino bianco secco",
+     "1 lt Brodo vegetale bollente",
+     "q.b. Pepe nero macinato",
+     "q.b. Sale fino"
+    ],
+    "minuti": 55,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Borlotti già cotti.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 340 kcal a porzione, noi 669, ricalcolate dagli ingredienti. La fonte dà 58-62 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "4daf9cdd-cda6-5f47-bbef-56ef16905d75",
+  "nome": "Riso e ceci",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/riso-con-i-ceci-ricetta/",
+    "titolo": "Riso con i ceci",
+    "ingredienti_letti": [
+     "Riso carnaroli, 300 gr",
+     "cipolla dorata, 1 cipolla media",
+     "Ceci già lessati, 220 gr",
+     "rosmarino sfogliato, qualche rametto",
+     "Olio extravergine di oliva, q.b.",
+     "Sale, q.b.",
+     "pepe, q.b.",
+     "Brodo vegetale, 2 l circa"
+    ],
+    "minuti": 50,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/iannamaria/zuppa-di-riso-e-ceci/",
+    "titolo": "Zuppa di riso e ceci",
+    "ingredienti_letti": [
+     "400 g Ceci cotti",
+     "300 g Riso",
+     "1 Carota",
+     "1 costa Sedano",
+     "1 Cipolla",
+     "2 cucchiai Passata di pomodoro o 2 pomodori pelati",
+     "q.b. Peperoncino",
+     "q.b. Olio di oliva",
+     "q.b. Sale",
+     "1 rametto Rosmarino"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolta la poca passata della seconda fonte.",
+  "casi": []
+ },
+ {
+  "id": "40b22512-3898-5323-9482-546b8d292bf5",
+  "nome": "Riso e lenticchie",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.tavolartegusto.it/ricetta/riso-e-lenticchie/",
+    "titolo": "Riso e lenticchie: una minestra invernale deliziosa! (Ricetta facile e veloce)",
+    "ingredienti_letti": [
+     "350 gr di lenticchie in scatola oppure 250 gr di lenticchie secche",
+     "180 gr di riso vialone nano",
+     "600 ml di brodo vegetale oppure Brodo di carne",
+     "1/2 cipolla bianca",
+     "1 carota piccola",
+     "un pezzetto di sedano",
+     "sale",
+     "olio extravergine"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconpeppa/riso-con-lenticchie/",
+    "titolo": "Riso con lenticchie – primo piatto gustoso",
+    "ingredienti_letti": [
+     "200 g Lenticchie secche (o lenticchie rosse)",
+     "40 ml Olio extravergine d'oliva",
+     "1 spicchio Aglio",
+     "1 costa Sedano",
+     "5 cucchiai Passata di pomodoro",
+     "Acqua (circa 1.5 lt per la cottura)",
+     "200 g Riso",
+     "q.b. Sale fino"
+    ],
+    "minuti": 60,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna, a parte le dosi: la passata è nella seconda fonte.",
+  "casi": [],
+  "spiegazione": "Lenticchie già cotte: resta solo la cottura del riso. Calorie: la fonte dichiara 292 kcal a porzione, noi 689, ricalcolate dagli ingredienti. La fonte dà 45-50 g di cereali a testa, noi 100 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "f911192b-814e-5499-a49c-d3db82d92a34",
+  "nome": "Riso e patate",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/riso-e-patate/",
+    "titolo": "Riso e patate",
+    "ingredienti_letti": [
+     "700 ml brodo vegetale",
+     "500 g patate",
+     "300 g riso",
+     "50 g Parmigiano Reggiano DOP",
+     "olio extravergine d'oliva",
+     "rosmarino"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/ricetta-minestra-di-riso-e-patate/",
+    "titolo": "Minestra di riso e patate",
+    "ingredienti_letti": [
+     "280 g Riso Carnaroli o arborio",
+     "280 g Patate",
+     "1 Cipolla",
+     "1 lt Brodo vegetale",
+     "30 ml Olio extravergine di oliva",
+     "Prezzemolo",
+     "4 Cucchiai Parmigiano reggiano grattugiato",
+     "Sale fino",
+     "Pepe nero macinato"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza parmigiano, che nelle fonti si aggiunge alla fine.",
+  "casi": [],
+  "spiegazione": "Calorie: la fonte dichiara 440 kcal a porzione, noi 573, ricalcolate dagli ingredienti. La fonte dà 70-75 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
+ },
+ {
+  "id": "e4c52d29-31bb-53be-81a5-136fab5beb11",
+  "nome": "Riso e piselli",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/riso-e-piselli/",
+    "titolo": "Riso e piselli",
+    "ingredienti_letti": [
+     "riso 320 g",
+     "piselli 250 g freschi o surgelati",
+     "cipolle 1",
+     "acqua 50 ml",
+     "vino bianco 100 ml",
+     "brodo vegetale 1,2 l circa",
+     "burro 30 g",
+     "formaggio grattugiato 50 g",
+     "olio d'oliva",
+     "sale fino"
+    ],
+    "minuti": 33,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ricettechepassione/ricetta-riso-e-piselli/",
+    "titolo": "Riso e piselli in padella con burro e parmigiano",
+    "ingredienti_letti": [
+     "200 g riso originario",
+     "350 g piselli finissimi",
+     "q.b. cipolla",
+     "q.b. Olio di oliva",
+     "20 g burro",
+     "20 g parmigiano"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Olio al posto del burro.",
+  "casi": []
+ },
+ {
+  "id": "9b2d7f07-6756-581c-a327-06657831363d",
+  "nome": "Yogurt con avena e pera",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.nostrofiglio.it/famiglia/ricette/cosa-dare-a-merenda-ai-bambini-le-combinazioni-furbe",
+    "titolo": "Cosa dare a merenda ai bambini: le combinazioni furbe per ogni età",
+    "frasi_lette": [
+     "+ frutta fresca Yogurt bianco intero + fiocchi d’avena + pezzetti di pera Focaccina semplice all’olio + un frutto Una manciata di fru",
+     "tacchino o formaggio fresco Yogurt con fiocchi d’avena e frutta secca tritata Una fetta di torta margherita o ciambellone fatti i"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna: la fonte lo propone così.",
+  "casi": []
+ },
+ {
+  "id": "453798e5-ae34-5856-8e73-e18c04464174",
+  "nome": "Yogurt di soia con avena e banana",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+    "titolo": "Merenda dei bambini: gli abbinamenti furbi per evitare il pieno di zuccheri e i capricci del pomeriggio",
+    "frasi_lette": [
+     "nazioni pratiche per tutta la famiglia: Pane integrale con ricotta e miele + una mela a fette Unisce carboidrati, proteine del latte e",
+     "dopo la scuola. Yogurt bianco intero + pezzi di banana + un cucchiaino di fiocchi d’avena Merenda cremosa, saziante,",
+     "dolce veloce Una fetta di pane tostato, ricotta o formaggio spalmabile, sopra fettine di banana o mela e un pizzico di cannella. Croccante, profumato, con"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte usa yogurt di latte: qui quello di soia, per chi evita il lattosio.",
+  "casi": []
+ },
+ {
+  "id": "451de6ca-879d-51b9-9fdf-68e99bc6646c",
+  "nome": "Yogurt di soia con avena, banana e mandorle",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/yogurt-con-avena-croccante-e-frutta/",
+    "titolo": "Yogurt con avena croccante e frutta",
+    "ingredienti_letti": [
+     "20 g fiocchi di avena integrali",
+     "125 ml yogurt di soia (non zuccherato)",
+     "1 cucchiaino sciroppo di agave (o di acero)",
+     "10 g uvetta",
+     "5 g mandorle sgusciate (a scaglie o tritate)",
+     "2 cucchiai succo d'arancia (opzionale)",
+     "frutta fresca (2 pezzi a piacere)",
+     "Punti per porzione = 5 punti WW"
+    ],
+    "minuti": 7,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La frutta fresca della fonte qui è la banana; tolti uvetta e sciroppo.",
+  "casi": []
+ },
+ {
+  "id": "2d991d91-44f7-52e2-9f15-25f13bf8520f",
+  "nome": "Yogurt di soia con fiocchi di mais",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte usa il muesli e la frutta: qui i soli fiocchi di mais, adatti a chi evita il glutine.",
+  "casi": []
+ },
+ {
+  "id": "dea18651-9b6f-5e4e-8602-695d870acef3",
+  "nome": "Yogurt di soia con fiocchi di mais e banana",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte usa il muesli: qui ci sono i soli fiocchi di mais, adatti a chi evita il glutine.",
+  "casi": []
+ },
+ {
+  "id": "57060b7e-a51b-50d4-a75f-d1d04eb7f90a",
+  "nome": "Yogurt greco con avena e mandorle",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.nostrofiglio.it/famiglia/ricette/cosa-dare-a-merenda-ai-bambini-le-combinazioni-furbe",
+    "titolo": "Cosa dare a merenda ai bambini: le combinazioni furbe per ogni età",
+    "frasi_lette": [
+     "+ frutta fresca Yogurt bianco intero + fiocchi d’avena + pezzetti di pera Focaccina semplice all’olio + un frutto Una manciata di fru",
+     "tacchino o formaggio fresco Yogurt con fiocchi d’avena e frutta secca tritata Una fetta di torta margherita o ciambellone fatti i"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Yogurt greco al posto di quello bianco.",
+  "casi": []
+ },
+ {
+  "id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
+  "nome": "Yogurt greco con avena, banana e nocciole",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/",
+    "titolo": "YOGURT E FIOCCHI DI AVENA BANANA E CIOCCOLATO",
+    "ingredienti_letti": [
+     "30 g fiocchi di avena",
+     "1/2 banana",
+     "1 pizzico cannella in polvere (o vaniglia)",
+     "100 ml acqua",
+     "1 cucchiaino miele (o sciroppo di acero)",
+     "150 g yogurt greco 0% di grassi",
+     "30 g cioccolato fondente",
+     "granella di nocciole (o altra frutta secca)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti miele e cioccolato.",
+  "casi": []
+ },
+ {
+  "id": "8494696a-9449-5a89-b3a3-02fc1637a90d",
+  "nome": "Yogurt greco con banana e noci",
+  "esito": "tenuto",
+  "motivo": "Piatto vero, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dica33.it/ricette/yogurt-datteri-banane-noci/yogurt-con-datteri-banane-noci.asp",
+    "titolo": "Yogurt con datteri, banane e noci",
+    "ingredienti_letti": [
+     "300 ml di yogurt naturale magro",
+     "120 g di datteri secchi, snocciolati e spezzettati",
+     "50 g di gherigli di noci",
+     "2 banane",
+     "I 7 gruppi alimentari"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tolti i datteri; yogurt greco al posto di quello magro.",
+  "casi": []
+ },
+ {
+  "id": "b8882d6f-58df-5ab6-ad58-9bf76c8dee3a",
+  "nome": "Yogurt greco con fiocchi di mais e banana",
+  "esito": "corretto",
+  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
+    "titolo": "Yogurt greco e cereali integrali",
+    "ingredienti_letti": [
+     "1 confezione yogurt greco 0% di grassi (senza lattosio, da 150 gr)",
+     "30 g corn flakes (integrali)",
+     "5 g cacao amaro in polvere",
+     "10 g miele millefiori (o miele a tua scelta)",
+     "1 tazza da caffè caffè (una piccola)",
+     "q.b. canrnella"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Banana al posto del miele per dolcificare; tolto il caffè.",
+  "casi": []
+ },
+ {
+  "id": "36f736d3-fbf1-59df-8fe8-df085c573897",
+  "nome": "Arance con datteri",
+  "esito": "tolto",
+  "motivo": "Non è un abbinamento di casa italiano.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-arance-e-datteri/"
+ },
+ {
+  "id": "6f6fa1a6-a5d5-5ec1-a49a-cf055475aed9",
+  "nome": "Arance con mandorle e fichi secchi",
+  "esito": "tolto",
+  "motivo": "La fonte è un dolce con rum e zucchero, non una colazione.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.ricettedalmondo.it/arance-alle-mandorle.html"
+ },
+ {
+  "id": "c8061e4a-0f93-54cb-8995-1c7111e7e5cc",
+  "nome": "Banana con uvetta",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
+ },
+ {
+  "id": "15cbe522-0598-50eb-be2e-8d530e9afc6b",
+  "nome": "Coppa di yogurt di soia, fiocchi di mais, banana e noci",
+  "esito": "tolto",
+  "motivo": "Stessa formula della colazione, uvetta e noci aggiunte da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
+  "al_suo_posto": "Yogurt di soia con fiocchi di mais e banana"
+ },
+ {
+  "id": "1fa51b56-8133-5179-bb61-c5be88e22d5e",
+  "nome": "Coppa di yogurt greco, fiocchi di mais, banana e nocciole",
+  "esito": "tolto",
+  "motivo": "Stessa formula della colazione con un pezzo cambiato.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
+  "al_suo_posto": "Yogurt greco con fiocchi di mais e banana"
+ },
+ {
+  "id": "6b98c29a-0b8b-5490-ac16-810d30a3df47",
+  "nome": "Couscous con ceci, mozzarella e pomodorini",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/letortedigessica/cous-cous-con-ceci-e-verdure/"
+ },
+ {
+  "id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+  "nome": "Couscous con ceci, zucchine e mandorle",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/letortedigessica/cous-cous-con-ceci-e-verdure/"
+ },
+ {
+  "id": "88d27694-14c0-5df8-b794-b07975442c55",
+  "nome": "Couscous con lenticchie, carote e olive",
+  "esito": "tolto",
+  "motivo": "Olive aggiunte da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ricettandocondany/cous-cous-con-zucca-e-lenticchie/",
+  "al_suo_posto": "Couscous con lenticchie e carote"
+ },
+ {
+  "id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+  "nome": "Couscous con pollo, ceci e mandorle",
+  "esito": "tolto",
+  "motivo": "Ceci e mandorle aggiunti da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/atavolacontea/ricetta-cous-cous-di-pollo-con-verdure/",
+  "al_suo_posto": "Couscous con pollo e verdure"
+ },
+ {
+  "id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+  "nome": "Couscous con sarde, ceci e pomodorini",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/emanu74/couscous-con-verdure-e-sgombro/"
+ },
+ {
+  "id": "7f2b8880-0beb-5890-bdcb-a0760f514082",
+  "nome": "Crema di riso con arancia, mandorle e fichi secchi",
+  "esito": "tolto",
+  "motivo": "Crema di farina di riso: già esclusa nella Fase 1.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ilricettariotimoelavanda/crema-di-riso-con-farina-di-riso/"
+ },
+ {
+  "id": "a36e3b81-9778-5020-bb28-30a214574be1",
+  "nome": "Crema di riso con latte di soia, banana e uvetta",
+  "esito": "tolto",
+  "motivo": "Crema di farina di riso: già esclusa nella Fase 1.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ilricettariotimoelavanda/crema-di-riso-con-farina-di-riso/"
+ },
+ {
+  "id": "db680a93-211a-5505-8597-ca2f38835ab6",
+  "nome": "Crema di riso con latte, banana, mandorle e uvetta",
+  "esito": "tolto",
+  "motivo": "Crema di farina di riso: già esclusa nella Fase 1.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ilricettariotimoelavanda/crema-di-riso-con-farina-di-riso/"
+ },
+ {
+  "id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+  "nome": "Crespelle con ricotta e pere",
+  "esito": "tolto",
+  "motivo": "Pere aggiunte da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/profumodivanigliadipaola/crespelle-dolci-alla-ricotta/",
+  "al_suo_posto": "Crespelle dolci con ricotta e miele"
+ },
+ {
+  "id": "117f6a44-8d9d-507d-b344-51f595429949",
+  "nome": "Crespelle di riso con ricotta e uvetta",
+  "esito": "tolto",
+  "motivo": "Uvetta aggiunta da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/creandosiimpara/ricetta-crepes-con-farina-di-riso/",
+  "al_suo_posto": "Crespelle di riso con ricotta e marmellata"
+ },
+ {
+  "id": "5acabc4e-bf88-53b7-97db-cf1ff102d22e",
+  "nome": "Fiocchi di mais con latte di soia, pere e uvetta",
+  "esito": "tolto",
+  "motivo": "La fonte parla di yogurt; doppione di «Cereali con latte di soia».",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/"
+ },
+ {
+  "id": "84676e92-89fd-5b8b-8196-9f74453adb98",
+  "nome": "Fiocchi di mais con yogurt di soia, banana e uvetta",
+  "esito": "tolto",
+  "motivo": "Stesso piatto di un altro con nome diverso.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/msp/yogurt-con-avena-croccante-e-frutta/"
+ },
+ {
+  "id": "7c97b5c1-721e-5041-af86-a842a3986755",
+  "nome": "Frittelle di mele e uvetta con farina di riso",
+  "esito": "tolto",
+  "motivo": "Dolce fritto di Carnevale, non una colazione; uvetta aggiunta da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/allacciateilgrembiule/frittelle-di-mele-senza-uova-senza-latte/"
+ },
+ {
+  "id": "055bdf43-961e-55ea-a44c-d0b4587944ad",
+  "nome": "Gallette di riso con banana",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
+ },
+ {
+  "id": "ef3829c2-972f-5841-9f8a-67997342c544",
+  "nome": "Insalata di finocchi, arance e noci",
+  "esito": "tolto",
+  "motivo": "Doppione di «Insalata di finocchi e arance», già nel catalogo.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/fablesucre/insalata-di-finocchi-arance-e-noci/"
+ },
+ {
+  "id": "eb0479d8-3e2b-57d3-a4d8-2497ec3d9137",
+  "nome": "Insalata di finocchi, arance e olive",
+  "esito": "tolto",
+  "motivo": "Doppione di «Insalata di finocchi e arance», già nel catalogo.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/Tv/Ricette/Verdure_e_Insalate/insalatina-finocchi-arance-e-olive-nere-ricetta-siciliana.html"
+ },
+ {
+  "id": "4909e8da-a0b1-55a7-8d18-d51cee0b9dfe",
+  "nome": "Insalata di radicchio e noci",
+  "esito": "tolto",
+  "motivo": "Una sola fonte con gli stessi ingredienti, e con formaggio.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/catiaincucina/insalata-di-radicchio-rosso-e-noci/",
+  "al_suo_posto": "Insalata di radicchio, mele e noci"
+ },
+ {
+  "id": "6ad912de-637f-505b-ab18-e358dec3a488",
+  "nome": "Insalata di radicchio, mele e olive",
+  "esito": "tolto",
+  "motivo": "La fonte parla di un altro piatto.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ortaggichepassionebysara/insalata-di-radicchio-rosso-ricetta/",
+  "al_suo_posto": "Insalata di radicchio, mele e noci"
+ },
+ {
+  "id": "ff6dcde9-c1a1-54f1-8afc-dd27a4a4fba3",
+  "nome": "Insalata di riso con borlotti, mozzarella e pomodorini",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/crisemaxincucina/ricetta-insalata-di-riso-con-borlotti-e-scamorza/"
+ },
+ {
+  "id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+  "nome": "Insalata di riso con ceci, mozzarella e pomodorini",
+  "esito": "tolto",
+  "motivo": "Due proteine insieme, una sola fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/emanu74/ricetta-insalata-di-riso-integrale-con-pomodorini-e-ceci/",
+  "al_suo_posto": "Insalata di riso con ceci e pomodorini"
+ },
+ {
+  "id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+  "nome": "Insalata di riso con lenticchie, finocchi e arancia",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.melarossa.it/?p=46254"
+ },
+ {
+  "id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+  "nome": "Insalata di riso con salmone, cannellini e finocchi",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/cucinadichicca/ricetta-riso-venere-con-salmone-e-piselli/"
+ },
+ {
+  "id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+  "nome": "Insalata di riso con salmone, zucchine e mandorle",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/letortedigessica/ricetta-insalata-di-riso-con-salmone-e-zucchine/"
+ },
+ {
+  "id": "8f015ed8-61e6-5cb8-a511-a781d0dbd30e",
+  "nome": "Insalata di riso con uova e piselli",
+  "esito": "tolto",
+  "motivo": "Versione incompleta di un piatto noto.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/dulcisinforno/insalata-di-riso/",
+  "al_suo_posto": "Insalata di riso classica"
+ },
+ {
+  "id": "093f219e-8144-5e11-be96-6dc707c087e2",
+  "nome": "Insalata di spinaci, pere e mandorle",
+  "esito": "tolto",
+  "motivo": "Una sola fonte leggibile, e con le noci.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.gustoblog.it/2016/04/06/insalata-spinaci-crudi-pere-ricetta-leggera"
+ },
+ {
+  "id": "140c7165-7cb4-57b9-99c8-38f57afd0e97",
+  "nome": "Kiwi con fichi secchi",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina; abbinamento strano.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
+ },
+ {
+  "id": "87f386fe-29c4-5e83-9545-a530391c49f4",
+  "nome": "Mela con uvetta e cannella",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
+  "al_suo_posto": "Mele cotte con uvetta e cannella"
+ },
+ {
+  "id": "f9430c54-43e6-57e8-97a9-f88de4b1c65e",
+  "nome": "Pancake di avena, banana e uvetta",
+  "esito": "tolto",
+  "motivo": "Uvetta aggiunta da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alla-banana-e-farina-davena-senza-zucchero/",
+  "al_suo_posto": "Pancake di avena e banana"
+ },
+ {
+  "id": "17031c7c-6ad4-5e85-ad75-b1866830a092",
+  "nome": "Pancake di riso con banana, uvetta e fichi secchi",
+  "esito": "tolto",
+  "motivo": "Uvetta e fichi aggiunti da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alle-banane-senza-uova/",
+  "al_suo_posto": "Pancake di riso e banana senza uova"
+ },
+ {
+  "id": "726bb164-9bb8-5282-92ef-152fe10013b1",
+  "nome": "Pane con fichi secchi e noci",
+  "esito": "tolto",
+  "motivo": "La fonte è un pane impastato, non pane con sopra i fichi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.dissapore.com/ricette/ricetta-pane-fichi-e-noci/",
+  "al_suo_posto": "Fichi secchi con noci"
+ },
+ {
+  "id": "5e48c491-c968-5d8a-b416-e664082415c6",
+  "nome": "Pane con ricotta, banana e miele",
+  "esito": "tolto",
+  "motivo": "La fonte dichiarata non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
+  "al_suo_posto": "Pane tostato con ricotta e banana"
+ },
+ {
+  "id": "874bce44-4f55-5d52-8c35-4ba21d507fa3",
+  "nome": "Pane con ricotta, miele e noci",
+  "esito": "tolto",
+  "motivo": "Quasi uguale a «Pane con ricotta e miele».",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/msp/pane-tostato-ricotta-frutta-secca/"
+ },
+ {
+  "id": "69c9eecb-d010-58de-8659-fa633beee15f",
+  "nome": "Pasta con borlotti, pomodorini e pecorino",
+  "esito": "tolto",
+  "motivo": "Pecorino aggiunto da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+  "al_suo_posto": "Pasta con pomodorini e cannellini"
+ },
+ {
+  "id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+  "nome": "Pasta con cannellini, mozzarella e pomodorini",
+  "esito": "tolto",
+  "motivo": "Mozzarella aggiunta da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+  "al_suo_posto": "Pasta con pomodorini e cannellini"
+ },
+ {
+  "id": "ba746727-0413-5603-82d2-82f4d6842903",
+  "nome": "Pasta con ceci, olive e pangrattato",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/cucinaconloriana/ricetta-pasta-con-tonno-olive-alici-e-pangrattato-tostato-la-mia-pasta-salva-pranzo/"
+ },
+ {
+  "id": "fa1bf612-216a-5e66-a831-1374d316d542",
+  "nome": "Pasta con ceci, spinaci e parmigiano",
+  "esito": "tolto",
+  "motivo": "Una sola fonte con gli stessi ingredienti; parmigiano aggiunto da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/",
+  "al_suo_posto": "Pasta con zucchine e ceci"
+ },
+ {
+  "id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+  "nome": "Pasta con lenticchie e noci",
+  "esito": "tolto",
+  "motivo": "Noci aggiunte da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/azuccherozero/ragu-di-lenticchie-light-e-veloce/",
+  "al_suo_posto": "Pasta al ragù di lenticchie"
+ },
+ {
+  "id": "4cfa76dd-5647-5311-bf14-5ef6186bac26",
+  "nome": "Pasta con lenticchie e pecorino",
+  "esito": "tolto",
+  "motivo": "Pecorino aggiunto da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/lacucinadiloredana/ricetta-pasta-e-lenticchie/",
+  "al_suo_posto": "Pasta al ragù di lenticchie"
+ },
+ {
+  "id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+  "nome": "Pasta con manzo, mozzarella e pomodoro",
+  "esito": "tolto",
+  "motivo": "Due proteine insieme e una sola fonte, diversa.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ricettechepassione/pasta-con-ragu-piselli-e-mozzarella-veloce/"
+ },
+ {
+  "id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+  "nome": "Pasta con piselli, mozzarella e menta",
+  "esito": "tolto",
+  "motivo": "La fonte usa la ricotta.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/gessincucina/ricetta-pasta-con-piselli-e-crema-di-ricotta-alla-menta/",
+  "al_suo_posto": "Pasta con piselli e ricotta"
+ },
+ {
+  "id": "5d048b5d-2b31-5dba-aa4c-f97122487eba",
+  "nome": "Pasta con pollo, piselli e mozzarella",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/atavolacontea/ricetta-pasta-con-petto-di-pollo-cremosissima/"
+ },
+ {
+  "id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+  "nome": "Pasta con sarde, finocchi e mandorle",
+  "esito": "tolto",
+  "motivo": "La ricetta vera vuole finocchietto selvatico e pinoli.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/fantasiaincucina/ricetta-pasta-con-le-sarde-alla-siciliana/",
+  "al_suo_posto": "Pasta con sarde e pomodorini"
+ },
+ {
+  "id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+  "nome": "Pasta con sgombro, ceci e pomodorini",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/azuccherozero/ricetta-pasta-con-sgombro-e-pomodorini/"
+ },
+ {
+  "id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+  "nome": "Pasta con sgombro, mandorle e pangrattato",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.nauticareport.it/dettnews/ricette_in_barca/spaghetti_sgombro_pomodorini_e_mandorle_tostate-4452-5993/"
+ },
+ {
+  "id": "e4765ab3-293c-5ff4-b3b2-84c3e530904e",
+  "nome": "Pere con fichi secchi",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
+ },
+ {
+  "id": "0efb40c1-5c6f-54e7-9e35-660c30fce97a",
+  "nome": "Pinza veneta in padella con pere, fichi e uvetta",
+  "esito": "tolto",
+  "motivo": "La pinza vera è un dolce da forno, in padella non esiste.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/annatorte/pinza-ricetta-tipica-veneta/"
+ },
+ {
+  "id": "31c3a09c-25b4-5aca-8e00-90f0432bf089",
+  "nome": "Porridge di avena con arancia, mandorle e fichi secchi",
+  "esito": "tolto",
+  "motivo": "Mandorle e fichi aggiunti da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/melogranierose/ricetta-porridge-di-avena-cocco-e-arancia-con-cuociriso-yum-asia-tsuki-o-sul-fornello/"
+ },
+ {
+  "id": "a60fddad-045b-5126-bdef-b937d06e7c56",
+  "nome": "Porridge di avena con latte, banana e noci",
+  "esito": "tolto",
+  "motivo": "Uvetta aggiunta da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/laciambellasenzabuco/porridge-alla-banana/",
+  "al_suo_posto": "Porridge di avena con banana e noci"
+ },
+ {
+  "id": "625fb332-12a7-5294-b195-d982b4fa3bb8",
+  "nome": "Porridge di avena e soia con mela e mandorle",
+  "esito": "tolto",
+  "motivo": "Uvetta e mandorle insieme non sono nella fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/creandosiimpara/ricetta-porridge-mele-e-cannella/",
+  "al_suo_posto": "Porridge con mele e cannella"
+ },
+ {
+  "id": "3d3b675a-7b61-5bdc-8a96-11d3ed30d8d3",
+  "nome": "Riso con borlotti e radicchio",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://ilglobo.com/recipes/radicchio-e-fagioli-39689/"
+ },
+ {
+  "id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+  "nome": "Riso con cannellini e spinaci",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/rossellainpadella/ricetta-fagioli-con-spinaci-e-pomodorini/"
+ },
+ {
+  "id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+  "nome": "Riso con cannellini, carciofi e olive",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/patcarchia/ricetta-riso-con-carciofini-e-funghi-sottolio/"
+ },
+ {
+  "id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+  "nome": "Riso con cannellini, olive e pomodorini",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-di-riso-venere-con-ceci-mais-olive-e-pomodorini/"
+ },
+ {
+  "id": "78609d0f-fd94-5a38-aea5-30e60b4f0868",
+  "nome": "Riso con cannellini, zucca e parmigiano",
+  "esito": "tolto",
+  "motivo": "Una sola fonte leggibile.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/risotto-alla-zucca-con-fagioli-cannellini/",
+  "al_suo_posto": "Riso con ceci e zucca"
+ },
+ {
+  "id": "63b1d34d-6ead-500f-b8e1-a964265aef1b",
+  "nome": "Riso con ceci e spinaci",
+  "esito": "tolto",
+  "motivo": "Una sola fonte di cucina italiana leggibile.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://maniinpasta-uk.blogspot.com/2017/03/riso-con-spinaci-e-ceci-spinach-and.html",
+  "al_suo_posto": "Riso e ceci"
+ },
+ {
+  "id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+  "nome": "Riso con ceci, carote e mandorle",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/Tv/Ricette/Primi_piatti/riso-pilaf.html"
+ },
+ {
+  "id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+  "nome": "Riso con ceci, pomodorini e rosmarino",
+  "esito": "tolto",
+  "motivo": "La fonte è un contorno di ceci.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/rossellainpadella/ricetta-ceci-con-pomodorini-in-padella/",
+  "al_suo_posto": "Riso e ceci"
+ },
+ {
+  "id": "6a118f46-5984-5780-85a4-24b7b404241f",
+  "nome": "Riso con ceci, radicchio e olive",
+  "esito": "tolto",
+  "motivo": "La fonte parla di altre verdure.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/unaricciachepasticcia/ricetta-insalata-di-riso-con-ceci-e-verdure/",
+  "al_suo_posto": "Insalata di riso con ceci e zucchine"
+ },
+ {
+  "id": "fe02bd10-a776-5ce6-bf0d-31c27c3d44f4",
+  "nome": "Riso con fagioli rossi e carote",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/amicincucina/ricetta-riso-e-fagioli-rossi-con-pollo-e-verdure-ricetta-saporita-e-completa/"
+ },
+ {
+  "id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+  "nome": "Riso con lenticchie, pomodorini e olive",
+  "esito": "tolto",
+  "motivo": "Olive aggiunte da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/piovonoricette/ricetta-insalata-di-riso-e-lenticchie/",
+  "al_suo_posto": "Insalata di riso e lenticchie"
+ },
+ {
+  "id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+  "nome": "Riso con manzo e fagioli rossi",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/msp/chili-con-carne-light/"
+ },
+ {
+  "id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+  "nome": "Riso con pollo, carote e mandorle",
+  "esito": "tolto",
+  "motivo": "Nome a elenco di un piatto noto.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinacongiorgia/pollo-alle-mandorle-con-riso/",
+  "al_suo_posto": "Riso con pollo alle mandorle"
+ },
+ {
+  "id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
+  "nome": "Riso con sgombro e piselli",
+  "esito": "tolto",
+  "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.gustoblog.it/2014/02/18/la-pasta-con-sgombro-e-piselli-per-un-primo-piatto-gustoso"
+ },
+ {
+  "id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+  "nome": "Riso con tacchino, piselli e mandorle",
+  "esito": "tolto",
+  "motivo": "Mandorle aggiunte da noi, la fonte usa il pollo.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.dissapore.com/ricette/ricetta-riso-con-pollo-e-piselli/",
+  "al_suo_posto": "Riso con pollo e piselli"
+ },
+ {
+  "id": "771fadd9-f9cd-5d0b-8ef6-63640f482f9a",
+  "nome": "Yogurt di soia con banana e uvetta",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
+  "al_suo_posto": "Yogurt di soia con avena e banana"
+ },
+ {
+  "id": "20c257e7-52fa-5d30-90f8-0d34532e5558",
+  "nome": "Yogurt di soia con fiocchi di mais e uvetta",
+  "esito": "tolto",
+  "motivo": "Uvetta aggiunta da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
+  "al_suo_posto": "Yogurt di soia con fiocchi di mais"
+ },
+ {
+  "id": "7dc3434c-13b2-5b8c-82d1-a0f6368924c7",
+  "nome": "Yogurt di soia con fiocchi di mais, banana e mandorle",
+  "esito": "tolto",
+  "motivo": "Mandorle e uvetta aggiunte da noi.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
+  "al_suo_posto": "Yogurt di soia con fiocchi di mais e banana"
+ },
+ {
+  "id": "0acbd20c-db37-5869-8fd0-5932c3f11f1a",
+  "nome": "Yogurt greco con avena, uvetta e mandorle",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html",
+  "al_suo_posto": "Yogurt greco con avena e mandorle"
+ },
+ {
+  "id": "21d5093b-349d-585d-b644-05a6c52a1481",
+  "nome": "Yogurt greco con fiocchi di mais, banana e noci",
+  "esito": "tolto",
+  "motivo": "Noci non presenti nella fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
+  "al_suo_posto": "Yogurt greco con fiocchi di mais e banana"
+ },
+ {
+  "id": "e0cb7887-8d73-5deb-b696-2701b4b1b67d",
+  "nome": "Yogurt greco con fiocchi di mais, banana e uvetta",
+  "esito": "tolto",
+  "motivo": "La fonte non lo nomina.",
+  "fonti": [],
+  "differenze": "",
+  "casi": [],
+  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html",
+  "al_suo_posto": "Yogurt greco con fiocchi di mais e banana"
+ }
+]

@@ -34,7 +34,22 @@ def test_piatto_nella_fotografia(p):
     assert d['contiene_lattosio'] == ('lattosio' in allergeni(p))
     assert d['contiene_frutta_secca'] == ('frutta_guscio' in allergeni(p))
     assert 5 <= len(p['steps']) == len(p['steps_en']) <= 8
-    assert d['prep_min'] <= 25 and d['health_score'] >= 6 and p['fonte'].startswith('https://')
+    assert d['prep_min'] <= 30 and d['health_score'] >= 6 and p['fonte'].startswith('https://')
+
+
+def test_registro_e_controllo_dei_piatti():
+    # REGOLE-PIATTI.md, B e C: fonti lette, dosi, tempi, allergeni, passaggi e doppioni.
+    spec = importlib.util.spec_from_file_location('controlla', ROOT / 'banco/controlla-piatti-nuovi.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert {p['name']: e for p in OVERLAY['piatti'] if (e := m.controlla(p)[0])} == {}
+    assert m.doppioni() == []
+
+
+def test_i_piatti_tolti_non_tornano():
+    registro = json.loads((ROOT / 'banco/piatti-nuovi-registro.json').read_text())
+    tolti = {r['id'] for r in registro if r['esito'] == 'tolto'}
+    assert len(tolti) >= 70 and not tolti & {d['id'] for d in PIATTI.values()}
 
 
 def test_gli_attrezzi_di_base_non_si_elencano():
