@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 import time
+from math import ceil
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
 from . import budget_ab, regole as R, sostenibili
@@ -22,6 +23,7 @@ class Sessione:
     def __init__(self,w,solver,base):
         self.w=w;self.base=copy.deepcopy(base);self.firma=firma(base)
         self.valori={x.index:solver.value(x)for v in w.voci for x in [v.scelta,v.fattore,*v.oli.values()]}
+        self.soluzione=list(getattr(getattr(solver,'response_proto',None),'solution',()))
 
     def sostituisci(self,plan,cell,budget=1.85):
         start=time.monotonic();deadline=start+budget
@@ -129,6 +131,9 @@ def applica_budget_sessione(piano, profilo):
         **{k: profilo[k] for k in ('budget_fascia', 'budget_settimanale_eur') if k in profilo},
     }
     budget_ab.applica(sessione.w)
+    b = sessione.w.budget
+    totale, _ = budget_ab.costo_piano(piano, budget_ab.prezzi())
+    sessione.costo_intero = ceil(totale * b.scala)
     sessione.base = copy.deepcopy(piano)
     return sessione
 

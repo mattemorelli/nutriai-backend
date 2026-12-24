@@ -61,8 +61,32 @@ def fasce():
     return dati['soglie']
 
 
+@lru_cache
+def curva():
+    """Chi mangia poco spende di più ogni 1.000 kcal: (base, parte divisa per le migliaia di kcal)."""
+    dati = json.loads((DATI / 'fasce.json').read_text())['curva']
+    return Fraction(str(dati['base'])), Fraction(str(dati['per_1000_kcal']))
+
+
+@lru_cache
+def fasce_diete():
+    """Moltiplicatori delle diete che costano di più per forza, misurate a parte."""
+    return json.loads((DATI / 'fasce.json').read_text()).get('soglie_diete', {})
+
+
+NOTE_DIETE = {'senza_glutine': (
+    'I prodotti senza glutine costano di più: questa fascia di spesa è calcolata sulla tua dieta.',
+    'Gluten-free products cost more: this price range is calculated for your diet.')}
+
+
+def dieta_costosa(profilo):
+    if any(v.get('categoria') == 'glutine' and v.get('severita') == 'assoluto' for v in profilo.get('vincoli') or ()):
+        return 'senza_glutine'
+    return None
+
+
 def richiesta(profilo):
-    """Restituisce fascia e soglia per 1.000 kcal, importo fisso, oppure None."""
+    """Restituisce fascia e moltiplicatore della curva di spesa, importo fisso, oppure None."""
     fascia = profilo.get('budget_fascia')
     euro = profilo.get('budget_settimanale_eur')
     if fascia is None or fascia is False:
@@ -73,7 +97,7 @@ def richiesta(profilo):
         return None, Fraction(str(euro))
     if fascia not in FASCE or (euro is not None and euro is not False):
         raise ValueError('Indica una sola fascia budget tra bassa, media e alta')
-    soglia = fasce().get(fascia)
+    soglia = fasce_diete().get(dieta_costosa(profilo), fasce()).get(fascia)
     if soglia is None:
         raise ValueError(f'La soglia della fascia budget {fascia} è ancora da misurare (euro per 1.000 kcal).')
     if type(soglia) not in (int, float) or not 0 < soglia < float('inf'):
@@ -82,7 +106,10 @@ def richiesta(profilo):
 
 
 def limite_persona(fascia, euro, calendario, kcal):
-    return euro if fascia is None else euro * Fraction(str(kcal)) * calendario.D / 1000
+    if fascia is None:
+        return euro
+    base, fissa = curva()
+    return euro * (base * Fraction(str(kcal)) / 1000 + fissa) * calendario.D
 
 
 def verifica_originale(piano, profilo, cal, kcal):
@@ -158,7 +185,7 @@ def applica(w):
 def annota_modello(out, w):
     if hasattr(w, 'budget'):
         b = w.budget
-        annota(out, b.fascia, b.calendario, b.limite, prezzi())
+        annota(out, b.fascia, b.calendario, b.limite, prezzi(), w.profilo)
 
 
 def esito_budget(request, inizio, limite, minimo, status, *, limite_capacita=None):
@@ -308,10 +335,13 @@ def _verifica_costo(out, limite, listino, *, atteso=None):
     return totale
 
 
-def annota(out, fascia, cal, limite, listino):
+def annota(out, fascia, cal, limite, listino, profilo=None):
     totale = _verifica_costo(out, limite, listino)
     out.update(budget_fascia=fascia, budget_limite_euro_settimana=float(limite),
                costo_piano_euro_settimana=float(totale))
     out['budget'] = {'fascia': fascia, 'quota_calorie': float(cal.D / 7),
                      'limite_eur': out['budget_limite_euro_settimana'],
                      'costo_eur': out['costo_piano_euro_settimana']}
+    dieta = fascia and dieta_costosa(profilo or {})
+    if dieta in fasce_diete():
+        out['budget']['nota'], out['budget']['nota_en'] = NOTE_DIETE[dieta]

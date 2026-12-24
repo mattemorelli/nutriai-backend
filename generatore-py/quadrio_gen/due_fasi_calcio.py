@@ -8,8 +8,10 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import ExitStack
 from fractions import Fraction
 import json
+from itertools import combinations
 import os
 from pathlib import Path
+import random
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -54,6 +56,11 @@ FINESTRE_INTEGRALE_PRANZO_CENA_S = (29, 26)
 RISERVA_CONTROPROVA_BUDGET_S = 20.0
 RICERCA_ORDINARIA_BUDGET_S = 9.0
 RICERCA_VICINO_AL_PIANO_S = 3.0
+# La ricerca libera trova un piano quasi sempre, poi bastano pochi secondi per abbassarne la spesa: ha quasi tutto
+# il tempo. Solo il gradino C passa presto alla ricerca con il tetto nel modello, che riesce in casi diversi.
+RISERVA_DOPO_LIBERA_S = 14.0
+DISCESA_COSTO_S = 12.0
+PASSO_DISCESA_S = 2.5
 MINIMA_CONTROPROVA_DOPO_ORDINARIA_S = 12.0
 GRADINI_PARALLELI = ((0, 4), (2, 3), (ab.PASSO_C, 3))
 GRADINI_CON_D = ((0, 3), (2, 2), (ab.PASSO_C, 3), (ab.ULTIMO_PASSO, 2))
@@ -881,7 +888,8 @@ def _attendi_gradini(dati, gradini, scadenza, partenze=None):
     # Senza partenze differite tutti i gradini partono subito, come in produzione.
     gruppi = list(partenze['gruppi']) if partenze else [(0.0, tuple(gradini), ())]
     non_avviati = partenze['non_avviati'] if partenze else set()
-    ambiente = {k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}
+    # Senza un ordine fisso degli insiemi lo stesso seme darebbe modelli scritti in ordine diverso, e piani diversi.
+    ambiente = {**{k: os.environ[k] for k in ('PATH', 'TZ') if k in os.environ}, 'PYTHONHASHSEED': '0'}
     file_log = dati.get('log_tempi')
     conserva = dati['richiesta'].get('prepara_sostituzioni') is True
     fermati_se_impossibile = dati.get('fermati_se_impossibile')
@@ -988,6 +996,74 @@ def _riequilibra_con_tetto(richiesta, sessione, inizio, scadenza):
     return out, {**prova, 'pasti_riaperti': len(pasti_da_cambiare)}
 
 
+def _scendi_di_costo(richiesta, sessione, inizio, scadenza, workers):
+    """Parte dal piano libero, già valido, e ne abbassa la spesa cambiando i piatti di due giorni alla volta.
+
+    Gli altri giorni tengono i loro piatti ma non le quantità. Ogni passo resta un piano valido per il modello
+    integrale. A zero la spesa è dentro il tetto e ci si ferma: non si insegue il piano più economico.
+    """
+    w, b = sessione.w, sessione.w.budget
+    soluzione, prova = sessione.soluzione, {'passi': 0}
+    if len(soluzione) != len(w.m.proto.variables):
+        return None, {**prova, 'status': 'PUNTO_INCOMPLETO'}
+    base = w.m.clone()
+    base.clear_objective()
+    base.clear_hints()
+    budget_ab._disattiva_vincoli(base, (b.indice_tetto,))
+    # Un piatto senza prezzo non è ammesso: il suo pasto va riaperto per primo.
+    senza_prezzo = {base.proto.constraints[i].linear.vars[0] for i in range(b.prima_esclusione, b.indice_tetto)}
+    giorni = sorted({v.giorno for v in w.voci})
+    da_riaprire = {v.giorno for v in w.voci if v.scelta.index in senza_prezzo and soluzione[v.scelta.index]}
+    caso, coppie, eccesso = random.Random(richiesta['seme']), [], max(1, sessione.costo_intero - b.tetto)
+    componenti = ['componente:' + fid for fid, f in w.catalogo.foods.items() if f.get('componente_colazione')]
+    prova['eccesso_iniziale_eur'] = eccesso / b.scala
+    eccesso_massimo = max(1, sessione.costo_intero)
+    with ab.contesto(w.profilo, w.step, componenti, concesse=w.concesse), ThreadPoolExecutor(workers) as squadra:
+        while (residuo := scadenza - time.monotonic()) > MINIMO_ULTIMO_SOLVE_S:
+            limite_passo = min(PASSO_DISCESA_S, residuo)
+            prove = []
+            for _ in range(workers):
+                if not coppie:
+                    coppie = list(combinations(giorni, min(2, len(giorni))))
+                    caso.shuffle(coppie)
+                aperti = da_riaprire | set(coppie.pop())
+                modello = base.clone()
+                for v in w.voci:
+                    if v.giorno not in aperti:
+                        modello.add(modello.get_bool_var_from_proto_index(v.scelta.index) == soluzione[v.scelta.index])
+                for indice, valore in enumerate(soluzione):
+                    modello.add_hint(modello.get_int_var_from_proto_index(indice), valore)
+                oltre = modello.new_int_var(0, eccesso_massimo, 'spesa_oltre_il_tetto')
+                modello.add(oltre >= b.costo - b.tetto)
+                modello.minimize(oltre)
+                # Un thread per coppia di giorni: con più thread a turno il risolutore resta sul punto di partenza.
+                solver = cp_model.CpSolver()
+                parametri = solver.parameters
+                parametri.num_workers = 1
+                parametri.random_seed = w.seme % 2147483648
+                parametri.max_time_in_seconds = limite_passo
+                parametri.cp_model_probing_level = 0
+                parametri.symmetry_level = 0
+                prove.append((solver, modello, oltre))
+            stati = list(squadra.map(lambda x: x[0].solve(x[1]), prove))
+            prova['passi'] += 1
+            riusciti = [(solver.value(oltre), n, solver, stato)
+                        for n, ((solver, _, oltre), stato) in enumerate(zip(prove, stati))
+                        if stato in budget_ab.FATTIBILE]
+            if not riusciti:
+                continue
+            nuovo, _, solver, stato = min(riusciti, key=lambda x: x[:2])
+            if nuovo == 0:
+                out = _recupera_punto(richiesta, w, inizio, scadenza, (solver, stato))
+                if out is not None:
+                    return out, {**prova, 'status': 'DENTRO_IL_TETTO', 'eccesso_finale_eur': 0}
+                prova['ricontrollo'] = 'non_superato'
+            elif nuovo < eccesso:
+                eccesso, da_riaprire = nuovo, set()
+                soluzione = list(solver.response_proto.solution)[:len(w.m.proto.variables)]
+    return None, {'status': 'OLTRE_IL_TETTO', **prova, 'eccesso_finale_eur': eccesso / b.scala}
+
+
 def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
     from .sostituzioni_ab import applica_budget_sessione, chiudi_sessione
 
@@ -995,6 +1071,8 @@ def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
     inizio, deadline = dati['inizio'], dati['deadline']
     partenza = time.monotonic()
     fine_ordinaria = min(partenza + RICERCA_ORDINARIA_BUDGET_S, deadline - RISERVA_CONTROPROVA_BUDGET_S)
+    if dati['passo'] != ab.PASSO_C:
+        fine_ordinaria = deadline - RISERVA_DOPO_LIBERA_S
     if fine_ordinaria - RISERVA_USCITA_S <= partenza:
         return _senza_piano(richiesta, inizio, 'UNKNOWN'), []
 
@@ -1020,7 +1098,7 @@ def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
                      'tentativi': ordinario['diagnostica'].get('due_fasi_tentativi', [])}
         if ordinario['esito'] == 'piano':
             try:
-                budget_ab.annota(ordinario, fascia, calendario, limite, listino)
+                budget_ab.annota(ordinario, fascia, calendario, limite, listino, profilo)
             except budget_ab.RicontrolloBudget:
                 dettaglio['esito'] = 'costo_non_ammesso'
                 if capacita is not None and capacita > limite:
@@ -1046,6 +1124,12 @@ def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
                     sessione = applica_budget_sessione(ordinario, profilo)
                     out, prova = _riequilibra_con_tetto(richiesta, sessione, inizio, fine_vicino)
                 dettaglio['ricerca_vicino_al_piano'] = prova
+                if out is None:
+                    fine_discesa = min(time.monotonic() + DISCESA_COSTO_S, deadline - RISERVA_USCITA_S)
+                    with entro(fine_discesa - RISERVA_USCITA_S, dati.get('scambio_solve'), log=log) as traccia_discesa:
+                        out, dettaglio['discesa_del_costo'] = _scendi_di_costo(
+                            richiesta, sessione, inizio, fine_discesa - RISERVA_USCITA_S, dati['worker'])
+                    traccia_vicino = traccia_vicino + traccia_discesa
                 if out is not None:
                     out['diagnostica']['budget_ricerca_ordinaria'] = dettaglio
                     return out, traccia + traccia_vicino
@@ -1067,7 +1151,7 @@ def _cerca_con_budget(dati, catalogo, log, spec, opzioni):
                              riserva_controprova=riserva, **opzioni)
     if out['esito'] == 'piano':
         try:
-            budget_ab.annota(out, fascia, calendario, limite, listino)
+            budget_ab.annota(out, fascia, calendario, limite, listino, profilo)
         except budget_ab.RicontrolloBudget:
             if (token := out.get('sessione_sostituzioni')) is not None:
                 chiudi_sessione(token)

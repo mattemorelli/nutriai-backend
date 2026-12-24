@@ -31,6 +31,14 @@ function listino() {
   return valori;
 }
 
+// Chi esclude il glutine ha moltiplicatori suoi: la sua spesa è più alta per forza.
+const gruppoDieta = p => (p.vincoli || []).some(v => v.categoria === 'glutine' && v.severita === 'assoluto') ? 'senza_glutine' : null;
+
+function sogliaFascia(profilo, fascia) {
+  const {curva, soglie, soglie_diete = {}} = carica(path.join(DATI, 'fasce.json'));
+  return (soglie_diete[gruppoDieta(profilo)] ?? soglie)[fascia]*(curva.base+curva.per_1000_kcal*1000/profilo.kcal);
+}
+
 function costo(piano, prezzi) {
   let euro = 0;
   const mancanti = new Set();
@@ -116,11 +124,11 @@ function verificaScalaStandard(piano, profilo) {
   assert.ok([...attese].every(regola => dichiarate.has(regola)), 'Concessioni standard del gradino non dichiarate');
 }
 
-async function verifica(p, fascia, out, ms, prezzi, limiti) {
+async function verifica(p, fascia, out, ms, prezzi) {
   assert.ok(ms < 60_000 && out.tempo_ms >= 0 && out.tempo_ms < 60_000, 'Tempo fuori contratto');
   // Il banco "tutti" pianifica sette giorni interi, compresi i pasti da portare.
   const kcalPianificate = p.kcal * 7;
-  const limite = limiti[fascia] * kcalPianificate / 1000;
+  const limite = sogliaFascia(p, fascia) * kcalPianificate / 1000;
   if (out.esito === 'impossibile') {
     assert.deepEqual(out.giorni, []);
     const m = out.motivo;
@@ -183,7 +191,7 @@ async function prova(dir, prezzi) {
         const {out, ms} = await esegui(p, fascia, output);
         c.max_ms = Math.max(c.max_ms, Math.ceil(ms));
         c.somma_ms += ms;
-        const violazioni = await verifica(p, fascia, out, ms, prezzi, limiti);
+        const violazioni = await verifica(p, fascia, out, ms, prezzi);
         if (violazioni.length) c.violazioni_salute++;
         if (out.esito === 'piano') {
           c.piani++;
@@ -233,4 +241,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = {verificaScalaStandard, listino, costo};
+module.exports = {verificaScalaStandard, listino, costo, gruppoDieta, sogliaFascia};

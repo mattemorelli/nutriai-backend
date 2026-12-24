@@ -180,6 +180,7 @@ def test_fasce_scalano_con_i_pasti_coperti(budget, monkeypatch):
     from quadrio_gen.calendario import da_profilo_banco
 
     monkeypatch.setattr(budget, 'fasce', lambda: {'bassa': 40, 'media': 60, 'alta': 80})
+    monkeypatch.setattr(budget, 'curva', lambda: (Fraction(1), Fraction(0)))
     intero = da_profilo_banco({'pranzo_fuori': False}, scelta='tutti')
     parziale = da_profilo_banco({'pranzo_fuori': False, 'kcal': 2000}, scelta='solo_pranzo')
     for fascia, atteso in [('bassa', 168), ('media', 252), ('alta', 336)]:
@@ -320,16 +321,39 @@ def test_fascia_da_misurare_errore_esplicito(budget, monkeypatch, tmp_path):
         budget.fasce.cache_clear()
 
 
-def test_fasce_provvisorie_utilizzabili(budget):
+def test_fasce_misurate_su_tutti_i_profili_e_tre_semi(budget):
     import json
 
     dati = json.loads((budget.DATI / 'fasce.json').read_text())
-    assert dati['stato'] == 'da_confermare'
-    assert (dati['profili'], dati['rapporti_completi'], dati['seme'], dati['settimana']) == (36, 33, 101, '2026-12-14')
-    assert dati['profili_esclusi'] == ['P06', 'P10', 'P26']
+    assert (dati['stato'], dati['profili'], dati['semi']) == ('misurato', 36, [101, 202, 303])
+    assert sum(m['settimane'] for m in dati['misura'].values()) == 108
     assert dati['percentili_soglie'] == {'bassa': 10, 'media': 50, 'alta': 90}
     for fascia, soglia in dati['soglie'].items():
         assert budget.richiesta({'budget_fascia': fascia}) == (fascia, Fraction(str(soglia)))
+
+
+def test_fascia_piu_alta_per_chi_mangia_poco_e_per_chi_evita_il_glutine(budget):
+    from quadrio_gen.calendario import da_profilo_banco
+
+    cal = da_profilo_banco({'pranzo_fuori': False}, scelta='tutti')
+    glutine = {'vincoli': [{'categoria': 'glutine', 'tipo': 'allergia', 'severita': 'assoluto'}]}
+    for fascia in budget.FASCE:
+        limite = {(k, bool(p)): budget.limite_persona(*budget.richiesta({'budget_fascia': fascia, **p}), cal, k)
+                  for k in (1500, 3000) for p in ({}, glutine)}
+        assert limite[1500, False] / 1500 > limite[3000, False] / 3000
+        assert limite[3000, False] > limite[1500, False]
+        assert all(limite[k, True] > limite[k, False] for k in (1500, 3000))
+
+
+def test_la_fascia_senza_glutine_lo_dice(budget):
+    from quadrio_gen.calendario import da_profilo_banco
+
+    cal, listino = da_profilo_banco({'pranzo_fuori': False}, scelta='tutti'), {'riso': Fraction(1, 100)}
+    glutine = {'vincoli': [{'categoria': 'glutine', 'tipo': 'allergia', 'severita': 'assoluto'}]}
+    for profilo, fascia, detto in ((glutine, 'bassa', True), ({}, 'bassa', False), (glutine, None, False)):
+        out = _piano(('riso', 100))
+        budget.annota(out, fascia, cal, Fraction(1), listino, profilo)
+        assert ('nota' in out['budget'] and 'nota_en' in out['budget']) is detto
 
 
 @pytest.mark.parametrize(('prima', 'seconda', 'esito', 'passaggi'), [
@@ -373,8 +397,8 @@ def test_lavoratore_prova_prima_la_ricerca_ordinaria(budget, monkeypatch, prima,
         assert out['giorni'] == []
 
 
-@pytest.mark.parametrize('residuo', [-0.01, 0, 0.1, 19.9])
-def test_budget_tempo_residuo_insufficiente(budget, monkeypatch, residuo):
+@pytest.mark.parametrize(('passo', 'residuo'), [(2, -0.01), (2, 0), (2, 0.1), (2, 13.9), (6, 19.9)])
+def test_budget_tempo_residuo_insufficiente(budget, monkeypatch, passo, residuo):
     from quadrio_gen import due_fasi_calcio as due
 
     adesso = 100.0
@@ -382,7 +406,7 @@ def test_budget_tempo_residuo_insufficiente(budget, monkeypatch, residuo):
     monkeypatch.setattr(due, 'time', SimpleNamespace(monotonic=lambda: adesso))
     monkeypatch.setattr(due, '_cerca_gradino', lambda *a, **k: pytest.fail('Ricerca avviata senza tempo utile'))
     richiesta = {'profilo': {'budget_settimanale_eur': 1}, 'kcal': 2000, 'seme': 101, 'protein_g_min': 70}
-    dati = {'richiesta': richiesta, 'inizio': inizio, 'deadline': adesso + residuo, 'passo': 2, 'worker': 3}
+    dati = {'richiesta': richiesta, 'inizio': inizio, 'deadline': adesso + residuo, 'passo': passo, 'worker': 3}
 
     out, traccia = due._cerca_con_budget(dati, None, None, budget.richiesta(richiesta['profilo']), {})
 
@@ -444,6 +468,7 @@ def test_tetto_fisso_e_fascia_sul_calendario_effettivo(budget, monkeypatch):
     from quadrio_gen.calendario import da_profilo
 
     monkeypatch.setattr(budget, 'fasce', lambda: {'media': 4})
+    monkeypatch.setattr(budget, 'curva', lambda: (Fraction(1), Fraction(0)))
     cal = da_profilo({}).come_dict()
     cal['scelta'] = 'pranzo_e_cena'
     cal['stati']['1']['pranzo'] = 'fuori'
@@ -562,3 +587,40 @@ def test_vincoli_salute_e_concessioni_restano_quelli_standard_a_ogni_gradino(bud
             assert list(w.m.proto.constraints[w.budget.indice_tetto].linear.domain)[-1] == w.budget.tetto
 
     assert budget.limite_persona(None, Fraction(1000), w.calendario, req['kcal']) == 1000
+
+
+def _sessione_cara(w, sostituzioni_ab, limite):
+    solver = cp_model.CpSolver()
+    assert solver.solve(w.m) == cp_model.OPTIMAL
+    assert solver.boolean_value(w.voci[1].scelta)
+    w.concesse, w.catalogo = (), SimpleNamespace(foods={})
+    sessione = SimpleNamespace(w=w, base={}, soluzione=list(solver.response_proto.solution))
+    sostituzioni_ab._SESSIONI['cara'] = sessione
+    piano = {**_piano(('orzo', 100), ('olio', 5)), 'sessione_sostituzioni': 'cara'}
+    return sostituzioni_ab.applica_budget_sessione(piano, {'budget_settimanale_eur': limite})
+
+
+@pytest.mark.parametrize(('limite', 'stato'), [(1.11, 'DENTRO_IL_TETTO'), (1.0, 'OLTRE_IL_TETTO')])
+def test_discesa_del_costo_dal_piano_libero(modello, monkeypatch, limite, stato):
+    from quadrio_gen import ab, due_fasi_calcio as due, sostituzioni_ab
+
+    monkeypatch.setattr(sostituzioni_ab, '_SESSIONI', {})
+    monkeypatch.setattr(ab, 'contesto', lambda *a, **k: nullcontext())
+    punti = []
+
+    def recupera(richiesta, w, inizio, scadenza, punto):
+        punti.append([v.ricetta.riga['id'] for v in w.voci if punto[0].boolean_value(v.scelta)])
+        return {'esito': 'piano'}
+
+    monkeypatch.setattr(due, '_recupera_punto', recupera)
+    monkeypatch.setattr(due, 'MINIMO_ULTIMO_SOLVE_S', 0.2)
+    sessione = _sessione_cara(modello(None), sostituzioni_ab, limite)
+    adesso = time.monotonic()
+    out, prova = due._scendi_di_costo({'seme': 101}, sessione, adesso, adesso + 1, 2)
+
+    assert prova['status'] == stato
+    if stato == 'DENTRO_IL_TETTO':
+        assert out == {'esito': 'piano'} and punti == [['riso']]
+    else:
+        # Sotto il costo del piatto più economico non esce mai un piano: il tetto non si allarga.
+        assert out is None and punti == [] and prova['eccesso_finale_eur'] > 0
