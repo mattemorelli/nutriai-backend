@@ -14,7 +14,7 @@ from quadrio_gen import due_fasi_calcio as due
 from quadrio_gen import testo_other as T
 
 ROOT = Path(__file__).resolve().parents[2]
-FOTO = ROOT / 'banco/catalogo/2026-12-24-cibo-vero.json'
+FOTO = ROOT / 'banco/catalogo/2026-12-24-piatti-nuovi.json'
 SHA = hashlib.sha256(FOTO.read_bytes()).hexdigest()
 
 

@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'banco/catalogo/2026-12-18-lancio-italia.json'
@@ -16,6 +17,36 @@ DATI = ROOT / 'generatore-py/dati'
 
 def serializza(dati):
     return (json.dumps(dati, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode()
+
+
+SPAZIO_ID = uuid.UUID('5f0c1d5e-2412-4c0b-9a51-20261224a000')
+CAMPI_PIATTO = {'name', 'name_en', 'meal_slot', 'prep_min', 'tecnica', 'health_score', 'ruolo_primario', 'ruoli_coperti',
+                'trasportabile', 'freddo', 'attrezzi', 'stagione_piatto', 'steps', 'steps_en', 'ingredienti', 'fonte'}
+
+
+def piatto(p, alimenti, categorie, colonne, esistenti):
+    """Riga di `dishes` e righe di `dish_ingredients`: allergeni letti dalle categorie degli alimenti, mai a mano."""
+    if set(p) != CAMPI_PIATTO:
+        raise ValueError(f"{p.get('name')}: campi {sorted(set(p) ^ CAMPI_PIATTO)}")
+    if p['name'].casefold() in esistenti:
+        raise ValueError('Piatto doppio: ' + p['name'])
+    if not p['fonte'].startswith('https://') or len(p['steps']) != len(p['steps_en']) or not p['steps']:
+        raise ValueError('Fonte o passaggi mancanti: ' + p['name'])
+    ignoti = set(p['ingredienti']) - set(alimenti)
+    if ignoti:
+        raise ValueError(f"{p['name']}: alimenti inesistenti {sorted(ignoti)}")
+    presenti = {c for fid in p['ingredienti'] for c in categorie.get(fid, ())}
+    secca = any(alimenti[fid].get('categoria_impatto') == 'frutta_secca' for fid in p['ingredienti'])
+    amido = 'base_amidacea' in p['ruoli_coperti']
+    riga = dict.fromkeys(colonne)
+    riga.update({k: v for k, v in p.items() if k not in ('ingredienti', 'fonte')})
+    riga.update(
+        id=str(uuid.uuid5(SPAZIO_ID, p['name'])), paese='italia', cucina='europea', mercati=['it'], profilo='neutro',
+        famiglia='neutra', occasione='quotidiano', ha_amido=amido, ha_proteina='proteina_principale' in p['ruoli_coperti'],
+        base_amidacea=False, salsa_industriale=False, contiene_glutine='glutine' in presenti,
+        contiene_lattosio='lattosio' in presenti, contiene_frutta_secca=secca or 'frutta_guscio' in presenti,
+        attrezzi_stimato=False, freddo_stimato=False, attrezzi_da_controllare=False)
+    return riga, [{'dish_id': riga['id'], 'food_id': fid, 'grams': g} for fid, g in p['ingredienti'].items()]
 
 
 def applica(foto, classificazione, overlay):
@@ -28,6 +59,18 @@ def applica(foto, classificazione, overlay):
         if sconosciuti:
             raise ValueError(f'Campi sconosciuti per {fid}: {sorted(sconosciuti)}')
         alimenti[fid].update(campi)
+    categorie = {}
+    for r in tab['categorie_alimenti']['righe']:
+        categorie.setdefault(r['food_id'], []).append(r['categoria'])
+    esistenti = {d['name'].casefold() for d in tab['dishes']['righe']}
+    for p in overlay.get('piatti', ()):
+        riga, ingredienti = piatto(p, alimenti, categorie, tab['dishes']['colonne'], esistenti)
+        esistenti.add(p['name'].casefold())
+        tab['dishes']['righe'].append(riga)
+        tab['dish_ingredients']['righe'] += ingredienti
+    for nome in ('dishes', 'dish_ingredients'):
+        if 'conteggio' in tab[nome]:
+            tab[nome]['conteggio'] = len(tab[nome]['righe'])
     foto['origine_offline']['notte'] = {
         'base': str(BASE.relative_to(ROOT)), 'data': overlay['data'],
         'decisione': overlay['decisione'], 'database_modificato': False}

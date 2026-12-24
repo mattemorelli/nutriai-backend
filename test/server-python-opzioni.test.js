@@ -7,7 +7,7 @@ const path = require('node:path');
 const { creaServerPythonLocale } = require('../server-python-locale');
 
 const profilo = { kcal: 2000, peso_kg: 70, altezza_cm: 175, forza_min_settimana: 60 };
-const fotografia = path.join(__dirname, '../banco/catalogo/2026-12-24-cibo-vero.json');
+const fotografia = path.join(__dirname, '../banco/catalogo/2026-12-24-piatti-nuovi.json');
 
 function chiedi(opzioni, risultato) {
   let richiesta;

@@ -14,7 +14,7 @@ from quadrio_gen import ab, due_fasi_calcio, preferenze_hint_ab, rilassamento_co
 from quadrio_gen.catalogo import carica
 
 ROOT = Path(__file__).resolve().parents[2]
-FOTO = ROOT / 'banco/catalogo/2026-12-24-cibo-vero.json'
+FOTO = ROOT / 'banco/catalogo/2026-12-24-piatti-nuovi.json'
 PROFILI = {p['id']: p for p in json.loads((ROOT / 'banco/profili.json').read_text())}
 
 

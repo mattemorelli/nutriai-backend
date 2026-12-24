@@ -1,0 +1,59 @@
+"""Piatti aggiunti nella fotografia locale del 24/12: cibo vero, allergeni giusti, colazioni sostanziose per tutti."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from quadrio_gen.catalogo import ricette_riservate
+
+ROOT = Path(__file__).resolve().parents[2]
+OVERLAY = json.loads((ROOT / 'banco/catalogo-overlay/2026-12-24-notte.json').read_text())
+FOTO = json.loads((ROOT / json.loads((ROOT / 'banco/catalogo-corrente.json').read_text())['file']).read_text())['tabelle']
+CIBI = {f['id']: f for f in FOTO['foods']['righe']}
+PIATTI = {d['name']: d for d in FOTO['dishes']['righe']}
+CATEGORIE = {}
+for riga in FOTO['categorie_alimenti']['righe']:
+    CATEGORIE.setdefault(riga['food_id'], set()).add(riga['categoria'])
+
+
+def kcal(p):
+    return sum(g * CIBI[f]['kcal_100g'] / 100 for f, g in p['ingredienti'].items())
+
+
+def allergeni(p):
+    return set().union(*(CATEGORIE.get(f, set()) for f in p['ingredienti']))
+
+
+@pytest.mark.parametrize('p', OVERLAY['piatti'], ids=lambda p: p['name'])
+def test_piatto_nella_fotografia(p):
+    d = PIATTI[p['name']]
+    righe = {i['food_id']: i['grams'] for i in FOTO['dish_ingredients']['righe'] if i['dish_id'] == d['id']}
+    assert righe == p['ingredienti'] and set(righe) <= set(CIBI)
+    assert d['contiene_glutine'] == ('glutine' in allergeni(p))
+    assert d['contiene_lattosio'] == ('lattosio' in allergeni(p))
+    assert d['contiene_frutta_secca'] == ('frutta_guscio' in allergeni(p))
+    assert 5 <= len(p['steps']) == len(p['steps_en']) <= 8
+    assert d['prep_min'] <= 25 and d['health_score'] >= 6 and p['fonte'].startswith('https://')
+
+
+@pytest.mark.parametrize('evita', [{'glutine'}, {'lattosio'}, {'glutine', 'lattosio'}, {'frutta_guscio'},
+                                   {'glutine', 'lattosio', 'frutta_guscio'}, {'uova', 'glutine'}])
+def test_colazione_sostanziosa_anche_con_allergie(evita):
+    # Per 3.200 kcal la colazione vale il 17%: senza questi piatti nessuna colazione senza glutine arrivava a 512 kcal.
+    assert max(kcal(p) for p in OVERLAY['piatti'] if p['meal_slot'] == 'colazione' and not allergeni(p) & evita) >= 510
+
+
+def test_pane_senza_glutine_solo_a_chi_esclude_il_glutine():
+    spuntino = PIATTI['Pane senza glutine con ricotta e miele']['id']
+    assert spuntino in ricette_riservate({'vincoli': []})
+    assert spuntino not in ricette_riservate({'vincoli': [{'categoria': 'glutine', 'tipo': 'allergia', 'severita': 'assoluto'}]})
+
+
+def test_il_costruttore_rifiuta_alimenti_inventati():
+    spec = importlib.util.spec_from_file_location('costruisci', ROOT / 'strumenti/costruisci-catalogo-notte.py')
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    p = {**OVERLAY['piatti'][0], 'ingredienti': {'cibo_inventato_it': 100}}
+    with pytest.raises(ValueError, match='inesistenti'):
+        modulo.piatto(p, CIBI, CATEGORIE, FOTO['dishes']['colonne'], set())

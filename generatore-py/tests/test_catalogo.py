@@ -34,6 +34,6 @@ def test_carica_richiede_il_file_legato_allo_sha(tmp_path, monkeypatch, foto_vuo
         catalogo.carica(percorso, digest)
 
 
-def test_carica_il_catalogo_corrente_con_362_ricette():
+def test_carica_il_catalogo_corrente_con_390_ricette():
     corrente = json.loads((ROOT / 'banco/catalogo-corrente.json').read_text())
-    assert len(carica_fotografia(ROOT / corrente['file']).ricette) == 362
+    assert len(carica_fotografia(ROOT / corrente['file']).ricette) == 362 + 28  # 28 piatti nuovi del 24/12

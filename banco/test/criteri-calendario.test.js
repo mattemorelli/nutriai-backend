@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {valuta, quote, copertura, scelte} = require('../criteri-calendario');
-const foto = require('../catalogo/2026-12-24-cibo-vero.json');
+const foto = require('../catalogo/2026-12-24-piatti-nuovi.json');
 const p01 = require('../profili.json')[0];
 // Le quattro corse originali fissano data, ingredienti e stati. Nessun solve nei test.
 function piano(s) {

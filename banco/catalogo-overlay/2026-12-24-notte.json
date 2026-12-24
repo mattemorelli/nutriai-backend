@@ -1,10 +1,1196 @@
 {
   "data": "2026-12-24",
-  "decisione": "Istruzioni v5, Fase 1: solo cibo vero. Modifiche solo in questa fotografia locale, niente su Supabase.",
+  "decisione": "Istruzioni v5, Fase 1 (solo cibo vero) e Fase 4 (piatti sostanziosi dove mancavano). Solo in questa fotografia locale, niente su Supabase.",
   "foods": {
-    "173177": {"componente_colazione": false, "componente_colazione_motivo": "Polvere proteica (integratore), non un latte."},
-    "173469": {"componente_colazione": false, "componente_colazione_motivo": "Aceto, non un frutto."},
-    "crema_riso_it": {"componente_colazione": false, "componente_colazione_motivo": "Farina di riso in polvere per pappe: non si mangia con yogurt e frutta."},
-    "friselle_it": {"componente_colazione": false, "componente_colazione_motivo": "Pane biscottato salato: si mangia col pomodoro a pranzo o cena, non con latte e frutta."}
-  }
+    "173177": {
+      "componente_colazione": false,
+      "componente_colazione_motivo": "Polvere proteica (integratore), non un latte."
+    },
+    "173469": {
+      "componente_colazione": false,
+      "componente_colazione_motivo": "Aceto, non un frutto."
+    },
+    "crema_riso_it": {
+      "componente_colazione": false,
+      "componente_colazione_motivo": "Farina di riso in polvere per pappe: non si mangia con yogurt e frutta."
+    },
+    "friselle_it": {
+      "componente_colazione": false,
+      "componente_colazione_motivo": "Pane biscottato salato: si mangia col pomodoro a pranzo o cena, non con latte e frutta."
+    }
+  },
+  "piatti": [
+    {
+      "name": "Porridge di avena con banana e cacao",
+      "name_en": "Oat porridge with banana and cocoa",
+      "meal_slot": "colazione",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 45,
+        "latte_ps_it": 250,
+        "banana_it": 130,
+        "cacao_it": 6,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/cucinaprediletta/porridge-alla-banana-con-cacao/",
+      "steps": [
+        "Versa i fiocchi di avena e il cacao in un pentolino e mescolali a secco, così il cacao non fa grumi.",
+        "Aggiungi il latte poco alla volta mescolando, perché versato tutto insieme lascerebbe il cacao in superficie.",
+        "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto diventa cremoso e non si attacca al fondo.",
+        "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
+        "Versa in una tazza e completa con la banana e il miele, messi alla fine perché restino ben distinti al gusto."
+      ],
+      "steps_en": [
+        "Put the oats and cocoa in a small pan and stir them dry, so the cocoa does not form lumps.",
+        "Add the milk a little at a time while stirring, because poured in all at once it would leave the cocoa on top.",
+        "Cook over low heat for 5 min, stirring often, until the mixture turns creamy and does not stick to the bottom.",
+        "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
+        "Pour into a bowl and top with the banana and honey, added last so their flavour stays distinct."
+      ]
+    },
+    {
+      "name": "Porridge di avena e soia con mela e mandorle",
+      "name_en": "Soy oat porridge with apple and almonds",
+      "meal_slot": "colazione",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "frutta",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 45,
+        "latte_soia_it": 250,
+        "mela_it": 140,
+        "mandorle_it": 25,
+        "uvetta_it": 20,
+        "cannella_it": 1
+      },
+      "fonte": "https://blog.giallozafferano.it/creandosiimpara/ricetta-porridge-mele-e-cannella/",
+      "steps": [
+        "Taglia la mela a cubetti piccoli, così si ammorbidisce nello stesso tempo dei fiocchi di avena.",
+        "Metti in un pentolino avena, bevanda di soia, uvetta e cannella, perché scaldandosi insieme l'uvetta si gonfia e dà dolcezza.",
+        "Unisci metà della mela al pentolino, così rilascia il suo succo e non serve aggiungere zucchero.",
+        "Cuoci a fuoco basso per 6 min mescolando, finché l'avena è morbida e il liquido è diventato una crema.",
+        "Mentre il porridge cuoce, trita grossolanamente le mandorle, perché a pezzi grandi restano croccanti.",
+        "Versa in una tazza e copri con le mandorle e la mela rimasta, che a crudo dà freschezza."
+      ],
+      "steps_en": [
+        "Cut the apple into small cubes, so it softens in the same time as the oats.",
+        "Put the oats, soy drink, raisins and cinnamon in a small pan, because warming together plumps the raisins and adds sweetness.",
+        "Add half of the apple to the pan, so it releases its juice and no sugar is needed.",
+        "Cook over low heat for 6 min, stirring, until the oats are soft and the liquid has turned into a cream.",
+        "While the porridge cooks, roughly chop the almonds, because larger pieces stay crunchy.",
+        "Pour into a bowl and top with the almonds and the remaining raw apple, which adds freshness."
+      ]
+    },
+    {
+      "name": "Yogurt greco con avena, banana e nocciole",
+      "name_en": "Greek yogurt with oats, banana and hazelnuts",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.4,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 170,
+        "avena_it": 45,
+        "banana_it": 100,
+        "nocciole_it": 25,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/",
+      "steps": [
+        "Versa lo yogurt greco in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
+        "Aggiungi i fiocchi di avena e mescola piano, perché prendano un po' di umidità senza rompersi.",
+        "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
+        "Trita grossolanamente le nocciole, così ogni cucchiaio ha una parte croccante.",
+        "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
+        "Finisci con il miele a filo, perché messo per ultimo si sente bene anche in poca quantità."
+      ],
+      "steps_en": [
+        "Pour the Greek yogurt into a wide bowl, so the other ingredients spread out evenly.",
+        "Add the oats and stir gently, so they take up a little moisture without breaking.",
+        "Slice the banana only now, because it turns dark if cut too early.",
+        "Roughly chop the hazelnuts, so every spoonful has something crunchy.",
+        "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
+        "Finish with a drizzle of honey, because added last you taste it well even in a small amount."
+      ]
+    },
+    {
+      "name": "Yogurt greco con fiocchi di mais, banana e noci",
+      "name_en": "Greek yogurt with corn flakes, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 170,
+        "fiocchi_mais_sg_it": 45,
+        "banana_it": 120,
+        "noci_it": 25
+      },
+      "fonte": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
+      "steps": [
+        "Versa lo yogurt greco in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
+        "Aggiungi i fiocchi di mais e mescola piano, perché prendano un po' di umidità senza rompersi.",
+        "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
+        "Trita grossolanamente le noci, così ogni cucchiaio ha una parte croccante.",
+        "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
+        "Lascia riposare 2 min prima di mangiare, così i sapori si uniscono e lo yogurt è meno freddo."
+      ],
+      "steps_en": [
+        "Pour the Greek yogurt into a wide bowl, so the other ingredients spread out evenly.",
+        "Add the corn flakes and stir gently, so they take up a little moisture without breaking.",
+        "Slice the banana only now, because it turns dark if cut too early.",
+        "Roughly chop the walnuts, so every spoonful has something crunchy.",
+        "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
+        "Let it rest for 2 min before eating, so the flavours blend and the yogurt is less cold."
+      ]
+    },
+    {
+      "name": "Yogurt di soia con fiocchi di mais, banana e mandorle",
+      "name_en": "Soy yogurt with corn flakes, banana and almonds",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "frutta",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "yogurt_soia_it": 180,
+        "fiocchi_mais_sg_it": 45,
+        "banana_it": 120,
+        "mandorle_it": 25,
+        "uvetta_it": 20
+      },
+      "fonte": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
+      "steps": [
+        "Versa lo yogurt di soia in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
+        "Aggiungi i fiocchi di mais e mescola piano, perché prendano un po' di umidità senza rompersi.",
+        "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
+        "Trita grossolanamente le mandorle, così ogni cucchiaio ha una parte croccante.",
+        "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
+        "Aggiungi l'uvetta per ultima, perché con la sua dolcezza non serve altro zucchero."
+      ],
+      "steps_en": [
+        "Pour the soy yogurt into a wide bowl, so the other ingredients spread out evenly.",
+        "Add the corn flakes and stir gently, so they take up a little moisture without breaking.",
+        "Slice the banana only now, because it turns dark if cut too early.",
+        "Roughly chop the almonds, so every spoonful has something crunchy.",
+        "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
+        "Add the raisins last, because their sweetness means no extra sugar is needed."
+      ]
+    },
+    {
+      "name": "Pancake di riso e banana",
+      "name_en": "Rice flour and banana pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "frutta",
+        "base_amidacea",
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 75,
+        "uovo_grande_it": 75,
+        "banana_it": 140,
+        "171413": 7,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/",
+      "steps": [
+        "Schiaccia la banana con una forchetta fino a ottenere una purea, perché è lei a dare dolcezza all'impasto.",
+        "Unisci l'uovo alla banana e sbatti bene, così l'impasto prende aria e i pancake restano morbidi.",
+        "Aggiungi la farina di riso poco alla volta con uno o due cucchiai di acqua, finché la pastella scende lenta dal cucchiaio.",
+        "Scalda una padella con l'olio a fuoco medio-basso, perché con il fuoco alto la banana brucia prima che l'interno sia cotto.",
+        "Versa la pastella a cucchiaiate e cuoci 3 min, finché compaiono le bolle in superficie.",
+        "Gira i pancake con una spatola e cuoci altri 2 min, finché anche il secondo lato è dorato.",
+        "Servi i pancake caldi con il miele sopra, perché il calore lo rende più fluido e ne basta poco."
+      ],
+      "steps_en": [
+        "Mash the banana with a fork into a purée, because it is what sweetens the batter.",
+        "Add the egg to the banana and beat well, so the batter takes in air and the pancakes stay soft.",
+        "Add the rice flour a little at a time with one or two spoonfuls of water, until the batter falls slowly from the spoon.",
+        "Heat a pan with the oil over medium-low heat, because on high heat the banana burns before the inside is cooked.",
+        "Drop in spoonfuls of batter and cook for 3 min, until bubbles appear on the surface.",
+        "Turn the pancakes with a spatula and cook for another 2 min, until the second side is golden too.",
+        "Serve the pancakes warm with the honey on top, because the heat makes it runnier and a little is enough."
+      ]
+    },
+    {
+      "name": "Pancake di avena e banana",
+      "name_en": "Oat and banana pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "frutta",
+        "base_amidacea",
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 45,
+        "uovo_grande_it": 90,
+        "banana_it": 130,
+        "171413": 5,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alla-banana-e-farina-davena-senza-zucchero/",
+      "steps": [
+        "Schiaccia la banana con una forchetta fino a ottenere una purea, perché è lei a dare dolcezza all'impasto.",
+        "Unisci l'uovo alla banana e sbatti bene, così l'impasto prende aria e i pancake restano morbidi.",
+        "Aggiungi i fiocchi di avena tritati fini poco alla volta con uno o due cucchiai di acqua, finché la pastella scende lenta dal cucchiaio.",
+        "Scalda una padella con l'olio a fuoco medio-basso, perché con il fuoco alto la banana brucia prima che l'interno sia cotto.",
+        "Versa la pastella a cucchiaiate e cuoci 3 min, finché compaiono le bolle in superficie.",
+        "Gira i pancake con una spatola e cuoci altri 2 min, finché anche il secondo lato è dorato.",
+        "Servi i pancake caldi con il miele sopra, perché il calore lo rende più fluido e ne basta poco."
+      ],
+      "steps_en": [
+        "Mash the banana with a fork into a purée, because it is what sweetens the batter.",
+        "Add the egg to the banana and beat well, so the batter takes in air and the pancakes stay soft.",
+        "Add the finely chopped oats a little at a time with one or two spoonfuls of water, until the batter falls slowly from the spoon.",
+        "Heat a pan with the oil over medium-low heat, because on high heat the banana burns before the inside is cooked.",
+        "Drop in spoonfuls of batter and cook for 3 min, until bubbles appear on the surface.",
+        "Turn the pancakes with a spatula and cook for another 2 min, until the second side is golden too.",
+        "Serve the pancakes warm with the honey on top, because the heat makes it runnier and a little is enough."
+      ]
+    },
+    {
+      "name": "Crespelle di riso con ricotta e marmellata",
+      "name_en": "Rice flour crepes with ricotta and jam",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.2,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 60,
+        "uovo_grande_it": 60,
+        "latte_ps_it": 100,
+        "ricotta_it": 90,
+        "marmellata_it": 10,
+        "171413": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/creandosiimpara/ricetta-crepes-con-farina-di-riso/",
+      "steps": [
+        "Sbatti l'uovo con il latte in una ciotola, così la farina si scioglie poi senza grumi.",
+        "Aggiungi la farina di riso a pioggia mescolando, finché la pastella è liscia e piuttosto liquida.",
+        "Ungi una padella con poco olio e scaldala a fuoco medio, perché la farina di riso si attacca facilmente.",
+        "Versa un mestolo di pastella ruotando la padella e cuoci 2 min, finché i bordi si staccano da soli.",
+        "Gira la crespella e cuoci 1 min, giusto il tempo di asciugare il secondo lato senza seccarla.",
+        "Mentre cuoci le altre crespelle, lavora la ricotta con un cucchiaio per renderla cremosa e facile da spalmare.",
+        "Farcisci con la ricotta e la marmellata e piega in quattro, così il ripieno resta dentro."
+      ],
+      "steps_en": [
+        "Beat the egg with the milk in a bowl, so the flour then dissolves without lumps.",
+        "Sprinkle in the rice flour while stirring, until the batter is smooth and fairly thin.",
+        "Grease a pan with a little oil and heat it over medium heat, because rice flour sticks easily.",
+        "Pour in a ladle of batter while tilting the pan and cook for 2 min, until the edges lift by themselves.",
+        "Turn the crepe and cook for 1 min, just long enough to dry the second side without making it brittle.",
+        "While you cook the other crepes, work the ricotta with a spoon to make it creamy and easy to spread.",
+        "Fill with the ricotta and jam and fold into quarters, so the filling stays inside."
+      ]
+    },
+    {
+      "name": "Yogurt greco con banana e noci",
+      "name_en": "Greek yogurt with banana and walnuts",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 170,
+        "banana_it": 120,
+        "noci_it": 25
+      },
+      "fonte": "https://blog.giallozafferano.it/cucinoperpassione/ricetta-yogurt-greco-e-frutta/",
+      "steps": [
+        "Versa lo yogurt greco in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
+        "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
+        "Trita grossolanamente le noci, così ogni cucchiaio ha una parte croccante.",
+        "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
+        "Lascia riposare 2 min prima di mangiare, così i sapori si uniscono e lo yogurt è meno freddo."
+      ],
+      "steps_en": [
+        "Pour the Greek yogurt into a wide bowl, so the other ingredients spread out evenly.",
+        "Slice the banana only now, because it turns dark if cut too early.",
+        "Roughly chop the walnuts, so every spoonful has something crunchy.",
+        "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
+        "Let it rest for 2 min before eating, so the flavours blend and the yogurt is less cold."
+      ]
+    },
+    {
+      "name": "Yogurt di soia con avena, banana e mandorle",
+      "name_en": "Soy yogurt with oats, banana and almonds",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "yogurt_soia_it": 180,
+        "avena_it": 30,
+        "banana_it": 120,
+        "mandorle_it": 20
+      },
+      "fonte": "https://blog.giallozafferano.it/msp/yogurt-con-avena-croccante-e-frutta/",
+      "steps": [
+        "Versa lo yogurt di soia in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
+        "Aggiungi i fiocchi di avena e mescola piano, perché prendano un po' di umidità senza rompersi.",
+        "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
+        "Trita grossolanamente le mandorle, così ogni cucchiaio ha una parte croccante.",
+        "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
+        "Lascia riposare 2 min prima di mangiare, così i sapori si uniscono e lo yogurt è meno freddo."
+      ],
+      "steps_en": [
+        "Pour the soy yogurt into a wide bowl, so the other ingredients spread out evenly.",
+        "Add the oats and stir gently, so they take up a little moisture without breaking.",
+        "Slice the banana only now, because it turns dark if cut too early.",
+        "Roughly chop the almonds, so every spoonful has something crunchy.",
+        "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
+        "Let it rest for 2 min before eating, so the flavours blend and the yogurt is less cold."
+      ]
+    },
+    {
+      "name": "Pane con ricotta, miele e noci",
+      "name_en": "Bread with ricotta, honey and walnuts",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "ricotta_it": 80,
+        "miele_it": 5,
+        "noci_it": 20
+      },
+      "fonte": "https://blog.giallozafferano.it/msp/pane-tostato-ricotta-frutta-secca/",
+      "steps": [
+        "Lavora la ricotta in una tazza con un cucchiaio per 1 min, così diventa cremosa e si spalma senza rompere il pane.",
+        "Unisci metà del miele alla ricotta, perché distribuito nella crema ne basta davvero poco.",
+        "Taglia il pane a fette non troppo sottili, perché devono reggere la crema senza piegarsi.",
+        "Spalma la ricotta sulle fette fino ai bordi, così ogni morso ha pane e crema insieme.",
+        "Spezza le noci con le mani e distribuiscile sopra, perché a pezzi irregolari restano più croccanti.",
+        "Completa con il miele rimasto a filo e mangia subito, prima che il pane si inumidisca."
+      ],
+      "steps_en": [
+        "Work the ricotta in a cup with a spoon for 1 min, so it turns creamy and spreads without tearing the bread.",
+        "Mix half of the honey into the ricotta, because spread through the cream very little is enough.",
+        "Cut the bread into slices that are not too thin, because they must hold the cream without bending.",
+        "Spread the ricotta right to the edges of the slices, so every bite has bread and cream together.",
+        "Break the walnuts by hand and scatter them on top, because uneven pieces stay crunchier.",
+        "Finish with a drizzle of the remaining honey and eat at once, before the bread gets damp."
+      ]
+    },
+    {
+      "name": "Pane con ricotta e miele",
+      "name_en": "Bread with ricotta and honey",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "ricotta_it": 100,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/msp/pane-tostato-ricotta-frutta-secca/",
+      "steps": [
+        "Lavora la ricotta in una tazza con un cucchiaio per 1 min, così diventa cremosa e si spalma senza rompere il pane.",
+        "Unisci metà del miele alla ricotta, perché distribuito nella crema ne basta davvero poco.",
+        "Taglia il pane a fette non troppo sottili, perché devono reggere la crema senza piegarsi.",
+        "Spalma la ricotta sulle fette fino ai bordi, così ogni morso ha pane e crema insieme.",
+        "Completa con il miele rimasto a filo e mangia subito, prima che il pane si inumidisca."
+      ],
+      "steps_en": [
+        "Work the ricotta in a cup with a spoon for 1 min, so it turns creamy and spreads without tearing the bread.",
+        "Mix half of the honey into the ricotta, because spread through the cream very little is enough.",
+        "Cut the bread into slices that are not too thin, because they must hold the cream without bending.",
+        "Spread the ricotta right to the edges of the slices, so every bite has bread and cream together.",
+        "Finish with a drizzle of the remaining honey and eat at once, before the bread gets damp."
+      ]
+    },
+    {
+      "name": "Pane senza glutine con ricotta e miele",
+      "name_en": "Gluten-free bread with ricotta and honey",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.4,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "ricotta_it": 100,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/msp/pane-tostato-ricotta-frutta-secca/",
+      "steps": [
+        "Lavora la ricotta in una tazza con un cucchiaio per 1 min, così diventa cremosa e si spalma senza rompere il pane.",
+        "Unisci metà del miele alla ricotta, perché distribuito nella crema ne basta davvero poco.",
+        "Taglia il pane a fette non troppo sottili, perché devono reggere la crema senza piegarsi.",
+        "Spalma la ricotta sulle fette fino ai bordi, così ogni morso ha pane e crema insieme.",
+        "Completa con il miele rimasto a filo e mangia subito, prima che il pane si inumidisca."
+      ],
+      "steps_en": [
+        "Work the ricotta in a cup with a spoon for 1 min, so it turns creamy and spreads without tearing the bread.",
+        "Mix half of the honey into the ricotta, because spread through the cream very little is enough.",
+        "Cut the bread into slices that are not too thin, because they must hold the cream without bending.",
+        "Spread the ricotta right to the edges of the slices, so every bite has bread and cream together.",
+        "Finish with a drizzle of the remaining honey and eat at once, before the bread gets damp."
+      ]
+    },
+    {
+      "name": "Pane con fichi secchi e noci",
+      "name_en": "Bread with dried figs and walnuts",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "fichi_secchi_it": 30,
+        "noci_it": 25
+      },
+      "fonte": "https://www.dissapore.com/ricette/ricetta-pane-fichi-e-noci/",
+      "steps": [
+        "Taglia il pane a fette spesse, perché devono fare da base a un ripieno consistente.",
+        "Elimina il picciolo duro dei fichi secchi, che resterebbe fastidioso sotto i denti.",
+        "Apri i fichi a metà con le dita, così si appiattiscono e stanno fermi sul pane.",
+        "Infila un pezzo di noce in ogni fico, perché il croccante della noce bilancia la polpa morbida.",
+        "Disponi i fichi ripieni sul pane e premi leggermente, così non cadono mentre mangi o li porti fuori."
+      ],
+      "steps_en": [
+        "Cut the bread into thick slices, because they must support a substantial filling.",
+        "Remove the hard stem of the dried figs, which would be unpleasant to bite.",
+        "Open the figs in half with your fingers, so they flatten and stay still on the bread.",
+        "Push a piece of walnut into each fig, because its crunch balances the soft flesh.",
+        "Lay the filled figs on the bread and press lightly, so they do not fall while you eat or carry them."
+      ]
+    },
+    {
+      "name": "Pane, olio e pomodoro",
+      "name_en": "Bread with olive oil and tomato",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "170457": 100,
+        "171413": 10,
+        "basilico_it": 2
+      },
+      "fonte": "https://www.linkiesta.it/2021/06/storia-pane-pomodoro-comfort-food/",
+      "steps": [
+        "Taglia il pane a fette spesse circa un dito, così assorbono il succo senza rompersi.",
+        "Dividi il pomodoro a metà e strofinalo sul pane, perché così il succo entra nella mollica.",
+        "Taglia il resto del pomodoro a fette sottili e sistemale sopra, per avere anche un po' di polpa.",
+        "Condisci con l'olio a filo su tutta la superficie, perché è lui a legare pane e pomodoro.",
+        "Spezza il basilico con le mani e aspetta 2 min, così il pane prende il profumo."
+      ],
+      "steps_en": [
+        "Cut the bread into slices about a finger thick, so they soak up the juice without breaking.",
+        "Halve the tomato and rub it over the bread, because this way the juice gets into the crumb.",
+        "Slice the rest of the tomato thinly and lay it on top, to have some of the flesh too.",
+        "Drizzle the oil over the whole surface, because it is what binds bread and tomato.",
+        "Tear the basil by hand and wait 2 min, so the bread takes on its scent."
+      ]
+    },
+    {
+      "name": "Insalata di riso con tonno e cannellini",
+      "name_en": "Rice salad with tuna and cannellini beans",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.4,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 100,
+        "171988": 60,
+        "fagioli_cannellini_it": 100,
+        "170393": 80,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-riso-tonno-e-fagioli/",
+      "steps": [
+        "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero ma ancora sodo al centro.",
+        "Mentre il riso cuoce, taglia le carote a cubetti piccoli, così a crudo restano croccanti ma facili da mangiare.",
+        "Sciacqua i cannellini sotto l'acqua corrente, perché il liquido di conserva renderebbe l'insalata pesante.",
+        "Sgocciola il tonno e sbriciolalo con una forchetta, così si distribuisce in tutto il riso.",
+        "Scola il riso e passalo sotto l'acqua fredda, per fermare la cottura e tenere i chicchi separati.",
+        "Riunisci tutto in una ciotola e condisci con l'olio, mescolando dal basso per non schiacciare i fagioli."
+      ],
+      "steps_en": [
+        "Boil the rice in plenty of water for 15 min, until the grain is tender but still firm in the centre.",
+        "While the rice cooks, cut the carrots into small cubes, so they stay crunchy when raw but easy to eat.",
+        "Rinse the cannellini beans under running water, because the canning liquid would make the salad heavy.",
+        "Drain the tuna and flake it with a fork, so it spreads through all the rice.",
+        "Drain the rice and run it under cold water, to stop the cooking and keep the grains separate.",
+        "Combine everything in a bowl and dress with the oil, stirring from below so the beans are not crushed."
+      ]
+    },
+    {
+      "name": "Riso e lenticchie",
+      "name_en": "Rice and lentils",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 100,
+        "lenticchie_cotte_it": 150,
+        "170393": 50,
+        "passata_pomodoro_it": 80,
+        "169230": 3,
+        "171413": 12
+      },
+      "fonte": "https://www.tavolartegusto.it/ricetta/riso-e-lenticchie",
+      "steps": [
+        "Trita la carota e l'aglio molto fini, perché devono ammorbidirsi in pochi minuti.",
+        "Scalda l'olio in una pentola e fai appassire carota e aglio per 3 min, finché la carota è morbida e profumata.",
+        "Versa la passata e le lenticchie e mescola, così i legumi iniziano a prendere sapore.",
+        "Unisci il riso e copri con acqua calda, perché cuocendo insieme l'amido rende il piatto cremoso.",
+        "Cuoci per 15 min mescolando ogni tanto, finché il riso è tenero e il fondo è denso.",
+        "Spegni e lascia riposare 1 min con il coperchio, così il riso assorbe l'ultimo liquido."
+      ],
+      "steps_en": [
+        "Chop the carrot and garlic very finely, because they must soften in just 3 min.",
+        "Heat the oil in a pot and soften the carrot and garlic for 3 min, until the carrot is tender and fragrant.",
+        "Pour in the tomato passata and the lentils and stir, so the pulses start to take on flavour.",
+        "Add the rice and cover with hot water, because cooking together the starch makes the dish creamy.",
+        "Cook for 15 min, stirring now and then, until the rice is tender and the base is thick.",
+        "Turn off the heat and rest for 1 min with the lid on, so the rice absorbs the last liquid."
+      ]
+    },
+    {
+      "name": "Riso con salmone e zucchine",
+      "name_en": "Rice with salmon and courgettes",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.4,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 100,
+        "173686": 140,
+        "169291": 120,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/letortedigessica/ricetta-insalata-di-riso-con-salmone-e-zucchine/",
+      "steps": [
+        "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero ma ancora sodo al centro.",
+        "Mentre il riso cuoce, taglia le zucchine a mezze rondelle sottili, così sono pronte in 5 min.",
+        "Taglia il salmone a cubetti di circa 2 cm, perché piccoli e uguali cuociono tutti insieme.",
+        "Mentre il riso finisce di cuocere, rosola le zucchine nell'olio per 5 min a fuoco vivo, finché sono dorate ma ancora sode.",
+        "Unisci il salmone e cuoci 4 min senza mescolare troppo, finché è opaco e si sfalda con la forchetta.",
+        "Scola il riso e saltalo in padella 1 min con un cucchiaio della sua acqua, che lega tutto il condimento."
+      ],
+      "steps_en": [
+        "Boil the rice in plenty of water for 15 min, until the grain is tender but still firm in the centre.",
+        "While the rice cooks, slice the courgettes into thin half-moons, so they are ready in 5 min.",
+        "Cut the salmon into cubes of about 2 cm, because small, even pieces all cook together.",
+        "While the rice finishes cooking, brown the courgettes in the oil for 5 min over high heat, until golden but still firm.",
+        "Add the salmon and cook for 4 min without stirring too much, until it is opaque and flakes with a fork.",
+        "Drain the rice and toss it in the pan for 1 min with a spoonful of its water, which binds the sauce."
+      ]
+    },
+    {
+      "name": "Riso e piselli",
+      "name_en": "Rice and peas",
+      "meal_slot": "primo",
+      "prep_min": 25,
+      "tecnica": "semplice",
+      "health_score": 8.2,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 100,
+        "piselli_surgelati_it": 150,
+        "parmigiano_it": 20,
+        "170000": 30,
+        "171413": 10
+      },
+      "fonte": "https://blog.giallozafferano.it/ricettechepassione/ricetta-riso-e-piselli/",
+      "steps": [
+        "Trita la cipolla molto fine, perché deve sciogliersi nel riso senza sentirsi sotto i denti.",
+        "Scalda l'olio in una pentola e fai appassire la cipolla per 3 min, finché diventa trasparente.",
+        "Unisci i piselli ancora surgelati e lasciali insaporire 2 min, così perdono l'acqua in eccesso.",
+        "Versa il riso e mescola 1 min, perché tostandosi appena tiene meglio la cottura.",
+        "Copri con acqua calda e cuoci 16 min, aggiungendone altra quando serve, finché il riso è tenero e cremoso.",
+        "Spegni e manteca con il parmigiano, che fuori dal fuoco si scioglie senza fare fili."
+      ],
+      "steps_en": [
+        "Chop the onion very finely, because it must melt into the rice without being noticed.",
+        "Heat the oil in a pot and soften the onion for 3 min, until it turns translucent.",
+        "Add the peas still frozen and let them take on flavour for 2 min, so they lose their excess water.",
+        "Pour in the rice and stir for 1 min, because lightly toasted grains hold their shape better.",
+        "Cover with hot water and cook for 16 min, adding more when needed, until the rice is tender and creamy.",
+        "Turn off the heat and stir in the parmesan, which melts off the heat without turning stringy."
+      ]
+    },
+    {
+      "name": "Pasta con sgombro e pomodorini",
+      "name_en": "Pasta with mackerel and cherry tomatoes",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.2,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "base_amidacea",
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 100,
+        "sgombro_it": 120,
+        "pomodorini_it": 150,
+        "169230": 3,
+        "171413": 10
+      },
+      "fonte": "https://blog.giallozafferano.it/azuccherozero/ricetta-pasta-con-sgombro-e-pomodorini/",
+      "steps": [
+        "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+        "Mentre l'acqua si scalda, controlla i filetti di sgombro e togli le spine, che si sentono bene con le dita.",
+        "Mentre la pasta cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+        "Aggiungi i pomodorini tagliati a metà e cuoci 4 min, finché si ammorbidiscono e rilasciano il succo.",
+        "Unisci lo sgombro a pezzi e cuoci 5 min, finché la polpa è opaca e si sfalda con la forchetta.",
+        "Scola la pasta nella padella e saltala 1 min, così il sugo di pesce la avvolge tutta."
+      ],
+      "steps_en": [
+        "Boil the pasta in plenty of water for 10 min, slightly less than stated, because it finishes cooking in the sauce.",
+        "While the water heats, check the mackerel fillets and remove the bones, which you can feel with your fingers.",
+        "While the pasta cooks, warm the oil with the crushed garlic for 1 min, so it is fragrant without burning.",
+        "Add the halved cherry tomatoes and cook for 4 min, until they soften and release their juice.",
+        "Add the mackerel in pieces and cook for 5 min, until the flesh is opaque and flakes with a fork.",
+        "Drain the pasta into the pan and toss for 1 min, so the fish sauce coats it all."
+      ]
+    },
+    {
+      "name": "Pasta e piselli",
+      "name_en": "Pasta and peas",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.2,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 100,
+        "piselli_surgelati_it": 160,
+        "170000": 40,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-e-piselli/",
+      "steps": [
+        "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
+        "Scalda l'olio in una pentola e fai appassire la cipolla per 3 min, finché è trasparente.",
+        "Aggiungi i piselli e cuoci 3 min, perché devono scongelarsi prima di ricevere la pasta.",
+        "Unisci la pasta corta e copri con acqua calda, così l'amido resta nel piatto e lo rende cremoso.",
+        "Cuoci per 10 min mescolando spesso, finché la pasta è tenera e il fondo si è addensato.",
+        "Schiaccia una parte dei piselli contro la pentola, perché la loro crema lega la pasta."
+      ],
+      "steps_en": [
+        "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
+        "Heat the oil in a pot and soften the onion for 3 min, until it is translucent.",
+        "Add the peas and cook for 3 min, because they must thaw before the pasta goes in.",
+        "Add the short pasta and cover with hot water, so the starch stays in the dish and makes it creamy.",
+        "Cook for 10 min, stirring often, until the pasta is tender and the base has thickened.",
+        "Crush some of the peas against the pot, because their cream binds the pasta."
+      ]
+    },
+    {
+      "name": "Pasta con ricotta e noci",
+      "name_en": "Pasta with ricotta and walnuts",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.6,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 100,
+        "ricotta_it": 90,
+        "noci_it": 20,
+        "171413": 5
+      },
+      "fonte": "https://www.dissapore.com/ricette/pasta-ricotta-e-noci/",
+      "steps": [
+        "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+        "Mentre la pasta cuoce, trita le noci grossolanamente, così restano croccanti nella crema.",
+        "Metti la ricotta in una ciotola con l'olio e lavorala con una forchetta, finché non ha più grumi.",
+        "Aggiungi due cucchiai di acqua della pasta alla ricotta, perché l'amido la trasforma in una crema fluida.",
+        "Scola la pasta nella ciotola e mescola lontano dal fuoco, così la ricotta non si straccia.",
+        "Unisci le noci all'ultimo momento, perché nella crema calda perderebbero la loro croccantezza."
+      ],
+      "steps_en": [
+        "Boil the pasta in plenty of water for 10 min, slightly less than stated, because it finishes cooking in the sauce.",
+        "While the pasta cooks, roughly chop the walnuts, so they stay crunchy in the cream.",
+        "Put the ricotta in a bowl with the oil and work it with a fork, until no lumps are left.",
+        "Add two spoonfuls of pasta water to the ricotta, because the starch turns it into a runny cream.",
+        "Drain the pasta into the bowl and stir away from the heat, so the ricotta does not split.",
+        "Add the walnuts at the last moment, because in the hot cream they would lose their crunch."
+      ]
+    },
+    {
+      "name": "Pasta e fagioli veloce",
+      "name_en": "Quick pasta and beans",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.4,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "fagioli_borlotti_it": 170,
+        "passata_pomodoro_it": 80,
+        "170393": 30,
+        "170000": 30,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/melacannellaefantasia/pasta-e-fagioli-cremosa-ricetta-veloce/",
+      "steps": [
+        "Trita la cipolla e la carota fini, così il soffritto cuoce in fretta e si scioglie nella minestra.",
+        "Scalda l'olio in una pentola e fai appassire il trito per 4 min, finché è morbido e dorato.",
+        "Schiaccia un terzo dei fagioli con una forchetta, perché la loro crema addensa il piatto.",
+        "Aggiungi tutti i fagioli, la passata e un mestolo di acqua calda, e porta a bollore per 3 min.",
+        "Unisci la pasta corta e cuoci 10 min mescolando spesso, finché è tenera e il fondo è cremoso.",
+        "Lascia riposare 2 min fuori dal fuoco, perché la pasta e fagioli si addensa mentre si intiepidisce."
+      ],
+      "steps_en": [
+        "Chop the onion and carrot finely, so the base cooks quickly and melts into the soup.",
+        "Heat the oil in a pot and soften the chopped vegetables for 4 min, until tender and golden.",
+        "Mash a third of the beans with a fork, because their cream thickens the dish.",
+        "Add all the beans, the tomato passata and a ladle of hot water, and bring to the boil for 3 min.",
+        "Add the short pasta and cook for 10 min, stirring often, until it is tender and the base is creamy.",
+        "Rest for 2 min off the heat, because pasta and beans thickens as it cools slightly."
+      ]
+    },
+    {
+      "name": "Insalata di radicchio e noci",
+      "name_en": "Radicchio and walnut salad",
+      "meal_slot": "contorno",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "radicchio_it": 110,
+        "noci_it": 20,
+        "171413": 8,
+        "aceto_vino_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/catiaincucina/insalata-di-radicchio-rosso-e-noci/",
+      "steps": [
+        "Sfoglia il radicchio e lavalo in acqua fredda, che lo rende più croccante e meno amaro.",
+        "Asciuga bene le foglie con un telo, perché se sono bagnate il condimento scivola via.",
+        "Taglia il radicchio a strisce sottili, così l'amaro si sente meno in ogni boccone.",
+        "Spezza le noci con le mani, perché a pezzi irregolari si distribuiscono meglio tra le foglie.",
+        "Condisci con olio e aceto solo al momento di mangiare, altrimenti le foglie si ammosciano."
+      ],
+      "steps_en": [
+        "Separate the radicchio leaves and wash them in cold water, which makes them crisper and less bitter.",
+        "Dry the leaves well with a cloth, because if they are wet the dressing slides off.",
+        "Cut the radicchio into thin strips, so the bitterness is milder in every bite.",
+        "Break the walnuts by hand, because uneven pieces spread better among the leaves.",
+        "Dress with oil and vinegar only when you are about to eat, otherwise the leaves wilt."
+      ]
+    },
+    {
+      "name": "Insalata di finocchi, arance e noci",
+      "name_en": "Fennel, orange and walnut salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "finocchi_it": 150,
+        "arancia_it": 80,
+        "noci_it": 20,
+        "171413": 8
+      },
+      "fonte": "https://blog.giallozafferano.it/fablesucre/insalata-di-finocchi-arance-e-noci/",
+      "steps": [
+        "Pulisci i finocchi eliminando la parte esterna dura, che resterebbe filosa anche tagliata sottile.",
+        "Affetta i finocchi il più sottile possibile, perché così sono croccanti e prendono bene il condimento.",
+        "Sbuccia l'arancia togliendo anche la pellicina bianca, che darebbe un gusto amaro.",
+        "Taglia l'arancia a spicchi sopra la ciotola, così il succo che cade diventa parte del condimento.",
+        "Spezza le noci e uniscile ai finocchi, per dare una nota croccante e più sostanza.",
+        "Condisci con l'olio e mescola subito prima di servire, perché il finocchio tagliato tende a scurirsi."
+      ],
+      "steps_en": [
+        "Clean the fennel by removing the tough outer layer, which would stay stringy even when sliced thin.",
+        "Slice the fennel as thinly as possible, because this way it is crunchy and takes the dressing well.",
+        "Peel the orange and remove the white pith too, which would give a bitter taste.",
+        "Cut the orange into segments over the bowl, so the juice that falls becomes part of the dressing.",
+        "Break the walnuts and add them to the fennel, for a crunchy note and more substance.",
+        "Dress with the oil and toss just before serving, because cut fennel tends to darken."
+      ]
+    },
+    {
+      "name": "Couscous con tonno e ceci",
+      "name_en": "Couscous with tuna and chickpeas",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.2,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "couscous_integrale_it": 100,
+        "171988": 60,
+        "ceci_scatola_sciacquati_it": 100,
+        "pomodorini_it": 100,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/cucinadichicca/cous-cous-con-tonno-e-ceci/",
+      "steps": [
+        "Versa il couscous in una ciotola larga, perché deve gonfiarsi senza restare compresso.",
+        "Copri il couscous con acqua appena arrivata a bollore e chiudi con un piatto per 5 min, finché è tenero.",
+        "Mentre il couscous si gonfia, taglia i pomodorini in quattro, così rilasciano un po' di succo.",
+        "Sciacqua i ceci e sgocciola il tonno, perché il loro liquido coprirebbe gli altri sapori.",
+        "Sgrana il couscous con una forchetta insieme all'olio, che tiene i granelli separati.",
+        "Unisci ceci, tonno e pomodorini e mescola, poi aspetta 2 min perché il couscous si insaporisca."
+      ],
+      "steps_en": [
+        "Pour the couscous into a wide bowl, because it must swell without being packed tight.",
+        "Cover the couscous with water that has just come to the boil and close with a plate for 5 min, until tender.",
+        "While the couscous swells, cut the cherry tomatoes into quarters, so they release a little juice.",
+        "Rinse the chickpeas and drain the tuna, because their liquid would cover the other flavours.",
+        "Fluff the couscous with a fork together with the oil, which keeps the grains separate.",
+        "Add the chickpeas, tuna and cherry tomatoes and stir, then wait 2 min for the couscous to take on flavour."
+      ]
+    },
+    {
+      "name": "Riso con ceci e spinaci",
+      "name_en": "Rice with chickpeas and spinach",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 100,
+        "ceci_scatola_sciacquati_it": 140,
+        "spinaci_it": 100,
+        "169230": 3,
+        "171413": 12
+      },
+      "fonte": "https://maniinpasta-uk.blogspot.com/2017/03/riso-con-spinaci-e-ceci-spinach-and.html",
+      "steps": [
+        "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero ma ancora sodo al centro.",
+        "Mentre il riso cuoce, scalda l'olio con l'aglio per 1 min, così profuma senza diventare amaro.",
+        "Aggiungi i ceci sciacquati e falli rosolare 4 min, finché sono dorati e un po' croccanti fuori.",
+        "Unisci gli spinaci e cuoci 3 min, finché appassiscono e l'acqua che rilasciano è evaporata.",
+        "Scola il riso tenendo da parte un po' della sua acqua, che serve a legare il condimento.",
+        "Versa il riso in padella e mescola 1 min con un cucchiaio di quell'acqua, finché è lucido."
+      ],
+      "steps_en": [
+        "Boil the rice in plenty of water for 15 min, until the grain is tender but still firm in the centre.",
+        "While the rice cooks, warm the oil with the garlic for 1 min, so it is fragrant without turning bitter.",
+        "Add the rinsed chickpeas and brown them for 4 min, until golden and a little crisp outside.",
+        "Add the spinach and cook for 3 min, until it wilts and the water it releases has evaporated.",
+        "Drain the rice, keeping a little of its water, which is needed to bind the dish.",
+        "Tip the rice into the pan and stir for 1 min with a spoonful of that water, until it is glossy."
+      ]
+    },
+    {
+      "name": "Insalata di riso con uova e piselli",
+      "name_en": "Rice salad with eggs and peas",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.2,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [
+        "piano cottura"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 100,
+        "uovo_grande_it": 100,
+        "piselli_surgelati_it": 80,
+        "170393": 60,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/dulcisinforno/insalata-di-riso/",
+      "steps": [
+        "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero ma ancora sodo al centro.",
+        "Mentre il riso cuoce, metti le uova in acqua che bolle e lasciale 9 min, finché il tuorlo è sodo.",
+        "Aggiungi i piselli all'acqua del riso negli ultimi 4 min, così usi una pentola sola e restano verdi.",
+        "Mentre le uova cuociono, taglia le carote a cubetti piccoli, che a crudo danno croccantezza.",
+        "Scola riso e piselli e passali sotto l'acqua fredda, per fermare la cottura e separare i chicchi.",
+        "Sguscia le uova sotto l'acqua corrente e tagliale a spicchi, così non si sbriciolano nel riso.",
+        "Condisci riso, piselli e carote con l'olio e metti le uova sopra, per tenerle intere."
+      ],
+      "steps_en": [
+        "Boil the rice in plenty of water for 15 min, until the grain is tender but still firm in the centre.",
+        "While the rice cooks, put the eggs in boiling water and leave them for 9 min, until the yolk is firm.",
+        "Add the peas to the rice water for the last 4 min, so you use a single pot and they stay green.",
+        "While the eggs cook, cut the carrots into small cubes, which add crunch when raw.",
+        "Drain the rice and peas and run them under cold water, to stop the cooking and separate the grains.",
+        "Peel the eggs under running water and cut them into wedges, so they do not crumble into the rice.",
+        "Dress the rice, peas and carrots with the oil and lay the eggs on top, to keep them whole."
+      ]
+    }
+  ]
 }
