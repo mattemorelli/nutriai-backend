@@ -1920,5 +1920,126 @@
    ],
    "max_g": 15
   }
+ },
+ "regole_pasti": {
+  "_fonti": "ufficiale = CREA, Dossier Linee guida 2017, cap. 10 (ripartizione dei pasti) e SINU, LARN, Standard quantitativi delle porzioni 2024. adattamento = scelta nostra approvata da Matteo il 24/12/2026 (dati/notte/REGOLE-PASTI.md).",
+  "percentuali": {
+   "ufficiale": {
+    "colazione": [
+     15,
+     20
+    ],
+    "spuntino": [
+     5,
+     5
+    ],
+    "pranzo": [
+     35,
+     40
+    ],
+    "cena": [
+     30,
+     35
+    ]
+   },
+   "adattamento": {
+    "colazione": [
+     13,
+     22
+    ],
+    "spuntino": [
+     5,
+     10
+    ],
+    "pranzo": [
+     30,
+     40
+    ],
+    "cena": [
+     25,
+     35
+    ]
+   },
+   "colazione_media_settimana": [
+    15,
+    20
+   ],
+   "spuntino_max_alto": 12,
+   "spuntino_alto_da_kcal": 2800,
+   "divisore_spuntini": {
+    "0": 90,
+    "1": 95
+   }
+  },
+  "quantita_pasto_g": {
+   "ufficiale": {
+    "verdura": 200,
+    "insalata_foglia": 80,
+    "cereali_crudi": 80,
+    "legumi_pronti": 150,
+    "frutta_fresca": 150,
+    "frutta_secca": 30
+   },
+   "adattamento": {
+    "verdura": 300,
+    "insalata_foglia": 160,
+    "cereali_crudi": 110,
+    "legumi_pronti": 200,
+    "frutta_fresca": 225
+   },
+   "da_3300": {
+    "cereali_crudi": 145,
+    "legumi_pronti": 250
+   },
+   "da_4000": {
+    "cereali_crudi": 160
+   },
+   "frutta_secca_giorno": 30
+  },
+  "insalate_foglia": [
+   "rucola_it",
+   "valeriana_it",
+   "radicchio_it",
+   "scarola_it",
+   "indivia_it"
+  ],
+  "non_legumi_pronti": [
+   "latte_soia_it",
+   "yogurt_soia_it"
+  ],
+  "peso_pasto_g": {
+   "adattamento": [
+    {
+     "kcal_sotto": 1750,
+     "g": 650
+    },
+    {
+     "kcal_fino_a": 2250,
+     "g": 750
+    },
+    {
+     "kcal_sotto": 2800,
+     "g": 800
+    },
+    {
+     "g": 950
+    }
+   ],
+   "zuppa_in_piu": 150
+  },
+  "proteine_pranzo_cena_quota_minimo": 0.25,
+  "solo_senza_glutine": [
+   "pane_senza_glutine_it",
+   "fette_biscottate_sg_it"
+  ],
+  "zuppe": {
+   "11111111-0001-0001-0001-000000000001": "Pasta e ceci",
+   "d3c6cf5e-69e5-4683-abd3-85d86d8f830a": "Zuppa di lenticchie",
+   "00b9ee9a-6568-5be5-a275-cb6823d8ec0f": "Pasta e fagioli veloce"
+  },
+  "conversioni_in_pronto_o_crudo": {
+   "fave_secche_it": 2.5,
+   "riso_integrale_cotto_it": 0.4
+  }
  }
 }

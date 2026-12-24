@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {valuta, regole} = require('../buon-senso');
+const {base: valuta, regole} = require('../buon-senso');
 const {fotografiaCorrente} = require('../catalogo-corrente');
 const {carica} = require('../util');
 const foto = carica(fotografiaCorrente());

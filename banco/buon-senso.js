@@ -1,8 +1,10 @@
 'use strict';
 // Giudice di buon senso, separato dagli altri: guarda solo se il cibo è vero e in quantità normali.
 // Non usa il codice del generatore. Criteri e fonti in buon-senso.json.
+// Le regole dei pasti di Matteo (percentuali, quantità sommate, stagione) stanno in regole-pasti.js.
 
 const regole = require('./buon-senso.json');
+const {valuta: regolePasti} = require('./regole-pasti');
 const PASTI = Object.keys(regole.kcal_minime);
 const EPS = 1e-6;
 
@@ -13,7 +15,7 @@ function proteineMassime(p) {
 }
 
 /** Bocciature di un piano. `foto` è la fotografia del catalogo usata per generarlo. */
-function valuta(profilo, piano, foto) {
+function base(profilo, piano, foto) {
   const bocciature = [];
   const alimenti = new Map(foto.tabelle.foods.righe.map(f => [f.id, f]));
   const no = (criterio, dati) => bocciature.push({criterio, ...dati});
@@ -42,4 +44,6 @@ function valuta(profilo, piano, foto) {
   return bocciature;
 }
 
-module.exports = {valuta, proteineMassime, regole};
+const valuta = (profilo, piano, foto) => [...base(profilo, piano, foto), ...regolePasti(profilo, piano, foto)];
+
+module.exports = {valuta, base, proteineMassime, regole};

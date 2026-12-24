@@ -1,0 +1,89 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {valuta} = require('../regole-pasti');
+const {valuta: buonSenso, regole} = require('../buon-senso');
+const {fotografiaCorrente} = require('../catalogo-corrente');
+const {carica} = require('../util');
+const foto = carica(fotografiaCorrente());
+const persona = {peso_kg:60, altezza_cm:170, eta:30, kcal:2000, vincoli:[]};
+const cibo = o => Object.entries(o).map(([food_id, grammi]) => ({food_id, grammi}));
+const pasto = (tipo, ingredienti, dish_id = 'prova') => ({tipo, piatti:[{dish_id, nome:'Prova', ingredienti:cibo(ingredienti)}]});
+const colazione = o => pasto('colazione', o ?? {latte_ps_it:250, fette_biscottate_it:30, mela_it:150});
+const pranzo = o => pasto('pranzo', o ?? {'169736':110, passata_pomodoro_it:100, ceci_scatola_sciacquati_it:120, '171413':15});
+const cena = o => pasto('cena', o ?? {'171077':150, '170393':200, pane_comune_crea:60, '171413':20});
+const spuntino = o => pasto('spuntino', o ?? {'171304':100, mela_it:50});
+const giornata = (...pasti) => ({inizio_settimana:'2026-12-21', copertura:{scelta:'tutti'}, giorni:[{giorno:1, pasti}]});
+const criteri = (piano, p = persona) => valuta(p, piano, foto).map(b => b.criterio+(b.criterio === 'quantita_pasto' ? ' '+b.alimento : ''));
+const normale = () => giornata(colazione(), pranzo(), cena({'171077':150, '170393':200, pane_comune_crea:60, '171413':15, '170028':80}), spuntino(), spuntino());
+
+test('una giornata normale passa e il giudice di buon senso usa anche queste regole', () => {
+  assert.deepEqual(criteri(normale()), []);
+  const p = normale();
+  p.giorni[0].pasti[4] = spuntino({noci_it:30, '171304':250});
+  assert.ok(buonSenso(persona, p, foto).some(b => b.criterio === 'percentuale_spuntino'));
+});
+test('percentuali di ogni pasto, spuntino mai sopra la colazione', () => {
+  assert.ok(criteri(giornata(colazione({latte_ps_it:200, mela_it:100}))).includes('percentuale_colazione'));
+  assert.ok(criteri(giornata(pranzo({'169736':60}))).includes('percentuale_pranzo'));
+  assert.ok(criteri(giornata(cena({'169736':200, '171413':15}))).includes('percentuale_cena'));
+  assert.ok(criteri(giornata(spuntino({mela_it:100}))).includes('percentuale_spuntino'));
+  const p = giornata(colazione({latte_ps_it:250, fette_biscottate_it:30, mela_it:50}), spuntino({noci_it:30, mela_it:150}), spuntino());
+  assert.ok(criteri(p, {...persona, kcal:2900}).includes('spuntino_sopra_colazione'));
+});
+test('con meno di due spuntini i limiti crescono solo se la settimana è completa', () => {
+  // 41% a pranzo: sopra 40, sotto 40/0,95.
+  const grande = pranzo({'169736':110, ceci_scatola_sciacquati_it:200, '171413':15, passata_pomodoro_it:100});
+  const kcal = 2065;
+  const fuori = p => criteri(p, {...persona, kcal}).includes('percentuale_pranzo');
+  assert.equal(fuori(giornata(grande, spuntino(), spuntino())), true);
+  assert.equal(fuori(giornata(grande, spuntino())), false);
+  const scelti = giornata(grande);
+  scelti.copertura.scelta = 'solo_pranzo';
+  assert.equal(fuori(scelti), true);
+});
+test('le quantità si sommano su tutti i piatti del pasto', () => {
+  const p = giornata(pranzo({'170393':200}));
+  p.giorni[0].pasti[0].piatti.push({dish_id:'altro', nome:'Altro', ingredienti:cibo({passata_pomodoro_it:150})});
+  assert.ok(criteri(p).includes('quantita_pasto verdura'));
+  assert.ok(criteri(giornata(cena({rucola_it:90, valeriana_it:80}))).includes('quantita_pasto insalata_foglia'));
+  assert.ok(criteri(giornata(cena({'169736':70, '168877':50}))).includes('quantita_pasto cereali_crudi'));
+  assert.ok(criteri(giornata(cena({fave_secche_it:85}))).includes('quantita_pasto legumi_pronti'));
+  assert.ok(criteri(giornata(cena({uovo_grande_it:110}))).includes('quantita_pasto uova'));
+  const alto = {...persona, kcal:3400};
+  assert.ok(!criteri(giornata(cena({'169736':140})), alto).includes('quantita_pasto cereali_crudi'));
+  assert.ok(criteri(giornata(cena({'169736':150})), alto).includes('quantita_pasto cereali_crudi'));
+  assert.ok(criteri(giornata(colazione({noci_it:20}), spuntino({mandorle_it:20}))).includes('frutta_secca_giorno'));
+});
+test('peso del pasto, con 150 g in più per le zuppe', () => {
+  const grammi = {'170393':300, '170028':250, '171077':150, passata_pomodoro_it:100};
+  assert.ok(criteri(giornata(pasto('pranzo', grammi))).includes('peso_pasto'));
+  assert.ok(!criteri(giornata(pasto('pranzo', grammi, '11111111-0001-0001-0001-000000000001'))).includes('peso_pasto'));
+});
+test('proteine sufficienti sia a pranzo sia a cena', () => {
+  assert.ok(criteri(giornata(cena({'168877':100, '171413':15}))).includes('proteine_pasto'));
+});
+test('frutta solo nei suoi mesi e mai senza mesi approvati', () => {
+  assert.ok(criteri(giornata(colazione({latte_ps_it:250, avena_it:30, pesche_it:150}))).includes('frutta_fuori_stagione'));
+  assert.ok(criteri(giornata(colazione({latte_ps_it:250, avena_it:30, ciliegie_it:150}))).includes('frutta_senza_mesi'));
+  const estate = giornata(colazione({latte_ps_it:250, avena_it:30, pesche_it:150}));
+  estate.inizio_settimana = '2026-07-06';
+  assert.ok(!criteri(estate).includes('frutta_fuori_stagione'));
+});
+test('versioni senza glutine e relativa scritta solo a chi evita il glutine', () => {
+  const p = giornata(colazione({latte_ps_it:250, fette_biscottate_sg_it:30, mela_it:150}));
+  assert.ok(criteri(p).includes('senza_glutine_a_tutti'));
+  assert.ok(!criteri(p, {...persona, vincoli:[{tipo:'intolleranza', categoria:'glutine'}]}).includes('senza_glutine_a_tutti'));
+  const nome = giornata(colazione({latte_ps_it:250, fiocchi_mais_sg_it:30, mela_it:150}));
+  assert.ok(!criteri(nome).includes('senza_glutine_a_tutti'));
+  nome.giorni[0].pasti[0].piatti[0].nome = 'Fiocchi di mais senza glutine';
+  assert.ok(criteri(nome).includes('senza_glutine_a_tutti'));
+});
+test('la media settimanale della colazione resta fra 15 e 20%', () => {
+  const p = giornata(colazione(), spuntino(), spuntino());
+  assert.ok(criteri(p).includes('colazione_media') === false);
+  assert.ok(criteri(p, {...persona, kcal:2300}).includes('colazione_media'));
+});
+test('i numeri del giudice sono uguali a quelli del generatore', () => {
+  assert.deepEqual(regole.regole_pasti, carica('generatore-py/dati/regole-pasti.json'));
+});
