@@ -76,7 +76,7 @@ def completa(w,giorni,cache,rcache):
         if attivo('ingrediente_giornaliero') and any(n>R.INGREDIENTE_PORTATE_MAX for n in foods.values()):return False
         for p,pp in dd['pasti'].items():
             tipo='spuntino' if p.startswith('spuntino') else p
-            if attivo('tempo') and sum(0 if v.ricetta.pronto else v.ricetta.riga['prep_min'] for v in pp)>minuti_pasto(tipo,dd['g'],w.profilo):return False
+            if attivo('tempo') and sum(w.minuti(v.ricetta,dd['g']) for v in pp)>minuti_pasto(tipo,dd['g'],w.profilo):return False
             if tipo in ('pranzo','cena') and not any('verdura' in (v.ricetta.riga.get('ruoli_coperti') or []) for v in pp):return False
         return nuovo['kcal']>prima['kcal']+.01
     from .bilancia_suggerimento import bilancia
@@ -125,7 +125,7 @@ def completa(w,giorni,cache,rcache):
                             # compare già due volte può permettere uno spuntino
                             # più energetico, con saldo complessivo positivo.
                             conflitti={f for f,n in Counter(f for v in dd['vs'] for f in prop(v)[2]).items() if n>2}
-                            troppo_lungo=attivo('tempo') and sum(0 if v.ricetta.pronto else v.ricetta.riga['prep_min'] for v in dd['pasti'][p])>minuti_pasto('spuntino' if p.startswith('spuntino') else p,dd['g'],w.profilo)
+                            troppo_lungo=attivo('tempo') and sum(w.minuti(v.ricetta,dd['g']) for v in dd['pasti'][p])>minuti_pasto('spuntino' if p.startswith('spuntino') else p,dd['g'],w.profilo)
                             if conflitti or troppo_lungo:
                                 base_vs=dd['vs'];base_pasti=dd['pasti'];base_q=dd['q'];base_oli=dd['oli']
                                 for victim in base_vs:
@@ -135,7 +135,7 @@ def completa(w,giorni,cache,rcache):
                                         if vv.ricetta.riga['meal_slot']!=victim.ricetta.riga['meal_slot'] or vv.ricetta.gruppo_contorno!=victim.ricetta.gruppo_contorno or prop(vv)[3]!=prop(victim)[3] or prop(vv)[2].intersection(conflitti) or (victim.pasto=='cena' and prop(vv)[4]):continue
                                         if attivo('ripetizioni') and (up or vv.ricetta.riga['meal_slot'] in ('primo','secondo')) and usi[vv.ricetta.riga['id']]:continue
                                         if ('proteina_principale' in (vv.ricetta.riga.get('ruoli_coperti') or []))!=('proteina_principale' in (victim.ricetta.riga.get('ruoli_coperti') or [])):continue
-                                        if troppo_lungo and victim.pasto==p and sum(0 if z.ricetta.pronto else z.ricetta.riga['prep_min'] for z in base_pasti[p] if z.scelta.index!=victim.scelta.index)+(0 if vv.ricetta.pronto else vv.ricetta.riga['prep_min'])>minuti_pasto('spuntino' if p.startswith('spuntino') else p,dd['g'],w.profilo):continue
+                                        if troppo_lungo and victim.pasto==p and sum(w.minuti(z.ricetta,dd['g']) for z in base_pasti[p] if z.scelta.index!=victim.scelta.index)+w.minuti(vv.ricetta,dd['g'])>minuti_pasto('spuntino' if p.startswith('spuntino') else p,dd['g'],w.profilo):continue
                                         hhi=cache[vv.scelta.index][0]
                                         if not up:
                                             for ii in vv.ricetta.ingredienti:

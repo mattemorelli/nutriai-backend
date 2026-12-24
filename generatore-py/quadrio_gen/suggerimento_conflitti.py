@@ -22,7 +22,7 @@ def prepara(w,attivi):
             if 'scelte_utente' in attivi and any(i['food_id'] in w.vietati for i in r.ingredienti):continue
             if 'solo_italia' in attivi and not ('it' in (d.get('mercati') or []) and (d['paese']=='italia' or d['paese'] in R.GENERICI and d['profilo']=='neutro')):continue
             if 'pane' in attivi and p=='colazione' and any(w.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):continue
-            if 'tempo' in attivi and (0 if r.pronto else d['prep_min'])>minuti_pasto('spuntino' if p.startswith('spuntino') else p,g,w.profilo):continue
+            if 'tempo' in attivi and w.minuti(r,g)>minuti_pasto('spuntino' if p.startswith('spuntino') else p,g,w.profilo):continue
             if 'trasportabili' in attivi and p=='pranzo' and pranzo_fuori_il(w.profilo,g) and d.get('trasportabile') is not True:continue
             massimo=R.PORZIONE_MAX
             for i in r.ingredienti:

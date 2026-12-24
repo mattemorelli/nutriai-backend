@@ -10,6 +10,11 @@ from .modello import proteine_minime
 from . import regole as R
 
 
+def minuti_da_cucinare(piatti):
+    """Un avanzo si scalda e basta, come nel modello e nel giudice."""
+    return sum(0 if d['avanzo'] else d['minuti'] for d in piatti)
+
+
 def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo,kcal, *, calorie_modificabili=None):
     out={'versione_formato':1,'esito':'piano' if scelte is not None else 'impossibile','ricerca_esaurita':esaurita,'motivo':None,'gradino':{'id':'nessun_allentamento','soglia_salute':None} if scelte is not None else None,'concessioni':[],'tempo_ms':0,'seme':seme,'protein_g_min':protein_g_min,'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT 9.15.6755','settimana':diagnostica,'olio':[]}}
     if scelte is None:
@@ -74,7 +79,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             m['modello']=modello(m['piatti']) if m['tipo'] in ('pranzo','cena') else m['tipo']
             if m['tipo'] in ('pranzo','cena') and m['modello'] not in ('piatto_unico','completo','secondo_contorno'):raise ValueError('Ricontrollo esatto: modello')
             completi+=m['modello']=='completo'
-            if sum(d['minuti'] for d in m['piatti'])>minuti_pasto(m['tipo'],n,profilo):raise ValueError('Ricontrollo esatto: minuti')
+            if minuti_da_cucinare(m['piatti'])>minuti_pasto(m['tipo'],n,profilo):raise ValueError('Ricontrollo esatto: minuti')
             olio_p=F(0);pane_p=F(0);frutta_p=F(0)
             for d in m['piatti']:
                 fattore=F(d['fattore_scala']['numeratore'],d['fattore_scala']['denominatore'])

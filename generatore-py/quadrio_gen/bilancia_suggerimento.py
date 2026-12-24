@@ -21,7 +21,7 @@ def bilancia(w,giorni,cache,rcache):
         if sum(float(c)*d['q'][v.scelta.index]/R.FATTORE_SCALA for v in d['vs'] for _,c in v.pane)>R.PANE_GIORNO:return False
         for p,pp in d['pasti'].items():
             tipo='spuntino' if p.startswith('spuntino') else p
-            if sum(v.ricetta.riga['prep_min'] if not v.ricetta.pronto else 0 for v in pp)>minuti_pasto(tipo,d['g'],w.profilo):return False
+            if sum(w.minuti(v.ricetta,d['g']) for v in pp)>minuti_pasto(tipo,d['g'],w.profilo):return False
             if sum(d['oli'][o.index] for v in pp for o in v.oli.values())>R.OLIO_PASTO*R.SCALA_OLIO:return False
         return True
     def sostituisci(d,old,new,origine):

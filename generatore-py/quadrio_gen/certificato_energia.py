@@ -46,7 +46,7 @@ def _pacchetto(w,righe,attivi,olio_separato):
     if not {'porzioni','calorie'}<=attivi:return None
     b=[];sn=[];main={};extra=[];verd=[];base=[];oilcoeff=0
     for r,slot,ruoli,gruppi,amidacea,cena_no,hi,nonhi,coeff,rawolio,oc,gruppo in righe:
-        d=r.riga;rid=d['id'];t=0 if r.pronto else d['prep_min']
+        d=r.riga;rid=d['id'];t=min(w.minuti(r,g) for g in range(1,8))
         if 'scelte_utente' in attivi and any(i['food_id'] in w.vietati for i in r.ingredienti):continue
         if 'solo_italia' in attivi and not ('it' in (d.get('mercati') or []) and (d['paese']=='italia' or d['paese'] in R.GENERICI and d['profilo']=='neutro')):continue
         if 'pane' in attivi and slot=='colazione' and 'pane' in gruppi:continue

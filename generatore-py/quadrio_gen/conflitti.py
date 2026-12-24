@@ -90,7 +90,7 @@ def conseguenze_disponibilita(w):
         return not (
             'scelte_utente' in filtri and any(i['food_id'] in w.vietati for i in v.ricetta.ingredienti) or
             'solo_italia' in filtri and not ('it' in (d.get('mercati') or []) and (d['paese']=='italia' or d['paese'] in R.GENERICI and d['profilo']=='neutro')) or
-            'tempo' in filtri and (0 if v.ricetta.pronto else d['prep_min'])>minuti_pasto(v.pasto,v.giorno,w.profilo) or
+            'tempo' in filtri and w.minuti(v.ricetta,v.giorno)>minuti_pasto(v.pasto,v.giorno,w.profilo) or
             'trasportabili' in filtri and v.pasto=='pranzo' and pranzo_fuori_il(w.profilo,v.giorno) and d.get('trasportabile') is not True)
     prim=[v for v in w.voci if v.pasto in ('pranzo','cena') and v.ricetta.riga['meal_slot'] in ('primo','secondo') and 'proteina_principale' in (v.ricetta.riga.get('ruoli_coperti') or [])]
     filtri=[['scelte_utente'],['solo_italia'],['scelte_utente','solo_italia'],['tempo'],['trasportabili'],['tempo','trasportabili']]

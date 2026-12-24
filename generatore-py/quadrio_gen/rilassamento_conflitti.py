@@ -21,7 +21,7 @@ def modello(w,gruppi=None,*,seme_ordine=None):
             vietato=(
                 'solo_italia' in gruppi and not ('it' in (d.get('mercati') or []) and (d['paese']=='italia' or d['paese'] in R.GENERICI and d['profilo']=='neutro')) or
                 'scelte_utente' in gruppi and any(i['food_id'] in w.vietati for i in r.ingredienti) or
-                'tempo' in gruppi and (0 if r.pronto else d['prep_min'])>minuti_pasto(tipo,g,w.profilo) or
+                'tempo' in gruppi and w.minuti(r,g)>minuti_pasto(tipo,g,w.profilo) or
                 'trasportabili' in gruppi and p=='pranzo' and pranzo_fuori_il(w.profilo,g) and d.get('trasportabile') is not True or
                 'pane' in gruppi and p=='colazione' and any(w.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti) or
                 'porzioni' in gruppi and w._limiti_cache[d['id'],p not in ('pranzo','cena')]<R.PORZIONE_MIN*R.FATTORE_SCALA)

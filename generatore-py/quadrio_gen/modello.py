@@ -221,14 +221,14 @@ class Settimana:
             if not self.piatto_in_stagione(r, g) or not self.adatta_al_pasto(r, tipo):continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'pane' in self.gruppi_attivi) and tipo=='colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'trasportabili' in self.gruppi_attivi) and tipo=='pranzo' and pranzo_fuori_il(self.profilo,g) and d.get('trasportabile') is not True:continue
-            if (not self.diagnostica or self.gruppi_attivi is not None and 'tempo' in self.gruppi_attivi) and (0 if r.pronto else d['prep_min'])>budget:continue
+            if (not self.diagnostica or self.gruppi_attivi is not None and 'tempo' in self.gruppi_attivi) and self.minuti(r,g)>budget:continue
             v=self.aggiungi(g,pasto,r,unico_reale);vv.append(v)
             if self.diagnostica:
                 if d['id'] in self.riservate or any(i['food_id'] in self.vietati for i in r.ingredienti):self.regola('scelte_utente',v.scelta==0)
                 if not ('it' in (d.get('mercati') or []) and (d['paese']=='italia' or d['paese'] in R.GENERICI and d['profilo']=='neutro')):self.regola('solo_italia',v.scelta==0)
                 if tipo=='colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):self.regola('pane',v.scelta==0)
                 if tipo=='pranzo' and pranzo_fuori_il(self.profilo,g) and d.get('trasportabile') is not True:self.regola('trasportabili',v.scelta==0)
-                if (0 if r.pronto else d['prep_min'])>budget:self.regola('tempo',v.scelta==0)
+                if self.minuti(r,g)>budget:self.regola('tempo',v.scelta==0)
         self.pasti[g,pasto]=vv
         if not main:
             m.add(sum(v.scelta for v in vv)==1) if tipo=='colazione' else self.regola('spuntini',sum(v.scelta for v in vv)<=1)
@@ -262,8 +262,12 @@ class Settimana:
                 if categoria=='base':self.regola('modelli',sum(sc)<=ss)
             self.regola('modelli',sum(v.scelta for v in vv if 'verdura' in (v.ricetta.riga.get('ruoli_coperti') or []))>=1)
             self.regola('modelli',sum(v.scelta for v in vv if 'base_amidacea' in (v.ricetta.riga.get('ruoli_coperti') or []))>=c)
-        self.regola('tempo',sum((0 if v.ricetta.pronto else v.ricetta.riga['prep_min'])*v.scelta for v in vv)<=budget)
+        self.regola('tempo',sum(self.minuti(v.ricetta,g)*v.scelta for v in vv)<=budget)
         self.regola('olio',lin([t for v in vv for t in v.olio])<=R.OLIO_PASTO*R.SCALA_OLIO)
+
+    def minuti(self,ricetta,giorno):
+        # Un avanzo si scalda e basta: i minuti di preparazione contano solo il giorno in cui si cucina.
+        return 0 if ricetta.pronto or giorno not in self.cucina else ricetta.riga['prep_min']
 
     def avanzi(self):
         m=self.m;preparazioni={}

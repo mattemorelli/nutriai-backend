@@ -341,7 +341,7 @@ def limite(cat, profilo):
                     continue
                 if not r.pronto and g not in cucina and not preparazioni[d['id']].intersection(precedenti):
                     continue
-                if pasto != 'colazione' and not r.pronto and d['prep_min'] > standard:
+                if pasto != 'colazione' and not r.pronto and g in cucina and d['prep_min'] > standard:
                     continue
                 t = 0 if r.pronto or g not in cucina else d['prep_min']
                 if t > budget:
