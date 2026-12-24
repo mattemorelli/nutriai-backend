@@ -4,21 +4,24 @@ Qui quasi ogni pranzo e ogni cena deve stare vicino ai tetti: scegliere a caso n
 che rispetta tutto tranne i minimi di energia, poi si riaprono due giorni alla volta e si riduce l'energia che manca.
 Quando non manca più niente il piano rispetta il modello intero. Non trovare un piano non prova che non esista.
 """
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from itertools import combinations
 import random
+from threading import Event
 import time
 
 from ortools.sat.python import cp_model
 
 from . import obiettivo, regole as R, regole_pasti
 
-PRINCIPALI, ALTRI = 25, 30   # i piatti di pranzo e cena più sostanziosi tenuti accesi
-MODELLO_GRANDE = 2000        # con meno voci conviene cercare sul modello intero
+PRINCIPALI, ALTRI = 30, 40   # i piatti di pranzo e cena più sostanziosi tenuti accesi
+MODELLO_GRANDE = 1500        # con meno voci conviene cercare sul modello intero
 THREAD = 3                   # anche con quattro gradini in parallelo: tre coppie di giorni per giro
 FERMI = 2                    # giri senza progressi prima di riaprire tre giorni alla volta
-LIMITE_PARTENZA, LIMITE_PASSO, PASSO_MASSIMO_S = 4.0, 1.5, 15
-DENSITA_PARTENZA = (2, 3, 4)
+LIMITE_PARTENZA, LIMITE_PASSO, PASSO_MASSIMO_S = 12.0, 1.5, 15
+LIMITE_PASTI, RIPETI_PASTI = 3.0, 4   # stesso pasto su tutta la settimana
+DENSITA_PARTENZA = ((2, 3, 4), (4, 5, 6), (7, 7, 7))   # una per partenza: dalla più svelta alla più larga
+PARTENZE = 3                 # per thread
 FATTIBILE = (cp_model.OPTIMAL, cp_model.FEASIBLE)
 SCALA = R.SCALA_NUTRIENTI // 1000 or 1
 
@@ -37,7 +40,7 @@ def _energie(w):
 
 
 def serve(w):
-    """Vero se i 14 piatti più ricchi arrivano appena al centro delle fasce di pranzo e cena."""
+    """Vero se il modello non è piccolo e i 14 piatti più ricchi arrivano appena al centro delle fasce di pranzo e cena."""
     if len(w.voci) < MODELLO_GRANDE or w.parziale:
         return False
     migliori = sorted(_energie(w)[0].values(), reverse=True)[:14]
@@ -71,13 +74,27 @@ def _con_scarti(w, fissi):
     return base, scarti
 
 
+def _zone(w, quanti):
+    """Le parti di settimana da riaprire: gruppi di giorni e, quando serve di più, lo stesso pasto su tutti i giorni.
+
+    Un primo si usa una volta a settimana: per scambiarlo fra giorni lontani non basta riaprirne due o tre.
+    """
+    zone = [(lambda v, g=g: v.giorno in g, LIMITE_PASSO * (quanti - 1)) for g in combinations(range(1, 8), quanti)]
+    if quanti == 3:
+        pasti = sorted({v.pasto for v in w.voci})
+        leggeri = tuple(p for p in pasti if p not in ('pranzo', 'cena'))
+        for gruppo in (leggeri, ('pranzo',), ('cena',), ('pranzo', *leggeri), ('cena', *leggeri)):
+            zone += [(lambda v, g=gruppo: v.pasto in g, LIMITE_PASTI)] * RIPETI_PASTI
+    return zone
+
+
 def cerca(w, seme, scadenza, thread, accetta):
     """Stesso contratto di ricerca_campione.cerca: (esito, stato, traccia)."""
     from .ricerca_campione import _campione, _fissi
     thread = max(thread, THREAD)
     fissi = _fissi(w)
     base, scarti = _con_scarti(w, fissi)
-    inizio, attivi = time.monotonic(), []
+    inizio, attivi, fine_partenze = time.monotonic(), [], Event()
     variabili = range(len(base.proto.variables))
 
     def risolvi(modello, limite, numero):
@@ -96,28 +113,34 @@ def cerca(w, seme, scadenza, thread, accetta):
         return [solver.value(base.get_int_var_from_proto_index(i)) for i in variabili]
 
     def partenza(k):
-        modello = _campione(base, w, DENSITA_PARTENZA, random.Random(f'{seme}/{k}'), set(), fissi)
+        if fine_partenze.is_set():
+            return None, cp_model.UNKNOWN
+        modello = _campione(base, w, DENSITA_PARTENZA[k % len(DENSITA_PARTENZA)], random.Random(f'{seme}/{k}'), set(), fissi)
         return risolvi(modello, LIMITE_PARTENZA, k)
 
-    def ripara(punto, giorni, numero):
+    def ripara(punto, zona, numero):
+        libera, limite = zona
         modello = base.clone()
         for v in w.voci:
-            if v.giorno not in giorni:
+            if not libera(v):
                 modello.add(modello.get_bool_var_from_proto_index(v.scelta.index) == punto[v.scelta.index])
         for i in variabili:
             modello.add_hint(modello.get_int_var_from_proto_index(i), punto[i])
         modello.minimize(sum(modello.get_int_var_from_proto_index(x.index) for x in scarti))
-        return risolvi(modello, LIMITE_PASSO * (len(giorni) - 1), numero)
+        return risolvi(modello, limite, numero)
 
     traccia, caso, gruppi, numero = [], random.Random(seme), {2: [], 3: []}, thread
     migliore, fermi = None, 0
     with ThreadPoolExecutor(thread) as squadra:
         try:
-            for solver, stato in squadra.map(partenza, range(thread)):
-                if stato in FATTIBILE:
-                    manca = sum(solver.value(x) for x in scarti)
-                    if migliore is None or manca < migliore[0]:
-                        migliore = manca, valori(solver), solver, stato
+            # Vince la prima partenza che arriva: i secondi servono a riparare, non a scegliere da dove iniziare.
+            for fatto in as_completed([squadra.submit(partenza, k) for k in range(PARTENZE * thread)]):
+                solver, stato = fatto.result()
+                if migliore is None and stato in FATTIBILE:
+                    migliore = sum(solver.value(x) for x in scarti), valori(solver), solver, stato
+                    fine_partenze.set()
+                    for altro in list(attivi):
+                        altro.stop_search()
             while migliore is not None and time.monotonic() < scadenza:
                 traccia.append({'tentativo': numero, 'stato': 'riparazione', 'manca_kcal': round(migliore[0] / 1000),
                                 'secondi': round(time.monotonic() - inizio, 2)})
@@ -129,7 +152,7 @@ def cerca(w, seme, scadenza, thread, accetta):
                     break
                 quanti = 3 if fermi >= FERMI else 2
                 if len(gruppi[quanti]) < thread:
-                    gruppi[quanti] = list(combinations(range(1, 8), quanti))
+                    gruppi[quanti] = _zone(w, quanti)
                     caso.shuffle(gruppi[quanti])
                 giro = [(migliore[1], gruppi[quanti].pop(), numero + i) for i in range(thread)]
                 numero += thread

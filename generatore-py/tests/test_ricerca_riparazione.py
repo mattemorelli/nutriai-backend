@@ -24,7 +24,7 @@ def modello(ident):
     return req, cat, profilo, componenti, ab.ultimo_passo(profilo)
 
 
-@pytest.mark.parametrize('ident,atteso', [('BR-C11', True), ('BR-A17', True), ('P01', False), ('BR-E14', False)])
+@pytest.mark.parametrize('ident,atteso', [('BR-C11', True), ('BR-A17', True), ('P01', False), ('BR-E14', True)])
 def test_si_usa_solo_per_chi_ha_pasti_vicini_ai_tetti(ident, atteso):
     req, cat, profilo, componenti, passo = modello(ident)
     with ab.contesto(profilo, passo, componenti):
@@ -45,3 +45,14 @@ def test_3100_kcal_senza_spuntini_ha_un_piano_ricontrollato():
     assert traccia[-1]['manca_kcal'] == 0
     for g in out['giorni']:
         assert .9 * 3099 <= g['totali']['kcal'] <= 1.1 * 3099
+
+
+def test_vegano_senza_glutine_ha_un_piano_anche_con_il_seme_che_falliva():
+    # BR-E14 con seme 202: nessun piano in 60 s sul modello intero, né riaprendo solo gruppi di giorni.
+    req, cat, profilo, componenti, passo = modello('BR-E14')
+    with ab.contesto(profilo, passo, componenti):
+        w = ab.ModelloAB(cat, profilo, 202, None, step=passo)
+        inizio = time.monotonic()
+        out, stato, traccia = ricerca_riparazione.cerca(
+            w, 202, inizio + 55, 3, lambda punto: _recupera_punto(req, w, inizio, inizio + 55, punto))
+    assert stato == 'piano' and out['esito'] == 'piano'

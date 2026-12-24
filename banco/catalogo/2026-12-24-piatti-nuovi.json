@@ -25314,7 +25314,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 485,
+      "conteggio": 490,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -50709,6 +50709,294 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "a36e3b81-9778-5020-bb28-30a214574be1",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crema di riso con latte di soia, banana e uvetta",
+          "name_en": "Cream of rice with soy milk, banana and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola la farina di riso con poco latte di soia freddo, così non si formano grumi.",
+            "Aggiungi il resto del latte di soia poco alla volta, perché il composto resti liscio.",
+            "Cuoci a fuoco basso per 5 min mescolando spesso, finché diventa cremoso e non si attacca al fondo.",
+            "Mentre il composto cuoce, taglia la banana a rondelle, così è pronta quando la crema è calda.",
+            "Completa con banana e uvetta, che addolciscono la crema senza zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mix the rice flour with a little cold soy milk, so no lumps form.",
+            "Add the rest of the soy milk a little at a time, so the mixture stays smooth.",
+            "Cook over low heat for 5 min, stirring often, until creamy and not sticking to the bottom.",
+            "While the mixture cooks, slice the banana, so it is ready while the cream is hot.",
+            "Top with the banana and raisins, which sweeten the cream without sugar."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "84676e92-89fd-5b8b-8196-9f74453adb98",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con yogurt di soia, banana e uvetta",
+          "name_en": "Corn flakes with soy yogurt, banana and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+            "Asciuga l'uvetta con carta da cucina, perché bagnata annacquerebbe il resto.",
+            "Mescola lo yogurt per 1 min con un cucchiaio, così diventa liscio e cremoso.",
+            "Taglia la banana a rondelle all'ultimo, perché all'aria diventa scura.",
+            "Unisci banana e uvetta allo yogurt, così la frutta lo rende dolce senza zucchero.",
+            "Aggiungi i fiocchi di mais appena prima di mangiare, perché nello yogurt si ammorbidiscono in fretta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Rinse the raisins in warm water, so they soften a little.",
+            "Dry the raisins with kitchen paper, because wet ones would water down the rest.",
+            "Stir the yogurt for 1 min with a spoon, so it turns smooth and creamy.",
+            "Slice the banana at the last moment, because it darkens in the air.",
+            "Stir the banana and raisins into the yogurt, so the fruit sweetens it without sugar.",
+            "Add the corn flakes just before eating, because they soften quickly in yogurt."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "5acabc4e-bf88-53b7-97db-cf1ff102d22e",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con latte di soia, pere e uvetta",
+          "name_en": "Corn flakes with soy milk, pears and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+            "Lava la pera e lascia la buccia, perché contiene buona parte della fibra.",
+            "Taglia la pera a cubetti piccoli, così ne arriva un po' in ogni cucchiaiata.",
+            "Versa il latte di soia in una tazza con pera e uvetta, così la frutta lo addolcisce.",
+            "Aggiungi i fiocchi di mais poco alla volta mentre mangi, perché nel latte si ammorbidiscono in fretta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Rinse the raisins in warm water, so they soften a little.",
+            "Wash the pear and keep the skin on, because it holds much of the fibre.",
+            "Dice the pear small, so there is some in every spoonful.",
+            "Pour the soy milk into a bowl with the pear and raisins, so the fruit sweetens it.",
+            "Add the corn flakes a few at a time as you eat, because they soften quickly in milk."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.7,
+          "id": "62227ded-5027-5f09-9677-41044e58f574",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Polenta con borlotti al pomodoro",
+          "name_en": "Polenta with borlotti beans in tomato sauce",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Cuoci la cipolla tritata nell'olio per 4 min a fuoco basso, finché è trasparente e dolce.",
+            "Aggiungi la passata e i borlotti sciacquati, così i fagioli prendono sapore dal sugo.",
+            "Cuoci il sugo per 6 min, finché si addensa e non è più acquoso.",
+            "Versa a pioggia la farina di mais precotta nell'acqua che bolle, mescolando con una frusta, così non si formano grumi.",
+            "Cuoci la polenta a fuoco basso per 5 min mescolando, finché è densa e si stacca dai bordi.",
+            "Servi la polenta appena fatta con il sugo sopra, perché raffreddandosi diventa soda."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cook the chopped onion in the oil for 4 min over low heat, until translucent and sweet.",
+            "Add the passata and rinsed borlotti, so the beans take flavour from the sauce.",
+            "Cook the sauce for 6 min, until it thickens and is no longer watery.",
+            "Sprinkle the precooked cornmeal into boiling water while whisking, so no lumps form.",
+            "Cook the polenta over low heat for 5 min, stirring, until thick and coming away from the sides.",
+            "Serve the polenta at once with the sauce on top, because it sets as it cools."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Polenta con lenticchie in umido",
+          "name_en": "Polenta with stewed lentils",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Cuoci la carota tritata fine nell'olio per 4 min, perché dà al sugo un fondo dolce.",
+            "Aggiungi la passata e le lenticchie già cotte, perché quelle secche chiederebbero molto più tempo.",
+            "Cuoci il sugo per 6 min, finché avvolge le lenticchie.",
+            "Versa a pioggia la farina di mais precotta nell'acqua che bolle, mescolando con una frusta, così non si formano grumi.",
+            "Cuoci la polenta a fuoco basso per 5 min mescolando, finché è densa e si stacca dai bordi.",
+            "Servi la polenta appena fatta con il sugo sopra, perché raffreddandosi diventa soda."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cook the finely chopped carrot in the oil for 4 min, because it gives the sauce a sweet base.",
+            "Add the passata and ready-cooked lentils, because dried ones would take much longer.",
+            "Cook the sauce for 6 min, until it coats the lentils.",
+            "Sprinkle the precooked cornmeal into boiling water while whisking, so no lumps form.",
+            "Cook the polenta over low heat for 5 min, stirring, until thick and coming away from the sides.",
+            "Serve the polenta at once with the sauce on top, because it sets as it cools."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -51437,7 +51725,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1850,
+      "conteggio": 1872,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -60689,6 +60977,116 @@
           "dish_id": "5e48c491-c968-5d8a-b416-e664082415c6",
           "food_id": "miele_it",
           "grams": 4
+        },
+        {
+          "dish_id": "a36e3b81-9778-5020-bb28-30a214574be1",
+          "food_id": "farina_riso_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "a36e3b81-9778-5020-bb28-30a214574be1",
+          "food_id": "latte_soia_it",
+          "grams": 220
+        },
+        {
+          "dish_id": "a36e3b81-9778-5020-bb28-30a214574be1",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "a36e3b81-9778-5020-bb28-30a214574be1",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "84676e92-89fd-5b8b-8196-9f74453adb98",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "84676e92-89fd-5b8b-8196-9f74453adb98",
+          "food_id": "yogurt_soia_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "84676e92-89fd-5b8b-8196-9f74453adb98",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "84676e92-89fd-5b8b-8196-9f74453adb98",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "5acabc4e-bf88-53b7-97db-cf1ff102d22e",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 48
+        },
+        {
+          "dish_id": "5acabc4e-bf88-53b7-97db-cf1ff102d22e",
+          "food_id": "latte_soia_it",
+          "grams": 220
+        },
+        {
+          "dish_id": "5acabc4e-bf88-53b7-97db-cf1ff102d22e",
+          "food_id": "pera_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "5acabc4e-bf88-53b7-97db-cf1ff102d22e",
+          "food_id": "uvetta_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "62227ded-5027-5f09-9677-41044e58f574",
+          "food_id": "polenta_taragna_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "62227ded-5027-5f09-9677-41044e58f574",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "62227ded-5027-5f09-9677-41044e58f574",
+          "food_id": "passata_pomodoro_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "62227ded-5027-5f09-9677-41044e58f574",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "62227ded-5027-5f09-9677-41044e58f574",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
+          "food_id": "polenta_taragna_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 165
+        },
+        {
+          "dish_id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
+          "food_id": "passata_pomodoro_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
+          "food_id": "170393",
+          "grams": 40
+        },
+        {
+          "dish_id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
+          "food_id": "171413",
+          "grams": 12
         }
       ]
     },
