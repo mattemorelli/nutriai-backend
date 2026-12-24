@@ -1,0 +1,47 @@
+"""Tante kcal in pochi pasti: si parte da una settimana povera e la si ripara fino a rispettare tutto."""
+import json
+from pathlib import Path
+import time
+
+import pytest
+
+from quadrio_gen import ab, ricerca_riparazione, servizio_ab
+from quadrio_gen.calendario import da_profilo_banco
+from quadrio_gen.catalogo import carica
+from quadrio_gen.due_fasi_calcio import _recupera_punto
+from test_due_fasi_calcio import richiesta_profilo
+
+BANCO = Path(__file__).resolve().parents[2] / 'banco'
+PERSONE = {p['id']: p for f in ('profili-realistici-non-graditi', 'profili') for p in json.loads((BANCO / f'{f}.json').read_text())}
+
+
+def modello(ident):
+    base = richiesta_profilo('P01', 101, True)
+    p = {'inizio_settimana': '2026-12-21', **PERSONE[ident]}
+    p['calendario'] = da_profilo_banco(p, scelta='tutti').come_dict()
+    req = {'profilo': p, 'kcal': p['kcal'], 'seme': 101, 'protein_g_min': None}
+    cat, profilo, componenti = servizio_ab.prepara_richiesta(req, carica(base['fotografia'], base['fotografia_sha256']))
+    return req, cat, profilo, componenti, ab.ultimo_passo(profilo)
+
+
+@pytest.mark.parametrize('ident,atteso', [('BR-C11', True), ('BR-A17', True), ('P01', False), ('BR-E14', False)])
+def test_si_usa_solo_per_chi_ha_pasti_vicini_ai_tetti(ident, atteso):
+    req, cat, profilo, componenti, passo = modello(ident)
+    with ab.contesto(profilo, passo, componenti):
+        assert ricerca_riparazione.serve(ab.ModelloAB(cat, profilo, 101, None, step=passo)) is atteso
+
+
+def test_3100_kcal_senza_spuntini_ha_un_piano_ricontrollato():
+    # BR-C11: con i soli campioni nessun piano in 170 s con dieci processi.
+    req, cat, profilo, componenti, passo = modello('BR-C11')
+    with ab.contesto(profilo, passo, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, None, step=passo)
+        prima = str(w.m.proto)
+        inizio = time.monotonic()
+        out, stato, traccia = ricerca_riparazione.cerca(
+            w, 101, inizio + 60, 3, lambda punto: _recupera_punto(req, w, inizio, inizio + 60, punto))
+        assert str(w.m.proto) == prima
+    assert stato == 'piano' and out['esito'] == 'piano'
+    assert traccia[-1]['manca_kcal'] == 0
+    for g in out['giorni']:
+        assert .9 * 3099 <= g['totali']['kcal'] <= 1.1 * 3099

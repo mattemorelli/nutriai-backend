@@ -7,7 +7,7 @@ from math import ceil
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
 from . import budget_ab, regole as R, sostenibili
-from .ab import concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali,scarto_quota_minima,ultimo_passo
+from .ab import concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali,quote_perse,scarto_quota_minima,ultimo_passo
 from .formato import piano as formato
 from .servizio_ab import duplicati_colazioni
 from .blocchi_ab import riordina,verifica_piano
@@ -72,7 +72,7 @@ class Sessione:
                 if duplicati_colazioni(view,days):continue
                 out=formato(w.catalogo,days,w.seme,self.base['protein_g_min'],False,None,[],w.profilo,w.profilo['kcal'],calorie_modificabili=getattr(w,'calorie_modificabili',None))
                 out=metadati_nutrizionali(out,w.catalogo,w.profilo);out=riordina(out,w.blocchi_applicati)
-                out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
+                out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi,w.quote_perse);out['gradino']=copy.deepcopy(self.base['gradino']);out['diagnostica']['prove_allentamenti']=copy.deepcopy(self.base['diagnostica']['prove_allentamenti'])
                 out['diagnostica']['storico_esiti']=riepilogo(out,w.storico_pesi);out['inizio_settimana']=self.base['inizio_settimana']
                 out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
                 out['diagnostica']['ricette_escluse_dati_non_verificabili']=w.catalogo.ricette_non_verificabili
@@ -178,7 +178,7 @@ def prepara_da_piano(request):
     for field in('bloccati','storico_esiti'):
         if field in request:p[field]=copy.deepcopy(request[field])
     verifica_profilo(p)
-    p.pop('_piatti_presenti',None)
+    p.pop('_piatti_presenti',None);p['_quote_perse']=quote_perse(base.get('concessioni',[]))
     if base.get('esito')!='piano'or not isinstance(base.get('giorni'),list)or {d.get('giorno')for d in base['giorni']}!=set(range(1,8))or len(base['giorni'])!=7:
         raise ValueError('La preparazione richiede una settimana completa')
     seed=base.get('seme')
@@ -208,8 +208,8 @@ def prepara_da_piano(request):
     if len(concesse)!=len(altre) or not concesse<=concessioni_attive(p,step):
         raise ValueError('Concessioni del piano non ammesse per il profilo')
     quote_dichiarate=[(c.get('gruppo'),c.get('porzioni_mancanti'))for c in dichiarate if c['regola']=='quota_minima']
-    if any(not isinstance(gr,str) or type(n) is not int or n != 1
-           or n > scarto_quota_minima(step) for gr,n in quote_dichiarate):
+    if any(not isinstance(gr,str) or type(n) is not int or n < 1
+           or n > max(p['_quote_perse'].get(gr,0),scarto_quota_minima(step)) for gr,n in quote_dichiarate):
         raise ValueError('Concessione quota minima non valida')
     def non_graditi(concessioni):
         return sorted((c.get('food_id'),c.get('alimento'),c.get('volte'))
@@ -244,7 +244,7 @@ def prepara_da_piano(request):
             return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Le ripetizioni della colazione non rispettano la regola originale.'}
         out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal'],calorie_modificabili=calorie);out=metadati_nutrizionali(out,cat,p)
         out=riordina(out,view.blocchi_applicati);verifica_piano(out,full)
-        out['concessioni']=dichiarazioni(concesse,step,out,cat,w.sgraditi)
+        out['concessioni']=dichiarazioni(concesse,step,out,cat,w.sgraditi,w.quote_perse)
         quote_effettive=[(c['gruppo'],c['porzioni_mancanti'])for c in out['concessioni']if c['regola']=='quota_minima']
         if sorted(quote_dichiarate)!=sorted(quote_effettive):raise ValueError('Quote minime dichiarate diverse dal ricontrollo')
         if non_graditi_dichiarati!=non_graditi(out['concessioni']):

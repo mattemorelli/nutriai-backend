@@ -21,7 +21,7 @@ _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
 from ortools.sat.python import cp_model
 
-from . import ab, budget_ab, capacita_ab, ricerca_campione, servizio_ab, solve_scadenza
+from . import ab, budget_ab, capacita_ab, ricerca_campione, ricerca_riparazione, servizio_ab, solve_scadenza
 from .calendario import FLAG_QUOTA_MINIMA, FLAG_SPUNTINI_PASTI_SCELTI, da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
@@ -333,11 +333,15 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
         if RICERCA_A_CAMPIONE and not variante and not lineare:
             inizio_campione = time.monotonic()
             tempo_gradino('campione_avvio')
-            out, status, tempi['campione'] = ricerca_campione.cerca(
-                w, seme, fine_ricerca, solve_scadenza.thread_per_solve or solve_scadenza.THREAD_CP_SAT,
-                lambda punto: _recupera_punto(request, w, t0, fine_ricerca, punto),
+            argomenti = (w, seme, fine_ricerca, solve_scadenza.thread_per_solve or solve_scadenza.THREAD_CP_SAT,
+                         lambda punto: _recupera_punto(request, w, t0, fine_ricerca, punto))
+            out = None
+            if step == ab.ultimo_passo(profilo) and not budget_attivo and ricerca_riparazione.serve(w):
+                out, status, tempi['riparazione'] = ricerca_riparazione.cerca(*argomenti)
+            if out is None:
                 # I gradini senza concessioni si arrendono prima: se no la persona aspetta sempre tutti i 60 secondi.
-                TENTATIVI_GRADINI_STRETTI if step < ab.PASSO_C else None)
+                out, status, tempi['campione'] = ricerca_campione.cerca(
+                    *argomenti, TENTATIVI_GRADINI_STRETTI if step < ab.PASSO_C else None)
             tempi['integrale_iniziale'] = {'tempo_ms': (time.monotonic() - inizio_campione) * 1000, 'esito': status}
             tempo_gradino('campione_fine')
             return _diagnostica(out, t0, tentativi, tempi) if out is not None else chiudi(status)

@@ -61,7 +61,7 @@ class Settimana:
         self.quote_giorni = {g: self.calendario.quota(g) for g in range(1, 8)}
         self.giorni_attivi = [g for g, quota in self.quote_giorni.items() if quota]
         self.diagnostica=diagnostica;self.gruppi_attivi=gruppi_attivi
-        self.preferenze=preferenze
+        self.preferenze=preferenze;self.vincoli_obiettivo=[];self.minimi_energia=[]
         self._limiti_cache={};self._massa_cache={};self._coefficienti_base={};self._coefficienti_olio={};self._grammi_cache={}
         self.catalogo=catalogo;self.profilo=profilo;self.kcal=F(str(kcal));self.seme=seme
         self.m=(cp_model.CpModel() if not preferenze or diagnostica and gruppi_attivi is None else ModelloCP());self.voci=[];self.pasti={};self.completi=[];self.rng=random.Random(seme)
@@ -109,6 +109,9 @@ class Settimana:
 
     def regola(self,gruppo,expr):
         c=self.m.add(expr if self.gruppi_attivi is None or gruppo in self.gruppi_attivi else True)
+        if gruppo=='calorie' and c.proto.has_linear():
+            dominio=list(c.proto.linear.domain)
+            if len(dominio)==2 and dominio[0]>-10**17 and dominio[1]>10**17:self.minimi_energia.append(c.index)
         if self.diagnostica and self.gruppi_attivi is None:c.only_enforce_if(self.assunzioni[gruppo])
         return c
 
@@ -325,7 +328,7 @@ class Settimana:
             pane=[t for v in vs for t in v.pane];den=lcm(*(c.denominator for _,c in pane)) if pane else 1
             self.regola("pane",lin([(q,int(c*den)) for q,c in pane])<=R.PANE_GIORNO*R.FATTORE_SCALA*den)
             if not self.diagnostica and self.preferenze:
-                dev=m.new_int_var(0,ceil(target*S),f'dev{g}');m.add_abs_equality(dev,kcal-round(target*S))
+                dev=m.new_int_var(0,ceil(target*S),f'dev{g}');self.vincoli_obiettivo.append(m.add_abs_equality(dev,kcal-round(target*S)).index)
                 self.objective.append((1/S)*dev)
         if not self.D:return
         k=lin(wk['kcal']);sat=lin(wk['saturi_g'])

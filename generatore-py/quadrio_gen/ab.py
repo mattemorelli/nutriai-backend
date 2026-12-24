@@ -81,15 +81,24 @@ def concessioni_attive(p,step):
 def scarto_quota_minima(step):
  return int(step in (2,PASSO_C,ULTIMO_PASSO))
 
-def dichiarazioni(concesse,step,piano,catalogo=None,sgraditi=None):
+def quote_perse(concessioni):
+ # Minimi persi perché la persona ha tolto un pasto e non ne restano altri in cui recuperarli (cambio_pasto).
+ return {c['gruppo']:c['porzioni_mancanti'] for c in concessioni if c.get('regola')=='quota_minima' and c.get('causa')=='cambio_pasto'}
+
+def dichiarazioni(concesse,step,piano,catalogo=None,sgraditi=None,perse=None):
  # La chiamata storica passa direttamente le quote minime.
  quote_minimi=piano.get('quote_minimi',piano) if catalogo is None and sgraditi is None else piano['quote_minimi']
  out=[{'regola':k,'frase':frase} for k,frase in RELAX.items() if k in concesse]
  for gruppo,quota in quote_minimi.items():
   mancanti=quota['atteso']-quota['nel_piano']
   if mancanti<=0:continue
-  if mancanti>scarto_quota_minima(step):raise ValueError('Ricontrollo esatto: quota minima '+gruppo)
+  persa=(perse or {}).get(gruppo,0)
+  if mancanti>max(persa,scarto_quota_minima(step)):raise ValueError('Ricontrollo esatto: quota minima '+gruppo)
   nome=gruppo.replace('_',' ')
+  if persa:
+   out.append({'regola':'quota_minima','gruppo':gruppo,'porzioni_mancanti':mancanti,'causa':'cambio_pasto',
+               'frase':f'Con i pasti che hai tolto, questa settimana ci sono meno {nome} del consigliato.'})
+   continue
   out.append({'regola':'quota_minima','gruppo':gruppo,'porzioni_mancanti':mancanti,
               'frase':f'Nella settimana manca una porzione di {nome} rispetto alla quota minima.'})
  if not sgraditi:
@@ -204,11 +213,11 @@ class ModelloAB(Settimana):
   self.step=step;self.componenti=[];self.colazione_catalogo={};self.limite_colazioni=R.VARIETA_SETTIMANALE;self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
   self._porzioni_pasto={};self._stagione_frutta={}
   self.ricette_componenti={};self.termini_ab={};self._ab_coefficients={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
-  scarto=scarto_quota_minima(step)
+  scarto=scarto_quota_minima(step);self.quote_perse=p.get('_quote_perse') or {}
   quote_limiti=None
-  if scarto:
+  if scarto or self.quote_perse:
    limiti,_,_,_=assetto(p)
-   quote_limiti={gr:(max(0,lo-scarto),hi)for gr,(lo,hi)in limiti.items()}
+   quote_limiti={gr:(max(0,lo-max(scarto,self.quote_perse.get(gr,0))),hi)for gr,(lo,hi)in limiti.items()}
   super().__init__(cat,p['kcal'],p,seme,target,diagnostica=diagnostica,quote_limiti=quote_limiti,escludi_non_graditi=step==0,preferenze=preferenze)
   self.aggiungi_ab()
   if preferenze or diagnostica:

@@ -14,7 +14,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'generatore-py'))
 
-from quadrio_gen import ab, ricerca_campione, servizio_ab
+from quadrio_gen import ab, ricerca_campione, ricerca_riparazione, servizio_ab
 from quadrio_gen.calendario import FLAG_QUOTA_MINIMA, da_profilo_banco
 from quadrio_gen.catalogo import carica
 from quadrio_gen.due_fasi_calcio import _recupera_punto
@@ -42,8 +42,8 @@ def prova(caso, secondi):
         w = ab.ModelloAB(cat, p2, 101, None, step=passo)
         inizio = time.monotonic()
         fine = inizio + secondi
-        _, stato, traccia = ricerca_campione.cerca(w, 101, fine, 3, lambda x: _recupera_punto(req, w, inizio, fine, x))
-    storia = ' '.join(f"{r['stato'][:3]}{r['secondi']:.0f}{'!' if 'ricontrollo' in r else ''}" for r in traccia)
+        _, stato, traccia = (ricerca_riparazione if ricerca_riparazione.serve(w) else ricerca_campione).cerca(w, 101, fine, 3, lambda x: _recupera_punto(req, w, inizio, fine, x))
+    storia = ' '.join(f"{r['stato'][:3]}{r['secondi']:.0f}{'!' if 'ricontrollo' in r else ''}" for r in traccia) + ' manca ' + ' '.join(str(r['manca_kcal']) for r in traccia if 'manca_kcal' in r)
     return f"{caso} {scelta} {p['kcal']:.0f} AB_{passo} {stato} {time.monotonic()-inizio:.0f}s [{storia}] voci {len(w.voci)}"
 
 

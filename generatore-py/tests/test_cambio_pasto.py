@@ -100,7 +100,7 @@ def test_oggi_con_pasto_in_corso(base):
     assert 'pranzo' not in {m['id'] for m in out['piano']['giorni'][0]['pasti']}
     kcal = sum(d['totali']['kcal'] for m in out['piano']['giorni'][0]['pasti']
                if m['id'] != 'colazione' for d in m['piatti'])
-    assert .97 * .49 * opzioni['kcal'] <= kcal <= 1.03 * .49 * opzioni['kcal']  # cena e due spuntini
+    assert .97 * .48 * opzioni['kcal'] <= kcal <= 1.03 * .48 * opzioni['kcal']  # cena e due spuntini
 
 
 def test_oggi_intero_fisso_senza_pasto_in_corso(base):

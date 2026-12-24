@@ -203,7 +203,7 @@ def ottimizza(w,original,base,deadline,budget=2.5):
             verifica_piano(out, w.profilo.get('bloccati', []))
         except ValueError:
             return finish(base, original, 'SCARTATO_RICONTROLLO')
-        out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi);out['gradino']=copy.deepcopy(base['gradino']);out['diagnostica']=copy.deepcopy(base['diagnostica']);out['inizio_settimana']=base['inizio_settimana'];out['tempo_ms']=base['tempo_ms']
+        out['concessioni']=dichiarazioni(w.concesse,w.step,out,w.catalogo,w.sgraditi,w.quote_perse);out['gradino']=copy.deepcopy(base['gradino']);out['diagnostica']=copy.deepcopy(base['diagnostica']);out['inizio_settimana']=base['inizio_settimana'];out['tempo_ms']=base['tempo_ms']
         after=misure(out,w.catalogo,people,confezioni=confezioni)
         metriche = ('ingredienti_diversi', 'avanzi_confezioni_g')
         if not any(after[k] < before[k] for k in metriche) or any(after[k] > before[k] for k in metriche):

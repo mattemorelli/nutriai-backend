@@ -9,14 +9,14 @@ from math import ceil, floor
 
 from ortools.sat.python import cp_model
 
-from . import ab, blocchi_ab, budget_ab, regole as R, servizio_ab
+from . import ab, blocchi_ab, budget_ab, obiettivo, regole as R, servizio_ab
 from .calendario import (
     Calendario, FLAG_SPUNTINI_PASTI_SCELTI, GIORNI, PASTI, STATI, con_quota_del_piano,
     da_profilo, genera_piatti,
 )
 from .catalogo import carica
 from .modello import lin
-from .quote import assetto
+from .quote import assetto, gruppo as gruppo_quota
 from .solve_scadenza import entro, nuovo_solver
 from .storico_ab import colazioni_storiche
 
@@ -204,7 +204,9 @@ def _vincola_pasti(w, pasti, fissi):
 def _risolvi(w, preferiti, scadenza):
     # Prova prima a conservare tutti gli ID. Con quell'esito l'obiettivo è già ottimo.
     # Se serve cambiare ricette, il secondo solve massimizza lo stesso conteggio.
+    obiettivo.togli(w, w.m)
     w.m.maximize(sum(preferiti))
+    suggerimenti = True
     for tutti in (True, False) if preferiti else (False,):
         fine = min(scadenza, time.monotonic() + 5) if tutti else scadenza
         while fine - time.monotonic() > .15:
@@ -221,7 +223,18 @@ def _risolvi(w, preferiti, scadenza):
                 s.parameters.max_time_in_seconds = min(29, residuo)
                 s.parameters.random_seed = w.seme % 2147483648
                 s.parameters.stop_after_first_solution = tutti
-                stato = s.solve(m)
+                # Con quasi tutti i pasti fissi l'analisi iniziale non serve.
+                s.parameters.cp_model_probing_level = 0
+                s.parameters.symmetry_level = 0
+                try:
+                    stato = s.solve(m)
+                except RuntimeError as exc:
+                    # Su modelli quasi vuoti OR-Tools può cadere mentre prova i suggerimenti: si riparte senza.
+                    if not suggerimenti or not str(exc).startswith('Processo CP-SAT terminato'):
+                        raise
+                    suggerimenti = False
+                    w.m.clear_hints()
+                    continue
             if stato not in FATTIBILE:
                 if not tutti:
                     return stato, None, None
@@ -230,6 +243,21 @@ def _risolvi(w, preferiti, scadenza):
             if not servizio_ab.duplicati_colazioni(w, scelte):
                 return stato, scelte, s
     return cp_model.UNKNOWN, None, None
+
+
+def _minimi_persi(cat, profilo, pasti, fissi, restano):
+    """Porzioni minime che i pasti ancora da preparare non possono più contenere, uno per pasto."""
+    ricette = {r.riga['id']: r for r in cat.ricette}
+    fatte = Counter(gruppo_quota(ricette[d['dish_id']], cat) for (g, p), m in pasti.items()
+                    if (g, p) in fissi and p in ('pranzo', 'cena') for d in m['piatti'] if d['dish_id'] in ricette
+                    and ricette[d['dish_id']].riga['meal_slot'] in ('primo', 'secondo'))
+    servono = {gr: max(0, minimo - fatte[gr]) for gr, (minimo, _) in assetto(profilo)[0].items()}
+    perse = Counter()
+    while sum(servono.values()) > restano:
+        gr = max(servono, key=servono.get)
+        servono[gr] -= 1
+        perse[gr] += 1
+    return dict(perse)
 
 
 def _copia_fissi(piano, nuovo, fissi, pasti):
@@ -274,7 +302,9 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
     if not concesse <= ab.concessioni_attive({**profilo, 'kcal': kcal, 'calendario': cal_prima.come_dict()}, step):
         raise ValueError('Concessioni originali incompatibili con il profilo.')
     quote_concesse = {c['gruppo']: c['porzioni_mancanti'] for c in dichiarate if c['regola'] == 'quota_minima'}
-    if any(type(n) is not int or not 0 < n <= ab.scarto_quota_minima(step) for n in quote_concesse.values()):
+    gia_perse = ab.quote_perse(dichiarate)
+    if any(type(n) is not int or not 0 < n <= max(gia_perse.get(gr, 0), ab.scarto_quota_minima(step))
+           for gr, n in quote_concesse.items()):
         raise ValueError('Concessione originale sulle quote non valida.')
     blocchi = profilo.get('bloccati', []) if bloccati is None else bloccati
     righe, giorni_bloccati = blocchi_ab.normalizza(blocchi, {g: cal_prima.pasti_richiesti(g) for g in GIORNI})
@@ -310,6 +340,10 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         req['sostenibili'] = True
     cat, profilo, componenti = servizio_ab.prepara_richiesta(req, catalogo)
     concesse -= {'calorie_media'}
+    perse = _minimi_persi(cat, profilo, pasti, fissi, sum(
+        (g, p) not in fissi for g in GIORNI for p in cal.pasti_richiesti(g) if p in ('pranzo', 'cena')))
+    quote_concesse = {gr: max(quote_concesse.get(gr, 0), perse.get(gr, 0)) for gr in quote_concesse | perse}
+    profilo['_quote_perse'] = gia_perse | {gr: n for gr, n in quote_concesse.items() if gr in perse}
     with ab.contesto(profilo, step, componenti, concesse=concesse):
         try:
             w = ModelloCambio(cat, profilo, req['seme'], req['protein_g_min'], step=step,

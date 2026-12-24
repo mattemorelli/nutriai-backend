@@ -3358,6 +3358,573 @@
         "Stir the yogurt for 1 min with a spoon, so it turns smooth and creamy.",
         "Top with oats, raisins and almonds just before eating, so they stay crunchy."
       ]
+    },
+    {
+      "name": "Insalata di radicchio, pere e noci",
+      "name_en": "Radicchio, pear and walnut salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "radicchio_it": 80,
+        "pera_it": 150,
+        "noci_it": 18,
+        "171413": 4
+      },
+      "fonte": "https://blog.giallozafferano.it/millegrammi/ricetta-insalata-di-radicchio-noci-e-pera/",
+      "steps": [
+        "Lava il radicchio e asciugalo bene, perché l'acqua allungherebbe il condimento.",
+        "Taglia il radicchio a strisce sottili, così il suo amaro si distribuisce.",
+        "Taglia la pera a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Condisci con l'olio e mescola piano, così la frutta non si rompe.",
+        "Aggiungi le noci spezzate alla fine, così restano croccanti."
+      ],
+      "steps_en": [
+        "Wash the radicchio and dry it well, because water would dilute the dressing.",
+        "Cut the radicchio into thin strips, so its bitterness spreads evenly.",
+        "Slice the pear thinly only now, because in the air it turns dark.",
+        "Dress with the oil and toss gently, so the fruit does not break.",
+        "Add the broken walnuts last, so they stay crunchy."
+      ]
+    },
+    {
+      "name": "Insalata di finocchi, mele e noci",
+      "name_en": "Fennel, apple and walnut salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "finocchi_it": 100,
+        "mela_it": 150,
+        "noci_it": 18,
+        "171413": 4
+      },
+      "fonte": "https://blog.giallozafferano.it/ledolcezzedimammanene/insalata-finocchi-arance-noci/",
+      "steps": [
+        "Affetta i finocchi molto sottili, perché crudi a fette spesse sono duri.",
+        "Taglia la mela a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Mescola subito mela e finocchi, così il condimento arriva dappertutto.",
+        "Condisci con l'olio e mescola piano, così la frutta non si rompe.",
+        "Aggiungi le noci spezzate alla fine, così restano croccanti."
+      ],
+      "steps_en": [
+        "Slice the fennel very thinly, because thick raw slices are tough.",
+        "Slice the apple thinly only now, because in the air it turns dark.",
+        "Mix the apple and fennel at once, so the dressing reaches everything.",
+        "Dress with the oil and toss gently, so the fruit does not break.",
+        "Add the broken walnuts last, so they stay crunchy."
+      ]
+    },
+    {
+      "name": "Insalata di finocchi, arance e olive",
+      "name_en": "Fennel, orange and olive salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "finocchi_it": 100,
+        "arancia_it": 150,
+        "169094": 25,
+        "171413": 4
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Verdure_e_Insalate/insalatina-finocchi-arance-e-olive-nere-ricetta-siciliana.html",
+      "steps": [
+        "Affetta i finocchi molto sottili, perché crudi a fette spesse sono duri.",
+        "Pela l'arancia a vivo e tagliala a pezzi, così non resta la pellicina amara.",
+        "Aggiungi le olive a pezzi, che danno sapore senza altro sale.",
+        "Condisci con l'olio e mescola piano, così la frutta non si rompe.",
+        "Aspetta 2 min prima di servire, così i sapori si uniscono."
+      ],
+      "steps_en": [
+        "Slice the fennel very thinly, because thick raw slices are tough.",
+        "Peel the orange down to the flesh and chop it, so no bitter pith is left.",
+        "Add the chopped olives, which give flavour without extra salt.",
+        "Dress with the oil and toss gently, so the fruit does not break.",
+        "Wait 2 min before serving, so the flavours come together."
+      ]
+    },
+    {
+      "name": "Insalata di radicchio, mele e olive",
+      "name_en": "Radicchio, apple and olive salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "radicchio_it": 80,
+        "mela_it": 150,
+        "169094": 25,
+        "171413": 4
+      },
+      "fonte": "https://blog.giallozafferano.it/ortaggichepassionebysara/insalata-di-radicchio-rosso-ricetta/",
+      "steps": [
+        "Lava il radicchio e asciugalo bene, perché l'acqua allungherebbe il condimento.",
+        "Taglia il radicchio a strisce sottili, così il suo amaro si distribuisce.",
+        "Taglia la mela a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Aggiungi le olive a pezzi, che danno sapore senza altro sale.",
+        "Condisci con l'olio e mescola piano, così la frutta non si rompe."
+      ],
+      "steps_en": [
+        "Wash the radicchio and dry it well, because water would dilute the dressing.",
+        "Cut the radicchio into thin strips, so its bitterness spreads evenly.",
+        "Slice the apple thinly only now, because in the air it turns dark.",
+        "Add the chopped olives, which give flavour without extra salt.",
+        "Dress with the oil and toss gently, so the fruit does not break."
+      ]
+    },
+    {
+      "name": "Insalata di spinaci, pere e mandorle",
+      "name_en": "Spinach, pear and almond salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "spinaci_it": 70,
+        "pera_it": 150,
+        "mandorle_it": 15,
+        "succo_limone_it": 8,
+        "171413": 4
+      },
+      "fonte": "https://www.gustoblog.it/2016/04/06/insalata-spinaci-crudi-pere-ricetta-leggera",
+      "steps": [
+        "Lava le foglie di spinaci tenere e asciugale bene, perché bagnate non prendono il condimento.",
+        "Taglia la pera a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Bagna la pera con il succo di limone, così resta chiara.",
+        "Condisci con l'olio e mescola piano, così la frutta non si rompe.",
+        "Aggiungi le mandorle spezzate alla fine, così restano croccanti."
+      ],
+      "steps_en": [
+        "Wash the tender spinach leaves and dry them well, because wet leaves do not hold the dressing.",
+        "Slice the pear thinly only now, because in the air it turns dark.",
+        "Wet the pear with the lemon juice, so it stays pale.",
+        "Dress with the oil and toss gently, so the fruit does not break.",
+        "Add the broken almonds last, so they stay crunchy."
+      ]
+    },
+    {
+      "name": "Insalata di barbabietole, arance e noci",
+      "name_en": "Beetroot, orange and walnut salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "barbabietole_it": 120,
+        "arancia_it": 120,
+        "noci_it": 15,
+        "171413": 4
+      },
+      "fonte": "https://www.gustoblog.it/2014/08/20/le-barbabietole-con-arance-per-un-contorno-sfizioso",
+      "steps": [
+        "Taglia a cubetti le barbabietole già cotte, perché crude chiedono quasi un'ora di cottura.",
+        "Pela l'arancia a vivo e tagliala a pezzi, così non resta la pellicina amara.",
+        "Unisci le arance alle barbabietole solo prima di servire, perché si colorano di rosso.",
+        "Condisci con l'olio e mescola piano, così la frutta non si rompe.",
+        "Aggiungi le noci spezzate alla fine, così restano croccanti."
+      ],
+      "steps_en": [
+        "Dice ready-cooked beetroot, because raw beetroot needs almost an hour of cooking.",
+        "Peel the orange down to the flesh and chop it, so no bitter pith is left.",
+        "Add the orange to the beetroot only before serving, because it gets stained red.",
+        "Dress with the oil and toss gently, so the fruit does not break.",
+        "Add the broken walnuts last, so they stay crunchy."
+      ]
+    },
+    {
+      "name": "Pasta con borlotti, pomodorini e pecorino",
+      "name_en": "Pasta with borlotti beans, cherry tomatoes and pecorino",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "fagioli_borlotti_it": 145,
+        "pomodorini_it": 80,
+        "pecorino_it": 22,
+        "169230": 3,
+        "171413": 11
+      },
+      "fonte": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+      "steps": [
+        "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+        "Mentre la pasta cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+        "Mentre la pasta cuoce, aggiungi i pomodorini a metà e cuoci 4 min, finché rilasciano il succo.",
+        "Mentre la pasta cuoce, unisci i borlotti scolati e schiacciane qualcuno, così il sugo diventa cremoso.",
+        "Scola la pasta nella padella e saltala 1 min, così il sugo cremoso la avvolge.",
+        "Aggiungi il pecorino grattugiato a fuoco spento, così si scioglie senza fare grumi."
+      ],
+      "steps_en": [
+        "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+        "While the pasta cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+        "While the pasta cooks, add the halved cherry tomatoes and cook for 4 min, until they release their juice.",
+        "While the pasta cooks, add the drained borlotti and crush a few, so the sauce turns creamy.",
+        "Drain the pasta into the pan and toss for 1 min, so the creamy sauce coats it.",
+        "Add the grated pecorino off the heat, so it melts without clumping."
+      ]
+    },
+    {
+      "name": "Insalata di riso con borlotti, mozzarella e pomodorini",
+      "name_en": "Rice salad with borlotti beans, mozzarella and cherry tomatoes",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 90,
+        "fagioli_borlotti_it": 140,
+        "170845": 60,
+        "pomodorini_it": 80,
+        "basilico_it": 3,
+        "171413": 11
+      },
+      "fonte": "https://blog.giallozafferano.it/crisemaxincucina/ricetta-insalata-di-riso-con-borlotti-e-scamorza/",
+      "steps": [
+        "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+        "Mentre il riso cuoce, scola i borlotti e lasciali sgocciolare, perché il loro liquido macchia il riso.",
+        "Mentre il riso cuoce, taglia i pomodorini in quattro, così il loro succo diventa parte del condimento.",
+        "Mentre il riso cuoce, taglia la mozzarella a cubetti e falla sgocciolare, perché il siero annacquerebbe il riso.",
+        "Scola il riso e allargalo su un piatto per 5 min, così smette di cuocere e i chicchi non si incollano.",
+        "Mescola riso, borlotti, pomodorini e olio, così i chicchi restano separati.",
+        "Aggiungi mozzarella e basilico quando il riso è tiepido, perché con il caldo il formaggio filerebbe."
+      ],
+      "steps_en": [
+        "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+        "While the rice cooks, drain the borlotti well, because their liquid stains the rice.",
+        "While the rice cooks, quarter the cherry tomatoes, so their juice becomes part of the dressing.",
+        "While the rice cooks, dice the mozzarella and let it drain, because its whey would water down the rice.",
+        "Drain the rice and spread it on a plate for 5 min, so it stops cooking and the grains do not stick.",
+        "Mix rice, borlotti, tomatoes and oil, so the grains stay separate.",
+        "Add the mozzarella and basil once the rice is lukewarm, because heat would make the cheese stringy."
+      ]
+    },
+    {
+      "name": "Pasta con lenticchie e pecorino",
+      "name_en": "Pasta with lentils and pecorino",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "lenticchie_cotte_it": 145,
+        "passata_pomodoro_it": 80,
+        "170393": 30,
+        "pecorino_it": 22,
+        "171413": 11
+      },
+      "fonte": "https://blog.giallozafferano.it/lacucinadiloredana/ricetta-pasta-e-lenticchie/",
+      "steps": [
+        "Cuoci la carota tritata fine nell'olio per 4 min, perché dà al sugo un fondo dolce.",
+        "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+        "Mentre la pasta cuoce, aggiungi lenticchie e passata e cuoci 8 min, finché il sugo si addensa.",
+        "Scola la pasta nella padella e saltala 1 min, così il sugo la avvolge tutta.",
+        "Aggiungi il pecorino grattugiato a fuoco spento, così si scioglie senza fare grumi."
+      ],
+      "steps_en": [
+        "Cook the finely chopped carrot in the oil for 4 min, because it gives the sauce a sweet base.",
+        "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+        "While the pasta cooks, add the lentils and passata and cook for 8 min, until the sauce thickens.",
+        "Drain the pasta into the pan and toss for 1 min, so the sauce coats it all over.",
+        "Add the grated pecorino off the heat, so it melts without clumping."
+      ]
+    },
+    {
+      "name": "Riso con cannellini, zucca e parmigiano",
+      "name_en": "Rice with cannellini beans, pumpkin and parmesan",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168877": 90,
+        "fagioli_cannellini_it": 145,
+        "168448": 100,
+        "parmigiano_it": 22,
+        "salvia_it": 1,
+        "171413": 11
+      },
+      "fonte": "https://blog.giallozafferano.it/studentiaifornelli/risotto-alla-zucca-con-fagioli-cannellini/",
+      "steps": [
+        "Taglia la zucca a cubetti di 1 cm, perché piccoli cuociono nello stesso tempo del riso.",
+        "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+        "Mentre il riso cuoce, cuoci la zucca nell'olio con salvia e un dito d'acqua per 9 min, finché si schiaccia con la forchetta.",
+        "Mentre il riso cuoce, unisci i cannellini sciacquati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+        "Scola il riso nella padella e mescola 1 min, così la zucca morbida lo rende cremoso.",
+        "Aggiungi il parmigiano grattugiato a fuoco spento, così si scioglie senza fare grumi."
+      ],
+      "steps_en": [
+        "Cut the pumpkin into 1 cm cubes, because small pieces cook in the same time as the rice.",
+        "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+        "While the rice cooks, cook the pumpkin in the oil with the sage and a splash of water for 9 min, until it crushes under a fork.",
+        "While the rice cooks, add the rinsed cannellini beans and warm for 2 min, so they take on flavour without breaking up.",
+        "Drain the rice into the pan and stir for 1 min, so the soft pumpkin makes it creamy.",
+        "Add the grated parmesan off the heat, so it melts without clumping."
+      ]
+    },
+    {
+      "name": "Couscous con ceci, mozzarella e pomodorini",
+      "name_en": "Couscous with chickpeas, mozzarella and cherry tomatoes",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "couscous_integrale_it": 90,
+        "ceci_scatola_sciacquati_it": 140,
+        "170845": 60,
+        "pomodorini_it": 80,
+        "basilico_it": 3,
+        "171413": 11
+      },
+      "fonte": "https://blog.giallozafferano.it/letortedigessica/cous-cous-con-ceci-e-verdure/",
+      "steps": [
+        "Copri il couscous con acqua appena arrivata a bollore e chiudi con un piatto per 5 min, finché è tenero.",
+        "Mentre il couscous si gonfia, taglia i pomodorini in quattro, così il loro succo diventa parte del condimento.",
+        "Mentre il couscous si gonfia, taglia la mozzarella a cubetti e falla sgocciolare, perché il siero bagnerebbe il couscous.",
+        "Sciacqua i ceci, perché il liquido di conservazione è salato.",
+        "Sgrana il couscous con una forchetta insieme all'olio, che tiene i granelli separati.",
+        "Unisci ceci, pomodorini, mozzarella e basilico quando è tiepido, così il formaggio non fila."
+      ],
+      "steps_en": [
+        "Cover the couscous with water that has just boiled and put a plate on top for 5 min, until tender.",
+        "While the couscous swells, quarter the cherry tomatoes, so their juice becomes part of the dressing.",
+        "While the couscous swells, dice the mozzarella and let it drain, because its whey would wet the couscous.",
+        "Rinse the chickpeas, because the canning liquid is salty.",
+        "Fluff the couscous with a fork and the oil, which keeps the grains separate.",
+        "Add chickpeas, tomatoes, mozzarella and basil once lukewarm, so the cheese does not turn stringy."
+      ]
+    },
+    {
+      "name": "Pasta con ceci, spinaci e parmigiano",
+      "name_en": "Pasta with chickpeas, spinach and parmesan",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "base_amidacea",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "ceci_scatola_sciacquati_it": 145,
+        "spinaci_it": 80,
+        "parmigiano_it": 22,
+        "169230": 3,
+        "171413": 11
+      },
+      "fonte": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/",
+      "steps": [
+        "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+        "Mentre la pasta cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+        "Mentre la pasta cuoce, aggiungi gli spinaci e cuoci 3 min, finché appassiscono e la loro acqua è evaporata.",
+        "Mentre la pasta cuoce, unisci i ceci sciacquati e schiacciane qualcuno, così il sugo lega.",
+        "Scola la pasta nella padella e saltala 1 min, così il condimento si distribuisce.",
+        "Aggiungi il parmigiano grattugiato a fuoco spento, così si scioglie senza fare grumi."
+      ],
+      "steps_en": [
+        "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+        "While the pasta cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+        "While the pasta cooks, add the spinach and cook for 3 min, until it wilts and its water has evaporated.",
+        "While the pasta cooks, add the rinsed chickpeas and crush a few, so the sauce holds together.",
+        "Drain the pasta into the pan and toss for 1 min, so the sauce spreads through it.",
+        "Add the grated parmesan off the heat, so it melts without clumping."
+      ]
+    },
+    {
+      "name": "Yogurt greco con fiocchi di mais, banana e uvetta",
+      "name_en": "Greek yogurt with corn flakes, banana and raisins",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 150,
+        "fiocchi_mais_sg_it": 32,
+        "banana_it": 110,
+        "uvetta_it": 22
+      },
+      "fonte": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html",
+      "steps": [
+        "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+        "Asciuga l'uvetta con carta da cucina, perché bagnata annacquerebbe il resto.",
+        "Mescola lo yogurt per 1 min con un cucchiaio, così diventa liscio e cremoso.",
+        "Taglia la banana a rondelle all'ultimo, perché all'aria diventa scura.",
+        "Unisci banana e uvetta allo yogurt, così la frutta lo rende dolce senza zucchero.",
+        "Aggiungi i fiocchi di mais appena prima di mangiare, perché nello yogurt si ammorbidiscono in fretta."
+      ],
+      "steps_en": [
+        "Rinse the raisins in warm water, so they soften a little.",
+        "Dry the raisins with kitchen paper, because wet ones would water down the rest.",
+        "Stir the yogurt for 1 min with a spoon, so it turns smooth and creamy.",
+        "Slice the banana at the last moment, because it darkens in the air.",
+        "Stir the banana and raisins into the yogurt, so the fruit sweetens it without sugar.",
+        "Add the corn flakes just before eating, because they soften quickly in yogurt."
+      ]
+    },
+    {
+      "name": "Pane con ricotta, banana e miele",
+      "name_en": "Bread with ricotta, banana and honey",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "ricotta_it": 80,
+        "banana_it": 100,
+        "miele_it": 4
+      },
+      "fonte": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
+      "steps": [
+        "Lavora la ricotta con il miele per 1 min, così diventa cremosa e facile da spalmare.",
+        "Taglia il pane a fette non troppo sottili, perché devono reggere la frutta.",
+        "Spalma la ricotta fino ai bordi, così ogni morso ha pane e crema insieme.",
+        "Taglia la banana a rondelle solo adesso, perché all'aria diventa scura.",
+        "Disponi le rondelle sul pane e mangia subito, prima che si inumidisca."
+      ],
+      "steps_en": [
+        "Work the ricotta with the honey for 1 min, so it turns creamy and easy to spread.",
+        "Cut the bread into slices that are not too thin, because they must hold the fruit.",
+        "Spread the ricotta to the edges, so every bite has bread and cream together.",
+        "Slice the banana only now, because it darkens in the air.",
+        "Lay the slices on the bread and eat right away, before it turns soggy."
+      ]
     }
   ]
 }

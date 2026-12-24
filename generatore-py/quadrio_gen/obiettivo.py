@@ -4,11 +4,20 @@ from . import regole as R
 from .modello import lin
 
 
+def togli(w,modello):
+    """Cancella obiettivo e definizioni che servono solo a lui. `modello` è w.m o un suo clone.
+
+    Massimi e valori assoluti sulle somme di tutta la giornata costavano fino a 75 s di preparazione, oltre il limite di tempo.
+    """
+    modello.clear_objective()
+    for i in w.vincoli_obiettivo:modello.proto.constraints[i].clear_lin_max()
+
+
 def aggiungi(w):
     m=w.m;S=R.SCALA_NUTRIENTI;P=R.PESI_PREFERENZE
     w.ausiliari_obiettivo=[]
     def assoluto(nome,expr,limite,peso):
-        d=m.new_int_var(0,limite,nome);m.add_abs_equality(d,expr)
+        d=m.new_int_var(0,limite,nome);w.vincoli_obiettivo.append(m.add_abs_equality(d,expr).index)
         w.objective.append(peso*d);w.ausiliari_obiettivo.append((d,expr,'abs'));return d
     for v in w.voci:
         if any(i['food_id'] in w.sgraditi for i in v.ricetta.ingredienti) or w.gruppi_quote[v.ricetta.riga['id']] in w.gruppi_non_graditi:w.objective.append(P['non_graditi']*v.scelta)
@@ -23,7 +32,7 @@ def aggiungi(w):
         target=round(w.protein_target*quota*S)
         assoluto(f'proteina_obiettivo_{g}',lin(ns['proteine_g'])-target,bound('proteine_g')+abs(target),P['proteine']/S)
         ft=m.new_int_var(0,max(fibra_min*R.FIBRA_G_KCAL.denominator,bound('kcal')*R.FIBRA_G_KCAL.numerator),f'fibra_target_{g}')
-        m.add_max_equality(ft,[fibra_min*R.FIBRA_G_KCAL.denominator,lin(ns['kcal'])*R.FIBRA_G_KCAL.numerator]);w.ausiliari_obiettivo.append((ft,[fibra_min*R.FIBRA_G_KCAL.denominator,lin(ns['kcal'])*R.FIBRA_G_KCAL.numerator],'max'))
+        c=m.add_max_equality(ft,[fibra_min*R.FIBRA_G_KCAL.denominator,lin(ns['kcal'])*R.FIBRA_G_KCAL.numerator]);w.vincoli_obiettivo.append(c.index);w.ausiliari_obiettivo.append((ft,[fibra_min*R.FIBRA_G_KCAL.denominator,lin(ns['kcal'])*R.FIBRA_G_KCAL.numerator],'max'))
         assoluto(f'fibra_obiettivo_{g}',lin(ns['fibra_g'])*R.FIBRA_G_KCAL.denominator-ft,bound('fibra_g')*R.FIBRA_G_KCAL.denominator+max(fibra_min*R.FIBRA_G_KCAL.denominator,bound('kcal')*R.FIBRA_G_KCAL.numerator),P['fibra']/(S*R.FIBRA_G_KCAL.denominator))
     scala = 28 if w.parziale else 2
     for gr,cons in w.quote_consigliate.items():

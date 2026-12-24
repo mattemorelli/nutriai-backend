@@ -65,7 +65,7 @@ def test_p01_limite_sufficiente_output_invariato(monkeypatch, catalogo, tmp_path
 
 @pytest.mark.parametrize('id_profilo,scelta,kcal,criterio,step', [
     ('P13', 'pranzo_e_cena', 5000, 'media_settimanale', 7),
-    ('P20', 'solo_pranzo', 5000, 'media_settimanale', 7),
+    ('P20', 'solo_pranzo', 5000, 'giorno', 7),
     ('P13', 'solo_colazione', 4200, 'media_settimanale', 7),
 ])
 def test_limite_porta_tutti_i_gradini_alla_quota_minima(monkeypatch, catalogo_povero, id_profilo, scelta, kcal, criterio, step):
@@ -128,7 +128,7 @@ def test_impossibile_anche_con_la_quota_minima_chiude_senza_gradini(monkeypatch,
     assert motivo['codice'] == 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI'
     assert motivo['frase'] and motivo['frase_en']
     assert motivo['kcal_massime_giorno'] == motivo['kcal_massime_media_settimana'] == 0
-    assert motivo['kcal_minime_richieste'] == pytest.approx(2900*.9*.56)
+    assert motivo['kcal_minime_richieste'] == pytest.approx(2900*.9*.55)  # 30% del pranzo + 25% della cena
     assert motivo['quota_minima_provata'] is True
     diag = risultato['diagnostica']
     assert diag['quota_minima'] is False
@@ -165,7 +165,8 @@ def test_flag_utente_rimosso_senza_calendario(monkeypatch, catalogo):
 
 
 def test_piano_con_spuntino_e_ricontrollo_senza_modalita(catalogo):
-    r = richiesta('P01', 'solo_colazione', solo_primo_giorno=True)
+    # A pranzo c'è posto: 30% del pranzo e 5% dello spuntino fanno la quota del 35%.
+    r = richiesta('P01', 'solo_pranzo', solo_primo_giorno=True)
     r['profilo'][FLAG] = True
     cat, profilo, componenti = servizio_ab.prepara_richiesta(r, catalogo)
     with ab.contesto(profilo, 0, componenti):
@@ -185,7 +186,7 @@ def test_piano_con_spuntino_e_ricontrollo_senza_modalita(catalogo):
         avviso, = [a for a in risultato['avvisi'] if isinstance(a, dict) and a.get('codice') == 'SPUNTINO_AGGIUNTO']
         assert avviso['frase'] and avviso['frase_en']
         assert FLAG not in json.dumps(risultato)
-        assert risultato['copertura']['giorni'][0]['quota'] == 0.17
+        assert risultato['copertura']['giorni'][0]['quota'] == 0.35
         senza_modalita = {k: v for k, v in profilo.items() if k != FLAG}
         with pytest.raises(ValueError, match='spuntino non richiesto'):
             piano(cat, scelte, r['seme'], None, False, None, [], senza_modalita, r['kcal'])

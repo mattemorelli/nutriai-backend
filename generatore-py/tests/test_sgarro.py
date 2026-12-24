@@ -9,6 +9,7 @@ from quadrio_gen import cambio_pasto
 from quadrio_gen.calendario import FLAG_QUOTA_MINIMA, PASTI, da_profilo, genera_piatti, percentuali_pasti
 from quadrio_gen.cambio_pasto import cambia_pasto
 from quadrio_gen.due_fasi_calcio import genera_due_fasi
+from quadrio_gen.quote import gruppo
 from test_cambio_pasto import base, serializza
 from test_due_fasi_calcio import richiesta_profilo
 
@@ -253,3 +254,28 @@ def test_previsione_esatta_e_senza_modifiche(base, pasto):
     assert out['variazione_peso_kg'] == {k: float(Fraction(2*v, 7700)) for k, v in surplus.items()}
     assert {f['id'] for f in out['fonti']} == {'PMID 26803805', 'PMC6290483'}
     assert all(t in out['da_confermare'] for t in ('Matteo', '1205', '7700', 'colazione'))
+
+
+def test_minimi_persi_solo_quando_non_restano_pasti(base):
+    piano, opzioni = base
+    pasti = {(g['giorno'], m['id']): m for g in piano['giorni'] for m in g['pasti']}
+    ricette = {r.riga['id']: r for r in opzioni['catalogo'].ricette}
+    con_uova = {k for k, m in pasti.items() if k[1] in ('pranzo', 'cena')
+                for d in m['piatti'] if gruppo(ricette[d['dish_id']], opzioni['catalogo']) == 'uova'}
+    fissi = set(pasti) - con_uova
+    conta = lambda restano: cambio_pasto._minimi_persi(opzioni['catalogo'], opzioni['profilo'], pasti, fissi, restano)
+    assert con_uova and conta(0) == {'uova': 1}  # tolto l'unico pasto con le uova, a settimana finita
+    assert conta(1) == {}                        # resta un pasto: il minimo si può ancora rispettare
+
+
+def test_i_minimi_persi_si_dichiarano_e_il_piano_resta_modificabile(base):
+    # Pranzo e cena dell'ultimo giorno tolti: prima il cambio veniva rifiutato.
+    piano, opzioni = base
+    out = {'piano': piano}
+    for pasto in ('pranzo', 'cena', 'colazione'):
+        out = cambia_pasto(out['piano'], 6, pasto, oggi=5, **opzioni)
+        assert out['esito'] == 'piano', out.get('motivo')
+        perse = {c['gruppo']: c['porzioni_mancanti'] for c in out['piano']['concessioni'] if c.get('causa') == 'cambio_pasto'}
+        mancanti = {g: q['atteso'] - q['nel_piano'] for g, q in out['piano']['quote_minimi'].items()
+                    if q['nel_piano'] < q['atteso']}
+        assert perse == mancanti

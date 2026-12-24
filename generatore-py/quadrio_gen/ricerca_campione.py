@@ -12,13 +12,16 @@ import time
 
 from ortools.sat.python import cp_model
 
-from . import regole as R
+from . import obiettivo, regole as R
 
 # Giorni accesi per piatto: (primi e secondi, contorni/colazioni/spuntini, componenti sfusi). 7 = sempre.
 DENSITA = ((2, 3, 4), (2, 3, 4), (3, 4, 4), (2, 3, 4), (4, 5, 6), (3, 4, 4), (7, 7, 7), (4, 5, 6))
 SENZA_SCELTE_SCOMODE = 4  # nei primi tentativi niente non graditi, recenti o rifiutati
 MODELLO_PICCOLO = 700     # sotto questo numero di voci si accende tutto
 LIMITE_DETERMINISTICO = 12.0
+# Chi ha molte esclusioni ha pochi piatti: dopo tre campioni falliti si cerca a lungo sul modello intero.
+MODELLO_MEDIO = 2000
+TENTATIVO_INTERO, LIMITE_INTERO = 3, 70.0
 FATTIBILE = (cp_model.OPTIMAL, cp_model.FEASIBLE)
 
 
@@ -66,18 +69,20 @@ def _campione(base, w, densita, caso, esclusi, fissi):
 def cerca(w, seme, scadenza, thread, accetta, massimo_tentativi=None):
     """Restituisce (esito, stato, traccia). `accetta` ricontrolla un punto e rende il piano, oppure None."""
     base = w.m.clone()
-    base.clear_objective()
+    obiettivo.togli(w, base)
     base.clear_hints()
     scomodi, fissi = _scomodi(w), _fissi(w)
     piccolo = len(w.voci) < MODELLO_PICCOLO
+    medio = not piccolo and len(w.voci) < MODELLO_MEDIO and massimo_tentativi is None
     traccia, coda, solver_attivi = [], deque(), []
 
     def risolvi(k):
         inizio = time.monotonic()
         if scadenza - inizio <= 0:
             return None, None, None, 0
-        densita = (7, 7, 7) if piccolo else DENSITA[k % len(DENSITA)]
-        esclusi = scomodi if k < SENZA_SCELTE_SCOMODE else set()
+        intero = medio and k == TENTATIVO_INTERO
+        densita = (7, 7, 7) if piccolo or intero else DENSITA[k % len(DENSITA)]
+        esclusi = scomodi if k < SENZA_SCELTE_SCOMODE and not intero else set()
         modello = _campione(base, w, densita, random.Random(f'{seme}/{k}'), esclusi, fissi)
         solver = cp_model.CpSolver()
         p = solver.parameters
@@ -85,7 +90,9 @@ def cerca(w, seme, scadenza, thread, accetta, massimo_tentativi=None):
         p.random_seed = (seme + 7919 * k) % 2147483648
         p.cp_model_probing_level = 0
         p.symmetry_level = 0
-        p.max_deterministic_time = LIMITE_DETERMINISTICO * (1 + k // len(DENSITA))
+        p.max_deterministic_time = LIMITE_INTERO if intero else LIMITE_DETERMINISTICO * (1 + k // len(DENSITA))
+        if intero:
+            p.linearization_level = 2
         p.max_time_in_seconds = max(.01, scadenza - time.monotonic())
         solver_attivi.append(solver)
         return solver, solver.solve(modello), densita == (7, 7, 7) and not esclusi, time.monotonic() - inizio

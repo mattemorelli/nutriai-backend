@@ -24,7 +24,7 @@ def finto(piatti=6, *, obbligo=None, cucina=(1, 2, 3, 4, 5, 6, 7), sgraditi=()):
         m.add_exactly_one(giorno)
     if obbligo is not None:
         m.add(sum(v.scelta for v in voci if v.ricetta.riga['id'] == str(obbligo)) >= 1)
-    return NS(m=m, voci=voci, cucina=set(cucina), profilo={}, storico_pesi={}, hint_blocchi={}, sgraditi=set(sgraditi),
+    return NS(m=m, vincoli_obiettivo=[], voci=voci, cucina=set(cucina), profilo={}, storico_pesi={}, hint_blocchi={}, sgraditi=set(sgraditi),
               gruppi_quote={str(p): None for p in range(piatti)}, gruppi_non_graditi=set())
 
 
@@ -77,3 +77,14 @@ def test_gli_avanzi_seguono_i_giorni_di_cucina():
     for k in range(20):
         for giorni in rc.giorni_accesi(w, (1, 1, 1), random.Random(k)).values():
             assert giorni in ({1, 2, 3}, {4, 5, 6})
+
+
+def test_modello_medio_cerca_una_volta_su_tutto(monkeypatch):
+    # Solo il modello intero contiene il piatto obbligato in ogni giorno: i campioni piccoli non bastano.
+    monkeypatch.setattr(rc, 'MODELLO_PICCOLO', 0)
+    monkeypatch.setattr(rc, 'DENSITA', ((1, 1, 1),))
+    w = finto(3)
+    for g in range(1, 8):
+        w.m.add(sum(v.scelta for v in w.voci if v.giorno == g and v.ricetta.riga['id'] == '0') == 1)
+    out, stato, traccia = rc.cerca(w, 101, time.monotonic() + 20, 2, lambda p: 'ok')
+    assert (out, stato, traccia[-1]['tentativo']) == ('ok', 'piano', rc.TENTATIVO_INTERO)
