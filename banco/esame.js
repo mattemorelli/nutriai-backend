@@ -30,7 +30,7 @@ function leggi(dir) {
           ms:Math.max(g.tempi?.parete_ms ?? Infinity, g.piano?.tempo_ms ?? 0), violazioni:g.valutazione?.violazioni || [], errore:g.errore}))};
     }
     const persone = new Map((r.persone || profiliBanco).map(p => [p.id, p]));
-    return {banco:'scelte', commit:r.commit, catalogo:r.catalogo,
+    return {banco:r.banco || 'scelte', commit:r.commit, catalogo:r.catalogo,
       attese:r.previste ?? r.config.profili.length*r.config.scelte.length*r.config.semi.length,
       corse:r.corse.map(c => ({nome:`${c.profilo}/${c.scelta}/${c.seme}`, profilo:persone.get(c.profilo),
         piano:c.file ? carica(path.join(dir, c.file)).piano : null, ms:c.parete_ms, violazioni:c.violazioni || [],

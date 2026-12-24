@@ -1,0 +1,4040 @@
+[
+ {
+  "id": "N20261224-001",
+  "sesso": "F",
+  "eta": 57,
+  "altezza_cm": 167,
+  "peso_kg": 54,
+  "kcal": 1536,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 94354,
+  "descrizione": "F, 57 anni, 167 cm, 54 kg, 1536 kcal, vegano, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-002",
+  "sesso": "M",
+  "eta": 38,
+  "altezza_cm": 169,
+  "peso_kg": 85,
+  "kcal": 2250,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 270,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   6
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 50996,
+  "descrizione": "M, 38 anni, 169 cm, 85 kg, 2250 kcal, onnivoro, senza uova, senza frutta_guscio, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-003",
+  "sesso": "M",
+  "eta": 19,
+  "altezza_cm": 176,
+  "peso_kg": 93,
+  "kcal": 3233,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 91448,
+  "descrizione": "M, 19 anni, 176 cm, 93 kg, 3233 kcal, vegetariano, senza pesce, senza glutine, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-004",
+  "sesso": "M",
+  "eta": 44,
+  "altezza_cm": 191,
+  "peso_kg": 68,
+  "kcal": 2488,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 23861,
+  "budget_fascia": "alta",
+  "descrizione": "M, 44 anni, 191 cm, 68 kg, 2488 kcal, onnivoro, senza lattosio, senza frutta_guscio, tutti, alta"
+ },
+ {
+  "id": "N20261224-005",
+  "sesso": "F",
+  "eta": 40,
+  "altezza_cm": 159,
+  "peso_kg": 70,
+  "kcal": 1599,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 56454,
+  "budget_fascia": "bassa",
+  "descrizione": "F, 40 anni, 159 cm, 70 kg, 1599 kcal, onnivoro, senza frutta_guscio, non gradisce legumi, pranzo_e_cena, bassa"
+ },
+ {
+  "id": "N20261224-006",
+  "sesso": "F",
+  "eta": 52,
+  "altezza_cm": 158,
+  "peso_kg": 51,
+  "kcal": 1200,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 59654,
+  "descrizione": "F, 52 anni, 158 cm, 51 kg, 1200 kcal, onnivoro, senza pesce, senza lattosio, solo_cena, nessuno"
+ },
+ {
+  "id": "N20261224-007",
+  "sesso": "M",
+  "eta": 43,
+  "altezza_cm": 189,
+  "peso_kg": 111,
+  "kcal": 3746,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 4212,
+  "descrizione": "M, 43 anni, 189 cm, 111 kg, 3746 kcal, onnivoro, senza soia, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-008",
+  "sesso": "F",
+  "eta": 60,
+  "altezza_cm": 176,
+  "peso_kg": 97,
+  "kcal": 2668,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegano",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 54086,
+  "budget_fascia": "media",
+  "descrizione": "F, 60 anni, 176 cm, 97 kg, 2668 kcal, vegano, pranzo_e_cena, media"
+ },
+ {
+  "id": "N20261224-009",
+  "sesso": "M",
+  "eta": 42,
+  "altezza_cm": 165,
+  "peso_kg": 70,
+  "kcal": 2341,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 28194,
+  "descrizione": "M, 42 anni, 165 cm, 70 kg, 2341 kcal, onnivoro, senza soia, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-010",
+  "sesso": "M",
+  "eta": 61,
+  "altezza_cm": 184,
+  "peso_kg": 88,
+  "kcal": 1974,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 150,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 56488,
+  "budget_fascia": "bassa",
+  "descrizione": "M, 61 anni, 184 cm, 88 kg, 1974 kcal, onnivoro, senza frutta_guscio, tutti, bassa"
+ },
+ {
+  "id": "N20261224-011",
+  "sesso": "F",
+  "eta": 21,
+  "altezza_cm": 167,
+  "peso_kg": 63,
+  "kcal": 1776,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 72582,
+  "budget_fascia": "bassa",
+  "descrizione": "F, 21 anni, 167 cm, 63 kg, 1776 kcal, vegetariano, solo_pranzo, bassa"
+ },
+ {
+  "id": "N20261224-012",
+  "sesso": "F",
+  "eta": 65,
+  "altezza_cm": 175,
+  "peso_kg": 74,
+  "kcal": 2358,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 180,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 70063,
+  "descrizione": "F, 65 anni, 175 cm, 74 kg, 2358 kcal, vegetariano, solo_colazione, euro"
+ },
+ {
+  "id": "N20261224-013",
+  "sesso": "M",
+  "eta": 66,
+  "altezza_cm": 178,
+  "peso_kg": 73,
+  "kcal": 1639,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 50146,
+  "descrizione": "M, 66 anni, 178 cm, 73 kg, 1639 kcal, onnivoro, senza pesce, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-014",
+  "sesso": "F",
+  "eta": 22,
+  "altezza_cm": 152,
+  "peso_kg": 52,
+  "kcal": 1815,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   2
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 70043,
+  "budget_settimanale_eur": 55,
+  "descrizione": "F, 22 anni, 152 cm, 52 kg, 1815 kcal, pescetariano, senza lattosio, tutti, euro"
+ },
+ {
+  "id": "N20261224-015",
+  "sesso": "M",
+  "eta": 24,
+  "altezza_cm": 166,
+  "peso_kg": 83,
+  "kcal": 1893,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegano",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 5934,
+  "descrizione": "M, 24 anni, 166 cm, 83 kg, 1893 kcal, vegano, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-016",
+  "sesso": "F",
+  "eta": 42,
+  "altezza_cm": 160,
+  "peso_kg": 79,
+  "kcal": 1916,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 16542,
+  "descrizione": "F, 42 anni, 160 cm, 79 kg, 1916 kcal, vegetariano, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-017",
+  "sesso": "M",
+  "eta": 39,
+  "altezza_cm": 194,
+  "peso_kg": 70,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   5
+  ],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 46759,
+  "descrizione": "M, 39 anni, 194 cm, 70 kg, 3000 kcal, onnivoro, senza pesce, senza glutine, senza soia, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-018",
+  "sesso": "M",
+  "eta": 29,
+  "altezza_cm": 178,
+  "peso_kg": 60,
+  "kcal": 2422,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 65040,
+  "budget_fascia": "media",
+  "descrizione": "M, 29 anni, 178 cm, 60 kg, 2422 kcal, vegano, tutti, media"
+ },
+ {
+  "id": "N20261224-019",
+  "sesso": "M",
+  "eta": 25,
+  "altezza_cm": 191,
+  "peso_kg": 114,
+  "kcal": 3105,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 180,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 79697,
+  "budget_fascia": "alta",
+  "descrizione": "M, 25 anni, 191 cm, 114 kg, 3105 kcal, pescetariano, senza pesce, senza lattosio, tutti, alta"
+ },
+ {
+  "id": "N20261224-020",
+  "sesso": "F",
+  "eta": 59,
+  "altezza_cm": 165,
+  "peso_kg": 79,
+  "kcal": 1882,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 92649,
+  "budget_fascia": "bassa",
+  "descrizione": "F, 59 anni, 165 cm, 79 kg, 1882 kcal, onnivoro, pranzo_e_cena, bassa"
+ },
+ {
+  "id": "N20261224-021",
+  "sesso": "M",
+  "eta": 26,
+  "altezza_cm": 188,
+  "peso_kg": 85,
+  "kcal": 2888,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "frullatore"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 78758,
+  "budget_fascia": "media",
+  "descrizione": "M, 26 anni, 188 cm, 85 kg, 2888 kcal, onnivoro, solo_cena, media"
+ },
+ {
+  "id": "N20261224-022",
+  "sesso": "M",
+  "eta": 53,
+  "altezza_cm": 169,
+  "peso_kg": 61,
+  "kcal": 2270,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 25239,
+  "descrizione": "M, 53 anni, 169 cm, 61 kg, 2270 kcal, onnivoro, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-023",
+  "sesso": "M",
+  "eta": 36,
+  "altezza_cm": 178,
+  "peso_kg": 59,
+  "kcal": 2168,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 180,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 66487,
+  "descrizione": "M, 36 anni, 178 cm, 59 kg, 2168 kcal, vegetariano, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-024",
+  "sesso": "F",
+  "eta": 46,
+  "altezza_cm": 163,
+  "peso_kg": 61,
+  "kcal": 1671,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 17006,
+  "descrizione": "F, 46 anni, 163 cm, 61 kg, 1671 kcal, vegetariano, solo_pranzo, euro"
+ },
+ {
+  "id": "N20261224-025",
+  "sesso": "F",
+  "eta": 54,
+  "altezza_cm": 167,
+  "peso_kg": 82,
+  "kcal": 1830,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 60923,
+  "descrizione": "F, 54 anni, 167 cm, 82 kg, 1830 kcal, onnivoro, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-026",
+  "sesso": "M",
+  "eta": 69,
+  "altezza_cm": 189,
+  "peso_kg": 78,
+  "kcal": 2638,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 23954,
+  "descrizione": "M, 69 anni, 189 cm, 78 kg, 2638 kcal, onnivoro, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-027",
+  "sesso": "M",
+  "eta": 75,
+  "altezza_cm": 172,
+  "peso_kg": 76,
+  "kcal": 1659,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 60884,
+  "budget_fascia": "media",
+  "descrizione": "M, 75 anni, 172 cm, 76 kg, 1659 kcal, pescetariano, solo_colazione, media"
+ },
+ {
+  "id": "N20261224-028",
+  "sesso": "F",
+  "eta": 36,
+  "altezza_cm": 160,
+  "peso_kg": 79,
+  "kcal": 2075,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 150,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 17674,
+  "descrizione": "F, 36 anni, 160 cm, 79 kg, 2075 kcal, vegetariano, senza lattosio, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-029",
+  "sesso": "M",
+  "eta": 19,
+  "altezza_cm": 177,
+  "peso_kg": 80,
+  "kcal": 2096,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 210,
+  "dieta": "pescetariano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 5976,
+  "budget_fascia": "bassa",
+  "descrizione": "M, 19 anni, 177 cm, 80 kg, 2096 kcal, pescetariano, solo_colazione, bassa"
+ },
+ {
+  "id": "N20261224-030",
+  "sesso": "M",
+  "eta": 36,
+  "altezza_cm": 192,
+  "peso_kg": 77,
+  "kcal": 3057,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 71898,
+  "budget_fascia": "bassa",
+  "descrizione": "M, 36 anni, 192 cm, 77 kg, 3057 kcal, pescetariano, solo_pranzo, bassa"
+ },
+ {
+  "id": "N20261224-031",
+  "sesso": "F",
+  "eta": 69,
+  "altezza_cm": 159,
+  "peso_kg": 51,
+  "kcal": 1497,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 96232,
+  "descrizione": "F, 69 anni, 159 cm, 51 kg, 1497 kcal, onnivoro, senza soia, senza lattosio, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-032",
+  "sesso": "M",
+  "eta": 67,
+  "altezza_cm": 178,
+  "peso_kg": 98,
+  "kcal": 2644,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 81634,
+  "descrizione": "M, 67 anni, 178 cm, 98 kg, 2644 kcal, onnivoro, senza pesce, senza frutta_guscio, non gradisce legumi, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-033",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 188,
+  "peso_kg": 87,
+  "kcal": 2278,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 54726,
+  "descrizione": "M, 45 anni, 188 cm, 87 kg, 2278 kcal, onnivoro, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-034",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 157,
+  "peso_kg": 79,
+  "kcal": 2269,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 85095,
+  "descrizione": "F, 35 anni, 157 cm, 79 kg, 2269 kcal, vegano, senza uova, senza frutta_guscio, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-035",
+  "sesso": "M",
+  "eta": 39,
+  "altezza_cm": 169,
+  "peso_kg": 66,
+  "kcal": 2124,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 20,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 87581,
+  "budget_fascia": "bassa",
+  "descrizione": "M, 39 anni, 169 cm, 66 kg, 2124 kcal, onnivoro, pranzo_e_cena, bassa"
+ },
+ {
+  "id": "N20261224-036",
+  "sesso": "F",
+  "eta": 25,
+  "altezza_cm": 173,
+  "peso_kg": 91,
+  "kcal": 2548,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 270,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 73720,
+  "descrizione": "F, 25 anni, 173 cm, 91 kg, 2548 kcal, onnivoro, senza crostacei, senza lattosio, senza uova, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-037",
+  "sesso": "M",
+  "eta": 22,
+  "altezza_cm": 180,
+  "peso_kg": 70,
+  "kcal": 2773,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 90951,
+  "descrizione": "M, 22 anni, 180 cm, 70 kg, 2773 kcal, pescetariano, non gradisce legumi, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-038",
+  "sesso": "M",
+  "eta": 33,
+  "altezza_cm": 193,
+  "peso_kg": 108,
+  "kcal": 2733,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 16561,
+  "descrizione": "M, 33 anni, 193 cm, 108 kg, 2733 kcal, onnivoro, senza uova, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-039",
+  "sesso": "M",
+  "eta": 33,
+  "altezza_cm": 195,
+  "peso_kg": 121,
+  "kcal": 3013,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 300,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 57587,
+  "budget_fascia": "bassa",
+  "descrizione": "M, 33 anni, 195 cm, 121 kg, 3013 kcal, pescetariano, senza lattosio, solo_pranzo, bassa"
+ },
+ {
+  "id": "N20261224-040",
+  "sesso": "F",
+  "eta": 30,
+  "altezza_cm": 174,
+  "peso_kg": 69,
+  "kcal": 2207,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 72052,
+  "budget_settimanale_eur": 60,
+  "descrizione": "F, 30 anni, 174 cm, 69 kg, 2207 kcal, vegetariano, non gradisce legumi, tutti, euro"
+ },
+ {
+  "id": "N20261224-041",
+  "sesso": "M",
+  "eta": 69,
+  "altezza_cm": 194,
+  "peso_kg": 88,
+  "kcal": 2629,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 75124,
+  "descrizione": "M, 69 anni, 194 cm, 88 kg, 2629 kcal, onnivoro, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-042",
+  "sesso": "F",
+  "eta": 33,
+  "altezza_cm": 168,
+  "peso_kg": 76,
+  "kcal": 2405,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 49946,
+  "descrizione": "F, 33 anni, 168 cm, 76 kg, 2405 kcal, onnivoro, senza glutine, non gradisce pesce, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-043",
+  "sesso": "M",
+  "eta": 64,
+  "altezza_cm": 188,
+  "peso_kg": 86,
+  "kcal": 2361,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 35265,
+  "budget_fascia": "media",
+  "descrizione": "M, 64 anni, 188 cm, 86 kg, 2361 kcal, vegano, senza glutine, pranzo_e_cena, media"
+ },
+ {
+  "id": "N20261224-044",
+  "sesso": "F",
+  "eta": 26,
+  "altezza_cm": 167,
+  "peso_kg": 83,
+  "kcal": 2148,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   4,
+   5,
+   6
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 0,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 59490,
+  "budget_fascia": "media",
+  "descrizione": "F, 26 anni, 167 cm, 83 kg, 2148 kcal, onnivoro, tutti, media"
+ },
+ {
+  "id": "N20261224-045",
+  "sesso": "M",
+  "eta": 56,
+  "altezza_cm": 173,
+  "peso_kg": 57,
+  "kcal": 2064,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 26899,
+  "budget_fascia": "media",
+  "descrizione": "M, 56 anni, 173 cm, 57 kg, 2064 kcal, onnivoro, tutti, media"
+ },
+ {
+  "id": "N20261224-046",
+  "sesso": "F",
+  "eta": 20,
+  "altezza_cm": 175,
+  "peso_kg": 75,
+  "kcal": 2738,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 86820,
+  "budget_fascia": "media",
+  "descrizione": "F, 20 anni, 175 cm, 75 kg, 2738 kcal, onnivoro, non gradisce legumi, pranzo_e_cena, media"
+ },
+ {
+  "id": "N20261224-047",
+  "sesso": "M",
+  "eta": 68,
+  "altezza_cm": 190,
+  "peso_kg": 75,
+  "kcal": 1923,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 23602,
+  "budget_fascia": "alta",
+  "descrizione": "M, 68 anni, 190 cm, 75 kg, 1923 kcal, pescetariano, senza soia, non gradisce legumi, tutti, alta"
+ },
+ {
+  "id": "N20261224-048",
+  "sesso": "F",
+  "eta": 29,
+  "altezza_cm": 159,
+  "peso_kg": 57,
+  "kcal": 2043,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "attrezzi": [],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 18761,
+  "descrizione": "F, 29 anni, 159 cm, 57 kg, 2043 kcal, onnivoro, senza glutine, senza crostacei, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-049",
+  "sesso": "F",
+  "eta": 28,
+  "altezza_cm": 177,
+  "peso_kg": 93,
+  "kcal": 3123,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 15902,
+  "descrizione": "F, 28 anni, 177 cm, 93 kg, 3123 kcal, onnivoro, senza pesce, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-050",
+  "sesso": "M",
+  "eta": 40,
+  "altezza_cm": 185,
+  "peso_kg": 102,
+  "kcal": 3269,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 92187,
+  "budget_fascia": "alta",
+  "descrizione": "M, 40 anni, 185 cm, 102 kg, 3269 kcal, onnivoro, senza uova, senza pesce, solo_cena, alta"
+ },
+ {
+  "id": "N20261224-051",
+  "sesso": "M",
+  "eta": 29,
+  "altezza_cm": 173,
+  "peso_kg": 70,
+  "kcal": 2462,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 40295,
+  "budget_fascia": "alta",
+  "descrizione": "M, 29 anni, 173 cm, 70 kg, 2462 kcal, onnivoro, senza glutine, senza frutta_guscio, solo_colazione, alta"
+ },
+ {
+  "id": "N20261224-052",
+  "sesso": "M",
+  "eta": 29,
+  "altezza_cm": 178,
+  "peso_kg": 59,
+  "kcal": 2661,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 0,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 20815,
+  "descrizione": "M, 29 anni, 178 cm, 59 kg, 2661 kcal, pescetariano, senza pesce, senza crostacei, senza glutine, pranzo_e_cena, euro"
+ },
+ {
+  "id": "N20261224-053",
+  "sesso": "F",
+  "eta": 20,
+  "altezza_cm": 165,
+  "peso_kg": 71,
+  "kcal": 2566,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 84197,
+  "descrizione": "F, 20 anni, 165 cm, 71 kg, 2566 kcal, onnivoro, senza uova, senza soia, solo_cena, nessuno"
+ },
+ {
+  "id": "N20261224-054",
+  "sesso": "M",
+  "eta": 66,
+  "altezza_cm": 178,
+  "peso_kg": 94,
+  "kcal": 2614,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 300,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 32409,
+  "budget_fascia": "bassa",
+  "descrizione": "M, 66 anni, 178 cm, 94 kg, 2614 kcal, vegetariano, senza pesce, senza uova, pranzo_e_cena, bassa"
+ },
+ {
+  "id": "N20261224-055",
+  "sesso": "M",
+  "eta": 22,
+  "altezza_cm": 194,
+  "peso_kg": 82,
+  "kcal": 3063,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 14700,
+  "descrizione": "M, 22 anni, 194 cm, 82 kg, 3063 kcal, vegetariano, senza lattosio, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-056",
+  "sesso": "F",
+  "eta": 44,
+  "altezza_cm": 167,
+  "peso_kg": 52,
+  "kcal": 1597,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 22540,
+  "descrizione": "F, 44 anni, 167 cm, 52 kg, 1597 kcal, pescetariano, senza soia, non gradisce pesce, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-057",
+  "sesso": "M",
+  "eta": 59,
+  "altezza_cm": 188,
+  "peso_kg": 96,
+  "kcal": 3124,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 12561,
+  "budget_fascia": "media",
+  "descrizione": "M, 59 anni, 188 cm, 96 kg, 3124 kcal, onnivoro, pranzo_e_cena, media"
+ },
+ {
+  "id": "N20261224-058",
+  "sesso": "F",
+  "eta": 64,
+  "altezza_cm": 156,
+  "peso_kg": 77,
+  "kcal": 2718,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 300,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 47534,
+  "descrizione": "F, 64 anni, 156 cm, 77 kg, 2718 kcal, onnivoro, senza pesce, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-059",
+  "sesso": "F",
+  "eta": 18,
+  "altezza_cm": 156,
+  "peso_kg": 64,
+  "kcal": 1913,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 77045,
+  "descrizione": "F, 18 anni, 156 cm, 64 kg, 1913 kcal, onnivoro, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-060",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 156,
+  "peso_kg": 59,
+  "kcal": 1930,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 20,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   2,
+   3,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 59378,
+  "descrizione": "F, 35 anni, 156 cm, 59 kg, 1930 kcal, onnivoro, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-061",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 170,
+  "peso_kg": 61,
+  "kcal": 2108,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 35334,
+  "descrizione": "M, 27 anni, 170 cm, 61 kg, 2108 kcal, vegetariano, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-062",
+  "sesso": "M",
+  "eta": 47,
+  "altezza_cm": 165,
+  "peso_kg": 57,
+  "kcal": 1988,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 240,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 60055,
+  "descrizione": "M, 47 anni, 165 cm, 57 kg, 1988 kcal, onnivoro, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-063",
+  "sesso": "M",
+  "eta": 29,
+  "altezza_cm": 185,
+  "peso_kg": 69,
+  "kcal": 2815,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 0,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 1546,
+  "descrizione": "M, 29 anni, 185 cm, 69 kg, 2815 kcal, onnivoro, senza lattosio, senza crostacei, non gradisce pesce, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-064",
+  "sesso": "F",
+  "eta": 68,
+  "altezza_cm": 178,
+  "peso_kg": 74,
+  "kcal": 2213,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   3,
+   4,
+   5,
+   6
+  ],
+  "attrezzi": [],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 45998,
+  "descrizione": "F, 68 anni, 178 cm, 74 kg, 2213 kcal, onnivoro, senza frutta_guscio, solo_pranzo, euro"
+ },
+ {
+  "id": "N20261224-065",
+  "sesso": "F",
+  "eta": 60,
+  "altezza_cm": 157,
+  "peso_kg": 78,
+  "kcal": 2044,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 120,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 77659,
+  "descrizione": "F, 60 anni, 157 cm, 78 kg, 2044 kcal, onnivoro, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-066",
+  "sesso": "M",
+  "eta": 25,
+  "altezza_cm": 182,
+  "peso_kg": 68,
+  "kcal": 2349,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 69146,
+  "descrizione": "M, 25 anni, 182 cm, 68 kg, 2349 kcal, onnivoro, senza uova, solo_cena, nessuno"
+ },
+ {
+  "id": "N20261224-067",
+  "sesso": "M",
+  "eta": 32,
+  "altezza_cm": 178,
+  "peso_kg": 65,
+  "kcal": 2238,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 23336,
+  "budget_fascia": "media",
+  "descrizione": "M, 32 anni, 178 cm, 65 kg, 2238 kcal, onnivoro, senza lattosio, senza soia, solo_cena, media"
+ },
+ {
+  "id": "N20261224-068",
+  "sesso": "M",
+  "eta": 52,
+  "altezza_cm": 166,
+  "peso_kg": 62,
+  "kcal": 1536,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [],
+  "cena_min": 60,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 32552,
+  "budget_fascia": "media",
+  "descrizione": "M, 52 anni, 166 cm, 62 kg, 1536 kcal, pescetariano, solo_colazione, media"
+ },
+ {
+  "id": "N20261224-069",
+  "sesso": "F",
+  "eta": 48,
+  "altezza_cm": 154,
+  "peso_kg": 50,
+  "kcal": 1616,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 90,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 54104,
+  "descrizione": "F, 48 anni, 154 cm, 50 kg, 1616 kcal, onnivoro, senza pesce, senza crostacei, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-070",
+  "sesso": "M",
+  "eta": 28,
+  "altezza_cm": 176,
+  "peso_kg": 61,
+  "kcal": 2963,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 60482,
+  "budget_fascia": "alta",
+  "descrizione": "M, 28 anni, 176 cm, 61 kg, 2963 kcal, pescetariano, senza frutta_guscio, senza uova, solo_cena, alta"
+ },
+ {
+  "id": "N20261224-071",
+  "sesso": "F",
+  "eta": 29,
+  "altezza_cm": 178,
+  "peso_kg": 75,
+  "kcal": 2308,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 0,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 21505,
+  "budget_fascia": "bassa",
+  "descrizione": "F, 29 anni, 178 cm, 75 kg, 2308 kcal, pescetariano, senza soia, non gradisce pesce, solo_colazione, bassa"
+ },
+ {
+  "id": "N20261224-072",
+  "sesso": "F",
+  "eta": 51,
+  "altezza_cm": 173,
+  "peso_kg": 75,
+  "kcal": 1944,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 3,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 81189,
+  "descrizione": "F, 51 anni, 173 cm, 75 kg, 1944 kcal, onnivoro, senza crostacei, solo_cena, nessuno"
+ },
+ {
+  "id": "N20261224-073",
+  "sesso": "F",
+  "eta": 61,
+  "altezza_cm": 173,
+  "peso_kg": 84,
+  "kcal": 2565,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 180,
+  "dieta": "vegano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   7
+  ],
+  "attrezzi": [
+   "forno"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 64044,
+  "budget_fascia": "alta",
+  "descrizione": "F, 61 anni, 173 cm, 84 kg, 2565 kcal, vegano, tutti, alta"
+ },
+ {
+  "id": "N20261224-074",
+  "sesso": "M",
+  "eta": 29,
+  "altezza_cm": 172,
+  "peso_kg": 89,
+  "kcal": 2738,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 53902,
+  "descrizione": "M, 29 anni, 172 cm, 89 kg, 2738 kcal, vegetariano, non gradisce legumi, solo_colazione, nessuno"
+ },
+ {
+  "id": "N20261224-075",
+  "sesso": "M",
+  "eta": 64,
+  "altezza_cm": 190,
+  "peso_kg": 73,
+  "kcal": 2163,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "pescetariano",
+  "vincoli": [
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 80222,
+  "descrizione": "M, 64 anni, 190 cm, 73 kg, 2163 kcal, pescetariano, senza crostacei, senza pesce, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-076",
+  "sesso": "F",
+  "eta": 59,
+  "altezza_cm": 178,
+  "peso_kg": 64,
+  "kcal": 2334,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 21162,
+  "descrizione": "F, 59 anni, 178 cm, 64 kg, 2334 kcal, onnivoro, senza pesce, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-077",
+  "sesso": "F",
+  "eta": 47,
+  "altezza_cm": 173,
+  "peso_kg": 76,
+  "kcal": 1762,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 94866,
+  "descrizione": "F, 47 anni, 173 cm, 76 kg, 1762 kcal, vegetariano, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-078",
+  "sesso": "F",
+  "eta": 58,
+  "altezza_cm": 162,
+  "peso_kg": 77,
+  "kcal": 2073,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 240,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 15170,
+  "descrizione": "F, 58 anni, 162 cm, 77 kg, 2073 kcal, vegetariano, senza glutine, senza crostacei, senza lattosio, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-079",
+  "sesso": "F",
+  "eta": 49,
+  "altezza_cm": 170,
+  "peso_kg": 88,
+  "kcal": 2471,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 99,
+  "descrizione": "F, 49 anni, 170 cm, 88 kg, 2471 kcal, onnivoro, non gradisce legumi, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-080",
+  "sesso": "F",
+  "eta": 52,
+  "altezza_cm": 156,
+  "peso_kg": 57,
+  "kcal": 1598,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 53794,
+  "descrizione": "F, 52 anni, 156 cm, 57 kg, 1598 kcal, onnivoro, solo_pranzo, euro"
+ },
+ {
+  "id": "N20261224-081",
+  "sesso": "F",
+  "eta": 49,
+  "altezza_cm": 174,
+  "peso_kg": 74,
+  "kcal": 2433,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 12798,
+  "budget_fascia": "bassa",
+  "descrizione": "F, 49 anni, 174 cm, 74 kg, 2433 kcal, vegetariano, senza lattosio, pranzo_e_cena, bassa"
+ },
+ {
+  "id": "N20261224-082",
+  "sesso": "F",
+  "eta": 28,
+  "altezza_cm": 176,
+  "peso_kg": 97,
+  "kcal": 3102,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 68210,
+  "budget_fascia": "alta",
+  "descrizione": "F, 28 anni, 176 cm, 97 kg, 3102 kcal, onnivoro, tutti, alta"
+ },
+ {
+  "id": "N20261224-083",
+  "sesso": "F",
+  "eta": 42,
+  "altezza_cm": 162,
+  "peso_kg": 49,
+  "kcal": 1662,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 21398,
+  "descrizione": "F, 42 anni, 162 cm, 49 kg, 1662 kcal, onnivoro, senza frutta_guscio, senza uova, senza soia, pranzo_e_cena, euro"
+ },
+ {
+  "id": "N20261224-084",
+  "sesso": "F",
+  "eta": 56,
+  "altezza_cm": 168,
+  "peso_kg": 61,
+  "kcal": 1957,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 210,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 45159,
+  "descrizione": "F, 56 anni, 168 cm, 61 kg, 1957 kcal, onnivoro, senza lattosio, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-085",
+  "sesso": "F",
+  "eta": 55,
+  "altezza_cm": 161,
+  "peso_kg": 56,
+  "kcal": 1643,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 8424,
+  "budget_fascia": "bassa",
+  "descrizione": "F, 55 anni, 161 cm, 56 kg, 1643 kcal, vegetariano, solo_cena, bassa"
+ },
+ {
+  "id": "N20261224-086",
+  "sesso": "M",
+  "eta": 56,
+  "altezza_cm": 184,
+  "peso_kg": 87,
+  "kcal": 2618,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 65628,
+  "budget_fascia": "media",
+  "descrizione": "M, 56 anni, 184 cm, 87 kg, 2618 kcal, onnivoro, senza frutta_guscio, senza uova, senza glutine, pranzo_e_cena, media"
+ },
+ {
+  "id": "N20261224-087",
+  "sesso": "M",
+  "eta": 20,
+  "altezza_cm": 172,
+  "peso_kg": 70,
+  "kcal": 2567,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 64893,
+  "budget_fascia": "media",
+  "descrizione": "M, 20 anni, 172 cm, 70 kg, 2567 kcal, onnivoro, senza pesce, senza glutine, solo_cena, media"
+ },
+ {
+  "id": "N20261224-088",
+  "sesso": "M",
+  "eta": 46,
+  "altezza_cm": 176,
+  "peso_kg": 76,
+  "kcal": 1988,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 55326,
+  "budget_fascia": "alta",
+  "descrizione": "M, 46 anni, 176 cm, 76 kg, 1988 kcal, vegetariano, senza frutta_guscio, senza pesce, tutti, alta"
+ },
+ {
+  "id": "N20261224-089",
+  "sesso": "M",
+  "eta": 25,
+  "altezza_cm": 180,
+  "peso_kg": 63,
+  "kcal": 2868,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 270,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 12641,
+  "descrizione": "M, 25 anni, 180 cm, 63 kg, 2868 kcal, vegano, senza frutta_guscio, senza uova, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-090",
+  "sesso": "M",
+  "eta": 24,
+  "altezza_cm": 171,
+  "peso_kg": 58,
+  "kcal": 2345,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 98241,
+  "descrizione": "M, 24 anni, 171 cm, 58 kg, 2345 kcal, onnivoro, senza uova, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-091",
+  "sesso": "M",
+  "eta": 52,
+  "altezza_cm": 168,
+  "peso_kg": 81,
+  "kcal": 2675,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 62619,
+  "budget_fascia": "alta",
+  "descrizione": "M, 52 anni, 168 cm, 81 kg, 2675 kcal, onnivoro, pranzo_e_cena, alta"
+ },
+ {
+  "id": "N20261224-092",
+  "sesso": "M",
+  "eta": 26,
+  "altezza_cm": 194,
+  "peso_kg": 110,
+  "kcal": 2680,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 0,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 14046,
+  "budget_fascia": "bassa",
+  "descrizione": "M, 26 anni, 194 cm, 110 kg, 2680 kcal, onnivoro, pranzo_e_cena, bassa"
+ },
+ {
+  "id": "N20261224-093",
+  "sesso": "F",
+  "eta": 26,
+  "altezza_cm": 163,
+  "peso_kg": 79,
+  "kcal": 2277,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 3076,
+  "budget_fascia": "media",
+  "descrizione": "F, 26 anni, 163 cm, 79 kg, 2277 kcal, onnivoro, senza pesce, senza glutine, solo_pranzo, media"
+ },
+ {
+  "id": "N20261224-094",
+  "sesso": "M",
+  "eta": 63,
+  "altezza_cm": 180,
+  "peso_kg": 86,
+  "kcal": 2261,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "legumi",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 4460,
+  "descrizione": "M, 63 anni, 180 cm, 86 kg, 2261 kcal, onnivoro, non gradisce legumi, pranzo_e_cena, nessuno"
+ },
+ {
+  "id": "N20261224-095",
+  "sesso": "F",
+  "eta": 55,
+  "altezza_cm": 153,
+  "peso_kg": 64,
+  "kcal": 1608,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 150,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   3
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 6022,
+  "descrizione": "F, 55 anni, 153 cm, 64 kg, 1608 kcal, onnivoro, tutti, nessuno"
+ },
+ {
+  "id": "N20261224-096",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 181,
+  "peso_kg": 91,
+  "kcal": 2293,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "crostacei",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 58686,
+  "descrizione": "M, 45 anni, 181 cm, 91 kg, 2293 kcal, onnivoro, senza soia, senza crostacei, solo_cena, nessuno"
+ },
+ {
+  "id": "N20261224-097",
+  "sesso": "M",
+  "eta": 24,
+  "altezza_cm": 176,
+  "peso_kg": 58,
+  "kcal": 2604,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 73416,
+  "budget_fascia": "alta",
+  "descrizione": "M, 24 anni, 176 cm, 58 kg, 2604 kcal, onnivoro, solo_pranzo, alta"
+ },
+ {
+  "id": "N20261224-098",
+  "sesso": "F",
+  "eta": 71,
+  "altezza_cm": 157,
+  "peso_kg": 47,
+  "kcal": 1403,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegetariano",
+  "vincoli": [
+   {
+    "categoria": "pesce",
+    "tipo": "non_gradito",
+    "severita": "preferibile"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   3,
+   4
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 88347,
+  "descrizione": "F, 71 anni, 157 cm, 47 kg, 1403 kcal, vegetariano, non gradisce pesce, solo_pranzo, nessuno"
+ },
+ {
+  "id": "N20261224-099",
+  "sesso": "M",
+  "eta": 31,
+  "altezza_cm": 190,
+  "peso_kg": 90,
+  "kcal": 2325,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 81585,
+  "budget_settimanale_eur": 62,
+  "descrizione": "M, 31 anni, 190 cm, 90 kg, 2325 kcal, vegano, senza lattosio, tutti, euro"
+ },
+ {
+  "id": "N20261224-100",
+  "sesso": "F",
+  "eta": 23,
+  "altezza_cm": 172,
+  "peso_kg": 67,
+  "kcal": 2204,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 20,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 8675,
+  "descrizione": "F, 23 anni, 172 cm, 67 kg, 2204 kcal, onnivoro, solo_cena, nessuno"
+ }
+]
