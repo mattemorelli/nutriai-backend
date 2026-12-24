@@ -45,19 +45,6 @@
   "minuti": 22,
   "porzioni": 4
  },
- "https://blog.giallozafferano.it/allacciateilgrembiule/pancake-senza-uova/": {
-  "titolo": "PANCAKE SENZA UOVA",
-  "ingredienti": [
-   "250 ml latte",
-   "200 g farina 00",
-   "60 g zucchero",
-   "1 banana",
-   "1 cucchiaino lievito in polvere per dolci"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 6
- },
  "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-zucca-e-fagioli/": {
   "titolo": "Pasta zucca e fagioli",
   "ingredienti": [
@@ -118,6 +105,20 @@
   "minuti": 13,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/atavolacontea/pancake-senza-glutine-e-senza-lattosio/": {
+  "titolo": "PANCAKE senza glutine e senza lattosio",
+  "ingredienti": [
+   "200 g farina di riso",
+   "200 ml Latte senza lattosio (o latte di soia)",
+   "1 uovo",
+   "50 g Zucchero",
+   "q.b. Olio di semi (o di riso per ungere la padella)",
+   "5 g lievito in polvere per dolci senza glutine"
+  ],
+  "data": "2026-12-24",
+  "minuti": 13,
+  "porzioni": 7
+ },
  "https://blog.giallozafferano.it/atavolacontea/ricetta-cous-cous-di-pollo-con-verdure/": {
   "titolo": "Cous Cous di Pollo e Verdure: la Ricetta Facile in Padella",
   "ingredienti": [
@@ -158,22 +159,6 @@
   "minuti": 15,
   "porzioni": 1,
   "kcal_dichiarate": 573
- },
- "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/": {
-  "titolo": "YOGURT E FIOCCHI DI AVENA BANANA E CIOCCOLATO",
-  "ingredienti": [
-   "30 g fiocchi di avena",
-   "1/2 banana",
-   "1 pizzico cannella in polvere (o vaniglia)",
-   "100 ml acqua",
-   "1 cucchiaino miele (o sciroppo di acero)",
-   "150 g yogurt greco 0% di grassi",
-   "30 g cioccolato fondente",
-   "granella di nocciole (o altra frutta secca)"
-  ],
-  "data": "2026-12-24",
-  "porzioni": 1,
-  "kcal_dichiarate": 512
  },
  "https://blog.giallozafferano.it/azuccherozero/ragu-di-lenticchie-light-e-veloce/": {
   "titolo": "Ragù di lenticchie light e veloce | vegan ricco di gusto",
@@ -262,6 +247,18 @@
   "data": "2026-12-24",
   "minuti": 20,
   "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/cucinaconnene/pancake-con-farina-di-riso/": {
+  "titolo": "Pancake con farina di riso",
+  "ingredienti": [
+   "2 uova",
+   "200 ml latte",
+   "170 g farina di riso",
+   "q.b. burro"
+  ],
+  "data": "2026-12-24",
+  "minuti": 22,
+  "porzioni": 12
  },
  "https://blog.giallozafferano.it/cucinadichicca/cous-cous-con-tonno-e-ceci/": {
   "titolo": "Cous cous con tonno e ceci",
@@ -390,39 +387,6 @@
   "minuti": 35,
   "porzioni": 4
  },
- "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/": {
-  "titolo": "Pancake alla banana",
-  "ingredienti": [
-   "1 banana (matura, pari a 130 g di polpa)",
-   "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
-   "35 ml latte (vaccino o vegetale)",
-   "1 uovo (medio)",
-   "1 pizzico cannella in polvere",
-   "1/2 cucchiaino scorza di limone (grattugiata)",
-   "1 cucchiaino lievito in polvere per dolci",
-   "1 filo olio di semi di girasole (oppure una noce di burro)",
-   "q.b. sciroppo di acero"
-  ],
-  "data": "2026-12-24",
-  "minuti": 15,
-  "porzioni": 2,
-  "kcal_dichiarate": 238
- },
- "https://blog.giallozafferano.it/incucinacongiorgia/pollo-alle-mandorle-con-riso/": {
-  "titolo": "Pollo alle mandorle con riso",
-  "ingredienti": [
-   "500 g petto di pollo",
-   "1/2 cipolla",
-   "50 g farina (o fecola di patate)",
-   "q.b. salsa di soia",
-   "100 g mandorle pelate",
-   "1/2 bicchiere acqua",
-   "250 g riso Basmati"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 2
- },
  "https://blog.giallozafferano.it/incucinaconlucy/ricetta-porridge-con-banana-e-cacao/": {
   "titolo": "Porridge con banana e cacao",
   "ingredienti": [
@@ -469,20 +433,6 @@
   "data": "2026-12-24",
   "minuti": 60,
   "porzioni": 4
- },
- "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/": {
-  "titolo": "Yogurt greco e cereali integrali",
-  "ingredienti": [
-   "1 confezione yogurt greco 0% di grassi (senza lattosio, da 150 gr)",
-   "30 g corn flakes (integrali)",
-   "5 g cacao amaro in polvere",
-   "10 g miele millefiori (o miele a tua scelta)",
-   "1 tazza da caffè caffè (una piccola)",
-   "q.b. canrnella"
-  ],
-  "data": "2026-12-24",
-  "minuti": 5,
-  "porzioni": 1
  },
  "https://blog.giallozafferano.it/inventaricette/pasta-zucca-e-fagioli/": {
   "titolo": "PASTA ZUCCA E FAGIOLI",
@@ -1003,23 +953,6 @@
   "minuti": 10,
   "porzioni": 1
  },
- "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alle-banane-senza-uova/": {
-  "titolo": "Pancake alle banane senza uova",
-  "ingredienti": [
-   "2 banane (mature)",
-   "1 cucchiaio olio di semi di girasole",
-   "1 cucchiaino miele",
-   "q.b. cannella",
-   "70 g farina d'avena (consentita)",
-   "50 g farina di riso (consentita)",
-   "1 cucchiaino lievito per dolci",
-   "100 g latte",
-   "q.b. gocce di cioccolato"
-  ],
-  "data": "2026-12-24",
-  "minuti": 10,
-  "porzioni": 1
- },
  "https://lospicchiodaglio.it/ricetta/pasta-fagioli-pomodorini": {
   "titolo": "Pasta fagioli e pomodorini",
   "ingredienti": [
@@ -1403,17 +1336,6 @@
   "minuti": 50,
   "porzioni": 4
  },
- "https://www.dica33.it/ricette/yogurt-datteri-banane-noci/yogurt-con-datteri-banane-noci.asp": {
-  "titolo": "Yogurt con datteri, banane e noci",
-  "ingredienti": [
-   "300 ml di yogurt naturale magro",
-   "120 g di datteri secchi, snocciolati e spezzettati",
-   "50 g di gherigli di noci",
-   "2 banane",
-   "I 7 gruppi alimentari"
-  ],
-  "data": "2026-12-24"
- },
  "https://www.dissapore.com/ricette/pasta-ricotta-pomodorini/": {
   "titolo": "Pasta con ricotta e pomodorini, la ricetta leggera e cremosa",
   "ingredienti": [
@@ -1523,6 +1445,13 @@
   "porzioni": 4,
   "kcal_dichiarate": 340
  },
+ "https://www.ecoseven.net/alimentazione/yogurt-greco-con-frutta/": {
+  "titolo": "Yogurt greco con frutta: la ricetta fresca e proteica per l’estate",
+  "frasi": [
+   "Energetica: yogurt greco, banana a fette, noci e un pizzico di cannella."
+  ],
+  "data": "2026-12-24"
+ },
  "https://www.fattoincasadabenedetta.it/ricetta/cacio-e-pepe/": {
   "titolo": "Cacio e pepe",
   "ingredienti": [
@@ -1569,6 +1498,26 @@
   "data": "2026-12-24",
   "minuti": 15,
   "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pancake-con-farina-di-riso/": {
+  "titolo": "Pancake con farina di riso",
+  "ingredienti": [
+   "uova 1",
+   "zucchero 50 g",
+   "farina di riso 140 g",
+   "latte 140 ml",
+   "lievito per dolci 1 cucchiaino",
+   "sale fino",
+   "sciroppo d'acero",
+   "fragole",
+   "mirtilli",
+   "menta",
+   "zucchero a velo",
+   "burro"
+  ],
+  "data": "2026-12-24",
+  "minuti": 25,
+  "porzioni": 5
  },
  "https://www.fattoincasadabenedetta.it/ricetta/pasta-con-i-piselli/": {
   "titolo": "Pasta con i piselli",
@@ -1702,23 +1651,6 @@
   "minuti": 30,
   "porzioni": 4
  },
- "https://www.fattoincasadabenedetta.it/ricetta/pollo-alle-mandorle/": {
-  "titolo": "Pollo alle mandorle",
-  "ingredienti": [
-   "bocconcini di pollo 500 g",
-   "farina",
-   "cipolle 0,5",
-   "carote 1",
-   "coste di sedano 2",
-   "salsa di soia 30 g",
-   "acqua 0,5 bicchiere",
-   "lamelle di mandorle 20 g",
-   "olio di semi"
-  ],
-  "data": "2026-12-24",
-  "minuti": 30,
-  "porzioni": 3
- },
  "https://www.fattoincasadabenedetta.it/ricetta/riso-e-piselli/": {
   "titolo": "Riso e piselli",
   "ingredienti": [
@@ -1820,25 +1752,6 @@
   "data": "2026-12-24",
   "minuti": 35,
   "porzioni": 4
- },
- "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html": {
-  "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
-  "ingredienti": [
-   "sale 1 pizzico",
-   "latte 50 ml",
-   "yogurt greco Alimento senza glutine: 90 g",
-   "lievito per dolci Alimento senza glutine: 5 g",
-   "uova 60 g (1 medio)",
-   "banana 100 g di polpa matura",
-   "farina di riso 100 g",
-   "more Q.b.",
-   "sciroppo d'acero Q.b.",
-   "olio di arachide 2 cucchiai"
-  ],
-  "data": "2026-12-24",
-  "minuti": 15,
-  "porzioni": 3,
-  "kcal_dichiarate": 184
  },
  "https://www.nostrofiglio.it/famiglia/ricette/cosa-dare-a-merenda-ai-bambini-le-combinazioni-furbe": {
   "titolo": "Cosa dare a merenda ai bambini: le combinazioni furbe per ogni età",

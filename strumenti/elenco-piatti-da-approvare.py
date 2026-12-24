@@ -1,26 +1,14 @@
 #!/usr/bin/env python3
-"""Riscrive dati/notte/PIATTI-DA-APPROVARE.md leggendo la fotografia e l'elenco dei piatti nuovi."""
+"""Riscrive dati/notte/PIATTI-DA-APPROVARE.md dal registro dei piatti nuovi (REGOLE-PIATTI.md, parte G)."""
 import json
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[1]
 FOTOGRAFIA = RADICE / 'banco/catalogo/2026-12-24-piatti-nuovi.json'
 NUOVI = RADICE / 'banco/catalogo-overlay/2026-12-24-notte.json'
+REGISTRO = RADICE / 'banco/piatti-nuovi-registro.json'
 NOTA = RADICE / 'dati/notte/PIATTI-DA-APPROVARE.md'
 TITOLI = {'colazione': 'Colazioni', 'spuntino': 'Spuntini', 'primo': 'Primi', 'contorno': 'Contorni'}
-DA_SAPERE = """## Da sapere
-- Le quantità sono state bilanciate da noi: porzioni normali, ma abbastanza energia per chi mangia molto.
-- «Riso e lenticchie»: la passata è una nostra aggiunta.
-- Le colazioni e gli spuntini con fiocchi di mais vengono dalla coppa di yogurt e cereali: banana e frutta secca sono la nostra variante.
-- «Yogurt di soia con fiocchi di mais» e i pancake di riso usano la ricetta della fonte con ingredienti adatti a chi evita lattosio o glutine.
-- «Pancake di riso con banana, uvetta e fichi secchi» e «Frittelle di mele»: senza uova, la pastella la legano banana o semi di lino macinati. La farina di riso è un nostro adattamento.
-- «Pinza veneta»: è un dolce da forno; qui è una versione veloce in padella, senza scorza di limone.
-- «Crespelle di riso con ricotta e uvetta»: l'uvetta sostituisce la marmellata della fonte.
-- «Pane con fichi secchi e noci»: la fonte è un pane impastato con fichi e noci; qui sono messi sopra al pane.
-- «Pane senza glutine con ricotta e miele» viene proposto solo a chi esclude il glutine.
-- «Pane, olio e pomodoro» è stato tolto: il controllo di buon senso non vuole pomodoro e basilico a merenda.
-- Le fonti sono state trovate con una ricerca: non ho aperto ogni pagina per intero, quindi le dosi sono le nostre.
-"""
 
 
 def main():
@@ -32,22 +20,28 @@ def main():
         if r['categoria'] in allergeni:
             di_cibo.setdefault(r['food_id'], []).append(r['categoria'])
     piatti = json.loads(NUOVI.read_text())['piatti']
+    registro = {r['nome']: r for r in json.loads(REGISTRO.read_text())}
+    tolti = [r for r in registro.values() if r['esito'] == 'tolto']
     righe = ['# Piatti nuovi da approvare', '',
              f'{len(piatti)} piatti, solo nella copia locale del catalogo. Su Supabase non è stato scritto niente.',
-             'Servono a chi mangia molto e a chi ha più allergie insieme: mancavano colazioni e primi veloci abbastanza completi.',
-             'Le quantità sono quelle della ricetta base; il generatore le adatta entro i limiti normali delle porzioni.',
-             "Le ricette sono riscritte da noi. Il link dice da dove viene l'idea; dove ho cambiato qualcosa c'è scritto sotto.", '']
+             'Per ognuno ho aperto e letto le ricette dei link. I passaggi sono riscritti da noi.',
+             'Le dosi sono quelle della ricetta base per una persona: il generatore le adatta entro i limiti.', '']
     for pasto, titolo in TITOLI.items():
         righe += [f'## {titolo}', '']
         for p in (p for p in piatti if p['meal_slot'] == pasto):
+            r = registro[p['name']]
             kcal = sum(g * cibi[i]['kcal_100g'] / 100 for i, g in p['ingredienti'].items())
             nomi = ', '.join(f"{cibi[i]['name_it']} {g:g} g" for i, g in p['ingredienti'].items())
             presenti = sorted({allergeni[c] for i in p['ingredienti'] for c in di_cibo.get(i, [])})
+            link = ', '.join(f"[{f['titolo'][:50].replace('[', '').replace(']', '')}]({f['indirizzo']})" for f in r['fonti'])
+            serve = f" Usato in {sum(r['casi'].values())} piani di prova ({', '.join(list(r['casi'])[:4])})." if r['casi'] else ''
             righe.append(f"- [ ] **{p['name']}** — {kcal:.0f} kcal, {p['prep_min']} min. {nomi}. "
-                         f"Allergeni: {', '.join(presenti) or 'nessuno'}. [Fonte]({p['fonte']})")
+                         f"Allergeni: {', '.join(presenti) or 'nessuno'}. Differenze: {r['differenze']}{serve} Lette: {link}")
         righe.append('')
     assert sum(r.startswith('- [ ]') for r in righe) == len(piatti), 'Pasto senza titolo'
-    NOTA.write_text('\n'.join(righe) + '\n' + DA_SAPERE)
+    righe += [f'## Tolti ({len(tolti)})', '']
+    righe += [f"- {r['nome']}: {r['motivo'][0].lower()}{r['motivo'][1:]}" + (f" Al suo posto: {r['al_suo_posto']}." if r.get('al_suo_posto') else '') for r in tolti]
+    NOTA.write_text('\n'.join(righe) + '\n')
 
 
 if __name__ == '__main__':

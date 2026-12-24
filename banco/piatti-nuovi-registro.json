@@ -40,7 +40,7 @@
    }
   ],
   "differenze": "Lenticchie già cotte; tolte le spezie della prima fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "c59cd56a-7427-51d0-8f36-b122524daa42",
@@ -88,7 +88,7 @@
    }
   ],
   "differenze": "Senza spezie.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "1fe40294-9698-548f-b25d-3a65cda62593",
@@ -129,7 +129,7 @@
    }
   ],
   "differenze": "Tolta la scamorza della prima fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Le fonti contano anche il raffreddamento; il couscous si reidrata in 5 minuti."
  },
  {
@@ -170,7 +170,7 @@
    }
   ],
   "differenze": "Le crespelle vengono dalla prima fonte, il ripieno dalla seconda.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "d9f31318-aa8c-508e-b69e-45d5ed70c512",
@@ -213,7 +213,7 @@
    }
   ],
   "differenze": "Senza zucchero e senza burro.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "La fonte conta 30 minuti di riposo della pastella; qui la dose è per una persona e la pastella si usa subito."
  },
  {
@@ -262,7 +262,7 @@
    }
   ],
   "differenze": "Tolti mais, mozzarella e olive delle fonti.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "718180c0-e1e4-5203-8150-410540c06b57",
@@ -294,7 +294,7 @@
    }
   ],
   "differenze": "Senza la copertura di cioccolato.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Senza la copertura di cioccolato, che richiede fusione e raffreddamento."
  },
  {
@@ -319,7 +319,7 @@
    }
   ],
   "differenze": "Senza zucchero.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "0da5158e-94f6-5ca2-8c2b-2fcfc403022c",
@@ -360,7 +360,7 @@
    }
   ],
   "differenze": "Tolta la rucola.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Barbabietole già cotte. Calorie: la fonte dichiara 166 kcal a porzione, noi 241, ricalcolate dagli ingredienti. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -402,7 +402,7 @@
    }
   ],
   "differenze": "Tolto il radicchio della seconda fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "47ff9af6-0bda-507f-bec5-76b55594f47b",
@@ -442,7 +442,7 @@
    }
   ],
   "differenze": "Tolti senape e miele della prima fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "4bc3e61c-f49a-55f2-b39b-821f331f957c",
@@ -486,7 +486,7 @@
    }
   ],
   "differenze": "Tolti speck e senape.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "f3945508-83a6-51bc-ac98-557eb4d33537",
@@ -527,7 +527,7 @@
    }
   ],
   "differenze": "Senza formaggio, burro e miele.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "40fe597c-33f4-5d36-8dcb-dfca90451e03",
@@ -579,7 +579,7 @@
    }
   ],
   "differenze": "Tolti prosciutto cotto, formaggio e sottaceti.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "b25b5f12-7fdc-5356-8ae7-a9a666817781",
@@ -625,7 +625,7 @@
    }
   ],
   "differenze": "Riso bianco invece di venere o integrale; tolti mais, rucola e mozzarella.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Riso bianco (15 minuti) invece di venere o integrale (30-45)."
  },
  {
@@ -669,7 +669,7 @@
    }
   ],
   "differenze": "Tolto il curry della seconda fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 257 kcal a porzione, noi 686, ricalcolate dagli ingredienti. La fonte dà 70-88 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -716,7 +716,7 @@
    }
   ],
   "differenze": "Tolte le uova sode e la cipolla della seconda fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "adabaa5b-97c4-53ba-a440-71d0f540ea39",
@@ -764,7 +764,7 @@
    }
   ],
   "differenze": "Tolte le patate della prima fonte; lenticchie già cotte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "90231bb2-1d9e-50ca-bd25-8977294d2e1e",
@@ -809,7 +809,7 @@
    }
   ],
   "differenze": "Solo la frutta di stagione fra quella delle fonti; senza zucchero.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Una porzione sola."
  },
  {
@@ -835,8 +835,51 @@
    }
   ],
   "differenze": "Senza burro e senza zucchero.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Una mela sola; senza burro e zucchero ha meno calorie. Senza burro e zucchero ha meno calorie."
+ },
+ {
+  "id": "6d394361-f19e-59ea-a8e0-5ac093ddd8c8",
+  "nome": "Pancake con farina di riso",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinaconnene/pancake-con-farina-di-riso/",
+    "titolo": "Pancake con farina di riso",
+    "ingredienti_letti": [
+     "2 uova",
+     "200 ml latte",
+     "170 g farina di riso",
+     "q.b. burro"
+    ],
+    "minuti": 22,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pancake-con-farina-di-riso/",
+    "titolo": "Pancake con farina di riso",
+    "ingredienti_letti": [
+     "uova 1",
+     "zucchero 50 g",
+     "farina di riso 140 g",
+     "latte 140 ml",
+     "lievito per dolci 1 cucchiaino",
+     "sale fino",
+     "sciroppo d'acero",
+     "fragole",
+     "mirtilli",
+     "menta",
+     "zucchero a velo",
+     "burro"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Impasto della prima fonte, che non usa lievito; sopra banana al posto di fragole e mirtilli, fuori stagione.",
+  "casi": {},
+  "spiegazione": "Una porzione sola invece di 3-4: meno pancake da cuocere uno dopo l’altro."
  },
  {
   "id": "d140d292-2129-5d93-b79b-a3c1ec0b9524",
@@ -877,93 +920,43 @@
    }
   ],
   "differenze": "Senza lievito e senza zucchero.",
-  "casi": []
+  "casi": {}
  },
  {
-  "id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
-  "nome": "Pancake di riso e banana",
+  "id": "56700c61-dfd1-58dc-a080-569250bc69e0",
+  "nome": "Pancake senza glutine e senza lattosio",
   "esito": "tenuto",
-  "motivo": "Piatto vero, fonti lette.",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
   "fonti": [
    {
-    "indirizzo": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/",
-    "titolo": "Pancake alla banana",
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/pancake-senza-glutine-e-senza-lattosio/",
+    "titolo": "PANCAKE senza glutine e senza lattosio",
     "ingredienti_letti": [
-     "1 banana (matura, pari a 130 g di polpa)",
-     "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
-     "35 ml latte (vaccino o vegetale)",
-     "1 uovo (medio)",
-     "1 pizzico cannella in polvere",
-     "1/2 cucchiaino scorza di limone (grattugiata)",
-     "1 cucchiaino lievito in polvere per dolci",
-     "1 filo olio di semi di girasole (oppure una noce di burro)",
-     "q.b. sciroppo di acero"
+     "200 g farina di riso",
+     "200 ml Latte senza lattosio (o latte di soia)",
+     "1 uovo",
+     "50 g Zucchero",
+     "q.b. Olio di semi (o di riso per ungere la padella)",
+     "5 g lievito in polvere per dolci senza glutine"
     ],
-    "minuti": 15,
+    "minuti": 13,
     "letta_il": "2026-12-24"
    },
    {
-    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html",
-    "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
+    "indirizzo": "https://blog.giallozafferano.it/cucinaconnene/pancake-con-farina-di-riso/",
+    "titolo": "Pancake con farina di riso",
     "ingredienti_letti": [
-     "sale 1 pizzico",
-     "latte 50 ml",
-     "yogurt greco Alimento senza glutine: 90 g",
-     "lievito per dolci Alimento senza glutine: 5 g",
-     "uova 60 g (1 medio)",
-     "banana 100 g di polpa matura",
-     "farina di riso 100 g",
-     "more Q.b.",
-     "sciroppo d'acero Q.b.",
-     "olio di arachide 2 cucchiai"
+     "2 uova",
+     "200 ml latte",
+     "170 g farina di riso",
+     "q.b. burro"
     ],
-    "minuti": 15,
+    "minuti": 22,
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Senza latte e senza lievito.",
-  "casi": [],
-  "spiegazione": "Calorie: la fonte dichiara 184-238 kcal a porzione, noi 612, ricalcolate dagli ingredienti. La fonte dà 30-33 g di cereali a testa, noi 85 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
- },
- {
-  "id": "c6f4fe3a-02b6-5438-a607-047ab2e659e2",
-  "nome": "Pancake di riso e banana senza uova",
-  "esito": "corretto",
-  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
-  "fonti": [
-   {
-    "indirizzo": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alle-banane-senza-uova/",
-    "titolo": "Pancake alle banane senza uova",
-    "ingredienti_letti": [
-     "2 banane (mature)",
-     "1 cucchiaio olio di semi di girasole",
-     "1 cucchiaino miele",
-     "q.b. cannella",
-     "70 g farina d'avena (consentita)",
-     "50 g farina di riso (consentita)",
-     "1 cucchiaino lievito per dolci",
-     "100 g latte",
-     "q.b. gocce di cioccolato"
-    ],
-    "minuti": 10,
-    "letta_il": "2026-12-24"
-   },
-   {
-    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/pancake-senza-uova/",
-    "titolo": "PANCAKE SENZA UOVA",
-    "ingredienti_letti": [
-     "250 ml latte",
-     "200 g farina 00",
-     "60 g zucchero",
-     "1 banana",
-     "1 cucchiaino lievito in polvere per dolci"
-    ],
-    "minuti": 20,
-    "letta_il": "2026-12-24"
-   }
-  ],
-  "differenze": "Solo farina di riso (la prima fonte la mescola con avena); bevanda di soia al posto del latte.",
-  "casi": []
+  "differenze": "Bevanda di soia, senza zucchero e senza lievito come nella seconda fonte; sopra banana.",
+  "casi": {}
  },
  {
   "id": "40544bba-915c-5929-a819-84159d5eba72",
@@ -982,7 +975,7 @@
    }
   ],
   "differenze": "Nessuna.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "362757b8-3749-57d9-9b51-c0df8f9ac8b3",
@@ -1002,7 +995,27 @@
    }
   ],
   "differenze": "Pane comune al posto di quello integrale.",
-  "casi": []
+  "casi": {}
+ },
+ {
+  "id": "4a84c98d-a96f-5174-8a94-6624d4973a8b",
+  "nome": "Pane con ricotta, miele e mela",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+    "titolo": "Merenda dei bambini: gli abbinamenti furbi per evitare il pieno di zuccheri e i capricci del pomeriggio",
+    "frasi_lette": [
+     "nazioni pratiche per tutta la famiglia: Pane integrale con ricotta e miele + una mela a fette Unisce carboidrati, proteine del latte e",
+     "dopo la scuola. Yogurt bianco intero + pezzi di banana + un cucchiaino di fiocchi d’avena Merenda cremosa, saziante,",
+     "dolce veloce Una fetta di pane tostato, ricotta o formaggio spalmabile, sopra fettine di banana o mela e un pizzico di cannella. Croccante, profumato, con"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pane comune al posto di quello integrale.",
+  "casi": {}
  },
  {
   "id": "9894b514-6132-5481-9e94-4a2de936ecab",
@@ -1021,7 +1034,7 @@
    }
   ],
   "differenze": "Nessuna: la fonte lo propone così.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "c5f5ece7-1ad9-51cf-b400-27ab28557479",
@@ -1041,13 +1054,13 @@
    }
   ],
   "differenze": "Pane senza glutine: si propone solo a chi evita il glutine.",
-  "casi": []
+  "casi": {}
  },
  {
-  "id": "96a5a145-8742-5897-8c62-e276f574198f",
-  "nome": "Pane tostato con ricotta e banana",
-  "esito": "corretto",
-  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
+  "id": "53dfce5f-415c-5e24-9dc5-f01d13735bd1",
+  "nome": "Pane senza glutine con ricotta, miele e mela",
+  "esito": "tenuto",
+  "motivo": "Piatto tipico aggiunto, fonti lette.",
   "fonti": [
    {
     "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
@@ -1060,8 +1073,8 @@
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Nessuna: la fonte lo propone così.",
-  "casi": []
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine.",
+  "casi": {}
  },
  {
   "id": "3b0fec30-e879-5594-aa63-efcb8577a5fa",
@@ -1116,7 +1129,7 @@
    }
   ],
   "differenze": "Lenticchie già cotte, per questo bastano 25 minuti.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Lenticchie già cotte; le fonti partono da quelle secche."
  },
  {
@@ -1160,7 +1173,7 @@
    }
   ],
   "differenze": "Uova intere come nella prima fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Zucchine e pasta cuociono insieme, per una porzione."
  },
  {
@@ -1194,7 +1207,7 @@
    }
   ],
   "differenze": "Meno pecorino delle fonti, per il sale.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Solo la cottura della pasta più la crema, per una porzione."
  },
  {
@@ -1235,7 +1248,7 @@
    }
   ],
   "differenze": "Pomodorini al posto di acciughe e vino.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "57536c0a-4ff1-57b7-b8de-c4c54636b32b",
@@ -1274,7 +1287,7 @@
    }
   ],
   "differenze": "Pangrattato al posto della mollica sbriciolata; senza formaggio.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "cd2d7a24-8e0b-5130-bd0f-05588a9e34bb",
@@ -1317,7 +1330,7 @@
    }
   ],
   "differenze": "Tolte la robiola e le olive della seconda fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "56427e12-925c-5a32-8879-24510c268ac7",
@@ -1356,7 +1369,7 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "ea044715-87c9-54bf-b8d1-8b981f13f5c4",
@@ -1395,7 +1408,7 @@
    }
   ],
   "differenze": "Basilico al posto del rosmarino della seconda fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 410 kcal a porzione, noi 672, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno.",
   "non_doppione": "Pasta asciutta con pomodorini freschi e cannellini; «Pasta e fagioli» è una minestra di borlotti e passata."
  },
@@ -1437,7 +1450,7 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "90244bc6-8aa2-5049-aa40-cf73f3ee7603",
@@ -1478,7 +1491,7 @@
    }
   ],
   "differenze": "Tolta la scorza di limone.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "18cc9534-53bb-5007-99fe-0a5b997c0cf7",
@@ -1522,7 +1535,7 @@
    }
   ],
   "differenze": "Tolto il pecorino della prima fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "dfda978a-a791-57b4-ac62-9f395ade2018",
@@ -1566,7 +1579,7 @@
    }
   ],
   "differenze": "Tolta la noce moscata.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 320 kcal a porzione, noi 622, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -1610,7 +1623,7 @@
    }
   ],
   "differenze": "Salmone fresco, come nella prima fonte; la seconda usa quello affumicato.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 360 kcal a porzione, noi 619, ricalcolate dagli ingredienti. La fonte dà 80-100 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -1657,7 +1670,7 @@
    }
   ],
   "differenze": "Pasta normale; tolte le acciughe.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "La fonte conta 60 minuti con la pulizia per 4 persone; qui è una porzione, con 13 minuti di cottura."
  },
  {
@@ -1703,7 +1716,7 @@
    }
   ],
   "differenze": "Tolte le olive.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "7f01ba23-3a2f-5c4e-94b3-4a73119c69b1",
@@ -1744,7 +1757,7 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Pasta e condimento cuociono insieme, non uno dopo l’altro."
  },
  {
@@ -1789,7 +1802,7 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 217-248 kcal a porzione, noi 684, ricalcolate dagli ingredienti. La fonte dà 40-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -1832,7 +1845,7 @@
    }
   ],
   "differenze": "Tolti la passata e il parmigiano della prima fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "4dc70e0e-e415-574e-80db-3faaad26e3ea",
@@ -1869,7 +1882,7 @@
    }
   ],
   "differenze": "Tolti i pomodorini della seconda fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "La fonte conta anche il raffreddamento della pasta fredda; si serve calda."
  },
  {
@@ -1919,7 +1932,7 @@
    }
   ],
   "differenze": "Fagioli già cotti; tolti lardo e prosciutto.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "7a6cc291-ff4f-5b6c-9fe0-af4f1a0f6961",
@@ -1961,7 +1974,7 @@
    }
   ],
   "differenze": "Senza formaggio.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "e0a09e59-5c09-5a31-ba0d-71b11c6fb22c",
@@ -2024,7 +2037,7 @@
    }
   ],
   "differenze": "Tolto il peperoncino. Le cozze sono pesate sgusciate.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "62227ded-5027-5f09-9677-41044e58f574",
@@ -2075,7 +2088,7 @@
    }
   ],
   "differenze": "Borlotti già cotti e farina istantanea.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Farina istantanea e borlotti già cotti; la fonte usa farina bramata e fagioli secchi. Calorie: la fonte dichiara 300 kcal a porzione, noi 671, ricalcolate dagli ingredienti. La fonte dà 42-88 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2124,7 +2137,7 @@
    }
   ],
   "differenze": "Lenticchie già cotte e farina istantanea; tolti asparagi e pancetta.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Farina istantanea e lenticchie già cotte. Calorie: la fonte dichiara 333 kcal a porzione, noi 659, ricalcolate dagli ingredienti. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2164,7 +2177,7 @@
    }
   ],
   "differenze": "Con bevanda di soia come alternativa vegetale della prima fonte; tolti noci e dolcificante.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "51bc4a36-8665-514f-9d23-10661fefbf92",
@@ -2203,7 +2216,7 @@
    }
   ],
   "differenze": "Senza zucchero.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
@@ -2249,7 +2262,7 @@
    }
   ],
   "differenze": "Cotto sul fuoco e non lasciato in frigo la notte; tolti miele e burro di arachidi.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "82753875-7c27-5765-a408-2ae89b5dd93a",
@@ -2291,49 +2304,7 @@
    }
   ],
   "differenze": "Salvia al posto del prezzemolo; senza zafferano.",
-  "casi": []
- },
- {
-  "id": "275062b4-7aec-531d-8347-7e271000b6f7",
-  "nome": "Riso con pollo alle mandorle",
-  "esito": "corretto",
-  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
-  "fonti": [
-   {
-    "indirizzo": "https://blog.giallozafferano.it/incucinacongiorgia/pollo-alle-mandorle-con-riso/",
-    "titolo": "Pollo alle mandorle con riso",
-    "ingredienti_letti": [
-     "500 g petto di pollo",
-     "1/2 cipolla",
-     "50 g farina (o fecola di patate)",
-     "q.b. salsa di soia",
-     "100 g mandorle pelate",
-     "1/2 bicchiere acqua",
-     "250 g riso Basmati"
-    ],
-    "minuti": 20,
-    "letta_il": "2026-12-24"
-   },
-   {
-    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pollo-alle-mandorle/",
-    "titolo": "Pollo alle mandorle",
-    "ingredienti_letti": [
-     "bocconcini di pollo 500 g",
-     "farina",
-     "cipolle 0,5",
-     "carote 1",
-     "coste di sedano 2",
-     "salsa di soia 30 g",
-     "acqua 0,5 bicchiere",
-     "lamelle di mandorle 20 g",
-     "olio di semi"
-    ],
-    "minuti": 30,
-    "letta_il": "2026-12-24"
-   }
-  ],
-  "differenze": "Senza salsa di soia (non è tra i nostri alimenti) e senza la farina della panatura.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "6305872e-8a81-5e6c-9207-8d7aa3606dc3",
@@ -2374,7 +2345,7 @@
    }
   ],
   "differenze": "Tolte le spezie (curry e curcuma) della prima fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 236-323 kcal a porzione, noi 643, ricalcolate dagli ingredienti. La fonte dà 75-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2417,7 +2388,7 @@
    }
   ],
   "differenze": "Senza burro e senza le mandorle della seconda fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Il riso si lessa mentre si cuoce il condimento, invece di fare il risotto."
  },
  {
@@ -2464,7 +2435,7 @@
    }
   ],
   "differenze": "Borlotti già cotti.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 340 kcal a porzione, noi 669, ricalcolate dagli ingredienti. La fonte dà 58-62 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2509,7 +2480,7 @@
    }
   ],
   "differenze": "Tolta la poca passata della seconda fonte.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "40b22512-3898-5323-9482-546b8d292bf5",
@@ -2551,7 +2522,7 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi: la passata è nella seconda fonte.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Lenticchie già cotte: resta solo la cottura del riso. Calorie: la fonte dichiara 292 kcal a porzione, noi 689, ricalcolate dagli ingredienti. La fonte dà 45-50 g di cereali a testa, noi 100 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2593,7 +2564,7 @@
    }
   ],
   "differenze": "Senza parmigiano, che nelle fonti si aggiunge alla fine.",
-  "casi": [],
+  "casi": {},
   "spiegazione": "Calorie: la fonte dichiara 440 kcal a porzione, noi 573, ricalcolate dagli ingredienti. La fonte dà 70-75 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2636,7 +2607,7 @@
    }
   ],
   "differenze": "Olio al posto del burro.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "9b2d7f07-6756-581c-a327-06657831363d",
@@ -2655,7 +2626,7 @@
    }
   ],
   "differenze": "Nessuna: la fonte lo propone così.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "453798e5-ae34-5856-8e73-e18c04464174",
@@ -2675,7 +2646,7 @@
    }
   ],
   "differenze": "La fonte usa yogurt di latte: qui quello di soia, per chi evita il lattosio.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "451de6ca-879d-51b9-9fdf-68e99bc6646c",
@@ -2701,7 +2672,7 @@
    }
   ],
   "differenze": "La frutta fresca della fonte qui è la banana; tolti uvetta e sciroppo.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "2d991d91-44f7-52e2-9f15-25f13bf8520f",
@@ -2724,7 +2695,7 @@
    }
   ],
   "differenze": "La fonte usa il muesli e la frutta: qui i soli fiocchi di mais, adatti a chi evita il glutine.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "dea18651-9b6f-5e4e-8602-695d870acef3",
@@ -2747,51 +2718,7 @@
    }
   ],
   "differenze": "La fonte usa il muesli: qui ci sono i soli fiocchi di mais, adatti a chi evita il glutine.",
-  "casi": []
- },
- {
-  "id": "57060b7e-a51b-50d4-a75f-d1d04eb7f90a",
-  "nome": "Yogurt greco con avena e mandorle",
-  "esito": "corretto",
-  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
-  "fonti": [
-   {
-    "indirizzo": "https://www.nostrofiglio.it/famiglia/ricette/cosa-dare-a-merenda-ai-bambini-le-combinazioni-furbe",
-    "titolo": "Cosa dare a merenda ai bambini: le combinazioni furbe per ogni età",
-    "frasi_lette": [
-     "+ frutta fresca Yogurt bianco intero + fiocchi d’avena + pezzetti di pera Focaccina semplice all’olio + un frutto Una manciata di fru",
-     "tacchino o formaggio fresco Yogurt con fiocchi d’avena e frutta secca tritata Una fetta di torta margherita o ciambellone fatti i"
-    ],
-    "letta_il": "2026-12-24"
-   }
-  ],
-  "differenze": "Yogurt greco al posto di quello bianco.",
-  "casi": []
- },
- {
-  "id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
-  "nome": "Yogurt greco con avena, banana e nocciole",
-  "esito": "tenuto",
-  "motivo": "Piatto vero, fonti lette.",
-  "fonti": [
-   {
-    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/",
-    "titolo": "YOGURT E FIOCCHI DI AVENA BANANA E CIOCCOLATO",
-    "ingredienti_letti": [
-     "30 g fiocchi di avena",
-     "1/2 banana",
-     "1 pizzico cannella in polvere (o vaniglia)",
-     "100 ml acqua",
-     "1 cucchiaino miele (o sciroppo di acero)",
-     "150 g yogurt greco 0% di grassi",
-     "30 g cioccolato fondente",
-     "granella di nocciole (o altra frutta secca)"
-    ],
-    "letta_il": "2026-12-24"
-   }
-  ],
-  "differenze": "Tolti miele e cioccolato.",
-  "casi": []
+  "casi": {}
  },
  {
   "id": "8494696a-9449-5a89-b3a3-02fc1637a90d",
@@ -2800,44 +2727,16 @@
   "motivo": "Piatto vero, fonti lette.",
   "fonti": [
    {
-    "indirizzo": "https://www.dica33.it/ricette/yogurt-datteri-banane-noci/yogurt-con-datteri-banane-noci.asp",
-    "titolo": "Yogurt con datteri, banane e noci",
-    "ingredienti_letti": [
-     "300 ml di yogurt naturale magro",
-     "120 g di datteri secchi, snocciolati e spezzettati",
-     "50 g di gherigli di noci",
-     "2 banane",
-     "I 7 gruppi alimentari"
+    "indirizzo": "https://www.ecoseven.net/alimentazione/yogurt-greco-con-frutta/",
+    "titolo": "Yogurt greco con frutta: la ricetta fresca e proteica per l’estate",
+    "frasi_lette": [
+     "Energetica: yogurt greco, banana a fette, noci e un pizzico di cannella."
     ],
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Tolti i datteri; yogurt greco al posto di quello magro.",
-  "casi": []
- },
- {
-  "id": "b8882d6f-58df-5ab6-ad58-9bf76c8dee3a",
-  "nome": "Yogurt greco con fiocchi di mais e banana",
-  "esito": "corretto",
-  "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
-  "fonti": [
-   {
-    "indirizzo": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
-    "titolo": "Yogurt greco e cereali integrali",
-    "ingredienti_letti": [
-     "1 confezione yogurt greco 0% di grassi (senza lattosio, da 150 gr)",
-     "30 g corn flakes (integrali)",
-     "5 g cacao amaro in polvere",
-     "10 g miele millefiori (o miele a tua scelta)",
-     "1 tazza da caffè caffè (una piccola)",
-     "q.b. canrnella"
-    ],
-    "minuti": 5,
-    "letta_il": "2026-12-24"
-   }
-  ],
-  "differenze": "Banana al posto del miele per dolcificare; tolto il caffè.",
-  "casi": []
+  "differenze": "Senza cannella.",
+  "casi": {}
  },
  {
   "id": "36f736d3-fbf1-59df-8fe8-df085c573897",
@@ -2846,7 +2745,7 @@
   "motivo": "Non è un abbinamento di casa italiano.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-arance-e-datteri/"
  },
  {
@@ -2856,7 +2755,7 @@
   "motivo": "La fonte è un dolce con rum e zucchero, non una colazione.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.ricettedalmondo.it/arance-alle-mandorle.html"
  },
  {
@@ -2866,7 +2765,7 @@
   "motivo": "La fonte non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
  },
  {
@@ -2876,7 +2775,7 @@
   "motivo": "Stessa formula della colazione, uvetta e noci aggiunte da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
   "al_suo_posto": "Yogurt di soia con fiocchi di mais e banana"
  },
@@ -2887,9 +2786,8 @@
   "motivo": "Stessa formula della colazione con un pezzo cambiato.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
-  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
-  "al_suo_posto": "Yogurt greco con fiocchi di mais e banana"
+  "casi": {},
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/"
  },
  {
   "id": "6b98c29a-0b8b-5490-ac16-810d30a3df47",
@@ -2898,7 +2796,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/letortedigessica/cous-cous-con-ceci-e-verdure/"
  },
  {
@@ -2908,7 +2806,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/letortedigessica/cous-cous-con-ceci-e-verdure/"
  },
  {
@@ -2918,7 +2816,7 @@
   "motivo": "Olive aggiunte da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ricettandocondany/cous-cous-con-zucca-e-lenticchie/",
   "al_suo_posto": "Couscous con lenticchie e carote"
  },
@@ -2929,7 +2827,7 @@
   "motivo": "Ceci e mandorle aggiunti da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/atavolacontea/ricetta-cous-cous-di-pollo-con-verdure/",
   "al_suo_posto": "Couscous con pollo e verdure"
  },
@@ -2940,7 +2838,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/emanu74/couscous-con-verdure-e-sgombro/"
  },
  {
@@ -2950,7 +2848,7 @@
   "motivo": "Crema di farina di riso: già esclusa nella Fase 1.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ilricettariotimoelavanda/crema-di-riso-con-farina-di-riso/"
  },
  {
@@ -2960,7 +2858,7 @@
   "motivo": "Crema di farina di riso: già esclusa nella Fase 1.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ilricettariotimoelavanda/crema-di-riso-con-farina-di-riso/"
  },
  {
@@ -2970,7 +2868,7 @@
   "motivo": "Crema di farina di riso: già esclusa nella Fase 1.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ilricettariotimoelavanda/crema-di-riso-con-farina-di-riso/"
  },
  {
@@ -2980,7 +2878,7 @@
   "motivo": "Pere aggiunte da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/profumodivanigliadipaola/crespelle-dolci-alla-ricotta/",
   "al_suo_posto": "Crespelle dolci con ricotta e miele"
  },
@@ -2991,7 +2889,7 @@
   "motivo": "Uvetta aggiunta da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/creandosiimpara/ricetta-crepes-con-farina-di-riso/",
   "al_suo_posto": "Crespelle di riso con ricotta e marmellata"
  },
@@ -3002,7 +2900,7 @@
   "motivo": "La fonte parla di yogurt; doppione di «Cereali con latte di soia».",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/"
  },
  {
@@ -3012,7 +2910,7 @@
   "motivo": "Stesso piatto di un altro con nome diverso.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/msp/yogurt-con-avena-croccante-e-frutta/"
  },
  {
@@ -3022,7 +2920,7 @@
   "motivo": "Dolce fritto di Carnevale, non una colazione; uvetta aggiunta da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/allacciateilgrembiule/frittelle-di-mele-senza-uova-senza-latte/"
  },
  {
@@ -3032,7 +2930,7 @@
   "motivo": "La fonte non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
  },
  {
@@ -3042,7 +2940,7 @@
   "motivo": "Doppione di «Insalata di finocchi e arance», già nel catalogo.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/fablesucre/insalata-di-finocchi-arance-e-noci/"
  },
  {
@@ -3052,7 +2950,7 @@
   "motivo": "Doppione di «Insalata di finocchi e arance», già nel catalogo.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/Tv/Ricette/Verdure_e_Insalate/insalatina-finocchi-arance-e-olive-nere-ricetta-siciliana.html"
  },
  {
@@ -3062,7 +2960,7 @@
   "motivo": "Una sola fonte con gli stessi ingredienti, e con formaggio.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/catiaincucina/insalata-di-radicchio-rosso-e-noci/",
   "al_suo_posto": "Insalata di radicchio, mele e noci"
  },
@@ -3073,7 +2971,7 @@
   "motivo": "La fonte parla di un altro piatto.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ortaggichepassionebysara/insalata-di-radicchio-rosso-ricetta/",
   "al_suo_posto": "Insalata di radicchio, mele e noci"
  },
@@ -3084,7 +2982,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/crisemaxincucina/ricetta-insalata-di-riso-con-borlotti-e-scamorza/"
  },
  {
@@ -3094,7 +2992,7 @@
   "motivo": "Due proteine insieme, una sola fonte.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/emanu74/ricetta-insalata-di-riso-integrale-con-pomodorini-e-ceci/",
   "al_suo_posto": "Insalata di riso con ceci e pomodorini"
  },
@@ -3105,7 +3003,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.melarossa.it/?p=46254"
  },
  {
@@ -3115,7 +3013,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/cucinadichicca/ricetta-riso-venere-con-salmone-e-piselli/"
  },
  {
@@ -3125,7 +3023,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/letortedigessica/ricetta-insalata-di-riso-con-salmone-e-zucchine/"
  },
  {
@@ -3135,7 +3033,7 @@
   "motivo": "Versione incompleta di un piatto noto.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/dulcisinforno/insalata-di-riso/",
   "al_suo_posto": "Insalata di riso classica"
  },
@@ -3146,7 +3044,7 @@
   "motivo": "Una sola fonte leggibile, e con le noci.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.gustoblog.it/2016/04/06/insalata-spinaci-crudi-pere-ricetta-leggera"
  },
  {
@@ -3156,7 +3054,7 @@
   "motivo": "La fonte non lo nomina; abbinamento strano.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
  },
  {
@@ -3166,7 +3064,7 @@
   "motivo": "La fonte non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
   "al_suo_posto": "Mele cotte con uvetta e cannella"
  },
@@ -3177,7 +3075,7 @@
   "motivo": "Uvetta aggiunta da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alla-banana-e-farina-davena-senza-zucchero/",
   "al_suo_posto": "Pancake di avena e banana"
  },
@@ -3188,9 +3086,36 @@
   "motivo": "Uvetta e fichi aggiunti da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
-  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alle-banane-senza-uova/",
-  "al_suo_posto": "Pancake di riso e banana senza uova"
+  "casi": {},
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alle-banane-senza-uova/"
+ },
+ {
+  "id": "6ebe4fee-1ff6-5566-9223-9fdb028c2bda",
+  "nome": "Pancake di riso e banana",
+  "esito": "tolto",
+  "motivo": "Secondo parere: dubbio, impasto troppo denso; nessuna terza fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {},
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/"
+ },
+ {
+  "id": "c6f4fe3a-02b6-5438-a607-047ab2e659e2",
+  "nome": "Pancake di riso e banana senza uova",
+  "esito": "tolto",
+  "motivo": "Secondo parere: dubbio, impasto gommoso; nessuna terza fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {}
+ },
+ {
+  "id": "0f6747d8-77fa-5659-a8b5-f4a3d48d334a",
+  "nome": "Pancake vegani con farina di riso",
+  "esito": "tolto",
+  "motivo": "Secondo parere: dubbio, impasto troppo liquido; nessuna terza fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {}
  },
  {
   "id": "726bb164-9bb8-5282-92ef-152fe10013b1",
@@ -3199,7 +3124,7 @@
   "motivo": "La fonte è un pane impastato, non pane con sopra i fichi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.dissapore.com/ricette/ricetta-pane-fichi-e-noci/",
   "al_suo_posto": "Fichi secchi con noci"
  },
@@ -3210,9 +3135,8 @@
   "motivo": "La fonte dichiarata non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
-  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
-  "al_suo_posto": "Pane tostato con ricotta e banana"
+  "casi": {},
+  "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
  },
  {
   "id": "874bce44-4f55-5d52-8c35-4ba21d507fa3",
@@ -3221,8 +3145,17 @@
   "motivo": "Quasi uguale a «Pane con ricotta e miele».",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/msp/pane-tostato-ricotta-frutta-secca/"
+ },
+ {
+  "id": "96a5a145-8742-5897-8c62-e276f574198f",
+  "nome": "Pane tostato con ricotta e banana",
+  "esito": "tolto",
+  "motivo": "Secondo parere: strano rispetto alla fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {}
  },
  {
   "id": "69c9eecb-d010-58de-8659-fa633beee15f",
@@ -3231,7 +3164,7 @@
   "motivo": "Pecorino aggiunto da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
   "al_suo_posto": "Pasta con pomodorini e cannellini"
  },
@@ -3242,7 +3175,7 @@
   "motivo": "Mozzarella aggiunta da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
   "al_suo_posto": "Pasta con pomodorini e cannellini"
  },
@@ -3253,7 +3186,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/cucinaconloriana/ricetta-pasta-con-tonno-olive-alici-e-pangrattato-tostato-la-mia-pasta-salva-pranzo/"
  },
  {
@@ -3263,7 +3196,7 @@
   "motivo": "Una sola fonte con gli stessi ingredienti; parmigiano aggiunto da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/",
   "al_suo_posto": "Pasta con zucchine e ceci"
  },
@@ -3274,7 +3207,7 @@
   "motivo": "Noci aggiunte da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/azuccherozero/ragu-di-lenticchie-light-e-veloce/",
   "al_suo_posto": "Pasta al ragù di lenticchie"
  },
@@ -3285,7 +3218,7 @@
   "motivo": "Pecorino aggiunto da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/lacucinadiloredana/ricetta-pasta-e-lenticchie/",
   "al_suo_posto": "Pasta al ragù di lenticchie"
  },
@@ -3296,7 +3229,7 @@
   "motivo": "Due proteine insieme e una sola fonte, diversa.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/ricettechepassione/pasta-con-ragu-piselli-e-mozzarella-veloce/"
  },
  {
@@ -3306,7 +3239,7 @@
   "motivo": "La fonte usa la ricotta.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/gessincucina/ricetta-pasta-con-piselli-e-crema-di-ricotta-alla-menta/",
   "al_suo_posto": "Pasta con piselli e ricotta"
  },
@@ -3317,7 +3250,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/atavolacontea/ricetta-pasta-con-petto-di-pollo-cremosissima/"
  },
  {
@@ -3327,7 +3260,7 @@
   "motivo": "La ricetta vera vuole finocchietto selvatico e pinoli.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/fantasiaincucina/ricetta-pasta-con-le-sarde-alla-siciliana/",
   "al_suo_posto": "Pasta con sarde e pomodorini"
  },
@@ -3338,7 +3271,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/azuccherozero/ricetta-pasta-con-sgombro-e-pomodorini/"
  },
  {
@@ -3348,7 +3281,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.nauticareport.it/dettnews/ricette_in_barca/spaghetti_sgombro_pomodorini_e_mandorle_tostate-4452-5993/"
  },
  {
@@ -3358,7 +3291,7 @@
   "motivo": "La fonte non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html"
  },
  {
@@ -3368,7 +3301,7 @@
   "motivo": "La pinza vera è un dolce da forno, in padella non esiste.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/annatorte/pinza-ricetta-tipica-veneta/"
  },
  {
@@ -3378,7 +3311,7 @@
   "motivo": "Mandorle e fichi aggiunti da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/melogranierose/ricetta-porridge-di-avena-cocco-e-arancia-con-cuociriso-yum-asia-tsuki-o-sul-fornello/"
  },
  {
@@ -3388,7 +3321,7 @@
   "motivo": "Uvetta aggiunta da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/laciambellasenzabuco/porridge-alla-banana/",
   "al_suo_posto": "Porridge di avena con banana e noci"
  },
@@ -3399,7 +3332,7 @@
   "motivo": "Uvetta e mandorle insieme non sono nella fonte.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/creandosiimpara/ricetta-porridge-mele-e-cannella/",
   "al_suo_posto": "Porridge con mele e cannella"
  },
@@ -3410,7 +3343,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://ilglobo.com/recipes/radicchio-e-fagioli-39689/"
  },
  {
@@ -3420,7 +3353,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/rossellainpadella/ricetta-fagioli-con-spinaci-e-pomodorini/"
  },
  {
@@ -3430,7 +3363,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/patcarchia/ricetta-riso-con-carciofini-e-funghi-sottolio/"
  },
  {
@@ -3440,7 +3373,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-di-riso-venere-con-ceci-mais-olive-e-pomodorini/"
  },
  {
@@ -3450,7 +3383,7 @@
   "motivo": "Una sola fonte leggibile.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/studentiaifornelli/risotto-alla-zucca-con-fagioli-cannellini/",
   "al_suo_posto": "Riso con ceci e zucca"
  },
@@ -3461,7 +3394,7 @@
   "motivo": "Una sola fonte di cucina italiana leggibile.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://maniinpasta-uk.blogspot.com/2017/03/riso-con-spinaci-e-ceci-spinach-and.html",
   "al_suo_posto": "Riso e ceci"
  },
@@ -3472,7 +3405,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/Tv/Ricette/Primi_piatti/riso-pilaf.html"
  },
  {
@@ -3482,7 +3415,7 @@
   "motivo": "La fonte è un contorno di ceci.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/rossellainpadella/ricetta-ceci-con-pomodorini-in-padella/",
   "al_suo_posto": "Riso e ceci"
  },
@@ -3493,7 +3426,7 @@
   "motivo": "La fonte parla di altre verdure.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/unaricciachepasticcia/ricetta-insalata-di-riso-con-ceci-e-verdure/",
   "al_suo_posto": "Insalata di riso con ceci e zucchine"
  },
@@ -3504,7 +3437,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/amicincucina/ricetta-riso-e-fagioli-rossi-con-pollo-e-verdure-ricetta-saporita-e-completa/"
  },
  {
@@ -3514,7 +3447,7 @@
   "motivo": "Olive aggiunte da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/piovonoricette/ricetta-insalata-di-riso-e-lenticchie/",
   "al_suo_posto": "Insalata di riso e lenticchie"
  },
@@ -3525,8 +3458,17 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/msp/chili-con-carne-light/"
+ },
+ {
+  "id": "275062b4-7aec-531d-8347-7e271000b6f7",
+  "nome": "Riso con pollo alle mandorle",
+  "esito": "tolto",
+  "motivo": "Secondo parere: dubbio, senza salsa di soia non si riconosce; nessuna terza fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {}
  },
  {
   "id": "b2570ecf-be98-5561-894a-0b3852d007f2",
@@ -3535,9 +3477,8 @@
   "motivo": "Nome a elenco di un piatto noto.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
-  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinacongiorgia/pollo-alle-mandorle-con-riso/",
-  "al_suo_posto": "Riso con pollo alle mandorle"
+  "casi": {},
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinacongiorgia/pollo-alle-mandorle-con-riso/"
  },
  {
   "id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
@@ -3546,7 +3487,7 @@
   "motivo": "Nome a elenco e nessuna fonte con questi ingredienti.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.gustoblog.it/2014/02/18/la-pasta-con-sgombro-e-piselli-per-un-primo-piatto-gustoso"
  },
  {
@@ -3556,7 +3497,7 @@
   "motivo": "Mandorle aggiunte da noi, la fonte usa il pollo.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.dissapore.com/ricette/ricetta-riso-con-pollo-e-piselli/",
   "al_suo_posto": "Riso con pollo e piselli"
  },
@@ -3567,7 +3508,7 @@
   "motivo": "La fonte non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
   "al_suo_posto": "Yogurt di soia con avena e banana"
  },
@@ -3578,7 +3519,7 @@
   "motivo": "Uvetta aggiunta da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://www.rsi.ch/food/extra/Merenda-a-scuola--1873453.html",
   "al_suo_posto": "Yogurt di soia con fiocchi di mais"
  },
@@ -3589,9 +3530,28 @@
   "motivo": "Mandorle e uvetta aggiunte da noi.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
+  "casi": {},
   "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
   "al_suo_posto": "Yogurt di soia con fiocchi di mais e banana"
+ },
+ {
+  "id": "57060b7e-a51b-50d4-a75f-d1d04eb7f90a",
+  "nome": "Yogurt greco con avena e mandorle",
+  "esito": "tolto",
+  "motivo": "Secondo parere: strano rispetto alla fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {}
+ },
+ {
+  "id": "1af004af-b2b7-5164-858a-32d4bfa20ef1",
+  "nome": "Yogurt greco con avena, banana e nocciole",
+  "esito": "tolto",
+  "motivo": "Secondo parere: dubbio, la fonte ha il cioccolato; nessuna terza fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {},
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/"
  },
  {
   "id": "0acbd20c-db37-5869-8fd0-5932c3f11f1a",
@@ -3600,9 +3560,17 @@
   "motivo": "La fonte non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
-  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html",
-  "al_suo_posto": "Yogurt greco con avena e mandorle"
+  "casi": {},
+  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html"
+ },
+ {
+  "id": "b8882d6f-58df-5ab6-ad58-9bf76c8dee3a",
+  "nome": "Yogurt greco con fiocchi di mais e banana",
+  "esito": "tolto",
+  "motivo": "Secondo parere: strano, la banana non è nella fonte.",
+  "fonti": [],
+  "differenze": "",
+  "casi": {}
  },
  {
   "id": "21d5093b-349d-585d-b644-05a6c52a1481",
@@ -3611,9 +3579,8 @@
   "motivo": "Noci non presenti nella fonte.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
-  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
-  "al_suo_posto": "Yogurt greco con fiocchi di mais e banana"
+  "casi": {},
+  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/"
  },
  {
   "id": "e0cb7887-8d73-5deb-b696-2701b4b1b67d",
@@ -3622,8 +3589,7 @@
   "motivo": "La fonte non lo nomina.",
   "fonti": [],
   "differenze": "",
-  "casi": [],
-  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html",
-  "al_suo_posto": "Yogurt greco con fiocchi di mais e banana"
+  "casi": {},
+  "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html"
  }
 ]

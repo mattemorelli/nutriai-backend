@@ -60,90 +60,6 @@
       ]
     },
     {
-      "name": "Yogurt greco con avena, banana e nocciole",
-      "name_en": "Greek yogurt with oats, banana and hazelnuts",
-      "meal_slot": "colazione",
-      "prep_min": 5,
-      "tecnica": "semplice",
-      "health_score": 8.4,
-      "ruolo_primario": "latticino",
-      "ruoli_coperti": [
-        "latticino",
-        "base_amidacea",
-        "frutta"
-      ],
-      "trasportabile": false,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "171304": 145,
-        "avena_it": 54,
-        "banana_it": 115,
-        "nocciole_it": 23
-      },
-      "fonte": "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/",
-      "steps": [
-        "Versa lo yogurt greco in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
-        "Aggiungi i fiocchi di avena e mescola piano, perché prendano un po' di umidità senza rompersi.",
-        "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
-        "Trita grossolanamente le nocciole, così ogni cucchiaio ha una parte croccante.",
-        "Disponi la frutta e la frutta secca sopra lo yogurt, senza mescolare, per tenerle separate e croccanti.",
-        "Lascia riposare 2 min prima di mangiare, così i sapori si uniscono e lo yogurt è meno freddo."
-      ],
-      "steps_en": [
-        "Pour the Greek yogurt into a wide bowl, so the other ingredients spread out evenly.",
-        "Add the oats and stir gently, so they take up a little moisture without breaking.",
-        "Slice the banana only now, because it turns dark if cut too early.",
-        "Roughly chop the hazelnuts, so every spoonful has something crunchy.",
-        "Arrange the fruit and nuts over the yogurt without stirring, to keep them separate and crunchy.",
-        "Let it rest for 2 min before eating, so the flavours blend and the yogurt is less cold."
-      ]
-    },
-    {
-      "name": "Pancake di riso e banana",
-      "name_en": "Rice flour and banana pancakes",
-      "meal_slot": "colazione",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 7.5,
-      "ruolo_primario": "frutta",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "frutta"
-      ],
-      "trasportabile": false,
-      "freddo": false,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "farina_riso_it": 85,
-        "uovo_grande_it": 80,
-        "banana_it": 110,
-        "171413": 10
-      },
-      "fonte": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/",
-      "steps": [
-        "Schiaccia la banana con una forchetta fino a ottenere una purea, perché è lei a dare dolcezza all'impasto.",
-        "Unisci l'uovo alla banana e sbatti bene, così l'impasto prende aria e i pancake restano morbidi.",
-        "Aggiungi la farina di riso poco alla volta con uno o due cucchiai di acqua, finché la pastella scende lenta dal cucchiaio.",
-        "Scalda una padella con l'olio a fuoco medio-basso, perché con il fuoco alto la banana brucia prima che l'interno sia cotto.",
-        "Versa la pastella a cucchiaiate e cuoci 3 min, finché compaiono le bolle in superficie.",
-        "Gira i pancake con una spatola e cuoci altri 2 min, finché anche il secondo lato è dorato.",
-        "Servi i pancake appena fatti, perché da caldi restano soffici e la banana si sente di più."
-      ],
-      "steps_en": [
-        "Mash the banana with a fork into a purée, because it is what sweetens the batter.",
-        "Add the egg to the banana and beat well, so the batter takes in air and the pancakes stay soft.",
-        "Add the rice flour a little at a time with one or two spoonfuls of water, until the batter falls slowly from the spoon.",
-        "Heat a pan with the oil over medium-low heat, because on high heat the banana burns before the inside is cooked.",
-        "Drop in spoonfuls of batter and cook for 3 min, until bubbles appear on the surface.",
-        "Turn the pancakes with a spatula and cook for another 2 min, until the second side is golden too.",
-        "Serve the pancakes freshly made, because while warm they stay soft and the banana comes through more."
-      ]
-    },
-    {
       "name": "Yogurt greco con banana e noci",
       "name_en": "Greek yogurt with banana and walnuts",
       "meal_slot": "spuntino",
@@ -164,7 +80,7 @@
         "banana_it": 120,
         "noci_it": 25
       },
-      "fonte": "https://www.dica33.it/ricette/yogurt-datteri-banane-noci/yogurt-con-datteri-banane-noci.asp",
+      "fonte": "https://www.ecoseven.net/alimentazione/yogurt-greco-con-frutta/",
       "steps": [
         "Versa lo yogurt greco in una ciotola larga, così gli altri ingredienti si distribuiscono in modo uniforme.",
         "Taglia la banana a rondelle solo adesso, perché tagliata prima diventa scura.",
@@ -1333,51 +1249,6 @@
       ]
     },
     {
-      "name": "Riso con pollo alle mandorle",
-      "name_en": "Rice with almond chicken",
-      "meal_slot": "primo",
-      "prep_min": 25,
-      "tecnica": "semplice",
-      "health_score": 8.6,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": false,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "168877": 90,
-        "171077": 125,
-        "mandorle_it": 20,
-        "170393": 50,
-        "170000": 40,
-        "171413": 11
-      },
-      "fonte": "https://blog.giallozafferano.it/incucinacongiorgia/pollo-alle-mandorle-con-riso/",
-      "steps": [
-        "Lessa il riso in acqua bollente salata per 15 min, finché è cotto ma ancora sgranato.",
-        "Mentre il riso cuoce, tosta le mandorle in padella per 3 min, perché il calore ne risveglia l'aroma.",
-        "Mentre il riso cuoce, taglia il pollo a bocconcini di 1 cm, così cuoce in fretta e resta morbido.",
-        "Fai appassire cipolla e carota a fettine sottili nell'olio per 5 min, così restano un po' croccanti.",
-        "Aggiungi il pollo e cuoci 6 min, finché è dorato e senza tracce rosa all'interno.",
-        "Unisci le mandorle alla fine, perché nel sugo perderebbero la croccantezza.",
-        "Servi il pollo sul riso scolato, che raccoglie tutto il condimento."
-      ],
-      "steps_en": [
-        "Boil the rice in salted water for 15 min, until cooked but still fluffy.",
-        "While the rice cooks, toast the almonds in a pan for 3 min, because heat awakens their aroma.",
-        "While the rice cooks, cut the chicken into 1 cm pieces, so it cooks quickly and stays tender.",
-        "Soften the thinly sliced onion and carrot in the oil for 5 min, so they keep a little crunch.",
-        "Add the chicken and cook for 6 min, until golden and no pink remains inside.",
-        "Add the almonds at the end, because in the sauce they would lose their crunch.",
-        "Serve the chicken over the drained rice, which catches all the sauce."
-      ]
-    },
-    {
       "name": "Couscous con lenticchie e carote",
       "name_en": "Couscous with lentils and carrots",
       "meal_slot": "primo",
@@ -2390,45 +2261,6 @@
       ]
     },
     {
-      "name": "Yogurt greco con fiocchi di mais e banana",
-      "name_en": "Greek yogurt with corn flakes and banana",
-      "meal_slot": "colazione",
-      "prep_min": 5,
-      "tecnica": "semplice",
-      "health_score": 7.5,
-      "ruolo_primario": "latticino",
-      "ruoli_coperti": [
-        "latticino",
-        "base_amidacea",
-        "frutta"
-      ],
-      "trasportabile": false,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "171304": 170,
-        "fiocchi_mais_sg_it": 45,
-        "banana_it": 115,
-        "cacao_it": 3
-      },
-      "fonte": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/",
-      "steps": [
-        "Versa lo yogurt in una tazza larga, così gli altri ingredienti restano in superficie.",
-        "Mescola il cacao allo yogurt per 1 min, finché il colore è uniforme e non ci sono grumi.",
-        "Taglia la banana a rondelle, perché a pezzi piccoli dolcifica ogni cucchiaiata.",
-        "Disponi la banana sullo yogurt, così separa la parte umida dai fiocchi.",
-        "Aggiungi i fiocchi di mais solo al momento di mangiare, perché nello yogurt perdono la croccantezza."
-      ],
-      "steps_en": [
-        "Put the yogurt in a wide bowl, so the other ingredients stay on top.",
-        "Stir the cocoa into the yogurt for 1 min, until the colour is even and there are no lumps.",
-        "Slice the banana, because small pieces sweeten every spoonful.",
-        "Lay the banana on the yogurt, so it separates the moist part from the flakes.",
-        "Add the corn flakes only when you are about to eat, because in yogurt they lose their crunch."
-      ]
-    },
-    {
       "name": "Yogurt di soia con fiocchi di mais e banana",
       "name_en": "Soy yogurt with corn flakes and banana",
       "meal_slot": "colazione",
@@ -2506,48 +2338,6 @@
         "Grease a pan with the oil and drop in the batter by spoonfuls, because small ones flip better.",
         "Cook for 3 min over low heat, until bubbles appear on the surface.",
         "Flip and cook for 2 more min, until golden and dry in the middle."
-      ]
-    },
-    {
-      "name": "Pancake di riso e banana senza uova",
-      "name_en": "Egg-free rice and banana pancakes",
-      "meal_slot": "colazione",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 7.4,
-      "ruolo_primario": "frutta",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "frutta",
-        "verdura"
-      ],
-      "trasportabile": false,
-      "freddo": false,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "farina_riso_it": 88,
-        "banana_it": 120,
-        "latte_soia_it": 100,
-        "cannella_it": 1,
-        "171413": 9
-      },
-      "fonte": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alle-banane-senza-uova/",
-      "steps": [
-        "Schiaccia la banana con la forchetta finché è liscia, perché qui lega l'impasto al posto delle uova.",
-        "Unisci farina di riso e cannella poco alla volta, così non si formano grumi.",
-        "Versa il latte di soia mescolando, finché la pastella è densa ma scende dal cucchiaio.",
-        "Lascia riposare 3 min, perché la farina di riso assorbe il liquido lentamente.",
-        "Scalda l'olio in padella e cuoci cucchiaiate di pastella per 3 min, finché i bordi sono asciutti.",
-        "Gira con delicatezza e cuoci altri 3 min, perché senza uova si rompono più facilmente."
-      ],
-      "steps_en": [
-        "Mash the banana with a fork until smooth, because here it binds the batter instead of eggs.",
-        "Add the rice flour and cinnamon a little at a time, so no lumps form.",
-        "Pour in the soy milk while stirring, until the batter is thick but drops from the spoon.",
-        "Rest for 3 min, because rice flour absorbs liquid slowly.",
-        "Heat the oil in a pan and cook spoonfuls of batter for 3 min, until the edges are dry.",
-        "Flip gently and cook for 3 more min, because without eggs they break more easily."
       ]
     },
     {
@@ -2637,45 +2427,6 @@
       ]
     },
     {
-      "name": "Pane tostato con ricotta e banana",
-      "name_en": "Toast with ricotta and banana",
-      "meal_slot": "colazione",
-      "prep_min": 5,
-      "tecnica": "semplice",
-      "health_score": 7.8,
-      "ruolo_primario": "frutta",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "latticino",
-        "frutta"
-      ],
-      "trasportabile": false,
-      "freddo": false,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "pane_comune_crea": 80,
-        "ricotta_it": 85,
-        "banana_it": 100,
-        "cannella_it": 1
-      },
-      "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
-      "steps": [
-        "Tosta il pane per 2 min, finché è dorato, così regge la ricotta senza inumidirsi.",
-        "Mentre il pane si tosta, lavora la ricotta con un cucchiaio, così diventa cremosa.",
-        "Spalma la ricotta sul pane tiepido, che la ammorbidisce ancora.",
-        "Taglia la banana a rondelle e disponila sopra, perché dolcifica senza zucchero.",
-        "Completa con la cannella e mangia subito, prima che il pane perda croccantezza."
-      ],
-      "steps_en": [
-        "Toast the bread for 2 min, until golden, so it holds the ricotta without getting soggy.",
-        "While the bread toasts, work the ricotta with a spoon, so it turns creamy.",
-        "Spread the ricotta on the warm bread, which softens it further.",
-        "Slice the banana and lay it on top, because it sweetens without sugar.",
-        "Finish with the cinnamon and eat at once, before the bread loses its crunch."
-      ]
-    },
-    {
       "name": "Yogurt di soia con avena e banana",
       "name_en": "Soy yogurt with oats and banana",
       "meal_slot": "spuntino",
@@ -2747,42 +2498,6 @@
         "Wash the pear and keep the skin, which adds fibre and keeps the pieces firm.",
         "Dice it small, so there is some in every spoonful.",
         "Add the pear last and eat at once, because in the air it turns brown."
-      ]
-    },
-    {
-      "name": "Yogurt greco con avena e mandorle",
-      "name_en": "Greek yogurt with oats and almonds",
-      "meal_slot": "spuntino",
-      "prep_min": 5,
-      "tecnica": "semplice",
-      "health_score": 7.8,
-      "ruolo_primario": "latticino",
-      "ruoli_coperti": [
-        "latticino"
-      ],
-      "trasportabile": false,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "171304": 150,
-        "avena_it": 25,
-        "mandorle_it": 15
-      },
-      "fonte": "https://www.nostrofiglio.it/famiglia/ricette/cosa-dare-a-merenda-ai-bambini-le-combinazioni-furbe",
-      "steps": [
-        "Mescola lo yogurt greco per 1 min, così diventa più morbido.",
-        "Unisci l'avena e lasciala 3 min, perché assorbe un po' di yogurt e si ammorbidisce.",
-        "Trita le mandorle grosse, così si sentono sotto i denti ma si mangiano con il cucchiaio.",
-        "Aggiungile solo alla fine, perché nello yogurt perdono croccantezza.",
-        "Mescola appena, così ogni cucchiaiata ha consistenze diverse."
-      ],
-      "steps_en": [
-        "Stir the Greek yogurt for 1 min, so it becomes softer.",
-        "Add the oats and leave them for 3 min, because they absorb some yogurt and soften.",
-        "Chop the almonds coarsely, so you feel them but can eat them with a spoon.",
-        "Add them only at the end, because in yogurt they lose their crunch.",
-        "Stir just a little, so every spoonful has different textures."
       ]
     },
     {
@@ -2999,6 +2714,177 @@
         "Slice the banana last, because it is the fruit that browns first.",
         "Coat the banana with the orange juice at once, which keeps it pale.",
         "Stir gently and rest for 2 min, so the juices blend."
+      ]
+    },
+    {
+      "name": "Pancake con farina di riso",
+      "name_en": "Rice flour pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.4,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 85,
+        "uovo_grande_it": 80,
+        "latte_ps_it": 100,
+        "banana_it": 80,
+        "171413": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/cucinaconnene/pancake-con-farina-di-riso/",
+      "steps": [
+        "Sbatti le uova con il latte per 1 min, così la pastella prende aria e i pancake restano soffici.",
+        "Unisci la farina di riso poco alla volta, mescolando perché non si formino grumi.",
+        "Lascia riposare 3 min, perché la farina di riso assorbe il liquido lentamente.",
+        "Mescola di nuovo prima di cuocere, perché la farina di riso scende sul fondo.",
+        "Scalda l'olio in padella e cuoci cucchiaiate di pastella per 3 min, finché compaiono le bolle.",
+        "Gira e cuoci altri 2 min, finché sono dorati e asciutti al centro.",
+        "Servi con la banana a rondelle, che li addolcisce senza zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the milk for 1 min, so the batter takes in air and the pancakes stay fluffy.",
+        "Add the rice flour a little at a time, stirring so no lumps form.",
+        "Rest for 3 min, because rice flour absorbs liquid slowly.",
+        "Stir again before cooking, because rice flour sinks to the bottom.",
+        "Heat the oil in a pan and cook spoonfuls of batter for 3 min, until bubbles appear.",
+        "Flip and cook for 2 more min, until golden and dry in the middle.",
+        "Serve with sliced banana, which sweetens them without sugar."
+      ]
+    },
+    {
+      "name": "Pancake senza glutine e senza lattosio",
+      "name_en": "Gluten-free and lactose-free pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.4,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 88,
+        "uovo_grande_it": 60,
+        "latte_soia_it": 100,
+        "banana_it": 90,
+        "171413": 7
+      },
+      "fonte": "https://blog.giallozafferano.it/atavolacontea/pancake-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti l'uovo con il latte di soia per 1 min, così la pastella prende aria.",
+        "Unisci la farina di riso poco alla volta, mescolando perché non si formino grumi.",
+        "Lascia riposare 3 min, perché la farina di riso assorbe il liquido lentamente.",
+        "Mescola di nuovo prima di cuocere, perché la farina di riso scende sul fondo.",
+        "Scalda l'olio in padella e cuoci cucchiaiate di pastella per 3 min, finché compaiono le bolle.",
+        "Gira e cuoci altri 2 min, finché sono dorati e asciutti al centro.",
+        "Servi con la banana a rondelle, che li addolcisce senza zucchero."
+      ],
+      "steps_en": [
+        "Beat the egg with the soy milk for 1 min, so the batter takes in air.",
+        "Add the rice flour a little at a time, stirring so no lumps form.",
+        "Rest for 3 min, because rice flour absorbs liquid slowly.",
+        "Stir again before cooking, because rice flour sinks to the bottom.",
+        "Heat the oil in a pan and cook spoonfuls of batter for 3 min, until bubbles appear.",
+        "Flip and cook for 2 more min, until golden and dry in the middle.",
+        "Serve with sliced banana, which sweetens them without sugar."
+      ]
+    },
+    {
+      "name": "Pane con ricotta, miele e mela",
+      "name_en": "Bread with ricotta, honey and apple",
+      "meal_slot": "colazione",
+      "prep_min": 7,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 90,
+        "ricotta_it": 125,
+        "miele_it": 10,
+        "mela_it": 150
+      },
+      "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+      "steps": [
+        "Tosta le fette di pane per 2 min, finché sono dorate, così reggono la ricotta senza inumidirsi.",
+        "Mentre il pane si tosta, lavora la ricotta con un cucchiaio, così diventa cremosa.",
+        "Lava la mela e tagliala a fettine sottili con la buccia, che resta soda.",
+        "Spalma la ricotta sul pane tiepido, che la ammorbidisce ancora.",
+        "Completa con il miele a filo, perché così ne basta poco.",
+        "Mangia le fettine di mela sopra il pane o a parte, prima che diventino scure."
+      ],
+      "steps_en": [
+        "Toast the bread slices for 2 min, until golden, so they hold the ricotta without getting soggy.",
+        "While the bread toasts, work the ricotta with a spoon, so it turns creamy.",
+        "Wash the apple and slice it thinly with its skin, which stays firm.",
+        "Spread the ricotta on the warm bread, which softens it further.",
+        "Finish with a drizzle of honey, because this way a little is enough.",
+        "Eat the apple slices on the bread or on the side, before they turn brown."
+      ]
+    },
+    {
+      "name": "Pane senza glutine con ricotta, miele e mela",
+      "name_en": "Gluten-free bread with ricotta, honey and apple",
+      "meal_slot": "colazione",
+      "prep_min": 7,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 90,
+        "ricotta_it": 125,
+        "miele_it": 10,
+        "mela_it": 150
+      },
+      "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+      "steps": [
+        "Tosta le fette di pane per 2 min, finché sono dorate, così reggono la ricotta senza inumidirsi.",
+        "Mentre il pane si tosta, lavora la ricotta con un cucchiaio, così diventa cremosa.",
+        "Lava la mela e tagliala a fettine sottili con la buccia, che resta soda.",
+        "Spalma la ricotta sul pane tiepido, che la ammorbidisce ancora.",
+        "Completa con il miele a filo, perché così ne basta poco.",
+        "Mangia le fettine di mela sopra il pane o a parte, prima che diventino scure."
+      ],
+      "steps_en": [
+        "Toast the bread slices for 2 min, until golden, so they hold the ricotta without getting soggy.",
+        "While the bread toasts, work the ricotta with a spoon, so it turns creamy.",
+        "Wash the apple and slice it thinly with its skin, which stays firm.",
+        "Spread the ricotta on the warm bread, which softens it further.",
+        "Finish with a drizzle of honey, because this way a little is enough.",
+        "Eat the apple slices on the bread or on the side, before they turn brown."
       ]
     }
   ]
