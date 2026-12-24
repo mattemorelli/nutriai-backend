@@ -245,6 +245,10 @@ def _lavoratore(cartella, scadenza):
     solver.parameters.num_search_workers = 0
     thread_solve = int((cartella / 'thread').read_text()) if (cartella / 'thread').exists() else THREAD_CP_SAT
     solver.parameters.num_workers = thread_solve
+    if thread_solve > 1 and not solver.parameters.interleave_search:
+        # Chi chiedeva un solo thread era ripetibile: con più thread in gara vincerebbe ogni volta uno diverso.
+        solver.parameters.interleave_search = True
+        solver.parameters.share_binary_clauses = False
     solver.parameters.log_search_progress = True
     solver.parameters.log_to_stdout = False
     registra_tempo(log, 'lettura_fine', solve=cartella.name)
