@@ -946,7 +946,8 @@ def _attendi_gradini(dati, gradini, scadenza, partenze=None):
             for step, workers in gruppi.pop(0)[1]:
                 lancia(step, workers)
             while pendenti or gruppi:
-                prossimo = dati['inizio'] + gruppi[0][0] if gruppi else scadenza
+                # Se nessun gradino sta lavorando, il gruppo dopo parte subito.
+                prossimo = dati['inizio'] + gruppi[0][0] * bool(pendenti) if gruppi else scadenza
                 attesa = max(0, min(scadenza, prossimo) - time.monotonic())
                 if pendenti:
                     pronti, _ = wait(pendenti, timeout=attesa, return_when=FIRST_COMPLETED)

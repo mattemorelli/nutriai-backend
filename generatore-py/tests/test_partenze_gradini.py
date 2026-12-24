@@ -107,3 +107,14 @@ def test_thread_per_solve_resta_entro_i_core():
     assert df.thread_per_solve(len(df.gradini_e_partenze(2900)[0])) == 3
     assert df.thread_per_solve(len(df.gradini_e_partenze(3500)[0])) == solve_scadenza.THREAD_CP_SAT == 2
     assert 3 * len(df.gradini_e_partenze(2900)[0]) <= 10 and 2 * len(df.gradini_e_partenze(3500)[0]) <= 10
+
+
+def test_se_nessuno_lavora_il_gruppo_dopo_parte_subito(finti):
+    # Il primo gradino si arrende in pochi secondi: aspettare l'orario del secondo gruppo era tempo perso.
+    lanciati, risposte = finti
+    risposte.update({0: (0.02, False), 2: (0.02, False), 6: (0.02, True)})
+    ricevuti, non_avviati = _attendi(((0.0, ((0, 4),), ()), (0.5, ((2, 3), (6, 3)), (0,))))
+    partenze = {s: t for s, _, t in lanciati}
+    assert set(partenze) == {0, 2, 6} and not non_avviati
+    assert partenze[2] < 0.3 and partenze[6] < 0.3
+    assert ricevuti[6][0]['esito'] == 'piano'
