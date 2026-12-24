@@ -105,13 +105,11 @@ class CalorieModificabili:
         self.giorni_interi = set(GIORNI) if not gia_parziale else set()
         self.pasti = {}
         self.principali = {}
-        self.fasce_pasto = {}
         for g in GIORNI:
             principali = tuple(p for p in cal.pasti_richiesti(g) if futuro(g, p))
             self.principali[g] = principali
             self.pasti[g] = tuple(p for p in ORDINE if futuro(g, p) and (
                 p in principali or p.startswith('spuntino_') and (principali or not cal.quota(g))))
-            self.fasce_pasto[g] = principali if gia_parziale or cal.quota(g) < 1 else ()
 
     def obiettivo(self, g):
         if not self.principali[g]:
@@ -128,19 +126,12 @@ class CalorieModificabili:
         effettivo = sum(energie[p] for p in self.pasti[g])
         if not atteso*(1-TOLLERANZA) <= effettivo <= atteso*(1+TOLLERANZA):
             raise ValueError('Ricontrollo esatto: calorie dei pasti modificabili.')
-        for p in self.fasce_pasto[g]:
-            atteso = self.kcal * self.cal.quota_pasto(p)
-            if not atteso*Fraction(4, 5) <= energie[p] <= atteso*Fraction(6, 5):
-                raise ValueError('Ricontrollo esatto: calorie del pasto modificabile.')
 
 
 class ModelloCambio(ab.ModelloAB):
     def __init__(self, *argomenti, calorie, **opzioni):
         self.calorie_modificabili = calorie
         super().__init__(*argomenti, **opzioni)
-
-    def pasti_con_fascia_calorica(self, g):
-        return self.calorie_modificabili.fasce_pasto[g]
 
     def giorno_intero(self, g):
         return g in self.calorie_modificabili.giorni_interi

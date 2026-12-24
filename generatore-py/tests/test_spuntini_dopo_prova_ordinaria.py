@@ -91,6 +91,7 @@ def test_finestra_della_prova_con_minima(monkeypatch, catalogo, scelta, minima, 
     monkeypatch.setattr(df, 'time', SimpleNamespace(monotonic=lambda: istante))
     monkeypatch.setattr(df.ab, 'ModelloAB', lambda *args: SimpleNamespace())
     monkeypatch.setattr(df.servizio_ab, 'esegui_modello', esegui)
+    monkeypatch.setattr(df, 'RICERCA_A_CAMPIONE', False)  # prova della vecchia ricerca in due fasi
     r = richiesta('P06', scelta)
     r['profilo'][FLAG] = minima
     df._cerca_gradino(r, catalogo, 100., 130., step, 3)

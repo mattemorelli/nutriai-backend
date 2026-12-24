@@ -78,6 +78,7 @@ def esegui(monkeypatch, budget):
     monkeypatch.setattr(servizio_ab, 'prepara_richiesta', lambda req, cat: (cat, req['profilo'], []))
     monkeypatch.setattr(ab, 'contesto', lambda *args: nullcontext())
     monkeypatch.setattr(due.capacita_ab, 'limite', lambda *args: {'impossibile': False})
+    monkeypatch.setattr(due, 'RICERCA_A_CAMPIONE', False)  # prova della vecchia ricerca in due fasi
     monkeypatch.setattr(due, '_rispetta_ar_calcio', lambda *args: True)
     monkeypatch.setattr(due, '_fase1', lambda *args: fasi.append('fase1') or {})
 
@@ -183,7 +184,7 @@ def test_fasce_scalano_con_i_pasti_coperti(budget, monkeypatch):
     monkeypatch.setattr(budget, 'curva', lambda: (Fraction(1), Fraction(0)))
     intero = da_profilo_banco({'pranzo_fuori': False}, scelta='tutti')
     parziale = da_profilo_banco({'pranzo_fuori': False, 'kcal': 2000}, scelta='solo_pranzo')
-    for fascia, atteso in [('bassa', 168), ('media', 252), ('alta', 336)]:
+    for fascia, atteso in [('bassa', 196), ('media', 294), ('alta', 392)]:
         nome, euro = budget.richiesta({'budget_fascia': fascia})
         assert nome == fascia
         assert budget.limite_persona(nome, euro, intero, 2000) == euro * 14
@@ -475,11 +476,11 @@ def test_tetto_fisso_e_fascia_sul_calendario_effettivo(budget, monkeypatch):
     cal['stati']['2']['cena'] = 'libero'
     cal['stati']['3']['pranzo'] = 'da_portare'
     profilo = {'calendario': cal, 'kcal': 2000}
-    # 6 pranzi al 30% e 6 cene al 31% del target di 2000 kcal.
+    # 6 pranzi al 35% e 6 cene al 30% del target di 2000 kcal.
     calendario = da_profilo(profilo)
-    assert calendario.copertura(2000)['target_coperto_kcal'] == 7320
+    assert calendario.copertura(2000)['target_coperto_kcal'] == 7800
     for campo, valore, atteso in (
-        ('budget_fascia', 'media', Fraction('29.28')),
+        ('budget_fascia', 'media', Fraction('31.2')),
         ('budget_settimanale_eur', 50, Fraction(50)),
     ):
         w = SimpleNamespace(profilo={**profilo, campo: valore}, m=cp_model.CpModel(), voci=[])

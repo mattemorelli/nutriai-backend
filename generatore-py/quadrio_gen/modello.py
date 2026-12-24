@@ -193,6 +193,9 @@ class Settimana:
         esclusi = MESI_ESCLUSI_STAGIONE_PIATTO.get(ricetta.riga.get('stagione_piatto'), ())
         return self.mesi_pasti[giorno - 1] not in esclusi
 
+    def adatta_al_pasto(self, ricetta, tipo):
+        return True
+
     def pasto(self,g,pasto):
         m=self.m;tipo='spuntino' if pasto.startswith('spuntino') else pasto
         main=tipo in ('pranzo','cena');u=m.new_bool_var(f'unico_{g}_{pasto}') if main else None
@@ -212,7 +215,7 @@ class Settimana:
                 if slot=='primo' and 'proteina_principale' in ruoli and 'base_amidacea' not in ruoli:continue
                 if slot=='contorno' and r.gruppo_contorno is None:continue
             elif slot!=tipo:continue
-            if not self.piatto_in_stagione(r, g):continue
+            if not self.piatto_in_stagione(r, g) or not self.adatta_al_pasto(r, tipo):continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'pane' in self.gruppi_attivi) and tipo=='colazione' and any(self.catalogo.classificazione[i['food_id']]['gruppo']=='pane' and i['grams']>0 for i in r.ingredienti):continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'trasportabili' in self.gruppi_attivi) and tipo=='pranzo' and pranzo_fuori_il(self.profilo,g) and d.get('trasportabile') is not True:continue
             if (not self.diagnostica or self.gruppi_attivi is not None and 'tempo' in self.gruppi_attivi) and (0 if r.pronto else d['prep_min'])>budget:continue

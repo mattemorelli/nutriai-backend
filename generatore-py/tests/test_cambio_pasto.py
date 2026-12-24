@@ -13,6 +13,7 @@ from quadrio_gen import ab, regole, servizio_ab
 from quadrio_gen.cambio_pasto import cambia_pasto
 from quadrio_gen.catalogo import carica
 from quadrio_gen.modello import lin
+from _campione import scelte_e_punto
 from test_due_fasi_calcio import richiesta_profilo
 
 
@@ -28,16 +29,7 @@ def base():
     inizio = time.monotonic()
     with ab.contesto(profilo, 0, componenti):
         w = ab.ModelloAB(cat, profilo, req['seme'], req['protein_g_min'])
-        w.m.clear_objective()
-        s = cp_model.CpSolver()
-        s.parameters.num_workers = 4
-        s.parameters.max_time_in_seconds = 20
-        while True:
-            status = s.solve(w.m)
-            assert status in (cp_model.FEASIBLE, cp_model.OPTIMAL)
-            scelte = ab.scelte_risolte(w, s)
-            if not servizio_ab.duplicati_colazioni(w, scelte):
-                break
+        scelte, status, s = scelte_e_punto(w, req['seme'])
         piano = servizio_ab.verifica_e_formatta(req, w, inizio, [], scelte, s, status)
     return piano, {'profilo': profilo, 'kcal': req['kcal'], 'catalogo': cat0}
 
@@ -257,18 +249,10 @@ def test_togliere_la_cena_rende_impossibile_rientrare_nelle_calorie(base):
     inizio = time.monotonic()
     with ab.contesto(profilo, 0, componenti):
         w = ab.ModelloAB(cat, profilo, req['seme'], req['protein_g_min'])
-        w.m.clear_objective()
+        # Colazione, pranzo e spuntini al 78% della giornata: senza cena il tetto del 7° giorno è il 77% (70% + 10%).
         resto = lin([t for v in w.voci if v.giorno == 7 and v.pasto != 'cena' for t in v.nutrienti['kcal']])
-        w.m.add(resto >= 64 * opzioni['kcal'] * regole.SCALA_NUTRIENTI // 100)
-        s = cp_model.CpSolver()
-        s.parameters.num_workers = 4
-        s.parameters.max_time_in_seconds = 90
-        while True:
-            status = s.solve(w.m)
-            assert status in (cp_model.FEASIBLE, cp_model.OPTIMAL)
-            scelte = ab.scelte_risolte(w, s)
-            if not servizio_ab.duplicati_colazioni(w, scelte):
-                break
+        w.m.add(resto >= 78 * opzioni['kcal'] * regole.SCALA_NUTRIENTI // 100)
+        scelte, status, s = scelte_e_punto(w, req['seme'], 60)
         piano = servizio_ab.verifica_e_formatta(req, w, inizio, [], scelte, s, status)
     blocchi = [{'giorno': 7, 'pasto': m['id'], 'posizione': i, 'piatto': d}
                for m in piano['giorni'][6]['pasti'] if m['id'] != 'cena'

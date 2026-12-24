@@ -235,6 +235,7 @@ def test_gradino_riusa_il_modello_e_alterna_le_due_fasi(monkeypatch, richiesta, 
 
     monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
     monkeypatch.setattr(ab, 'ModelloAB', costruisci)
+    monkeypatch.setattr(due_fasi_calcio, 'RICERCA_A_CAMPIONE', False)  # prova della vecchia ricerca in due fasi
     monkeypatch.setattr(due_fasi_calcio, '_fase1', fase1)
     monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: (hint, None))
     monkeypatch.setattr(servizio_ab, 'esegui_modello', fase2)
@@ -267,6 +268,7 @@ def test_esperimento_solve_lungo_dopo_due_tentativi(monkeypatch, richiesta, cata
 
     monkeypatch.setattr(due_fasi_calcio, 'time', SimpleNamespace(monotonic=lambda: istante))
     monkeypatch.setattr(ab, 'ModelloAB', lambda *args: SimpleNamespace())
+    monkeypatch.setattr(due_fasi_calcio, 'RICERCA_A_CAMPIONE', False)  # prova della vecchia ricerca in due fasi
     monkeypatch.setattr(due_fasi_calcio, '_fase1', fase1)
     monkeypatch.setattr(due_fasi_calcio, '_prepara_hint_integrale', lambda w, hint, scadenza: (hint, None))
     monkeypatch.setattr(servizio_ab, 'esegui_modello', fase2)
@@ -422,7 +424,7 @@ def blocca_solver(*args, **kwargs):
     marcatore.touch()
     time.sleep(70)
 
-solve_scadenza.SolverConScadenza.solve = blocca_solver
+solve_scadenza.cp_model.CpSolver.solve = blocca_solver
 sys.argv[1:] = ['--lavoratore']
 raise SystemExit(due_fasi_calcio.main())
 '''

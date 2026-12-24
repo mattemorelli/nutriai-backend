@@ -26,10 +26,10 @@ def settimana():
 
 @pytest.mark.parametrize("scelta,richiesti,quota", [
     ("tutti", PASTI, 1),
-    ("pranzo_e_cena", ("pranzo", "cena"), .61),
-    ("solo_colazione", ("colazione",), .19),
-    ("solo_pranzo", ("pranzo",), .3),
-    ("solo_cena", ("cena",), .31),
+    ("pranzo_e_cena", ("pranzo", "cena"), .65),
+    ("solo_colazione", ("colazione",), .17),
+    ("solo_pranzo", ("pranzo",), .35),
+    ("solo_cena", ("cena",), .3),
 ])
 def test_scelte(scelta, richiesti, quota):
     cal = replace(da_dati_vecchi(None, None, True, scelta=scelta), kcal=2000)
@@ -50,7 +50,7 @@ def test_stati_e_quote_per_giorno():
     cal = Calendario(dati, kcal=2000)
     dati[1].clear()
     assert cal.pasti_richiesti(1) == ("colazione",)
-    assert cal.quota_kcal(1) == .39  # colazione e spuntini
+    assert cal.quota_kcal(1) == .35  # colazione e spuntini
     assert cal.pasti_richiesti(2) == ()
     assert cal.quota_kcal(2) == 0
     assert cal.quota_kcal(3) == 1
@@ -182,7 +182,7 @@ def test_quote_per_fascia_di_calorie():
         assert sum(fascia['centrale'].values()) == 100
         assert all(fascia['minima'][p] < fascia['centrale'][p] for p in fascia['centrale'])
     cene = [percentuali_pasti(k)['cena'] for k in (1749.9, 1750, 2250, 2250.1, 2799, 2800, 5000)]
-    assert cene == [36, 31, 31, 30, 30, 30, 30]
+    assert cene == [30] * 7
     with pytest.raises(ValueError):
         Calendario(settimana(), scelta='solo_cena').quota(1)
     assert Calendario(settimana()).D == 7  # una settimana intera non dipende dalla fascia
@@ -197,7 +197,7 @@ def test_quota_minima_e_calorie_dichiarate():
     assert centrale['giorni'][0]['kcal_resto_giornata'] == 2240
     assert '960' in centrale['frase'] and '2240' in centrale['frase_en']
     minima = da_profilo({**profilo, FLAG_QUOTA_MINIMA: True}).copertura(3200)
-    assert (minima['quota_pasti'], minima['giorni'][0]['quota']) == ('minima', .28)
+    assert (minima['quota_pasti'], minima['giorni'][0]['quota']) == ('minima', .25)
     assert con_quota_del_piano(profilo, {'copertura': minima})[FLAG_QUOTA_MINIMA] is True
     assert FLAG_QUOTA_MINIMA not in con_quota_del_piano({**profilo, FLAG_QUOTA_MINIMA: True}, {'copertura': centrale})
     assert 'frase' not in Calendario(settimana()).copertura(3200)
@@ -208,5 +208,5 @@ def test_giornata_a_meta_senza_spuntini():
     dati[1]['cena'] = 'fuori'
     con = Calendario(dati, kcal=2000)
     senza = Calendario(dati, kcal=2000, senza_spuntini=True)
-    assert con.quota_kcal(1) == .69
-    assert senza.quota(1) == sum(senza.quota_pasto(p) for p in ('colazione', 'pranzo')) == Fraction(49, 80)
+    assert con.quota_kcal(1) == .7
+    assert senza.quota(1) == sum(senza.quota_pasto(p) for p in ('colazione', 'pranzo')) == Fraction(52, 82)

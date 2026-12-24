@@ -16,10 +16,12 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
         if w.diagnostica and attivi is None:c.only_enforce_if([idx[w.assunzioni[g].index] for g in gruppi])
         return c
     dati={};en={g:[[],[]] for g in range(1,8)};pr={g:[[],[]] for g in range(1,8)};pasti={};U=1_000_000
-    energia_pasti = {chiave: [[], [], []] for chiave in w.pasti} if w.parziale else {}
+    per_pasto = w.parziale or getattr(w, 'fasce_di_tabella', False)
+    energia_pasti = {chiave: [[], [], []] for chiave in w.pasti} if per_pasto else {}
+    porzioni = getattr(w, '_porzioni_pasto', {}) if not w.diagnostica else {}
     for v in w.voci:
         if v.scelta.index in zeri:continue
-        r=v.ricetta;d=r.riga;rid=d['id'];s=idx[v.scelta.index]
+        r=v.ricetta;d=r.riga;rid=d['id'],'spuntino' if v.pasto.startswith('spuntino') else v.pasto;s=idx[v.scelta.index]
         if rid not in dati:
             hi=R.PORZIONE_MAX;hn=R.PORZIONE_MAX;main=v.pasto in ('pranzo','cena')
             for i in r.ingredienti:
@@ -30,6 +32,7 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
                 cap_non_unico=R.tetto_porzione(gr,w.catalogo.foods[i['food_id']],gruppo_colazione=gruppo_colazione)
                 hi=min(hi,F(str(cap))/g);hn=min(hn,F(str(cap_non_unico))/g)
             hi=floor(hi*R.FATTORE_SCALA)
+            if rid in porzioni:hi=min(hi,porzioni[rid][1])
             hn=min(hi,floor(hn*R.FATTORE_SCALA)) if d['meal_slot']=='primo' and 'proteina_principale' not in (d.get('ruoli_coperti') or []) or d['meal_slot']=='contorno' and r.gruppo_contorno=='base' else hi
             raw=sum((F(str(i['grams'])) for i in r.oli),F(0));dati[rid]=(hi,hn,raw,r.peso-raw)
         hi,hn,raw,nonolio=dati[rid]
@@ -37,7 +40,7 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
             coeff=sum(c for x,c in v.nutrienti[campo] if x.index==v.fattore.index)
             store[v.giorno][0].append((s,ceil(F(coeff*hi*U,R.SCALA_NUTRIENTI))))
             store[v.giorno][1].append((s,ceil(F(coeff*hn*U,R.SCALA_NUTRIENTI))))
-        if w.parziale:
+        if per_pasto:
             energia = energia_pasti[v.giorno,v.pasto]
             energia[0].append(en[v.giorno][0][-1])
             energia[1].append(en[v.giorno][1][-1])
@@ -68,7 +71,7 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
             for j,gruppi in [(0,['porzioni']),(1,['porzioni','modelli'])]:regola(gruppi,o>=somma(t['massa'][j]))
             regola(['porzioni','olio_minimo'],o>=somma(t['minimo']))
             olio_en[g].append((o,t['co']['kcal']));olio_pr[g].append((o,t['co']['proteine_g']))
-            if w.parziale:
+            if per_pasto:
                 energia_pasti[g,p][2].append((o,t['co']['kcal']))
         regola(['olio'],sum(vv)<=R.OLIO_PASTO*R.SCALA_OLIO)
         for j,gruppi in [(0,['porzioni']),(1,['porzioni','modelli'])]:regola(gruppi,sum(vv)>=somma(z['massa'][j]))
@@ -87,14 +90,15 @@ def aggiungi(w,m,idx,attivi=None,zeri=()):
         pmin=ceil(w.minimo_proteico_giorno(g)*U)
         regola(['porzioni','proteine_minime'],somma(pr[g][0])+somma(olio_pr[g])>=pmin)
         regola(['porzioni','modelli','proteine_minime'],somma(pr[g][1])+somma(olio_pr[g])>=pmin)
-        if w.parziale:
+        if per_pasto:
             richiesti = w.calendario.pasti_richiesti(g)
             ep = []
             for (giorno, pasto), (en_hi, en_hn, en_olio) in energia_pasti.items():
                 if giorno != g:
                     continue
                 # Gli spuntini contribuiscono al giorno senza una fascia propria.
-                lo, hi = w.fascia_calorica_pasto(pasto) if pasto in richiesti else (0, massimo)
+                lo, hi = w.fascia_calorica_pasto(pasto) if pasto in richiesti else (
+                    0, w.fascia_calorica_pasto(pasto)[1] if hasattr(w, 'fasce_di_tabella') else massimo)
                 x = m.new_int_var(0,ceil(hi*1000),f'energia_pasto_disponibile_{g}_{pasto}')
                 ep.append(x)
                 regola(['porzioni'],x*1000<=somma(en_hi)+somma(en_olio)+999)

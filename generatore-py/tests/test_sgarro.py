@@ -3,6 +3,8 @@ from fractions import Fraction
 
 import pytest
 
+from quadrio_gen import regole_pasti
+
 from quadrio_gen import cambio_pasto
 from quadrio_gen.calendario import FLAG_QUOTA_MINIMA, PASTI, da_profilo, genera_piatti, percentuali_pasti
 from quadrio_gen.cambio_pasto import cambia_pasto
@@ -42,8 +44,10 @@ def verifica_quote(piano, kcal, da_giorno, *, gia_parziale=False, tolleranza=.03
         assert set(energie).intersection(PASTI) == set(quote)
         assert sum(energie.values()) == pytest.approx(totale, rel=tolleranza)
         if gia_parziale or copertura['quota'] < 1:
-            for pasto, quota in quote.items():
-                assert energie[pasto] == pytest.approx(quota, rel=.20)
+            for pasto in quote:
+                numero = sum(m['tipo'] == 'spuntino' for m in giorno['pasti']) if spuntini else 2
+                minimo, massimo = regole_pasti.limiti(pasto, kcal, numero)
+                assert minimo <= energie[pasto] <= massimo
 
 
 @pytest.mark.parametrize('giorni', [[6], [5, 6], [4, 5, 6]])
@@ -237,8 +241,8 @@ def test_previsione_esatta_e_senza_modifiche(base, pasto):
     out = previsione_sgarro(piano, [1, 3], pasto, kcal=2000)
     assert out['esito'] == 'previsione'
     assert piano == prima
-    quota = {'colazione': 380, 'pranzo': 600, 'cena': 620}[pasto]
-    stimata, minima = (380, 380) if pasto == 'colazione' else (1205, 977)
+    quota = {'colazione': 340, 'pranzo': 700, 'cena': 600}[pasto]
+    stimata, minima = (340, 340) if pasto == 'colazione' else (1205, 977)
     surplus = {'centrale': stimata-quota, 'min': minima-quota, 'max': stimata-quota}
     assert out['sgarri'] == [
         {'giorno': g, 'pasto': pasto, 'quota_normale_kcal': quota,

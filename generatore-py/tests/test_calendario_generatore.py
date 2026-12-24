@@ -7,6 +7,9 @@ from fractions import Fraction
 
 import pytest
 
+import _campione
+from quadrio_gen import regole_pasti
+
 from quadrio_gen import ab, due_fasi_calcio, servizio_ab, regole as R
 from quadrio_gen.calendario import da_profilo_banco, da_profilo
 from quadrio_gen.catalogo import carica
@@ -32,7 +35,7 @@ def genera(req, catalogo):
             (g, 'spuntino_'+str(i)) for g in w.giorni_attivi if cal.scelta == 'tutti'
             for i in range(1, R.SPUNTINI_MAX+1)}
         assert w.m.validate() == ''
-        out = servizio_ab.esegui_modello(req, w, start, start+30, [], hint_integrale={})
+        out = _campione.genera(req, w)
     print(p['id'], cal.scelta, round(time.monotonic()-start, 3), out and out['esito'])
     return out, (len(w.m.proto.variables), len(w.m.proto.constraints))
 
@@ -132,8 +135,8 @@ def parziale(scelta):
 
 
 @pytest.mark.parametrize('scelta,D,N', [
-    ('pranzo_e_cena',4.9,14), ('solo_colazione',1.19,0),
-    ('solo_pranzo',2.38,7), ('solo_cena',2.52,7),
+    ('pranzo_e_cena',4.55,14), ('solo_colazione',1.19,0),
+    ('solo_pranzo',2.45,7), ('solo_cena',2.1,7),
 ])
 def test_scelte(catalogo, scelta, D, N):
     req = parziale(scelta)
@@ -155,8 +158,8 @@ def test_scelte(catalogo, scelta, D, N):
         assert 1350*cal.quota(giorno) <= g['totali']['kcal'] <= 1650*cal.quota(giorno)
         for m in g['pasti']:
             kcal = sum(d['totali']['kcal'] for d in m['piatti'])
-            atteso = 15*{'colazione': 17, 'pranzo': 34, 'cena': 36}[m['tipo']]
-            assert .8*atteso <= kcal <= 1.2*atteso
+            minimo, massimo = regole_pasti.limiti(m['tipo'], 1500)
+            assert minimo <= kcal <= massimo
             for d in m['piatti']:
                 for i in d['ingredienti']:
                     gruppo = i['gruppo']

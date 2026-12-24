@@ -4,7 +4,7 @@ from collections import Counter,defaultdict
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
 from .ab import ModelloAB,contesto,dichiarazioni,metadati_nutrizionali,prepara_catalogo,ultimo_passo,verifica_profilo
-from . import regole as R, sostenibili
+from . import regole as R, regole_pasti, sostenibili
 from .calendario import normalizza, da_profilo
 
 def vuoto(request,status,proofs,step,ms,reason):
@@ -88,6 +88,8 @@ def verifica_e_formatta(request,w,start,proofs,days,solver,status,*,calorie_modi
  out=piano(cat,days,request['seme'],request['protein_g_min'],False,None,[{'status':solver.status_name(status),'modello':'AB_settimanale','passo':step,'variabili':len(w.m.proto.variables),'tempo_deterministico':round(solver.deterministic_time,3),'varieta_colazioni':w.varieta_colazioni_metodo,'proiezione_punto_iniziale':getattr(w,'proiezione_ab',None),'riparazione_esplicita':getattr(w,'riparazione_ab',None)}],p,p['kcal'],calorie_modificabili=calorie_modificabili)
  from .cibo_vero import verifica as verifica_cibo_vero
  verifica_cibo_vero(out,cat,p,pasti_minimi=calorie_modificabili is None)
+ regole_pasti.verifica({**out,'inizio_settimana':p['inizio_settimana']},cat,p,w.calendario,media_colazione=calorie_modificabili is None)
+ regole_pasti.pulisci_nomi(out,p)
  out=metadati_nutrizionali(out,cat,p)
  from .blocchi_ab import riordina,verifica_piano as verifica_blocchi
  out=riordina(out,w.blocchi_applicati);verifica_blocchi(out,p.get('bloccati',[]))

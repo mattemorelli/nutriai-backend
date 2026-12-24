@@ -46,6 +46,7 @@ def test_coordinatore_conserva_la_prova_infeasible_dell_integrale_iniziale(monke
     monkeypatch.setattr(df, '_fase1', proiezione)
     monkeypatch.setattr(df, '_prepara_hint_integrale', lambda *args, **kwargs: ({}, df.NON_FATTIBILE))
     monkeypatch.setattr(df, '_attendi_gradini', attendi)
+    monkeypatch.setattr(df, 'RICERCA_A_CAMPIONE', False)  # prova della vecchia ricerca in due fasi
 
     out = df.genera_due_fasi(richiesta, None, schema_gradini='tutti_insieme')
 
@@ -94,6 +95,7 @@ def test_prova_del_solo_gradino_stretto_non_vale_come_impossibilita(monkeypatch)
     monkeypatch.setattr(servizio_ab, 'esegui_modello', integrale)
     monkeypatch.setattr(df, '_prepara_hint_integrale', lambda *args, **kwargs: ({}, df.NON_FATTIBILE))
     monkeypatch.setattr(df, '_attendi_gradini', attendi)
+    monkeypatch.setattr(df, 'RICERCA_A_CAMPIONE', False)  # prova della vecchia ricerca in due fasi
 
     out = df.genera_due_fasi(richiesta, None, schema_gradini='tutti_insieme')
 

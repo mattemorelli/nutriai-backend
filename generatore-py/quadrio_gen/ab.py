@@ -11,7 +11,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
-from . import regole as R, solve_scadenza
+from . import regole as R, regole_pasti, solve_scadenza
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
@@ -181,6 +181,7 @@ def prepara_catalogo(cat):
  out.categorie={fid:list(cc)for fid,cc in getattr(cat,'categorie',{}).items()}
  if 'farina_ceci_it'in out.foods and 'ceci'in(out.foods['farina_ceci_it'].get('name_it')or'').casefold():
   out.categorie['farina_ceci_it']=list(dict.fromkeys(out.categorie.get('farina_ceci_it',[])+['legumi'])) # Identità dell'alimento,R10;non derivata dal ruolo.
+ out.vietati=lambda p:Catalogo.vietati(out,p)|regole_pasti.alimenti_esclusi(out.foods,out.classificazione,p)
  out.ammesse=lambda p:[r for r in Catalogo.ammesse(out,p)if isinstance(r.riga.get('health_score'),(int,float))and r.riga['health_score']>=6 and r.riga.get('occasione')!='occasionale']
  return out
 
@@ -194,12 +195,14 @@ def ricette_colazione_componenti(cat):
   yield fid,kind,Ricetta(d,({'food_id':fid,'grams':float(mass)},),mass,ns['kcal']/mass,True,None,None,ns,())
 
 class ModelloAB(Settimana):
+ fasce_di_tabella=True # Limiti di ogni pasto da regole_pasti, anche nelle settimane complete.
  def __init__(self,cat,p,seme,target=None,diagnostica=False,step=0,*,concesse=None,preferenze=True):
   p=normalizza(p)
   self.concesse=concessioni_attive(p,step) if concesse is None else concesse
   if 'calendario' in p and da_profilo(p).parziale:
    self.concesse=self.concesse.intersection(concessioni_attive(p,step))
   self.step=step;self.componenti=[];self.colazione_catalogo={};self.limite_colazioni=R.VARIETA_SETTIMANALE;self.originali_pronti={r.riga['id']:r.pronto for r in cat.ricette};self.copertura=cat.fotografia.get('origine_offline',{}).get('copertura_micronutrienti',{})
+  self._porzioni_pasto={};self._stagione_frutta={}
   self.ricette_componenti={};self.termini_ab={};self._ab_coefficients={};self.mese=int(p.get('inizio_settimana',datetime.date.today().isoformat())[5:7]);self.preferenze_ab=[]
   scarto=scarto_quota_minima(step)
   quote_limiti=None
@@ -214,6 +217,28 @@ class ModelloAB(Settimana):
   if not diagnostica and preferenze:
    self.m.minimize(sum(self.objective)+sum(self.preferenze_ab))
 
+ def piatto_in_stagione(self,ricetta,giorno):
+  chiave=ricetta.riga['id'],self.mesi_pasti[giorno-1]
+  if chiave not in self._stagione_frutta:self._stagione_frutta[chiave]=regole_pasti.in_stagione(self.catalogo,ricetta,chiave[1])
+  return self._stagione_frutta[chiave] and super().piatto_in_stagione(ricetta,giorno)
+
+ def adatta_al_pasto(self,ricetta,tipo):
+  return self.diagnostica or regole_pasti.limiti_fattore(self,ricetta,tipo) is not None
+
+ def aggiungi(self,g,pasto,r,unico):
+  v=super().aggiungi(g,pasto,r,unico)
+  if not self.diagnostica:
+   minimo,massimo=regole_pasti.limiti_fattore(self,r,regole_pasti.tipo_pasto(pasto))
+   self.regola('porzioni',v.fattore>=minimo*v.scelta);self.regola('porzioni',v.fattore<=massimo*v.scelta)
+  return v
+
+ def fascia_calorica_pasto(self,pasto):
+  minimo,massimo=regole_pasti.limiti_larghi(regole_pasti.tipo_pasto(pasto),self.calendario,self.profilo)
+  return minimo+R.MARGINE_KCAL,massimo-R.MARGINE_KCAL
+
+ def pasti_con_fascia_calorica(self,g):
+  return () # Ci pensa regole_pasti.aggiungi, che conosce anche il numero di spuntini.
+
  def pasto(self,g,pasto):
   if pasto!='colazione':
    super().pasto(g,pasto)
@@ -222,10 +247,12 @@ class ModelloAB(Settimana):
   if not self.colazione_catalogo:
    self.ammessi=list(self.ammessi)
    self._componenti_disponibili=list(ricette_colazione_componenti(self.catalogo))
+   # Chi non evita il glutine ha già i cornflakes normali.
+   self.solo_ricette=set() if regole_pasti.evita_glutine(self.profilo) else {'fiocchi_mais_sg_it'}
   m=self.m;vv=[];normal=m.new_bool_var(f'colazione_catalogo_{g}');self.colazione_catalogo[g]=normal;vietati=self.vietati
   for r in self.ammessi:
    if r.riga['meal_slot']!='colazione'or r.riga.get('_ab_componente'):continue
-   if not self.piatto_in_stagione(r, g):continue
+   if not self.piatto_in_stagione(r, g) or not self.adatta_al_pasto(r,'colazione'):continue
    gruppi={self.catalogo.classificazione[i['food_id']]['gruppo'] for i in r.ingredienti}
    if 'pane' in gruppi and not pane_ammesso_a_colazione(r.riga['id']):continue
    v=self.aggiungi(g,pasto,r,None);vv.append(v)
@@ -236,6 +263,7 @@ class ModelloAB(Settimana):
   choices={'latte':[],'base':[],'frutta':[]}
   for fid,kind,ricetta in self._componenti_disponibili:
    if not self.diagnostica and (fid in vietati or fid in self.sgraditi_esclusi):continue
+   if fid in self.solo_ricette or not self.piatto_in_stagione(ricetta,g) or not self.adatta_al_pasto(ricetta,'colazione'):continue
    rid=ricetta.riga['id']
    if rid not in self.ricette_componenti:
     self.ricette_componenti[rid]=ricetta
@@ -271,6 +299,7 @@ class ModelloAB(Settimana):
    aggiungi_tetto_frutta(self)
   from .cibo_vero import aggiungi as cibo_vero
   cibo_vero(self)
+  regole_pasti.aggiungi(self)
   from .disponibilita_ab import aggiungi as disponibilita
   self.capacita_pronti_ab=disponibilita(self)
   from .varieta_colazioni import aggiungi as varieta_colazioni

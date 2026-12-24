@@ -3,6 +3,7 @@
 const {indici, gruppoIngrediente, modello, ricostruisci, CAMPI, totaleVuoto} = require('./catalogo');
 const {soglieMicro, budget, attrezziUtente, provaRisolutore, composizioneColazione} = require('./criteri-ab');
 const {assettoQuote, gruppoQuota} = require('./criteri');
+const {limitiPasto} = require('./regole-pasti');
 const {dataIt} = require('./util');
 const soglie = require('./soglie.json');
 const {gruppi: ruoli, tetto_latte_yogurt_g: latte} = require('../generatore-py/dati/ruoli-colazione.json');
@@ -349,12 +350,13 @@ function valuta(p, scelta, piano, foto, parete_ms) {
       // Solo al termine del giorno una preparazione può diventare origine di avanzi.
       if (cucina.has(g) && p.pasti_casa?.[g]?.cena !== false)
         for (const m of pasti) for (const d of m.piatti) if (!d.avanzo) preparati.set(d.dish_id,g);
-      // Nelle giornate intere scorporiamo le kcal effettive degli spuntini, altrimenti vale la quota del pasto.
+      // Limiti di ogni pasto approvati il 24/12/2026 (REGOLE-PASTI.md, punto 1): prendono il posto del ±20% sulla quota.
       const target = p.kcal*r.quota;
       for (const [tipo,kcal] of Object.entries(energie)) {
         ctx.pasto = tipo;
-        const targetPasto = r.quota===1 ? (target-kcalSnack)*cal.pesi[tipo]/PASTI.reduce((s,t)=>s+cal.pesi[t],0) : p.kcal*cal.pesi[tipo]/cal.intero;
-        fascia('calorie_pasto',kcal,targetPasto,.20);
+        const [basso,alto] = limitiPasto(tipo,Math.min(p.kcal,5000),scelta==='tutti' ? snack : null);
+        min('calorie_pasto',kcal,basso);
+        max('calorie_pasto',kcal,alto);
       }
       delete ctx.pasto;
       fascia('calorie_giorno',giorno.kcal,target,.10);

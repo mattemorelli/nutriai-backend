@@ -104,10 +104,6 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             calorie_modificabili.verifica(n, energia_pasti)
         if parziale:
             if zuccheri*40 >= exact['kcal']:raise ValueError('Ricontrollo esatto: zuccheri liberi')
-            for pasto in richiesti if calorie_modificabili is None else ():
-                atteso = F(str(kcal))*cal.quota_pasto(pasto)
-                if not atteso*4/5 <= energia_pasti[pasto] <= atteso*6/5:
-                    raise ValueError('Ricontrollo esatto: calorie pasto')
         intero = not parziale if calorie_modificabili is None else n in calorie_modificabili.giorni_interi
         if exact['proteine_g']<proteine_minime(profilo)*quota or intero and (exact['sale_g']>R.SALE_GIORNO or exact['saturi_g']*9>exact['kcal']*R.SATURI_GIORNO):raise ValueError('Ricontrollo esatto: proteine/sale/saturi')
         if not R.SPUNTINI_MIN<=sum(m['tipo']=='spuntino' for m in pasti.values())<=R.SPUNTINI_MAX:raise ValueError('Ricontrollo esatto: spuntini')
