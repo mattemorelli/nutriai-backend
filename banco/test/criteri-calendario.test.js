@@ -5,15 +5,9 @@ const assert = require('node:assert/strict');
 const {valuta, quote, copertura, scelte} = require('../criteri-calendario');
 const foto = require('../catalogo/2026-12-24-piatti-nuovi.json');
 const p01 = require('../profili.json')[0];
-// Le quattro corse originali fissano data, ingredienti e stati. Nessun solve nei test.
+// Cinque corse del generatore con seme 101 fissano data, ingredienti e stati. Nessun solve nei test.
 function piano(s) {
-  const leggi = nome => structuredClone(require('./supporto/calendario-P01-'+nome+'-101.json').piano);
-  if (s!=='tutti') return leggi(s);
-  const a = leggi('pranzo_e_cena'), b = leggi('solo_colazione');
-  const spuntini = structuredClone(require('./supporto/calendario-P01-spuntini.json'));
-  a.giorni.forEach((g,i)=>{ g.pasti.unshift(...b.giorni[i].pasti); g.pasti.push(...spuntini[i]); });
-  a.copertura = copertura(p01,s);
-  return a;
+  return structuredClone(require('./supporto/calendario-P01-'+s+'-101.json').piano);
 }
 for (const s of Object.keys(scelte)) test('P01 '+s,()=>{
   const v = valuta(p01,s,piano(s),foto);
@@ -60,8 +54,8 @@ negativo('Non gradito assoluto','solo_colazione','scelte_utente',(a,p)=>{
   p.vincoli.push({tipo:'non_gradito',severita:'assoluto',alimento:'pera_it'});
 });
 negativo('Pranzo non trasportabile','solo_pranzo','trasportabili',(a,p)=>{
-  p.pranzo_fuori_giorni = [1];
-  a.copertura.giorni[0].da_portare = ['pranzo'];
+  p.pranzo_fuori_giorni = [2]; // il secondo giorno ha un contorno non trasportabile
+  a.copertura.giorni[1].da_portare = ['pranzo'];
 });
 negativo('Cena oltre il tempo scelto','solo_cena','tempo_pasto',(a,p)=>{p.cena_min=1;});
 negativo('Cottura non consentita','solo_cena','giorni_cucina',(a,p)=>p.giorni_cucina.shift());
@@ -204,7 +198,7 @@ test('Bastano 12 g di yogurt in meno per uscire dalla media senza violare i limi
 });
 
 negativo('Due pasti con uova oltre il massimo per sette cene','solo_cena','quote',a=>{
-  a.giorni[1].pasti = structuredClone(a.giorni[0].pasti);
+  a.giorni[1].pasti = structuredClone(a.giorni[4].pasti); // il quinto giorno ha le uova
 });
 
 test('Il tempo a parete vale anche con un tempo interno inferiore',()=>{
@@ -215,8 +209,8 @@ test('Il tempo a parete vale anche con un tempo interno inferiore',()=>{
 
 test('Quote per fascia di calorie, uguali a quelle del generatore',()=>{
   const cena = kcal => copertura({...p01,kcal},'solo_cena').giorni[0].quota;
-  assert.deepEqual([1749,1750,2250,2251,2800,5000].map(cena),[.36,.31,.31,.3,.3,.3]);
-  assert.equal(copertura({...p01,kcal:3200},'solo_cena',true).giorni[0].quota,.28);
+  assert.deepEqual([1749,1750,2250,2251,2800,5000].map(cena),[.3,.3,.3,.3,.3,.3]); // 25-35% della cena, REGOLE-PASTI
+  assert.equal(copertura({...p01,kcal:3200},'solo_cena',true).giorni[0].quota,.25);
 });
 negativo('Quota minima dichiarata ma pasti da quota centrale','solo_cena','copertura',a=>{a.copertura.quota_pasti='minima';});
 negativo('Kcal coperte non dichiarate','solo_cena','copertura',a=>{delete a.copertura.giorni[0].kcal_pasti_scelti;});

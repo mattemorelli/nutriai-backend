@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from quadrio_gen import due_fasi_calcio as due
-from quadrio_gen import regole as R
+from quadrio_gen import regole as R, regole_pasti
 from quadrio_gen.ab import prepara_catalogo
 from quadrio_gen.catalogo import Catalogo, canonica_categoria, carica, ricette_riservate
 
@@ -67,6 +67,10 @@ def test_un_piatto_che_contiene_l_allergene_e_escluso_e_gli_altri_restano(cat, c
     assert base & con_allergene, f'nessun piatto della fotografia contiene {chiave}'
     assert not ammessi & con_allergene
     riservate = ricette_riservate({'vincoli': []}) - ricette_riservate(profilo(chiave))  # pane senza glutine
+    if chiave == 'glutine':  # pane e fette biscottate senza glutine: solo a chi lo evita
+        riservate |= {r.riga['id'] for r in cat.ricette if not r.riga['contiene_glutine']
+                      and {i['food_id'] for i in r.ingredienti} & set(regole_pasti.REGOLE['solo_senza_glutine'])}
+        riservate -= con_allergene
     assert ammessi == (base - con_allergene) | riservate  # 0 esclusi per errore
 
 

@@ -7,6 +7,7 @@ pasto, senza le regole del giorno e della settimana. Servono almeno 7 pranzi e 7
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -23,7 +24,7 @@ REGOLE_DEL_PASTO = {'porzioni', 'tempo', 'modelli', 'scelte_utente', 'olio', 'pa
 
 
 def catalogo():
-    file = ROOT / json.loads((ROOT / 'banco/catalogo-corrente.json').read_text())['file']
+    file = Path(os.environ.get('SETACCIO_FOTO') or ROOT / json.loads((ROOT / 'banco/catalogo-corrente.json').read_text())['file'])
     return carica(str(file), hashlib.sha256(file.read_bytes()).hexdigest())
 
 
@@ -51,7 +52,7 @@ def massimi(profilo, cat0, pasto):
         with ab.contesto(q, ab.ultimo_passo(req), componenti):
             w = ab.ModelloAB(cat, q, 1, None, step=ab.ultimo_passo(req), preferenze=False)
             energia = lin([t for v in w.pasti[1, pasto] for t in v.nutrienti['kcal']])
-            massimo = regole_pasti.limiti(pasto, p['kcal'])[1]
+            massimo = regole_pasti.limiti(pasto, p['kcal'], p.get('numero_spuntini') if p.get('numero_spuntini') is not None else 2)[1]
             w.m.add(energia <= int(massimo*R.SCALA_NUTRIENTI))
             for v in w.pasti[1, pasto]:
                 if 'proteina_principale' not in (v.ricetta.riga.get('ruoli_coperti') or []) or v.ricetta.riga['meal_slot'] == 'contorno':
@@ -80,7 +81,7 @@ def main(argomenti):
         buoni = {}
         for pasto in ('pranzo', 'cena'):
             r = massimi(p, cat0, pasto)
-            minimo = float(regole_pasti.limiti(pasto, p['kcal'])[0])
+            minimo = float(regole_pasti.limiti(pasto, p['kcal'], p.get('numero_spuntini') if p.get('numero_spuntini') is not None else 2)[0])
             ok = {n: x for n, x in r.items() if x[0] >= minimo}
             buoni[pasto] = set(ok)
             valori = sorted((x[0] for x in r.values()), reverse=True)

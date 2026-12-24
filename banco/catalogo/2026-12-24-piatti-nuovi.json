@@ -25314,7 +25314,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 422,
+      "conteggio": 471,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -47061,6 +47061,2848 @@
           "tecnica": "semplice",
           "trasportabile": true,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.6,
+          "id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con sarde, finocchi e mandorle",
+          "name_en": "Pasta with sardines, fennel and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Affetta sottili i finocchi e la cipolla, perché a fette spesse resterebbero duri.",
+            "Cuoci finocchi e cipolla nell'olio con un dito d'acqua per 8 min, finché sono morbidi e dolci.",
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, tosta pangrattato e mandorle tritate in un'altra padella per 3 min, finché sono dorati.",
+            "Mentre la pasta cuoce, aggiungi le sarde pulite e cuocile 5 min, finché la carne è opaca e si sfalda.",
+            "Scola la pasta nella padella e saltala 1 min, così il sugo di pesce la avvolge tutta.",
+            "Cospargi con pangrattato e mandorle nel piatto, perché nel sugo perderebbero il croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Slice the fennel and onion thinly, because thick slices would stay hard.",
+            "Cook the fennel and onion in the oil with a splash of water for 8 min, until soft and sweet.",
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, toast the breadcrumbs and chopped almonds in another pan for 3 min, until golden.",
+            "While the pasta cooks, add the cleaned sardines and cook for 5 min, until the flesh is opaque and flakes.",
+            "Drain the pasta into the pan and toss for 1 min, so the fish sauce coats it all over.",
+            "Sprinkle with the breadcrumbs and almonds on the plate, because in the sauce they would lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.6,
+          "id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con sgombro, mandorle e pangrattato",
+          "name_en": "Pasta with mackerel, almonds and breadcrumbs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Tosta pangrattato e mandorle tritate in padella asciutta per 3 min, finché profumano e diventano croccanti.",
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+            "Mentre la pasta cuoce, aggiungi i pomodorini tagliati a metà e cuoci 3 min, finché rilasciano il succo.",
+            "Mentre la pasta cuoce, unisci lo sgombro senza spine a pezzi e cuoci 5 min, finché la carne è opaca e si sfalda.",
+            "Scola la pasta nella padella e saltala 1 min, così il succo dei pomodorini la lega al pesce.",
+            "Completa con pangrattato e mandorle solo nel piatto, perché nel sugo perderebbero il croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Toast the breadcrumbs and chopped almonds in a dry pan for 3 min, until fragrant and crisp.",
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+            "While the pasta cooks, add the halved cherry tomatoes and cook for 3 min, until they release their juice.",
+            "While the pasta cooks, add the boned mackerel in pieces and cook for 5 min, until the flesh is opaque and flakes.",
+            "Drain the pasta into the pan and toss for 1 min, so the tomato juice binds it to the fish.",
+            "Finish with the breadcrumbs and almonds on the plate only, because in the sauce they would lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.6,
+          "id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con sgombro e piselli",
+          "name_en": "Rice with mackerel and peas",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, cuoci il cipollotto affettato nell'olio per 2 min, finché è morbido ma ancora verde.",
+            "Mentre il riso cuoce, aggiungi i piselli con un dito d'acqua e cuoci 5 min, finché sono teneri e brillanti.",
+            "Mentre il riso cuoce, unisci lo sgombro senza spine a pezzi e cuoci 5 min, finché la carne è opaca e si sfalda.",
+            "Scola il riso nella padella e mescola 1 min, così si insaporisce con il fondo del pesce."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, cook the sliced spring onion in the oil for 2 min, until soft but still green.",
+            "While the rice cooks, add the peas with a splash of water and cook for 5 min, until tender and bright.",
+            "While the rice cooks, add the boned mackerel in pieces and cook for 5 min, until the flesh is opaque and flakes.",
+            "Drain the rice into the pan and stir for 1 min, so it takes on the flavour of the fish juices."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di riso con salmone, zucchine e mandorle",
+          "name_en": "Rice salad with salmon, courgettes and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, cuoci le zucchine a cubetti in metà dell'olio per 5 min, finché sono dorate ma sode.",
+            "Mentre il riso cuoce, cuoci il salmone a cubetti nella stessa padella per 5 min, finché la carne è opaca e si sfalda.",
+            "Scola il riso e allargalo su un piatto per 5 min, così smette di cuocere e i chicchi non si incollano.",
+            "Mescola il succo di limone con l'olio rimasto, così il condimento si distribuisce meglio.",
+            "Unisci riso, zucchine, salmone e condimento con delicatezza, perché il pesce si rompe facilmente.",
+            "Aggiungi le mandorle a pezzi alla fine, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, cook the diced courgettes in half the oil for 5 min, until golden but firm.",
+            "While the rice cooks, cook the diced salmon in the same pan for 5 min, until the flesh is opaque and flakes.",
+            "Drain the rice and spread it on a plate for 5 min, so it stops cooking and the grains do not stick.",
+            "Whisk the lemon juice with the remaining oil, so the dressing spreads more evenly.",
+            "Fold together rice, courgettes, salmon and dressing gently, because the fish breaks easily.",
+            "Add the chopped almonds last, so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.6,
+          "id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con pollo, carote e mandorle",
+          "name_en": "Rice with chicken, carrots and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, cuoci cipolla e carota tritate nell'olio per 5 min, finché sono morbide e dolci.",
+            "Mentre il riso cuoce, aggiungi il pollo a cubetti piccoli e cuoci 7 min, finché è dorato e senza tracce rosa all'interno.",
+            "Scola il riso nella padella e mescola 1 min, così raccoglie il fondo dorato del pollo.",
+            "Completa con le mandorle a pezzi nel piatto, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, cook the chopped onion and carrot in the oil for 5 min, until soft and sweet.",
+            "While the rice cooks, add the chicken in small cubes and cook for 7 min, until golden with no trace of pink inside.",
+            "Drain the rice into the pan and stir for 1 min, so it picks up the golden chicken juices.",
+            "Finish with the chopped almonds on the plate, so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 9.0,
+          "id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Couscous con ceci, zucchine e mandorle",
+          "name_en": "Couscous with chickpeas, courgettes and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Copri il couscous con acqua appena arrivata a bollore e chiudi con un piatto per 5 min, finché è tenero.",
+            "Mentre il couscous si gonfia, taglia le verdure a cubetti piccoli, così cuociono in fretta.",
+            "Cuoci carota e zucchina nell'olio per 5 min, finché sono tenere ma non sfatte.",
+            "Unisci i ceci sciacquati e scalda per 2 min, così prendono il sapore delle verdure.",
+            "Sgrana il couscous con una forchetta, così i granelli restano separati e prendono il condimento.",
+            "Mescola couscous, verdure e mandorle a pezzi, aggiunte ora perché restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cover the couscous with water that has just boiled and put a plate on top for 5 min, until tender.",
+            "While the couscous swells, cut the vegetables into small cubes, so they cook in little time.",
+            "Cook the carrot and courgette in the oil for 5 min, until tender but not mushy.",
+            "Add the rinsed chickpeas and warm for 2 min, so they take on the flavour of the vegetables.",
+            "Fluff the couscous with a fork, so the grains stay separate and take up the dressing.",
+            "Mix couscous, vegetables and chopped almonds, added now so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 9.0,
+          "id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con ceci, carote e mandorle",
+          "name_en": "Rice with chickpeas, carrots and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, cuoci cipolla e carota a cubetti nell'olio per 5 min, finché sono tenere e dolci.",
+            "Mentre il riso cuoce, aggiungi i ceci sciacquati e cuoci 4 min, finché sono un po' dorati fuori.",
+            "Scola il riso nella padella e mescola 1 min, così prende il sapore delle verdure.",
+            "Completa con le mandorle a pezzi, messe alla fine perché restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, cook the diced onion and carrot in the oil for 5 min, until tender and sweet.",
+            "While the rice cooks, add the rinsed chickpeas and cook for 4 min, until lightly golden outside.",
+            "Drain the rice into the pan and stir for 1 min, so it takes on the flavour of the vegetables.",
+            "Finish with the chopped almonds, added last so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.6,
+          "id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di riso con ceci, mozzarella e pomodorini",
+          "name_en": "Rice salad with chickpeas, mozzarella and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, sciacqua i ceci, perché il liquido di conservazione è salato e copre gli altri sapori.",
+            "Mentre il riso cuoce, taglia i pomodorini in quattro, così il loro succo diventa parte del condimento.",
+            "Mentre il riso cuoce, taglia la mozzarella a cubetti e falla sgocciolare, perché il siero annacquerebbe il riso.",
+            "Scola il riso e allargalo su un piatto per 5 min, così smette di cuocere e i chicchi non si incollano.",
+            "Mescola riso, ceci, pomodorini e olio, così i chicchi restano separati.",
+            "Aggiungi mozzarella e basilico quando il riso è tiepido, perché con il caldo il formaggio filerebbe."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, rinse the chickpeas, because the canning liquid is salty and hides the other flavours.",
+            "While the rice cooks, quarter the cherry tomatoes, so their juice becomes part of the dressing.",
+            "While the rice cooks, dice the mozzarella and let it drain, because its whey would water down the rice.",
+            "Drain the rice and spread it on a plate for 5 min, so it stops cooking and the grains do not stick.",
+            "Mix rice, chickpeas, tomatoes and oil, so the grains stay separate.",
+            "Add the mozzarella and basil once the rice is lukewarm, because heat would make the cheese stringy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con ceci e tonno",
+          "name_en": "Pasta with chickpeas and tuna",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, cuoci i pomodorini a metà nell'olio per 4 min, finché rilasciano il succo.",
+            "Mentre la pasta cuoce, aggiungi i ceci sciacquati e schiacciane qualcuno, così il sugo diventa cremoso.",
+            "Mentre la pasta cuoce, sgocciola il tonno e spezzettalo, perché il suo liquido renderebbe il sugo acquoso.",
+            "Scola la pasta nella padella e saltala 1 min, così la crema di ceci si attacca bene.",
+            "Unisci tonno e prezzemolo a fuoco spento, perché il tonno cotto ancora diventa secco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, cook the halved cherry tomatoes in the oil for 4 min, until they release their juice.",
+            "While the pasta cooks, add the rinsed chickpeas and crush a few, so the sauce turns creamy.",
+            "While the pasta cooks, drain and flake the tuna, because its liquid would make the sauce watery.",
+            "Drain the pasta into the pan and toss for 1 min, so the chickpea cream clings to it.",
+            "Stir in tuna and parsley off the heat, because tuna cooked again turns dry."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con lenticchie e noci",
+          "name_en": "Pasta with lentils and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Cuoci cipolla e carota tritate fini nell'olio per 5 min, perché sono la base dolce del ragù.",
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, aggiungi lenticchie e passata alle verdure e cuoci 8 min, finché il ragù si addensa.",
+            "Mentre la pasta cuoce, trita le noci grossolanamente, così si sentono sotto i denti.",
+            "Scola la pasta nella padella e saltala 1 min, così il ragù la avvolge tutta.",
+            "Completa con le noci nel piatto, perché nel sugo perderebbero il croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cook the finely chopped onion and carrot in the oil for 5 min, because they are the sweet base of the ragù.",
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, add the lentils and tomato passata to the vegetables and cook for 8 min, until the ragù thickens.",
+            "While the pasta cooks, chop the walnuts coarsely, so you can feel them in each bite.",
+            "Drain the pasta into the pan and toss for 1 min, so the ragù coats it all over.",
+            "Finish with the walnuts on the plate, because in the sauce they would lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con ceci, olive e pangrattato",
+          "name_en": "Pasta with chickpeas, olives and breadcrumbs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Tosta il pangrattato in padella asciutta per 2 min, finché è dorato e croccante.",
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+            "Mentre la pasta cuoce, aggiungi pomodorini a metà e olive e cuoci 4 min, finché si forma un sugo leggero.",
+            "Mentre la pasta cuoce, unisci i ceci sciacquati e schiacciane qualcuno, così il sugo lega.",
+            "Scola la pasta nella padella e saltala 1 min, così prende tutto il condimento.",
+            "Cospargi con il pangrattato nel piatto, perché con l'umido si ammorbidirebbe."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Toast the breadcrumbs in a dry pan for 2 min, until golden and crisp.",
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+            "While the pasta cooks, add the halved cherry tomatoes and olives and cook for 4 min, until a light sauce forms.",
+            "While the pasta cooks, add the rinsed chickpeas and crush a few, so the sauce holds together.",
+            "Drain the pasta into the pan and toss for 1 min, so it takes up all the sauce.",
+            "Sprinkle the breadcrumbs on the plate, because moisture would soften them."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con cannellini, olive e pomodorini",
+          "name_en": "Rice with cannellini beans, olives and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+            "Mentre il riso cuoce, aggiungi pomodorini a metà e olive e cuoci 4 min, finché rilasciano il succo.",
+            "Mentre il riso cuoce, unisci i cannellini sciacquati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così assorbe il succo dei pomodorini."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+            "While the rice cooks, add the halved cherry tomatoes and olives and cook for 4 min, until they release their juice.",
+            "While the rice cooks, add the rinsed cannellini beans and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so it soaks up the tomato juice."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso e borlotti",
+          "name_en": "Rice and borlotti beans",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Cuoci cipolla e carota tritate nell'olio con il rosmarino per 5 min, finché profumano e sono morbide.",
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, aggiungi borlotti e passata alle verdure e cuoci 8 min, finché il sugo si restringe.",
+            "Mentre il riso cuoce, schiaccia qualche fagiolo con il cucchiaio, così il sugo diventa cremoso senza panna.",
+            "Scola il riso nella padella e mescola 1 min, così si lega alla crema di fagioli."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cook the chopped onion and carrot in the oil with the rosemary for 5 min, until fragrant and soft.",
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, add the borlotti and passata to the vegetables and cook for 8 min, until the sauce reduces.",
+            "While the rice cooks, crush a few beans with the spoon, so the sauce turns creamy without cream.",
+            "Drain the rice into the pan and stir for 1 min, so it binds with the bean cream."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "88d27694-14c0-5df8-b794-b07975442c55",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Couscous con lenticchie, carote e olive",
+          "name_en": "Couscous with lentils, carrots and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Copri il couscous con acqua appena arrivata a bollore e chiudi con un piatto per 5 min, finché è tenero.",
+            "Mentre il couscous si gonfia, taglia le verdure a cubetti piccoli, così cuociono in fretta.",
+            "Cuoci cipolla e carote nell'olio per 5 min, finché sono tenere ma non sfatte.",
+            "Unisci le lenticchie scolate e scalda per 2 min, così prendono il sapore delle verdure.",
+            "Sgrana il couscous con una forchetta, così i granelli restano separati e prendono il condimento.",
+            "Mescola couscous, lenticchie e olive a pezzi, che danno sapore senza aggiungere sale."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cover the couscous with water that has just boiled and put a plate on top for 5 min, until tender.",
+            "While the couscous swells, cut the vegetables into small cubes, so they cook in little time.",
+            "Cook the onion and carrots in the oil for 5 min, until tender but not mushy.",
+            "Add the drained lentils and warm for 2 min, so they take on the flavour of the vegetables.",
+            "Fluff the couscous with a fork, so the grains stay separate and take up the dressing.",
+            "Mix couscous, lentils and chopped olives, which add flavour without extra salt."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "db680a93-211a-5505-8597-ca2f38835ab6",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crema di riso con latte, banana, mandorle e uvetta",
+          "name_en": "Cream of rice with milk, banana, almonds and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola la farina di riso con poco latte freddo, così non si formano grumi.",
+            "Aggiungi il resto del latte poco alla volta, perché il composto resti liscio.",
+            "Cuoci a fuoco basso per 5 min mescolando spesso, finché diventa cremoso e non si attacca al fondo.",
+            "Mentre il composto cuoce, taglia la banana a rondelle, così è pronta quando la crema è calda.",
+            "Completa con banana, uvetta e mandorle, messe alla fine perché le mandorle restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mix the rice flour with a little cold milk, so no lumps form.",
+            "Add the rest of the milk a little at a time, so the mixture stays smooth.",
+            "Cook over low heat for 5 min, stirring often, until creamy and not sticking to the bottom.",
+            "While the mixture cooks, slice the banana, so it is ready while the cream is hot.",
+            "Top with banana, raisins and almonds, added last so the almonds stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "31c3a09c-25b4-5aca-8e00-90f0432bf089",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge di avena con arancia, mandorle e fichi secchi",
+          "name_en": "Oat porridge with orange, almonds and dried figs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola i fiocchi di avena con poco latte di mandorla freddo, così si idratano in modo uniforme.",
+            "Aggiungi il resto del latte di mandorla poco alla volta, perché il composto resti liscio.",
+            "Cuoci a fuoco basso per 6 min mescolando spesso, finché diventa cremoso e non si attacca al fondo.",
+            "Mentre il composto cuoce, pela l'arancia e tagliala a pezzi, così il succo si mescola alla crema.",
+            "Completa con arancia, fichi a pezzetti e mandorle, messi alla fine perché le mandorle restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mix the oats with a little cold almond milk, so they hydrate evenly.",
+            "Add the rest of the almond milk a little at a time, so the mixture stays smooth.",
+            "Cook over low heat for 6 min, stirring often, until creamy and not sticking to the bottom.",
+            "While the mixture cooks, peel and chop the orange, so its juice blends into the cream.",
+            "Top with the orange, chopped figs and almonds, added last so the almonds stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "7f2b8880-0beb-5890-bdcb-a0760f514082",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crema di riso con arancia, mandorle e fichi secchi",
+          "name_en": "Cream of rice with orange, almonds and dried figs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola la farina di riso con poco latte di mandorla freddo, così non si formano grumi.",
+            "Aggiungi il resto del latte di mandorla poco alla volta, perché il composto resti liscio.",
+            "Cuoci a fuoco basso per 5 min mescolando spesso, finché diventa cremoso e non si attacca al fondo.",
+            "Mentre il composto cuoce, pela l'arancia e tagliala a pezzi, così il succo si mescola alla crema.",
+            "Completa con arancia, fichi a pezzetti e mandorle, messi alla fine perché le mandorle restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mix the rice flour with a little cold almond milk, so no lumps form.",
+            "Add the rest of the almond milk a little at a time, so the mixture stays smooth.",
+            "Cook over low heat for 5 min, stirring often, until creamy and not sticking to the bottom.",
+            "While the mixture cooks, peel and chop the orange, so its juice blends into the cream.",
+            "Top with the orange, chopped figs and almonds, added last so the almonds stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "6f6fa1a6-a5d5-5ec1-a49a-cf055475aed9",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Arance con mandorle e fichi secchi",
+          "name_en": "Oranges with almonds and dried figs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbuccia le arance togliendo anche la parte bianca, perché è amara.",
+            "Taglia le arance a fette sopra il piatto, così il succo non va perso.",
+            "Taglia i fichi a pezzetti piccoli, perché interi sono duri da masticare.",
+            "Distribuisci i fichi sulle arance e aspetta 2 min, così si ammorbidiscono nel succo.",
+            "Aggiungi le mandorle spezzate alla fine, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Peel the oranges and remove the white pith too, because it is bitter.",
+            "Slice the oranges over the plate, so the juice is not lost.",
+            "Cut the figs into small pieces, because whole ones are hard to chew.",
+            "Scatter the figs over the oranges and wait 2 min, so they soften in the juice.",
+            "Add the broken almonds last, so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.0,
+          "id": "40544bba-915c-5929-a819-84159d5eba72",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pane con marmellata",
+          "name_en": "Bread with jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia il pane a fette spesse circa 1 cm, perché devono reggere senza piegarsi.",
+            "Scalda le fette in padella asciutta per 1 min, così diventano croccanti fuori.",
+            "Gira le fette e scaldale 1 min, così sono dorate su entrambi i lati.",
+            "Lascia intiepidire il pane 1 min, perché da caldo scioglie la marmellata e la fa colare.",
+            "Spalma la marmellata in uno strato sottile, perché ne basta poca per dare sapore."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the bread into slices about 1 cm thick, because they must hold without bending.",
+            "Warm the slices in a dry pan for 1 min, so they turn crisp outside.",
+            "Turn the slices and warm for 1 min, so both sides are golden.",
+            "Let the bread cool for 1 min, because when hot it melts the jam and makes it run.",
+            "Spread the jam in a thin layer, because a little is enough for flavour."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "c8061e4a-0f93-54cb-8995-1c7111e7e5cc",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Banana con uvetta",
+          "name_en": "Banana with raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+            "Asciuga l'uvetta con carta da cucina, perché bagnata annacquerebbe il resto.",
+            "Sbuccia la banana solo adesso, perché all'aria diventa scura.",
+            "Taglia la banana a rondelle, così si mescola bene con l'uvetta.",
+            "Unisci l'uvetta e mescola piano, perché la banana matura si schiaccia facilmente."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Rinse the raisins in warm water, so they soften a little.",
+            "Dry the raisins with kitchen paper, because wet ones would water down the rest.",
+            "Peel the banana only now, because it darkens in the air.",
+            "Slice the banana, so it mixes well with the raisins.",
+            "Add the raisins and stir gently, because ripe banana crushes easily."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "771fadd9-f9cd-5d0b-8ef6-63640f482f9a",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt di soia con banana e uvetta",
+          "name_en": "Soy yogurt with banana and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+            "Asciuga l'uvetta con carta da cucina, perché bagnata annacquerebbe il resto.",
+            "Mescola lo yogurt per 1 min con un cucchiaio, così diventa liscio e cremoso.",
+            "Taglia la banana a rondelle all'ultimo, perché all'aria diventa scura.",
+            "Aggiungi banana e uvetta allo yogurt, così la frutta lo rende dolce senza zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Rinse the raisins in warm water, so they soften a little.",
+            "Dry the raisins with kitchen paper, because wet ones would water down the rest.",
+            "Stir the yogurt for 1 min with a spoon, so it turns smooth and creamy.",
+            "Slice the banana at the last moment, because it darkens in the air.",
+            "Add the banana and raisins to the yogurt, so the fruit sweetens it without sugar."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "e4765ab3-293c-5ff4-b3b2-84c3e530904e",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pere con fichi secchi",
+          "name_en": "Pears with dried figs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Togli il picciolo ai fichi secchi, perché è duro.",
+            "Taglia i fichi a pezzetti, così il dolce si distribuisce in ogni boccone.",
+            "Lava bene la pera e lascia la buccia, perché contiene molta fibra.",
+            "Taglia la pera a spicchi ed elimina il torsolo, che è duro.",
+            "Mescola la frutta con i fichi in una ciotola, così il succo li bagna tutti.",
+            "Aspetta 2 min prima di mangiare, così la frutta secca si ammorbidisce nel succo."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Remove the stems from the dried figs, because they are tough.",
+            "Cut the figs into small pieces, so the sweetness reaches every bite.",
+            "Wash the pear well and keep the skin on, because it holds much of the fibre.",
+            "Cut the pear into wedges and discard the core, which is tough.",
+            "Mix the fruit with the figs in a bowl, so the juice wets them all.",
+            "Wait 2 min before eating, so the dried fruit softens in the juice."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "20c257e7-52fa-5d30-90f8-0d34532e5558",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt di soia con fiocchi di mais e uvetta",
+          "name_en": "Soy yogurt with corn flakes and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+            "Asciuga l'uvetta con carta da cucina, perché bagnata annacquerebbe il resto.",
+            "Mescola lo yogurt per 1 min con un cucchiaio, così diventa liscio e cremoso.",
+            "Unisci l'uvetta allo yogurt, così lo rende dolce senza zucchero.",
+            "Aggiungi i fiocchi di mais appena prima di mangiare, perché nello yogurt si ammorbidiscono in fretta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Rinse the raisins in warm water, so they soften a little.",
+            "Dry the raisins with kitchen paper, because wet ones would water down the rest.",
+            "Stir the yogurt for 1 min with a spoon, so it turns smooth and creamy.",
+            "Stir the raisins into the yogurt, so they sweeten it without sugar.",
+            "Add the corn flakes just before eating, because they soften quickly in yogurt."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con lenticchie, pomodorini e olive",
+          "name_en": "Rice with lentils, cherry tomatoes and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, trita il prezzemolo e tienilo da parte, perché va aggiunto solo alla fine.",
+            "Mentre il riso cuoce, aggiungi i pomodorini a metà e cuocili nell'olio 4 min, finché rilasciano il succo.",
+            "Mentre il riso cuoce, unisci lenticchie scolate e olive e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così assorbe il succo dei pomodorini.",
+            "Cospargi con il prezzemolo a fuoco spento, così resta verde e profumato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, chop the parsley and set it aside, because it goes in only at the end.",
+            "While the rice cooks, add the halved cherry tomatoes and cook them in the oil for 4 min, until they release their juice.",
+            "While the rice cooks, add the drained lentils and olives and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so it soaks up the tomato juice.",
+            "Sprinkle with the parsley off the heat, so it stays green and fragrant."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "6a118f46-5984-5780-85a4-24b7b404241f",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con ceci, radicchio e olive",
+          "name_en": "Rice with chickpeas, radicchio and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+            "Mentre il riso cuoce, aggiungi radicchio a strisce e olive e cuoci 3 min, finché il radicchio appassisce e perde un po' di amaro.",
+            "Mentre il riso cuoce, unisci i ceci sciacquati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così si insaporisce in modo uniforme."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+            "While the rice cooks, add the sliced radicchio and olives and cook for 3 min, until the radicchio wilts and loses some bitterness.",
+            "While the rice cooks, add the rinsed chickpeas and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so it is flavoured evenly."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.8,
+          "id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con manzo, mozzarella e pomodoro",
+          "name_en": "Pasta with beef, mozzarella and tomato",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Rosola la carne macinata nell'olio per 5 min sgranandola, così colorisce e non fa grumi.",
+            "Aggiungi la passata e cuoci 7 min, finché il sugo si addensa e la carne non ha più tracce rosa.",
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, taglia la mozzarella a cubetti e falla sgocciolare, perché il siero annacquerebbe il sugo.",
+            "Scola la pasta nella padella e saltala 1 min, così il ragù la avvolge tutta.",
+            "Unisci mozzarella, parmigiano e basilico a fuoco spento, così il formaggio si ammorbidisce senza diventare gommoso."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Brown the minced beef in the oil for 5 min, breaking it up, so it colours and does not clump.",
+            "Add the passata and cook for 7 min, until the sauce thickens and the meat has no trace of pink.",
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, dice the mozzarella and let it drain, because its whey would water down the sauce.",
+            "Drain the pasta into the pan and toss for 1 min, so the ragù coats it all over.",
+            "Stir in mozzarella, parmesan and basil off the heat, so the cheese softens without turning rubbery."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.6,
+          "id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con tacchino, piselli e mandorle",
+          "name_en": "Rice with turkey, peas and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, cuoci la cipolla tritata nell'olio per 3 min, finché è trasparente e dolce.",
+            "Mentre il riso cuoce, aggiungi il tacchino a striscioline e cuoci 6 min, finché è dorato e senza tracce rosa.",
+            "Mentre il riso cuoce, unisci i piselli con un dito d'acqua e cuoci 5 min, finché sono teneri e brillanti.",
+            "Scola il riso nella padella e mescola 1 min, così raccoglie il fondo della carne.",
+            "Completa con le mandorle a pezzi nel piatto, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, cook the chopped onion in the oil for 3 min, until translucent and sweet.",
+            "While the rice cooks, add the turkey in thin strips and cook for 6 min, until golden with no trace of pink.",
+            "While the rice cooks, add the peas with a splash of water and cook for 5 min, until tender and bright.",
+            "Drain the rice into the pan and stir for 1 min, so it picks up the meat juices.",
+            "Finish with the chopped almonds on the plate, so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "055bdf43-961e-55ea-a44c-d0b4587944ad",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Gallette di riso con banana",
+          "name_en": "Rice cakes with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbuccia la banana solo adesso, perché all'aria diventa scura.",
+            "Taglia qualche rondella e tienila da parte, perché darà un po' di consistenza.",
+            "Schiaccia il resto della banana con una forchetta, finché è una crema facile da spalmare.",
+            "Spalma la crema sulle gallette con mano leggera, perché si rompono facilmente.",
+            "Completa con le rondelle e mangia subito, prima che le gallette si ammorbidiscano."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Peel the banana only now, because it darkens in the air.",
+            "Cut a few slices and set them aside, because they will add some texture.",
+            "Mash the rest of the banana with a fork, until it is a cream that spreads easily.",
+            "Spread the cream on the rice cakes lightly, because they break easily.",
+            "Top with the slices and eat right away, before the rice cakes soften."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "87f386fe-29c4-5e83-9545-a530391c49f4",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Mela con uvetta e cannella",
+          "name_en": "Apple with raisins and cinnamon",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+            "Asciuga l'uvetta con carta da cucina, perché bagnata annacquerebbe il resto.",
+            "Lava bene la mela e lascia la buccia, perché contiene molta fibra.",
+            "Taglia la mela a cubetti eliminando il torsolo, che è duro.",
+            "Mescola subito mela, uvetta e cannella, perché la spezia si attacca alla frutta appena tagliata."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Rinse the raisins in warm water, so they soften a little.",
+            "Dry the raisins with kitchen paper, because wet ones would water down the rest.",
+            "Wash the apple well and keep the skin on, because it holds much of the fibre.",
+            "Dice the apple and discard the core, which is tough.",
+            "Mix apple, raisins and cinnamon at once, because the spice clings to freshly cut fruit."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "36f736d3-fbf1-59df-8fe8-df085c573897",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Arance con datteri",
+          "name_en": "Oranges with dates",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbuccia le arance togliendo anche la parte bianca, perché è amara.",
+            "Taglia le arance a pezzi sopra una ciotola, così il succo non va perso.",
+            "Apri i datteri ed elimina il nocciolo, che è duro e pericoloso per i denti.",
+            "Taglia i datteri a pezzetti, così il dolce si distribuisce.",
+            "Mescola datteri e arance in una ciotola, così il succo bagna tutto.",
+            "Aspetta 2 min prima di mangiare, così la frutta secca si ammorbidisce nel succo."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Peel the oranges and remove the white pith too, because it is bitter.",
+            "Chop the oranges over a bowl, so the juice is not lost.",
+            "Open the dates and remove the stones, which are hard and can hurt your teeth.",
+            "Cut the dates into small pieces, so the sweetness spreads.",
+            "Mix the dates and oranges in a bowl, so the juice wets everything.",
+            "Wait 2 min before eating, so the dried fruit softens in the juice."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "140c7165-7cb4-57b9-99c8-38f57afd0e97",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Kiwi con fichi secchi",
+          "name_en": "Kiwi with dried figs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Togli il picciolo ai fichi secchi, perché è duro.",
+            "Taglia i fichi a pezzetti, così il dolce si distribuisce in ogni boccone.",
+            "Sbuccia i kiwi, perché la buccia pelosa è fastidiosa in bocca.",
+            "Taglia i kiwi a rondelle sopra la ciotola, così il succo non va perso.",
+            "Mescola la frutta con i fichi in una ciotola, così il succo li bagna tutti.",
+            "Aspetta 2 min prima di mangiare, così la frutta secca si ammorbidisce nel succo."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Remove the stems from the dried figs, because they are tough.",
+            "Cut the figs into small pieces, so the sweetness reaches every bite.",
+            "Peel the kiwis, because the fuzzy skin is unpleasant to eat.",
+            "Slice the kiwis over the bowl, so the juice is not lost.",
+            "Mix the fruit with the figs in a bowl, so the juice wets them all.",
+            "Wait 2 min before eating, so the dried fruit softens in the juice."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "3d3b675a-7b61-5bdc-8a96-11d3ed30d8d3",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con borlotti e radicchio",
+          "name_en": "Rice with borlotti beans and radicchio",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, cuoci la cipolla tritata nell'olio per 4 min a fuoco basso, finché è trasparente e dolce.",
+            "Mentre il riso cuoce, aggiungi il radicchio a strisce e cuoci 3 min, finché appassisce e perde un po' di amaro.",
+            "Mentre il riso cuoce, unisci i borlotti scolati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così la parte cremosa dei fagioli lo lega."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, cook the chopped onion in the oil for 4 min over low heat, until translucent and sweet.",
+            "While the rice cooks, add the sliced radicchio and cook for 3 min, until it wilts and loses some bitterness.",
+            "While the rice cooks, add the drained borlotti beans and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so the creamy beans bind it."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "fe02bd10-a776-5ce6-bf0d-31c27c3d44f4",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con fagioli rossi e carote",
+          "name_en": "Rice with red kidney beans and carrots",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, cuoci la cipolla tritata nell'olio per 3 min, finché è trasparente e dolce.",
+            "Mentre il riso cuoce, aggiungi le carote a cubetti piccoli con un dito d'acqua e cuoci 5 min, perché a pezzi grandi resterebbero dure.",
+            "Mentre il riso cuoce, unisci i fagioli rossi sciacquati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così prende il sapore dolce delle carote."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, cook the chopped onion in the oil for 3 min, until translucent and sweet.",
+            "While the rice cooks, add the finely diced carrots with a splash of water and cook for 5 min, because large pieces would stay hard.",
+            "While the rice cooks, add the rinsed kidney beans and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so it takes on the sweetness of the carrots."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con cannellini e spinaci",
+          "name_en": "Rice with cannellini beans and spinach",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+            "Mentre il riso cuoce, unisci gli spinaci e cuoci 3 min, finché appassiscono e la loro acqua è evaporata.",
+            "Mentre il riso cuoce, unisci i cannellini sciacquati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così i sapori si uniscono.",
+            "Aggiungi il succo di limone a fuoco spento, perché cotto diventerebbe amaro."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+            "While the rice cooks, add the spinach and cook for 3 min, until it wilts and its water has evaporated.",
+            "While the rice cooks, add the rinsed cannellini beans and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so the flavours come together.",
+            "Add the lemon juice off the heat, because cooked it would turn bitter."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con ceci, pomodorini e rosmarino",
+          "name_en": "Rice with chickpeas, cherry tomatoes and rosemary",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, scalda l'olio con aglio schiacciato e rosmarino per 1 min, così l'olio prende il profumo.",
+            "Mentre il riso cuoce, aggiungi i pomodorini a metà e cuoci 4 min, finché rilasciano il succo.",
+            "Mentre il riso cuoce, unisci i ceci sciacquati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così assorbe il sugo profumato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, warm the oil with the crushed garlic and rosemary for 1 min, so the oil takes on their scent.",
+            "While the rice cooks, add the halved cherry tomatoes and cook for 4 min, until they release their juice.",
+            "While the rice cooks, add the rinsed chickpeas and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so it soaks up the fragrant sauce."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di riso con lenticchie, finocchi e arancia",
+          "name_en": "Rice salad with lentils, fennel and orange",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 12 min, finché il chicco è tenero ma ancora sodo al centro.",
+            "Mentre il riso cuoce, affetta i finocchi molto sottili, perché crudi a fette spesse sono duri.",
+            "Mentre il riso cuoce, pela l'arancia a vivo e tagliala a pezzi, così non resta la pellicina amara.",
+            "Passa il riso scolato sotto acqua fredda per 1 min, così smette di cuocere e resta sgranato.",
+            "Mescola riso, lenticchie, olive e olio, così il condimento arriva a ogni chicco.",
+            "Aggiungi finocchi e arancia alla fine, perché restino croccanti e succosi."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 12 min, until the grain is tender but still firm in the middle.",
+            "While the rice cooks, slice the fennel very thinly, because thick raw slices are tough.",
+            "While the rice cooks, peel the orange down to the flesh and chop it, so no bitter pith is left.",
+            "Rinse the drained rice under cold water for 1 min, so it stops cooking and stays loose.",
+            "Mix rice, lentils, olives and oil, so the dressing reaches every grain.",
+            "Add the fennel and orange last, so they stay crisp and juicy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con ceci e zucca",
+          "name_en": "Rice with chickpeas and pumpkin",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia la zucca a cubetti di 1 cm, perché piccoli cuociono nello stesso tempo del riso.",
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, scalda l'olio con cipolla tritata e salvia per 2 min, così l'olio si profuma.",
+            "Mentre il riso cuoce, aggiungi la zucca con un dito d'acqua e cuoci 9 min, finché si schiaccia con la forchetta.",
+            "Mentre il riso cuoce, unisci i ceci sciacquati e scalda 2 min, così prendono il sapore della zucca.",
+            "Scola il riso nella padella e mescola 1 min, così la zucca morbida lo rende cremoso."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the pumpkin into 1 cm cubes, because small pieces cook in the same time as the rice.",
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, warm the oil with the chopped onion and sage for 2 min, so the oil is scented.",
+            "While the rice cooks, add the pumpkin with a splash of water and cook for 9 min, until it crushes under a fork.",
+            "While the rice cooks, add the rinsed chickpeas and warm for 2 min, so they take on the pumpkin flavour.",
+            "Drain the rice into the pan and stir for 1 min, so the soft pumpkin makes it creamy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con cannellini, carciofi e olive",
+          "name_en": "Rice with cannellini beans, artichokes and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Pulisci i carciofi e affettali sottili, perché le foglie esterne e le fette spesse restano dure.",
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+            "Mentre il riso cuoce, aggiungi i carciofi con un dito d'acqua, copri e cuoci 10 min, finché sono teneri.",
+            "Mentre il riso cuoce, unisci cannellini sciacquati e olive e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola il riso nella padella e mescola 1 min, così raccoglie il fondo dei carciofi."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Trim the artichokes and slice them thinly, because outer leaves and thick slices stay tough.",
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+            "While the rice cooks, add the artichokes with a splash of water, cover and cook for 10 min, until tender.",
+            "While the rice cooks, add the rinsed cannellini beans and olives and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the rice into the pan and stir for 1 min, so it picks up the artichoke juices."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.4,
+          "id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con cannellini, mozzarella e pomodorini",
+          "name_en": "Pasta with cannellini beans, mozzarella and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, taglia la mozzarella a cubetti e falla sgocciolare, perché il siero annacquerebbe il sugo.",
+            "Mentre la pasta cuoce, cuoci i pomodorini a metà nell'olio per 4 min, finché rilasciano il succo.",
+            "Mentre la pasta cuoce, unisci i cannellini sciacquati e scalda 2 min, così si insaporiscono senza sfaldarsi.",
+            "Scola la pasta nella padella e saltala 1 min, così prende il sugo dei pomodorini.",
+            "Aggiungi mozzarella e basilico a fuoco spento, così il formaggio si ammorbidisce senza diventare gommoso."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, dice the mozzarella and let it drain, because its whey would water down the sauce.",
+            "While the pasta cooks, cook the halved cherry tomatoes in the oil for 4 min, until they release their juice.",
+            "While the pasta cooks, add the rinsed cannellini beans and warm for 2 min, so they take on flavour without breaking up.",
+            "Drain the pasta into the pan and toss for 1 min, so it takes up the tomato sauce.",
+            "Add the mozzarella and basil off the heat, so the cheese softens without turning rubbery."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.4,
+          "id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con piselli, mozzarella e menta",
+          "name_en": "Pasta with peas, mozzarella and mint",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, taglia la mozzarella a cubetti e falla sgocciolare, perché il siero annacquerebbe il sugo.",
+            "Mentre la pasta cuoce, cuoci la cipolla tritata nell'olio per 3 min, finché è trasparente e dolce.",
+            "Mentre la pasta cuoce, aggiungi i piselli con un dito d'acqua e cuoci 6 min, finché sono teneri e brillanti.",
+            "Scola la pasta nella padella e saltala 1 min, così i piselli si distribuiscono bene.",
+            "Unisci mozzarella e menta spezzata a fuoco spento, perché con il calore la menta diventa scura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, dice the mozzarella and let it drain, because its whey would water down the sauce.",
+            "While the pasta cooks, cook the chopped onion in the oil for 3 min, until translucent and sweet.",
+            "While the pasta cooks, add the peas with a splash of water and cook for 6 min, until tender and bright.",
+            "Drain the pasta into the pan and toss for 1 min, so the peas spread through it.",
+            "Add the mozzarella and torn mint off the heat, because heat turns mint dark."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Couscous con pollo, ceci e mandorle",
+          "name_en": "Couscous with chicken, chickpeas and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Copri il couscous con acqua appena arrivata a bollore e chiudi con un piatto per 5 min, finché è tenero.",
+            "Mentre il couscous si gonfia, grattugia la carota, così cuoce subito e resta succosa.",
+            "Cuoci il pollo a cubetti piccoli nell'olio per 6 min, finché è dorato e senza tracce rosa all'interno.",
+            "Aggiungi carota e ceci sciacquati e cuoci 3 min, così prendono il sapore del pollo.",
+            "Sgrana il couscous con una forchetta, così i granelli restano separati e prendono il condimento.",
+            "Mescola tutto con le mandorle a pezzi, aggiunte ora perché restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cover the couscous with water that has just boiled and put a plate on top for 5 min, until tender.",
+            "While the couscous swells, grate the carrot, so it cooks quickly and stays juicy.",
+            "Cook the chicken in small cubes in the oil for 6 min, until golden with no trace of pink inside.",
+            "Add the carrot and rinsed chickpeas and cook for 3 min, so they take on the chicken flavour.",
+            "Fluff the couscous with a fork, so the grains stay separate and take up the dressing.",
+            "Mix everything with the chopped almonds, added now so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.7,
+          "id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con sgombro, ceci e pomodorini",
+          "name_en": "Pasta with mackerel, chickpeas and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, scalda l'olio con l'aglio schiacciato per 1 min, così profuma senza bruciare.",
+            "Mentre la pasta cuoce, aggiungi pomodorini a metà e ceci sciacquati e cuoci 3 min, finché si forma un sugo leggero.",
+            "Mentre la pasta cuoce, unisci lo sgombro senza spine a pezzi e cuoci 5 min, finché la carne è opaca e si sfalda.",
+            "Scola la pasta nella padella e saltala 1 min, così il sugo di pesce la avvolge tutta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, warm the oil with the crushed garlic for 1 min, so it scents the oil without burning.",
+            "While the pasta cooks, add the halved cherry tomatoes and rinsed chickpeas and cook for 3 min, until a light sauce forms.",
+            "While the pasta cooks, add the boned mackerel in pieces and cook for 5 min, until the flesh is opaque and flakes.",
+            "Drain the pasta into the pan and toss for 1 min, so the fish sauce coats it all over."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di riso con salmone, cannellini e finocchi",
+          "name_en": "Rice salad with salmon, cannellini beans and fennel",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, cuoci il salmone a cubetti in poco olio per 5 min, finché la carne è opaca e si sfalda.",
+            "Mentre il riso cuoce, affetta i finocchi molto sottili, perché crudi a fette spesse sono duri.",
+            "Mentre il riso cuoce, sciacqua i cannellini, perché il liquido di conservazione è salato e copre gli altri sapori.",
+            "Scola il riso e allargalo su un piatto per 5 min, così smette di cuocere e i chicchi non si incollano.",
+            "Condisci riso, cannellini e finocchi con limone e olio rimasto, così il gusto è fresco.",
+            "Aggiungi il salmone alla fine e mescola piano, perché si rompe facilmente."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, cook the diced salmon in a little of the oil for 5 min, until the flesh is opaque and flakes.",
+            "While the rice cooks, slice the fennel very thinly, because thick raw slices are tough.",
+            "While the rice cooks, rinse the cannellini beans, because the canning liquid is salty and hides the other flavours.",
+            "Drain the rice and spread it on a plate for 5 min, so it stops cooking and the grains do not stick.",
+            "Dress rice, beans and fennel with the lemon and remaining oil, for a fresh taste.",
+            "Add the salmon last and stir gently, because it breaks easily."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.4,
+          "id": "5d048b5d-2b31-5dba-aa4c-f97122487eba",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con pollo, piselli e mozzarella",
+          "name_en": "Pasta with chicken, peas and mozzarella",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Rosola il pollo a cubetti piccoli nell'olio per 7 min, finché è dorato e senza tracce rosa all'interno.",
+            "Lessa la pasta in abbondante acqua per 10 min, un po' meno del tempo indicato, perché finisce di cuocere nel condimento.",
+            "Mentre la pasta cuoce, aggiungi al pollo i piselli con un dito d'acqua e cuoci 6 min, finché sono teneri.",
+            "Mentre la pasta cuoce, taglia la mozzarella a cubetti e falla sgocciolare, perché il siero annacquerebbe il sugo.",
+            "Scola la pasta nella padella e saltala 1 min, così si insaporisce con il fondo del pollo.",
+            "Unisci la mozzarella a fuoco spento, così si ammorbidisce senza diventare gommosa."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Brown the chicken in small cubes in the oil for 7 min, until golden with no trace of pink inside.",
+            "Boil the pasta in plenty of water for 10 min, slightly less than the packet says, because it finishes cooking in the sauce.",
+            "While the pasta cooks, add the peas and a splash of water to the chicken and cook for 6 min, until tender.",
+            "While the pasta cooks, dice the mozzarella and let it drain, because its whey would water down the sauce.",
+            "Drain the pasta into the pan and toss for 1 min, so it takes on the chicken juices.",
+            "Add the mozzarella off the heat, so it softens without turning rubbery."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Couscous con sarde, ceci e pomodorini",
+          "name_en": "Couscous with sardines, chickpeas and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Copri il couscous con acqua appena arrivata a bollore e chiudi con un piatto per 5 min, finché è tenero.",
+            "Mentre il couscous si gonfia, taglia i pomodorini a metà, così in padella rilasciano il succo.",
+            "Cuoci cipolla affettata e pomodorini nell'olio per 4 min, finché sono morbidi.",
+            "Aggiungi le sarde pulite e cuocile 5 min, finché la carne è opaca e si sfalda.",
+            "Unisci i ceci sciacquati e scalda 2 min, così prendono il sapore del pesce.",
+            "Sgrana il couscous con una forchetta, così i granelli restano separati e prendono il condimento.",
+            "Mescola il couscous con il sugo, facendo piano perché le sarde si rompono facilmente."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cover the couscous with water that has just boiled and put a plate on top for 5 min, until tender.",
+            "While the couscous swells, halve the cherry tomatoes, so they release their juice in the pan.",
+            "Cook the sliced onion and the tomatoes in the oil for 4 min, until soft.",
+            "Add the cleaned sardines and cook for 5 min, until the flesh is opaque and flakes.",
+            "Add the rinsed chickpeas and warm for 2 min, so they take on the flavour of the fish.",
+            "Fluff the couscous with a fork, so the grains stay separate and take up the dressing.",
+            "Mix the couscous with the sauce, gently because sardines break easily."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.0,
+          "id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Riso con manzo e fagioli rossi",
+          "name_en": "Rice with beef and red kidney beans",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Rosola carne macinata e cipolla tritata nell'olio per 6 min sgranando la carne, così non fa grumi.",
+            "Lessa il riso in abbondante acqua per 15 min, finché il chicco è tenero e non si sfalda.",
+            "Mentre il riso cuoce, aggiungi passata e fagioli sciacquati alla carne e cuoci 10 min, finché il sugo è denso e la carne senza tracce rosa.",
+            "Mentre il riso cuoce, schiaccia qualche fagiolo con il cucchiaio, così il sugo diventa più cremoso.",
+            "Scola il riso e servilo sotto il sugo, così i chicchi restano sgranati."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Brown the minced beef and chopped onion in the oil for 6 min, breaking up the meat, so it does not clump.",
+            "Boil the rice in plenty of water for 15 min, until the grain is tender but does not fall apart.",
+            "While the rice cooks, add the passata and rinsed beans to the meat and cook for 10 min, until the sauce is thick and the meat has no trace of pink.",
+            "While the rice cooks, crush a few beans with the spoon, so the sauce turns creamier.",
+            "Drain the rice and serve it under the sauce, so the grains stay loose."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "a60fddad-045b-5126-bdef-b937d06e7c56",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge di avena con latte, banana e noci",
+          "name_en": "Oat porridge with milk, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola i fiocchi di avena con poco latte freddo, così si idratano in modo uniforme.",
+            "Aggiungi il resto del latte poco alla volta, perché il composto resti liscio.",
+            "Cuoci a fuoco basso per 6 min mescolando spesso, finché diventa cremoso e non si attacca al fondo.",
+            "Mentre il composto cuoce, taglia la banana a rondelle, così è pronta quando il porridge è caldo.",
+            "Completa con banana, uvetta e noci spezzate, messe alla fine perché le noci restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mix the oats with a little cold milk, so they hydrate evenly.",
+            "Add the rest of the milk a little at a time, so the mixture stays smooth.",
+            "Cook over low heat for 6 min, stirring often, until creamy and not sticking to the bottom.",
+            "While the mixture cooks, slice the banana, so it is ready while the porridge is hot.",
+            "Top with banana, raisins and broken walnuts, added last so the walnuts stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crespelle con ricotta e pere",
+          "name_en": "Crêpes with ricotta and pears",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta",
+            "base_amidacea",
+            "proteina_principale"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti l'uovo con il latte in una ciotola, così la farina si scioglie poi senza grumi.",
+            "Aggiungi la farina a pioggia mescolando, finché la pastella è liscia e piuttosto liquida.",
+            "Scalda una padella unta con poco olio, perché sul freddo la pastella si attacca.",
+            "Versa un mestolo di pastella e cuoci 2 min, finché i bordi si staccano da soli.",
+            "Gira la crespella e cuoci 1 min, così si asciuga senza diventare secca.",
+            "Mentre cuoci le altre crespelle, taglia la pera a fettine sottili, così si piegano con la crespella.",
+            "Lavora la ricotta con il miele, perché cremosa si spalma senza rompere la pasta.",
+            "Farcisci con ricotta e pere e piega in quattro, così il ripieno resta dentro."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the egg with the milk in a bowl, so the flour then dissolves without lumps.",
+            "Sprinkle in the flour while stirring, until the batter is smooth and fairly thin.",
+            "Heat a lightly oiled pan, because batter sticks to a cold one.",
+            "Pour in a ladle of batter and cook for 2 min, until the edges come away by themselves.",
+            "Flip the crêpe and cook for 1 min, so it dries without becoming brittle.",
+            "While you cook the other crêpes, slice the pear thinly, so the slices fold with the crêpe.",
+            "Work the ricotta with the honey, because when creamy it spreads without tearing the crêpe.",
+            "Fill with the ricotta and pears and fold in four, so the filling stays inside."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "0acbd20c-db37-5869-8fd0-5932c3f11f1a",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt greco con avena, uvetta e mandorle",
+          "name_en": "Greek yogurt with oats, raisins and almonds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Sciacqua l'uvetta con acqua tiepida, così si ammorbidisce un po'.",
+            "Tosta l'avena in padella asciutta per 2 min, finché profuma e diventa croccante.",
+            "Spezza le mandorle grossolanamente, così si sentono sotto i denti.",
+            "Mescola lo yogurt per 1 min con un cucchiaio, così diventa liscio e cremoso.",
+            "Completa con avena, uvetta e mandorle appena prima di mangiare, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Rinse the raisins in warm water, so they soften a little.",
+            "Toast the oats in a dry pan for 2 min, until fragrant and crisp.",
+            "Break the almonds coarsely, so you can feel them in each bite.",
+            "Stir the yogurt for 1 min with a spoon, so it turns smooth and creamy.",
+            "Top with oats, raisins and almonds just before eating, so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -47789,7 +50631,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1526,
+      "conteggio": 1781,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -55421,6 +58263,1281 @@
           "dish_id": "8f015ed8-61e6-5cb8-a511-a781d0dbd30e",
           "food_id": "171413",
           "grams": 12
+        },
+        {
+          "dish_id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "food_id": "sardine_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "food_id": "finocchi_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "food_id": "pangrattato_it",
+          "grams": 12
+        },
+        {
+          "dish_id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "food_id": "mandorle_it",
+          "grams": 15
+        },
+        {
+          "dish_id": "fd805237-2375-5c78-84bc-32544a4ed1ca",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "food_id": "sgombro_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "food_id": "pomodorini_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "food_id": "mandorle_it",
+          "grams": 15
+        },
+        {
+          "dish_id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "food_id": "pangrattato_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "a6e2055a-b925-56ab-86e7-593bd07420d2",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
+          "food_id": "sgombro_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
+          "food_id": "piselli_surgelati_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
+          "food_id": "cipollotto_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "d7a5307d-055c-54a6-bc71-004bb9a6d063",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+          "food_id": "173686",
+          "grams": 140
+        },
+        {
+          "dish_id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+          "food_id": "169291",
+          "grams": 100
+        },
+        {
+          "dish_id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+          "food_id": "mandorle_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+          "food_id": "succo_limone_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "ac4b5b29-bbe6-552e-853a-6bd0e76d95c2",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+          "food_id": "171077",
+          "grams": 125
+        },
+        {
+          "dish_id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+          "food_id": "170393",
+          "grams": 80
+        },
+        {
+          "dish_id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+          "food_id": "mandorle_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "b2570ecf-be98-5561-894a-0b3852d007f2",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+          "food_id": "couscous_integrale_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 165
+        },
+        {
+          "dish_id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+          "food_id": "170393",
+          "grams": 50
+        },
+        {
+          "dish_id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+          "food_id": "169291",
+          "grams": 70
+        },
+        {
+          "dish_id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+          "food_id": "mandorle_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "9ca46b87-06be-556a-ae35-d71dd04a1c50",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 165
+        },
+        {
+          "dish_id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+          "food_id": "170393",
+          "grams": 70
+        },
+        {
+          "dish_id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+          "food_id": "mandorle_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "91cf583e-3836-5111-905b-fd43e5beeadb",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+          "food_id": "170845",
+          "grams": 60
+        },
+        {
+          "dish_id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+          "food_id": "pomodorini_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "9aa1a0d6-1658-51e2-8100-a33ebdc726f1",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+          "food_id": "171988",
+          "grams": 60
+        },
+        {
+          "dish_id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+          "food_id": "pomodorini_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "a1b90170-ae2f-5eb7-981d-18ec0ca3355d",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 155
+        },
+        {
+          "dish_id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "food_id": "passata_pomodoro_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "food_id": "170393",
+          "grams": 30
+        },
+        {
+          "dish_id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "e4f0974c-66b2-584e-a4a8-a22a3fcb8599",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "food_id": "pomodorini_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "food_id": "pangrattato_it",
+          "grams": 12
+        },
+        {
+          "dish_id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "ba746727-0413-5603-82d2-82f4d6842903",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+          "food_id": "pomodorini_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "d3485850-1c5e-50c8-ba29-fcd59ffc2942",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "food_id": "170393",
+          "grams": 30
+        },
+        {
+          "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "food_id": "passata_pomodoro_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "food_id": "rosmarino_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "88d27694-14c0-5df8-b794-b07975442c55",
+          "food_id": "couscous_integrale_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "88d27694-14c0-5df8-b794-b07975442c55",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 175
+        },
+        {
+          "dish_id": "88d27694-14c0-5df8-b794-b07975442c55",
+          "food_id": "170393",
+          "grams": 80
+        },
+        {
+          "dish_id": "88d27694-14c0-5df8-b794-b07975442c55",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "88d27694-14c0-5df8-b794-b07975442c55",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "88d27694-14c0-5df8-b794-b07975442c55",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "db680a93-211a-5505-8597-ca2f38835ab6",
+          "food_id": "farina_riso_it",
+          "grams": 36
+        },
+        {
+          "dish_id": "db680a93-211a-5505-8597-ca2f38835ab6",
+          "food_id": "latte_ps_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "db680a93-211a-5505-8597-ca2f38835ab6",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "db680a93-211a-5505-8597-ca2f38835ab6",
+          "food_id": "mandorle_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "db680a93-211a-5505-8597-ca2f38835ab6",
+          "food_id": "uvetta_it",
+          "grams": 16
+        },
+        {
+          "dish_id": "31c3a09c-25b4-5aca-8e00-90f0432bf089",
+          "food_id": "avena_it",
+          "grams": 40
+        },
+        {
+          "dish_id": "31c3a09c-25b4-5aca-8e00-90f0432bf089",
+          "food_id": "latte_mandorla_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "31c3a09c-25b4-5aca-8e00-90f0432bf089",
+          "food_id": "arancia_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "31c3a09c-25b4-5aca-8e00-90f0432bf089",
+          "food_id": "mandorle_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "31c3a09c-25b4-5aca-8e00-90f0432bf089",
+          "food_id": "fichi_secchi_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "7f2b8880-0beb-5890-bdcb-a0760f514082",
+          "food_id": "farina_riso_it",
+          "grams": 40
+        },
+        {
+          "dish_id": "7f2b8880-0beb-5890-bdcb-a0760f514082",
+          "food_id": "latte_mandorla_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "7f2b8880-0beb-5890-bdcb-a0760f514082",
+          "food_id": "arancia_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "7f2b8880-0beb-5890-bdcb-a0760f514082",
+          "food_id": "mandorle_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "7f2b8880-0beb-5890-bdcb-a0760f514082",
+          "food_id": "fichi_secchi_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "6f6fa1a6-a5d5-5ec1-a49a-cf055475aed9",
+          "food_id": "arancia_it",
+          "grams": 190
+        },
+        {
+          "dish_id": "6f6fa1a6-a5d5-5ec1-a49a-cf055475aed9",
+          "food_id": "mandorle_it",
+          "grams": 24
+        },
+        {
+          "dish_id": "6f6fa1a6-a5d5-5ec1-a49a-cf055475aed9",
+          "food_id": "fichi_secchi_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "40544bba-915c-5929-a819-84159d5eba72",
+          "food_id": "pane_comune_crea",
+          "grams": 54
+        },
+        {
+          "dish_id": "40544bba-915c-5929-a819-84159d5eba72",
+          "food_id": "marmellata_it",
+          "grams": 9
+        },
+        {
+          "dish_id": "c8061e4a-0f93-54cb-8995-1c7111e7e5cc",
+          "food_id": "banana_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "c8061e4a-0f93-54cb-8995-1c7111e7e5cc",
+          "food_id": "uvetta_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "771fadd9-f9cd-5d0b-8ef6-63640f482f9a",
+          "food_id": "yogurt_soia_it",
+          "grams": 125
+        },
+        {
+          "dish_id": "771fadd9-f9cd-5d0b-8ef6-63640f482f9a",
+          "food_id": "banana_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "771fadd9-f9cd-5d0b-8ef6-63640f482f9a",
+          "food_id": "uvetta_it",
+          "grams": 18
+        },
+        {
+          "dish_id": "e4765ab3-293c-5ff4-b3b2-84c3e530904e",
+          "food_id": "pera_it",
+          "grams": 180
+        },
+        {
+          "dish_id": "e4765ab3-293c-5ff4-b3b2-84c3e530904e",
+          "food_id": "fichi_secchi_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "20c257e7-52fa-5d30-90f8-0d34532e5558",
+          "food_id": "yogurt_soia_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "20c257e7-52fa-5d30-90f8-0d34532e5558",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 28
+        },
+        {
+          "dish_id": "20c257e7-52fa-5d30-90f8-0d34532e5558",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 175
+        },
+        {
+          "dish_id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+          "food_id": "pomodorini_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "c91002a5-cdb9-5d4b-a041-af7dd557aad6",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "6a118f46-5984-5780-85a4-24b7b404241f",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "6a118f46-5984-5780-85a4-24b7b404241f",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 155
+        },
+        {
+          "dish_id": "6a118f46-5984-5780-85a4-24b7b404241f",
+          "food_id": "radicchio_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "6a118f46-5984-5780-85a4-24b7b404241f",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "6a118f46-5984-5780-85a4-24b7b404241f",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "6a118f46-5984-5780-85a4-24b7b404241f",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "food_id": "171796",
+          "grams": 80
+        },
+        {
+          "dish_id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "food_id": "170845",
+          "grams": 60
+        },
+        {
+          "dish_id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "food_id": "passata_pomodoro_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "food_id": "parmigiano_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "85948186-5586-5897-b8d1-1322bcf79ef7",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+          "food_id": "171098",
+          "grams": 115
+        },
+        {
+          "dish_id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+          "food_id": "piselli_surgelati_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+          "food_id": "mandorle_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "4d5c461f-52ce-5eaa-90c1-6fc5f6b1c3fc",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "055bdf43-961e-55ea-a44c-d0b4587944ad",
+          "food_id": "gallette_riso_it",
+          "grams": 24
+        },
+        {
+          "dish_id": "055bdf43-961e-55ea-a44c-d0b4587944ad",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "87f386fe-29c4-5e83-9545-a530391c49f4",
+          "food_id": "mela_it",
+          "grams": 170
+        },
+        {
+          "dish_id": "87f386fe-29c4-5e83-9545-a530391c49f4",
+          "food_id": "uvetta_it",
+          "grams": 23
+        },
+        {
+          "dish_id": "87f386fe-29c4-5e83-9545-a530391c49f4",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "36f736d3-fbf1-59df-8fe8-df085c573897",
+          "food_id": "arancia_it",
+          "grams": 170
+        },
+        {
+          "dish_id": "36f736d3-fbf1-59df-8fe8-df085c573897",
+          "food_id": "datteri_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "140c7165-7cb4-57b9-99c8-38f57afd0e97",
+          "food_id": "kiwi_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "140c7165-7cb4-57b9-99c8-38f57afd0e97",
+          "food_id": "fichi_secchi_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "3d3b675a-7b61-5bdc-8a96-11d3ed30d8d3",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "3d3b675a-7b61-5bdc-8a96-11d3ed30d8d3",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "3d3b675a-7b61-5bdc-8a96-11d3ed30d8d3",
+          "food_id": "radicchio_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "3d3b675a-7b61-5bdc-8a96-11d3ed30d8d3",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "3d3b675a-7b61-5bdc-8a96-11d3ed30d8d3",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "fe02bd10-a776-5ce6-bf0d-31c27c3d44f4",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "fe02bd10-a776-5ce6-bf0d-31c27c3d44f4",
+          "food_id": "fagioli_rossi_scatola_sciacquati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "fe02bd10-a776-5ce6-bf0d-31c27c3d44f4",
+          "food_id": "170393",
+          "grams": 80
+        },
+        {
+          "dish_id": "fe02bd10-a776-5ce6-bf0d-31c27c3d44f4",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "fe02bd10-a776-5ce6-bf0d-31c27c3d44f4",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+          "food_id": "spinaci_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+          "food_id": "succo_limone_it",
+          "grams": 8
+        },
+        {
+          "dish_id": "f6ce3212-e3c1-59d3-b330-c633c0bde511",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+          "food_id": "pomodorini_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+          "food_id": "rosmarino_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "46234fe8-0174-52d3-bcb5-d718e91d5ee3",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+          "food_id": "finocchi_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+          "food_id": "arancia_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+          "food_id": "169094",
+          "grams": 15
+        },
+        {
+          "dish_id": "db970455-a351-5aa1-b367-4e6bc66480c9",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+          "food_id": "168448",
+          "grams": 100
+        },
+        {
+          "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+          "food_id": "salvia_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 155
+        },
+        {
+          "dish_id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+          "food_id": "169205",
+          "grams": 80
+        },
+        {
+          "dish_id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+          "food_id": "169094",
+          "grams": 15
+        },
+        {
+          "dish_id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "18d970f4-b74d-5996-8cd5-c3be125f5f53",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+          "food_id": "170845",
+          "grams": 60
+        },
+        {
+          "dish_id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+          "food_id": "pomodorini_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "40bb8196-1a8c-5f78-bf30-5ff89a318134",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+          "food_id": "piselli_surgelati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+          "food_id": "170845",
+          "grams": 70
+        },
+        {
+          "dish_id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+          "food_id": "menta_it",
+          "grams": 2
+        },
+        {
+          "dish_id": "d5ae93d8-eb21-55c0-b778-3258af643aa3",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+          "food_id": "couscous_integrale_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+          "food_id": "171077",
+          "grams": 80
+        },
+        {
+          "dish_id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+          "food_id": "170393",
+          "grams": 50
+        },
+        {
+          "dish_id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+          "food_id": "mandorle_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "c244ca36-653f-5971-8f6f-d6e11b9ba8d9",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+          "food_id": "sgombro_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+          "food_id": "pomodorini_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "c2f07170-eb5e-52ad-94c8-3ff6844857f5",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+          "food_id": "173686",
+          "grams": 100
+        },
+        {
+          "dish_id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+          "food_id": "finocchi_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+          "food_id": "succo_limone_it",
+          "grams": 8
+        },
+        {
+          "dish_id": "3ae18116-f7f2-5b70-8007-7f16216b7a32",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "5d048b5d-2b31-5dba-aa4c-f97122487eba",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "5d048b5d-2b31-5dba-aa4c-f97122487eba",
+          "food_id": "171077",
+          "grams": 90
+        },
+        {
+          "dish_id": "5d048b5d-2b31-5dba-aa4c-f97122487eba",
+          "food_id": "piselli_surgelati_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "5d048b5d-2b31-5dba-aa4c-f97122487eba",
+          "food_id": "170845",
+          "grams": 50
+        },
+        {
+          "dish_id": "5d048b5d-2b31-5dba-aa4c-f97122487eba",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+          "food_id": "couscous_integrale_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+          "food_id": "sardine_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+          "food_id": "pomodorini_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "16e66984-c433-5ea1-bfbe-dee3c06a2ca3",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+          "food_id": "168877",
+          "grams": 90
+        },
+        {
+          "dish_id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+          "food_id": "171796",
+          "grams": 75
+        },
+        {
+          "dish_id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+          "food_id": "fagioli_rossi_scatola_sciacquati_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+          "food_id": "passata_pomodoro_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "9298a652-0b2f-5666-bea0-c555abc218cc",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "a60fddad-045b-5126-bdef-b937d06e7c56",
+          "food_id": "avena_it",
+          "grams": 36
+        },
+        {
+          "dish_id": "a60fddad-045b-5126-bdef-b937d06e7c56",
+          "food_id": "latte_ps_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "a60fddad-045b-5126-bdef-b937d06e7c56",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "a60fddad-045b-5126-bdef-b937d06e7c56",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "a60fddad-045b-5126-bdef-b937d06e7c56",
+          "food_id": "uvetta_it",
+          "grams": 12
+        },
+        {
+          "dish_id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "food_id": "farina_00_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "food_id": "uovo_grande_it",
+          "grams": 55
+        },
+        {
+          "dish_id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "food_id": "latte_ps_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "food_id": "ricotta_it",
+          "grams": 85
+        },
+        {
+          "dish_id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "food_id": "pera_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "food_id": "miele_it",
+          "grams": 4
+        },
+        {
+          "dish_id": "10a445e9-b409-53d3-b48f-fbc2ec53aa01",
+          "food_id": "171413",
+          "grams": 4
+        },
+        {
+          "dish_id": "0acbd20c-db37-5869-8fd0-5932c3f11f1a",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "0acbd20c-db37-5869-8fd0-5932c3f11f1a",
+          "food_id": "avena_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "0acbd20c-db37-5869-8fd0-5932c3f11f1a",
+          "food_id": "uvetta_it",
+          "grams": 18
+        },
+        {
+          "dish_id": "0acbd20c-db37-5869-8fd0-5932c3f11f1a",
+          "food_id": "mandorle_it",
+          "grams": 16
         }
       ]
     },
