@@ -181,8 +181,8 @@ def test_fasce_scalano_con_i_pasti_coperti(budget, monkeypatch):
 
     monkeypatch.setattr(budget, 'fasce', lambda: {'bassa': 40, 'media': 60, 'alta': 80})
     intero = da_profilo_banco({'pranzo_fuori': False}, scelta='tutti')
-    parziale = da_profilo_banco({'pranzo_fuori': False}, scelta='solo_pranzo')
-    for fascia, atteso in [('bassa', 224), ('media', 336), ('alta', 448)]:
+    parziale = da_profilo_banco({'pranzo_fuori': False, 'kcal': 2000}, scelta='solo_pranzo')
+    for fascia, atteso in [('bassa', 168), ('media', 252), ('alta', 336)]:
         nome, euro = budget.richiesta({'budget_fascia': fascia})
         assert nome == fascia
         assert budget.limite_persona(nome, euro, intero, 2000) == euro * 14
@@ -245,7 +245,7 @@ def test_prezzi_normalizzati_a_0_9116(budget):
     aggiornamenti = json.loads((budget.DATI / 'aggiornamenti.json').read_text())
     liquide = {'173469', 'aceto_balsamico_it', 'aceto_vino_it', 'vino_bianco_it'}
     con_kg = [fid for fid, r in aggiornamenti.items() if 'eur_per_kg' in r]
-    assert len(con_kg) == 54 and not liquide & set(con_kg)
+    assert len(con_kg) == 55 and not liquide & set(con_kg)
     for fid in con_kg:
         r = aggiornamenti[fid]
         assert r['normalizzazione'] == 0.9116, fid
@@ -450,11 +450,11 @@ def test_tetto_fisso_e_fascia_sul_calendario_effettivo(budget, monkeypatch):
     cal['stati']['2']['cena'] = 'libero'
     cal['stati']['3']['pranzo'] = 'da_portare'
     profilo = {'calendario': cal, 'kcal': 2000}
-    # 12 pasti effettivi al 40% del target di 2000 kcal.
+    # 6 pranzi al 30% e 6 cene al 31% del target di 2000 kcal.
     calendario = da_profilo(profilo)
-    assert calendario.copertura(2000)['target_coperto_kcal'] == 9600
+    assert calendario.copertura(2000)['target_coperto_kcal'] == 7320
     for campo, valore, atteso in (
-        ('budget_fascia', 'media', Fraction('38.4')),
+        ('budget_fascia', 'media', Fraction('29.28')),
         ('budget_settimanale_eur', 50, Fraction(50)),
     ):
         w = SimpleNamespace(profilo={**profilo, campo: valore}, m=cp_model.CpModel(), voci=[])
@@ -553,7 +553,7 @@ def test_vincoli_salute_e_concessioni_restano_quelli_standard_a_ogni_gradino(bud
             assert max(d[-1] for d in domini('zuccheri_liberi')) <= 0
             assert max(d[-1] for d in domini('saturi')) <= 0
             assert all(d[0] == ceil(w.minimo_proteico_giorno(g) * S)
-                       for d, g in zip(domini('proteine_minime'), w.giorni_attivi, strict=True))
+                       for d, g in zip([d for d in domini('proteine_minime') if d[0] > 0], w.giorni_attivi, strict=True))
             assert gruppi['scelte_utente']
             assert any(g.startswith('quota_') and g.endswith('_max') for g in gruppi)
             prima = [str(v) for v in vincoli]

@@ -2,7 +2,7 @@
 from fractions import Fraction
 from math import isfinite
 
-from .calendario import PASTI, PERCENTUALI_KCAL
+from .calendario import Calendario, PASTI
 from .cambio_pasto import (
     _ERRORI_STATO, _cambia_pasti, _errore_input, _giorno_valido, _input_non_valido,
     _leggi_piano, _main,
@@ -22,7 +22,7 @@ _FONTI = (
 )
 _DA_CONFERMARE = (
     'Da confermare con Matteo: 1205 kcal come stima centrale di un pasto libero, '
-    '7700 kcal/kg per la variazione di peso e la quota ordinaria del 20% per la colazione libera, '
+    '7700 kcal/kg per la variazione di peso e la quota ordinaria della colazione usata per la colazione libera, '
     'priva di una fonte specifica.'
 )
 
@@ -55,7 +55,7 @@ def previsione_sgarro(piano_corrente, giorni, pasto='cena', *, kcal):
     try:
         if pasto not in PASTI or type(kcal) not in (int, float) or not isfinite(kcal) or kcal <= 0:
             raise ValueError('Servono un pasto valido e le kcal giornaliere di profilo.')
-        _, stati, _ = _leggi_piano(piano_corrente)
+        scelta, stati, _ = _leggi_piano(piano_corrente)
         for giorno in giorni:
             stato = stati[giorno + 1][pasto]
             if stato in ('fuori', 'non_richiesto'):
@@ -63,7 +63,8 @@ def previsione_sgarro(piano_corrente, giorni, pasto='cena', *, kcal):
     except (ValueError, KeyError, TypeError, OverflowError) as exc:
         return _input_non_valido(exc)
 
-    quota = Fraction(str(kcal)) * PERCENTUALI_KCAL[pasto] / 100
+    minima = piano_corrente['copertura'].get('quota_pasti') == 'minima'
+    quota = Fraction(str(kcal)) * Calendario(stati, scelta=scelta, kcal=kcal, quota_minima=minima).quota_pasto(pasto)
     centrale, minimo = (quota, quota) if pasto == 'colazione' else (1205, 977)
     stima = {'centrale': centrale, 'min': minimo, 'max': centrale}
     surplus = {k: v - quota for k, v in stima.items()}

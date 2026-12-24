@@ -4,7 +4,7 @@ from fractions import Fraction
 import pytest
 
 from quadrio_gen import cambio_pasto
-from quadrio_gen.calendario import PERCENTUALI_KCAL, da_profilo, genera_piatti
+from quadrio_gen.calendario import FLAG_QUOTA_MINIMA, PASTI, da_profilo, genera_piatti, percentuali_pasti
 from quadrio_gen.cambio_pasto import cambia_pasto
 from quadrio_gen.due_fasi_calcio import genera_due_fasi
 from test_cambio_pasto import base, serializza
@@ -31,13 +31,15 @@ def piano_minimo(calendario):
 def verifica_quote(piano, kcal, da_giorno, *, gia_parziale=False, tolleranza=.03):
     for giorno, copertura in zip(piano['giorni'][da_giorno:], piano['copertura']['giorni'][da_giorno:]):
         assert set(copertura.get('libero', ())).isdisjoint(m['id'] for m in giorno['pasti'])
-        quote = {p: kcal * PERCENTUALI_KCAL[p] / 100 for p in copertura['richiesti']}
-        totale = sum(quote.values())
+        parti = percentuali_pasti(kcal, piano['copertura'].get('quota_pasti') == 'minima')
+        quote = {p: kcal * parti[p] / 100 for p in copertura['richiesti']}
+        spuntini = piano['copertura']['scelta'] == 'tutti' and bool(quote)
+        totale = sum(quote.values()) + spuntini * kcal * parti['spuntini'] / 100
         assert copertura['quota'] == pytest.approx(totale / kcal)
         energie = {}
         for m in giorno['pasti']:
             energie[m['id']] = sum(p['totali']['kcal'] for p in m['piatti'])
-        assert set(energie).intersection(PERCENTUALI_KCAL) == set(quote)
+        assert set(energie).intersection(PASTI) == set(quote)
         assert sum(energie.values()) == pytest.approx(totale, rel=tolleranza)
         if gia_parziale or copertura['quota'] < 1:
             for pasto, quota in quote.items():
@@ -235,8 +237,8 @@ def test_previsione_esatta_e_senza_modifiche(base, pasto):
     out = previsione_sgarro(piano, [1, 3], pasto, kcal=2000)
     assert out['esito'] == 'previsione'
     assert piano == prima
-    quota = 400 if pasto == 'colazione' else 800
-    stimata, minima = (400, 400) if pasto == 'colazione' else (1205, 977)
+    quota = {'colazione': 380, 'pranzo': 600, 'cena': 620}[pasto]
+    stimata, minima = (380, 380) if pasto == 'colazione' else (1205, 977)
     surplus = {'centrale': stimata-quota, 'min': minima-quota, 'max': stimata-quota}
     assert out['sgarri'] == [
         {'giorno': g, 'pasto': pasto, 'quota_normale_kcal': quota,

@@ -31,7 +31,8 @@ def assetto(profilo):
         from .calendario import da_profilo
         cal = da_profilo(profilo)
         if cal.parziale:
-            for gr in azzerati:
+            # Un «non gradito» leggero azzera solo il minimo, come nelle settimane complete.
+            for gr in set(azzerati) - set(non_graditi):
                 limiti[gr] = (0, 0)
                 consigliate[gr] = 0
             limiti, consigliate = proporziona(limiti, consigliate, cal.N, profilo.get('inizio_settimana'))

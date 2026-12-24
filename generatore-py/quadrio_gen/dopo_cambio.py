@@ -8,7 +8,7 @@ from fractions import Fraction
 from math import ceil, floor
 
 from . import ab, regole as R
-from .calendario import GIORNI, PERCENTUALI_KCAL, da_profilo
+from .calendario import GIORNI, da_profilo
 
 
 def nata_intera(richiesta, profilo):
@@ -33,7 +33,7 @@ class Calorie:
         if not atteso*(1-tolleranza) <= sum(energie.values()) <= atteso*(1+tolleranza):
             raise ValueError('Ricontrollo esatto: calorie giorno')
         for p in self.fasce_pasto[g]:
-            atteso = self.kcal * PERCENTUALI_KCAL[p] / 100
+            atteso = self.kcal * self.cal.quota_pasto(p)
             if not atteso*Fraction(4, 5) <= energie[p] <= atteso*Fraction(6, 5):
                 raise ValueError('Ricontrollo esatto: calorie pasto')
 

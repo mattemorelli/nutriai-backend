@@ -11,7 +11,7 @@ from ortools.sat.python import cp_model
 
 from . import ab, blocchi_ab, budget_ab, regole as R, servizio_ab
 from .calendario import (
-    Calendario, FLAG_SPUNTINI_PASTI_SCELTI, GIORNI, PASTI, PERCENTUALI_KCAL, STATI,
+    Calendario, FLAG_SPUNTINI_PASTI_SCELTI, GIORNI, PASTI, STATI, con_quota_del_piano,
     da_profilo, genera_piatti,
 )
 from .catalogo import carica
@@ -100,6 +100,7 @@ class CalorieModificabili:
         def futuro(g, p):
             return (g, ORDINE.index(p)) > limite
 
+        self.cal = cal
         self.kcal = Fraction(str(kcal))
         self.giorni_interi = set(GIORNI) if not gia_parziale else set()
         self.pasti = {}
@@ -113,7 +114,14 @@ class CalorieModificabili:
             self.fasce_pasto[g] = principali if gia_parziale or cal.quota(g) < 1 else ()
 
     def obiettivo(self, g):
-        return self.kcal * sum(PERCENTUALI_KCAL[p] for p in self.principali[g]) / 100
+        if not self.principali[g]:
+            return Fraction(0)
+        quota = sum(self.cal.quota_pasto(p) for p in self.principali[g])
+        if self.cal.scelta == 'tutti':
+            # A giornata iniziata conta solo la parte degli spuntini ancora da mangiare.
+            restano = sum(p in self.pasti[g] for p in ('spuntino_1', 'spuntino_2'))
+            quota += self.cal.quota_pasto('spuntini') * restano / 2
+        return self.kcal * quota
 
     def verifica(self, g, energie):
         atteso = self.obiettivo(g)
@@ -121,7 +129,7 @@ class CalorieModificabili:
         if not atteso*(1-TOLLERANZA) <= effettivo <= atteso*(1+TOLLERANZA):
             raise ValueError('Ricontrollo esatto: calorie dei pasti modificabili.')
         for p in self.fasce_pasto[g]:
-            atteso = self.kcal * PERCENTUALI_KCAL[p] / 100
+            atteso = self.kcal * self.cal.quota_pasto(p)
             if not atteso*Fraction(4, 5) <= energie[p] <= atteso*Fraction(6, 5):
                 raise ValueError('Ricontrollo esatto: calorie del pasto modificabile.')
 
@@ -257,11 +265,12 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         indice = testo_other.Indice(catalogo.fotografia['tabelle']) if catalogo is not None else None
         profilo = copy.deepcopy(testo_other.espandi_profilo(
             {'profilo': profilo, 'fotografia': fotografia, 'fotografia_sha256': fotografia_sha256}, indice)[0]['profilo'])
-    profilo['inizio_settimana'] = piano['inizio_settimana']
+    profilo = {**con_quota_del_piano(profilo, piano), 'inizio_settimana': piano['inizio_settimana'], 'kcal': kcal}
     cal_orig = da_profilo(profilo)
     if cal_orig.scelta != scelta:
         raise ValueError('La scelta dei pasti del profilo non corrisponde al piano.')
-    cal_prima = Calendario(stati, cal_orig.giorni_cucina, scelta)
+    quote = {'kcal': kcal, 'quota_minima': cal_orig.quota_minima, 'senza_spuntini': cal_orig.senza_spuntini}
+    cal_prima = Calendario(stati, cal_orig.giorni_cucina, scelta, **quote)
     if cal_prima.copertura(kcal) != piano['copertura']:
         raise ValueError('Le calorie originali non corrispondono alla copertura del piano.')
     gradini = {f'AB_{i}': i for i in range(ab.ultimo_passo({'kcal': kcal}) + 1)}
@@ -288,7 +297,7 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
                 and any((r['giorno'], r['pasto']) == (giorno, pasto) for r in righe)):
             raise Incompatibile('Il cambio riguarda un pasto bloccato.')
         stati[giorno][pasto] = nuovo_stato
-    cal = Calendario(stati, cal_orig.giorni_cucina, scelta)
+    cal = Calendario(stati, cal_orig.giorni_cucina, scelta, **quote)
     ambito = CalorieModificabili(cal, kcal, limite, cal_orig.parziale)
     fissi = {(g, p) for g in GIORNI for i, p in enumerate(ORDINE) if (g, i) <= limite
              or p.startswith('spuntino_') and p not in ambito.pasti[g]}

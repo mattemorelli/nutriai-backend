@@ -8,10 +8,14 @@ const soglie = require('./soglie.json');
 const {gruppi: ruoli, tetto_latte_yogurt_g: latte} = require('../generatore-py/dati/ruoli-colazione.json');
 const EPS = 1e-7;
 const valido = x => Number.isFinite(x) && x >= 0;
-const pesi = {colazione: 20, pranzo: 40, cena: 40};
+const {fasce: fasceQuote} = require('../generatore-py/dati/quote-pasti.json');
+const PASTI = ['colazione','pranzo','cena'];
+// Quote misurate nelle settimane complete della stessa fascia di calorie (Fase 2, 24/12/2026).
+const pesiPasti = (kcal, minima = false) => fasceQuote.find(f =>
+  kcal < (f.kcal_sotto ?? Infinity) && kcal <= (f.kcal_fino_a ?? Infinity))[minima ? 'minima' : 'centrale'];
 const scelte = {
   pranzo_e_cena: ['pranzo','cena'], solo_colazione: ['colazione'],
-  solo_pranzo: ['pranzo'], solo_cena: ['cena'], tutti: Object.keys(pesi)
+  solo_pranzo: ['pranzo'], solo_cena: ['cena'], tutti: PASTI
 };
 
 // Tetti non esportati da criteri-ab. La fascia dipende dal fabbisogno intero.
@@ -34,15 +38,19 @@ function tettoPorzione(gr,food,unico,kcal){
 }
 const paneGiorno=kcal=>kcal>=4000?340:kcal>=SOGLIA_ALTA?300:kcal<1750?125:kcal<=2250?175:225;
 
-function copertura(p, scelta) {
+function copertura(p, scelta, minima = false) {
   if (!Object.hasOwn(scelte, scelta)) throw Error('Scelta sconosciuta');
   let punti = 0, N = 0;
+  const pesi = pesiPasti(p.kcal, minima), principali = PASTI.reduce((s,t) => s+pesi[t], 0);
+  // Con «tutti» la giornata comprende gli spuntini, salvo chi non li vuole.
+  const spuntini = scelta === 'tutti' && p.numero_spuntini !== 0;
+  const intero = scelta === 'tutti' && !spuntini ? principali : 100;
   const giorni = Array.from({length:7}, (_, i) => {
     const giorno = i+1, stati = p.calendario?.stati?.[giorno];
     const porta = p.pasti_casa ? p.pasti_casa[giorno]?.pranzo === false :
       p.pranzo_fuori_giorni?.includes(giorno) ?? (p.pranzo_fuori && giorno <= 5);
     const r = {giorno, richiesti:[], da_portare:[], fuori:[], non_richiesto:[]};
-    for (const tipo of Object.keys(pesi)) {
+    for (const tipo of PASTI) {
       const stato = !scelte[scelta].includes(tipo) ? 'non_richiesto' :
         stati ? stati[tipo] : tipo === 'pranzo' && porta ? 'da_portare' : 'a_casa';
       if (stato !== 'a_casa') {
@@ -54,11 +62,14 @@ function copertura(p, scelta) {
         if (tipo !== 'colazione') N++;
       }
     }
-    const somma = r.richiesti.reduce((s,t) => s+pesi[t], 0);
+    const n = r.richiesti.length;
+    const somma = !n ? 0 : n === PASTI.length ? intero : r.richiesti.reduce((s,t) => s+pesi[t], 0) + (spuntini ? pesi.spuntini : 0);
     punti += somma;
-    return {...r, quota:somma/100};
+    const quota = somma/intero;
+    return {...r, quota, kcal_pasti_scelti:p.kcal*quota, kcal_resto_giornata:p.kcal*(1-quota)};
   });
-  return {scelta, D:punti/100, N, target_coperto_kcal:p.kcal*punti/100, giorni};
+  return {scelta, D:punti/intero, N, target_coperto_kcal:p.kcal*punti/intero, giorni, intero, pesi,
+    quota_pasti:minima ? 'minima' : 'centrale'};
 }
 
 function lunedi() {
@@ -70,9 +81,10 @@ function lunedi() {
 function quote(p, n, parziale = n < 14) {
   if (!n) return {};
   const {limiti, consigliate} = assettoQuote(p);
-  // Nel parziale anche le categorie omonime escluse hanno massimo zero.
+  // Nel parziale anche le categorie omonime escluse hanno massimo zero. Un «non gradito» leggero
+  // azzera solo il minimo, come nelle settimane complete.
   for (const v of p.vincoli || []) {
-    if (parziale && !v.alimento && Object.hasOwn(limiti,v.categoria)) {
+    if (parziale && !v.alimento && !(v.tipo === 'non_gradito' && v.severita === 'preferibile') && Object.hasOwn(limiti,v.categoria)) {
       limiti[v.categoria] = {min:0,max:0};
       consigliate[v.categoria] = 0;
     }
@@ -142,8 +154,8 @@ function valuta(p, scelta, piano, foto, parete_ms) {
         const testo = x => typeof x === 'string' && x.trim().split(/\s+/).length >= 2;
         if (!testo(m.frase) || !testo(m.frase_en) ||
             ![m.kcal_massime_giorno,m.kcal_massime_media_settimana,m.kcal_minime_richieste].every(valido) ||
-            m.modalita_spuntini !== true) {
-          errore('esito','Servono i testi IT e EN, i limiti calorici e la modalità spuntini',m.codice);
+            m.quota_minima_provata !== true) {
+          errore('esito','Servono i testi IT e EN, i limiti calorici e la prova con la quota minima',m.codice);
         } else if (m.criterio !== 'giorno' && m.criterio !== 'media_settimanale') {
           errore('esito','Il criterio deve essere giorno o media_settimanale',m.criterio);
         } else {
@@ -162,13 +174,18 @@ function valuta(p, scelta, piano, foto, parete_ms) {
     if (!prova.ok) errore('concessioni',prova.motivo);
     const regole = new Set((piano.concessioni || []).map(x=>x.regola));
     if (regole.has('calorie_media')) errore('calorie_media','Concessione vietata');
-    const cal = copertura(p,scelta), {D,N} = cal;
+    const minima = piano.copertura?.quota_pasti === 'minima', cal = copertura(p,scelta,minima), {D,N} = cal;
     const spuntiniAggiunti = scelta !== 'tutti' &&
       (piano.avvisi || []).some(a => a?.codice === 'SPUNTINO_AGGIUNTO');
     const c = piano.copertura;
     if (c?.scelta !== scelta || c.D !== D || c.N !== N || !valido(c.target_coperto_kcal) ||
         Math.abs(c.target_coperto_kcal-cal.target_coperto_kcal)>EPS || c.giorni?.length !== 7)
       errore('copertura','Scelta, D, N o target incoerenti');
+    if (D !== 7) {
+      if (!['centrale','minima'].includes(c?.quota_pasti)) errore('copertura','Quota dei pasti non dichiarata');
+      if (D && ![c?.frase,c?.frase_en].every(x => typeof x === 'string' && x.trim()))
+        errore('copertura','Il piano non dice quante kcal copre e quante restano');
+    }
     if (piano.giorni.length !== 7 || new Set(piano.giorni.map(d=>d.giorno)).size !== 7)
       throw Error('Servono sette giorni distinti');
     const idx = indici(foto), {categorie,cibi} = esclusioni(p), attrezzi = attrezziUtente(p);
@@ -176,6 +193,10 @@ function valuta(p, scelta, piano, foto, parete_ms) {
     const preparati = new Map(), frequenze = {}, settimana = totaleVuoto();
     const obiettivi = soglieMicro(p), micro = {}, ignoti = {};
     for (const k of Object.keys(obiettivi)) micro[k] = ignoti[k] = 0;
+    const sgraditi = new Set((p.vincoli||[]).filter(v=>v.tipo==='non_gradito' && v.severita==='preferibile').map(v=>v.alimento || v.categoria));
+    if (sgraditi.has('latticini')) sgraditi.add('lattosio');
+    if (sgraditi.has('carne_rossa')) sgraditi.add('maiale');
+    const serviti = new Map();
     const mq = (p.altezza_cm/100)**2, peso = p.peso_kg/mq>30 ? 25*mq : p.peso_kg;
     let fv = 0;
     Object.assign(misure,{D,N,settimana,frequenze,micro,grammi_senza_dato:ignoti,giorni:[]});
@@ -186,6 +207,9 @@ function valuta(p, scelta, piano, foto, parete_ms) {
       if (dichiarata?.quota !== r.quota || ['richiesti','da_portare','fuori','non_richiesto'].some(k =>
         !Array.isArray(dichiarata[k]) || dichiarata[k].length !== r[k].length || r[k].some(t=>!dichiarata[k].includes(t))))
         errore('copertura','Pasti richiesti o stati incoerenti');
+      if (D !== 7 && !(Math.abs(dichiarata?.kcal_pasti_scelti-p.kcal*r.quota)<=1e-6 &&
+          Math.abs(dichiarata?.kcal_resto_giornata-p.kcal*(1-r.quota))<=1e-6))
+        errore('copertura','Kcal coperte o restanti incoerenti',dichiarata?.kcal_pasti_scelti,p.kcal*r.quota);
       if (new Set(pasti.map(m=>m.id)).size !== pasti.length) errore('pasti','ID pasto duplicato');
       for (const tipo of r.richiesti)
         if (pasti.filter(m=>m.tipo===tipo).length !== 1) errore('pasti','Pasto mancante o duplicato',tipo);
@@ -237,6 +261,10 @@ function valuta(p, scelta, piano, foto, parete_ms) {
             const gr = gruppoIngrediente(food,cats), ruolo = ruoli[id];
             if (x>0 && (cibi.has(id) || [...cats].some(a=>categorie.has(a))))
               errore('scelte_utente','Alimento escluso',id);
+            if (x>0 && (sgraditi.has(id) || [...cats].some(a=>sgraditi.has(a)))) {
+              if (!serviti.has(id)) serviti.set(id,new Set());
+              serviti.get(id).add(g+m.id);
+            }
             massa += x;
             const nominale = base?.find(i=>i.food_id===id)?.grams;
             if (gr==='olio') { olioD += x; olioBase += nominale || 0; }
@@ -321,11 +349,11 @@ function valuta(p, scelta, piano, foto, parete_ms) {
       // Solo al termine del giorno una preparazione può diventare origine di avanzi.
       if (cucina.has(g) && p.pasti_casa?.[g]?.cena !== false)
         for (const m of pasti) for (const d of m.piatti) if (!d.avanzo) preparati.set(d.dish_id,g);
-      // Per tutti scorporiamo le kcal effettive degli spuntini prima del 20/40/40.
+      // Nelle giornate intere scorporiamo le kcal effettive degli spuntini, altrimenti vale la quota del pasto.
       const target = p.kcal*r.quota;
       for (const [tipo,kcal] of Object.entries(energie)) {
         ctx.pasto = tipo;
-        const targetPasto = scelta==='tutti' ? (target-kcalSnack)*pesi[tipo]/(100*r.quota) : p.kcal*pesi[tipo]/100;
+        const targetPasto = r.quota===1 ? (target-kcalSnack)*cal.pesi[tipo]/PASTI.reduce((s,t)=>s+cal.pesi[t],0) : p.kcal*cal.pesi[tipo]/cal.intero;
         fascia('calorie_pasto',kcal,targetPasto,.20);
       }
       delete ctx.pasto;
@@ -361,10 +389,17 @@ function valuta(p, scelta, piano, foto, parete_ms) {
       if (mancano !== (prova.quoteMinime?.get(gr) || 0)) errore('quote','Minimo o concessione incoerente',n,q.min);
       if (q.max !== null) max('quote',n,q.max);
     }
+    ctx = {};
+    // Un «non gradito» leggero passa solo come concessione dichiarata, mai nel gradino AB_0.
+    for (const [id,volte] of serviti)
+      if (piano.gradino?.id==='AB_0' || prova.nonGraditi?.get(id)?.volte !== volte.size)
+        errore('concessioni','Alimento non gradito senza dichiarazione corrispondente',id,volte.size);
+    for (const id of prova.nonGraditi?.keys() || [])
+      if (!serviti.has(id)) errore('concessioni','Alimento non gradito dichiarato ma non servito',id);
     if (!N && prova.quoteMinime?.size) errore('quote','Concessione senza principali');
   } catch (e) {
     errore('formato',e.message);
   }
   return fine();
 }
-module.exports = {valuta, quote, copertura, scelte};
+module.exports = {valuta, quote, copertura, scelte, pesiPasti};

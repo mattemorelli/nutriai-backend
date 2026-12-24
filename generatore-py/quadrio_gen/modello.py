@@ -7,7 +7,7 @@ from math import floor,ceil,lcm
 import random
 from ortools.sat.python import cp_model
 from . import regole as R
-from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL, spuntini_pasti_scelti
+from .calendario import da_profilo, normalizza, spuntini_pasti_scelti
 from .catalogo import CAMPI,ricette_riservate
 from .modello_cp import ModelloCP
 from .metadati import minuti_pasto,pranzo_fuori_il
@@ -74,7 +74,7 @@ class Settimana:
             if 'solo_italia' in gruppi_attivi:self.ammessi=[r for r in self.ammessi if 'it' in (r.riga.get('mercati') or []) and (r.riga['paese']=='italia' or r.riga['paese'] in R.GENERICI and r.riga['profilo']=='neutro')]
         from .quote import gruppo,assetto,sgraditi
         self.sgraditi=sgraditi(catalogo,profilo)
-        self.sgraditi_esclusi=self.sgraditi if escludi_non_graditi or self.parziale else set()
+        self.sgraditi_esclusi=self.sgraditi if escludi_non_graditi else set()
         self.ricette_sgradite=set()
         if self.sgraditi_esclusi:
             self.ricette_sgradite={r.riga['id'] for r in self.ammessi if any(
@@ -277,7 +277,7 @@ class Settimana:
                 target*(1+R.TOLLERANZA_GIORNO) - R.MARGINE_KCAL)
 
     def fascia_calorica_pasto(self, pasto):
-        obiettivo = self.kcal * PERCENTUALI_KCAL[pasto] / 100
+        obiettivo = self.kcal * self.calendario.quota_pasto(pasto)
         return obiettivo*4/5 + R.MARGINE_KCAL, obiettivo*6/5 - R.MARGINE_KCAL
 
     def minimo_proteico_giorno(self, g):

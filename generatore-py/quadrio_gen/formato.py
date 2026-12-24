@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from collections import Counter
 from .alimenti_ab import frutta_fresca, frutta_verdura
-from .calendario import da_profilo, normalizza, PERCENTUALI_KCAL, spuntini_pasti_scelti
+from .calendario import da_profilo, normalizza, spuntini_pasti_scelti
 from .catalogo import CAMPI,ricette_riservate
 from .nutrienti import ricostruisci
 from .metadati import modello,minuti_pasto,pane_ammesso_a_colazione,pranzo_fuori_il
@@ -24,8 +24,6 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
     micro = Counter()
     if parziale:
         from .ab import target_micro
-        from .quote import sgraditi
-        esclusi = sgraditi(catalogo, profilo)
         obiettivi = target_micro(profilo)
     completi=0;week={k:F(0) for k in CAMPI};preparati={};cucina=set(profilo['giorni_cucina']);vietati=catalogo.vietati(profilo)
     riservate=ricette_riservate(profilo)
@@ -50,7 +48,6 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
                 massa+=g
                 if parziale:
                     fid = i['food_id']
-                    if g and fid in esclusi:raise ValueError('Ricontrollo esatto: non gradito')
                     food = catalogo.foods[fid]
                     if frutta_verdura(food, i['gruppo']):vegetali += g
                     zuccheri += g * F(str(food['free_sugar_g_100g'])) / 100
@@ -108,7 +105,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
         if parziale:
             if zuccheri*40 >= exact['kcal']:raise ValueError('Ricontrollo esatto: zuccheri liberi')
             for pasto in richiesti if calorie_modificabili is None else ():
-                atteso = F(str(kcal))*PERCENTUALI_KCAL[pasto]/100
+                atteso = F(str(kcal))*cal.quota_pasto(pasto)
                 if not atteso*4/5 <= energia_pasti[pasto] <= atteso*6/5:
                     raise ValueError('Ricontrollo esatto: calorie pasto')
         intero = not parziale if calorie_modificabili is None else n in calorie_modificabili.giorni_interi

@@ -1,0 +1,9 @@
+{
+  "fonte": "Media e minimo settimanale nelle 92 settimane complete di banco/risultati/notte-f1-tutti (commit af475a0, senza polveri). Percentuali intere: medie arrotondate a somma 100, minimi arrotondati per eccesso.",
+  "fasce": [
+    {"kcal_sotto": 1750, "centrale": {"colazione": 17, "pranzo": 34, "cena": 36, "spuntini": 13}, "minima": {"colazione": 16, "pranzo": 30, "cena": 31, "spuntini": 7}},
+    {"kcal_fino_a": 2250, "centrale": {"colazione": 19, "pranzo": 30, "cena": 31, "spuntini": 20}, "minima": {"colazione": 15, "pranzo": 25, "cena": 26, "spuntini": 11}},
+    {"kcal_sotto": 2800, "centrale": {"colazione": 17, "pranzo": 31, "cena": 30, "spuntini": 22}, "minima": {"colazione": 14, "pranzo": 28, "cena": 27, "spuntini": 18}},
+    {"centrale": {"colazione": 17, "pranzo": 31, "cena": 30, "spuntini": 22}, "minima": {"colazione": 16, "pranzo": 28, "cena": 28, "spuntini": 19}}
+  ]
+}

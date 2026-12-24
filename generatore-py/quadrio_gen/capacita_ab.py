@@ -20,7 +20,7 @@ AMIDO = 8
 PANE = 16
 PASTA = 32
 TEMPO_PROVA_S = 4.0
-TEMPO_SENZA_SPUNTINI_S = 2.55
+TEMPO_QUOTA_CENTRALE_S = 2.55
 
 
 class _ModelloCapacita(ab.ModelloAB):

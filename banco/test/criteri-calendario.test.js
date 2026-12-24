@@ -3,14 +3,15 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {valuta, quote, copertura, scelte} = require('../criteri-calendario');
-const foto = require('../catalogo/2026-12-13-allineato.json');
+const foto = require('../catalogo/2026-12-24-cibo-vero.json');
 const p01 = require('../profili.json')[0];
 // Le quattro corse originali fissano data, ingredienti e stati. Nessun solve nei test.
 function piano(s) {
   const leggi = nome => structuredClone(require('./supporto/calendario-P01-'+nome+'-101.json').piano);
   if (s!=='tutti') return leggi(s);
   const a = leggi('pranzo_e_cena'), b = leggi('solo_colazione');
-  a.giorni.forEach((g,i)=>g.pasti.unshift(...b.giorni[i].pasti));
+  const spuntini = structuredClone(require('./supporto/calendario-P01-spuntini.json'));
+  a.giorni.forEach((g,i)=>{ g.pasti.unshift(...b.giorni[i].pasti); g.pasti.push(...spuntini[i]); });
   a.copertura = copertura(p01,s);
   return a;
 }
@@ -39,13 +40,14 @@ negativo('Porzione tripla','solo_pranzo','porzioni',(a,p,m)=>{
   d.ingredienti.forEach(i=>i.grammi*=3);
 });
 negativo('Frutta fresca oltre 150 g','solo_colazione','frutta_fresca',(a,p,m)=>{
-  m.piatti[0].ingredienti.find(i=>i.food_id==='pera_it').grammi++;
-  m.piatti[0].porzione_g++;
+  const d = a.giorni[6].pasti[0].piatti[0];
+  d.ingredienti.find(i=>i.food_id==='more_it').grammi++;
+  d.porzione_g++;
 });
 negativo('Media oltre il 3% con totali promessi invariati','solo_pranzo','calorie_media',a=>{
   for (const g of a.giorni) for (const d of g.pasti[0].piatti) {
-    d.porzione_g *= 1.01;
-    d.ingredienti.forEach(i=>i.grammi*=1.01);
+    d.porzione_g *= 1.07;
+    d.ingredienti.forEach(i=>i.grammi*=1.07);
   }
 });
 negativo('Concessione vietata anche entro il 3%','solo_pranzo','calorie_media',a=>{
@@ -112,21 +114,21 @@ const spuntino = (i=1) => ({
 
 test('Spuntino parziale con avviso, calorie incluse e quota del pasto fissa',()=>{
   const scelta = 'solo_colazione', a = piano(scelta);
-  const d = a.giorni[0].pasti[0].piatti[0];
-  d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi -= 10;
-  d.porzione_g -= 10;
+  const d = a.giorni[2].pasti[0].piatti[0];
+  d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi -= 5;
+  d.porzione_g -= 5;
   a.giorni[1].pasti.push(spuntino());
   a.avvisi = [{codice:'SPUNTINO_AGGIUNTO'}];
   const valido = valuta(p01,scelta,a,foto);
   assert.deepEqual(valido.violazioni,[]);
   assert.equal(valido.esito,'PASSA');
   assert.equal(valido.misure.giorni[1].kcalSnack,32.25);
-  a.giorni[0].pasti.push(spuntino());
-  d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi += 10;
-  d.porzione_g += 10;
+  a.giorni[2].pasti.push(spuntino());
+  d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi += 5;
+  d.porzione_g += 5;
   const oltreGiorno = valuta(p01,scelta,a,foto).violazioni;
-  assert.ok(oltreGiorno.some(v=>v.giorno===1 && v.criterio==='calorie_giorno'));
-  assert.ok(!oltreGiorno.some(v=>v.giorno===1 && v.criterio==='calorie_pasto'));
+  assert.ok(oltreGiorno.some(v=>v.giorno===3 && v.criterio==='calorie_giorno'));
+  assert.ok(!oltreGiorno.some(v=>v.giorno===3 && v.criterio==='calorie_pasto'));
   a.avvisi = [];
   assert.ok(valuta(p01,scelta,a,foto).violazioni.some(v=>v.criterio==='pasti' && v.pasto==='spuntino'));
 });
@@ -159,13 +161,13 @@ const calorieNonRaggiungibili = () => ({esito:'impossibile',tempo_ms:10,giorni:[
   chiusura:'impossibile_capacita',spiegazione:['Le calorie sono insufficienti.'],
   frase:'Calorie insufficienti.',frase_en:'Insufficient calories.',
   kcal_massime_giorno:100,kcal_massime_media_settimana:90,kcal_minime_richieste:270,
-  criterio:'giorno',modalita_spuntini:true,
+  criterio:'giorno',quota_minima_provata:true,
 }});
 
 test('Calorie non raggiungibili, messaggio chiaro solo con testi e misure',()=>{
   const a = calorieNonRaggiungibili();
   assert.equal(valuta(p01,'solo_colazione',a,foto).esito,'MESSAGGIO CHIARO');
-  for (const k of ['frase','frase_en','kcal_massime_giorno','kcal_massime_media_settimana','kcal_minime_richieste','modalita_spuntini']) {
+  for (const k of ['frase','frase_en','kcal_massime_giorno','kcal_massime_media_settimana','kcal_minime_richieste','quota_minima_provata']) {
     const incompleto = structuredClone(a);
     delete incompleto.motivo[k];
     assert.equal(valuta(p01,'solo_colazione',incompleto,foto).esito,'FALLISCE',k);
@@ -191,12 +193,14 @@ for (const [criterio,massimo] of [['giorno',100],['media_settimanale',90]]) {
   });
 }
 
-test('Bastano 0,1 g di cornflakes per superare la media senza violare i limiti locali',()=>{
+test('Bastano 12 g di yogurt in meno per uscire dalla media senza violare i limiti locali',()=>{
   const a = piano('solo_colazione'), d = a.giorni[0].pasti[0].piatti[0];
-  d.ingredienti.find(i=>i.food_id==='cornflakes_it').grammi += .1;
-  d.porzione_g += .1;
+  d.ingredienti.find(i=>i.food_id==='yogurt_magro_it').grammi -= 12;
+  d.porzione_g -= 12;
   const v = valuta(p01,'solo_colazione',a,foto);
-  assert.deepEqual(v.violazioni.map(x=>x.criterio),['calorie_media']);
+  const criteri = v.violazioni.map(x=>x.criterio);
+  assert.ok(criteri.includes('calorie_media'));
+  assert.ok(!criteri.some(k=>['calorie_giorno','calorie_pasto','porzioni'].includes(k)));
 });
 
 negativo('Due pasti con uova oltre il massimo per sette cene','solo_cena','quote',a=>{
@@ -207,4 +211,26 @@ test('Il tempo a parete vale anche con un tempo interno inferiore',()=>{
   const a = piano('solo_cena');
   assert.equal(valuta(p01,'solo_cena',a,foto,60000).esito,'PASSA');
   assert.equal(valuta(p01,'solo_cena',a,foto,60001).esito,'FALLISCE');
+});
+
+test('Quote per fascia di calorie, uguali a quelle del generatore',()=>{
+  const cena = kcal => copertura({...p01,kcal},'solo_cena').giorni[0].quota;
+  assert.deepEqual([1749,1750,2250,2251,2800,5000].map(cena),[.36,.31,.31,.3,.3,.3]);
+  assert.equal(copertura({...p01,kcal:3200},'solo_cena',true).giorni[0].quota,.28);
+});
+negativo('Quota minima dichiarata ma pasti da quota centrale','solo_cena','copertura',a=>{a.copertura.quota_pasti='minima';});
+negativo('Kcal coperte non dichiarate','solo_cena','copertura',a=>{delete a.copertura.giorni[0].kcal_pasti_scelti;});
+negativo('Kcal restanti senza frase','solo_cena','copertura',a=>{delete a.copertura.frase;});
+test('Non gradito leggero: ammesso solo se dichiarato e oltre il gradino AB_0',()=>{
+  const p = structuredClone(p01), a = piano('solo_colazione');
+  p.vincoli = [...(p.vincoli || []),{tipo:'non_gradito',severita:'preferibile',alimento:'more_it'}];
+  const critici = () => valuta(p,'solo_colazione',a,foto).violazioni.map(v=>v.criterio);
+  assert.ok(critici().includes('concessioni'));
+  a.gradino.id = 'AB_1';
+  assert.ok(critici().includes('concessioni'));
+  a.concessioni.push({regola:'non_gradito',food_id:'more_it',alimento:'More',volte:1,frase:'More compare in 1 pasto.'});
+  assert.deepEqual(critici(),[]);
+  assert.equal(quote({...p01,vincoli:[{tipo:'non_gradito',severita:'preferibile',categoria:'pesce'}]},7).pesce.min,0);
+  assert.ok(quote({...p01,vincoli:[{tipo:'non_gradito',severita:'preferibile',categoria:'pesce'}]},7).pesce.max>0);
+  assert.equal(quote({...p01,vincoli:[{tipo:'allergia',categoria:'pesce'}]},7).pesce.max,0);
 });

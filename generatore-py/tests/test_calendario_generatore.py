@@ -132,8 +132,8 @@ def parziale(scelta):
 
 
 @pytest.mark.parametrize('scelta,D,N', [
-    ('pranzo_e_cena',5.6,14), ('solo_colazione',1.4,0),
-    ('solo_pranzo',2.8,7), ('solo_cena',2.8,7),
+    ('pranzo_e_cena',4.9,14), ('solo_colazione',1.19,0),
+    ('solo_pranzo',2.38,7), ('solo_cena',2.52,7),
 ])
 def test_scelte(catalogo, scelta, D, N):
     req = parziale(scelta)
@@ -145,7 +145,7 @@ def test_scelte(catalogo, scelta, D, N):
         return
     assert not any(c['regola']=='calorie_media' for c in out['concessioni'])
     cop = out['copertura']
-    assert (cop['D'], cop['N'], cop['target_coperto_kcal']) == (D, N, round(1500*D))
+    assert (cop['D'], cop['N'], cop['target_coperto_kcal']) == (D, N, pytest.approx(1500*D))
     assert 0.97*1500*D <= sum(g['totali']['kcal'] for g in out['giorni']) <= 1.03*1500*D
     assert sum(g['totali']['sale_g'] for g in out['giorni']) < 5*D
     assert sum(g['totali']['fibra_g'] for g in out['giorni']) >= 25*D
@@ -155,7 +155,7 @@ def test_scelte(catalogo, scelta, D, N):
         assert 1350*cal.quota(giorno) <= g['totali']['kcal'] <= 1650*cal.quota(giorno)
         for m in g['pasti']:
             kcal = sum(d['totali']['kcal'] for d in m['piatti'])
-            atteso = 300 if m['tipo']=='colazione' else 600
+            atteso = 15*{'colazione': 17, 'pranzo': 34, 'cena': 36}[m['tipo']]
             assert .8*atteso <= kcal <= 1.2*atteso
             for d in m['piatti']:
                 for i in d['ingredienti']:
@@ -175,7 +175,7 @@ def test_giorno_vuoto_e_prima_colazione_martedi(catalogo, vuota):
         stati[g]['colazione'] = 'fuori'
     out, _ = genera(req, catalogo)
     assert out['esito']=='piano'
-    assert out['copertura']['D'] == (0 if vuota else 1.2)
+    assert out['copertura']['D'] == (0 if vuota else 1.02)
     assert out['copertura']['giorni'][0]['fuori'] == ['colazione']
     primo = out['giorni'][0]
     assert primo['pasti'] == [] and primo['motivo'] and 'totali' not in primo

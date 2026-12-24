@@ -101,12 +101,12 @@ def test_costo_aritmetico_somma_coefficienti_della_stessa_quantita(offset):
 def test_budget_molto_basso_ha_limite_esatto_sul_catalogo(catalogo):
     r = richiesta('P01', 'tutti')
     r['profilo']['budget_settimanale_eur'] = 0.01
-    prova = df._precontrollo_spuntini(r, catalogo, 6, monotonic() + 3.5)
-    senza = prova['limite_senza_spuntini']
+    prova = df._precontrollo_quota(r, catalogo, 6, monotonic() + 3.5)
+    senza = prova['limite_quota_centrale']
     assert senza['impossibile']
     assert senza['criterio'] == 'budget'
     assert Fraction(senza['limite_intero'], senza['scala']) > Fraction('0.01')
-    assert prova['limite_con_spuntini'] is None
+    assert prova['limite_quota_minima'] is None
 
 
 @pytest.mark.parametrize('esplicito', [True, False])
@@ -115,7 +115,7 @@ def test_budget_calendario_tutti_avvia_i_gradini_senza_precontrollo(monkeypatch,
     if not esplicito:
         del r['profilo']['calendario']
     r['profilo']['budget_settimanale_eur'] = 1
-    monkeypatch.setattr(df, '_precontrollo_spuntini',
+    monkeypatch.setattr(df, '_precontrollo_quota',
                         lambda *args: pytest.fail('Precontrollo prima della ricerca con calendario tutti'))
 
     def attendi(dati, gradini, *args):
@@ -140,14 +140,14 @@ def test_pasti_scelti_precontrollo_limitato_a_un_secondo(monkeypatch, catalogo, 
 
     def precontrollo(req, cat, step, scadenza):
         assert scadenza == 101.
-        return {'spuntini_aggiunti': False,
-                'limite_senza_spuntini': {'impossibile': False}, 'limite_con_spuntini': None}
+        return {'quota_minima': False,
+                'limite_quota_centrale': {'impossibile': False}, 'limite_quota_minima': None}
 
     def attendi(dati, gradini, *args):
         piano = {'esito': 'piano', 'tempo_ms': 100, 'diagnostica': {}, 'avvisi': []}
         return {0: (piano, None)}, False
 
-    monkeypatch.setattr(df, '_precontrollo_spuntini', precontrollo)
+    monkeypatch.setattr(df, '_precontrollo_quota', precontrollo)
     monkeypatch.setattr(df, '_attendi_gradini', attendi)
     assert df.genera_due_fasi(r, catalogo)['esito'] == 'piano'
 
@@ -173,11 +173,11 @@ def test_due_calendari_non_confondono_il_minimo_di_un_solo_calendario():
 def test_vincoli_incompatibili_non_inventano_un_massimo_calorico():
     r = {'seme': 101, 'kcal': 1500, 'protein_g_min': None}
     prova = {'impossibile': True, 'criterio': 'nessun_menu_compatibile'}
-    out = df._nessun_menu_compatibile(r, monotonic(), {'limite_con_spuntini': prova})
+    out = df._nessun_menu_compatibile(r, monotonic(), {'limite_quota_minima': prova})
     assert out['ricerca_esaurita']
     assert out['motivo']['codice'] == 'VINCOLI_INCOMPATIBILI'
     assert 'kcal_massime_giorno' not in out['motivo']
-    assert 'spuntini' in out['motivo']['frase']
+    assert 'riducendo la parte di giornata' in out['motivo']['frase']
 
 
 @pytest.mark.parametrize('criterio_con', ['budget', 'nessun_menu_compatibile'])
@@ -186,13 +186,13 @@ def test_budget_misto_cerca_il_testimone_nella_modalita_compatibile(monkeypatch,
     r['profilo']['budget_settimanale_eur'] = 1
     senza = {'impossibile': True, 'criterio': 'budget', 'limite_intero': 2, 'scala': 1}
     con = {**senza, 'criterio': criterio_con}
-    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args, **kwargs: {
-        'spuntini_aggiunti': False, 'limite_senza_spuntini': senza, 'limite_con_spuntini': con,
+    monkeypatch.setattr(df, '_precontrollo_quota', lambda *args, **kwargs: {
+        'quota_minima': False, 'limite_quota_centrale': senza, 'limite_quota_minima': con,
     })
 
     def attendi(dati, gradini, *args):
         assert dati['limite_capacita_budget'] == '2'
-        usa_spuntini = dati['richiesta']['profilo'].get('_spuntini_pasti_scelti', False)
+        usa_spuntini = dati['richiesta']['profilo'].get('_quota_minima', False)
         assert usa_spuntini == (criterio_con == 'budget')
         candidato = budget_ab.esito_budget(r, dati['inizio'], Fraction(1), Fraction(3), cp_model.OPTIMAL)
         return {passo: (candidato, None) for passo, _ in gradini}, False
@@ -223,10 +223,10 @@ def test_pasti_scelti_senza_prova_completa_invita_a_riprovare(monkeypatch, catal
     r = richiesta('P09', scelta)
     if con_budget:
         r['profilo']['budget_settimanale_eur'] = 1
-    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args, **kwargs: {
-        'spuntini_aggiunti': False,
-        'limite_senza_spuntini': {'impossibile': False, 'limite_media_kcal': 2400, 'minimo_media_kcal': 1900},
-        'limite_con_spuntini': None,
+    monkeypatch.setattr(df, '_precontrollo_quota', lambda *args, **kwargs: {
+        'quota_minima': False,
+        'limite_quota_centrale': {'impossibile': False, 'limite_media_kcal': 2400, 'minimo_media_kcal': 1900},
+        'limite_quota_minima': None,
     })
 
     def attendi(dati, gradini, *args):
@@ -257,11 +257,11 @@ def test_finestra_estesa_per_il_pasto_singolo_vicino_al_minimo(monkeypatch, cata
 
     def prova_estesa(cat, profilo, proteine, gradino, scadenza):
         scadenze.append(scadenza)
-        ordinario = not profilo.get(df.FLAG_SPUNTINI_PASTI_SCELTI)
+        ordinario = not profilo.get(df.FLAG_QUOTA_MINIMA)
         return {'impossibile': ordinario and scadenza > 101., 'criterio': 'media_settimanale'}
 
     def attendi(dati, gradini, *args):
-        assert bool(dati['richiesta']['profilo'].get(df.FLAG_SPUNTINI_PASTI_SCELTI)) == (limite == 1189)
+        assert bool(dati['richiesta']['profilo'].get(df.FLAG_QUOTA_MINIMA)) == (limite == 1189)
         return {0: ({'esito': 'piano', 'tempo_ms': 100, 'diagnostica': {}, 'avvisi': []}, None)}, False
 
     monkeypatch.setattr(capacita_ab, 'estesa', prova_estesa)

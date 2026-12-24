@@ -8,7 +8,7 @@ const {carica, ROOT, sha} = require('./util');
 const {fotografiaCorrente} = require('./catalogo-corrente');
 const {datiProfilo} = require('./client-memoria');
 const {valuta: valutaAB} = require('./criteri-ab');
-const {valuta: valutaCalendario} = require('./criteri-calendario');
+const {valuta: valutaCalendario, copertura} = require('./criteri-calendario');
 const {indici} = require('./catalogo');
 const profili = require('./profili.json');
 
@@ -124,10 +124,10 @@ async function verifica(base, {out, parete_ms}, cambio, profilo, foto, idx) {
     && v.messaggio !== 'Quota minima dichiarata diversa dal ricalcolo'
     && !(v.giorno === cambio.giorno+1 && (['fibra','frutta_verdura','proteine_minime'].includes(v.criterio)
       || v.messaggio === 'Pasto obbligatorio assente'))));
-  const pesi = {colazione:.2, pranzo:.4, cena:.4};
+  // Il cambio nasce da settimane intere: vale la quota centrale, con gli spuntini.
+  const cop = copertura(p, calendario.scelta);
   for (const g of dopo.giorni.filter(g => g.giorno > cambio.oggi+1)) {
-    const obiettivo = p.kcal * Object.entries(calendario.stati[g.giorno])
-      .reduce((n,[pasto,stato]) => n + (['a_casa','da_portare'].includes(stato) ? pesi[pasto] : 0), 0);
+    const obiettivo = p.kcal * cop.giorni.find(r => r.giorno === g.giorno).quota;
     const kcal = g.pasti.flatMap(m => m.piatti).flatMap(d => d.ingredienti)
       .reduce((tot,i) => tot + idx.alimenti.get(i.food_id).kcal_100g * i.grammi / 100, 0);
     if (Math.abs(kcal-obiettivo) > .03*obiettivo + 1e-7) {
@@ -136,7 +136,7 @@ async function verifica(base, {out, parete_ms}, cambio, profilo, foto, idx) {
     if (g.giorno === cambio.giorno+1) {
       const energia = verificaCal.misure.giorni.find(m => m.giorno === g.giorno)?.energie || {};
       for (const [pasto, valore] of Object.entries(energia)) {
-        const quota = p.kcal * pesi[pasto];
+        const quota = p.kcal * cop.pesi[pasto] / cop.intero;
         if (Math.abs(valore-quota) > .2*quota + 1e-7) {
           errore('calorie_pasto', 'Fuori dalla fascia del pasto coperto', {giorno:g.giorno, pasto, valore, quota});
         }

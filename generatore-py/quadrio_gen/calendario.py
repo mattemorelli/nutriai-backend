@@ -1,15 +1,18 @@
 """Calendario settimanale dei tre pasti principali, da lunedì (1) a domenica (7)."""
+import json
 from collections.abc import Mapping
 from fractions import Fraction
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from pathlib import Path
 from types import MappingProxyType
 
 from .metadati import pranzo_fuori_il
 
 GIORNI = tuple(range(1, 8))
 FLAG_SPUNTINI_PASTI_SCELTI = '_spuntini_pasti_scelti'
-PERCENTUALI_KCAL = {"colazione": 20, "pranzo": 40, "cena": 40}
-PASTI = tuple(PERCENTUALI_KCAL)
+FLAG_QUOTA_MINIMA = '_quota_minima'
+PASTI = ("colazione", "pranzo", "cena")
+FASCE_QUOTE = json.loads((Path(__file__).parents[1] / 'dati/quote-pasti.json').read_text())['fasce']
 SCELTE = {
     "tutti": PASTI,
     "pranzo_e_cena": ("pranzo", "cena"),
@@ -18,6 +21,16 @@ SCELTE = {
     "solo_cena": ("cena",),
 }
 STATI = ("a_casa", "da_portare", "fuori", "non_richiesto", "libero")
+
+
+def percentuali_pasti(kcal, minima=False):
+    """Parte delle kcal di ogni pasto, misurata nelle settimane complete della stessa fascia."""
+    if isinstance(kcal, bool) or kcal is None:
+        raise ValueError("Per la quota dei pasti servono le kcal del profilo")
+    kcal = Fraction(str(kcal))
+    fascia = next(f for f in FASCE_QUOTE if kcal < f.get('kcal_sotto', kcal + 1)
+                  and kcal <= f.get('kcal_fino_a', kcal))
+    return fascia['minima' if minima else 'centrale']
 
 
 def genera_piatti(stato: str) -> bool:
@@ -41,6 +54,10 @@ class Calendario:
     scelta: str = "tutti"
     # suggerimento.py legge anche il booleano originale del banco per ordinare i pasti.
     _pranzo_fuori_banco: bool | None = None
+    # Servono solo quando manca qualche pasto: la quota dipende dalla fascia di calorie.
+    kcal: object = None
+    quota_minima: bool = False
+    senza_spuntini: bool = False
 
     def __post_init__(self):
         if not isinstance(self.scelta, str) or self.scelta not in SCELTE:
@@ -68,16 +85,28 @@ class Calendario:
             raise ValueError(f"Giorno non valido: {giorno!r}")
         return tuple(p for p in PASTI if genera_piatti(self.stati[giorno][p]))
 
+    def quota_pasto(self, pasto) -> Fraction:
+        """Parte del fabbisogno giornaliero affidata a un pasto principale o agli «spuntini»."""
+        parti = percentuali_pasti(self.kcal, self.quota_minima)
+        if self.scelta == 'tutti' and self.senza_spuntini:
+            return Fraction(0 if pasto == 'spuntini' else parti[pasto], sum(parti[p] for p in PASTI))
+        return Fraction(parti[pasto], 100)
+
     def quota_kcal(self, giorno: int) -> float:
         """Frazione del fabbisogno giornaliero da coprire, da 0 a 1."""
-        return sum(PERCENTUALI_KCAL[p] for p in self.pasti_richiesti(giorno)) / 100
+        return float(self.quota(giorno))
 
     def come_dict(self):
         return {'scelta': self.scelta, 'giorni_cucina': list(self.giorni_cucina),
                 'stati': {str(g): dict(self.stati[g]) for g in GIORNI}}
 
     def quota(self, giorno):
-        return Fraction(sum(PERCENTUALI_KCAL[p] for p in self.pasti_richiesti(giorno)), 100)
+        richiesti = self.pasti_richiesti(giorno)
+        if not richiesti or len(richiesti) == len(PASTI):
+            return Fraction(bool(richiesti))
+        # Con «tutti» il piano contiene anche gli spuntini. Con i pasti scelti restano alla persona.
+        return sum(self.quota_pasto(p) for p in richiesti) + (
+            self.quota_pasto('spuntini') if self.scelta == 'tutti' else 0)
 
     @property
     def D(self):
@@ -96,6 +125,8 @@ class Calendario:
         return any('libero' in pasti.values() for pasti in self.stati.values())
 
     def copertura(self, kcal):
+        if self.kcal is None:
+            return replace(self, kcal=kcal).copertura(kcal)
         giorni = []
         stati = ('fuori', 'non_richiesto', 'da_portare')
         if self.ha_sgarri:
@@ -106,8 +137,28 @@ class Calendario:
             for stato in stati:
                 giorno[stato] = [p for p in PASTI if self.stati[g][p] == stato]
             giorni.append(giorno)
-        return {'scelta': self.scelta, 'D': float(self.D), 'N': self.N,
-                'target_coperto_kcal': float(Fraction(str(kcal)) * self.D), 'giorni': giorni}
+        out = {'scelta': self.scelta, 'D': float(self.D), 'N': self.N,
+               'target_coperto_kcal': float(Fraction(str(kcal)) * self.D), 'giorni': giorni}
+        if self.parziale:
+            self._spiega(out, Fraction(str(kcal)))
+        return out
+
+    def _spiega(self, out, kcal):
+        """Dice quante kcal coprono i pasti del piano e quante restano per il resto della giornata."""
+        out['quota_pasti'] = 'minima' if self.quota_minima else 'centrale'
+        for giorno in out['giorni']:
+            quota = self.quota(giorno['giorno'])
+            giorno.update(kcal_pasti_scelti=float(kcal*quota), kcal_resto_giornata=float(kcal*(1-quota)))
+        quote = [q for g in GIORNI if (q := self.quota(g))]
+        if not quote:
+            return
+        coperte = round(kcal*sum(quote)/len(quote)/10)*10
+        resto = max(0, round(kcal/10)*10 - coperte)
+        media, average = (' in media', ' on average') if len(set(quote)) > 1 else ('', '')
+        out['frase'] = (f'I pasti di questo piano coprono{media} circa {coperte} kcal al giorno. '
+                        f'Per il resto della giornata ne restano circa {resto}.')
+        out['frase_en'] = (f'The meals in this plan cover{average} about {coperte} kcal a day. '
+                           f'About {resto} kcal are left for the rest of the day.')
 
     def campi_profilo(self) -> dict:
         """Il profilo attuale rappresenta solo trasporto del pranzo e giorni di cucina."""
@@ -158,7 +209,20 @@ def da_profilo_banco(profilo, *, scelta="tutti") -> Calendario:
     elif "pranzo_fuori" not in profilo:
         raise ValueError("Manca pranzo_fuori")
     pranzi = [g for g in GIORNI if pranzo_fuori_il(profilo, g)]
-    return Calendario(_settimana(pranzi), profilo.get("giorni_cucina", GIORNI), scelta, flag)
+    return Calendario(_settimana(pranzi), profilo.get("giorni_cucina", GIORNI), scelta, flag, **_quote(profilo))
+
+
+def _quote(profilo):
+    return {'kcal': profilo.get('kcal'), 'quota_minima': profilo.get(FLAG_QUOTA_MINIMA) is True,
+            'senza_spuntini': profilo.get('numero_spuntini') == 0}
+
+
+def con_quota_del_piano(profilo, piano):
+    """Le modifiche tengono la quota, centrale o minima, con cui il piano è nato."""
+    profilo = {k: v for k, v in profilo.items() if k != FLAG_QUOTA_MINIMA}
+    if (piano.get('copertura') or {}).get('quota_pasti') == 'minima':
+        profilo[FLAG_QUOTA_MINIMA] = True
+    return profilo
 
 
 def da_profilo(profilo):
@@ -175,7 +239,7 @@ def da_profilo(profilo):
         stati = {g: stati[str(g)] for g in GIORNI}
     try:
         return Calendario(stati, valore.get('giorni_cucina', profilo.get('giorni_cucina', GIORNI)),
-                          valore.get('scelta', 'tutti'))
+                          valore.get('scelta', 'tutti'), **_quote(profilo))
     except ValueError as exc:
         raise ValueError(f'Calendario non valido. {exc}') from exc
 

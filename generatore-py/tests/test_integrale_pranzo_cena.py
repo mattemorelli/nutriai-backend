@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from quadrio_gen import due_fasi_calcio as df
-from quadrio_gen.calendario import FLAG_SPUNTINI_PASTI_SCELTI
+from quadrio_gen.calendario import FLAG_QUOTA_MINIMA
 
 
 @pytest.mark.parametrize('stati,atteso', [
@@ -27,7 +27,7 @@ def test_integrale_pranzo_cena_richiede_entrambi_i_calendari(monkeypatch, stati,
     out, tentativi = df._integrale_pranzo_cena(richiesta, None, inizio, inizio + 57, 6)
     assert chiamate == [(False, 6), (True, 6)]
     assert [dato['stato'] for dato in tentativi] == stati
-    assert FLAG_SPUNTINI_PASTI_SCELTI not in richiesta['profilo']
+    assert FLAG_QUOTA_MINIMA not in richiesta['profilo']
     if atteso == 'UNKNOWN':
         assert out is None
     elif atteso == 'PIANO':
@@ -47,9 +47,9 @@ def test_nessun_pasto_attivo_non_avvia_integrale(monkeypatch):
         pasti.update(pranzo='fuori', cena='fuori')
     richiesta = {'profilo': {**profilo, 'calendario': calendario},
                  'seme': 101, 'kcal': 2400, 'protein_g_min': 90}
-    monkeypatch.setattr(df, '_precontrollo_spuntini', lambda *args: {
-        'spuntini_aggiunti': False, 'limite_con_spuntini': None,
-        'limite_senza_spuntini': {'impossibile': False, 'minimo_media_kcal': 0},
+    monkeypatch.setattr(df, '_precontrollo_quota', lambda *args: {
+        'quota_minima': False, 'limite_quota_minima': None,
+        'limite_quota_centrale': {'impossibile': False, 'minimo_media_kcal': 0},
     })
 
     def attendi(dati, gradini, *args):

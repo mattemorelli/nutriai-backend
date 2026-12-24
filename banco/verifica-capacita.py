@@ -118,7 +118,7 @@ def richiesta(profilo, seme, proteine, meta):
 
 def controllo(req, cat, *, secondi=capacita_ab.TEMPO_PROVA_S):
     inizio = time.monotonic()
-    out = df._precontrollo_spuntini(req, cat, ab.ultimo_passo(req), inizio + secondi)
+    out = df._precontrollo_quota(req, cat, ab.ultimo_passo(req), inizio + secondi)
     return {**out, 'tempo_s': round(time.monotonic() - inizio, 3)}
 
 
@@ -165,7 +165,7 @@ def verifica(radici, archivi_budget, profili, *, riepiloghi=False):
     falsi = []
     mancanti = []
 
-    def prova_richiesta(file, meta, idp, seme, p, proteine, sostenibili=False, ha_spuntini=None):
+    def prova_richiesta(file, meta, idp, seme, p, proteine, sostenibili=False, minima=None):
         if meta['sha256'] not in cataloghi:
             cataloghi[meta['sha256']] = catalogo(meta)
         cat = cataloghi[meta['sha256']]
@@ -178,9 +178,9 @@ def verifica(radici, archivi_budget, profili, *, riepiloghi=False):
             estesa_attiva = da_profilo(p).scelta != 'tutti' or budget_ab.richiesta(p) is not None
             cache[chiave] = controllo(req, cat, secondi=capacita_ab.TEMPO_PROVA_S if estesa_attiva else 1.2)
         verifica = cache[chiave]
-        senza = verifica['limite_senza_spuntini']
-        con = verifica['limite_con_spuntini']
-        if (con or senza)['impossibile'] or con is not None and senza['impossibile'] and ha_spuntini is False:
+        senza = verifica['limite_quota_centrale']
+        con = verifica['limite_quota_minima']
+        if (con or senza)['impossibile'] or con is not None and senza['impossibile'] and minima is False:
             falsi.append({'file': str(file), 'profilo': idp, 'seme': seme, 'prova': verifica})
 
     def prova(file, meta, idp, seme, piano, profilo, scelta=None, sostenibili=False):
@@ -198,8 +198,8 @@ def verifica(radici, archivi_budget, profili, *, riepiloghi=False):
         if 'attrezzi' not in profilo:
             raise ValueError(f'{file}: attrezzi originali mancanti per {idp}')
         p = profilo_corsa(profilo, piano, scelta)
-        ha_spuntini = any(m.get('tipo') == 'spuntino' for g in piano['giorni'] for m in g['pasti'])
-        prova_richiesta(file, meta, idp, seme, p, piano.get('protein_g_min'), sostenibili, ha_spuntini)
+        minima = (piano.get('copertura') or {}).get('quota_pasti') == 'minima'
+        prova_richiesta(file, meta, idp, seme, p, piano.get('protein_g_min'), sostenibili, minima)
         conti['verificati'] += 1
         cal = piano.get('copertura', {})
         conti['pasti_scelti' if cal.get('scelta', 'tutti') != 'tutti' else 'tutti'] += 1

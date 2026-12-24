@@ -9,6 +9,7 @@ from quadrio_gen.calendario import da_profilo_banco
 from quadrio_gen.formato import piano
 
 FLAG = '_spuntini_pasti_scelti'
+QUOTA = '_quota_minima'
 
 
 @pytest.fixture(scope='module')
@@ -48,36 +49,36 @@ def test_p01_limite_sufficiente_output_invariato(monkeypatch, catalogo, tmp_path
     risultato = df.genera_due_fasi(r, catalogo, log_tempi=str(trace))
     assert json.dumps(risultato) == json.dumps(senza_traccia)
     assert risultato['avvisi'] == []
-    assert 'spuntini_aggiunti' not in risultato['diagnostica']
+    assert 'quota_minima' not in risultato['diagnostica']
     eventi = [json.loads(riga) for riga in trace.read_text().splitlines()]
-    decisione, = [e for e in eventi if e['evento'] == 'precontrollo_spuntini']
-    assert decisione['spuntini_aggiunti'] is False
-    assert not decisione['limite_senza_spuntini']['impossibile']
-    assert decisione['limite_con_spuntini'] is None
+    decisione, = [e for e in eventi if e['evento'] == 'precontrollo_quota']
+    assert decisione['quota_minima'] is False
+    assert not decisione['limite_quota_centrale']['impossibile']
+    assert decisione['limite_quota_minima'] is None
 
 
 @pytest.mark.parametrize('id_profilo,scelta,kcal,criterio,step', [
-    ('P13', 'pranzo_e_cena', 2900, 'media_settimanale', 6),
-    ('P25', 'solo_cena', 3200, 'giorno', 6),
-    ('P13', 'pranzo_e_cena', 3900, 'media_settimanale', 7),
+    ('P13', 'pranzo_e_cena', 5000, 'media_settimanale', 7),
+    ('P20', 'solo_pranzo', 5000, 'media_settimanale', 7),
+    ('P13', 'solo_colazione', 4200, 'media_settimanale', 7),
 ])
-def test_limite_attiva_tutti_i_gradini(monkeypatch, catalogo, id_profilo, scelta, kcal, criterio, step):
+def test_limite_porta_tutti_i_gradini_alla_quota_minima(monkeypatch, catalogo, id_profilo, scelta, kcal, criterio, step):
     r = richiesta(id_profilo, scelta)
     r['kcal'] = kcal
 
     def verifica(req, gradini):
-        assert req['profilo'][FLAG] is True
+        assert req['profilo'][QUOTA] is True
         assert max(s for s, _ in gradini) == step
-        assert json.loads(json.dumps(req))['profilo'][FLAG] is True
+        assert json.loads(json.dumps(req))['profilo'][QUOTA] is True
 
     sostituisci_gradini(monkeypatch, verifica)
     risultato = df.genera_due_fasi(r, catalogo)
     diag = risultato['diagnostica']
-    assert diag['spuntini_aggiunti'] is True
-    assert diag['limite_senza_spuntini']['criterio'] == criterio
-    assert not diag['limite_con_spuntini']['impossibile']
-    assert FLAG not in r['profilo']
-    assert FLAG not in json.dumps(risultato)
+    assert diag['quota_minima'] is True
+    assert diag['limite_quota_centrale']['criterio'] == criterio
+    assert not diag['limite_quota_minima']['impossibile']
+    assert QUOTA not in r['profilo']
+    assert f'"{QUOTA}"' not in json.dumps(risultato)
 
 
 @pytest.mark.parametrize('kcal,minimo,massimo', [(3199, 0, 2), (3200, 0, 3), (3299, 0, 3), (3300, 2, 3)])
@@ -97,7 +98,7 @@ def test_soglie_slot_e_giorni_attivi(catalogo, kcal, minimo, massimo):
                        for c in w.m.proto.constraints)
 
 
-def test_impossibile_anche_con_spuntini_chiude_senza_gradini(monkeypatch, catalogo):
+def test_impossibile_anche_con_la_quota_minima_chiude_senza_gradini(monkeypatch, catalogo):
     r = richiesta('P13', 'pranzo_e_cena')
     # Le esclusioni lasciano il catalogo reale senza ricette per questo profilo.
     r['profilo']['vincoli'] = [{'tipo': 'allergia', 'alimento': fid} for fid in catalogo.foods]
@@ -109,11 +110,11 @@ def test_impossibile_anche_con_spuntini_chiude_senza_gradini(monkeypatch, catalo
     assert motivo['codice'] == 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI'
     assert motivo['frase'] and motivo['frase_en']
     assert motivo['kcal_massime_giorno'] == motivo['kcal_massime_media_settimana'] == 0
-    assert motivo['kcal_minime_richieste'] == 2088
-    assert motivo['modalita_spuntini'] is True
+    assert motivo['kcal_minime_richieste'] == pytest.approx(2900*.9*.56)
+    assert motivo['quota_minima_provata'] is True
     diag = risultato['diagnostica']
-    assert diag['spuntini_aggiunti'] is False
-    assert diag['limite_senza_spuntini']['impossibile'] and diag['limite_con_spuntini']['impossibile']
+    assert diag['quota_minima'] is False
+    assert diag['limite_quota_centrale']['impossibile'] and diag['limite_quota_minima']['impossibile']
     assert FLAG not in json.dumps(risultato)
 
 
@@ -123,7 +124,7 @@ def test_tutti_salta_precontrollo_e_conserva_output(monkeypatch, catalogo):
     sostituisci_gradini(monkeypatch, lambda req, _: None)
     risultato = df.genera_due_fasi(r, catalogo)
     assert risultato['avvisi'] == []
-    assert 'spuntini_aggiunti' not in risultato['diagnostica']
+    assert 'quota_minima' not in risultato['diagnostica']
     cat, profilo, componenti = servizio_ab.prepara_richiesta(r, catalogo)
     with ab.contesto(profilo, 0, componenti):
         assert (R.SPUNTINI_MIN, R.SPUNTINI_MAX) == (0, 2)
@@ -166,7 +167,7 @@ def test_piano_con_spuntino_e_ricontrollo_senza_modalita(catalogo):
         avviso, = [a for a in risultato['avvisi'] if isinstance(a, dict) and a.get('codice') == 'SPUNTINO_AGGIUNTO']
         assert avviso['frase'] and avviso['frase_en']
         assert FLAG not in json.dumps(risultato)
-        assert risultato['copertura']['giorni'][0]['quota'] == 0.2
+        assert risultato['copertura']['giorni'][0]['quota'] == 0.17
         senza_modalita = {k: v for k, v in profilo.items() if k != FLAG}
         with pytest.raises(ValueError, match='spuntino non richiesto'):
             piano(cat, scelte, r['seme'], None, False, None, [], senza_modalita, r['kcal'])
