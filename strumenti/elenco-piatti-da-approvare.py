@@ -19,13 +19,17 @@ def main():
     for r in tabelle['categorie_alimenti']:
         if r['categoria'] in allergeni:
             di_cibo.setdefault(r['food_id'], []).append(r['categoria'])
-    piatti = json.loads(NUOVI.read_text())['piatti']
+    overlay = json.loads(NUOVI.read_text())
+    piatti = overlay['piatti']
     registro = {r['nome']: r for r in json.loads(REGISTRO.read_text())}
     tolti = [r for r in registro.values() if r['esito'] == 'tolto']
     righe = ['# Piatti nuovi da approvare', '',
              f'{len(piatti)} piatti, solo nella copia locale del catalogo. Su Supabase non è stato scritto niente.',
              'Per ognuno ho aperto e letto le ricette dei link. I passaggi sono riscritti da noi.',
              'Le dosi sono quelle della ricetta base per una persona: il generatore le adatta entro i limiti.', '']
+    righe += [f"## Alimenti nuovi ({len(overlay.get('alimenti_nuovi', {}))})", '']
+    righe += [f"- [ ] **{cibi[i]['name_it']}** — {cibi[i]['kcal_100g']:g} kcal ogni 100 g, valori ufficiali USDA. [Scheda]({a['fonte']})"
+              for i, a in overlay.get('alimenti_nuovi', {}).items()] + ['']
     for pasto, titolo in TITOLI.items():
         righe += [f'## {titolo}', '']
         for p in (p for p in piatti if p['meal_slot'] == pasto):
@@ -38,7 +42,7 @@ def main():
             righe.append(f"- [ ] **{p['name']}** — {kcal:.0f} kcal, {p['prep_min']} min. {nomi}. "
                          f"Allergeni: {', '.join(presenti) or 'nessuno'}. Differenze: {r['differenze']}{serve} Lette: {link}")
         righe.append('')
-    assert sum(r.startswith('- [ ]') for r in righe) == len(piatti), 'Pasto senza titolo'
+    assert sum(r.startswith('- [ ]') for r in righe) == len(piatti) + len(overlay.get('alimenti_nuovi', {})), 'Pasto senza titolo'
     righe += [f'## Tolti ({len(tolti)})', '']
     righe += [f"- {r['nome']}: {r['motivo'][0].lower()}{r['motivo'][1:]}" + (f" Al suo posto: {r['al_suo_posto']}." if r.get('al_suo_posto') else '') for r in tolti]
     NOTA.write_text('\n'.join(righe) + '\n')

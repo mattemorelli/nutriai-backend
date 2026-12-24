@@ -93,7 +93,7 @@
  {
   "id": "1fe40294-9698-548f-b25d-3a65cda62593",
   "nome": "Couscous con tonno e ceci",
-  "esito": "tenuto",
+  "esito": "corretto",
   "motivo": "Piatto vero, fonti lette.",
   "fonti": [
    {
@@ -128,7 +128,7 @@
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Tolta la scamorza della prima fonte.",
+  "differenze": "Tolta la scamorza della prima fonte. Dosi riportate alle proporzioni della fonte.",
   "casi": {},
   "spiegazione": "Le fonti contano anche il raffreddamento; il couscous si reidrata in 5 minuti."
  },
@@ -715,7 +715,7 @@
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Tolte le uova sode e la cipolla della seconda fonte.",
+  "differenze": "Tolte le uova sode e la cipolla della seconda fonte. Dosi riportate alle proporzioni della fonte.",
   "casi": {}
  },
  {
@@ -1676,7 +1676,7 @@
  {
   "id": "c5168151-500c-56f9-9f37-693fee7914a5",
   "nome": "Pasta con sgombro e pomodorini",
-  "esito": "tenuto",
+  "esito": "corretto",
   "motivo": "Piatto vero, fonti lette.",
   "fonti": [
    {
@@ -1715,7 +1715,7 @@
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Tolte le olive.",
+  "differenze": "Tolte le olive. Dosi riportate alle proporzioni della fonte.",
   "casi": {}
  },
  {
@@ -2351,7 +2351,7 @@
  {
   "id": "cd597639-1cc8-540b-b3e9-effca5615de3",
   "nome": "Riso con salmone e zucchine",
-  "esito": "tenuto",
+  "esito": "corretto",
   "motivo": "Piatto vero, fonti lette.",
   "fonti": [
    {
@@ -2387,7 +2387,7 @@
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Senza burro e senza le mandorle della seconda fonte.",
+  "differenze": "Senza burro e senza le mandorle della seconda fonte. Dosi riportate alle proporzioni della fonte.",
   "casi": {},
   "spiegazione": "Il riso si lessa mentre si cuoce il condimento, invece di fare il risotto."
  },
@@ -2485,7 +2485,7 @@
  {
   "id": "40b22512-3898-5323-9482-546b8d292bf5",
   "nome": "Riso e lenticchie",
-  "esito": "tenuto",
+  "esito": "corretto",
   "motivo": "Piatto vero, fonti lette.",
   "fonti": [
    {
@@ -2521,7 +2521,7 @@
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Nessuna, a parte le dosi: la passata è nella seconda fonte.",
+  "differenze": "Nessuna, a parte le dosi: la passata è nella seconda fonte. Dosi riportate alle proporzioni della fonte.",
   "casi": {},
   "spiegazione": "Lenticchie già cotte: resta solo la cottura del riso. Calorie: la fonte dichiara 292 kcal a porzione, noi 689, ricalcolate dagli ingredienti. La fonte dà 45-50 g di cereali a testa, noi 100 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
@@ -2570,7 +2570,7 @@
  {
   "id": "e4c52d29-31bb-53be-81a5-136fab5beb11",
   "nome": "Riso e piselli",
-  "esito": "tenuto",
+  "esito": "corretto",
   "motivo": "Piatto vero, fonti lette.",
   "fonti": [
    {
@@ -2606,7 +2606,7 @@
     "letta_il": "2026-12-24"
    }
   ],
-  "differenze": "Olio al posto del burro.",
+  "differenze": "Olio al posto del burro. Dosi riportate alle proporzioni della fonte.",
   "casi": {}
  },
  {
@@ -3591,5 +3591,2220 @@
   "differenze": "",
   "casi": {},
   "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html"
+ },
+ {
+  "id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+  "nome": "Pasta con ceci e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/",
+    "titolo": "Pasta ceci e pomodorini",
+    "ingredienti_letti": [
+     "200 g pomodorini ciliegino",
+     "160 g mezze maniche rigate",
+     "100 g ceci in scatola (sgocciolati)",
+     "1 spicchio aglio",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale",
+     "Qualche foglia basilico"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/",
+    "titolo": "Pasta fredda con ceci, pomodorini e olive",
+    "ingredienti_letti": [
+     "350 gr di pasta (fusilli o penne)",
+     "1 scatola di ceci",
+     "50 gr di olive nere snocciolate",
+     "200 gr di pomodorini",
+     "Sale q.b.",
+     "Pepe q.b.",
+     "4 cucchiai di olio di oliva",
+     "Basilico fresco q.b."
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Aglio tolto; più ceci per porzione.",
+  "casi": {},
+  "spiegazione": "Porzione da piatto unico di 90 g di pasta e più ceci; la seconda fonte dichiara 400 kcal per una porzione più piccola e fredda."
+ },
+ {
+  "id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+  "nome": "Pasta con ceci e spinaci",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/",
+    "titolo": "PASTA CECI E SPINACI Veloce e Vegana",
+    "ingredienti_letti": [
+     "160 g pasta corta",
+     "1 cipolla dorata",
+     "200 g ceci cotti",
+     "50 ml passata di pomodoro",
+     "50 g spinaci in foglie",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale fino"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-pasta-zucca-ceci-spinaci/",
+    "titolo": "Pasta zucca, ceci e spinaci",
+    "ingredienti_letti": [
+     "140 g pasta integrale",
+     "10 ml olio extravergine d'oliva (2 cucchiaini dosatori)",
+     "1 spicchio aglio",
+     "Qualche foglia salvia (o un po' di salvia secca)",
+     "400 g zucca (con tutta la buccia)",
+     "225 g ceci cotti",
+     "300 ml brodo vegetale",
+     "400 g spinaci (freschi o surgelati)",
+     "q.b. sale",
+     "Punti per porzione = 11 punti WW"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Come la prima fonte; la seconda ha anche la zucca, qui tolta. Più spinaci della prima, come nella seconda.",
+  "casi": {}
+ },
+ {
+  "id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+  "nome": "Pasta fredda con ceci, pomodorini e olive",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/",
+    "titolo": "Pasta fredda con ceci, pomodorini e olive",
+    "ingredienti_letti": [
+     "350 gr di pasta (fusilli o penne)",
+     "1 scatola di ceci",
+     "50 gr di olive nere snocciolate",
+     "200 gr di pomodorini",
+     "Sale q.b.",
+     "Pepe q.b.",
+     "4 cucchiai di olio di oliva",
+     "Basilico fresco q.b."
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconlucy/ricetta-pasta-fredda-con-ceci-pomodorini-e-olive/",
+    "titolo": "Pasta fredda con ceci pomodorini e olive",
+    "ingredienti_letti": [
+     "240 g pasta",
+     "20 olive nere",
+     "12 pomodorini datterini",
+     "250 g ceci in scatola (già lessati e sgocciolati)",
+     "10 capperi sotto sale",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 26,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/chezbibia/ricetta-pasta-e-ceci-estiva/",
+    "titolo": "Pasta e ceci estiva",
+    "ingredienti_letti": [
+     "350 g pasta",
+     "150 g ceci (precotti)",
+     "200 g pomodorini",
+     "50 g olive",
+     "rucola",
+     "olio extravergine d'oliva",
+     "sale"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Capperi tolti; più ceci per porzione.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce.",
+  "non_doppione": "Piatto freddo con olive, da portare via; l'altro è caldo con i pomodorini saltati."
+ },
+ {
+  "id": "5be211d4-bd12-5060-b570-3ec53b1432be",
+  "nome": "Pasta fredda con lenticchie e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
+    "titolo": "PASTA FREDDA CON LENTICCHIE",
+    "ingredienti_letti": [
+     "300 g mezze maniche rigate",
+     "1 barattolo di lenticchie da 400 g",
+     "30 pomodorini",
+     "peperoncino",
+     "50 g formaggio pecorino",
+     "4 cucchiai olio d'oliva",
+     "foglie di basilico",
+     "sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.salepepe.it/ricette/primi/pasta-secca/penne-o-pennette/pasta-farro-lenticchie-pomodorini/",
+    "titolo": "La pasta di farro con lenticchie e pomodorini",
+    "ingredienti_letti": [
+     "Q.b. Pepe",
+     "500 Grammi Pomodorini ciliegia",
+     "Q.b. Sale",
+     "1 Cipolla",
+     "150 Grammi Lenticchie secche",
+     "Q.b. Olio di oliva extravergine",
+     "1 Mazzetto Prezzemolo",
+     "Q.b. Ricotta dura",
+     "2 Acciughe o alici",
+     "1 Spicchio Aglio"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza pecorino e senza peperoncino, più lenticchie per porzione.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce.",
+  "non_doppione": "Insalata di pasta fredda con pomodorini freschi; l'altro è un ragù caldo con la passata."
+ },
+ {
+  "id": "1df20720-21db-5b62-91bd-f123e6c16172",
+  "nome": "Frullato di banana e cacao con soia",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/frullato-banana-e-cacao/",
+    "titolo": "Frullato banana e cacao con yogurt",
+    "ingredienti_letti": [
+     "1 banana",
+     "125 ml latte di soia (senza zuccheri)",
+     "125 ml yogurt di soia (senza zuccheri)",
+     "1 cucchiaino sciroppo di agave (o di acero)",
+     "1/2 cucchiaino cacao amaro in polvere (per spolverizzare)",
+     "Punti per porzione = 1 punto WW"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza sciroppo di agave.",
+  "casi": {}
+ },
+ {
+  "id": "642dde9b-87cc-5aec-94df-22392c7c269f",
+  "nome": "Yogurt di soia con banana",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.donnaglamour.it/idee-per-una-colazione-vegana/benessere/",
+    "titolo": "Colazione vegana: 5 idee per una colazione gustosa",
+    "frasi_lette": [
+     "Un'idea golosa per una colazione vegana è lo yogurt di soia con l'aggiunta di frutta fresca di stagione tagliata a cubetti."
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte dice frutta fresca di stagione: qui banana.",
+  "casi": {}
+ },
+ {
+  "id": "cc2daa44-e295-5c39-94cc-5cb8dee82807",
+  "nome": "Latte di soia con fiocchi di mais",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i",
+     "Sabato: latte fresco e cereali: privilegia quelli semplici (riso soffiato per esempio)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte dice latte e cereali: qui bevanda di soia per chi non prende latte.",
+  "casi": {}
+ },
+ {
+  "id": "a9eec3a6-9704-5414-8e10-fe6e132aabae",
+  "nome": "Pane guttiau",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pane-guttiau.htm",
+    "titolo": "Pane guttiau",
+    "ingredienti_letti": [
+     "150 gr di pane carasau",
+     "olio di oliva",
+     "sale",
+     "rosmarino"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza rosmarino.",
+  "casi": {}
+ },
+ {
+  "id": "9186d59b-7903-52f5-a1bc-b884e150bfb1",
+  "nome": "Pane e olio",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/",
+    "titolo": "Perché mangiare pane e olio a merenda fa bene",
+    "frasi_lette": [
+     "La merenda della nonna, fatta di pane e olio, si riconferma essere la migliore merenda da offrire ai nostri bimbi."
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna: pane e olio.",
+  "casi": {}
+ },
+ {
+  "id": "7d19e6c5-0575-5869-8093-1c04b51e80e7",
+  "nome": "Gallette di riso con marmellata",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/",
+    "titolo": "Dieta delle gallette di riso per dimagrire subito: menù",
+    "frasi_lette": [
+     "un cucchiaio di marmellata di frutta o formaggio a pasta dura magro"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna: gallette e un cucchiaio di marmellata.",
+  "casi": {},
+  "non_doppione": "Gallette di riso, non fette biscottate: vanno bene anche senza glutine."
+ },
+ {
+  "id": "d080940b-f373-52b2-abfd-845f221bd52a",
+  "nome": "Crêpes vegane di riso con banana",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+    "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
+    "ingredienti_letti": [
+     "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
+     "100 g di farina di riso",
+     "100 ml di latte di riso",
+     "100 ml di acqua",
+     "1 pizzico di sale o 1 cucchiaio di zucchero"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/",
+    "titolo": "Crepe vegan senza glutine con crema light",
+    "ingredienti_letti": [
+     "30 g Farina di riso",
+     "30 g Bevanda di riso s.z. o latte p.s",
+     "Q.B. q.b. Acqua frizzante",
+     "5 g Cacao amaro in polvere",
+     "Dolcificante a piacere",
+     "q.b. essenza di vaniglia",
+     "100 ml Bevanda di riso s.z. o latte p.s.",
+     "10 g Amido di mais (maizena)",
+     "dolcificante e aroma a piacere",
+     "2 fette Ananas",
+     "1 cucchiaio Sciroppo d'acero 0 o miele",
+     "A piacere Cannella in polvere"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/",
+    "titolo": "Crepes 2 ingredienti",
+    "ingredienti_letti": [
+     "100 g farina 00",
+     "250 ml latte di riso (o latte di soia)"
+    ],
+    "minuti": 17,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/crepes-senza-uova-con-banane-caramellate-ricetta/",
+    "titolo": "Crêpes senza uova con banane caramellate",
+    "ingredienti_letti": [
+     "Farina 0 120 g",
+     "Latte intero 270 g",
+     "Olio evo 1 Cucchiaio",
+     "Zucchero di canna grezzo 2 Cucchiai",
+     "Sale 1 Pizzico",
+     "Burro 30 g",
+     "Zucchero di canna grezzo 80 g",
+     "Banana 2",
+     "Lime succo 2 Cucchiai",
+     "Sale 1 Pizzico",
+     "Yogurt greco 200 g",
+     "Cocco rapè 2 Cucchiai",
+     "Lime non trattato 1"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Impasto delle prime tre fonti (farina di riso e bevanda vegetale); banana della quarta, senza caramello.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "805f5fda-e145-53c5-b42c-c4c7e61a6a1d",
+  "nome": "Crêpes vegane di riso con mele e cannella",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+    "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
+    "ingredienti_letti": [
+     "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
+     "100 g di farina di riso",
+     "100 ml di latte di riso",
+     "100 ml di acqua",
+     "1 pizzico di sale o 1 cucchiaio di zucchero"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/",
+    "titolo": "Crepe vegan senza glutine con crema light",
+    "ingredienti_letti": [
+     "30 g Farina di riso",
+     "30 g Bevanda di riso s.z. o latte p.s",
+     "Q.B. q.b. Acqua frizzante",
+     "5 g Cacao amaro in polvere",
+     "Dolcificante a piacere",
+     "q.b. essenza di vaniglia",
+     "100 ml Bevanda di riso s.z. o latte p.s.",
+     "10 g Amido di mais (maizena)",
+     "dolcificante e aroma a piacere",
+     "2 fette Ananas",
+     "1 cucchiaio Sciroppo d'acero 0 o miele",
+     "A piacere Cannella in polvere"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/",
+    "titolo": "Crepes 2 ingredienti",
+    "ingredienti_letti": [
+     "100 g farina 00",
+     "250 ml latte di riso (o latte di soia)"
+    ],
+    "minuti": 17,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/crepes-alle-mele-ricetta/",
+    "titolo": "Crêpes alle mele: la ricetta del dessert semplice e delizioso",
+    "ingredienti_letti": [
+     "Farina, 150 gr",
+     "Zucchero, 30 gr",
+     "Latte, 250 ml",
+     "Uova, 2",
+     "Mele, 3",
+     "Zucchero, 2 cucchiai",
+     "Cannella in polvere, 1 cucchiaino",
+     "Confettura di albicocche, q.b.",
+     "Zucchero a velo, q.b.",
+     "Burro, q.b."
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Impasto delle prime tre fonti; mele e cannella della quarta, senza zucchero in più.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "769203fb-f879-5afa-b6bf-48dd8dbabd89",
+  "nome": "Crêpes di riso al latte di mandorla con banana",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+    "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
+    "ingredienti_letti": [
+     "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
+     "100 g di farina di riso",
+     "100 ml di latte di riso",
+     "100 ml di acqua",
+     "1 pizzico di sale o 1 cucchiaio di zucchero"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-crepes-senza-uova/",
+    "titolo": "CREPES (crespelle) SENZA UOVA E SENZA LATTOSIO",
+    "frasi_lette": [
+     "in caso di intolleranza al lattosio o di ospiti vegani è possibile sostituirlo con una bevanda vegetale come soia o mandorle"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/",
+    "titolo": "Crepes 2 ingredienti",
+    "ingredienti_letti": [
+     "100 g farina 00",
+     "250 ml latte di riso (o latte di soia)"
+    ],
+    "minuti": 17,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/crepes-senza-uova-con-banane-caramellate-ricetta/",
+    "titolo": "Crêpes senza uova con banane caramellate",
+    "ingredienti_letti": [
+     "Farina 0 120 g",
+     "Latte intero 270 g",
+     "Olio evo 1 Cucchiaio",
+     "Zucchero di canna grezzo 2 Cucchiai",
+     "Sale 1 Pizzico",
+     "Burro 30 g",
+     "Zucchero di canna grezzo 80 g",
+     "Banana 2",
+     "Lime succo 2 Cucchiai",
+     "Sale 1 Pizzico",
+     "Yogurt greco 200 g",
+     "Cocco rapè 2 Cucchiai",
+     "Lime non trattato 1"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessun uovo come le prime tre fonti, farina di riso come la prima e la terza; la seconda indica la bevanda di mandorla al posto del latte. Banana della quarta, senza caramello.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "29f89011-830f-59a6-8f3a-d76693694082",
+  "nome": "Crêpes di riso al latte di mandorla con mele e cannella",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+    "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
+    "ingredienti_letti": [
+     "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
+     "100 g di farina di riso",
+     "100 ml di latte di riso",
+     "100 ml di acqua",
+     "1 pizzico di sale o 1 cucchiaio di zucchero"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-crepes-senza-uova/",
+    "titolo": "CREPES (crespelle) SENZA UOVA E SENZA LATTOSIO",
+    "frasi_lette": [
+     "in caso di intolleranza al lattosio o di ospiti vegani è possibile sostituirlo con una bevanda vegetale come soia o mandorle"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/",
+    "titolo": "Crepes 2 ingredienti",
+    "ingredienti_letti": [
+     "100 g farina 00",
+     "250 ml latte di riso (o latte di soia)"
+    ],
+    "minuti": 17,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/crepes-alle-mele-ricetta/",
+    "titolo": "Crêpes alle mele: la ricetta del dessert semplice e delizioso",
+    "ingredienti_letti": [
+     "Farina, 150 gr",
+     "Zucchero, 30 gr",
+     "Latte, 250 ml",
+     "Uova, 2",
+     "Mele, 3",
+     "Zucchero, 2 cucchiai",
+     "Cannella in polvere, 1 cucchiaino",
+     "Confettura di albicocche, q.b.",
+     "Zucchero a velo, q.b.",
+     "Burro, q.b."
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessun uovo come le prime tre fonti, farina di riso come la prima e la terza; la seconda indica la bevanda di mandorla al posto del latte. Mele e cannella della quarta.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "7c07063e-2d99-534e-9001-cbd9613d21b7",
+  "nome": "Crêpes vegane al cacao con banana",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-crepes-vegane-al-cacao/",
+    "titolo": "CREPES VEGAN AL CACAO Senza Burro,Uova E Zucchero",
+    "ingredienti_letti": [
+     "300 ml latte di soia",
+     "100 g farina",
+     "30 g cacao amaro in polvere",
+     "frutta fresca per guarnire (mirtilli, lamponi, fragole...)",
+     "yogurt vegetale (o spalmabile)"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.vegolosi.it/ricette-vegane/crepes-vegane/",
+    "titolo": "Crepes vegane dolci e salate: la ricetta base",
+    "ingredienti_letti": [
+     "140 g di farina di integrale",
+     "350 ml di latte di soia",
+     "un pizzico di sale",
+     "30 g di zucchero di canna (solo per la versione dolce)",
+     "olio di semi",
+     "Padella antiaderente di 20 cm di diametro"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte dice frutta fresca per guarnire: qui banana.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "407b803c-61a7-5462-acd8-3056a73360ef",
+  "nome": "Crêpes vegane di riso al cacao con banana",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/",
+    "titolo": "Crepe vegan senza glutine con crema light",
+    "ingredienti_letti": [
+     "30 g Farina di riso",
+     "30 g Bevanda di riso s.z. o latte p.s",
+     "Q.B. q.b. Acqua frizzante",
+     "5 g Cacao amaro in polvere",
+     "Dolcificante a piacere",
+     "q.b. essenza di vaniglia",
+     "100 ml Bevanda di riso s.z. o latte p.s.",
+     "10 g Amido di mais (maizena)",
+     "dolcificante e aroma a piacere",
+     "2 fette Ananas",
+     "1 cucchiaio Sciroppo d'acero 0 o miele",
+     "A piacere Cannella in polvere"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+    "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
+    "ingredienti_letti": [
+     "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
+     "100 g di farina di riso",
+     "100 ml di latte di riso",
+     "100 ml di acqua",
+     "1 pizzico di sale o 1 cucchiaio di zucchero"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-crepes-vegane-al-cacao/",
+    "titolo": "CREPES VEGAN AL CACAO Senza Burro,Uova E Zucchero",
+    "ingredienti_letti": [
+     "300 ml latte di soia",
+     "100 g farina",
+     "30 g cacao amaro in polvere",
+     "frutta fresca per guarnire (mirtilli, lamponi, fragole...)",
+     "yogurt vegetale (o spalmabile)"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Farina di riso e cacao come la prima fonte; frutta fresca come la terza, qui banana.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+  "nome": "Pancake alle mele",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pancakes-alle-mele.htm",
+    "titolo": "Pancakes alle mele",
+    "ingredienti_letti": [
+     "200 gr di farina",
+     "50 gr di zucchero",
+     "1 cucchiaino di lievito per dolci",
+     "1 pizzico di sale",
+     "1 pizzico di cannella",
+     "1 uovo",
+     "220 ml di latte",
+     "20 gr di burro",
+     "2 mele"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://primochef.it/pancake-alle-mele/ricette/",
+    "titolo": "Pancake alle mele",
+    "ingredienti_letti": [
+     "2 Uova",
+     "50 g Zucchero semolato",
+     "50 ml Latte intero",
+     "30 ml Olio di semi",
+     "150 g Farina 00",
+     "1/2 bustina Lievito per dolci",
+     "100 g Mele",
+     "1/2 cucchiaino Cannella in polvere (facoltativa)",
+     "q.b. Olio di semi",
+     "q.b. Sciroppo d'acero"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/pancake-alle-mele-la-ricetta-del-dolce-dal-gusto-delicato/",
+    "titolo": "Pancake alle mele: la ricetta del dolce dal gusto delicato",
+    "ingredienti_letti": [
+     "Uova, 1",
+     "Zucchero, 2 cucchiai",
+     "Latte, 250 ml",
+     "Farina, 200 g",
+     "Vanillina, 3 g",
+     "Lievito in polvere per dolci, 1 cucchiaino",
+     "Cannella, q.b.",
+     "Mele, 2",
+     "Fragole, q.b.",
+     "Crema di nocciole, q.b.",
+     "Granella di nocciole, q.b.",
+     "Cioccolato bianco, q.b."
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Olio al posto del burro, meno zucchero.",
+  "casi": {},
+  "spiegazione": "Dose per una persona, una sola padellata."
+ },
+ {
+  "id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
+  "nome": "Pancake alla banana",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/",
+    "titolo": "Pancake alla banana",
+    "ingredienti_letti": [
+     "1 banana (matura, pari a 130 g di polpa)",
+     "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
+     "35 ml latte (vaccino o vegetale)",
+     "1 uovo (medio)",
+     "1 pizzico cannella in polvere",
+     "1/2 cucchiaino scorza di limone (grattugiata)",
+     "1 cucchiaino lievito in polvere per dolci",
+     "1 filo olio di semi di girasole (oppure una noce di burro)",
+     "q.b. sciroppo di acero"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/",
+    "titolo": "Pancake alla banana",
+    "ingredienti_letti": [
+     "banane 2",
+     "uova 2",
+     "zucchero 100 g",
+     "latte 500 ml",
+     "farina 400 g",
+     "lievito per dolci 0,5 bustina",
+     "cannella in polvere",
+     "burro",
+     "banane",
+     "cioccolato in scaglie",
+     "miele"
+    ],
+    "minuti": 21,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Senza scorza di limone.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+  "nome": "Pancake alla ricotta",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-ricotta/",
+    "titolo": "Pancake alla ricotta",
+    "ingredienti_letti": [
+     "uova 2",
+     "ricotta 250 g",
+     "latte 100 ml",
+     "zucchero 40 g",
+     "farina 00 100 g",
+     "lievito per dolci 8 g",
+     "burro"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pancake-alla-ricotta.htm",
+    "titolo": "Pancake alla ricotta",
+    "ingredienti_letti": [
+     "2 uova",
+     "200 ml di latte",
+     "200 gr di ricotta",
+     "100 gr di zucchero",
+     "200 gr di farina 00",
+     "1 biccia di limone grattugiata",
+     "1 cucchiaino di lievito per dolci",
+     "burro per la cottura"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Meno zucchero, olio al posto del burro.",
+  "casi": {},
+  "spiegazione": "Dose per una persona, una sola padellata."
+ },
+ {
+  "id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+  "nome": "Pasta fredda con borlotti, carote e rucola",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
+    "titolo": "Pasta e fagioli fredda",
+    "ingredienti_letti": [
+     "160 g pasta",
+     "230 g fagioli borlotti in scatola",
+     "1 carota",
+     "1 costa sedano",
+     "Mezza cipolla",
+     "rucola (a piacere)",
+     "olio extravergine d'oliva",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-con-fagioli-e-verdure/",
+    "titolo": "Pasta fredda con fagioli e verdure",
+    "ingredienti_letti": [
+     "150 g pasta corta",
+     "100 g fagioli borlotti in scatola",
+     "2 zucchine",
+     "1 cipolla rossa fresca",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/pasta-fredda-con-fagioli-e-tonno/",
+    "titolo": "Pasta fredda con fagioli e tonno",
+    "ingredienti_letti": [
+     "320 g di pasta corta",
+     "160 g di tonno all’olio di oliva",
+     "150 g di fagioli borlotti precotti",
+     "150 g di formaggio tipo Asiago",
+     "100 g di pomodorini ciliegino"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza sedano; le altre due fonti confermano la pasta fredda con borlotti.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce. La fonte dichiara 222 kcal per una porzione più piccola."
+ },
+ {
+  "id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+  "nome": "Pasta fredda con cannellini, pomodorini e limone",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.melarossa.it/?p=126855",
+    "titolo": "Pasta fredda con pomodori secchi, cannellini e limone",
+    "ingredienti_letti": [
+     "280 g tortiglioni",
+     "240 g cannellini (già lessati)",
+     "2 limone ((per la scorza grattugiata))",
+     "80 g pomodori secchi",
+     "2 cucchiai di aceto di mele",
+     "4 cucchiai d'olio extravergine di oliva",
+     "sale (q.b.)",
+     "pepe (q.b.)",
+     "timo fresco (q.b.)"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+    "titolo": "PASTA CON POMODORINI E CANNELLINI Piatto Unico 100% Vegetale",
+    "ingredienti_letti": [
+     "300 g pomodorini",
+     "200 g fagioli cannellini",
+     "160 g pasta",
+     "q.b. olio extravergine d'oliva",
+     "1 spicchio aglio"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pasta-e-fagioli-e-pomodorini.htm",
+    "titolo": "Pasta e fagioli e pomodorini",
+    "ingredienti_letti": [
+     "450 gr di fagioli cannellini già cotti",
+     "320 gr di pasta tipo gnocchetti sardi",
+     "400 gr di pomodorini",
+     "1/2 cipolla",
+     "prezzemolo",
+     "basilico",
+     "sale",
+     "pepe",
+     "olio di oliva extravergine"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pomodorini freschi (come nelle altre due fonti) al posto di quelli secchi.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce.",
+  "non_doppione": "Insalata di pasta fredda al limone; gli altri due sono piatti caldi."
+ },
+ {
+  "id": "5875c610-b217-5278-a06e-b3a898a3537e",
+  "nome": "Pasta fredda con tofu, pomodorini e olive",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
+    "titolo": "Pasta fredda vegana con tofu e pomodorini: cremosa, fresca e pronta in pochi minuti",
+    "ingredienti_letti": [
+     "300 g pasta",
+     "200 g tofu",
+     "200 g pomodorini",
+     "1 mazzetto prezzemolo",
+     "aglio",
+     "olio extravergine d'oliva",
+     "sale",
+     "50 g olive"
+    ],
+    "minuti": 18,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-spaghetti-con-pomodorini-e-tofu/",
+    "titolo": "SPAGHETTI CON POMODORINI E TOFU",
+    "ingredienti_letti": [
+     "200 g semola rimacinata di grano duro",
+     "20 g basilico",
+     "1 cucchiaino olio extravergine d'oliva",
+     "60 ml acqua",
+     "200 g pomodorini",
+     "50 g tofu vellutato (silken tofu)",
+     "q.b. olio extravergine d'oliva",
+     "sale fino (no svezzamento)"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tofu compatto; aglio tolto.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce."
+ },
+ {
+  "id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+  "nome": "Pancake alle mele e noci",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ledolcezzedimammanene/ricetta-pancake-alle-mele-con-noci-e-miele/",
+    "titolo": "PANCAKE ALLE MELE CON NOCI E MIELE",
+    "ingredienti_letti": [
+     "115 g latte",
+     "100 g farina 00",
+     "30 g zucchero",
+     "10 g olio di semi di girasole",
+     "1 uovo",
+     "1 cucchiaino lievito in polvere per dolci",
+     "1 cucchiaino cannella in polvere",
+     "1 cucchiaio succo di limone",
+     "1 mela (circa 100 grammi)",
+     "q.b. miele millefiori (a piacere)",
+     "q.b. gherigli di noci (a piacere)"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.buttalapasta.it/ricette/ricetta-pancakes-di-noci-e-mele/27912/",
+    "titolo": "Pancakes di noci e mele",
+    "ingredienti_letti": [
+     "450 gr di farina",
+     "200 gr di farina d'avena",
+     "2 cucchiaini di lievito e di bicarbonato di sodio",
+     "Mezzo cucchiaino di sale",
+     "500 ml di latte",
+     "1 cucchiaino di aroma vaniglia",
+     "2 cucchiai di succo di limone fresco",
+     "Mezzo cucchiaino di scorza di limone",
+     "3 uova",
+     "200 ml di panna",
+     "100 gr di noci pecan tritate",
+     "2 mele tritate",
+     "100 gr di uvetta"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Senza miele e senza zucchero.",
+  "casi": {},
+  "spiegazione": "Porzione da colazione piena, con noci; la seconda fonte dichiara le calorie di una porzione piccola."
+ },
+ {
+  "id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+  "nome": "Pancake alla banana e noci",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/",
+    "titolo": "Pancake al kefir e banane",
+    "ingredienti_letti": [
+     "2 banane (piccole mature)",
+     "1 uovo",
+     "1 cucchiaino cannella",
+     "110 g kefir di latte",
+     "90 g farina per dolci senza glutine (io ho usato più Gusto)",
+     "1 cucchiaino lievito i polvere per dolci",
+     "30 g gocce di cioccolato",
+     "50 g noci (sgusciate)"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/vickyart/ricetta-pancake-alle-noci-pronti-in-5-minuti/",
+    "titolo": "PANCAKE alle NOCI pronti in 5 minuti",
+    "ingredienti_letti": [
+     "80 g noci",
+     "70 g farina (quella che preferisci)",
+     "1 uovo",
+     "30 g zucchero",
+     "2 cucchiai olio di semi",
+     "1 cucchiaino lievito in polvere per dolci",
+     "200 ml acqua",
+     "1 pizzico sale"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Latte al posto del kefir, senza gocce di cioccolato; farina 00 come la seconda fonte.",
+  "casi": {}
+ },
+ {
+  "id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+  "nome": "Pancake di riso con banana e noci",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/",
+    "titolo": "Pancake al kefir e banane",
+    "ingredienti_letti": [
+     "2 banane (piccole mature)",
+     "1 uovo",
+     "1 cucchiaino cannella",
+     "110 g kefir di latte",
+     "90 g farina per dolci senza glutine (io ho usato più Gusto)",
+     "1 cucchiaino lievito i polvere per dolci",
+     "30 g gocce di cioccolato",
+     "50 g noci (sgusciate)"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/",
+    "titolo": "Pancake alla banana",
+    "ingredienti_letti": [
+     "1 banana (matura, pari a 130 g di polpa)",
+     "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
+     "35 ml latte (vaccino o vegetale)",
+     "1 uovo (medio)",
+     "1 pizzico cannella in polvere",
+     "1/2 cucchiaino scorza di limone (grattugiata)",
+     "1 cucchiaino lievito in polvere per dolci",
+     "1 filo olio di semi di girasole (oppure una noce di burro)",
+     "q.b. sciroppo di acero"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html",
+    "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
+    "ingredienti_letti": [
+     "50 ml latte",
+     "90 g yogurt greco",
+     "5 g lievito per dolci",
+     "1 uovo medio",
+     "100 g banana matura",
+     "100 g farina di riso",
+     "sciroppo d'acero",
+     "2 cucchiai olio di arachide"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Farina di riso, ammessa dalla seconda fonte; latte al posto del kefir, senza cioccolato.",
+  "casi": {},
+  "spiegazione": "Porzione da colazione piena, con noci; la seconda fonte dichiara le calorie senza noci e per una dose più piccola."
+ },
+ {
+  "id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+  "nome": "Crespelle con ricotta, miele e noci",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.tn.camcom.it/sites/default/files/uploads/accademiadimpresa/images/enogastronomia/RicettaAmbletiFortaieAllaRicottaDiCapraEMiele.pdf",
+    "titolo": "Ambleti (fortaie) alla ricotta di capra e miele",
+    "ingredienti_letti": [
+     "5 uova",
+     "1 l latte",
+     "250 g farina",
+     "limone",
+     "grappa",
+     "1 kg ricotta di capra",
+     "100 g miele",
+     "200 g noci"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/profumodivanigliadipaola/crespelle-dolci-alla-ricotta/",
+    "titolo": "CRESPELLE DOLCI ALLA RICOTTA",
+    "ingredienti_letti": [
+     "50 g Farina 0",
+     "1 Uovo",
+     "150 ml Latte",
+     "10 g Zucchero",
+     "250 g Ricotta",
+     "60 g Zucchero",
+     "125 g Mirtilli",
+     "6 cucchiaini Miele"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Ricotta di mucca al posto di quella di capra, senza grappa.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+  "nome": "Crespelle con ricotta e uvetta",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.salepepe.it/ricette/dolci-dessert/crepes-crema-ricotta/",
+    "titolo": "Crepes alla crema di ricotta",
+    "ingredienti_letti": [
+     "120 g di Farina",
+     "1 Uova",
+     "Lievito in polvere",
+     "4 dl di Latte intero",
+     "4 Cucchiai di Panna per dolci",
+     "2 Cucchiai di Uvetta / uva passa / uva sultanina / uva secca",
+     "300 g di Ricotta",
+     "Arancia scorza candita",
+     "Cannella",
+     "Vaniglia",
+     "3 Cucchiai di Zucchero a velo",
+     "Olio di oliva"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/profumodivanigliadipaola/crespelle-dolci-alla-ricotta/",
+    "titolo": "CRESPELLE DOLCI ALLA RICOTTA",
+    "ingredienti_letti": [
+     "50 g Farina 0",
+     "1 Uovo",
+     "150 ml Latte",
+     "10 g Zucchero",
+     "250 g Ricotta",
+     "60 g Zucchero",
+     "125 g Mirtilli",
+     "6 cucchiaini Miele"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza panna, canditi e cannella; meno zucchero.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
+ },
+ {
+  "id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+  "nome": "Pancake con banana e ricotta",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/inventaricette/banana-pancakes-con-ricotta/",
+    "titolo": "Banana pancakes con ricotta",
+    "ingredienti_letti": [
+     "1 Uova",
+     "175 g Farina 00",
+     "120 g Banane (Mature)",
+     "125 g Ricotta",
+     "160 g Acqua (160-170 g)",
+     "2 cucchiai Olio di semi di girasole",
+     "1 cucchiaio Zucchero (Io di canna muscovado)",
+     "1 cucchiaio Miele",
+     "1 1/2 bustina Lievito in polvere per dolci"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pancake-alla-ricotta.htm",
+    "titolo": "Pancake alla ricotta",
+    "ingredienti_letti": [
+     "2 uova",
+     "200 ml di latte",
+     "200 gr di ricotta",
+     "100 gr di zucchero",
+     "200 gr di farina 00",
+     "1 biccia di limone grattugiata",
+     "1 cucchiaino di lievito per dolci",
+     "burro per la cottura"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Latte al posto dell'acqua, come la seconda fonte; senza miele.",
+  "casi": {}
+ },
+ {
+  "id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+  "nome": "Pasta senza glutine con zucchine e ceci",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.nostrofiglio.it/famiglia/ricette/pasta-zucchine-e-ceci",
+    "titolo": "Pasta con zucchine e ceci: il trucco della pasta cremosa",
+    "ingredienti_letti": [
+     "prima solo pochi cucchiai di crema di ceci e zucchine, ben amalgamata alla pasta",
+     "220 g di pasta corta",
+     "2 zucchine medie",
+     "200 g di ceci già cotti (sciacquati se in barattolo)",
+     "2-3 cucchiai di olio extravergine di oliva",
+     "1 piccolo pezzo di cipolla o ½ spicchio d’aglio da rimuovere"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-ceci-e-zucchine/",
+    "titolo": "Pasta fredda ceci e zucchine",
+    "ingredienti_letti": [
+     "150 g pasta corta",
+     "2 zucchine",
+     "120 g ceci in scatola",
+     "10 pomodorini ciliegino",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale"
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Tolti i pomodorini della seconda fonte.",
+  "casi": {},
+  "spiegazione": "La fonte conta anche il raffreddamento della pasta fredda; si serve calda.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+  "nome": "Pasta senza glutine con pomodorini e cannellini",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+    "titolo": "PASTA CON POMODORINI E CANNELLINI Piatto Unico 100% Vegetale",
+    "ingredienti_letti": [
+     "300 g pomodorini",
+     "200 g fagioli cannellini",
+     "160 g pasta",
+     "q.b. olio extravergine d'oliva",
+     "1 spicchio aglio"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://lospicchiodaglio.it/ricetta/pasta-fagioli-pomodorini",
+    "titolo": "Pasta fagioli e pomodorini",
+    "ingredienti_letti": [
+     "200 g di pomodorini",
+     "Sale",
+     "125 g di fagioli borlotti già cotti (peso sgocciolato)",
+     "1 cucchiaio di olio extravergine di oliva",
+     "2 spicchi di aglio",
+     "1 rametto di rosmarino",
+     "Pepe nero macinato al momento",
+     "160 g di pasta"
+    ],
+    "minuti": 45,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Basilico al posto del rosmarino della seconda fonte.",
+  "casi": {},
+  "spiegazione": "Calorie: la fonte dichiara 410 kcal a porzione, noi 672, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+  "nome": "Pasta senza glutine e fagioli veloce",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/melacannellaefantasia/pasta-e-fagioli-cremosa-ricetta-veloce/",
+    "titolo": "Pasta e fagioli cremosa ricetta veloce",
+    "ingredienti_letti": [
+     "800 g Fagioli cannellini precotti (ovvero 2 lattine da 400 gr, peso sgocciolato per ogni lattina 240 gr)",
+     "250 g Quadrucci all'uovo (o pasta corta a piacere)",
+     "1 Carote",
+     "q.b. Cipolle rosse di Tropea",
+     "q.b. Prezzemolo",
+     "q.b. Rosmarino",
+     "q.b. Sale",
+     "q.b. Pepe (o peperoncino)",
+     "q.b. Olio di oliva"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Pasta-e-fagioli.html",
+    "titolo": "Pasta e fagioli",
+    "ingredienti_letti": [
+     "Ditaloni Rigati 320 g",
+     "Fagioli borlotti secchi 200 g",
+     "Passata di pomodoro 250 g",
+     "Lardo 80 g",
+     "Prosciutto crudo 80 g",
+     "Cipolle 30 g",
+     "Sedano 30 g",
+     "Carote 30 g",
+     "Aglio 1 spicchio",
+     "Alloro 2 foglie",
+     "Rosmarino q.b.",
+     "Olio extravergine d'oliva 10 g",
+     "Sale fino q.b.",
+     "Pepe nero q.b."
+    ],
+    "minuti": 125,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Fagioli già cotti; tolti lardo e prosciutto.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "499897fb-ae76-5bc0-9869-76757835489c",
+  "nome": "Pasta senza glutine e piselli",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-con-i-piselli/",
+    "titolo": "Pasta con i piselli",
+    "ingredienti_letti": [
+     "pasta 320 g",
+     "piselli 500 g freschi o surgelati",
+     "cipolle 1 grande",
+     "formaggio grattugiato 50 g",
+     "vino bianco 100 ml",
+     "olio extravergine di oliva 2 cucchiai",
+     "brodo vegetale 350 ml",
+     "sale fino",
+     "pepe"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Pasta-e-piselli.html",
+    "titolo": "Pasta e piselli",
+    "ingredienti_letti": [
+     "Ditaloni Rigati 320 g",
+     "Pisellini freschi interi da sgranare 1 kg",
+     "Cipollotto fresco 100 g",
+     "Olio extravergine d'oliva 30 g",
+     "Parmigiano Reggiano DOP grattugiato 30 g",
+     "Pepe nero q.b.",
+     "Sale fino q.b."
+    ],
+    "minuti": 50,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Senza formaggio.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+  "nome": "Pasta senza glutine al ragù di lenticchie",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pasta-con-ragu-di-lenticchie.htm",
+    "titolo": "Pasta con ragù di lenticchie",
+    "ingredienti_letti": [
+     "300 gr di pasta",
+     "1/2 cipolla",
+     "1 carota",
+     "1 costa di sedano",
+     "200 gr di lenticchie",
+     "400 gr di passata di pomodoro",
+     "500 ml di acqua",
+     "sale",
+     "olio di oliva extravergine",
+     "timo"
+    ],
+    "minuti": 80,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.ricettedellanonna.net/ragu-di-lenticchie/",
+    "titolo": "Ragù di lenticchie",
+    "ingredienti_letti": [
+     "carote",
+     "lenticchie",
+     "pasta",
+     "pomodori pelati",
+     "timo"
+    ],
+    "minuti": 50,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/azuccherozero/ragu-di-lenticchie-light-e-veloce/",
+    "titolo": "Ragù di lenticchie light e veloce | vegan ricco di gusto",
+    "ingredienti_letti": [
+     "lenticchie cotte (o lenticchie in scatola per 2 persone)",
+     "250 ml salsa di pomodoro (fatta in casa)",
+     "2 g preparato per aglio olio e peperoncino (o un pizzico di aglio in polvere)",
+     "1 pizzico sale",
+     "1 pizzico pepe misto in grani (con macinino)",
+     "1 filo olio extravergine d'oliva (a crudo)",
+     "q.b. basilico (o pesto di basilico)"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Lenticchie già cotte, per questo bastano 25 minuti.",
+  "casi": {},
+  "spiegazione": "Lenticchie già cotte; le fonti partono da quelle secche.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+  "nome": "Pasta senza glutine con zucca e ceci",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-ceci-con-zucca/",
+    "titolo": "Pasta e ceci con zucca",
+    "ingredienti_letti": [
+     "230 g ceci in scatola",
+     "140 g zucca (al netto degli scarti)",
+     "80 g pasta",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "q.b. brodo vegetale",
+     "olio extravergine d'oliva",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lacucinadiloredana/ricetta-pasta-con-zucca-e-ceci/",
+    "titolo": "PASTA CON ZUCCA E CECI cremosa e squisita",
+    "ingredienti_letti": [
+     "320 g pasta mista",
+     "500 g zucca",
+     "250 g ceci cotti",
+     "Mezza cipolla (media)",
+     "q.b. olio extravergine d'oliva",
+     "Mezzo cucchiaino noce moscata",
+     "q.b. sale",
+     "q.b. pepe",
+     "1 rametto rosmarino"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Nessuna, a parte le dosi.",
+  "casi": {},
+  "spiegazione": "Calorie: la fonte dichiara 217-248 kcal a porzione, noi 684, ricalcolate dagli ingredienti. La fonte dà 40-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+  "nome": "Pasta senza glutine con zucca e fagioli",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/inventaricette/pasta-zucca-e-fagioli/",
+    "titolo": "PASTA ZUCCA E FAGIOLI",
+    "ingredienti_letti": [
+     "250 g pasta mista",
+     "400 g zucca",
+     "250 g fagioli borlotti in scatola (o cannellini)",
+     "4 cucchiai passata di pomodoro",
+     "Mezza cipolla",
+     "q.b. olio di oliva",
+     "q.b. rosmarino",
+     "q.b. peperoncino (facoltativo)",
+     "8 cucchiai parmigiano Reggiano DOP",
+     "q.b. sale"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-zucca-e-fagioli/",
+    "titolo": "Pasta zucca e fagioli",
+    "ingredienti_letti": [
+     "600 ml brodo vegetale",
+     "300 g zucca (pulita)",
+     "240 g pasta mista",
+     "250 g fagioli borlotti",
+     "olio extravergine d'oliva",
+     "sale"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Tolti la passata e il parmigiano della prima fonte.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+  "nome": "Pasta senza glutine con ceci e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/",
+    "titolo": "Pasta ceci e pomodorini",
+    "ingredienti_letti": [
+     "200 g pomodorini ciliegino",
+     "160 g mezze maniche rigate",
+     "100 g ceci in scatola (sgocciolati)",
+     "1 spicchio aglio",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale",
+     "Qualche foglia basilico"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/",
+    "titolo": "Pasta fredda con ceci, pomodorini e olive",
+    "ingredienti_letti": [
+     "350 gr di pasta (fusilli o penne)",
+     "1 scatola di ceci",
+     "50 gr di olive nere snocciolate",
+     "200 gr di pomodorini",
+     "Sale q.b.",
+     "Pepe q.b.",
+     "4 cucchiai di olio di oliva",
+     "Basilico fresco q.b."
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Aglio tolto; più ceci per porzione.",
+  "casi": {},
+  "spiegazione": "Porzione da piatto unico di 90 g di pasta e più ceci; la seconda fonte dichiara 400 kcal per una porzione più piccola e fredda.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+  "nome": "Pasta senza glutine con ceci e spinaci",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/",
+    "titolo": "PASTA CECI E SPINACI Veloce e Vegana",
+    "ingredienti_letti": [
+     "160 g pasta corta",
+     "1 cipolla dorata",
+     "200 g ceci cotti",
+     "50 ml passata di pomodoro",
+     "50 g spinaci in foglie",
+     "q.b. olio extravergine d'oliva",
+     "q.b. sale fino"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-pasta-zucca-ceci-spinaci/",
+    "titolo": "Pasta zucca, ceci e spinaci",
+    "ingredienti_letti": [
+     "140 g pasta integrale",
+     "10 ml olio extravergine d'oliva (2 cucchiaini dosatori)",
+     "1 spicchio aglio",
+     "Qualche foglia salvia (o un po' di salvia secca)",
+     "400 g zucca (con tutta la buccia)",
+     "225 g ceci cotti",
+     "300 ml brodo vegetale",
+     "400 g spinaci (freschi o surgelati)",
+     "q.b. sale",
+     "Punti per porzione = 11 punti WW"
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Come la prima fonte; la seconda ha anche la zucca, qui tolta. Più spinaci della prima, come nella seconda.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "425685fd-dea5-52d9-b5d5-e637735db487",
+  "nome": "Pasta senza glutine fredda con ceci, pomodorini e olive",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/",
+    "titolo": "Pasta fredda con ceci, pomodorini e olive",
+    "ingredienti_letti": [
+     "350 gr di pasta (fusilli o penne)",
+     "1 scatola di ceci",
+     "50 gr di olive nere snocciolate",
+     "200 gr di pomodorini",
+     "Sale q.b.",
+     "Pepe q.b.",
+     "4 cucchiai di olio di oliva",
+     "Basilico fresco q.b."
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconlucy/ricetta-pasta-fredda-con-ceci-pomodorini-e-olive/",
+    "titolo": "Pasta fredda con ceci pomodorini e olive",
+    "ingredienti_letti": [
+     "240 g pasta",
+     "20 olive nere",
+     "12 pomodorini datterini",
+     "250 g ceci in scatola (già lessati e sgocciolati)",
+     "10 capperi sotto sale",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 26,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/chezbibia/ricetta-pasta-e-ceci-estiva/",
+    "titolo": "Pasta e ceci estiva",
+    "ingredienti_letti": [
+     "350 g pasta",
+     "150 g ceci (precotti)",
+     "200 g pomodorini",
+     "50 g olive",
+     "rucola",
+     "olio extravergine d'oliva",
+     "sale"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Capperi tolti; più ceci per porzione.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
+  "nome": "Pasta senza glutine fredda con lenticchie e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
+    "titolo": "PASTA FREDDA CON LENTICCHIE",
+    "ingredienti_letti": [
+     "300 g mezze maniche rigate",
+     "1 barattolo di lenticchie da 400 g",
+     "30 pomodorini",
+     "peperoncino",
+     "50 g formaggio pecorino",
+     "4 cucchiai olio d'oliva",
+     "foglie di basilico",
+     "sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.salepepe.it/ricette/primi/pasta-secca/penne-o-pennette/pasta-farro-lenticchie-pomodorini/",
+    "titolo": "La pasta di farro con lenticchie e pomodorini",
+    "ingredienti_letti": [
+     "Q.b. Pepe",
+     "500 Grammi Pomodorini ciliegia",
+     "Q.b. Sale",
+     "1 Cipolla",
+     "150 Grammi Lenticchie secche",
+     "Q.b. Olio di oliva extravergine",
+     "1 Mazzetto Prezzemolo",
+     "Q.b. Ricotta dura",
+     "2 Acciughe o alici",
+     "1 Spicchio Aglio"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Senza pecorino e senza peperoncino, più lenticchie per porzione.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+  "nome": "Pasta senza glutine fredda con borlotti, carote e rucola",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
+    "titolo": "Pasta e fagioli fredda",
+    "ingredienti_letti": [
+     "160 g pasta",
+     "230 g fagioli borlotti in scatola",
+     "1 carota",
+     "1 costa sedano",
+     "Mezza cipolla",
+     "rucola (a piacere)",
+     "olio extravergine d'oliva",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-con-fagioli-e-verdure/",
+    "titolo": "Pasta fredda con fagioli e verdure",
+    "ingredienti_letti": [
+     "150 g pasta corta",
+     "100 g fagioli borlotti in scatola",
+     "2 zucchine",
+     "1 cipolla rossa fresca",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/pasta-fredda-con-fagioli-e-tonno/",
+    "titolo": "Pasta fredda con fagioli e tonno",
+    "ingredienti_letti": [
+     "320 g di pasta corta",
+     "160 g di tonno all’olio di oliva",
+     "150 g di fagioli borlotti precotti",
+     "150 g di formaggio tipo Asiago",
+     "100 g di pomodorini ciliegino"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Senza sedano; le altre due fonti confermano la pasta fredda con borlotti.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce. La fonte dichiara 222 kcal per una porzione più piccola.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+  "nome": "Pasta senza glutine fredda con cannellini, pomodorini e limone",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.melarossa.it/?p=126855",
+    "titolo": "Pasta fredda con pomodori secchi, cannellini e limone",
+    "ingredienti_letti": [
+     "280 g tortiglioni",
+     "240 g cannellini (già lessati)",
+     "2 limone ((per la scorza grattugiata))",
+     "80 g pomodori secchi",
+     "2 cucchiai di aceto di mele",
+     "4 cucchiai d'olio extravergine di oliva",
+     "sale (q.b.)",
+     "pepe (q.b.)",
+     "timo fresco (q.b.)"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+    "titolo": "PASTA CON POMODORINI E CANNELLINI Piatto Unico 100% Vegetale",
+    "ingredienti_letti": [
+     "300 g pomodorini",
+     "200 g fagioli cannellini",
+     "160 g pasta",
+     "q.b. olio extravergine d'oliva",
+     "1 spicchio aglio"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pasta-e-fagioli-e-pomodorini.htm",
+    "titolo": "Pasta e fagioli e pomodorini",
+    "ingredienti_letti": [
+     "450 gr di fagioli cannellini già cotti",
+     "320 gr di pasta tipo gnocchetti sardi",
+     "400 gr di pomodorini",
+     "1/2 cipolla",
+     "prezzemolo",
+     "basilico",
+     "sale",
+     "pepe",
+     "olio di oliva extravergine"
+    ],
+    "minuti": 40,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Pomodorini freschi (come nelle altre due fonti) al posto di quelli secchi.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+  "nome": "Pasta senza glutine fredda con tofu, pomodorini e olive",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
+    "titolo": "Pasta fredda vegana con tofu e pomodorini: cremosa, fresca e pronta in pochi minuti",
+    "ingredienti_letti": [
+     "300 g pasta",
+     "200 g tofu",
+     "200 g pomodorini",
+     "1 mazzetto prezzemolo",
+     "aglio",
+     "olio extravergine d'oliva",
+     "sale",
+     "50 g olive"
+    ],
+    "minuti": 18,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-spaghetti-con-pomodorini-e-tofu/",
+    "titolo": "SPAGHETTI CON POMODORINI E TOFU",
+    "ingredienti_letti": [
+     "200 g semola rimacinata di grano duro",
+     "20 g basilico",
+     "1 cucchiaino olio extravergine d'oliva",
+     "60 ml acqua",
+     "200 g pomodorini",
+     "50 g tofu vellutato (silken tofu)",
+     "q.b. olio extravergine d'oliva",
+     "sale fino (no svezzamento)"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/",
+    "titolo": "Pasta e ceci cremosa con ceci in scatola",
+    "ingredienti_letti": [
+     "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+     "600 g ceci in scatola (peso sgocciolato)",
+     "1 l brodo vegetale (caldo)",
+     "1 cipolla (piccola)",
+     "1 spicchio aglio",
+     "1 rametto rosmarino",
+     "20 g concentrato di pomodoro",
+     "3 cucchiai olio extravergine d'oliva",
+     "q.b. sale",
+     "q.b. pepe nero"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Tofu compatto; aglio tolto.",
+  "casi": {},
+  "spiegazione": "Le fonti contano anche il tempo per raffreddare: qui la pasta si passa sotto acqua fredda e si condisce mentre cuoce.",
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "6efc9401-f665-5533-bbff-01c7b7fe762a",
+  "nome": "Pane senza glutine con marmellata",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pane senza glutine al posto di quello normale, solo per chi evita il glutine. Nessuna.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "e1008481-9048-5d0c-93db-fa262f93ed01",
+  "nome": "Pane senza glutine e olio",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/",
+    "titolo": "Perché mangiare pane e olio a merenda fa bene",
+    "frasi_lette": [
+     "La merenda della nonna, fatta di pane e olio, si riconferma essere la migliore merenda da offrire ai nostri bimbi."
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Pane senza glutine al posto di quello normale, solo per chi evita il glutine. Nessuna: pane e olio.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  }
 ]

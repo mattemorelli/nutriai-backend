@@ -52,9 +52,32 @@ def piatto(p, alimenti, categorie, colonne, esistenti):
     return riga, [{'dish_id': riga['id'], 'food_id': fid, 'grams': g} for fid, g in p['ingredienti'].items()]
 
 
+def alimento(fid, a, colonne, codici):
+    """Riga di `foods` da una scheda ufficiale: l'id è il codice USDA e ogni numero viene da lì."""
+    if not fid.isdigit() or a['fonte'] != f'https://fdc.nal.usda.gov/food-details/{fid}/nutrients':
+        raise ValueError(f'{fid}: serve il codice e l\'indirizzo della scheda USDA')
+    ignoti = set(a['campi']) - set(colonne) | set(a['categorie']) - codici
+    if ignoti:
+        raise ValueError(f'{fid}: campi o categorie sconosciuti {sorted(ignoti)}')
+    riga = dict.fromkeys(colonne)
+    riga.update({c: False for c in colonne if c.endswith('_stimato') or c == 'componente_colazione'})
+    riga.update(a['campi'], id=fid, source='USDA', aliases=[], sinonimi=a['campi'].get('sinonimi', []),
+                micronutrienti_fonti={c: {'fonte': 'USDA FDC ' + fid, 'codice_origine': fid, 'url': a['fonte'], 'stimato': False}
+                                      for c in a['campi'] if c.endswith(('_mg_100g', '_ug_100g', '_dfe_100g'))})
+    return riga
+
+
 def applica(foto, classificazione, overlay):
     tab = foto['tabelle']
     alimenti = {r['id']: r for r in tab['foods']['righe']}
+    codici = {c['codice'] for c in tab['categorie']['righe']}
+    for fid, a in overlay.get('alimenti_nuovi', {}).items():
+        if fid in alimenti:
+            raise ValueError('Alimento già presente: ' + fid)
+        alimenti[fid] = alimento(fid, a, tab['foods']['colonne'], codici)
+        tab['foods']['righe'].append(alimenti[fid])
+        tab['categorie_alimenti']['righe'] += [{'categoria': c, 'food_id': fid} for c in a['categorie']]
+        classificazione['alimenti'][fid] = {'gruppo': a['gruppo'], 'gruppo_regex': None}
     for fid, campi in overlay.get('foods', {}).items():
         if fid not in alimenti:
             raise ValueError('Alimento inesistente: ' + fid)
@@ -71,7 +94,7 @@ def applica(foto, classificazione, overlay):
         esistenti.add(p['name'].casefold())
         tab['dishes']['righe'].append(riga)
         tab['dish_ingredients']['righe'] += ingredienti
-    for nome in ('dishes', 'dish_ingredients'):
+    for nome in ('foods', 'categorie_alimenti', 'dishes', 'dish_ingredients'):
         if 'conteggio' in tab[nome]:
             tab[nome]['conteggio'] = len(tab[nome]['righe'])
     foto['origine_offline']['notte'] = {

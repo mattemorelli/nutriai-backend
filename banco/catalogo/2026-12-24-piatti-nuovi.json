@@ -62,7 +62,7 @@
         "zinc_mg_100g",
         "zinc_mg_100g_stimato"
       ],
-      "conteggio": 232,
+      "conteggio": 234,
       "chiavi_distinte": 232,
       "righe": [
         {
@@ -25268,6 +25268,206 @@
             "precisazione": "Stima di zuccheri liberi,non analisi degli ingredienti di ogni prodotto."
           },
           "componente_colazione": true
+        },
+        {
+          "acqua_l_per_kg": null,
+          "aliases": [],
+          "calcium_mg_100g": 4,
+          "calcium_mg_100g_stimato": false,
+          "carb_100g": 79.26,
+          "categoria_impatto": "pane_pasta",
+          "co2_kg_per_kg": null,
+          "componente_colazione": false,
+          "componente_colazione_motivo": null,
+          "epa_dha_mg_100g": 0,
+          "epa_dha_mg_100g_stimato": false,
+          "escluso_dati_non_verificabili": null,
+          "fat_100g": 2.08,
+          "fibre_100g": 11,
+          "folate_ug_dfe_100g": 25,
+          "folate_ug_dfe_100g_stimato": false,
+          "fonte_ambientale": null,
+          "free_sugar_fonte": {
+            "metodo": "Scheda USDA: nessuno zucchero aggiunto; il latte bianco conta 0 (regola di progetto del 5 novembre 2026)."
+          },
+          "free_sugar_g_100g": 0,
+          "free_sugar_g_100g_stimato": false,
+          "green_score": null,
+          "id": "168899",
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "iron_mg_100g": 0.93,
+          "iron_mg_100g_stimato": false,
+          "kcal_100g": 357,
+          "macro_non_verificabili": null,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "USDA FDC 168899",
+              "codice_origine": "168899",
+              "url": "https://fdc.nal.usda.gov/food-details/168899/nutrients",
+              "stimato": false
+            },
+            "iron_mg_100g": {
+              "fonte": "USDA FDC 168899",
+              "codice_origine": "168899",
+              "url": "https://fdc.nal.usda.gov/food-details/168899/nutrients",
+              "stimato": false
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA FDC 168899",
+              "codice_origine": "168899",
+              "url": "https://fdc.nal.usda.gov/food-details/168899/nutrients",
+              "stimato": false
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA FDC 168899",
+              "codice_origine": "168899",
+              "url": "https://fdc.nal.usda.gov/food-details/168899/nutrients",
+              "stimato": false
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA FDC 168899",
+              "codice_origine": "168899",
+              "url": "https://fdc.nal.usda.gov/food-details/168899/nutrients",
+              "stimato": false
+            },
+            "epa_dha_mg_100g": {
+              "fonte": "USDA FDC 168899",
+              "codice_origine": "168899",
+              "url": "https://fdc.nal.usda.gov/food-details/168899/nutrients",
+              "stimato": false
+            }
+          },
+          "name": "Pasta, gluten-free, corn, dry",
+          "name_en": "Gluten-free pasta",
+          "name_it": "Pasta senza glutine",
+          "peso_pezzo_g": 400,
+          "prezzo_aggiornato": "2026-12-24",
+          "prezzo_fonte": "stima",
+          "prezzo_kg": 5.83,
+          "protein_100g": 7.46,
+          "reparto": "Pantry",
+          "salt_100g": 0.008,
+          "salt_100g_fonte": null,
+          "salt_100g_stimato": false,
+          "sat_fat_100g": 0.29,
+          "sat_fat_stimato": false,
+          "sinonimi": [],
+          "slug": null,
+          "source": "USDA",
+          "stato": "crudo",
+          "sugar_100g": null,
+          "unita": "confezione",
+          "updated_at": null,
+          "vitamin_b12_ug_100g": 0,
+          "vitamin_b12_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": null,
+          "vitamin_d_ug_100g_stimato": false,
+          "zinc_mg_100g": 1.79,
+          "zinc_mg_100g_stimato": false
+        },
+        {
+          "acqua_l_per_kg": null,
+          "aliases": [],
+          "calcium_mg_100g": 126,
+          "calcium_mg_100g_stimato": false,
+          "carb_100g": 4.9,
+          "categoria_impatto": "latte",
+          "co2_kg_per_kg": null,
+          "componente_colazione": true,
+          "componente_colazione_motivo": null,
+          "epa_dha_mg_100g": 0,
+          "epa_dha_mg_100g_stimato": false,
+          "escluso_dati_non_verificabili": null,
+          "fat_100g": 1.9,
+          "fibre_100g": 0,
+          "folate_ug_dfe_100g": 2,
+          "folate_ug_dfe_100g_stimato": false,
+          "fonte_ambientale": null,
+          "free_sugar_fonte": {
+            "metodo": "Scheda USDA: nessuno zucchero aggiunto; il latte bianco conta 0 (regola di progetto del 5 novembre 2026)."
+          },
+          "free_sugar_g_100g": 0,
+          "free_sugar_g_100g_stimato": false,
+          "green_score": null,
+          "id": "2705391",
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "iron_mg_100g": 0,
+          "iron_mg_100g_stimato": false,
+          "kcal_100g": 50,
+          "macro_non_verificabili": null,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "USDA FDC 2705391",
+              "codice_origine": "2705391",
+              "url": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+              "stimato": false
+            },
+            "iron_mg_100g": {
+              "fonte": "USDA FDC 2705391",
+              "codice_origine": "2705391",
+              "url": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+              "stimato": false
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA FDC 2705391",
+              "codice_origine": "2705391",
+              "url": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+              "stimato": false
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA FDC 2705391",
+              "codice_origine": "2705391",
+              "url": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+              "stimato": false
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA FDC 2705391",
+              "codice_origine": "2705391",
+              "url": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+              "stimato": false
+            },
+            "vitamin_d_ug_100g": {
+              "fonte": "USDA FDC 2705391",
+              "codice_origine": "2705391",
+              "url": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+              "stimato": false
+            },
+            "epa_dha_mg_100g": {
+              "fonte": "USDA FDC 2705391",
+              "codice_origine": "2705391",
+              "url": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+              "stimato": false
+            }
+          },
+          "name": "Milk, lactose free, reduced fat (2%)",
+          "name_en": "Lactose-free milk",
+          "name_it": "Latte senza lattosio",
+          "peso_pezzo_g": 1000,
+          "prezzo_aggiornato": "2026-12-24",
+          "prezzo_fonte": "stima",
+          "prezzo_kg": 1.49,
+          "protein_100g": 3.36,
+          "reparto": "Dairy & eggs",
+          "salt_100g": 0.098,
+          "salt_100g_fonte": null,
+          "salt_100g_stimato": false,
+          "sat_fat_100g": 1.11,
+          "sat_fat_stimato": false,
+          "sinonimi": [],
+          "slug": null,
+          "source": "USDA",
+          "stato": "crudo",
+          "sugar_100g": 4.89,
+          "unita": "confezione",
+          "updated_at": null,
+          "vitamin_b12_ug_100g": 0.55,
+          "vitamin_b12_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": 1.1,
+          "vitamin_d_ug_100g_stimato": false,
+          "zinc_mg_100g": 0.43,
+          "zinc_mg_100g_stimato": false
         }
       ]
     },
@@ -25314,7 +25514,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 460,
+      "conteggio": 504,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -45745,7 +45945,7 @@
             "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
             "Scalda l'olio in una pentola e fai appassire la cipolla per 3 min, finché è trasparente.",
             "Aggiungi i piselli e cuoci 3 min, perché devono scongelarsi prima di ricevere la pasta.",
-            "Unisci la pasta corta e copri con acqua calda, così l'amido resta nel piatto e lo rende cremoso.",
+            "Unisci la pasta corta e copri con acqua calda salata, così l'amido resta nel piatto e lo rende cremoso.",
             "Cuoci per 10 min mescolando spesso, finché la pasta è tenera e il fondo si è addensato.",
             "Schiaccia una parte dei piselli contro la pentola, perché la loro crema lega la pasta."
           ],
@@ -45754,7 +45954,7 @@
             "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
             "Heat the oil in a pot and soften the onion for 3 min, until it is translucent.",
             "Add the peas and cook for 3 min, because they must thaw before the pasta goes in.",
-            "Add the short pasta and cover with hot water, so the starch stays in the dish and makes it creamy.",
+            "Add the short pasta and cover with salted hot water, so the starch stays in the dish and makes it creamy.",
             "Cook for 10 min, stirring often, until the pasta is tender and the base has thickened.",
             "Crush some of the peas against the pot, because their cream binds the pasta."
           ],
@@ -45862,8 +46062,8 @@
             "Trita la cipolla e la carota fini, così il soffritto cuoce in fretta e si scioglie nella minestra.",
             "Scalda l'olio in una pentola e fai appassire il trito per 4 min, finché è morbido e dorato.",
             "Schiaccia un terzo dei fagioli con una forchetta, perché la loro crema addensa il piatto.",
-            "Aggiungi tutti i fagioli, la passata e un mestolo di acqua calda, e porta a bollore per 3 min.",
-            "Unisci la pasta corta e cuoci 10 min mescolando spesso, finché è tenera e il fondo è cremoso.",
+            "Aggiungi tutti i fagioli, la passata e tre mestoli di acqua calda salata, e porta a bollore per 3 min.",
+            "Unisci la pasta corta e cuoci 10 min mescolando spesso, con altra acqua calda se si asciuga, finché è tenera e il fondo è cremoso.",
             "Lascia riposare 2 min fuori dal fuoco, perché la pasta e fagioli si addensa mentre si intiepidisce."
           ],
           "steps_detailed_at": null,
@@ -45871,8 +46071,8 @@
             "Chop the onion and carrot finely, so the base cooks quickly and melts into the soup.",
             "Heat the oil in a pot and soften the chopped vegetables for 4 min, until tender and golden.",
             "Mash a third of the beans with a fork, because their cream thickens the dish.",
-            "Add all the beans, the tomato passata and a ladle of hot water, and bring to the boil for 3 min.",
-            "Add the short pasta and cook for 10 min, stirring often, until it is tender and the base is creamy.",
+            "Add all the beans, the tomato passata and three ladles of salted hot water, and bring to the boil for 3 min.",
+            "Add the short pasta and cook for 10 min, stirring often and adding hot water if it dries out, until it is tender and the base is creamy.",
             "Rest for 2 min off the heat, because pasta and beans thickens as it cools slightly."
           ],
           "steps_en_backup": null,
@@ -47203,7 +47403,7 @@
             "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
             "Trita la cipolla e falla appassire nell'olio con il rosmarino per 3 min, finché è trasparente.",
             "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
-            "Mentre la zucca cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta per 10 min, finché è al dente.",
             "Aggiungi i borlotti scolati e scalda 4 min, schiacciandone una parte per legare il sugo.",
             "Mescola la pasta scolata nel sugo per 1 min, così la crema di zucca la avvolge."
           ],
@@ -47212,7 +47412,7 @@
             "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
             "Chop the onion and soften it in the oil with the rosemary for 3 min, until translucent.",
             "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
-            "While the pumpkin cooks, boil the pasta in salted water for 10 min, until al dente.",
+            "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the pasta for 10 min, until al dente.",
             "Add the drained borlotti and warm for 4 min, mashing some to bind the sauce.",
             "Toss the drained pasta in the sauce for 1 min, so the pumpkin cream coats it."
           ],
@@ -47262,7 +47462,7 @@
             "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
             "Scalda l'olio con aglio e rosmarino per 1 min a fuoco basso, perché devono profumare senza bruciare.",
             "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
-            "Mentre la zucca cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta per 10 min, finché è al dente.",
             "Aggiungi i ceci sciacquati e scalda 4 min, così prendono il sapore della zucca.",
             "Mescola la pasta scolata nel sugo per 1 min, perché la crema la avvolga bene."
           ],
@@ -47271,7 +47471,7 @@
             "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
             "Warm the oil with the garlic and rosemary for 1 min over low heat, because they must release aroma without burning.",
             "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
-            "While the pumpkin cooks, boil the pasta in salted water for 10 min, until al dente.",
+            "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the pasta for 10 min, until al dente.",
             "Add the rinsed chickpeas and warm for 4 min, so they take on the pumpkin flavour.",
             "Toss the drained pasta in the sauce for 1 min, so the cream coats it well."
           ],
@@ -49250,6 +49450,2558 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con ceci e pomodorini",
+          "name_en": "Pasta with chickpeas and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia i pomodorini a metà, così in padella rilasciano il succo che fa da sugo.",
+            "Scalda l'olio con l'aglio per 1 min a fuoco basso, perché deve profumare senza bruciare.",
+            "Unisci i pomodorini e cuocili 8 min, finché la buccia si stacca e il fondo è denso.",
+            "Mentre i pomodorini cuociono, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Aggiungi i ceci sciacquati e scalda 4 min, schiacciandone qualcuno per legare il sugo.",
+            "Mescola la pasta scolata al sugo con il basilico, messo alla fine perché resti verde."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Halve the cherry tomatoes, so in the pan they release the juice that becomes the sauce.",
+            "Warm the oil with the garlic for 1 min over low heat, because it must scent the oil without burning.",
+            "Add the cherry tomatoes and cook for 8 min, until the skins loosen and the base is thick.",
+            "While the tomatoes cook, boil the pasta in salted water for 10 min, until al dente.",
+            "Add the rinsed chickpeas and heat for 4 min, crushing a few to bind the sauce.",
+            "Toss the drained pasta with the sauce and the basil, added last so it stays green."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 9.0,
+          "id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con ceci e spinaci",
+          "name_en": "Pasta with chickpeas and spinach",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
+            "Fai appassire la cipolla nell'olio per 3 min, finché è trasparente.",
+            "Aggiungi i ceci sciacquati e la passata e cuoci 5 min, schiacciando qualche cece per dare cremosità.",
+            "Mentre il sugo cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Unisci gli spinaci e un mestolo di acqua della pasta e cuoci 3 min, finché appassiscono: di più perderebbero colore.",
+            "Mescola la pasta scolata nel condimento per 1 min, così la crema di ceci la avvolge."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
+            "Soften the onion in the oil for 3 min, until it is translucent.",
+            "Add the rinsed chickpeas and the tomato passata and cook for 5 min, crushing a few chickpeas for creaminess.",
+            "While the sauce cooks, boil the pasta in salted water for 10 min, until al dente.",
+            "Add the spinach and a ladle of pasta water and cook for 3 min, until wilted: any longer and it would lose colour.",
+            "Toss the drained pasta in the sauce for 1 min, so the chickpea cream coats it."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta fredda con ceci, pomodorini e olive",
+          "name_en": "Cold pasta with chickpeas, cherry tomatoes and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia i pomodorini in quarti, così il succo entra nel condimento.",
+            "Mescola pomodorini, olive, ceci sciacquati e olio in una ciotola, perché i sapori si leghino.",
+            "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+            "Unisci la pasta alla ciotola con il basilico spezzato a mano e mescola bene prima di servire."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+            "While the pasta cooks, quarter the cherry tomatoes, so their juice goes into the dressing.",
+            "Mix the tomatoes, olives, rinsed chickpeas and oil in a bowl, so the flavours blend.",
+            "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+            "Add the pasta to the bowl with hand-torn basil and mix well before serving."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 9.0,
+          "id": "5be211d4-bd12-5060-b570-3ec53b1432be",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta fredda con lenticchie e pomodorini",
+          "name_en": "Cold pasta with lentils and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
+            "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
+            "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+            "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+            "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
+            "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
+            "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+            "Add the pasta to the lentils with hand-torn basil and mix well before serving."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [
+            "frullatore"
+          ],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "1df20720-21db-5b62-91bd-f123e6c16172",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Frullato di banana e cacao con soia",
+          "name_en": "Banana and cocoa smoothie with soy",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia la banana matura a pezzi, così si frulla in fretta e addolcisce da sola.",
+            "Metti nel bicchiere del frullatore la banana, il latte di soia e lo yogurt di soia, con i liquidi sul fondo.",
+            "Aggiungi il cacao per ultimo, perché versato prima si attacca alle pareti.",
+            "Frulla per 1 min, finché non vedi più pezzi e la superficie è spumosa.",
+            "Bevilo subito, perché dopo poco la banana scurisce."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the ripe banana into pieces, so it blends quickly and sweetens the drink by itself.",
+            "Put the banana, soy milk and soy yogurt in the blender jug, with the liquids at the bottom.",
+            "Add the cocoa last, because poured in earlier it sticks to the sides.",
+            "Blend for 1 min, until you see no pieces and the surface is frothy.",
+            "Drink it right away, because the banana soon darkens."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "642dde9b-87cc-5aec-94df-22392c7c269f",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt di soia con banana",
+          "name_en": "Soy yogurt with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 3,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa lo yogurt di soia in una ciotola e mescolalo, così diventa liscio e cremoso.",
+            "Sbuccia una banana matura, perché più è matura più addolcisce lo yogurt da sola.",
+            "Taglia la banana a cubetti piccoli, così ne trovi un po' in ogni cucchiaio.",
+            "Unisci metà della banana allo yogurt e mescola, perché dia sapore a tutto.",
+            "Metti il resto sopra e mangia subito, prima che la banana scurisca."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the soy yogurt into a bowl and stir it, so it becomes smooth and creamy.",
+            "Peel a ripe banana, because the riper it is the more it sweetens the yogurt by itself.",
+            "Cut the banana into small cubes, so you find some in every spoonful.",
+            "Add half of the banana to the yogurt and stir, so it flavours everything.",
+            "Put the rest on top and eat right away, before the banana darkens."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "cc2daa44-e295-5c39-94cc-5cb8dee82807",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte di soia con fiocchi di mais",
+          "name_en": "Soy milk with corn flakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 3,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola o agita il latte di soia prima di usarlo, perché tende a depositarsi sul fondo.",
+            "Versa il latte in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+            "Aggiungi metà dei fiocchi e mangiali, così restano croccanti.",
+            "Unisci gli altri fiocchi alla fine, perché nel latte si ammorbidiscono in fretta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Stir or shake the soy milk before using it, because it tends to settle at the bottom.",
+            "Pour the milk into a wide cup, cold or just warm as you prefer.",
+            "Weigh the corn flakes, because by eye it is easy to use too many.",
+            "Add half of the flakes and eat them, so they stay crisp.",
+            "Add the remaining flakes at the end, because they soften quickly in the milk."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.0,
+          "id": "a9eec3a6-9704-5414-8e10-fe6e132aabae",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pane guttiau",
+          "name_en": "Guttiau bread",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Ungi il pane carasau con l'olio, spalmandolo con le dita perché arrivi dappertutto.",
+            "Aggiungi un pizzico di sale, ne basta poco perché il pane è sottile.",
+            "Scalda il pane in padella asciutta per 1 min, così l'olio si assorbe.",
+            "Gira e scalda ancora 1 min, finché i bordi sono dorati.",
+            "Lascialo raffreddare 1 min, perché da freddo torna croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Oil the carasau bread, spreading it with your fingers so it gets everywhere.",
+            "Add a pinch of salt, a little is enough because the bread is thin.",
+            "Warm the bread in a dry pan for 1 min, so it absorbs the oil.",
+            "Turn it and warm for 1 more min, until the edges are golden.",
+            "Let it cool for 1 min, because once cold it turns crisp again."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.0,
+          "id": "9186d59b-7903-52f5-a1bc-b884e150bfb1",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pane e olio",
+          "name_en": "Bread and olive oil",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia il pane a fette spesse circa 1 cm, perché devono reggere l'olio senza rompersi.",
+            "Scalda le fette in padella asciutta per 1 min, così diventano croccanti fuori.",
+            "Gira le fette e scaldale 1 min, finché sono dorate su entrambi i lati.",
+            "Versa l'olio a filo sul pane ancora caldo, perché così lo assorbe meglio.",
+            "Aggiungi un pizzico di sale e mangialo subito, finché è croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the bread into slices about 1 cm thick, because they must hold the oil without breaking.",
+            "Warm the slices in a dry pan for 1 min, so they turn crisp outside.",
+            "Turn the slices and warm for 1 min, until golden on both sides.",
+            "Drizzle the oil over the bread while still hot, because it absorbs it better.",
+            "Add a pinch of salt and eat it right away, while it is crisp."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.0,
+          "id": "7d19e6c5-0575-5869-8093-1c04b51e80e7",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Gallette di riso con marmellata",
+          "name_en": "Rice cakes with jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 2,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Disponi le gallette su un piatto senza sovrapporle, così si spalmano senza rompersi.",
+            "Prendi poca marmellata alla volta, perché troppa ammorbidisce la galletta.",
+            "Spalma la marmellata con il dorso del cucchiaino, partendo dal centro.",
+            "Lascia libero il bordo, così le tieni in mano senza sporcarti.",
+            "Mangiale subito, perché con l'umidità perdono la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Lay the rice cakes on a plate without overlapping, so you can spread them without breaking.",
+            "Take a little jam at a time, because too much softens the rice cake.",
+            "Spread the jam with the back of a teaspoon, starting from the centre.",
+            "Leave the edge free, so you can hold them without getting sticky.",
+            "Eat them right away, because moisture makes them lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "d080940b-f373-52b2-abfd-845f221bd52a",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crêpes vegane di riso con banana",
+          "name_en": "Vegan rice crêpes with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa il latte di soia a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+            "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the soy milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+            "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "805f5fda-e145-53c5-b42c-c4c7e61a6a1d",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crêpes vegane di riso con mele e cannella",
+          "name_en": "Vegan rice crêpes with apple and cinnamon",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa il latte di soia a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+            "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Mentre le crêpes cuociono, ammorbidisci la mela a fettine con la cannella e il resto dell'olio per 4 min in un'altra padella, poi usala per farcire."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the soy milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+            "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "While the crêpes cook, soften the sliced apple with the cinnamon and the remaining oil for 4 min in another pan, then use it as the filling."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "769203fb-f879-5afa-b6bf-48dd8dbabd89",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crêpes di riso al latte di mandorla con banana",
+          "name_en": "Almond milk rice crêpes with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa il latte di mandorla a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+            "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the almond milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+            "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "29f89011-830f-59a6-8f3a-d76693694082",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crêpes di riso al latte di mandorla con mele e cannella",
+          "name_en": "Almond milk rice crêpes with apple and cinnamon",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa il latte di mandorla a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+            "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Cuoci la mela a fettine con la cannella e il resto dell'olio per 4 min in un'altra padella, finché è morbida, e usala per farcire."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the almond milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+            "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "Cook the sliced apple with the cinnamon and the remaining oil for 4 min in another pan, until soft, and use it as the filling."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "7c07063e-2d99-534e-9001-cbd9613d21b7",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crêpes vegane al cacao con banana",
+          "name_en": "Vegan cocoa crêpes with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa il latte di soia a filo sulla farina e il cacao, mescolando con la frusta, così non si formano grumi.",
+            "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the soy milk in a thin stream onto the flour and cocoa, whisking, so no lumps form.",
+            "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake alle mele",
+          "name_en": "Apple pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Grattugia metà della mela e taglia il resto a fettine sottili.",
+            "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+            "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+            "Gira i pancake, cuoci 2 min e servili con le fettine di mela."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Grate half of the apple and slice the rest thinly.",
+            "Beat the egg with the milk for 1 min, so the batter takes in air.",
+            "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+            "Flip the pancakes, cook for 2 min and serve with the apple slices."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake alla banana",
+          "name_en": "Banana pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+            "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+            "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+            "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+            "Beat the egg with the milk for 1 min, so the batter takes in air.",
+            "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+            "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake alla ricotta",
+          "name_en": "Ricotta pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Lavora la ricotta con lo zucchero per 1 min, finché diventa una crema senza grumi.",
+            "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+            "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+            "Gira i pancake, cuoci 2 min finché sono dorati e servili caldi."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Work the ricotta with the sugar for 1 min, until it becomes a cream without lumps.",
+            "Beat the egg with the milk for 1 min, so the batter takes in air.",
+            "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+            "Flip the pancakes, cook for 2 min until golden and serve hot."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta fredda con borlotti, carote e rucola",
+          "name_en": "Cold pasta with borlotti beans, carrots and rocket",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
+            "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
+            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+            "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+            "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
+            "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
+            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+            "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta fredda con cannellini, pomodorini e limone",
+          "name_en": "Cold pasta with cannellini beans, cherry tomatoes and lemon",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
+            "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
+            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+            "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+            "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
+            "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
+            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+            "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.7,
+          "id": "5875c610-b217-5278-a06e-b3a898a3537e",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta fredda con tofu, pomodorini e olive",
+          "name_en": "Cold pasta with tofu, cherry tomatoes and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
+            "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
+            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+            "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+            "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
+            "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
+            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+            "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.8,
+          "id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake alle mele e noci",
+          "name_en": "Apple and walnut pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Grattugia metà della mela e taglia il resto a fettine sottili.",
+            "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+            "Unisci la farina e la mela grattugiata con la cannella e mescola poco, perché così i pancake restano soffici.",
+            "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
+            "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
+            "Cuoci altri 2 min e servi con il resto della frutta e delle noci."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Grate half of the apple and slice the rest thinly.",
+            "Beat the egg with the milk for 1 min, so the batter takes in air.",
+            "Add the flour and the grated apple with the cinnamon and mix briefly, so the pancakes stay fluffy.",
+            "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
+            "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
+            "Cook for another 2 min and serve with the rest of the fruit and walnuts."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.8,
+          "id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake alla banana e noci",
+          "name_en": "Banana and walnut pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+            "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+            "Unisci la farina e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+            "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
+            "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
+            "Cuoci altri 2 min e servi con il resto della frutta e delle noci."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+            "Beat the egg with the milk for 1 min, so the batter takes in air.",
+            "Add the flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+            "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
+            "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
+            "Cook for another 2 min and serve with the rest of the fruit and walnuts."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.8,
+          "id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake di riso con banana e noci",
+          "name_en": "Rice flour pancakes with banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+            "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+            "Unisci la farina di riso e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+            "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
+            "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
+            "Cuoci altri 2 min e servi con il resto della frutta e delle noci."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+            "Beat the egg with the milk for 1 min, so the batter takes in air.",
+            "Add the rice flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+            "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
+            "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
+            "Cook for another 2 min and serve with the rest of the fruit and walnuts."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.6,
+          "id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crespelle con ricotta, miele e noci",
+          "name_en": "Crêpes with ricotta, honey and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti l'uovo con la farina e versa il latte a filo, così non si formano grumi.",
+            "Lavora la ricotta con il miele e le noci tritate, finché diventa una crema.",
+            "Scalda una padella antiaderente unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crespella e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Farcisci con la crema di ricotta e piega in quattro."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the egg with the flour and pour in the milk in a thin stream, so no lumps form.",
+            "Work the ricotta with the honey and chopped walnuts until creamy.",
+            "Heat an oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "Fill with the ricotta cream and fold into quarters."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "407b803c-61a7-5462-acd8-3056a73360ef",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crêpes vegane di riso al cacao con banana",
+          "name_en": "Vegan rice and cocoa crêpes with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa il latte di soia a filo sulla farina di riso e il cacao, mescolando con la frusta, così non si formano grumi.",
+            "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pour the soy milk in a thin stream onto the rice flour and cocoa, whisking, so no lumps form.",
+            "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.6,
+          "id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Crespelle con ricotta e uvetta",
+          "name_en": "Crêpes with ricotta and raisins",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Metti l'uvetta in acqua tiepida mentre prepari il resto, così torna morbida.",
+            "Sbatti l'uovo con la farina e versa il latte a filo, così non si formano grumi.",
+            "Lavora la ricotta con lo zucchero e l'uvetta scolata, finché diventa una crema.",
+            "Scalda una padella antiaderente unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+            "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+            "Gira la crespella e cuoci 1 min, poi ripeti con il resto della pastella.",
+            "Farcisci con la crema di ricotta e piega in quattro."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the raisins in warm water while you prepare the rest, so they soften.",
+            "Beat the egg with the flour and pour in the milk in a thin stream, so no lumps form.",
+            "Work the ricotta with the sugar and drained raisins until creamy.",
+            "Heat an oiled non-stick pan for 1 min, because the batter must set straight away.",
+            "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+            "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+            "Fill with the ricotta cream and fold into quarters."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake con banana e ricotta",
+          "name_en": "Banana and ricotta pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Schiaccia metà della banana con la ricotta, finché diventa una crema senza grumi.",
+            "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+            "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+            "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mash half of the banana with the ricotta, until it becomes a cream without lumps.",
+            "Beat the egg with the milk for 1 min, so the batter takes in air.",
+            "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+            "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine con zucchine e ceci",
+          "name_en": "Gluten-free pasta with courgettes and chickpeas",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia le zucchine a rondelle sottili, così cuociono in fretta e restano verdi.",
+            "Fai appassire la cipolla tritata nell'olio per 2 min, perché addolcisca il fondo.",
+            "Unisci le zucchine e cuocile 8 min a fuoco vivace, finché sono dorate ai bordi.",
+            "Mentre le zucchine cuociono, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+            "Aggiungi i ceci sciacquati e scalda 3 min, schiacciandone qualcuno per dare cremosità.",
+            "Mescola la pasta scolata nel condimento con il basilico, messo alla fine perché resti fresco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Slice the courgettes into thin rounds, so they cook quickly and stay green.",
+            "Soften the chopped onion in the oil for 2 min, because it sweetens the base.",
+            "Add the courgettes and cook over high heat for 8 min, until golden at the edges.",
+            "While the courgettes cook, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+            "Add the rinsed chickpeas and warm for 3 min, mashing a few for creaminess.",
+            "Toss the drained pasta in the sauce with the basil, added last so it stays fresh."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine con pomodorini e cannellini",
+          "name_en": "Gluten-free pasta with cherry tomatoes and cannellini beans",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia i pomodorini a metà, così rilasciano il succo che farà da sugo.",
+            "Scalda l'olio con l'aglio per 1 min a fuoco basso, perché deve profumare senza bruciare.",
+            "Unisci i pomodorini e cuocili 8 min, finché si afflosciano e il fondo diventa denso.",
+            "Mentre i pomodorini cuociono, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+            "Aggiungi i cannellini sciacquati al sugo e scalda 3 min, schiacciandone qualcuno per renderlo cremoso.",
+            "Mescola la pasta scolata al sugo con il basilico, messo alla fine perché non annerisca."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Halve the cherry tomatoes, so they release the juice that becomes the sauce.",
+            "Warm the oil with the garlic for 1 min over low heat, because it must scent the oil without burning.",
+            "Add the tomatoes and cook for 8 min, until they collapse and the juices thicken.",
+            "While the tomatoes cook, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+            "Add the rinsed cannellini to the sauce and warm for 3 min, mashing a few to make it creamy.",
+            "Toss the drained pasta with the sauce and basil, added last so it does not blacken."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.4,
+          "id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine e fagioli veloce",
+          "name_en": "Quick gluten-free pasta and beans",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Trita la cipolla e la carota fini, così il soffritto cuoce in fretta e si scioglie nella minestra.",
+            "Scalda l'olio in una pentola e fai appassire il trito per 4 min, finché è morbido e dorato.",
+            "Schiaccia un terzo dei fagioli con una forchetta, perché la loro crema addensa il piatto.",
+            "Aggiungi tutti i fagioli, la passata e tre mestoli di acqua calda salata, e porta a bollore per 3 min.",
+            "Unisci la pasta corta senza glutine e cuoci 10 min mescolando spesso, con altra acqua calda se si asciuga, finché è tenera e il fondo è cremoso.",
+            "Lascia riposare 2 min fuori dal fuoco, perché la pasta e fagioli si addensa mentre si intiepidisce."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Chop the onion and carrot finely, so the base cooks quickly and melts into the soup.",
+            "Heat the oil in a pot and soften the chopped vegetables for 4 min, until tender and golden.",
+            "Mash a third of the beans with a fork, because their cream thickens the dish.",
+            "Add all the beans, the tomato passata and three ladles of salted hot water, and bring to the boil for 3 min.",
+            "Add the short gluten-free pasta and cook for 10 min, stirring often and adding hot water if it dries out, until it is tender and the base is creamy.",
+            "Rest for 2 min off the heat, because pasta and beans thickens as it cools slightly."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.2,
+          "id": "499897fb-ae76-5bc0-9869-76757835489c",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine e piselli",
+          "name_en": "Gluten-free pasta and peas",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
+            "Scalda l'olio in una pentola e fai appassire la cipolla per 3 min, finché è trasparente.",
+            "Aggiungi i piselli e cuoci 3 min, perché devono scongelarsi prima di ricevere la pasta.",
+            "Unisci la pasta corta senza glutine e copri con acqua calda salata, così l'amido resta nel piatto e lo rende cremoso.",
+            "Cuoci per 10 min mescolando spesso, finché la pasta è tenera e il fondo si è addensato.",
+            "Schiaccia una parte dei piselli contro la pentola, perché la loro crema lega la pasta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
+            "Heat the oil in a pot and soften the onion for 3 min, until it is translucent.",
+            "Add the peas and cook for 3 min, because they must thaw before the pasta goes in.",
+            "Add the short gluten-free pasta and cover with salted hot water, so the starch stays in the dish and makes it creamy.",
+            "Cook for 10 min, stirring often, until the pasta is tender and the base has thickened.",
+            "Crush some of the peas against the pot, because their cream binds the pasta."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 9.0,
+          "id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine al ragù di lenticchie",
+          "name_en": "Gluten-free pasta with lentil ragù",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 25,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Trita cipolla, carota e sedano molto fini, perché nel ragù devono quasi sciogliersi.",
+            "Fai appassire il trito nell'olio per 5 min, finché è morbido e profumato.",
+            "Unisci le lenticchie già cotte e scolate e falle insaporire 2 min, perché prendano il gusto del soffritto.",
+            "Versa la passata e cuoci 12 min a fuoco basso, finché il sugo si restringe e vela il cucchiaio.",
+            "Mentre il ragù cuoce, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+            "Scola la pasta e mescolala al ragù per 1 min, così il sugo si attacca bene."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Chop the onion, carrot and celery very finely, because they should almost melt into the ragù.",
+            "Soften the mix in the oil for 5 min, until tender and fragrant.",
+            "Add the cooked, drained lentils and stir for 2 min, so they take on the flavour of the base.",
+            "Pour in the passata and cook over low heat for 12 min, until the sauce thickens and coats a spoon.",
+            "While the ragù cooks, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+            "Drain the pasta and toss it with the ragù for 1 min, so the sauce clings well."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine con zucca e ceci",
+          "name_en": "Gluten-free pasta with pumpkin and chickpeas",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 30,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
+            "Scalda l'olio con aglio e rosmarino per 1 min a fuoco basso, perché devono profumare senza bruciare.",
+            "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
+            "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta senza glutine per 10 min, finché è al dente.",
+            "Aggiungi i ceci sciacquati e scalda 4 min, così prendono il sapore della zucca.",
+            "Mescola la pasta scolata nel sugo per 1 min, perché la crema la avvolga bene."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
+            "Warm the oil with the garlic and rosemary for 1 min over low heat, because they must release aroma without burning.",
+            "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
+            "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the gluten-free pasta for 10 min, until al dente.",
+            "Add the rinsed chickpeas and warm for 4 min, so they take on the pumpkin flavour.",
+            "Toss the drained pasta in the sauce for 1 min, so the cream coats it well."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine con zucca e fagioli",
+          "name_en": "Gluten-free pasta with pumpkin and beans",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 30,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
+            "Trita la cipolla e falla appassire nell'olio con il rosmarino per 3 min, finché è trasparente.",
+            "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
+            "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta senza glutine per 10 min, finché è al dente.",
+            "Aggiungi i borlotti scolati e scalda 4 min, schiacciandone una parte per legare il sugo.",
+            "Mescola la pasta scolata nel sugo per 1 min, così la crema di zucca la avvolge."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
+            "Chop the onion and soften it in the oil with the rosemary for 3 min, until translucent.",
+            "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
+            "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the gluten-free pasta for 10 min, until al dente.",
+            "Add the drained borlotti and warm for 4 min, mashing some to bind the sauce.",
+            "Toss the drained pasta in the sauce for 1 min, so the pumpkin cream coats it."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine con ceci e pomodorini",
+          "name_en": "Gluten-free pasta with chickpeas and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia i pomodorini a metà, così in padella rilasciano il succo che fa da sugo.",
+            "Scalda l'olio con l'aglio per 1 min a fuoco basso, perché deve profumare senza bruciare.",
+            "Unisci i pomodorini e cuocili 8 min, finché la buccia si stacca e il fondo è denso.",
+            "Mentre i pomodorini cuociono, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+            "Aggiungi i ceci sciacquati e scalda 4 min, schiacciandone qualcuno per legare il sugo.",
+            "Mescola la pasta scolata al sugo con il basilico, messo alla fine perché resti verde."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Halve the cherry tomatoes, so in the pan they release the juice that becomes the sauce.",
+            "Warm the oil with the garlic for 1 min over low heat, because it must scent the oil without burning.",
+            "Add the cherry tomatoes and cook for 8 min, until the skins loosen and the base is thick.",
+            "While the tomatoes cook, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+            "Add the rinsed chickpeas and heat for 4 min, crushing a few to bind the sauce.",
+            "Toss the drained pasta with the sauce and the basil, added last so it stays green."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 9.0,
+          "id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine con ceci e spinaci",
+          "name_en": "Gluten-free pasta with chickpeas and spinach",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
+            "Fai appassire la cipolla nell'olio per 3 min, finché è trasparente.",
+            "Aggiungi i ceci sciacquati e la passata e cuoci 5 min, schiacciando qualche cece per dare cremosità.",
+            "Mentre il sugo cuoce, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+            "Unisci gli spinaci e un mestolo di acqua della pasta e cuoci 3 min, finché appassiscono: di più perderebbero colore.",
+            "Mescola la pasta scolata nel condimento per 1 min, così la crema di ceci la avvolge."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
+            "Soften the onion in the oil for 3 min, until it is translucent.",
+            "Add the rinsed chickpeas and the tomato passata and cook for 5 min, crushing a few chickpeas for creaminess.",
+            "While the sauce cooks, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+            "Add the spinach and a ladle of pasta water and cook for 3 min, until wilted: any longer and it would lose colour.",
+            "Toss the drained pasta in the sauce for 1 min, so the chickpea cream coats it."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "425685fd-dea5-52d9-b5d5-e637735db487",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine fredda con ceci, pomodorini e olive",
+          "name_en": "Cold gluten-free pasta with chickpeas, cherry tomatoes and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia i pomodorini in quarti, così il succo entra nel condimento.",
+            "Mescola pomodorini, olive, ceci sciacquati e olio in una ciotola, perché i sapori si leghino.",
+            "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+            "Unisci la pasta alla ciotola con il basilico spezzato a mano e mescola bene prima di servire."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+            "While the pasta cooks, quarter the cherry tomatoes, so their juice goes into the dressing.",
+            "Mix the tomatoes, olives, rinsed chickpeas and oil in a bowl, so the flavours blend.",
+            "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+            "Add the pasta to the bowl with hand-torn basil and mix well before serving."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 9.0,
+          "id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine fredda con lenticchie e pomodorini",
+          "name_en": "Cold gluten-free pasta with lentils and cherry tomatoes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
+            "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
+            "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+            "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+            "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
+            "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
+            "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+            "Add the pasta to the lentils with hand-torn basil and mix well before serving."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine fredda con borlotti, carote e rucola",
+          "name_en": "Cold gluten-free pasta with borlotti beans, carrots and rocket",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
+            "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
+            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+            "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+            "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
+            "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
+            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+            "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.9,
+          "id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine fredda con cannellini, pomodorini e limone",
+          "name_en": "Cold gluten-free pasta with cannellini beans, cherry tomatoes and lemon",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
+            "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
+            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+            "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+            "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
+            "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
+            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+            "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.7,
+          "id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine fredda con tofu, pomodorini e olive",
+          "name_en": "Cold gluten-free pasta with tofu, cherry tomatoes and olives",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+            "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
+            "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
+            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+            "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+            "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
+            "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
+            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+            "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.0,
+          "id": "6efc9401-f665-5533-bbff-01c7b7fe762a",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pane senza glutine con marmellata",
+          "name_en": "Gluten-free bread with jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia il pane senza glutine a fette spesse circa 1 cm, perché devono reggere senza piegarsi.",
+            "Scalda le fette in padella asciutta per 1 min, così diventano croccanti fuori.",
+            "Gira le fette e scaldale 1 min, così sono dorate su entrambi i lati.",
+            "Lascia intiepidire il pane 1 min, perché da caldo scioglie la marmellata e la fa colare.",
+            "Spalma la marmellata in uno strato sottile, perché ne basta poca per dare sapore."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the gluten-free bread into slices about 1 cm thick, because they must hold without bending.",
+            "Warm the slices in a dry pan for 1 min, so they turn crisp outside.",
+            "Turn the slices and warm for 1 min, so both sides are golden.",
+            "Let the bread cool for 1 min, because when hot it melts the jam and makes it run.",
+            "Spread the jam in a thin layer, because a little is enough for flavour."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.0,
+          "id": "e1008481-9048-5d0c-93db-fa262f93ed01",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pane senza glutine e olio",
+          "name_en": "Gluten-free bread and olive oil",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia il pane senza glutine a fette spesse circa 1 cm, perché devono reggere l'olio senza rompersi.",
+            "Scalda le fette in padella asciutta per 1 min, così diventano croccanti fuori.",
+            "Gira le fette e scaldale 1 min, finché sono dorate su entrambi i lati.",
+            "Versa l'olio a filo sul pane ancora caldo, perché così lo assorbe meglio.",
+            "Aggiungi un pizzico di sale e mangialo subito, finché è croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the gluten-free bread into slices about 1 cm thick, because they must hold the oil without breaking.",
+            "Warm the slices in a dry pan for 1 min, so they turn crisp outside.",
+            "Turn the slices and warm for 1 min, until golden on both sides.",
+            "Drizzle the oil over the bread while still hot, because it absorbs it better.",
+            "Add a pinch of salt and eat it right away, while it is crisp."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -49978,7 +52730,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1720,
+      "conteggio": 1945,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -56959,12 +59711,12 @@
         {
           "dish_id": "40b22512-3898-5323-9482-546b8d292bf5",
           "food_id": "168877",
-          "grams": 100
+          "grams": 90
         },
         {
           "dish_id": "40b22512-3898-5323-9482-546b8d292bf5",
           "food_id": "lenticchie_cotte_it",
-          "grams": 150
+          "grams": 165
         },
         {
           "dish_id": "40b22512-3898-5323-9482-546b8d292bf5",
@@ -56989,12 +59741,12 @@
         {
           "dish_id": "cd597639-1cc8-540b-b3e9-effca5615de3",
           "food_id": "168877",
-          "grams": 100
+          "grams": 90
         },
         {
           "dish_id": "cd597639-1cc8-540b-b3e9-effca5615de3",
           "food_id": "173686",
-          "grams": 140
+          "grams": 145
         },
         {
           "dish_id": "cd597639-1cc8-540b-b3e9-effca5615de3",
@@ -57009,12 +59761,12 @@
         {
           "dish_id": "e4c52d29-31bb-53be-81a5-136fab5beb11",
           "food_id": "168877",
-          "grams": 100
+          "grams": 90
         },
         {
           "dish_id": "e4c52d29-31bb-53be-81a5-136fab5beb11",
           "food_id": "piselli_surgelati_it",
-          "grams": 150
+          "grams": 155
         },
         {
           "dish_id": "e4c52d29-31bb-53be-81a5-136fab5beb11",
@@ -57034,7 +59786,7 @@
         {
           "dish_id": "c5168151-500c-56f9-9f37-693fee7914a5",
           "food_id": "169736",
-          "grams": 100
+          "grams": 90
         },
         {
           "dish_id": "c5168151-500c-56f9-9f37-693fee7914a5",
@@ -57129,17 +59881,17 @@
         {
           "dish_id": "1fe40294-9698-548f-b25d-3a65cda62593",
           "food_id": "couscous_integrale_it",
-          "grams": 100
+          "grams": 90
         },
         {
           "dish_id": "1fe40294-9698-548f-b25d-3a65cda62593",
           "food_id": "171988",
-          "grams": 60
+          "grams": 65
         },
         {
           "dish_id": "1fe40294-9698-548f-b25d-3a65cda62593",
           "food_id": "ceci_scatola_sciacquati_it",
-          "grams": 100
+          "grams": 110
         },
         {
           "dish_id": "1fe40294-9698-548f-b25d-3a65cda62593",
@@ -57369,7 +60121,7 @@
         {
           "dish_id": "33ebfc47-960d-556a-a069-c88536ee4743",
           "food_id": "168877",
-          "grams": 100
+          "grams": 90
         },
         {
           "dish_id": "33ebfc47-960d-556a-a069-c88536ee4743",
@@ -57379,7 +60131,7 @@
         {
           "dish_id": "33ebfc47-960d-556a-a069-c88536ee4743",
           "food_id": "fagioli_cannellini_it",
-          "grams": 100
+          "grams": 140
         },
         {
           "dish_id": "33ebfc47-960d-556a-a069-c88536ee4743",
@@ -58580,6 +61332,1131 @@
           "dish_id": "53dfce5f-415c-5e24-9dc5-f01d13735bd1",
           "food_id": "mela_it",
           "grams": 150
+        },
+        {
+          "dish_id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+          "food_id": "pomodorini_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+          "food_id": "spinaci_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+          "food_id": "passata_pomodoro_it",
+          "grams": 40
+        },
+        {
+          "dish_id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "d0ca48f4-08cf-5dcf-97aa-65806320ffea",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+          "food_id": "pomodorini_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "48643d48-fa12-54fe-8f6f-63893748f29e",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
+          "food_id": "pomodorini_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "1df20720-21db-5b62-91bd-f123e6c16172",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "1df20720-21db-5b62-91bd-f123e6c16172",
+          "food_id": "latte_soia_it",
+          "grams": 125
+        },
+        {
+          "dish_id": "1df20720-21db-5b62-91bd-f123e6c16172",
+          "food_id": "yogurt_soia_it",
+          "grams": 125
+        },
+        {
+          "dish_id": "1df20720-21db-5b62-91bd-f123e6c16172",
+          "food_id": "cacao_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "642dde9b-87cc-5aec-94df-22392c7c269f",
+          "food_id": "yogurt_soia_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "642dde9b-87cc-5aec-94df-22392c7c269f",
+          "food_id": "banana_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "cc2daa44-e295-5c39-94cc-5cb8dee82807",
+          "food_id": "latte_soia_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "cc2daa44-e295-5c39-94cc-5cb8dee82807",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "a9eec3a6-9704-5414-8e10-fe6e132aabae",
+          "food_id": "pane_carasau_it",
+          "grams": 50
+        },
+        {
+          "dish_id": "a9eec3a6-9704-5414-8e10-fe6e132aabae",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "9186d59b-7903-52f5-a1bc-b884e150bfb1",
+          "food_id": "pane_comune_crea",
+          "grams": 70
+        },
+        {
+          "dish_id": "9186d59b-7903-52f5-a1bc-b884e150bfb1",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "7d19e6c5-0575-5869-8093-1c04b51e80e7",
+          "food_id": "gallette_riso_it",
+          "grams": 27
+        },
+        {
+          "dish_id": "7d19e6c5-0575-5869-8093-1c04b51e80e7",
+          "food_id": "marmellata_it",
+          "grams": 9
+        },
+        {
+          "dish_id": "d080940b-f373-52b2-abfd-845f221bd52a",
+          "food_id": "farina_riso_it",
+          "grams": 76
+        },
+        {
+          "dish_id": "d080940b-f373-52b2-abfd-845f221bd52a",
+          "food_id": "latte_soia_it",
+          "grams": 190
+        },
+        {
+          "dish_id": "d080940b-f373-52b2-abfd-845f221bd52a",
+          "food_id": "banana_it",
+          "grams": 135
+        },
+        {
+          "dish_id": "d080940b-f373-52b2-abfd-845f221bd52a",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "805f5fda-e145-53c5-b42c-c4c7e61a6a1d",
+          "food_id": "farina_riso_it",
+          "grams": 78
+        },
+        {
+          "dish_id": "805f5fda-e145-53c5-b42c-c4c7e61a6a1d",
+          "food_id": "latte_soia_it",
+          "grams": 185
+        },
+        {
+          "dish_id": "805f5fda-e145-53c5-b42c-c4c7e61a6a1d",
+          "food_id": "mela_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "805f5fda-e145-53c5-b42c-c4c7e61a6a1d",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "805f5fda-e145-53c5-b42c-c4c7e61a6a1d",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "769203fb-f879-5afa-b6bf-48dd8dbabd89",
+          "food_id": "farina_riso_it",
+          "grams": 76
+        },
+        {
+          "dish_id": "769203fb-f879-5afa-b6bf-48dd8dbabd89",
+          "food_id": "latte_mandorla_it",
+          "grams": 190
+        },
+        {
+          "dish_id": "769203fb-f879-5afa-b6bf-48dd8dbabd89",
+          "food_id": "banana_it",
+          "grams": 135
+        },
+        {
+          "dish_id": "769203fb-f879-5afa-b6bf-48dd8dbabd89",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "29f89011-830f-59a6-8f3a-d76693694082",
+          "food_id": "farina_riso_it",
+          "grams": 78
+        },
+        {
+          "dish_id": "29f89011-830f-59a6-8f3a-d76693694082",
+          "food_id": "latte_mandorla_it",
+          "grams": 185
+        },
+        {
+          "dish_id": "29f89011-830f-59a6-8f3a-d76693694082",
+          "food_id": "mela_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "29f89011-830f-59a6-8f3a-d76693694082",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "29f89011-830f-59a6-8f3a-d76693694082",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "7c07063e-2d99-534e-9001-cbd9613d21b7",
+          "food_id": "farina_00_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "7c07063e-2d99-534e-9001-cbd9613d21b7",
+          "food_id": "latte_soia_it",
+          "grams": 210
+        },
+        {
+          "dish_id": "7c07063e-2d99-534e-9001-cbd9613d21b7",
+          "food_id": "cacao_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "7c07063e-2d99-534e-9001-cbd9613d21b7",
+          "food_id": "banana_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "7c07063e-2d99-534e-9001-cbd9613d21b7",
+          "food_id": "171413",
+          "grams": 7
+        },
+        {
+          "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+          "food_id": "farina_00_it",
+          "grams": 75
+        },
+        {
+          "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+          "food_id": "uovo_grande_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+          "food_id": "latte_ps_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+          "food_id": "mela_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
+          "food_id": "farina_00_it",
+          "grams": 72
+        },
+        {
+          "dish_id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
+          "food_id": "uovo_grande_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
+          "food_id": "latte_ps_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+          "food_id": "farina_00_it",
+          "grams": 68
+        },
+        {
+          "dish_id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+          "food_id": "uovo_grande_it",
+          "grams": 55
+        },
+        {
+          "dish_id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+          "food_id": "latte_ps_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+          "food_id": "ricotta_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+          "food_id": "zucchero_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
+          "food_id": "171413",
+          "grams": 5
+        },
+        {
+          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+          "food_id": "170393",
+          "grams": 70
+        },
+        {
+          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+          "food_id": "rucola_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+          "food_id": "pomodorini_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+          "food_id": "limone_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
+          "food_id": "172475",
+          "grams": 100
+        },
+        {
+          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
+          "food_id": "pomodorini_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "food_id": "farina_00_it",
+          "grams": 75
+        },
+        {
+          "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "food_id": "uovo_grande_it",
+          "grams": 50
+        },
+        {
+          "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "food_id": "latte_ps_it",
+          "grams": 115
+        },
+        {
+          "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "food_id": "mela_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "food_id": "noci_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+          "food_id": "farina_00_it",
+          "grams": 75
+        },
+        {
+          "dish_id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+          "food_id": "uovo_grande_it",
+          "grams": 50
+        },
+        {
+          "dish_id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+          "food_id": "latte_ps_it",
+          "grams": 115
+        },
+        {
+          "dish_id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+          "food_id": "noci_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "b2301a70-6b86-5b0c-b980-0353790522a6",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+          "food_id": "farina_riso_it",
+          "grams": 75
+        },
+        {
+          "dish_id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+          "food_id": "uovo_grande_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+          "food_id": "latte_ps_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+          "food_id": "banana_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+          "food_id": "noci_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "8c8798ce-500b-5bd4-8339-941bea648a22",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "food_id": "farina_00_it",
+          "grams": 72
+        },
+        {
+          "dish_id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "food_id": "uovo_grande_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "food_id": "latte_ps_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "food_id": "ricotta_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "food_id": "noci_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "24e468ab-e986-55be-9b0c-ad2333d9b2ec",
+          "food_id": "171413",
+          "grams": 4
+        },
+        {
+          "dish_id": "407b803c-61a7-5462-acd8-3056a73360ef",
+          "food_id": "farina_riso_it",
+          "grams": 74
+        },
+        {
+          "dish_id": "407b803c-61a7-5462-acd8-3056a73360ef",
+          "food_id": "latte_soia_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "407b803c-61a7-5462-acd8-3056a73360ef",
+          "food_id": "cacao_it",
+          "grams": 8
+        },
+        {
+          "dish_id": "407b803c-61a7-5462-acd8-3056a73360ef",
+          "food_id": "banana_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "407b803c-61a7-5462-acd8-3056a73360ef",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "food_id": "farina_00_it",
+          "grams": 75
+        },
+        {
+          "dish_id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "food_id": "uovo_grande_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "food_id": "latte_ps_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "food_id": "ricotta_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "food_id": "uvetta_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "food_id": "zucchero_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "0cd7e1d9-afef-50c8-a9b2-ca81a6614827",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "food_id": "farina_00_it",
+          "grams": 72
+        },
+        {
+          "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "food_id": "uovo_grande_it",
+          "grams": 55
+        },
+        {
+          "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "food_id": "latte_ps_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "food_id": "ricotta_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "food_id": "banana_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+          "food_id": "169291",
+          "grams": 130
+        },
+        {
+          "dish_id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "d23428eb-2640-5cce-87e3-73dc96091a68",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+          "food_id": "pomodorini_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "c8a73fe2-706d-55b8-a634-08cdf76a5f20",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 170
+        },
+        {
+          "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+          "food_id": "passata_pomodoro_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+          "food_id": "170393",
+          "grams": 30
+        },
+        {
+          "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "499897fb-ae76-5bc0-9869-76757835489c",
+          "food_id": "168899",
+          "grams": 100
+        },
+        {
+          "dish_id": "499897fb-ae76-5bc0-9869-76757835489c",
+          "food_id": "piselli_surgelati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "499897fb-ae76-5bc0-9869-76757835489c",
+          "food_id": "170000",
+          "grams": 40
+        },
+        {
+          "dish_id": "499897fb-ae76-5bc0-9869-76757835489c",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 155
+        },
+        {
+          "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "food_id": "passata_pomodoro_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "food_id": "170393",
+          "grams": 30
+        },
+        {
+          "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "food_id": "sedano_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
+          "food_id": "171413",
+          "grams": 11
+        },
+        {
+          "dish_id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+          "food_id": "168448",
+          "grams": 120
+        },
+        {
+          "dish_id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+          "food_id": "rosmarino_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "622dd58a-68ae-5a68-bf92-a3c36642c1f6",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+          "food_id": "168448",
+          "grams": 120
+        },
+        {
+          "dish_id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+          "food_id": "rosmarino_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "59e24cd1-783f-5b6f-955b-dfaadcc68460",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+          "food_id": "pomodorini_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "759f087d-a773-5ad0-bce0-46d116b2efa2",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+          "food_id": "spinaci_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+          "food_id": "passata_pomodoro_it",
+          "grams": 40
+        },
+        {
+          "dish_id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+          "food_id": "170000",
+          "grams": 30
+        },
+        {
+          "dish_id": "e2a87366-c448-554b-9fb8-b013f49dd1fc",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "425685fd-dea5-52d9-b5d5-e637735db487",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "425685fd-dea5-52d9-b5d5-e637735db487",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "425685fd-dea5-52d9-b5d5-e637735db487",
+          "food_id": "pomodorini_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "425685fd-dea5-52d9-b5d5-e637735db487",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "425685fd-dea5-52d9-b5d5-e637735db487",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "425685fd-dea5-52d9-b5d5-e637735db487",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
+          "food_id": "lenticchie_cotte_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
+          "food_id": "pomodorini_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+          "food_id": "fagioli_borlotti_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+          "food_id": "170393",
+          "grams": 70
+        },
+        {
+          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+          "food_id": "rucola_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+          "food_id": "170000",
+          "grams": 20
+        },
+        {
+          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+          "food_id": "pomodorini_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+          "food_id": "limone_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+          "food_id": "basilico_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+          "food_id": "172475",
+          "grams": 100
+        },
+        {
+          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+          "food_id": "pomodorini_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+          "food_id": "169094",
+          "grams": 20
+        },
+        {
+          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "6efc9401-f665-5533-bbff-01c7b7fe762a",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 54
+        },
+        {
+          "dish_id": "6efc9401-f665-5533-bbff-01c7b7fe762a",
+          "food_id": "marmellata_it",
+          "grams": 9
+        },
+        {
+          "dish_id": "e1008481-9048-5d0c-93db-fa262f93ed01",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "e1008481-9048-5d0c-93db-fa262f93ed01",
+          "food_id": "171413",
+          "grams": 8
         }
       ]
     },
@@ -58958,7 +62835,7 @@
         "categoria",
         "food_id"
       ],
-      "conteggio": 156,
+      "conteggio": 158,
       "chiavi_distinte": 156,
       "righe": [
         {
@@ -59584,6 +63461,14 @@
         {
           "food_id": "yogurt_soia_it",
           "categoria": "soia"
+        },
+        {
+          "categoria": "latticini",
+          "food_id": "2705391"
+        },
+        {
+          "categoria": "proteine_latte",
+          "food_id": "2705391"
         }
       ]
     },

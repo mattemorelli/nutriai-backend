@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from quadrio_gen import regole_pasti
 from quadrio_gen.catalogo import ricette_riservate
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,3 +87,36 @@ def test_il_costruttore_rifiuta_alimenti_inventati():
     p = {**OVERLAY['piatti'][0], 'ingredienti': {'cibo_inventato_it': 100}}
     with pytest.raises(ValueError, match='inesistenti'):
         modulo.piatto(p, CIBI, CATEGORIE, FOTO['dishes']['colonne'], set())
+
+
+V = lambda categoria, tipo: {'categoria': categoria, 'tipo': tipo, 'severita': 'assoluto'}
+
+
+@pytest.mark.parametrize('vincoli, latte, pasta', [
+    ([], False, False), ([V('lattosio', 'intolleranza')], True, False),
+    ([V('lattosio', 'allergia')], False, False), ([V('glutine', 'allergia')], False, True),
+    ([V('lattosio', 'intolleranza'), V('lattosio', 'allergia')], False, False)])
+def test_latte_e_pasta_speciali_solo_a_chi_servono(vincoli, latte, pasta):
+    # Chi scrive «allergia» al lattosio può essere allergico al latte: il latte delattosato non gli va mai dato.
+    esclusi = regole_pasti.alimenti_esclusi(CIBI, {}, {'vincoli': vincoli})
+    assert ('2705391' not in esclusi, '168899' not in esclusi) == (latte, pasta)
+    assert 'proteine_latte' in CATEGORIE['2705391'] and 'lattosio' not in CATEGORIE['2705391']
+    assert 'glutine' not in CATEGORIE.get('168899', set())
+
+
+def test_la_colazione_media_non_scende_sotto_il_15_per_cento():
+    # Il 13% è il minimo di un singolo giorno: con quello come quota la settimana media usciva dalle regole.
+    fasce = json.loads((ROOT / 'generatore-py/dati/quote-pasti.json').read_text())['fasce']
+    assert min(f['minima'].get('colazione', 15) for f in fasce) == 15
+
+
+def test_un_alimento_nuovo_viene_solo_da_una_scheda_ufficiale():
+    spec = importlib.util.spec_from_file_location('costruisci', ROOT / 'strumenti/costruisci-catalogo-notte.py')
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    a, colonne = OVERLAY['alimenti_nuovi']['168899'], FOTO['foods']['colonne']
+    codici = {c['codice'] for c in FOTO['categorie']['righe']}
+    assert modulo.alimento('168899', a, colonne, codici)['kcal_100g'] == a['campi']['kcal_100g']
+    for fid, scheda in (('pasta_inventata_it', a), ('168899', {**a, 'fonte': 'https://example.org'}), ('168899', {**a, 'categorie': ['boh']})):
+        with pytest.raises(ValueError):
+            modulo.alimento(fid, scheda, colonne, codici)

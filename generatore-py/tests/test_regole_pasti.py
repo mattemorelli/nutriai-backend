@@ -65,3 +65,14 @@ def test_il_ricontrollo_ferma_quantita_e_percentuali(settimana):
 
     with pytest.raises(ValueError, match='percentuale di pranzo'):
         controlla(settimana, gonfia)
+
+
+def test_il_latte_di_soia_nello_spuntino_non_supera_200_g():
+    # Il giudice lo conta come soia fuori dalla colazione: tre spuntini di BR-E14 ne avevano 250 g.
+    from types import SimpleNamespace
+    from test_ricerca_riparazione import modello
+    _, cat, profilo, _, _ = modello('BR-E14')
+    w = SimpleNamespace(_porzioni_pasto={}, calendario=da_profilo(profilo), profilo=profilo, catalogo=cat)
+    r = next(r for r in cat.ricette if r.riga['name'] == 'Latte di soia con fiocchi di mais')
+    soia = next(F(str(i['grams'])) for i in r.ingredienti if i['food_id'] == 'latte_soia_it')
+    assert soia * rp.limiti_fattore(w, r, 'spuntino')[1] <= 200 * rp.R.FATTORE_SCALA

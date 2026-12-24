@@ -36,10 +36,18 @@ def evita_glutine(profilo):
                for v in profilo.get('vincoli', []))
 
 
+def senza_lattosio(profilo):
+    """Intolleranza al lattosio. Con «allergia» si resta prudenti: può voler dire allergia al latte."""
+    vincoli = [v for v in profilo.get('vincoli', []) if v.get('categoria') == 'lattosio']
+    return any(v.get('tipo') == 'intolleranza' for v in vincoli) and not any(v.get('tipo') == 'allergia' for v in vincoli)
+
+
 def alimenti_esclusi(foods, classificazione, profilo):
-    """Frutta senza mesi approvati per tutti; versioni speciali senza glutine per chi non lo evita."""
+    """Frutta senza mesi approvati per tutti; versioni speciali solo a chi evita il glutine o il lattosio."""
     esclusi = {fid for fid in foods if classificazione.get(fid, {}).get('gruppo') == 'frutta_fresca'
                and not MESI_FRUTTA.get(fid)}
+    if not senza_lattosio(profilo):
+        esclusi |= set(REGOLE['solo_senza_lattosio'])
     return esclusi if evita_glutine(profilo) else esclusi | set(REGOLE['solo_senza_glutine'])
 
 
@@ -124,6 +132,9 @@ def tetto(nome, kcal):
     return R.TETTI[nome] if nome in SOMMATI else tetto_quantita(nome, kcal)
 
 
+SOIA_COME_LATTE = ('latte_soia_it', 'yogurt_soia_it')
+
+
 def limiti_fattore(w, ricetta, tipo):
     """Porzioni (in millesimi) compatibili con le kcal del pasto; None se il piatto lì non può stare."""
     chiave = ricetta.riga['id'], tipo
@@ -139,6 +150,11 @@ def limiti_fattore(w, ricetta, tipo):
         for nome, g in somme_ricetta(w.catalogo, ricetta).items():
             limite = _QUANTITA['frutta_secca_giorno'] if nome == 'frutta_secca' else tetto(nome, kcal)
             massimo = min(massimo, floor(limite*R.FATTORE_SCALA/g))
+        if tipo != 'colazione':
+            # Il giudice conta soia da bere e yogurt di soia come latte solo a colazione: negli altri pasti sono soia.
+            for i in ricetta.ingredienti:
+                if i['food_id'] in SOIA_COME_LATTE and i['grams']:
+                    massimo = min(massimo, floor(R.TETTI['tofu_tempeh']*R.FATTORE_SCALA/F(str(i['grams']))))
         minimo = ceil(R.PORZIONE_MIN*R.FATTORE_SCALA)
         intero = tipo == 'spuntino' or tipo == 'colazione' and not ricetta.riga.get('_ab_componente')
         if intero and olio == 0 and base > 0:

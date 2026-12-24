@@ -87,3 +87,11 @@ test('la media settimanale della colazione resta fra 15 e 20%', () => {
 test('i numeri del giudice sono uguali a quelli del generatore', () => {
   assert.deepEqual(regole.regole_pasti, carica('generatore-py/dati/regole-pasti.json'));
 });
+test('il latte senza lattosio esce solo a chi è intollerante, mai a chi è allergico', () => {
+  const p = normale(), con = (...tipi) => criteri(p, {...persona, vincoli:tipi.map(tipo => ({tipo, categoria:'lattosio'}))}).includes('senza_lattosio_a_tutti');
+  p.giorni[0].pasti[0] = colazione({'2705391':250, fette_biscottate_it:30, mela_it:150});
+  assert.equal(con(), true);
+  assert.equal(con('intolleranza'), false);
+  assert.equal(con('allergia'), true);
+  assert.equal(con('intolleranza', 'allergia'), true);
+});

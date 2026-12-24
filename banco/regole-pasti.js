@@ -10,7 +10,7 @@ const EPS = 1e-6;
 const Q = R.quantita_pasto_g, LIMITI = R.percentuali.adattamento;
 const MESI = new Map();
 for (const {food_id, mesi} of Object.values(stagioni)) for (const id of food_id) MESI.set(id, [...(MESI.get(id) || []), ...mesi]);
-const insieme = new Set(R.insalate_foglia), speciali = new Set(R.solo_senza_glutine), nonLegumi = new Set(R.non_legumi_pronti);
+const insieme = new Set(R.insalate_foglia), speciali = new Set(R.solo_senza_glutine), delattosati = new Set(R.solo_senza_lattosio), nonLegumi = new Set(R.non_legumi_pronti);
 // Tetti per gruppo già decisi prima, qui sommati su tutto il pasto (stessi numeri di criteri-ab.js).
 const SOMMATI = ['carne_rossa','carne_bianca','pesce_fresco','pesce_conservato','crostacei_molluschi','uova',
   'formaggio_leggero','formaggio_grasso','pane','patate','olio'];
@@ -23,6 +23,12 @@ const pesoMassimo = kcal => R.peso_pasto_g.adattamento.find(f => kcal < (f.kcal_
 
 function evitaGlutine(p) {
   return (p.vincoli || []).some(v => v.categoria === 'glutine' && !(v.tipo === 'non_gradito' && v.severita === 'preferibile'));
+}
+
+/** Intolleranza al lattosio; chi scrive «allergia» può essere allergico al latte e resta senza. */
+function senzaLattosio(p) {
+  const v = (p.vincoli || []).filter(x => x.categoria === 'lattosio').map(x => x.tipo);
+  return v.includes('intolleranza') && !v.includes('allergia');
 }
 
 /** Limiti in kcal di un pasto; `spuntini` è il numero di spuntini del giorno (null con i pasti scelti). */
@@ -47,7 +53,7 @@ function valuta(p, piano, foto) {
   const kcal = Math.min(p.kcal, 5000), inizio = p.inizio_settimana || piano?.inizio_settimana;
   const tutti = (piano?.copertura?.scelta ?? 'tutti') === 'tutti';
   const mq = (p.altezza_cm/100)**2, peso = p.peso_kg/mq > 30 ? 25*mq : p.peso_kg;
-  const minimoProteine = peso*(p.eta >= 65 ? 1.1 : .9), glutine = evitaGlutine(p);
+  const minimoProteine = peso*(p.eta >= 65 ? 1.1 : .9), glutine = evitaGlutine(p), lattosio = senzaLattosio(p);
   let colazioni = 0, colazioneMin = 0, colazioneMax = 0;
   for (const g of piano?.giorni || []) {
     const spuntini = tutti ? g.pasti.filter(m => m.tipo === 'spuntino').length : null;
@@ -80,6 +86,7 @@ function valuta(p, piano, foto) {
           if (gr === 'frutta_secca') secca += i.grammi;
           if (SOMMATI.includes(gr)) somma(gr, i.grammi);
           if (!glutine && (speciali.has(f.id) || /senza glutine/i.test(i.nome || ''))) no('senza_glutine_a_tutti', {...dove, alimento:f.name_it});
+          if (!lattosio && delattosati.has(f.id)) no('senza_lattosio_a_tutti', {...dove, alimento:f.name_it});
         }
       }
       for (const [k, x] of Object.entries(somme)) {

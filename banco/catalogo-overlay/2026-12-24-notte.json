@@ -19,6 +19,84 @@
       "componente_colazione_motivo": "Pane biscottato salato: si mangia col pomodoro a pranzo o cena, non con latte e frutta."
     }
   },
+  "alimenti_nuovi": {
+    "168899": {
+      "fonte": "https://fdc.nal.usda.gov/food-details/168899/nutrients",
+      "gruppo": "pasta_riso",
+      "categorie": [],
+      "campi": {
+        "name": "Pasta, gluten-free, corn, dry",
+        "name_it": "Pasta senza glutine",
+        "name_en": "Gluten-free pasta",
+        "stato": "crudo",
+        "unita": "confezione",
+        "reparto": "Pantry",
+        "peso_pezzo_g": 400,
+        "categoria_impatto": "pane_pasta",
+        "kcal_100g": 357,
+        "protein_100g": 7.46,
+        "fat_100g": 2.08,
+        "carb_100g": 79.26,
+        "fibre_100g": 11,
+        "sat_fat_100g": 0.29,
+        "salt_100g": 0.008,
+        "calcium_mg_100g": 4,
+        "iron_mg_100g": 0.93,
+        "zinc_mg_100g": 1.79,
+        "folate_ug_dfe_100g": 25,
+        "vitamin_b12_ug_100g": 0,
+        "epa_dha_mg_100g": 0,
+        "free_sugar_g_100g": 0,
+        "free_sugar_fonte": {
+          "metodo": "Scheda USDA: nessuno zucchero aggiunto; il latte bianco conta 0 (regola di progetto del 5 novembre 2026)."
+        },
+        "prezzo_kg": 5.83,
+        "prezzo_fonte": "stima",
+        "prezzo_aggiornato": "2026-12-24"
+      }
+    },
+    "2705391": {
+      "fonte": "https://fdc.nal.usda.gov/food-details/2705391/nutrients",
+      "gruppo": "latte",
+      "categorie": [
+        "latticini",
+        "proteine_latte"
+      ],
+      "campi": {
+        "name": "Milk, lactose free, reduced fat (2%)",
+        "name_it": "Latte senza lattosio",
+        "name_en": "Lactose-free milk",
+        "stato": "crudo",
+        "unita": "confezione",
+        "reparto": "Dairy & eggs",
+        "peso_pezzo_g": 1000,
+        "categoria_impatto": "latte",
+        "kcal_100g": 50,
+        "protein_100g": 3.36,
+        "fat_100g": 1.9,
+        "carb_100g": 4.9,
+        "sugar_100g": 4.89,
+        "fibre_100g": 0,
+        "sat_fat_100g": 1.11,
+        "salt_100g": 0.098,
+        "calcium_mg_100g": 126,
+        "iron_mg_100g": 0,
+        "zinc_mg_100g": 0.43,
+        "folate_ug_dfe_100g": 2,
+        "vitamin_b12_ug_100g": 0.55,
+        "vitamin_d_ug_100g": 1.1,
+        "epa_dha_mg_100g": 0,
+        "free_sugar_g_100g": 0,
+        "free_sugar_fonte": {
+          "metodo": "Scheda USDA: nessuno zucchero aggiunto; il latte bianco conta 0 (regola di progetto del 5 novembre 2026)."
+        },
+        "componente_colazione": true,
+        "prezzo_kg": 1.49,
+        "prezzo_fonte": "stima",
+        "prezzo_aggiornato": "2026-12-24"
+      }
+    }
+  },
   "piatti": [
     {
       "name": "Porridge di avena con banana e cacao",
@@ -228,8 +306,8 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "168877": 100,
-        "lenticchie_cotte_it": 150,
+        "168877": 90,
+        "lenticchie_cotte_it": 165,
         "170393": 50,
         "passata_pomodoro_it": 80,
         "169230": 3,
@@ -271,8 +349,8 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "168877": 100,
-        "173686": 140,
+        "168877": 90,
+        "173686": 145,
         "169291": 120,
         "171413": 12
       },
@@ -311,8 +389,8 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "168877": 100,
-        "piselli_surgelati_it": 150,
+        "168877": 90,
+        "piselli_surgelati_it": 155,
         "parmigiano_it": 20,
         "170000": 30,
         "171413": 10
@@ -353,7 +431,7 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "169736": 100,
+        "169736": 90,
         "sgombro_it": 120,
         "pomodorini_it": 150,
         "169230": 3,
@@ -405,7 +483,7 @@
         "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
         "Scalda l'olio in una pentola e fai appassire la cipolla per 3 min, finché è trasparente.",
         "Aggiungi i piselli e cuoci 3 min, perché devono scongelarsi prima di ricevere la pasta.",
-        "Unisci la pasta corta e copri con acqua calda, così l'amido resta nel piatto e lo rende cremoso.",
+        "Unisci la pasta corta e copri con acqua calda salata, così l'amido resta nel piatto e lo rende cremoso.",
         "Cuoci per 10 min mescolando spesso, finché la pasta è tenera e il fondo si è addensato.",
         "Schiaccia una parte dei piselli contro la pentola, perché la loro crema lega la pasta."
       ],
@@ -413,7 +491,7 @@
         "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
         "Heat the oil in a pot and soften the onion for 3 min, until it is translucent.",
         "Add the peas and cook for 3 min, because they must thaw before the pasta goes in.",
-        "Add the short pasta and cover with hot water, so the starch stays in the dish and makes it creamy.",
+        "Add the short pasta and cover with salted hot water, so the starch stays in the dish and makes it creamy.",
         "Cook for 10 min, stirring often, until the pasta is tender and the base has thickened.",
         "Crush some of the peas against the pot, because their cream binds the pasta."
       ]
@@ -488,16 +566,16 @@
         "Trita la cipolla e la carota fini, così il soffritto cuoce in fretta e si scioglie nella minestra.",
         "Scalda l'olio in una pentola e fai appassire il trito per 4 min, finché è morbido e dorato.",
         "Schiaccia un terzo dei fagioli con una forchetta, perché la loro crema addensa il piatto.",
-        "Aggiungi tutti i fagioli, la passata e un mestolo di acqua calda, e porta a bollore per 3 min.",
-        "Unisci la pasta corta e cuoci 10 min mescolando spesso, finché è tenera e il fondo è cremoso.",
+        "Aggiungi tutti i fagioli, la passata e tre mestoli di acqua calda salata, e porta a bollore per 3 min.",
+        "Unisci la pasta corta e cuoci 10 min mescolando spesso, con altra acqua calda se si asciuga, finché è tenera e il fondo è cremoso.",
         "Lascia riposare 2 min fuori dal fuoco, perché la pasta e fagioli si addensa mentre si intiepidisce."
       ],
       "steps_en": [
         "Chop the onion and carrot finely, so the base cooks quickly and melts into the soup.",
         "Heat the oil in a pot and soften the chopped vegetables for 4 min, until tender and golden.",
         "Mash a third of the beans with a fork, because their cream thickens the dish.",
-        "Add all the beans, the tomato passata and a ladle of hot water, and bring to the boil for 3 min.",
-        "Add the short pasta and cook for 10 min, stirring often, until it is tender and the base is creamy.",
+        "Add all the beans, the tomato passata and three ladles of salted hot water, and bring to the boil for 3 min.",
+        "Add the short pasta and cook for 10 min, stirring often and adding hot water if it dries out, until it is tender and the base is creamy.",
         "Rest for 2 min off the heat, because pasta and beans thickens as it cools slightly."
       ]
     },
@@ -519,9 +597,9 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "couscous_integrale_it": 100,
-        "171988": 60,
-        "ceci_scatola_sciacquati_it": 100,
+        "couscous_integrale_it": 90,
+        "171988": 65,
+        "ceci_scatola_sciacquati_it": 110,
         "pomodorini_it": 100,
         "171413": 12
       },
@@ -922,9 +1000,9 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "168877": 100,
+        "168877": 90,
         "171988": 60,
-        "fagioli_cannellini_it": 100,
+        "fagioli_cannellini_it": 140,
         "pomodorini_it": 80,
         "prezzemolo_it": 3,
         "171413": 12
@@ -1452,7 +1530,7 @@
         "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
         "Trita la cipolla e falla appassire nell'olio con il rosmarino per 3 min, finché è trasparente.",
         "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
-        "Mentre la zucca cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta per 10 min, finché è al dente.",
         "Aggiungi i borlotti scolati e scalda 4 min, schiacciandone una parte per legare il sugo.",
         "Mescola la pasta scolata nel sugo per 1 min, così la crema di zucca la avvolge."
       ],
@@ -1460,7 +1538,7 @@
         "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
         "Chop the onion and soften it in the oil with the rosemary for 3 min, until translucent.",
         "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
-        "While the pumpkin cooks, boil the pasta in salted water for 10 min, until al dente.",
+        "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the pasta for 10 min, until al dente.",
         "Add the drained borlotti and warm for 4 min, mashing some to bind the sauce.",
         "Toss the drained pasta in the sauce for 1 min, so the pumpkin cream coats it."
       ]
@@ -1495,7 +1573,7 @@
         "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
         "Scalda l'olio con aglio e rosmarino per 1 min a fuoco basso, perché devono profumare senza bruciare.",
         "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
-        "Mentre la zucca cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta per 10 min, finché è al dente.",
         "Aggiungi i ceci sciacquati e scalda 4 min, così prendono il sapore della zucca.",
         "Mescola la pasta scolata nel sugo per 1 min, perché la crema la avvolga bene."
       ],
@@ -1503,7 +1581,7 @@
         "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
         "Warm the oil with the garlic and rosemary for 1 min over low heat, because they must release aroma without burning.",
         "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
-        "While the pumpkin cooks, boil the pasta in salted water for 10 min, until al dente.",
+        "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the pasta for 10 min, until al dente.",
         "Add the rinsed chickpeas and warm for 4 min, so they take on the pumpkin flavour.",
         "Toss the drained pasta in the sauce for 1 min, so the cream coats it well."
       ]
@@ -2885,6 +2963,1815 @@
         "Spread the ricotta on the warm bread, which softens it further.",
         "Finish with a drizzle of honey, because this way a little is enough.",
         "Eat the apple slices on the bread or on the side, before they turn brown."
+      ]
+    },
+    {
+      "name": "Pasta con ceci e pomodorini",
+      "name_en": "Pasta with chickpeas and cherry tomatoes",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "pomodorini_it": 140,
+        "169230": 3,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/",
+      "steps": [
+        "Taglia i pomodorini a metà, così in padella rilasciano il succo che fa da sugo.",
+        "Scalda l'olio con l'aglio per 1 min a fuoco basso, perché deve profumare senza bruciare.",
+        "Unisci i pomodorini e cuocili 8 min, finché la buccia si stacca e il fondo è denso.",
+        "Mentre i pomodorini cuociono, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Aggiungi i ceci sciacquati e scalda 4 min, schiacciandone qualcuno per legare il sugo.",
+        "Mescola la pasta scolata al sugo con il basilico, messo alla fine perché resti verde."
+      ],
+      "steps_en": [
+        "Halve the cherry tomatoes, so in the pan they release the juice that becomes the sauce.",
+        "Warm the oil with the garlic for 1 min over low heat, because it must scent the oil without burning.",
+        "Add the cherry tomatoes and cook for 8 min, until the skins loosen and the base is thick.",
+        "While the tomatoes cook, boil the pasta in salted water for 10 min, until al dente.",
+        "Add the rinsed chickpeas and heat for 4 min, crushing a few to bind the sauce.",
+        "Toss the drained pasta with the sauce and the basil, added last so it stays green."
+      ]
+    },
+    {
+      "name": "Pasta con ceci e spinaci",
+      "name_en": "Pasta with chickpeas and spinach",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "spinaci_it": 90,
+        "passata_pomodoro_it": 40,
+        "170000": 30,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/",
+      "steps": [
+        "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
+        "Fai appassire la cipolla nell'olio per 3 min, finché è trasparente.",
+        "Aggiungi i ceci sciacquati e la passata e cuoci 5 min, schiacciando qualche cece per dare cremosità.",
+        "Mentre il sugo cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Unisci gli spinaci e un mestolo di acqua della pasta e cuoci 3 min, finché appassiscono: di più perderebbero colore.",
+        "Mescola la pasta scolata nel condimento per 1 min, così la crema di ceci la avvolge."
+      ],
+      "steps_en": [
+        "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
+        "Soften the onion in the oil for 3 min, until it is translucent.",
+        "Add the rinsed chickpeas and the tomato passata and cook for 5 min, crushing a few chickpeas for creaminess.",
+        "While the sauce cooks, boil the pasta in salted water for 10 min, until al dente.",
+        "Add the spinach and a ladle of pasta water and cook for 3 min, until wilted: any longer and it would lose colour.",
+        "Toss the drained pasta in the sauce for 1 min, so the chickpea cream coats it."
+      ]
+    },
+    {
+      "name": "Pasta fredda con ceci, pomodorini e olive",
+      "name_en": "Cold pasta with chickpeas, cherry tomatoes and olives",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "pomodorini_it": 120,
+        "169094": 20,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/",
+      "steps": [
+        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia i pomodorini in quarti, così il succo entra nel condimento.",
+        "Mescola pomodorini, olive, ceci sciacquati e olio in una ciotola, perché i sapori si leghino.",
+        "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+        "Unisci la pasta alla ciotola con il basilico spezzato a mano e mescola bene prima di servire."
+      ],
+      "steps_en": [
+        "Boil the pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+        "While the pasta cooks, quarter the cherry tomatoes, so their juice goes into the dressing.",
+        "Mix the tomatoes, olives, rinsed chickpeas and oil in a bowl, so the flavours blend.",
+        "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+        "Add the pasta to the bowl with hand-torn basil and mix well before serving."
+      ]
+    },
+    {
+      "name": "Pasta fredda con lenticchie e pomodorini",
+      "name_en": "Cold pasta with lentils and cherry tomatoes",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "lenticchie_cotte_it": 150,
+        "pomodorini_it": 130,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
+      "steps": [
+        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
+        "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
+        "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+        "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
+      ],
+      "steps_en": [
+        "Boil the pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+        "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
+        "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
+        "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+        "Add the pasta to the lentils with hand-torn basil and mix well before serving."
+      ]
+    },
+    {
+      "name": "Frullato di banana e cacao con soia",
+      "name_en": "Banana and cocoa smoothie with soy",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [
+        "frullatore"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "banana_it": 120,
+        "latte_soia_it": 125,
+        "yogurt_soia_it": 125,
+        "cacao_it": 3
+      },
+      "fonte": "https://blog.giallozafferano.it/msp/frullato-banana-e-cacao/",
+      "steps": [
+        "Taglia la banana matura a pezzi, così si frulla in fretta e addolcisce da sola.",
+        "Metti nel bicchiere del frullatore la banana, il latte di soia e lo yogurt di soia, con i liquidi sul fondo.",
+        "Aggiungi il cacao per ultimo, perché versato prima si attacca alle pareti.",
+        "Frulla per 1 min, finché non vedi più pezzi e la superficie è spumosa.",
+        "Bevilo subito, perché dopo poco la banana scurisce."
+      ],
+      "steps_en": [
+        "Cut the ripe banana into pieces, so it blends quickly and sweetens the drink by itself.",
+        "Put the banana, soy milk and soy yogurt in the blender jug, with the liquids at the bottom.",
+        "Add the cocoa last, because poured in earlier it sticks to the sides.",
+        "Blend for 1 min, until you see no pieces and the surface is frothy.",
+        "Drink it right away, because the banana soon darkens."
+      ]
+    },
+    {
+      "name": "Yogurt di soia con banana",
+      "name_en": "Soy yogurt with banana",
+      "meal_slot": "spuntino",
+      "prep_min": 3,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "yogurt_soia_it": 150,
+        "banana_it": 110
+      },
+      "fonte": "https://www.donnaglamour.it/idee-per-una-colazione-vegana/benessere/",
+      "steps": [
+        "Versa lo yogurt di soia in una ciotola e mescolalo, così diventa liscio e cremoso.",
+        "Sbuccia una banana matura, perché più è matura più addolcisce lo yogurt da sola.",
+        "Taglia la banana a cubetti piccoli, così ne trovi un po' in ogni cucchiaio.",
+        "Unisci metà della banana allo yogurt e mescola, perché dia sapore a tutto.",
+        "Metti il resto sopra e mangia subito, prima che la banana scurisca."
+      ],
+      "steps_en": [
+        "Pour the soy yogurt into a bowl and stir it, so it becomes smooth and creamy.",
+        "Peel a ripe banana, because the riper it is the more it sweetens the yogurt by itself.",
+        "Cut the banana into small cubes, so you find some in every spoonful.",
+        "Add half of the banana to the yogurt and stir, so it flavours everything.",
+        "Put the rest on top and eat right away, before the banana darkens."
+      ]
+    },
+    {
+      "name": "Latte di soia con fiocchi di mais",
+      "name_en": "Soy milk with corn flakes",
+      "meal_slot": "spuntino",
+      "prep_min": 3,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_soia_it": 200,
+        "fiocchi_mais_sg_it": 45
+      },
+      "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+      "steps": [
+        "Mescola o agita il latte di soia prima di usarlo, perché tende a depositarsi sul fondo.",
+        "Versa il latte in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+        "Aggiungi metà dei fiocchi e mangiali, così restano croccanti.",
+        "Unisci gli altri fiocchi alla fine, perché nel latte si ammorbidiscono in fretta."
+      ],
+      "steps_en": [
+        "Stir or shake the soy milk before using it, because it tends to settle at the bottom.",
+        "Pour the milk into a wide cup, cold or just warm as you prefer.",
+        "Weigh the corn flakes, because by eye it is easy to use too many.",
+        "Add half of the flakes and eat them, so they stay crisp.",
+        "Add the remaining flakes at the end, because they soften quickly in the milk."
+      ]
+    },
+    {
+      "name": "Pane guttiau",
+      "name_en": "Guttiau bread",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_carasau_it": 50,
+        "171413": 8
+      },
+      "fonte": "https://www.misya.info/ricetta/pane-guttiau.htm",
+      "steps": [
+        "Ungi il pane carasau con l'olio, spalmandolo con le dita perché arrivi dappertutto.",
+        "Aggiungi un pizzico di sale, ne basta poco perché il pane è sottile.",
+        "Scalda il pane in padella asciutta per 1 min, così l'olio si assorbe.",
+        "Gira e scalda ancora 1 min, finché i bordi sono dorati.",
+        "Lascialo raffreddare 1 min, perché da freddo torna croccante."
+      ],
+      "steps_en": [
+        "Oil the carasau bread, spreading it with your fingers so it gets everywhere.",
+        "Add a pinch of salt, a little is enough because the bread is thin.",
+        "Warm the bread in a dry pan for 1 min, so it absorbs the oil.",
+        "Turn it and warm for 1 more min, until the edges are golden.",
+        "Let it cool for 1 min, because once cold it turns crisp again."
+      ]
+    },
+    {
+      "name": "Pane e olio",
+      "name_en": "Bread and olive oil",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 70,
+        "171413": 8
+      },
+      "fonte": "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/",
+      "steps": [
+        "Taglia il pane a fette spesse circa 1 cm, perché devono reggere l'olio senza rompersi.",
+        "Scalda le fette in padella asciutta per 1 min, così diventano croccanti fuori.",
+        "Gira le fette e scaldale 1 min, finché sono dorate su entrambi i lati.",
+        "Versa l'olio a filo sul pane ancora caldo, perché così lo assorbe meglio.",
+        "Aggiungi un pizzico di sale e mangialo subito, finché è croccante."
+      ],
+      "steps_en": [
+        "Cut the bread into slices about 1 cm thick, because they must hold the oil without breaking.",
+        "Warm the slices in a dry pan for 1 min, so they turn crisp outside.",
+        "Turn the slices and warm for 1 min, until golden on both sides.",
+        "Drizzle the oil over the bread while still hot, because it absorbs it better.",
+        "Add a pinch of salt and eat it right away, while it is crisp."
+      ]
+    },
+    {
+      "name": "Gallette di riso con marmellata",
+      "name_en": "Rice cakes with jam",
+      "meal_slot": "spuntino",
+      "prep_min": 2,
+      "tecnica": "semplice",
+      "health_score": 7.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "gallette_riso_it": 27,
+        "marmellata_it": 9
+      },
+      "fonte": "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/",
+      "steps": [
+        "Disponi le gallette su un piatto senza sovrapporle, così si spalmano senza rompersi.",
+        "Prendi poca marmellata alla volta, perché troppa ammorbidisce la galletta.",
+        "Spalma la marmellata con il dorso del cucchiaino, partendo dal centro.",
+        "Lascia libero il bordo, così le tieni in mano senza sporcarti.",
+        "Mangiale subito, perché con l'umidità perdono la croccantezza."
+      ],
+      "steps_en": [
+        "Lay the rice cakes on a plate without overlapping, so you can spread them without breaking.",
+        "Take a little jam at a time, because too much softens the rice cake.",
+        "Spread the jam with the back of a teaspoon, starting from the centre.",
+        "Leave the edge free, so you can hold them without getting sticky.",
+        "Eat them right away, because moisture makes them lose their crunch."
+      ]
+    },
+    {
+      "name": "Crêpes vegane di riso con banana",
+      "name_en": "Vegan rice crêpes with banana",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 76,
+        "latte_soia_it": 190,
+        "banana_it": 135,
+        "171413": 8
+      },
+      "fonte": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+      "steps": [
+        "Versa il latte di soia a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+        "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+      ],
+      "steps_en": [
+        "Pour the soy milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+        "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+      ]
+    },
+    {
+      "name": "Crêpes vegane di riso con mele e cannella",
+      "name_en": "Vegan rice crêpes with apple and cinnamon",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 78,
+        "latte_soia_it": 185,
+        "mela_it": 150,
+        "cannella_it": 1,
+        "171413": 8
+      },
+      "fonte": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+      "steps": [
+        "Versa il latte di soia a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+        "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Mentre le crêpes cuociono, ammorbidisci la mela a fettine con la cannella e il resto dell'olio per 4 min in un'altra padella, poi usala per farcire."
+      ],
+      "steps_en": [
+        "Pour the soy milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+        "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "While the crêpes cook, soften the sliced apple with the cinnamon and the remaining oil for 4 min in another pan, then use it as the filling."
+      ]
+    },
+    {
+      "name": "Crêpes di riso al latte di mandorla con banana",
+      "name_en": "Almond milk rice crêpes with banana",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 76,
+        "latte_mandorla_it": 190,
+        "banana_it": 135,
+        "171413": 8
+      },
+      "fonte": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+      "steps": [
+        "Versa il latte di mandorla a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+        "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+      ],
+      "steps_en": [
+        "Pour the almond milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+        "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+      ]
+    },
+    {
+      "name": "Crêpes di riso al latte di mandorla con mele e cannella",
+      "name_en": "Almond milk rice crêpes with apple and cinnamon",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 78,
+        "latte_mandorla_it": 185,
+        "mela_it": 150,
+        "cannella_it": 1,
+        "171413": 8
+      },
+      "fonte": "https://www.gustoblog.it/2023/05/05/crepes-vegane",
+      "steps": [
+        "Versa il latte di mandorla a filo sulla farina di riso, mescolando con la frusta, così non si formano grumi.",
+        "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Cuoci la mela a fettine con la cannella e il resto dell'olio per 4 min in un'altra padella, finché è morbida, e usala per farcire."
+      ],
+      "steps_en": [
+        "Pour the almond milk in a thin stream onto the rice flour, whisking, so no lumps form.",
+        "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "Cook the sliced apple with the cinnamon and the remaining oil for 4 min in another pan, until soft, and use it as the filling."
+      ]
+    },
+    {
+      "name": "Crêpes vegane al cacao con banana",
+      "name_en": "Vegan cocoa crêpes with banana",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 70,
+        "latte_soia_it": 210,
+        "cacao_it": 10,
+        "banana_it": 130,
+        "171413": 7
+      },
+      "fonte": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-crepes-vegane-al-cacao/",
+      "steps": [
+        "Versa il latte di soia a filo sulla farina e il cacao, mescolando con la frusta, così non si formano grumi.",
+        "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+      ],
+      "steps_en": [
+        "Pour the soy milk in a thin stream onto the flour and cocoa, whisking, so no lumps form.",
+        "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+      ]
+    },
+    {
+      "name": "Pancake alle mele",
+      "name_en": "Apple pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 75,
+        "uovo_grande_it": 45,
+        "latte_ps_it": 120,
+        "mela_it": 140,
+        "cannella_it": 1,
+        "171413": 6
+      },
+      "fonte": "https://www.misya.info/ricetta/pancakes-alle-mele.htm",
+      "steps": [
+        "Grattugia metà della mela e taglia il resto a fettine sottili.",
+        "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+        "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+        "Gira i pancake, cuoci 2 min e servili con le fettine di mela."
+      ],
+      "steps_en": [
+        "Grate half of the apple and slice the rest thinly.",
+        "Beat the egg with the milk for 1 min, so the batter takes in air.",
+        "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+        "Flip the pancakes, cook for 2 min and serve with the apple slices."
+      ]
+    },
+    {
+      "name": "Pancake alla banana",
+      "name_en": "Banana pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 72,
+        "uovo_grande_it": 45,
+        "latte_ps_it": 120,
+        "banana_it": 120,
+        "171413": 6
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/",
+      "steps": [
+        "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+        "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+        "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+        "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
+      ],
+      "steps_en": [
+        "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+        "Beat the egg with the milk for 1 min, so the batter takes in air.",
+        "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+        "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
+      ]
+    },
+    {
+      "name": "Pancake alla ricotta",
+      "name_en": "Ricotta pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 68,
+        "uovo_grande_it": 55,
+        "latte_ps_it": 60,
+        "ricotta_it": 90,
+        "zucchero_it": 5,
+        "171413": 5
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-ricotta/",
+      "steps": [
+        "Lavora la ricotta con lo zucchero per 1 min, finché diventa una crema senza grumi.",
+        "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+        "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+        "Gira i pancake, cuoci 2 min finché sono dorati e servili caldi."
+      ],
+      "steps_en": [
+        "Work the ricotta with the sugar for 1 min, until it becomes a cream without lumps.",
+        "Beat the egg with the milk for 1 min, so the batter takes in air.",
+        "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+        "Flip the pancakes, cook for 2 min until golden and serve hot."
+      ]
+    },
+    {
+      "name": "Pasta fredda con borlotti, carote e rucola",
+      "name_en": "Cold pasta with borlotti beans, carrots and rocket",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "fagioli_borlotti_it": 150,
+        "170393": 70,
+        "rucola_it": 30,
+        "170000": 20,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
+      "steps": [
+        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
+        "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
+        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+        "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
+      ],
+      "steps_en": [
+        "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+        "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
+        "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
+        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+        "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
+      ]
+    },
+    {
+      "name": "Pasta fredda con cannellini, pomodorini e limone",
+      "name_en": "Cold pasta with cannellini beans, cherry tomatoes and lemon",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "fagioli_cannellini_it": 150,
+        "pomodorini_it": 120,
+        "limone_it": 10,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://www.melarossa.it/?p=126855",
+      "steps": [
+        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
+        "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
+        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+        "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
+      ],
+      "steps_en": [
+        "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+        "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
+        "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
+        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+        "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
+      ]
+    },
+    {
+      "name": "Pasta fredda con tofu, pomodorini e olive",
+      "name_en": "Cold pasta with tofu, cherry tomatoes and olives",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.7,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "172475": 100,
+        "pomodorini_it": 130,
+        "169094": 20,
+        "prezzemolo_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
+      "steps": [
+        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
+        "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
+        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+        "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
+      ],
+      "steps_en": [
+        "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+        "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
+        "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
+        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+        "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
+      ]
+    },
+    {
+      "name": "Pancake alle mele e noci",
+      "name_en": "Apple and walnut pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 75,
+        "uovo_grande_it": 50,
+        "latte_ps_it": 115,
+        "mela_it": 130,
+        "noci_it": 25,
+        "cannella_it": 1,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ledolcezzedimammanene/ricetta-pancake-alle-mele-con-noci-e-miele/",
+      "steps": [
+        "Grattugia metà della mela e taglia il resto a fettine sottili.",
+        "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+        "Unisci la farina e la mela grattugiata con la cannella e mescola poco, perché così i pancake restano soffici.",
+        "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
+        "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
+        "Cuoci altri 2 min e servi con il resto della frutta e delle noci."
+      ],
+      "steps_en": [
+        "Grate half of the apple and slice the rest thinly.",
+        "Beat the egg with the milk for 1 min, so the batter takes in air.",
+        "Add the flour and the grated apple with the cinnamon and mix briefly, so the pancakes stay fluffy.",
+        "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
+        "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
+        "Cook for another 2 min and serve with the rest of the fruit and walnuts."
+      ]
+    },
+    {
+      "name": "Pancake alla banana e noci",
+      "name_en": "Banana and walnut pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 75,
+        "uovo_grande_it": 50,
+        "latte_ps_it": 115,
+        "banana_it": 120,
+        "noci_it": 25,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/",
+      "steps": [
+        "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+        "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+        "Unisci la farina e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+        "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
+        "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
+        "Cuoci altri 2 min e servi con il resto della frutta e delle noci."
+      ],
+      "steps_en": [
+        "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+        "Beat the egg with the milk for 1 min, so the batter takes in air.",
+        "Add the flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+        "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
+        "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
+        "Cook for another 2 min and serve with the rest of the fruit and walnuts."
+      ]
+    },
+    {
+      "name": "Pancake di riso con banana e noci",
+      "name_en": "Rice flour pancakes with banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 75,
+        "uovo_grande_it": 60,
+        "latte_ps_it": 100,
+        "banana_it": 110,
+        "noci_it": 25,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/",
+      "steps": [
+        "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+        "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+        "Unisci la farina di riso e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+        "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
+        "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
+        "Cuoci altri 2 min e servi con il resto della frutta e delle noci."
+      ],
+      "steps_en": [
+        "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+        "Beat the egg with the milk for 1 min, so the batter takes in air.",
+        "Add the rice flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+        "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
+        "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
+        "Cook for another 2 min and serve with the rest of the fruit and walnuts."
+      ]
+    },
+    {
+      "name": "Crespelle con ricotta, miele e noci",
+      "name_en": "Crêpes with ricotta, honey and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.6,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 72,
+        "uovo_grande_it": 60,
+        "latte_ps_it": 120,
+        "ricotta_it": 90,
+        "miele_it": 5,
+        "noci_it": 22,
+        "171413": 4
+      },
+      "fonte": "https://www.tn.camcom.it/sites/default/files/uploads/accademiadimpresa/images/enogastronomia/RicettaAmbletiFortaieAllaRicottaDiCapraEMiele.pdf",
+      "steps": [
+        "Sbatti l'uovo con la farina e versa il latte a filo, così non si formano grumi.",
+        "Lavora la ricotta con il miele e le noci tritate, finché diventa una crema.",
+        "Scalda una padella antiaderente unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crespella e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Farcisci con la crema di ricotta e piega in quattro."
+      ],
+      "steps_en": [
+        "Beat the egg with the flour and pour in the milk in a thin stream, so no lumps form.",
+        "Work the ricotta with the honey and chopped walnuts until creamy.",
+        "Heat an oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "Fill with the ricotta cream and fold into quarters."
+      ]
+    },
+    {
+      "name": "Crêpes vegane di riso al cacao con banana",
+      "name_en": "Vegan rice and cocoa crêpes with banana",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_riso_it": 74,
+        "latte_soia_it": 200,
+        "cacao_it": 8,
+        "banana_it": 130,
+        "171413": 8
+      },
+      "fonte": "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/",
+      "steps": [
+        "Versa il latte di soia a filo sulla farina di riso e il cacao, mescolando con la frusta, così non si formano grumi.",
+        "Unisci metà dell'olio e un pizzico di sale e mescola finché la pastella è liscia e fluida.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crêpe e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Farcisci con la banana a fettine e piega in quattro: il frutto maturo basta a dare dolcezza."
+      ],
+      "steps_en": [
+        "Pour the soy milk in a thin stream onto the rice flour and cocoa, whisking, so no lumps form.",
+        "Add half the oil and a pinch of salt and mix until the batter is smooth and runny.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "Fill with the sliced banana and fold into quarters: the ripe fruit is sweet enough."
+      ]
+    },
+    {
+      "name": "Crespelle con ricotta e uvetta",
+      "name_en": "Crêpes with ricotta and raisins",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.6,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 75,
+        "uovo_grande_it": 60,
+        "latte_ps_it": 140,
+        "ricotta_it": 100,
+        "uvetta_it": 30,
+        "zucchero_it": 5,
+        "171413": 8
+      },
+      "fonte": "https://www.salepepe.it/ricette/dolci-dessert/crepes-crema-ricotta/",
+      "steps": [
+        "Metti l'uvetta in acqua tiepida mentre prepari il resto, così torna morbida.",
+        "Sbatti l'uovo con la farina e versa il latte a filo, così non si formano grumi.",
+        "Lavora la ricotta con lo zucchero e l'uvetta scolata, finché diventa una crema.",
+        "Scalda una padella antiaderente unta d'olio per 1 min, perché la pastella deve rapprendersi subito.",
+        "Versa un mestolo di pastella, ruota la padella e cuoci 2 min, finché i bordi si staccano.",
+        "Gira la crespella e cuoci 1 min, poi ripeti con il resto della pastella.",
+        "Farcisci con la crema di ricotta e piega in quattro."
+      ],
+      "steps_en": [
+        "Put the raisins in warm water while you prepare the rest, so they soften.",
+        "Beat the egg with the flour and pour in the milk in a thin stream, so no lumps form.",
+        "Work the ricotta with the sugar and drained raisins until creamy.",
+        "Heat an oiled non-stick pan for 1 min, because the batter must set straight away.",
+        "Pour in a ladle of batter, tilt the pan and cook for 2 min, until the edges lift.",
+        "Flip the crêpe and cook for 1 min, then repeat with the rest of the batter.",
+        "Fill with the ricotta cream and fold into quarters."
+      ]
+    },
+    {
+      "name": "Pancake con banana e ricotta",
+      "name_en": "Banana and ricotta pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 72,
+        "uovo_grande_it": 55,
+        "latte_ps_it": 45,
+        "ricotta_it": 90,
+        "banana_it": 120,
+        "171413": 8
+      },
+      "fonte": "https://blog.giallozafferano.it/inventaricette/banana-pancakes-con-ricotta/",
+      "steps": [
+        "Schiaccia metà della banana con la ricotta, finché diventa una crema senza grumi.",
+        "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
+        "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+        "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
+      ],
+      "steps_en": [
+        "Mash half of the banana with the ricotta, until it becomes a cream without lumps.",
+        "Beat the egg with the milk for 1 min, so the batter takes in air.",
+        "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+        "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine con zucchine e ceci",
+      "name_en": "Gluten-free pasta with courgettes and chickpeas",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "169291": 130,
+        "170000": 20,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://www.nostrofiglio.it/famiglia/ricette/pasta-zucchine-e-ceci",
+      "steps": [
+        "Taglia le zucchine a rondelle sottili, così cuociono in fretta e restano verdi.",
+        "Fai appassire la cipolla tritata nell'olio per 2 min, perché addolcisca il fondo.",
+        "Unisci le zucchine e cuocile 8 min a fuoco vivace, finché sono dorate ai bordi.",
+        "Mentre le zucchine cuociono, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+        "Aggiungi i ceci sciacquati e scalda 3 min, schiacciandone qualcuno per dare cremosità.",
+        "Mescola la pasta scolata nel condimento con il basilico, messo alla fine perché resti fresco."
+      ],
+      "steps_en": [
+        "Slice the courgettes into thin rounds, so they cook quickly and stay green.",
+        "Soften the chopped onion in the oil for 2 min, because it sweetens the base.",
+        "Add the courgettes and cook over high heat for 8 min, until golden at the edges.",
+        "While the courgettes cook, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+        "Add the rinsed chickpeas and warm for 3 min, mashing a few for creaminess.",
+        "Toss the drained pasta in the sauce with the basil, added last so it stays fresh."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine con pomodorini e cannellini",
+      "name_en": "Gluten-free pasta with cherry tomatoes and cannellini beans",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "fagioli_cannellini_it": 150,
+        "pomodorini_it": 150,
+        "169230": 3,
+        "basilico_it": 3,
+        "171413": 11
+      },
+      "fonte": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/",
+      "steps": [
+        "Taglia i pomodorini a metà, così rilasciano il succo che farà da sugo.",
+        "Scalda l'olio con l'aglio per 1 min a fuoco basso, perché deve profumare senza bruciare.",
+        "Unisci i pomodorini e cuocili 8 min, finché si afflosciano e il fondo diventa denso.",
+        "Mentre i pomodorini cuociono, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+        "Aggiungi i cannellini sciacquati al sugo e scalda 3 min, schiacciandone qualcuno per renderlo cremoso.",
+        "Mescola la pasta scolata al sugo con il basilico, messo alla fine perché non annerisca."
+      ],
+      "steps_en": [
+        "Halve the cherry tomatoes, so they release the juice that becomes the sauce.",
+        "Warm the oil with the garlic for 1 min over low heat, because it must scent the oil without burning.",
+        "Add the tomatoes and cook for 8 min, until they collapse and the juices thicken.",
+        "While the tomatoes cook, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+        "Add the rinsed cannellini to the sauce and warm for 3 min, mashing a few to make it creamy.",
+        "Toss the drained pasta with the sauce and basil, added last so it does not blacken."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine e fagioli veloce",
+      "name_en": "Quick gluten-free pasta and beans",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.4,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "fagioli_borlotti_it": 170,
+        "passata_pomodoro_it": 80,
+        "170393": 30,
+        "170000": 30,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/melacannellaefantasia/pasta-e-fagioli-cremosa-ricetta-veloce/",
+      "steps": [
+        "Trita la cipolla e la carota fini, così il soffritto cuoce in fretta e si scioglie nella minestra.",
+        "Scalda l'olio in una pentola e fai appassire il trito per 4 min, finché è morbido e dorato.",
+        "Schiaccia un terzo dei fagioli con una forchetta, perché la loro crema addensa il piatto.",
+        "Aggiungi tutti i fagioli, la passata e tre mestoli di acqua calda salata, e porta a bollore per 3 min.",
+        "Unisci la pasta corta senza glutine e cuoci 10 min mescolando spesso, con altra acqua calda se si asciuga, finché è tenera e il fondo è cremoso.",
+        "Lascia riposare 2 min fuori dal fuoco, perché la pasta e fagioli si addensa mentre si intiepidisce."
+      ],
+      "steps_en": [
+        "Chop the onion and carrot finely, so the base cooks quickly and melts into the soup.",
+        "Heat the oil in a pot and soften the chopped vegetables for 4 min, until tender and golden.",
+        "Mash a third of the beans with a fork, because their cream thickens the dish.",
+        "Add all the beans, the tomato passata and three ladles of salted hot water, and bring to the boil for 3 min.",
+        "Add the short gluten-free pasta and cook for 10 min, stirring often and adding hot water if it dries out, until it is tender and the base is creamy.",
+        "Rest for 2 min off the heat, because pasta and beans thickens as it cools slightly."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine e piselli",
+      "name_en": "Gluten-free pasta and peas",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.2,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 100,
+        "piselli_surgelati_it": 160,
+        "170000": 40,
+        "171413": 12
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/pasta-con-i-piselli/",
+      "steps": [
+        "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
+        "Scalda l'olio in una pentola e fai appassire la cipolla per 3 min, finché è trasparente.",
+        "Aggiungi i piselli e cuoci 3 min, perché devono scongelarsi prima di ricevere la pasta.",
+        "Unisci la pasta corta senza glutine e copri con acqua calda salata, così l'amido resta nel piatto e lo rende cremoso.",
+        "Cuoci per 10 min mescolando spesso, finché la pasta è tenera e il fondo si è addensato.",
+        "Schiaccia una parte dei piselli contro la pentola, perché la loro crema lega la pasta."
+      ],
+      "steps_en": [
+        "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
+        "Heat the oil in a pot and soften the onion for 3 min, until it is translucent.",
+        "Add the peas and cook for 3 min, because they must thaw before the pasta goes in.",
+        "Add the short gluten-free pasta and cover with salted hot water, so the starch stays in the dish and makes it creamy.",
+        "Cook for 10 min, stirring often, until the pasta is tender and the base has thickened.",
+        "Crush some of the peas against the pot, because their cream binds the pasta."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine al ragù di lenticchie",
+      "name_en": "Gluten-free pasta with lentil ragù",
+      "meal_slot": "primo",
+      "prep_min": 25,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "lenticchie_cotte_it": 155,
+        "passata_pomodoro_it": 120,
+        "170393": 30,
+        "170000": 30,
+        "sedano_it": 20,
+        "171413": 11
+      },
+      "fonte": "https://www.misya.info/ricetta/pasta-con-ragu-di-lenticchie.htm",
+      "steps": [
+        "Trita cipolla, carota e sedano molto fini, perché nel ragù devono quasi sciogliersi.",
+        "Fai appassire il trito nell'olio per 5 min, finché è morbido e profumato.",
+        "Unisci le lenticchie già cotte e scolate e falle insaporire 2 min, perché prendano il gusto del soffritto.",
+        "Versa la passata e cuoci 12 min a fuoco basso, finché il sugo si restringe e vela il cucchiaio.",
+        "Mentre il ragù cuoce, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+        "Scola la pasta e mescolala al ragù per 1 min, così il sugo si attacca bene."
+      ],
+      "steps_en": [
+        "Chop the onion, carrot and celery very finely, because they should almost melt into the ragù.",
+        "Soften the mix in the oil for 5 min, until tender and fragrant.",
+        "Add the cooked, drained lentils and stir for 2 min, so they take on the flavour of the base.",
+        "Pour in the passata and cook over low heat for 12 min, until the sauce thickens and coats a spoon.",
+        "While the ragù cooks, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+        "Drain the pasta and toss it with the ragù for 1 min, so the sauce clings well."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine con zucca e ceci",
+      "name_en": "Gluten-free pasta with pumpkin and chickpeas",
+      "meal_slot": "primo",
+      "prep_min": 30,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "168448": 120,
+        "169230": 3,
+        "rosmarino_it": 1,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-ceci-con-zucca/",
+      "steps": [
+        "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
+        "Scalda l'olio con aglio e rosmarino per 1 min a fuoco basso, perché devono profumare senza bruciare.",
+        "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
+        "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta senza glutine per 10 min, finché è al dente.",
+        "Aggiungi i ceci sciacquati e scalda 4 min, così prendono il sapore della zucca.",
+        "Mescola la pasta scolata nel sugo per 1 min, perché la crema la avvolga bene."
+      ],
+      "steps_en": [
+        "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
+        "Warm the oil with the garlic and rosemary for 1 min over low heat, because they must release aroma without burning.",
+        "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
+        "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the gluten-free pasta for 10 min, until al dente.",
+        "Add the rinsed chickpeas and warm for 4 min, so they take on the pumpkin flavour.",
+        "Toss the drained pasta in the sauce for 1 min, so the cream coats it well."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine con zucca e fagioli",
+      "name_en": "Gluten-free pasta with pumpkin and beans",
+      "meal_slot": "primo",
+      "prep_min": 30,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "fagioli_borlotti_it": 150,
+        "168448": 120,
+        "170000": 30,
+        "rosmarino_it": 1,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/inventaricette/pasta-zucca-e-fagioli/",
+      "steps": [
+        "Taglia la zucca a dadini di 1 cm, così diventa tenera in poco tempo.",
+        "Trita la cipolla e falla appassire nell'olio con il rosmarino per 3 min, finché è trasparente.",
+        "Unisci la zucca e un bicchiere di acqua calda e cuoci 12 min, finché si schiaccia con la forchetta.",
+        "Mentre la zucca cuoce, porta a bollore l'acqua salata e, quando è quasi tenera, lessa la pasta senza glutine per 10 min, finché è al dente.",
+        "Aggiungi i borlotti scolati e scalda 4 min, schiacciandone una parte per legare il sugo.",
+        "Mescola la pasta scolata nel sugo per 1 min, così la crema di zucca la avvolge."
+      ],
+      "steps_en": [
+        "Dice the pumpkin into 1 cm cubes, so it turns tender in little time.",
+        "Chop the onion and soften it in the oil with the rosemary for 3 min, until translucent.",
+        "Add the pumpkin and a glass of hot water and cook for 12 min, until a fork crushes it.",
+        "While the pumpkin cooks, bring salted water to the boil and, when it is almost tender, boil the gluten-free pasta for 10 min, until al dente.",
+        "Add the drained borlotti and warm for 4 min, mashing some to bind the sauce.",
+        "Toss the drained pasta in the sauce for 1 min, so the pumpkin cream coats it."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine con ceci e pomodorini",
+      "name_en": "Gluten-free pasta with chickpeas and cherry tomatoes",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "pomodorini_it": 140,
+        "169230": 3,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/",
+      "steps": [
+        "Taglia i pomodorini a metà, così in padella rilasciano il succo che fa da sugo.",
+        "Scalda l'olio con l'aglio per 1 min a fuoco basso, perché deve profumare senza bruciare.",
+        "Unisci i pomodorini e cuocili 8 min, finché la buccia si stacca e il fondo è denso.",
+        "Mentre i pomodorini cuociono, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+        "Aggiungi i ceci sciacquati e scalda 4 min, schiacciandone qualcuno per legare il sugo.",
+        "Mescola la pasta scolata al sugo con il basilico, messo alla fine perché resti verde."
+      ],
+      "steps_en": [
+        "Halve the cherry tomatoes, so in the pan they release the juice that becomes the sauce.",
+        "Warm the oil with the garlic for 1 min over low heat, because it must scent the oil without burning.",
+        "Add the cherry tomatoes and cook for 8 min, until the skins loosen and the base is thick.",
+        "While the tomatoes cook, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+        "Add the rinsed chickpeas and heat for 4 min, crushing a few to bind the sauce.",
+        "Toss the drained pasta with the sauce and the basil, added last so it stays green."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine con ceci e spinaci",
+      "name_en": "Gluten-free pasta with chickpeas and spinach",
+      "meal_slot": "primo",
+      "prep_min": 20,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "spinaci_it": 90,
+        "passata_pomodoro_it": 40,
+        "170000": 30,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/",
+      "steps": [
+        "Trita la cipolla fine, così diventa una base dolce e non resta a pezzi nel piatto.",
+        "Fai appassire la cipolla nell'olio per 3 min, finché è trasparente.",
+        "Aggiungi i ceci sciacquati e la passata e cuoci 5 min, schiacciando qualche cece per dare cremosità.",
+        "Mentre il sugo cuoce, lessa la pasta senza glutine in acqua salata per 10 min, finché è al dente.",
+        "Unisci gli spinaci e un mestolo di acqua della pasta e cuoci 3 min, finché appassiscono: di più perderebbero colore.",
+        "Mescola la pasta scolata nel condimento per 1 min, così la crema di ceci la avvolge."
+      ],
+      "steps_en": [
+        "Chop the onion finely, so it becomes a sweet base and does not stay in pieces.",
+        "Soften the onion in the oil for 3 min, until it is translucent.",
+        "Add the rinsed chickpeas and the tomato passata and cook for 5 min, crushing a few chickpeas for creaminess.",
+        "While the sauce cooks, boil the gluten-free pasta in salted water for 10 min, until al dente.",
+        "Add the spinach and a ladle of pasta water and cook for 3 min, until wilted: any longer and it would lose colour.",
+        "Toss the drained pasta in the sauce for 1 min, so the chickpea cream coats it."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine fredda con ceci, pomodorini e olive",
+      "name_en": "Cold gluten-free pasta with chickpeas, cherry tomatoes and olives",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "ceci_scatola_sciacquati_it": 150,
+        "pomodorini_it": 120,
+        "169094": 20,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/",
+      "steps": [
+        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia i pomodorini in quarti, così il succo entra nel condimento.",
+        "Mescola pomodorini, olive, ceci sciacquati e olio in una ciotola, perché i sapori si leghino.",
+        "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+        "Unisci la pasta alla ciotola con il basilico spezzato a mano e mescola bene prima di servire."
+      ],
+      "steps_en": [
+        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+        "While the pasta cooks, quarter the cherry tomatoes, so their juice goes into the dressing.",
+        "Mix the tomatoes, olives, rinsed chickpeas and oil in a bowl, so the flavours blend.",
+        "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+        "Add the pasta to the bowl with hand-torn basil and mix well before serving."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine fredda con lenticchie e pomodorini",
+      "name_en": "Cold gluten-free pasta with lentils and cherry tomatoes",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 9.0,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "lenticchie_cotte_it": 150,
+        "pomodorini_it": 130,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
+      "steps": [
+        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
+        "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
+        "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
+        "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
+      ],
+      "steps_en": [
+        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
+        "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
+        "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
+        "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
+        "Add the pasta to the lentils with hand-torn basil and mix well before serving."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine fredda con borlotti, carote e rucola",
+      "name_en": "Cold gluten-free pasta with borlotti beans, carrots and rocket",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "fagioli_borlotti_it": 150,
+        "170393": 70,
+        "rucola_it": 30,
+        "170000": 20,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
+      "steps": [
+        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
+        "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
+        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+        "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
+      ],
+      "steps_en": [
+        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+        "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
+        "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
+        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+        "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine fredda con cannellini, pomodorini e limone",
+      "name_en": "Cold gluten-free pasta with cannellini beans, cherry tomatoes and lemon",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "fagioli_cannellini_it": 150,
+        "pomodorini_it": 120,
+        "limone_it": 10,
+        "basilico_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://www.melarossa.it/?p=126855",
+      "steps": [
+        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
+        "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
+        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+        "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
+      ],
+      "steps_en": [
+        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+        "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
+        "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
+        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+        "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine fredda con tofu, pomodorini e olive",
+      "name_en": "Cold gluten-free pasta with tofu, cherry tomatoes and olives",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.7,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "172475": 100,
+        "pomodorini_it": 130,
+        "169094": 20,
+        "prezzemolo_it": 3,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
+      "steps": [
+        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
+        "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
+        "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
+        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
+        "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
+      ],
+      "steps_en": [
+        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
+        "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
+        "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
+        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
+        "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
+      ]
+    },
+    {
+      "name": "Pane senza glutine con marmellata",
+      "name_en": "Gluten-free bread with jam",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 54,
+        "marmellata_it": 9
+      },
+      "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+      "steps": [
+        "Taglia il pane senza glutine a fette spesse circa 1 cm, perché devono reggere senza piegarsi.",
+        "Scalda le fette in padella asciutta per 1 min, così diventano croccanti fuori.",
+        "Gira le fette e scaldale 1 min, così sono dorate su entrambi i lati.",
+        "Lascia intiepidire il pane 1 min, perché da caldo scioglie la marmellata e la fa colare.",
+        "Spalma la marmellata in uno strato sottile, perché ne basta poca per dare sapore."
+      ],
+      "steps_en": [
+        "Cut the gluten-free bread into slices about 1 cm thick, because they must hold without bending.",
+        "Warm the slices in a dry pan for 1 min, so they turn crisp outside.",
+        "Turn the slices and warm for 1 min, so both sides are golden.",
+        "Let the bread cool for 1 min, because when hot it melts the jam and makes it run.",
+        "Spread the jam in a thin layer, because a little is enough for flavour."
+      ]
+    },
+    {
+      "name": "Pane senza glutine e olio",
+      "name_en": "Gluten-free bread and olive oil",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.0,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 70,
+        "171413": 8
+      },
+      "fonte": "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/",
+      "steps": [
+        "Taglia il pane senza glutine a fette spesse circa 1 cm, perché devono reggere l'olio senza rompersi.",
+        "Scalda le fette in padella asciutta per 1 min, così diventano croccanti fuori.",
+        "Gira le fette e scaldale 1 min, finché sono dorate su entrambi i lati.",
+        "Versa l'olio a filo sul pane ancora caldo, perché così lo assorbe meglio.",
+        "Aggiungi un pizzico di sale e mangialo subito, finché è croccante."
+      ],
+      "steps_en": [
+        "Cut the gluten-free bread into slices about 1 cm thick, because they must hold the oil without breaking.",
+        "Warm the slices in a dry pan for 1 min, so they turn crisp outside.",
+        "Turn the slices and warm for 1 min, until golden on both sides.",
+        "Drizzle the oil over the bread while still hot, because it absorbs it better.",
+        "Add a pinch of salt and eat it right away, while it is crisp."
       ]
     }
   ]

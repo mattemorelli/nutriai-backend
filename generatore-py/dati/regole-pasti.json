@@ -107,7 +107,11 @@
  "proteine_pranzo_cena_quota_minimo": 0.25,
  "solo_senza_glutine": [
   "pane_senza_glutine_it",
-  "fette_biscottate_sg_it"
+  "fette_biscottate_sg_it",
+  "168899"
+ ],
+ "solo_senza_lattosio": [
+  "2705391"
  ],
  "zuppe": {
   "11111111-0001-0001-0001-000000000001": "Pasta e ceci",

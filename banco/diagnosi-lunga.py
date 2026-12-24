@@ -71,10 +71,11 @@ def main():
     o.cartella.mkdir(parents=True, exist_ok=True)
     file = ROOT / json.loads((ROOT / 'banco/catalogo-corrente.json').read_text())['file']
     cat0 = carica(str(file), hashlib.sha256(file.read_bytes()).hexdigest())
-    profili = {p['id']: p for p in json.loads((ROOT / 'banco/profili.json').read_text())}
+    profili = {p['id']: p for f in ('persone-e2', 'profili-realistici-non-graditi', 'profili')
+               for p in json.loads((ROOT / f'banco/{f}.json').read_text())}
     for caso in o.casi:
         idp, scelta, *resto = caso.split('/')
-        p = {**profili[idp], 'inizio_settimana': '2026-12-21'}
+        p = {k: v for k, v in {'inizio_settimana': '2026-12-21', **profili[idp]}.items() if k not in ('scelta', 'seme')}
         p['calendario'] = da_profilo_banco(p, scelta=scelta).come_dict()
         if 'minima' in resto:
             p[FLAG_QUOTA_MINIMA] = True
