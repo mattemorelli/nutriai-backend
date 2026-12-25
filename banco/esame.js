@@ -2,12 +2,14 @@
 // Esame finale (E10): dai file grezzi dei banchi stampa una sola tabella.
 // Uso: node banco/esame.js <cartella> [<cartella> ...]   (--casi elenca ogni corsa non riuscita)
 // Riconosce le cartelle di esegui.js, esegui-calendario.js ed esegui-budget.js. Non si fida dei riassunti:
-// il giudice di buon senso è rifatto qui su ogni piano.
+// tutti i giudizi (criteri, budget e buon senso) sono rifatti qui su ogni piano. Quelli salvati si sommano, non bastano.
 const fs = require('node:fs');
 const path = require('node:path');
-const {ROOT, carica} = require('./util');
+const {ROOT, carica, sha} = require('./util');
 const {valuta: buonSenso} = require('./buon-senso');
 const {fotografiaCorrente} = require('./catalogo-corrente');
+const {giudica} = require('./esegui-persone');
+const {listino} = require('./esegui-budget');
 const profiliBanco = require('./profili.json');
 
 const LIMITE_MS = 60000;
@@ -37,7 +39,7 @@ function leggi(dir) {
     const persone = new Map((r.persone || profiliBanco).map(p => [p.id, p]));
     return {banco:r.banco || 'scelte', commit:r.commit, catalogo:r.catalogo,
       attese:r.previste ?? r.config.profili.length*r.config.scelte.length*r.config.semi.length,
-      corse:r.corse.map(c => ({nome:`${c.profilo}/${c.scelta}/${c.seme}`, profilo:persone.get(c.profilo),
+      corse:r.corse.map(c => ({nome:`${c.profilo}/${c.scelta}/${c.seme}`, scelta:c.scelta, profilo:persone.get(c.profilo),
         piano:c.file ? carica(path.join(dir, c.file)).piano : null, ms:c.parete_ms, violazioni:c.violazioni || [],
         errore:c.file ? undefined : 'nessuna risposta'}))};
   }
@@ -50,33 +52,42 @@ function leggi(dir) {
   throw new Error('Cartella senza risultati riconosciuti: '+dir);
 }
 
-function conta(r) {
-  const catalogo = fotografia(r.catalogo || path.relative(ROOT, fotografiaCorrente()));
+/** Un piano che il giudice non riesce nemmeno a leggere è una violazione, non un errore dell'esame. */
+async function rigiudica(c, catalogo, contesto) {
+  try { return await giudica({...c.profilo, scelta:c.scelta || 'tutti'}, c.piano, catalogo, contesto, c.ms); }
+  catch (e) { return [{criterio:'giudizio', messaggio:e.message}]; }
+}
+
+async function conta(r) {
+  const file = path.resolve(ROOT, r.catalogo || fotografiaCorrente()), catalogo = fotografia(file);
+  const contesto = {percorso_fotografia:file, fotografia_sha256:sha(fs.readFileSync(file)), prezzi:listino()};
   const out = {banco:r.banco, commit:(r.commit || '?').slice(0,7), attese:r.attese, corse:r.corse.length,
     senza_piano:0, con_avviso:0, violazioni:0, buon_senso:0, oltre_60s:0, max_s:0, casi:[]};
   for (const c of r.corse) {
     const piano = c.piano?.esito === 'piano';
     const bocciature = piano ? buonSenso(c.profilo, c.piano, catalogo) : [];
+    const violazioni = [...c.violazioni, ...(piano ? await rigiudica(c, catalogo, contesto) : [])];
     const avviso = !piano && avvisoDeciso(c);
     if (avviso) out.con_avviso++;
     else if (!piano) out.senza_piano++;
-    if (piano && c.violazioni.length) out.violazioni++;
+    if (piano && violazioni.length) out.violazioni++;
     if (bocciature.length) out.buon_senso++;
     if (!(c.ms <= LIMITE_MS)) out.oltre_60s++;
     out.max_s = Math.max(out.max_s, c.ms/1000);
     const m = c.piano?.motivo;
     if (avviso) out.casi.push(`${c.nome}: 1 persona con avviso, decisione di Matteo`);
     else if (!piano) out.casi.push(`${c.nome}: SENZA PIANO ${c.errore ? String(c.errore).split('\n')[0] : [m?.codice, m?.status].join(' ')}`);
-    else if (c.violazioni.length) out.casi.push(`${c.nome}: VIOLA ${[...new Set(c.violazioni.map(v => v.criterio))].join(', ')}`);
+    else if (violazioni.length) out.casi.push(`${c.nome}: VIOLA ${[...new Set(violazioni.map(v => v.criterio))].join(', ')}`);
     if (bocciature.length) out.casi.push(`${c.nome}: BUON SENSO ${[...new Set(bocciature.map(b => [b.criterio, b.alimento].filter(Boolean).join(' ')))].slice(0,4).join(', ')}`);
   }
   return out;
 }
 
-if (require.main === module) {
+async function main() {
   const args = process.argv.slice(2), dirs = args.filter(a => !a.startsWith('--'));
   if (!dirs.length) throw new Error('Uso: node banco/esame.js <cartella> [...] [--casi]');
-  const righe = dirs.map(d => ({cartella:d, ...conta(leggi(path.resolve(d)))}));
+  const righe = [];
+  for (const d of dirs) righe.push({cartella:d, ...await conta(leggi(path.resolve(d)))});
   const campi = ['banco','commit','attese','corse','senza_piano','con_avviso','violazioni','buon_senso','oltre_60s','max_s','cartella'];
   console.log('| '+campi.join(' | ')+' |\n|'+campi.map(() => '---').join('|')+'|');
   for (const r of righe) console.log('| '+campi.map(k => k === 'max_s' ? r[k].toFixed(1) : r[k]).join(' | ')+' |');
@@ -84,4 +95,5 @@ if (require.main === module) {
   if (righe.some(r => r.corse !== r.attese || r.senza_piano || r.violazioni || r.buon_senso || r.oltre_60s)) process.exitCode = 1;
 }
 
+if (require.main === module) main().catch(e => { console.error(e); process.exitCode = 1; });
 module.exports = {leggi, conta};

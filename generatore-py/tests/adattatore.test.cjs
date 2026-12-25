@@ -5,6 +5,8 @@ test('adattatore: processo senza credenziali, formato v1 accettato e nutrienti v
  const cp=require('node:child_process'),originale=cp.spawn;let ambiente,risposta="";
  cp.spawn=(file,args,opzioni)=>{ambiente=opzioni.env;const figlio=originale(file,args,opzioni);figlio.stdout.on("data",b=>risposta+=b);return figlio;};
  const {genera}=require('../../banco/adattatori/python');cp.spawn=originale;
+ // Era P20 (senza glutine): con le regole dei pasti del 24/12 la fotografia di novembre, senza i piatti nuovi, non gli basta.
+ // P20 col catalogo attuale lo provano i banchi. Qui conta il formato, quindi basta P01.
  const profilo=require('../../banco/profili.json').find(p=>p.id==='P01');
  const {validaFormato,valuta}=require('../../banco/criteri');
  const foto=JSON.parse(require('node:fs').readFileSync(fotografia));

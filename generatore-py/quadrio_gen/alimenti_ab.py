@@ -14,8 +14,11 @@ def succo(food):
  name=(food.get('name_it')or food.get('name')or'').split(',')[0]
  return bool(re.search(r'\b(succo|succhi|juice)\b',name,re.I))
 
+# L'avocado ha il tetto delle verdure ma il giudice non lo conta nei 400 g di frutta e verdura al giorno.
+FUORI_DAI_400_G=frozenset({'171705'})
+
 def frutta_verdura(food,gruppo):
- return gruppo in('verdura','frutta_fresca')and not succo(food)
+ return gruppo in('verdura','frutta_fresca')and food.get('id')not in FUORI_DAI_400_G and not succo(food)
 
 
 def frutta_fresca(food, gruppo):

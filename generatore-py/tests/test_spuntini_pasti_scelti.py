@@ -91,11 +91,13 @@ TRE_O_PIU = [('glutine', 'lattosio', 'uova'), ('glutine', 'lattosio', 'uova', 'f
 
 
 @pytest.mark.parametrize('id_profilo', ['P01', 'P08', 'P10'])
-@pytest.mark.parametrize('evita', [(), ('glutine',), ('uova',), ('glutine', 'lattosio'), *TRE_O_PIU], ids='-'.join)
+@pytest.mark.parametrize('evita', [
+    (), ('glutine',), ('uova',), ('glutine', 'lattosio'),
+    # Il test gira davvero: se un giorno il piano esce, strict lo fa diventare rosso e il segno va tolto.
+    *(pytest.param(e, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason='Aperto, da dire a Matteo: con '
+      'massimo 3 pancake a settimana la colazione non arriva alle kcal')) for e in TRE_O_PIU)])
 def test_solo_colazione_a_5000_kcal_non_e_impossibile(monkeypatch, catalogo, id_profilo, evita):
     # Prima delle colazioni nuove nessuna superava 755 kcal: ne servono almeno 776 di media.
-    if evita in TRE_O_PIU:
-        pytest.xfail('Aperto, da dire a Matteo: con massimo 3 pancake a settimana arriva a 624 kcal di media, ne servono 728')
     _solo_colazione(monkeypatch, catalogo, id_profilo, evita, 5000)
 
 

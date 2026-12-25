@@ -14,6 +14,10 @@ def test_succo_non_diventa_frutta_fresca_e_pelati_restano_verdura():
  assert frutta_verdura({'name_it':'Mela'},'frutta_fresca')
  assert not frutta_verdura({'name_it':'Patata'},'patate')
 
+def test_avocado_non_conta_nei_400_grammi_come_nel_giudice():
+ # Coda 14: N20261224-014/101 e P25/303 bocciati, un giorno a 346-386 g senza l'avocado.
+ assert not frutta_verdura({'id':'171705','name_it':'Avocado'},'verdura')
+
 def test_flag_componenti_prudente_non_muta_fotografia():
  foods={'mela':{'name_it':'Mela','componente_colazione':True},'succo':{'name_it':'Succo di mela','componente_colazione':True}}
  cat=NS(foods=foods,ricette=[],fotografia={'immutabile':True});out=prepara_catalogo(cat)

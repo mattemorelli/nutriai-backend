@@ -89,7 +89,6 @@ def verifica_e_formatta(request,w,start,proofs,days,solver,status,*,calorie_modi
  from .cibo_vero import verifica as verifica_cibo_vero
  verifica_cibo_vero(out,cat,p,pasti_minimi=calorie_modificabili is None)
  regole_pasti.verifica({**out,'inizio_settimana':p['inizio_settimana']},cat,p,w.calendario,media_colazione=calorie_modificabili is None)
- regole_pasti.pulisci_nomi(out,p)
  out=metadati_nutrizionali(out,cat,p)
  from .blocchi_ab import riordina,verifica_piano as verifica_blocchi
  out=riordina(out,w.blocchi_applicati);verifica_blocchi(out,p.get('bloccati',[]))

@@ -48,8 +48,8 @@ def _solo_cena(w, giorno):
 def prova(cat, profilo, componenti, seme, proteine, scadenza):
     """Quante kcal può dare al massimo la cena, se è dimostrato che non arriva al minimo; altrimenti None."""
     passo = ab.ultimo_passo(profilo)   # il gradino con più concessioni: vale anche per gli altri
-    spuntini = profilo.get('numero_spuntini')
-    minimo = regole_pasti.limiti('cena', profilo['kcal'], 2 if spuntini is None else spuntini)[0]
+    # Lo stesso minimo del modello: da 3.300 kcal gli spuntini sono almeno due, qualunque numero chieda la persona.
+    minimo = regole_pasti.limiti_larghi('cena', da_profilo(profilo), profilo)[0]
     with ab.contesto(profilo, passo, componenti):
         w = ab.ModelloAB(cat, profilo, seme, proteine, step=passo, preferenze=False)
         soglia = ceil(minimo * R.SCALA_NUTRIENTI)

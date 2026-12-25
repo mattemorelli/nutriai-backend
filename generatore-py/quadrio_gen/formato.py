@@ -131,4 +131,7 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
     if week['sale_g']>R.SALE_MEDIA*D or week['saturi_g']*9>week['kcal']*R.SATURI_MEDIA:raise ValueError('Ricontrollo esatto: sale/saturi settimana')
     from .verifica_settimana import verifica
     out['quote_minimi']=verifica(catalogo,out,scelte,profilo)  # BLOCCO R12: metrica (gruppo->{atteso,nel_piano}), non più una bocciatura.
+    # Qui e non nel servizio: vale anche per sostituzioni, riuso e preparazione.
+    from .regole_pasti import pulisci_nomi
+    pulisci_nomi(out,profilo)
     return out

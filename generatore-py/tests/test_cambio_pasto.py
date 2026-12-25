@@ -359,3 +359,28 @@ def test_settimana_cambiata_resta_modificabile(base, giorno):
             obiettivo = proposta['piano']['copertura']['giorni'][g['giorno']-1]['quota'] * opzioni['kcal']
             assert .9 * obiettivo <= g['totali']['kcal'] <= 1.1 * obiettivo
     _SESSIONI.clear()
+
+
+def test_preparazione_e_sostituzione_puliscono_i_nomi(base, monkeypatch):
+    """A chi mangia glutine non torna la scritta «senza glutine» quando prepara o cambia un piatto (REGOLE-PASTI, 4)."""
+    from quadrio_gen import sostituzioni_ab as sa
+
+    piano, opzioni = base
+    presente = next(i['food_id'] for i in piano['giorni'][0]['pasti'][1]['piatti'][0]['ingredienti'])
+
+    def carica_con_scritta(*args):
+        cat = carica(*args)
+        cat.foods[presente] = {**cat.foods[presente], 'name_it': cat.foods[presente]['name_it'] + ' senza glutine'}
+        return cat
+
+    monkeypatch.setattr('quadrio_gen.catalogo.carica', carica_con_scritta)
+    req = richiesta_profilo('P01', piano['protein_g_min'], True)
+    req.update(piano=piano, profilo=opzioni['profilo'])
+    preparato = sa.prepara_da_piano(req)
+    assert preparato['esito'] == 'piano_preparato', preparato
+    assert 'senza glutine' not in json.dumps(preparato['piano'], ensure_ascii=False).lower()
+    scelta = sa.esegui_richiesta({'sessione_sostituzioni': preparato['sessione_sostituzioni'], 'piano': preparato['piano'],
+                                  'casella': {'giorno': 7, 'pasto': 'cena', 'posizione': 0}})
+    assert scelta['esito'] == 'alternative', scelta
+    assert 'senza glutine' not in json.dumps(scelta, ensure_ascii=False).lower()
+    sa._SESSIONI.clear()

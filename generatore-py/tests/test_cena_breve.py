@@ -57,6 +57,15 @@ def test_senza_prova_nessun_avviso(cat, ident, campi):
     assert cena_breve.prova(c, p, componenti, 101, None, due_fasi_calcio.time.monotonic() + 30) is None
 
 
+@pytest.mark.parametrize('kcal,spuntini,minimo', [(3400, 0, 850), (3400, 1, 850), (2885, 0, .25 * 2885 / .9)])
+def test_il_minimo_della_cena_e_quello_del_modello(cat, kcal, spuntini, minimo):
+    # Da 3.300 kcal il modello mette almeno 2 spuntini: chiederne 0 non alza il minimo della cena.
+    req = {**richiesta('BR-E14', kcal=kcal, numero_spuntini=spuntini), 'kcal': kcal}
+    c, p, componenti = servizio_ab.prepara_richiesta(req, cat)
+    trovata = cena_breve.prova(c, p, componenti, 101, None, due_fasi_calcio.time.monotonic() + 30)
+    assert trovata['kcal_minime_cena'] == pytest.approx(minimo)
+
+
 def test_tempo_finito_non_e_una_prova(cat):
     c, p, componenti = servizio_ab.prepara_richiesta(richiesta('BR-E14'), cat)
     assert cena_breve.prova(c, p, componenti, 101, None, 0) is None

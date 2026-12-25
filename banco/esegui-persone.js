@@ -82,4 +82,4 @@ async function main([origine, cartella]) {
 }
 
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e); process.exitCode = 1; });
-module.exports = {personeBudget, violazioniBudget};
+module.exports = {personeBudget, violazioniBudget, giudica};
