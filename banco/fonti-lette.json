@@ -561,6 +561,23 @@
   "minuti": 20,
   "porzioni": 2
  },
+ "https://blog.giallozafferano.it/basilntomato/muffin-banana-e-cioccolato-al-latte/": {
+  "titolo": "Muffin banana e cioccolato al latte",
+  "ingredienti": [
+   "240 g farina 00",
+   "100 g zucchero",
+   "16 g lievito in polvere per dolci",
+   "1 banana",
+   "25 g burro di arachidi (Un cucchiaio e mezzo)",
+   "180 g cioccolato al latte",
+   "180 g latte",
+   "50 g olio di semi",
+   "Qualche q.b. sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 28,
+  "porzioni": 12
+ },
  "https://blog.giallozafferano.it/bimbycreations/porridge-cacao-banana/": {
   "titolo": "Porridge al cacao con banana caramellata e yogurt",
   "ingredienti": [
@@ -3310,6 +3327,21 @@
   "data": "2026-12-25",
   "porzioni": 4
  },
+ "https://primochef.it/frittelle-di-pane/ricette/": {
+  "titolo": "Frittelle di pane",
+  "ingredienti": [
+   "500 g Farina 00",
+   "250 ml Acqua",
+   "1 cucchiaino Zucchero",
+   "20 g Lievito di birra fresco",
+   "2 cucchiai Olio extravergine di oliva",
+   "10 g Sale fino",
+   "q.b. Olio di semi",
+   "q.b. Fiocchi di sale o zucchero"
+  ],
+  "data": "2026-12-25",
+  "porzioni": 4
+ },
  "https://primochef.it/frullato-di-mele/cucina-naturale/": {
   "titolo": "Frullato di mele",
   "ingredienti": [
@@ -5486,6 +5518,22 @@
   "porzioni": 16,
   "kcal_dichiarate": 167
  },
+ "https://ricette.giallozafferano.it/Porridge-freddo.html": {
+  "titolo": "Porridge freddo",
+  "ingredienti": [
+   "Fiocchi di avena 60 g",
+   "Semi di chia 1 cucchiaio",
+   "Acqua a temperatura ambiente 120 g",
+   "Sciroppo di agave 2 cucchiaini",
+   "Yogurt di soia 2 cucchiai",
+   "Granola con cioccolato 2 cucchiai",
+   "Mirtilli 5"
+  ],
+  "data": "2026-12-25",
+  "minuti": 5,
+  "porzioni": 1,
+  "kcal_dichiarate": 431
+ },
  "https://ricette.giallozafferano.it/Porridge-mele-e-nocciole.html": {
   "titolo": "Porridge mele e nocciole",
   "ingredienti": [
@@ -5502,6 +5550,22 @@
   "minuti": 9,
   "porzioni": 2,
   "kcal_dichiarate": 563
+ },
+ "https://ricette.giallozafferano.it/Porridge-overnight.html": {
+  "titolo": "Porridge overnight",
+  "ingredienti": [
+   "Crusca di avena 40 g",
+   "Latte di riso 150 g",
+   "Mirtilli 10 g",
+   "Yogurt greco 75 g",
+   "Mirtilli 20 g",
+   "Mandorle in scaglie q.b.",
+   "Menta q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 1,
+  "kcal_dichiarate": 262
  },
  "https://ricette.giallozafferano.it/Porridge.html": {
   "titolo": "Porridge",
@@ -6431,6 +6495,17 @@
   ],
   "data": "2026-12-25"
  },
+ "https://www.buttalapasta.it/articolo/quel-pane-per-tramezzini-mi-guardava-troppo-male-cosi-gli-ho-spalmato-sopra-un-po-di-nutella-e-fritto-tutto-mamma-che-bonta-esagerata/212151/": {
+  "titolo": "Quel pane per tramezzini mi guardava troppo male, così gli ho spalmato sopra un po' di Nutella e fritto tutto: mamma che bontà esagerata",
+  "ingredienti": [
+   "5 fette di pane per tramezzini rettangolare",
+   "50 gr di Nutella",
+   "2 uova",
+   "2 cucchiai latte",
+   "Aggiungete un cucchiaino di Nutella su ogni fetta e spalmatela."
+  ],
+  "data": "2026-12-25"
+ },
  "https://www.buttalapasta.it/articolo/salmone-in-crosta-di-limone-nome-gourmet-ma-ricetta-di-una-semplicita-inaudita-e-di-una-freschezza-esagerata/224918/": {
   "titolo": "Salmone in crosta di limone: nome gourmet, ma ricetta di una semplicità inaudita e di una freschezza esagerata",
   "ingredienti": [
@@ -7319,6 +7394,24 @@
   "minuti": 40,
   "porzioni": 6
  },
+ "https://www.cookist.it/dessert-cremoso-al-cucchiaio-la-ricetta-semplice-con-banane-e-latte-di-cocco/": {
+  "titolo": "Dessert cremoso al cucchiaio: la ricetta semplice con banane e latte di cocco",
+  "ingredienti": [
+   "Latte di cocco, 1 litro",
+   "Banane, 4",
+   "Sciroppo d’acero, 120 gr",
+   "Amido di mais, 30 gr",
+   "Estratto di vaniglia, 1/2 cucchiaino",
+   "Scorza di limone, 1/2",
+   "Curcuma, 1 pizzico",
+   "Sale, q.b.",
+   "Cioccolato fuso, 150 gr",
+   "Biscotti secchi, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4
+ },
  "https://www.cookist.it/fettine-di-lonza-alla-pizzaiola/": {
   "titolo": "Fettine di lonza alla pizzaiola: la ricetta per prepararle morbide e succose",
   "ingredienti": [
@@ -7630,6 +7723,16 @@
   "minuti": 10,
   "porzioni": 4
  },
+ "https://www.cookist.it/latte-davena-fatto-in-casa/": {
+  "titolo": "Latte d’avena fatto in casa",
+  "ingredienti": [
+   "Fiocchi d’avena, 160 gr",
+   "Acqua, 1 l"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 1
+ },
  "https://www.cookist.it/mini-french-toast/": {
   "titolo": "Mini french toast: la ricetta veloce e golosa che conquisterà grandi e piccini",
   "ingredienti": [
@@ -7754,6 +7857,38 @@
   "data": "2026-12-25",
   "minuti": 5,
   "porzioni": 8
+ },
+ "https://www.cookist.it/pane-fritto-la-ricetta/": {
+  "titolo": "Pane fritto",
+  "ingredienti": [
+   "pane casereccio, 7-8 fette",
+   "Latte, 60 ml",
+   "Parmigiano grattugiato, 2 cucchiai",
+   "Uova, 2",
+   "Sale, q.b.",
+   "pepe, q.b.",
+   "Olio extravergine di oliva, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 18,
+  "porzioni": 6
+ },
+ "https://www.cookist.it/pane-fritto-ripieno-la-ricetta/": {
+  "titolo": "Pane fritto ripieno",
+  "ingredienti": [
+   "Pane raffermo, q.b.",
+   "Uova, q.b.",
+   "Latte, q.b.",
+   "Farina 00, q.b.",
+   "Sale, q.b.",
+   "Pepe nero, q.b.",
+   "Prosciutto cotto, q.b.",
+   "Scamorza, q.b.",
+   "Olio extravergine di oliva, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 4
  },
  "https://www.cookist.it/parmigiana-di-finocchi-ricetta/": {
   "titolo": "Parmigiana di finocchi",
@@ -8712,6 +8847,16 @@
   "minuti": 25,
   "porzioni": 4
  },
+ "https://www.dica33.it/notizie/35681/cominciare-bene-limportanza-della-colazione.asp": {
+  "titolo": "Cominciare bene: l’importanza della colazione",
+  "frasi": [
+   " alimenti più consumanti pane e fette biscottate, biscotti, cereali da prima colazione e muesli, merendine. Secondo diversi studi sembra che una c",
+   " di ciambellone (75 g) per 498 kcal complessive; oppure del latte parzialmente scremato (250 ml) con un caffè, del pane (80 g) con crema spalmabile",
+   "azione con cereali integrali possiamo portare in tavola del latte parzialmente scremato (250 ml) con del cacao dolce in polvere (5 g), una porzione",
+   "0 ml) con del cacao dolce in polvere (5 g), una porzione di cereali da prima colazione integrale (40 g) e della frutta fresca (150 g) per un total"
+  ],
+  "data": "2026-12-25"
+ },
  "https://www.dissapore.com/ricette/ciambelline-al-vino-bianco-i-biscotti-aromatici-senza-latte-e-senza-uova/": {
   "titolo": "Ciambelline al vino bianco, i biscotti senza latte e senza uova",
   "ingredienti": [
@@ -9494,6 +9639,21 @@
    "Energetica: yogurt greco, banana a fette, noci e un pizzico di cannella."
   ],
   "data": "2026-12-24"
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/biscotti-con-muesli/": {
+  "titolo": "Biscotti con muesli",
+  "ingredienti": [
+   "muesli 250 g classici",
+   "farina 00 75 g",
+   "olio di semi 70 ml",
+   "miele millefiori 100 g",
+   "uova 1",
+   "estratto di vaniglia 5 g",
+   "cioccolato fondente 50 g facoltativo"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 20
  },
  "https://www.fattoincasadabenedetta.it/ricetta/cacio-e-pepe/": {
   "titolo": "Cacio e pepe",
@@ -11264,6 +11424,22 @@
   "minuti": 20,
   "porzioni": 1
  },
+ "https://www.melarossa.it/ricette/per-categoria/overnight-oats/": {
+  "titolo": "Overnight oats: la ricetta del porridge d’avena freddo",
+  "ingredienti": [
+   "100 g fiocchi d'avena",
+   "300 ml latte",
+   "2 cucchiai di semi di chia",
+   "1 banana",
+   "30 g gherigli di noci",
+   "10 g scaglie di cioccolato fondente spezzettate",
+   "20 g yogurt greco",
+   "Semi di canapa (q.b.)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 5,
+  "porzioni": 2
+ },
  "https://www.melarossa.it/ricette/per-categoria/pasta-con-salmone-rucola-pomodorini-olive/": {
   "titolo": "Pasta fredda con salmone, rucola e pomodorini",
   "ingredienti": [
@@ -11436,6 +11612,22 @@
   ],
   "data": "2026-12-25",
   "porzioni": 4
+ },
+ "https://www.melarossa.it/ricette/per-categoria/porridge/": {
+  "titolo": "Porridge: ricetta facile e veloce (con video)",
+  "ingredienti": [
+   "50 g di crusca di avena",
+   "150 ml di latte d'avena",
+   "1 mela",
+   "30 g di frutti rossi misti",
+   "20 g di mandorle laminate",
+   "1 cucchiaio di miele",
+   "sale (q.b.)",
+   "cannella (q.b.)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 17,
+  "porzioni": 1
  },
  "https://www.melarossa.it/ricette/per-categoria/risotto-al-pomodoro/": {
   "titolo": "Risotto al pomodoro, come farlo cremoso e gustoso anche con la ricetta Bimby",
@@ -12019,6 +12211,23 @@
   "data": "2026-12-25",
   "minuti": 20,
   "porzioni": 2
+ },
+ "https://www.misya.info/ricetta/overnight-oatmeal.htm": {
+  "titolo": "Overnight oatmeal",
+  "ingredienti": [
+   "30 gr di avena (fiocchi d'avena)",
+   "60 gr di latte",
+   "1 cucchiaino di miele",
+   "1 cucchiaino di semi di chia",
+   "20 gr di yogurt",
+   "20 gr di mirtilli freschi",
+   "2 cucchiai di marmellata di mirtilli",
+   "40 gr di yogurt",
+   "mirtilli freschi"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 1
  },
  "https://www.misya.info/ricetta/pancake-alla-ricotta.htm": {
   "titolo": "Pancake alla ricotta",
@@ -15271,6 +15480,21 @@
    "Dolci al cucchiaio"
   ],
   "data": "2026-12-25"
+ },
+ "https://www.vegolosi.it/come-cucinare-guide-pratiche/overnight-oatmeal-ricetta/": {
+  "titolo": "Overnight oatmeal, ovvero zuppa di avena fredda: le ricette",
+  "ingredienti": [
+   "30 g di fiocchi di avena integrale",
+   "100 g di latte vegetale a piacere",
+   "mezzo cucchiaino di estratto di vaniglia",
+   "1 cucchiaio di cacao amaro",
+   "una manciata di nocciole intere sgusciate e spelate",
+   "1 cucchiaio di sciroppo d’agave (o acero)",
+   "2 quadratini di cioccolato fondente"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 1
  },
  "https://www.vegolosi.it/ricette-vegane-semplici-veloci/insalata-di-anguria-pomodorini-avocado-e-anacardi/": {
   "titolo": "Insalata di anguria pomodorini avocado e anacardi",

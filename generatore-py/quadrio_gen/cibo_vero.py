@@ -14,7 +14,8 @@ PROTEINE_KG_MAX = F(22, 10)
 PROTEINE_ENERGIA_MAX = F(27, 100)
 # Porzioni credibili di singoli alimenti, più strette del loro gruppo.
 TETTI_ALIMENTO = {'fave_secche_it': 80, 'rucola_it': 100, 'valeriana_it': 100,
-                  '170000': 200, 'cipolla_rossa_it': 200, 'polenta_it': 350}
+                  '170000': 200, 'cipolla_rossa_it': 200, 'polenta_it': 350,
+                  '171705': 100, 'peperoncino_it': 10}
 # Un ingrediente in due portate dello stesso pasto resta una porzione sola.
 # Aglio (169230, circa tre spicchi), erbe, spezie, limone e aceti: stessi numeri del giudice, un test lo controlla.
 TETTI_SENZA_GRUPPO = {

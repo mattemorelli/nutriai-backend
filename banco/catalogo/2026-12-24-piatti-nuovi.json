@@ -25723,7 +25723,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 536,
+      "conteggio": 538,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -54048,6 +54048,120 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.8,
+          "id": "44c0eee8-faf8-5223-b2a2-1378742eb1b5",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte con fiocchi di mais e banana",
+          "name_en": "Milk with corn flakes and banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Togli il latte dal frigorifero qualche minuto prima, così non è troppo freddo.",
+            "Taglia la banana a fettine sottili, che dolcificano senza zucchero.",
+            "Versa il latte in una tazza larga e aggiungi la banana.",
+            "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+            "Unisci i fiocchi all'ultimo momento e mangia subito, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Take the milk out of the fridge a few minutes earlier, so it is not too cold.",
+            "Cut the banana into thin slices, which sweeten without sugar.",
+            "Pour the milk into a wide cup and add the banana.",
+            "Weigh the corn flakes, because by eye it is easy to use too many.",
+            "Add the flakes at the last moment and eat at once, so they stay crisp."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.8,
+          "id": "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte senza lattosio con fiocchi di mais e banana",
+          "name_en": "Lactose-free milk with corn flakes and banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Togli il latte senza lattosio dal frigorifero qualche minuto prima, così non è troppo freddo.",
+            "Taglia la banana a fettine sottili, che dolcificano senza zucchero.",
+            "Versa il latte senza lattosio in una tazza larga e aggiungi la banana.",
+            "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+            "Unisci i fiocchi all'ultimo momento e mangia subito, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Take the lactose-free milk out of the fridge a few minutes earlier, so it is not too cold.",
+            "Cut the banana into thin slices, which sweeten without sugar.",
+            "Pour the lactose-free milk into a wide cup and add the banana.",
+            "Weigh the corn flakes, because by eye it is easy to use too many.",
+            "Add the flakes at the last moment and eat at once, so they stay crisp."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -54776,7 +54890,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 2070,
+      "conteggio": 2076,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -65128,6 +65242,36 @@
           "dish_id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
           "food_id": "171413",
           "grams": 5
+        },
+        {
+          "dish_id": "44c0eee8-faf8-5223-b2a2-1378742eb1b5",
+          "food_id": "latte_ps_it",
+          "grams": 170
+        },
+        {
+          "dish_id": "44c0eee8-faf8-5223-b2a2-1378742eb1b5",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 40
+        },
+        {
+          "dish_id": "44c0eee8-faf8-5223-b2a2-1378742eb1b5",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705",
+          "food_id": "2705391",
+          "grams": 170
+        },
+        {
+          "dish_id": "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 40
+        },
+        {
+          "dish_id": "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705",
+          "food_id": "banana_it",
+          "grams": 100
         }
       ]
     },

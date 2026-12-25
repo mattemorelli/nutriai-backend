@@ -48,7 +48,7 @@ def test_3100_kcal_senza_spuntini_ha_un_piano_ricontrollato():
         assert .9 * 3099 <= g['totali']['kcal'] <= 1.1 * 3099
 
 
-@pytest.mark.xfail(strict=True, reason='Aperto, decide Matteo (REGOLE-PIATTI.md, F): in inverno nessun piatto vero da 15 minuti dà 721 kcal a cena')
+@pytest.mark.xfail(strict=True, reason='Avviso al posto del piano, deciso da Matteo il 25/12/2026 (test_cena_breve.py): in inverno nessun piatto vero da 15 minuti dà 721 kcal a cena')
 def test_vegano_senza_glutine_ha_un_piano_anche_con_il_seme_che_falliva():
     # BR-E14 con seme 202: nessun piano in 60 s sul modello intero, né riaprendo solo gruppi di giorni.
     req, cat, profilo, componenti, passo = modello('BR-E14')
@@ -87,6 +87,23 @@ def test_alla_fine_si_riaccendono_tutti_i_piatti():
     assert len(ricchi.proto.variables) == len(tutti.proto.variables)
     assert aperti(ricchi) < aperti(tutti) == aperti(w.m)
     assert stato == 'piano' and out['esito'] == 'piano'
+
+
+def test_un_piatto_entrato_alla_fine_resta_acceso_anche_nelle_zone_dei_piatti_ricchi():
+    # BR-A17, seme 404: dopo un piatto non ricco, quattro zone su sei finivano impossibili in 0,01 s fino alla scadenza.
+    req, cat, profilo, componenti, passo = modello('BR-A17')
+    with ab.contesto(profilo, passo, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, None, step=passo)
+        ricchi, _ = ricerca_riparazione._con_scarti(w, set())
+    aperti = lambda m, v: list(m.proto.variables[v.scelta.index].domain)[-1]
+    spento = next(v for v in w.voci if aperti(w.m, v) and not aperti(ricchi, v))
+    punto = [0] * len(ricchi.proto.variables)
+    punto[spento.scelta.index] = 1
+    ricerca_riparazione._riaccendi_scelti(w, ricchi, punto)
+    for x in (spento.scelta, spento.fattore, *spento.oli.values()):
+        assert list(ricchi.proto.variables[x.index].domain) == list(w.m.proto.variables[x.index].domain)
+    altri = [v for v in w.voci if v.ricetta.riga['id'] != spento.ricetta.riga['id'] and aperti(w.m, v)]
+    assert any(not aperti(ricchi, v) for v in altri)   # gli altri restano spenti
 
 
 def test_nei_giorni_senza_cucina_e_senza_avanzi_i_piatti_pronti_restano_accesi():

@@ -547,6 +547,10 @@ Ordine dei controlli: età, peso, altezza, attività, poi BMI sotto 16, poi `dim
 
 Esempio per un valore numerico (`eta` = 17): `campo` `eta`, `valore` 17, `limite_min` 18, `limite_max` 100, frase «Il valore di età (17 anni) è fuori dall'intervallo che possiamo gestire, da 18 a 100 anni. Controlla di averlo scritto bene.»
 
+### `CENA_TROPPO_BREVE` (esito `impossibile`, nessun piano)
+
+Per chi ha meno di 20 minuti a cena ed esclusioni assolute, quando è dimostrato che la cena non arriva alle sue kcal minime (`stato_ricerca` `impossibilita_dimostrata`, risposta 422). `motivo` contiene `cena_min`, `giorno`, `kcal_massime_cena`, `kcal_minime_cena`, `frase` e `frase_en`. `proposta` (`{"cena_min": 20, "attrezzi_aggiunti": ["frullatore"]}`) c'è solo se con quelle scelte è stato trovato davvero un piano. Una ricerca finita per tempo non dà mai questo codice.
+
 ### `GRAVE_SOTTOPESO_MEDICO` (esito `impossibile`, nessun piano)
 
 Con BMI sotto 16 il generatore non prepara un piano e consiglia un medico, con tono gentile. `stato_ricerca` vale `nessun_piano`, `giorni` è vuoto.

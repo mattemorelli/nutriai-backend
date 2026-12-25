@@ -21,7 +21,7 @@ _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
 from ortools.sat.python import cp_model
 
-from . import ab, budget_ab, capacita_ab, ricerca_campione, ricerca_riparazione, servizio_ab, solve_scadenza
+from . import ab, budget_ab, capacita_ab, cena_breve, ricerca_campione, ricerca_riparazione, servizio_ab, solve_scadenza
 from .calendario import FLAG_QUOTA_MINIMA, FLAG_SPUNTINI_PASTI_SCELTI, da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
@@ -672,6 +672,11 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
         profilo.pop(FLAG_QUOTA_MINIMA, None)
         profilo.pop(FLAG_SPUNTINI_PASTI_SCELTI, None)
         request = {**request, 'profilo': profilo}
+    if not variante and not lineare and cena_breve.da_controllare(request) and (cat0 is not None or 'fotografia' in request):
+        cat0 = cat0 if cat0 is not None else carica(request['fotografia'], request['fotografia_sha256'])
+        out = cena_breve.avviso(request, cat0, inizio, lambda r: _genera_due_fasi(r, cat0, inizio))
+        if out is not None:
+            return out
     dati = {'richiesta': request, 'inizio': inizio, 'deadline': deadline}
     if log_tempi:
         dati['log_tempi'] = log_tempi

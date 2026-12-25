@@ -8368,5 +8368,161 @@
   ],
   "differenze": "Le altre fonti aggiungono olive, rucola o mais. Secondo parere «dubbio» (non è di tutte le case): tenuta perché ci sono altre fonti con avocado e pomodorini, come dice la regola D.",
   "casi": {}
+ },
+ {
+  "id": "44c0eee8-faf8-5223-b2a2-1378742eb1b5",
+  "nome": "Latte con fiocchi di mais e banana",
+  "esito": "tenuto",
+  "motivo": "Merenda semplice e più ricca, versione con il latte normale.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dica33.it/notizie/35681/cominciare-bene-limportanza-della-colazione.asp",
+    "titolo": "Cominciare bene: l’importanza della colazione",
+    "frasi_lette": [
+     " alimenti più consumanti pane e fette biscottate, biscotti, cereali da prima colazione e muesli, merendine. Secondo diversi studi sembra che una c",
+     " di ciambellone (75 g) per 498 kcal complessive; oppure del latte parzialmente scremato (250 ml) con un caffè, del pane (80 g) con crema spalmabile",
+     "azione con cereali integrali possiamo portare in tavola del latte parzialmente scremato (250 ml) con del cacao dolce in polvere (5 g), una porzione",
+     "0 ml) con del cacao dolce in polvere (5 g), una porzione di cereali da prima colazione integrale (40 g) e della frutta fresca (150 g) per un total"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i",
+     "Sabato: latte fresco e cereali: privilegia quelli semplici (riso soffiato per esempio)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La prima fonte propone latte, cereali da prima colazione e frutta fresca nella stessa colazione, la seconda latte e cereali a merenda: noi usiamo i fiocchi di mais e, come frutta, la banana.",
+  "casi": {}
+ },
+ {
+  "id": "5414c96d-934e-5719-aab8-fbba5e892f14",
+  "nome": "Latte con avena e banana",
+  "esito": "tolto",
+  "motivo": "Secondo parere «dubbio»: l'avena fredda nel latte è un'abitudine recente e le fonti la lasciano una notte in frigorifero.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/porridge-overnight/",
+    "titolo": "Porridge overnight: la ricetta base e 3 idee di topping",
+    "ingredienti_letti": [
+     "Latte, 250 ml",
+     "Fiocchi di avena, 150 gr",
+     "Miele, 1 cucchiaio",
+     "Vaniglia, 1 cucchiaino",
+     "Cannella, q.b.",
+     "Frutti rossi, q.b.",
+     "Cioccolato fondente, q.b.",
+     "Banana, q.b.",
+     "confettura di frutta, q.b.",
+     "Burro di Arachidi, q.b.",
+     "nocciole tostate, q.b.",
+     "Yogurt greco, q.b."
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.melarossa.it/ricette/per-categoria/overnight-oats/",
+    "titolo": "Overnight oats: la ricetta del porridge d’avena freddo",
+    "ingredienti_letti": [
+     "100 g fiocchi d'avena",
+     "300 ml latte",
+     "2 cucchiai di semi di chia",
+     "1 banana",
+     "30 g gherigli di noci",
+     "10 g scaglie di cioccolato fondente spezzettate",
+     "20 g yogurt greco",
+     "Semi di canapa (q.b.)"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "La prima fonte dà latte, avena e miele con la banana fra le aggiunte; la seconda latte, avena e una banana con semi di chia, noci e cioccolato: noi teniamo solo latte, avena e banana. L'avena riposa 3 minuti invece di una notte.",
+  "casi": {},
+  "spiegazione": "I minuti delle fonti comprendono il riposo in frigorifero o la preparazione di più porzioni; qui non si cuoce niente."
+ },
+ {
+  "id": "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705",
+  "nome": "Latte senza lattosio con fiocchi di mais e banana",
+  "esito": "tenuto",
+  "motivo": "Merenda semplice e più ricca, per chi non digerisce il lattosio: gli spuntini si fermavano a circa 300 kcal.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dica33.it/notizie/35681/cominciare-bene-limportanza-della-colazione.asp",
+    "titolo": "Cominciare bene: l’importanza della colazione",
+    "frasi_lette": [
+     " alimenti più consumanti pane e fette biscottate, biscotti, cereali da prima colazione e muesli, merendine. Secondo diversi studi sembra che una c",
+     " di ciambellone (75 g) per 498 kcal complessive; oppure del latte parzialmente scremato (250 ml) con un caffè, del pane (80 g) con crema spalmabile",
+     "azione con cereali integrali possiamo portare in tavola del latte parzialmente scremato (250 ml) con del cacao dolce in polvere (5 g), una porzione",
+     "0 ml) con del cacao dolce in polvere (5 g), una porzione di cereali da prima colazione integrale (40 g) e della frutta fresca (150 g) per un total"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i",
+     "Sabato: latte fresco e cereali: privilegia quelli semplici (riso soffiato per esempio)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La prima fonte propone latte, cereali da prima colazione e frutta fresca nella stessa colazione, la seconda latte e cereali a merenda: noi usiamo i fiocchi di mais e, come frutta, la banana. Latte senza lattosio al posto del latte.",
+  "casi": {}
+ },
+ {
+  "id": "1e6d915c-60c4-5325-88de-eb12cb52e3b6",
+  "nome": "Latte senza lattosio con avena e banana",
+  "esito": "tolto",
+  "motivo": "Secondo parere «dubbio»: l'avena fredda nel latte è un'abitudine recente e le fonti la lasciano una notte in frigorifero.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/porridge-overnight/",
+    "titolo": "Porridge overnight: la ricetta base e 3 idee di topping",
+    "ingredienti_letti": [
+     "Latte, 250 ml",
+     "Fiocchi di avena, 150 gr",
+     "Miele, 1 cucchiaio",
+     "Vaniglia, 1 cucchiaino",
+     "Cannella, q.b.",
+     "Frutti rossi, q.b.",
+     "Cioccolato fondente, q.b.",
+     "Banana, q.b.",
+     "confettura di frutta, q.b.",
+     "Burro di Arachidi, q.b.",
+     "nocciole tostate, q.b.",
+     "Yogurt greco, q.b."
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.melarossa.it/ricette/per-categoria/overnight-oats/",
+    "titolo": "Overnight oats: la ricetta del porridge d’avena freddo",
+    "ingredienti_letti": [
+     "100 g fiocchi d'avena",
+     "300 ml latte",
+     "2 cucchiai di semi di chia",
+     "1 banana",
+     "30 g gherigli di noci",
+     "10 g scaglie di cioccolato fondente spezzettate",
+     "20 g yogurt greco",
+     "Semi di canapa (q.b.)"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "La prima fonte dà latte, avena e miele con la banana fra le aggiunte; la seconda latte, avena e una banana con semi di chia, noci e cioccolato: noi teniamo solo latte, avena e banana. L'avena riposa 3 minuti invece di una notte. Latte senza lattosio al posto del latte.",
+  "casi": {},
+  "spiegazione": "I minuti delle fonti comprendono il riposo in frigorifero o la preparazione di più porzioni; qui non si cuoce niente."
  }
 ]

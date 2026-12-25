@@ -6112,6 +6112,82 @@
         "Combine everything, dress with the oil and toss gently, so the avocado is not crushed.",
         "Finish with the chopped parsley, which adds freshness."
       ]
+    },
+    {
+      "name": "Latte con fiocchi di mais e banana",
+      "name_en": "Milk with corn flakes and banana",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_ps_it": 170,
+        "fiocchi_mais_sg_it": 40,
+        "banana_it": 100
+      },
+      "fonte": "https://www.dica33.it/notizie/35681/cominciare-bene-limportanza-della-colazione.asp",
+      "steps": [
+        "Togli il latte dal frigorifero qualche minuto prima, così non è troppo freddo.",
+        "Taglia la banana a fettine sottili, che dolcificano senza zucchero.",
+        "Versa il latte in una tazza larga e aggiungi la banana.",
+        "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+        "Unisci i fiocchi all'ultimo momento e mangia subito, così restano croccanti."
+      ],
+      "steps_en": [
+        "Take the milk out of the fridge a few minutes earlier, so it is not too cold.",
+        "Cut the banana into thin slices, which sweeten without sugar.",
+        "Pour the milk into a wide cup and add the banana.",
+        "Weigh the corn flakes, because by eye it is easy to use too many.",
+        "Add the flakes at the last moment and eat at once, so they stay crisp."
+      ]
+    },
+    {
+      "name": "Latte senza lattosio con fiocchi di mais e banana",
+      "name_en": "Lactose-free milk with corn flakes and banana",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 170,
+        "fiocchi_mais_sg_it": 40,
+        "banana_it": 100
+      },
+      "fonte": "https://www.dica33.it/notizie/35681/cominciare-bene-limportanza-della-colazione.asp",
+      "steps": [
+        "Togli il latte senza lattosio dal frigorifero qualche minuto prima, così non è troppo freddo.",
+        "Taglia la banana a fettine sottili, che dolcificano senza zucchero.",
+        "Versa il latte senza lattosio in una tazza larga e aggiungi la banana.",
+        "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+        "Unisci i fiocchi all'ultimo momento e mangia subito, così restano croccanti."
+      ],
+      "steps_en": [
+        "Take the lactose-free milk out of the fridge a few minutes earlier, so it is not too cold.",
+        "Cut the banana into thin slices, which sweeten without sugar.",
+        "Pour the lactose-free milk into a wide cup and add the banana.",
+        "Weigh the corn flakes, because by eye it is easy to use too many.",
+        "Add the flakes at the last moment and eat at once, so they stay crisp."
+      ]
     }
   ]
 }

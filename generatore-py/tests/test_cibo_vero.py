@@ -70,3 +70,16 @@ def test_un_frutto_solo_al_massimo_150_g_due_frutti_fino_a_225(cat):
         with ab.contesto({**profilo, 'kcal': kcal}, 0):
             assert {float(cibo_vero.tetto_pasto(cat, f)) for f in ('banana_it', 'pera_it', 'kiwi_it')} == {giudice['banana_it']['max_g']} == {150}
             assert R.FRUTTA_FRESCA_PASTO == 225
+
+
+def test_nessun_alimento_oltre_il_massimo_del_giudice(cat):
+    # Coda 13: l'avocado (nuovo) aveva solo il tetto delle verdure, 300 g, e arrivava a 145 g contro i 100 del giudice.
+    from quadrio_gen import ab
+    giudice = json.loads((ROOT / 'banco/buon-senso.json').read_text())['alimenti']
+    profilo = {**PROFILO, 'eta': 30, 'sesso': 'M', 'vincoli': [], 'dieta': 'onnivoro'}
+    usati = {i['food_id'] for r in cat.ricette if r.riga['meal_slot'] not in ('colazione', 'spuntino') for i in r.ingredienti}
+    assert '171705' in usati <= set(giudice)
+    for kcal in (1500, 2200, 3400, 4900):
+        with ab.contesto({**profilo, 'kcal': kcal}, 0):
+            tetti = {f: cibo_vero.tetto_pasto(cat, f) for f in usati}
+        assert not {f: t for f, t in tetti.items() if t is not None and t > giudice[f]['max_g']}

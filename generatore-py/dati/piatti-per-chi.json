@@ -604,6 +604,8 @@
   "7c40cef2-45c5-5e5f-bfb1-5d07a66dc304": {"nome": "Yogurt con banana e fiocchi di mais", "per": "tutti"},
   "991639c5-06d1-53b4-a2c1-f81ac2087cce": {"nome": "Yogurt di soia con banana e fiocchi di mais", "per": ["latte"]},
   "f43837cc-1f70-59f6-934f-160be49f5fb4": {"nome": "Insalata di funghi e parmigiano", "per": "tutti"},
-  "c09d7ad9-cc3f-5e95-baac-400446368e85": {"nome": "Yogurt greco con avena, banana e cioccolato", "per": "tutti"}
+  "c09d7ad9-cc3f-5e95-baac-400446368e85": {"nome": "Yogurt greco con avena, banana e cioccolato", "per": "tutti"},
+  "44c0eee8-faf8-5223-b2a2-1378742eb1b5": {"nome": "Latte con fiocchi di mais e banana", "per": "tutti"},
+  "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705": {"nome": "Latte senza lattosio con fiocchi di mais e banana", "per": ["latte"]}
  }
 }

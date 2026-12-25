@@ -11,6 +11,11 @@ const {fotografiaCorrente} = require('./catalogo-corrente');
 const profiliBanco = require('./profili.json');
 
 const LIMITE_MS = 60000;
+// Decisione di Matteo, 25/12/2026 (STATO.md e REGOLE-PIATTI.md, parte F): solo per questa persona un avviso dimostrato, con
+// la proposta verificata, sta al posto del piano. Si conta a parte, mai come piano. Per tutti gli altri è «senza piano».
+const AVVISO_DECISO = 'BR-E14';
+const avvisoDeciso = c => c.profilo?.id === AVVISO_DECISO && c.piano?.motivo?.codice === 'CENA_TROPPO_BREVE'
+  && c.piano.stato_ricerca === 'impossibilita_dimostrata' && Boolean(c.piano.motivo.proposta);
 const foto = new Map();
 const fotografia = file => {
   const f = path.resolve(ROOT, file);
@@ -48,17 +53,20 @@ function leggi(dir) {
 function conta(r) {
   const catalogo = fotografia(r.catalogo || path.relative(ROOT, fotografiaCorrente()));
   const out = {banco:r.banco, commit:(r.commit || '?').slice(0,7), attese:r.attese, corse:r.corse.length,
-    senza_piano:0, violazioni:0, buon_senso:0, oltre_60s:0, max_s:0, casi:[]};
+    senza_piano:0, con_avviso:0, violazioni:0, buon_senso:0, oltre_60s:0, max_s:0, casi:[]};
   for (const c of r.corse) {
     const piano = c.piano?.esito === 'piano';
     const bocciature = piano ? buonSenso(c.profilo, c.piano, catalogo) : [];
-    if (!piano) out.senza_piano++;
+    const avviso = !piano && avvisoDeciso(c);
+    if (avviso) out.con_avviso++;
+    else if (!piano) out.senza_piano++;
     if (piano && c.violazioni.length) out.violazioni++;
     if (bocciature.length) out.buon_senso++;
     if (!(c.ms <= LIMITE_MS)) out.oltre_60s++;
     out.max_s = Math.max(out.max_s, c.ms/1000);
     const m = c.piano?.motivo;
-    if (!piano) out.casi.push(`${c.nome}: SENZA PIANO ${c.errore ? String(c.errore).split('\n')[0] : [m?.codice, m?.status].join(' ')}`);
+    if (avviso) out.casi.push(`${c.nome}: 1 persona con avviso, decisione di Matteo`);
+    else if (!piano) out.casi.push(`${c.nome}: SENZA PIANO ${c.errore ? String(c.errore).split('\n')[0] : [m?.codice, m?.status].join(' ')}`);
     else if (c.violazioni.length) out.casi.push(`${c.nome}: VIOLA ${[...new Set(c.violazioni.map(v => v.criterio))].join(', ')}`);
     if (bocciature.length) out.casi.push(`${c.nome}: BUON SENSO ${[...new Set(bocciature.map(b => [b.criterio, b.alimento].filter(Boolean).join(' ')))].slice(0,4).join(', ')}`);
   }
@@ -69,7 +77,7 @@ if (require.main === module) {
   const args = process.argv.slice(2), dirs = args.filter(a => !a.startsWith('--'));
   if (!dirs.length) throw new Error('Uso: node banco/esame.js <cartella> [...] [--casi]');
   const righe = dirs.map(d => ({cartella:d, ...conta(leggi(path.resolve(d)))}));
-  const campi = ['banco','commit','attese','corse','senza_piano','violazioni','buon_senso','oltre_60s','max_s','cartella'];
+  const campi = ['banco','commit','attese','corse','senza_piano','con_avviso','violazioni','buon_senso','oltre_60s','max_s','cartella'];
   console.log('| '+campi.join(' | ')+' |\n|'+campi.map(() => '---').join('|')+'|');
   for (const r of righe) console.log('| '+campi.map(k => k === 'max_s' ? r[k].toFixed(1) : r[k]).join(' | ')+' |');
   if (args.includes('--casi')) for (const r of righe) for (const c of r.casi) console.log(`${r.banco} ${c}`);

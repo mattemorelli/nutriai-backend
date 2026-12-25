@@ -110,6 +110,21 @@ def _con_scarti(w, fissi, tutti=False):
     return base, scarti
 
 
+def _riaccendi_scelti(w, modello, punto):
+    """Riaccende i piatti della settimana di partenza: un modello con i soli piatti ricchi non può averne uno spento.
+
+    Le zone finali usano tutti i piatti. Se ne entrava uno non ricco, al giro dopo le altre zone lo trovavano spento
+    e finivano subito come impossibili: su BR-A17, seme 404, erano quattro zone su sei.
+    """
+    scelti = {v.ricetta.riga['id'] for v in w.voci if punto[v.scelta.index]}
+    for v in w.voci:
+        if v.ricetta.riga['id'] in scelti:
+            for x in (v.scelta, v.fattore, *v.oli.values()):
+                dominio = modello.proto.variables[x.index].domain
+                dominio.clear()
+                dominio.extend(list(w.m.proto.variables[x.index].domain))
+
+
 def _zone(w, quanti):
     """Le parti di settimana da riaprire: gruppi di giorni e, quando serve di più, lo stesso pasto su tutti i giorni.
 
@@ -196,6 +211,7 @@ def cerca(w, seme, scadenza, thread, accetta):
     def prepara(punto, base):
         """La parte uguale per tutte le zone di un giro: farla una volta sola lascia il tempo al risolutore."""
         modello = base.clone()
+        _riaccendi_scelti(w, modello, punto)
         modello.proto.solution_hint.vars.extend(variabili)
         modello.proto.solution_hint.values.extend(punto)
         modello.minimize(sum(modello.get_int_var_from_proto_index(x.index) for x in scarti))
