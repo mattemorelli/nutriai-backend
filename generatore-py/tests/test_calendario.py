@@ -182,7 +182,7 @@ def test_quote_per_fascia_di_calorie():
         assert sum(fascia['centrale'].values()) == 100
         assert all(fascia['minima'][p] < fascia['centrale'][p] for p in fascia['centrale'])
     cene = [percentuali_pasti(k)['cena'] for k in (1749.9, 1750, 2250, 2250.1, 2799, 2800, 5000)]
-    assert cene == [32] * 5 + [30] * 2
+    assert cene == [33] + [32] * 4 + [30] * 2
     with pytest.raises(ValueError):
         Calendario(settimana(), scelta='solo_cena').quota(1)
     assert Calendario(settimana()).D == 7  # una settimana intera non dipende dalla fascia

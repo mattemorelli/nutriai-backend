@@ -1,13 +1,13 @@
 {
- "fonte": "Minima: limite basso di ogni pasto in regole-pasti.json; per la colazione la media minima della settimana (15%), perché il 13% vale solo per il singolo giorno (REGOLE-PASTI.md, 24/12/2026). Centrale: media per fascia di 108 settimane complete «tutti» con le regole dei pasti (banco/risultati/notte-f7-tutti, commit 5d6885d, 25/12/2026), arrotondata all'unità con somma 100.",
+ "fonte": "Minima: limite basso di ogni pasto in regole-pasti.json; per la colazione la media minima della settimana (15%), perché il 13% vale solo per il singolo giorno (REGOLE-PASTI.md, 24/12/2026). Centrale: media per fascia di 108 settimane complete «tutti» con le regole dei pasti (banco/risultati/notte-f7-tutti, commit 5d6885d, 25/12/2026), arrotondata all'unità col metodo del resto più grande (somma 100).",
  "fasce": [
   {
    "kcal_sotto": 1750,
    "centrale": {
     "colazione": 19,
     "pranzo": 36,
-    "cena": 32,
-    "spuntini": 13
+    "cena": 33,
+    "spuntini": 12
    },
    "minima": {
     "colazione": 15,

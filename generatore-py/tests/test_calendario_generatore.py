@@ -135,8 +135,8 @@ def parziale(scelta):
 
 
 @pytest.mark.parametrize('scelta,D,N', [
-    ('pranzo_e_cena',4.76,14), ('solo_colazione',1.33,0),
-    ('solo_pranzo',2.52,7), ('solo_cena',2.24,7),
+    ('pranzo_e_cena',4.83,14), ('solo_colazione',1.33,0),
+    ('solo_pranzo',2.52,7), ('solo_cena',2.31,7),
 ])
 def test_scelte(catalogo, scelta, D, N):
     req = parziale(scelta)

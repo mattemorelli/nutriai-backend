@@ -53,7 +53,7 @@ negativo('Media oltre il 3% con totali promessi invariati','solo_pranzo','calori
 negativo('Concessione vietata anche entro il 3%','solo_pranzo','calorie_media',a=>{
   a.concessioni.push({regola:'calorie_media',frase:'Tolleranza del 5%.'});
 });
-negativo('Allergia alle uova','solo_cena','scelte_utente',(a,p)=>{
+negativo('Allergia alle uova','pranzo_e_cena','scelte_utente',(a,p)=>{
   p.vincoli.push({tipo:'allergia',categoria:'uova'});
 });
 negativo('Non gradito assoluto','solo_colazione','scelte_utente',(a,p)=>{
@@ -198,8 +198,13 @@ test('Bastano 12 g di yogurt in meno per uscire dalla media senza violare i limi
   assert.ok(!criteri.some(k=>['calorie_giorno','calorie_pasto','porzioni'].includes(k)));
 });
 
-negativo('Due pasti con uova oltre il massimo per sette cene','solo_cena','quote',a=>{
-  a.giorni[1].pasti = structuredClone(a.giorni[0].pasti); // il primo giorno ha le uova
+test('Due pasti con uova oltre il massimo per sette cene',()=>{
+  const a = piano('solo_cena'), uova = piano('pranzo_e_cena').giorni[1].pasti.find(m=>m.tipo==='cena');
+  const troppe = () => valuta(p01,'solo_cena',a,foto).violazioni.filter(v=>v.criterio==='quote' && JSON.stringify(v).includes('uova'));
+  a.giorni[0].pasti = [structuredClone(uova)];
+  assert.deepEqual(troppe(),[]);
+  a.giorni[1].pasti = [structuredClone(uova)];
+  assert.equal(troppe().length,1);
 });
 
 test('Il tempo a parete vale anche con un tempo interno inferiore',()=>{
@@ -210,7 +215,7 @@ test('Il tempo a parete vale anche con un tempo interno inferiore',()=>{
 
 test('Quote per fascia di calorie, uguali a quelle del generatore',()=>{
   const cena = kcal => copertura({...p01,kcal},'solo_cena').giorni[0].quota;
-  assert.deepEqual([1749,1750,2250,2251,2800,5000].map(cena),[.32,.32,.32,.32,.3,.3]); // 25-35% della cena, REGOLE-PASTI
+  assert.deepEqual([1749,1750,2250,2251,2800,5000].map(cena),[.33,.32,.32,.32,.3,.3]); // 25-35% della cena, REGOLE-PASTI
   assert.equal(copertura({...p01,kcal:3200},'solo_cena',true).giorni[0].quota,.25);
 });
 negativo('Quota minima dichiarata ma pasti da quota centrale','solo_cena','copertura',a=>{a.copertura.quota_pasti='minima';});
