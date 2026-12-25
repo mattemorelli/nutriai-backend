@@ -7,10 +7,11 @@ const {parseArgs} = require('node:util');
 const {carica, ROOT, sha} = require('./util');
 const {fotografiaCorrente} = require('./catalogo-corrente');
 const {datiProfilo} = require('./client-memoria');
-const {valuta: valutaAB} = require('./criteri-ab');
+const {valuta: valutaAB, soglieMicro} = require('./criteri-ab');
 const {valuta: valutaCalendario, copertura} = require('./criteri-calendario');
 const {limitiPasto} = require('./regole-pasti');
 const {indici} = require('./catalogo');
+const {giudicaCalcio} = require('./avviso-calcio');
 const profili = require('./profili.json');
 
 const PROFILI = ['P01','P02','P04','P05','P08','P10','P12','P16','P19','P23','P28','P30'];
@@ -119,7 +120,12 @@ async function verifica(base, {out, parete_ms}, cambio, profilo, foto, idx) {
   const verificaCal = valutaCalendario(p, calendario.scelta, dopo, foto, parete_ms);
   // Le calorie qui si misurano sulla parte modificabile. Il calendario
   // ordinario usa tutte le righe, compresi i pasti ormai fissi.
-  violazioni.push(...verificaCal.violazioni.filter(v => !['calorie_media','calorie_pasto','calorie_giorno'].includes(v.criterio)));
+  // Il calcio è giudicato qui sotto: togliendo un pasto può restare basso, ma solo con l'avviso.
+  violazioni.push(...verificaCal.violazioni.filter(v => !['calorie_media','calorie_pasto','calorie_giorno'].includes(v.criterio)
+    && !(v.criterio === 'micronutrienti' && v.campo === 'calcium_mg_100g')));
+  const calcio = giudicaCalcio(dopo, verificaCal.misure.micro.calcium_mg_100g, soglieMicro(p).calcium_mg_100g * verificaCal.misure.D);
+  if (calcio.errore) errore('calcio', calcio.errore);
+  r.avviso_calcio = calcio.avviso && !calcio.errore;
   const verificaAB = await valutaAB(dopo, p, foto);
   violazioni.push(...verificaAB.violazioni.filter(v => !blocchiAB.has(v.criterio)
     && v.messaggio !== 'Quota minima dichiarata diversa dal ricalcolo'
@@ -188,6 +194,7 @@ async function esegui() {
     const cambi = rapporto.corse.flatMap(c => c.cambi);
     rapporto.totali = {basi: rapporto.corse.length, cambi: cambi.length,
       piani: cambi.filter(c => c.esito === 'piano').length,
+      accettati_con_avviso_calcio: cambi.filter(c => c.avviso_calcio).length,
       nessun_piano: cambi.filter(c => c.esito === 'nessun_piano').length,
       violazioni: rapporto.corse.reduce((n,c) => n + Number(Boolean(c.errore)) + (c.base?.violazioni?.length || 0)
         + c.cambi.reduce((nc,x) => nc + x.violazioni.length, 0), 0)};

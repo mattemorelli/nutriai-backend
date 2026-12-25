@@ -8,7 +8,7 @@ const prepara = r => ({ esito: 'piano_preparato', piano: structuredClone(r.piano
 const lattuga = json => json.reparti.flatMap(r => r.voci).find(v => v.food_id === 'lattuga')?.grammi;
 
 test('/salta: il piatto esce dalla spesa e rientra annullando', async t => {
-  const { chiedi, nuovoPiano, item } = await avvia(t, { risposte: [prepara] });
+  const { chiedi, nuovoPiano, item } = await avvia(t, { risposte: [() => ({ esito: 'calcio', avviso: null }), prepara] });
   nuovoPiano(pianoEsempio());
   const contorno = item('mar-contorno');
   const prima = lattuga((await chiedi('/spesa')).json);
@@ -27,4 +27,24 @@ test('/salta: avanzi collegati e piatto tenuto non si saltano', async t => {
   nuovoPiano(piano);
   assert.equal((await chiedi('/salta', { item_id: item('mar-primo') })).json.errore, 'avanzi_collegati');
   assert.equal((await chiedi('/salta', { item_id: item('mar-cena') })).json.errore, 'piatto_bloccato');
+});
+
+test('/salta: se il calcio scende sotto il minimo il salto si accetta con un avviso', async t => {
+  const avviso = { codice: 'CALCIO_BASSO_DOPO_CAMBIO', frase: 'x', frase_en: 'y', calcio_previsto_mg: 1, calcio_minimo_mg: 2 };
+  const richieste = [];
+  const rispondi = r => { richieste.push(r); return { esito: 'calcio', avviso }; };
+  const { chiedi, nuovoPiano, item } = await avvia(t, { risposte: [rispondi, r => {
+    richieste.push(r);
+    return { esito: 'piano_preparato', piano: structuredClone(r.piano), sessione_sostituzioni: 's' };
+  }] });
+  const id = nuovoPiano(), contorno = item('mar-contorno');
+  const r = await chiedi('/salta', { item_id: contorno });
+  assert.equal(r.stato, 200);
+  assert.deepEqual(r.json.avviso, avviso);
+  assert.equal(richieste[0].operazione, 'controlla_calcio');
+  assert.deepEqual((await chiedi('/piano/' + id)).stato, 200);
+  const annullato = await chiedi('/salta', { item_id: contorno, annulla: true });
+  assert.equal(annullato.stato, 200);
+  assert.equal(annullato.json.avviso, undefined);
+  assert.equal(richieste[1].calcio_avvisato, true);
 });

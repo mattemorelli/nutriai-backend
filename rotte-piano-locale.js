@@ -139,13 +139,32 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
   }
 
   // Il giudice: il modello Python ricontrolla l'intera settimana con i vincoli di adesso.
-  async function conferma(utente, x, piano) {
+  const CALCIO = 'CALCIO_BASSO_DOPO_CAMBIO';
+  const senzaAvvisoCalcio = avvisi => (avvisi ?? []).filter(a => a?.codice !== CALCIO);
+  const haAvvisoCalcio = piano => (piano.avvisi ?? []).some(a => a?.codice === CALCIO);
+
+  // Il salto si accetta sempre: qui si dice solo se la settimana senza quei piatti ha poco calcio.
+  async function avvisoCalcio(utente, x, piano) {
+    if (!x.stato.contesto || ![...portate(piano)].some(y => y.piatto.stato === 'saltato')) return null;
+    try {
+      const richiesta = await locale.richiestaModifica(utente, x.stato.contesto, piano);
+      if (richiesta.esito) return null;
+      return (await locale.richiedi({ ...richiesta, operazione: 'controlla_calcio', piano })).avviso ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  // `giorniModificabili`: i due giorni di uno spostamento in cui le porzioni possono cambiare.
+  async function conferma(utente, x, piano, { giorniModificabili = null, calcioAvvisato = false } = {}) {
     if (!x.stato.contesto) throw NON_VERIFICABILE(); // piano salvato prima che il contesto esistesse
     const richiesta = await locale.richiestaModifica(utente, x.stato.contesto, piano);
     if (richiesta.esito) throw errore(422, 'piano_non_verificabile', 'Your profile changed. Build a new week.');
     const storico_esiti = await locale.storico(utente);
     const risposta = await locale.richiedi({
       ...richiesta, operazione: 'prepara_sostituzioni', piano, bloccati: blocchiDi(piano), storico_esiti,
+      ...(calcioAvvisato ? { calcio_avvisato: true } : {}),
+      ...(giorniModificabili ? { giorni_modificabili: giorniModificabili } : {}),
     });
     return risposta.esito === 'piano_preparato' ? risposta : null;
   }
@@ -155,7 +174,7 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     const segni = new Map([...portate(vecchio)].map(y => [[y.giorno.giorno, y.pasto.id, y.piatto.dish_id].join('|'), y.piatto]));
     return {
       ...vecchio, ...nuovo, sessione_sostituzioni: undefined,
-      avvisi: nuovo.avvisi?.length ? nuovo.avvisi : vecchio.avvisi,
+      avvisi: nuovo.avvisi?.length ? nuovo.avvisi : senzaAvvisoCalcio(vecchio.avvisi),
       diagnostica: { ...vecchio.diagnostica, ...nuovo.diagnostica },
       giorni: nuovo.giorni.map(g => ({ ...g, pasti: g.pasti.map(m => ({ ...m, piatti: m.piatti.map(d => {
         const prima = segni.get([g.giorno, m.id, d.dish_id].join('|'));
@@ -234,10 +253,12 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
       // La settimana con il piatto rimesso deve ancora rispettare le scelte di adesso.
       piatto.stato = piatto.ripristino_salto ?? 'previsto';
       delete piatto.ripristino_salto;
-      if (!await conferma(utente, x, piano)) throw NON_VERIFICABILE();
+      if (!await conferma(utente, x, piano, { calcioAvvisato: haAvvisoCalcio(x.piano) })) throw NON_VERIFICABILE();
     }
+    const avviso = await avvisoCalcio(utente, x, piano);
+    piano.avvisi = [...(avviso ? [avviso] : []), ...senzaAvvisoCalcio(piano.avvisi)];
     scrivi(utente, x, piano);
-    res.json({ ok: true, item_id: piatto.plan_item_id, stato: piatto.stato });
+    res.json({ ok: true, item_id: piatto.plan_item_id, stato: piatto.stato, ...(avviso ? { avviso } : {}) });
   }));
 
   app.post('/sposta', auth, rotta(async (req, res) => {
@@ -255,7 +276,7 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     const candidati = [...portate(x.piano)].filter(y => y.giorno.giorno === giorno && y.pasto.id === x.pasto.id &&
       y.piatto.slot === x.piatto.slot && y.piatto.dish_id !== x.piatto.dish_id && !y.piatto.bloccato &&
       y.piatto.stato !== 'saltato' && !legatoAdAvanzi({ ...y, piano: x.piano }));
-    for (const y of candidati) {
+    const scambiato = y => {
       const piano = structuredClone(x.piano);
       const tutte = [...portate(piano)];
       const a = tutte.find(z => z.piatto.plan_item_id === item_id);
@@ -264,10 +285,35 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
       const due = { ...b.piatto, stato: 'spostato', spostato_da_giorno: b.giorno.giorno };
       a.pasto.piatti[a.posizione] = due;
       b.pasto.piatti[b.posizione] = uno;
-      const confermato = await conferma(utente, x, piano);
-      if (!confermato) continue;
-      scrivi(utente, x, conSegni(confermato.piano, piano));
-      return res.json({ ok: true, scambiato: true, con_item: y.piatto.plan_item_id });
+      return { y, piano };
+    };
+    const scambi = candidati.map(scambiato);
+    let scelto = null;
+    // Prima a grammi fermi; poi con le porzioni dei due giorni, scegliendo lo scambio che le cambia meno.
+    for (const s of scambi) {
+      const confermato = await conferma(utente, x, s.piano);
+      if (confermato) { scelto = { ...s, confermato }; break; }
+    }
+    if (!scelto) {
+      for (const s of scambi) {
+        const confermato = await conferma(utente, x, s.piano, { giorniModificabili: [x.giorno.giorno, giorno] });
+        if (!confermato) continue;
+        const variazione = confermato.porzioni_cambiate.reduce((t, p) => t + p.variazione_grammi, 0);
+        if (!scelto || variazione < scelto.variazione) scelto = { ...s, confermato, variazione };
+      }
+    }
+    if (scelto) {
+      const nuovo = conSegni(scelto.confermato.piano, scelto.piano);
+      const prima = new Map([...portate(x.piano)].map(z => [z.piatto.plan_item_id, z.piatto]));
+      const porzioni_cambiate = [...portate(nuovo)].flatMap(z => {
+        const vecchi = new Map(prima.get(z.piatto.plan_item_id).ingredienti.map(i => [i.food_id, i.grammi]));
+        const ingredienti = z.piatto.ingredienti.map(i => ({ food_id: i.food_id, nome: i.nome,
+          grammi_prima: vecchi.get(i.food_id) ?? 0, grammi_dopo: i.grammi }));
+        return ingredienti.some(i => Math.abs(i.grammi_dopo - i.grammi_prima) > 1e-6)
+          ? [{ item_id: z.piatto.plan_item_id, giorno: z.giorno.giorno, pasto: z.pasto.id, nome: z.piatto.nome, ingredienti }] : [];
+      });
+      scrivi(utente, x, nuovo);
+      return res.json({ ok: true, scambiato: true, con_item: scelto.y.piatto.plan_item_id, porzioni_cambiate });
     }
     throw errore(422, 'spostamento_non_compatibile',
       'No compatible swap was found for that day. Your plan has not changed.');
@@ -312,7 +358,7 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
     if (await giornoBloccato(utente, x.stato, x.giorno.giorno)) return rispondiServePro(res, 'giorno_bloccato');
     modificabile(x);
     if (legatoAdAvanzi(x)) throw errore(422, 'avanzi_collegati', 'This dish is linked to leftovers. Change those meals first.');
-    const preparato = await conferma(utente, x, x.piano);
+    const preparato = await conferma(utente, x, x.piano, { calcioAvvisato: haAvvisoCalcio(x.piano) });
     if (!preparato) throw NON_VERIFICABILE();
     const pasto = preparato.piano.giorni.find(g => g.giorno === x.giorno.giorno).pasti.find(m => m.id === x.pasto.id);
     const risposta = await locale.richiedi({

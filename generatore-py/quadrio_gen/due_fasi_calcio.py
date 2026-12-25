@@ -22,6 +22,7 @@ _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 from ortools.sat.python import cp_model
 
 from . import ab, budget_ab, capacita_ab, cena_breve, colazione_corta, ricerca_campione, ricerca_riparazione, servizio_ab, solve_scadenza
+from .calcio import togli_vincolo
 from .calendario import FLAG_QUOTA_MINIMA, FLAG_SPUNTINI_PASTI_SCELTI, da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
@@ -146,11 +147,7 @@ def _deriva_seme(seme, k):
 def _clona_senza_ar_calcio(w):
     fase1 = copy.copy(w)
     fase1.m = w.m.clone()
-    if w.vincolo_ar_calcio is not None:
-        # Un AND vuoto è sempre vero e mantiene l'indice del vincolo.
-        vincolo = fase1.m.proto.constraints[w.vincolo_ar_calcio]
-        vincolo.clear_linear()
-        vincolo.bool_and.literals.extend(())
+    togli_vincolo(fase1.m, w)
     # La proiezione legge questi indici. Il clone di OR-Tools copia solo il proto.
     fase1.m.booleani = w.m.booleani
     fase1.m.vincoli_booleani = w.m.vincoli_booleani

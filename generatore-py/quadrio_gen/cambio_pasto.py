@@ -9,7 +9,7 @@ from math import ceil, floor
 
 from ortools.sat.python import cp_model
 
-from . import ab, blocchi_ab, budget_ab, obiettivo, regole as R, servizio_ab
+from . import ab, blocchi_ab, budget_ab, calcio, obiettivo, regole as R, servizio_ab
 from .calendario import (
     Calendario, FLAG_SPUNTINI_PASTI_SCELTI, GIORNI, PASTI, STATI, con_quota_del_piano,
     da_profilo, genera_piatti,
@@ -201,13 +201,13 @@ def _vincola_pasti(w, pasti, fissi):
     return preferiti
 
 
-def _risolvi(w, preferiti, scadenza):
+def _risolvi(w, preferiti, scadenza, massimo=None):
     # Prova prima a conservare tutti gli ID. Con quell'esito l'obiettivo è già ottimo.
     # Se serve cambiare ricette, il secondo solve massimizza lo stesso conteggio.
     obiettivo.togli(w, w.m)
-    w.m.maximize(sum(preferiti))
+    w.m.maximize(sum(preferiti) if massimo is None else massimo)
     suggerimenti = True
-    for tutti in (True, False) if preferiti else (False,):
+    for tutti in (True, False) if preferiti and massimo is None else (False,):
         fine = min(scadenza, time.monotonic() + 5) if tutti else scadenza
         while fine - time.monotonic() > .15:
             m = w.m
@@ -272,7 +272,7 @@ def _copia_fissi(piano, nuovo, fissi, pasti):
 
 def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, inizio, *,
               profilo=None, kcal=None, catalogo=None, fotografia=None, fotografia_sha256=None,
-              bloccati=None, storico_esiti=None):
+              bloccati=None, storico_esiti=None, avviso_calcio=False):
     if not isinstance(profilo, dict) or type(kcal) not in (int, float):
         raise ValueError('Per cambiare i pasti futuri servono profilo e kcal originali.')
     if type(piano['seme']) is not int or not 0 <= piano['seme'] <= 0xffffffff:
@@ -356,7 +356,15 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
             w.m.add(sum(w.frequenze[gr]) >= minimo - quote_concesse.get(gr, 0))
         preferiti = _vincola_pasti(w, pasti, fissi)
         budget_ab.applica(w)
-        stato, scelte, solver = _risolvi(w, preferiti, inizio + 53)
+        avviso_calcio = avviso_calcio and w.vincolo_ar_calcio is not None
+        stato, scelte, solver = _risolvi(w, preferiti, inizio + (35 if avviso_calcio else 53))
+        if avviso_calcio and stato not in FATTIBILE:
+            # Con i pasti rimasti non si arriva al calcio: si tiene la settimana che ne ha di più.
+            riga = w.m.proto.constraints[w.vincolo_ar_calcio].linear
+            quantita = sum(c * w.m.get_int_var_from_proto_index(i) for i, c in zip(riga.vars, riga.coeffs))
+            calcio.togli_vincolo(w.m, w)
+            w.calcio_tollerato = True
+            stato, scelte, solver = _risolvi(w, preferiti, min(inizio + 53, time.monotonic() + 18), quantita)
         if stato == cp_model.INFEASIBLE:
             raise Incompatibile('I vincoli dei pasti rimanenti sono incompatibili (INFEASIBLE).')
         if stato not in FATTIBILE:
@@ -367,6 +375,8 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         except ValueError as exc:
             raise RicercaNonConclusa('RICONTROLLO_NON_SUPERATO', str(exc)) from exc
     _copia_fissi(piano, nuovo, fissi, pasti)
+    if avviso_calcio:
+        calcio.con_avviso(nuovo, cat.foods, profilo)
     if req.get('sostenibili'):
         from . import sostenibili
         nuovo['sostenibili'] = sostenibili.riepilogo(cat)
@@ -391,7 +401,9 @@ def cambia_pasto(piano_corrente, giorno, pasto, nuovo_stato='fuori', *, oggi, pr
                 kcal=None, catalogo=None, fotografia=None, fotografia_sha256=None,
                 bloccati=None, storico_esiti=None):
     """Giorni API da 0 a 6. Il piano interno conserva la numerazione da 1 a 7."""
+    # Il calcio può restare basso solo se è la persona a togliere il pasto. Lo sgarro non è ancora deciso.
     return _cambia_pasti(piano_corrente, [giorno], pasto, nuovo_stato, oggi=oggi, profilo=profilo,
+                        avviso_calcio=nuovo_stato in ('fuori', 'non_richiesto'),
                         kcal=kcal, catalogo=catalogo, fotografia=fotografia,
                         fotografia_sha256=fotografia_sha256, bloccati=bloccati, storico_esiti=storico_esiti)
 

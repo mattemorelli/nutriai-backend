@@ -6,11 +6,11 @@ import time
 from math import ceil
 from fractions import Fraction as F
 from ortools.sat.python import cp_model
-from . import budget_ab, regole as R, sostenibili
+from . import budget_ab, calcio, regole as R, sostenibili
 from .ab import concessioni_attive,contesto,dichiarazioni,metadati_nutrizionali,quote_perse,scarto_quota_minima,ultimo_passo
 from .formato import piano as formato
 from .servizio_ab import duplicati_colazioni
-from .blocchi_ab import riordina,verifica_piano
+from .blocchi_ab import fissa,ingredienti,normalizza as normalizza_blocchi,riordina,verifica_piano
 from .storico_ab import riepilogo
 
 
@@ -159,12 +159,54 @@ def esegui_richiesta(request):
     return result
 
 
+def _aggiusta_porzioni(view, full, giorni):
+    """Nei giorni indicati i piatti sono fissi e le quantità libere entro le regole:
+    si cerca la settimana in cui i grammi cambiano di meno (decisione di Matteo)."""
+    libera = copy.copy(view); libera.m = view.m.clone(); costi = []
+    for row in normalizza_blocchi([d for d in full if d['giorno'] in giorni], {g: () for g in range(1, 8)})[0]:
+        prova = copy.copy(libera); prova.m = libera.m.clone(); prova.hint_blocchi = {}
+        scelti = set(fissa(prova, row)); prima = prova.hint_blocchi
+        for v in libera.pasti[row['giorno'], row['pasto']]:
+            if v.ricetta.riga['id'] not in scelti: continue
+            view.m.add(v.scelta == 1); view.m.add_hint(v.scelta, 1)
+            for variabile, peso in [(v.fattore, float(v.ricetta.peso) / R.FATTORE_SCALA), *((o, 1 / R.SCALA_OLIO) for o in v.oli.values())]:
+                valore = prima[variabile.index]; scarto = view.m.new_int_var(0, 10_000_000, '')
+                view.m.add_abs_equality(scarto, variabile - valore); view.m.add_hint(variabile, valore)
+                costi.append(max(1, round(peso * 100)) * scarto)
+    attesi = {(d['giorno'], m['id']): {x['dish_id'] for x in m['piatti']} | {c for x in m['piatti'] for c in map('componente:'.__add__, x.get('componenti_colazione') or ())}
+              for d in full if d['giorno'] in giorni for m in d['pasti']}
+    for chiave, scelte in view.pasti.items():
+        if chiave[0] in giorni:
+            for v in scelte:
+                if v.ricetta.riga['id'] not in attesi.get(chiave, ()): view.m.add(v.scelta == 0)
+    view.m.minimize(sum(costi))
+
+
+def _porzioni_cambiate(prima, dopo):
+    """Le portate con grammi diversi e la variazione totale, giorno per giorno."""
+    righe = []
+    for a, b in zip(prima['giorni'], dopo['giorni']):
+        dopo_pasti = {m['id']: m['piatti'] for m in b['pasti']}
+        for m in a['pasti']:
+            for x, y in zip(m['piatti'], dopo_pasti[m['id']], strict=True):
+                if x['dish_id'] != y['dish_id']: raise ValueError('Ricontrollo dello spostamento: piatto cambiato')
+                q, n = ingredienti(x), ingredienti(y)
+                variazione = sum(abs(float(n[f] - q[f])) for f in {*q, *n})
+                if variazione > 1e-6:
+                    righe.append({'giorno': a['giorno'], 'pasto': m['id'], 'dish_id': x['dish_id'], 'nome': x.get('nome'),
+                                  'grammi_prima': float(sum(q.values())), 'grammi_dopo': float(sum(n.values())), 'variazione_grammi': variazione})
+    return righe
+
+
 def prepara_da_piano(request):
     """Verifica una settimana salvata al livello originale, senza rigenerarla.
 
     I vincoli temporanei su tutti i grammi sono solo nella copia di verifica;
     la sessione conserva il modello libero, con gli eventuali blocchi reali.
     Non accetta nuovi allentamenti o prove scritte nel piano dal chiamante.
+
+    Con `giorni_modificabili` (uno spostamento) in quei due giorni i piatti
+    restano fissi e le porzioni cambiano il meno possibile; regole invariate.
     """
     from .ab import ModelloAB,prepara_catalogo,verifica_profilo
     from .catalogo import carica
@@ -177,6 +219,9 @@ def prepara_da_piano(request):
     start=time.monotonic();base=request['piano'];p=copy.deepcopy(con_quota_del_piano(normalizza(request['profilo']),base));p['kcal']=request['kcal']
     for field in('bloccati','storico_esiti'):
         if field in request:p[field]=copy.deepcopy(request[field])
+    modificabili=request.get('giorni_modificabili',[])
+    if not isinstance(modificabili,list)or len(modificabili)not in(0,2)or len(set(map(str,modificabili)))!=len(modificabili)or any(type(g)is not int or not 1<=g<=7 for g in modificabili):
+        raise ValueError('giorni_modificabili deve contenere due giorni diversi da 1 a 7')
     verifica_profilo(p)
     p.pop('_piatti_presenti',None);p['_quote_perse']=quote_perse(base.get('concessioni',[]))
     if base.get('esito')!='piano'or not isinstance(base.get('giorni'),list)or {d.get('giorno')for d in base['giorni']}!=set(range(1,8))or len(base['giorni'])!=7:
@@ -230,9 +275,14 @@ def prepara_da_piano(request):
         budget_ab.applica(w)
         view=copy.copy(w);view.m=w.m.clone();view.m.clear_hints();view.m.clear_objective()
         full=[{'giorno':d['giorno'],'pasti':d['pasti']}for d in base['giorni']]
-        view.profilo={**p,'bloccati':full};applica_blocchi(view)
+        fermi=[d for d in full if d['giorno'] not in modificabili]
+        view.profilo={**p,'bloccati':fermi};applica_blocchi(view)
+        # Una settimana già accettata con l'avviso sul calcio resta modificabile: le proposte però devono arrivarci.
+        tollera=request.get('calcio_avvisato')is True and not modificabili and calcio.pasti_tolti(request,p)
+        if tollera:calcio.togli_vincolo(view.m,w)
+        if modificabili:_aggiusta_porzioni(view,full,modificabili)
         solver=cp_model.CpSolver();solver.parameters.num_search_workers=1;solver.parameters.random_seed=seed%2147483648
-        solver.parameters.max_time_in_seconds=1.5;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0;solver.parameters.repair_hint=False
+        solver.parameters.max_time_in_seconds=4 if modificabili else 1.5;solver.parameters.cp_model_probing_level=0;solver.parameters.symmetry_level=0;solver.parameters.repair_hint=False
         status=solver.solve(view.m)
         if status not in(cp_model.FEASIBLE,cp_model.OPTIMAL):
             return {'esito':'piano_non_preparabile','stato_ricerca':solver.status_name(status),'tempo_ms':(time.monotonic()-start)*1000,
@@ -242,8 +292,11 @@ def prepara_da_piano(request):
             if solver.boolean_value(v.scelta):days[v.giorno-1].append((v.pasto,v.ricetta,F(solver.value(v.fattore),R.FATTORE_SCALA),{fid:F(solver.value(o),R.SCALA_OLIO)for fid,o in v.oli.items()},v.giorno not in w.cucina and not v.ricetta.pronto))
         if duplicati_colazioni(view,days):
             return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Le ripetizioni della colazione non rispettano la regola originale.'}
-        out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal'],calorie_modificabili=calorie);out=metadati_nutrizionali(out,cat,p)
-        out=riordina(out,view.blocchi_applicati);verifica_piano(out,full)
+        out=formato(cat,days,seed,request['protein_g_min'],False,None,[],p,p['kcal'],calorie_modificabili=calorie,calcio_tollerato=tollera);out=metadati_nutrizionali(out,cat,p)
+        out=riordina(out,normalizza_blocchi(full,{g:()for g in range(1,8)})[0]);verifica_piano(out,fermi)
+        porzioni=_porzioni_cambiate(base,out)
+        if modificabili and (sorted(quote_dichiarate)!=sorted((c['gruppo'],c['porzioni_mancanti'])for c in dichiarazioni(concesse,step,out,cat,w.sgraditi,w.quote_perse)if c['regola']=='quota_minima')):
+            return {'esito':'piano_non_preparabile','tempo_ms':(time.monotonic()-start)*1000,'messaggio':'Con queste porzioni cambierebbero le quote minime della settimana.'}
         out['concessioni']=dichiarazioni(concesse,step,out,cat,w.sgraditi,w.quote_perse)
         quote_effettive=[(c['gruppo'],c['porzioni_mancanti'])for c in out['concessioni']if c['regola']=='quota_minima']
         if sorted(quote_dichiarate)!=sorted(quote_effettive):raise ValueError('Quote minime dichiarate diverse dal ricontrollo')
@@ -255,7 +308,8 @@ def prepara_da_piano(request):
         out['diagnostica']['storico_non_riconosciuti']=w.storico_non_riconosciuti
         out['diagnostica']['ricette_escluse_dati_non_verificabili']=cat.ricette_non_verificabili
         budget_ab.annota_modello(out,w)
+        if tollera:calcio.con_avviso(out,cat.foods,p)
         if riepilogo_sostenibili is not None:
             out['sostenibili'] = riepilogo_sostenibili
         token=registra(w,solver,out);out['sessione_sostituzioni']=token
-        return {'esito':'piano_preparato','piano':out,'sessione_sostituzioni':token,'tempo_ms':(time.monotonic()-start)*1000}
+        return {'esito':'piano_preparato','piano':out,'sessione_sostituzioni':token,'porzioni_cambiate':porzioni,'tempo_ms':(time.monotonic()-start)*1000}

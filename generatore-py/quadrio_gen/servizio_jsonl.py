@@ -61,6 +61,9 @@ def esegui_linea(raw):
         elif operation=='prepara_sostituzioni':
             from .sostituzioni_ab import prepara_da_piano
             out=prepara_da_piano(request)
+        elif operation=='controlla_calcio':
+            from .calcio import controlla
+            out=controlla(request)
         elif operation in ('cambia_pasto', 'imposta_sgarro', 'calibra', 'controlla_profilo'):
             out=operazione_app(operation, request)
         else:raise ValueError('Operazione non riconosciuta')

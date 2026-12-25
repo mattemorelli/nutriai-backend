@@ -15,7 +15,7 @@ def minuti_da_cucinare(piatti):
     return sum(0 if d['avanzo'] else d['minuti'] for d in piatti)
 
 
-def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo,kcal, *, calorie_modificabili=None):
+def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo,kcal, *, calorie_modificabili=None, calcio_tollerato=False):
     out={'versione_formato':1,'esito':'piano' if scelte is not None else 'impossibile','ricerca_esaurita':esaurita,'motivo':None,'gradino':{'id':'nessun_allentamento','soglia_salute':None} if scelte is not None else None,'concessioni':[],'tempo_ms':0,'seme':seme,'protein_g_min':protein_g_min,'giorni':[],'diagnostica':{'risolutore':'OR-Tools CP-SAT 9.15.6755','settimana':diagnostica,'olio':[]}}
     if scelte is None:
         out['motivo']=motivo.get('conflitto',{'codice':motivo['status'],'dettaglio':motivo['status']});return out
@@ -124,6 +124,8 @@ def piano(catalogo,scelte,seme,protein_g_min,esaurita,motivo,diagnostica,profilo
             raise ValueError('Ricontrollo esatto: fibra o frutta e verdura settimana')
         copertura = catalogo.fotografia.get('origine_offline', {}).get('copertura_micronutrienti', {})
         for campo, minimo in obiettivi.items():
+            if calcio_tollerato and campo == 'calcium_mg_100g':
+                continue  # la persona ha tolto dei pasti: al posto del rifiuto c'è l'avviso (calcio.py)
             if copertura.get(campo, {}).get('stato') == 'obbligatorio' and micro[campo] < F(str(minimo))*D:
                 raise ValueError('Ricontrollo esatto: '+campo)
     tolleranza = F(3,100) if parziale else R.TOLLERANZA_MEDIA

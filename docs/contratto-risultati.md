@@ -149,6 +149,30 @@ risposta può essere `piano_non_preparabile`.
 
 Uno sgarro impostato dopo un «mangio fuori» conserva i pasti rimasti com'erano.
 
+### Calcio basso dopo che la persona toglie dei pasti
+
+Decisione di Matteo del 25/12/2026. Con `cambia_pasto` verso `fuori` o `non_richiesto` il generatore cerca prima
+una settimana che arriva al minimo di calcio dei pasti rimasti. Se non la trova, tiene quella che ne ha di più e
+mette in `piano.avvisi` il codice `CALCIO_BASSO_DOPO_CAMBIO`, con `frase`, `frase_en`, `calcio_previsto_mg` e
+`calcio_minimo_mg` (totali della settimana). Tutte le altre regole restano rigide. Piani nuovi, sostituzioni,
+spostamenti e sgarro (`libero`) devono sempre arrivare al minimo.
+
+`POST /salta` accetta sempre il salto. Se la settimana senza i piatti saltati è sotto il minimo, la risposta
+contiene `avviso` con gli stessi campi e il piano salvato lo riporta fra gli avvisi. Il conto è fatto
+dall'operazione Python `controlla_calcio` (`piano`, `profilo`, fotografia), che non cambia il piano.
+
+Una settimana con questo avviso resta modificabile: Node manda `calcio_avvisato: true` a `prepara_sostituzioni`,
+che lo accetta solo se `calendario_origine` mostra pasti tolti. Le proposte devono comunque arrivare al minimo.
+
+### Spostare un piatto
+
+`POST /sposta` prova prima lo scambio a grammi fermi. Se nessuno riesce, manda a `prepara_sostituzioni`
+`giorni_modificabili: [a, b]` (due giorni diversi da 1 a 7): in quei giorni i piatti restano fissi e le porzioni
+cambiano il meno possibile; gli altri giorni e i piatti bloccati restano identici e valgono tutte le regole.
+La risposta riporta `porzioni_cambiate`, una voce per piatto cambiato: `item_id`, `giorno`, `pasto`, `nome` e
+`ingredienti` con `food_id`, `nome`, `grammi_prima`, `grammi_dopo`. A grammi fermi l'elenco è vuoto. Se nemmeno
+così si può, la risposta è 422 `spostamento_non_compatibile` e il piano non cambia. La spesa segue i grammi nuovi.
+
 ### Contenuto del piano rigenerato
 
 Per il futuro, `piano.copertura.giorni` riporta il nuovo stato. Un pasto

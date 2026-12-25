@@ -19,19 +19,41 @@ test('/sposta: scambia i due giorni mantenendo gli identificativi', async t => {
   const id = nuovoPiano(conDiverso());
   const pasta = item('mar-primo'), riso = item('mer-primo');
   const r = await chiedi('/sposta', { item_id: pasta, giorno: 3 });
-  assert.deepEqual(r.json, { ok: true, scambiato: true, con_item: riso });
+  assert.deepEqual(r.json, { ok: true, scambiato: true, con_item: riso, porzioni_cambiate: [] });
   const giorni = (await chiedi('/piano/' + id)).json.giorni;
   assert.equal(giorni[1].pasti.find(p => p.plan_item_id === pasta).stato, 'spostato');
   assert.equal(giorni[0].pasti.find(p => p.plan_item_id === riso).dish_id, 'riso');
 });
 
 test('/sposta: senza conferma del generatore il piano non cambia', async t => {
-  const { chiedi, nuovoPiano, item, archivio } = await avvia(t, { risposte: [rifiuta] });
+  const { chiedi, nuovoPiano, item, archivio } = await avvia(t, { risposte: [rifiuta, rifiuta] });
   const id = nuovoPiano(conDiverso()).slice('locale:'.length);
   const r = await chiedi('/sposta', { item_id: item('mar-primo'), giorno: 3 });
   assert.equal(r.json.errore, 'spostamento_non_compatibile');
   assert.equal(archivio.statoPiano('proprietario', id).versione, 1);
   assert.equal((await chiedi('/sposta', { item_id: item('mar-primo'), giorno: 2 })).json.errore, 'stesso_giorno');
+});
+
+test('/sposta: se a grammi fermi non si può, cambia le porzioni dei due giorni e lo dice', async t => {
+  const richieste = [];
+  const { chiedi, nuovoPiano, item } = await avvia(t, { risposte: [
+    r => { richieste.push(r.giorni_modificabili); return rifiuta; },
+    r => {
+      richieste.push(r.giorni_modificabili);
+      const piano = structuredClone(r.piano);
+      piano.giorni[0].pasti[0].piatti[0].ingredienti[0].grammi += 20;
+      return { esito: 'piano_preparato', piano, porzioni_cambiate: [{ variazione_grammi: 20 }] };
+    }] });
+  const id = nuovoPiano(conDiverso());
+  const riso = item('mer-primo');
+  const r = await chiedi('/sposta', { item_id: item('mar-primo'), giorno: 3 });
+  assert.equal(r.stato, 200);
+  assert.deepEqual(richieste, [undefined, [2, 3]]);
+  assert.equal(r.json.porzioni_cambiate.length, 1);
+  const [p] = r.json.porzioni_cambiate;
+  assert.equal(p.item_id, riso);
+  assert.equal(p.ingredienti[0].grammi_dopo - p.ingredienti[0].grammi_prima, 20);
+  assert.equal((await chiedi('/piano/' + id)).json.giorni[0].pasti.find(x => x.plan_item_id === riso).stato, 'spostato');
 });
 
 test('/esito e /esiti: rifiuti per gusto contati e passati alla generazione', async t => {

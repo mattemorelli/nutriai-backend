@@ -384,3 +384,101 @@ def test_preparazione_e_sostituzione_puliscono_i_nomi(base, monkeypatch):
     assert scelta['esito'] == 'alternative', scelta
     assert 'senza glutine' not in json.dumps(scelta, ensure_ascii=False).lower()
     sa._SESSIONI.clear()
+
+
+def _calcio_irraggiungibile(monkeypatch):
+    vero = ab.target_micro
+    monkeypatch.setattr(ab, 'target_micro', lambda p, *a: {**vero(p, *a), 'calcium_mg_100g': 2500})
+
+
+def test_calcio_basso_dopo_aver_tolto_un_pasto_si_accetta_con_avviso(base, monkeypatch):
+    """Decisione di Matteo del 25/12: vale solo se è la persona a togliere il pasto. Lo sgarro resta com'era."""
+    from quadrio_gen.calendario import da_profilo
+    from quadrio_gen.sostituzioni_ab import prepara_da_piano, _SESSIONI
+
+    piano, opzioni = base
+    _calcio_irraggiungibile(monkeypatch)
+    out = cambia_pasto(piano, 4, 'cena', oggi=1, **opzioni)
+    assert out['esito'] == 'piano', out.get('motivo')
+    avviso = out['piano']['avvisi'][0]
+    assert avviso['codice'] == 'CALCIO_BASSO_DOPO_CAMBIO'
+    assert avviso['frase'] and avviso['frase_en']
+    foods = opzioni['catalogo'].foods
+    vero = sum(float(q) * (foods[f].get('calcium_mg_100g') or 0) / 100 for f, q in spesa(out['piano']).items())
+    assert avviso['calcio_previsto_mg'] == pytest.approx(vero, abs=.1)
+    assert avviso['calcio_previsto_mg'] < avviso['calcio_minimo_mg']
+    assert cambia_pasto(piano, 4, 'cena', 'libero', oggi=1, **opzioni)['esito'] == 'nessun_piano'
+
+    # La settimana accettata resta modificabile solo se chi chiede dichiara l'avviso.
+    origine = da_profilo(opzioni['profilo']).come_dict()
+    calendario = copy.deepcopy(origine)
+    calendario['stati'][next(k for k in calendario['stati'] if int(k) == 5)]['cena'] = 'fuori'
+    req = richiesta_profilo('P01', piano['protein_g_min'], True)
+    req.update(piano=out['piano'], profilo={**opzioni['profilo'], 'calendario': calendario}, calendario_origine=origine)
+    assert prepara_da_piano(req)['esito'] == 'piano_non_preparabile'
+    preparato = prepara_da_piano({**req, 'calcio_avvisato': True})
+    assert preparato['esito'] == 'piano_preparato', preparato
+    assert preparato['piano']['avvisi'][0]['codice'] == 'CALCIO_BASSO_DOPO_CAMBIO'
+    _SESSIONI.pop(preparato['sessione_sostituzioni'])
+
+
+def test_calcio_basso_senza_pasti_tolti_resta_vietato(base, monkeypatch):
+    from quadrio_gen.calendario import da_profilo
+    from quadrio_gen.sostituzioni_ab import prepara_da_piano
+
+    piano, opzioni = base
+    _calcio_irraggiungibile(monkeypatch)
+    req = richiesta_profilo('P01', piano['protein_g_min'], True)
+    req.update(piano=piano, profilo=opzioni['profilo'], calendario_origine=da_profilo(opzioni['profilo']).come_dict(),
+               calcio_avvisato=True)
+    assert prepara_da_piano(req)['esito'] == 'piano_non_preparabile'
+
+
+def test_calcio_raggiungibile_dopo_il_cambio_senza_avviso(base):
+    piano, opzioni = base
+    out = cambia_pasto(piano, 4, 'cena', oggi=1, **opzioni)
+    assert out['esito'] == 'piano'
+    assert not any(isinstance(a, dict) and a.get('codice') == 'CALCIO_BASSO_DOPO_CAMBIO' for a in out['piano']['avvisi'])
+
+
+def test_sposta_cambia_solo_le_porzioni_dei_due_giorni(base):
+    from quadrio_gen.sostituzioni_ab import prepara_da_piano, _SESSIONI
+
+    piano, opzioni = base
+    richiesta = {**richiesta_profilo('P01', piano['protein_g_min'], True), 'profilo': opzioni['profilo']}
+    provati = 0
+    for a in range(6):
+        for b in range(a + 1, 7):
+            for nome in ('pranzo', 'cena'):
+                nuovo = copy.deepcopy(piano)
+                pa, pb = pasto(nuovo, a, nome)['piatti'], pasto(nuovo, b, nome)['piatti']
+                if pa[0]['slot'] != pb[0]['slot'] or pa[0]['dish_id'] == pb[0]['dish_id'] or pa[0]['avanzo'] or pb[0]['avanzo']:
+                    continue
+                pa[0], pb[0] = pb[0], pa[0]
+                req = {**richiesta, 'piano': nuovo}
+                if prepara_da_piano(req)['esito'] == 'piano_preparato':
+                    continue
+                provati += 1
+                out = prepara_da_piano({**req, 'giorni_modificabili': [a + 1, b + 1]})
+                if out['esito'] != 'piano_preparato':
+                    continue
+                _SESSIONI.pop(out['sessione_sostituzioni'])
+                assert out['porzioni_cambiate']
+                assert {c['giorno'] for c in out['porzioni_cambiate']} <= {a + 1, b + 1}
+                for prima, dopo in zip(nuovo['giorni'], out['piano']['giorni']):
+                    assert [[d['dish_id'] for d in m['piatti']] for m in prima['pasti']] == \
+                        [[d['dish_id'] for d in m['piatti']] for m in dopo['pasti']]
+                    if prima['giorno'] not in (a + 1, b + 1):
+                        assert spesa({'giorni': [prima]}) == spesa({'giorni': [dopo]})
+                return
+    pytest.fail(f'nessuno dei {provati} scambi riesce aggiustando le porzioni')
+
+
+@pytest.mark.parametrize('giorni', [[1], [1, 1], [0, 2], [1, 2, 3], 'lunedì', [True, 2]])
+def test_sposta_giorni_modificabili_non_validi(base, giorni):
+    from quadrio_gen.sostituzioni_ab import prepara_da_piano
+
+    piano, opzioni = base
+    req = {**richiesta_profilo('P01', piano['protein_g_min'], True), 'profilo': opzioni['profilo'], 'piano': piano}
+    with pytest.raises(ValueError, match='giorni_modificabili'):
+        prepara_da_piano({**req, 'giorni_modificabili': giorni})
