@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from quadrio_gen import ab, ricerca_riparazione, servizio_ab
+from quadrio_gen import ab, piatto_normale, ricerca_riparazione, servizio_ab
 from quadrio_gen.calendario import da_profilo_banco
 from quadrio_gen.catalogo import carica
 from quadrio_gen.due_fasi_calcio import _recupera_punto
@@ -56,6 +56,19 @@ def test_vegano_senza_glutine_ha_un_piano_anche_con_il_seme_che_falliva():
         out, stato, traccia = ricerca_riparazione.cerca(
             w, 202, inizio + 55, 3, lambda punto: _recupera_punto(req, w, inizio, inizio + 55, punto))
     assert stato == 'piano' and out['esito'] == 'piano'
+
+
+def test_restano_accese_abbastanza_colazioni_senza_pancake():
+    # BR-C11: 10 delle 12 colazioni accese erano pancake, che si possono mangiare solo 3 volte a settimana.
+    req, cat, profilo, componenti, passo = modello('BR-C11')
+    with ab.contesto(profilo, passo, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, None, step=passo)
+        base, _ = ricerca_riparazione._con_scarti(w, set())
+    accese = {v.ricetta.riga['name']: v.ricetta.riga['id'] for v in w.voci
+              if v.pasto == 'colazione' and list(base.proto.variables[v.scelta.index].domain)[-1]}
+    normali = {n for n, i in accese.items() if i not in piatto_normale.PANCAKE}
+    assert len(normali) >= 15 and {'Fiocchi di avena', 'Yogurt greco', 'Banana'} <= normali
+    assert len(accese) - len(normali) >= piatto_normale.PANCAKE_MAX
 
 
 def test_si_uniscono_solo_miglioramenti_di_giorni_diversi():

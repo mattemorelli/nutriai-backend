@@ -116,10 +116,10 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "avena_it": 54,
-        "latte_ps_it": 190,
-        "banana_it": 115,
-        "cacao_it": 6
+        "avena_it": 44,
+        "latte_ps_it": 230,
+        "banana_it": 145,
+        "cacao_it": 5
       },
       "fonte": "https://blog.giallozafferano.it/cucinaprediletta/porridge-alla-banana-con-cacao/",
       "steps": [
@@ -802,9 +802,9 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "radicchio_it": 80,
-        "pera_it": 150,
-        "noci_it": 18,
-        "171413": 4
+        "pera_it": 120,
+        "noci_it": 22,
+        "171413": 5
       },
       "fonte": "https://blog.giallozafferano.it/millegrammi/ricetta-insalata-di-radicchio-noci-e-pera/",
       "steps": [
@@ -840,23 +840,23 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "finocchi_it": 100,
-        "mela_it": 150,
-        "noci_it": 18,
-        "171413": 4
+        "mela_it": 120,
+        "noci_it": 22,
+        "171413": 5
       },
       "fonte": "https://blog.giallozafferano.it/lericettedibea/finocchi-in-insalata-con-mela-e-noci/",
       "steps": [
-        "Affetta i finocchi molto sottili, perché crudi a fette spesse sono duri.",
+        "Lava i finocchi e affettali molto sottili, perché crudi a fette spesse sono duri.",
         "Taglia la mela a fettine sottili solo adesso, perché all'aria diventa scura.",
-        "Mescola subito mela e finocchi, così il condimento arriva dappertutto.",
-        "Condisci con l'olio e mescola piano, così la frutta non si rompe.",
+        "Unisci subito mela e finocchi e condisci con l'olio, che protegge la mela dall'aria.",
+        "Mescola piano dal basso, così la frutta non si rompe.",
         "Aggiungi le noci spezzate alla fine, così restano croccanti."
       ],
       "steps_en": [
-        "Slice the fennel very thinly, because thick raw slices are tough.",
+        "Wash the fennel and slice it very thinly, because thick raw slices are tough.",
         "Slice the apple thinly only now, because in the air it turns dark.",
-        "Mix the apple and fennel at once, so the dressing reaches everything.",
-        "Dress with the oil and toss gently, so the fruit does not break.",
+        "Combine apple and fennel at once and dress with the oil, which protects the apple from the air.",
+        "Toss gently from the bottom, so the fruit does not break.",
         "Add the broken walnuts last, so they stay crunchy."
       ]
     },
@@ -2159,10 +2159,10 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "radicchio_it": 90,
-        "mela_it": 120,
-        "noci_it": 18,
+        "mela_it": 110,
+        "noci_it": 22,
         "succo_limone_it": 5,
-        "171413": 5
+        "171413": 6
       },
       "fonte": "https://blog.giallozafferano.it/pelledipollo/ricetta-insalata-di-radicchio-mele-e-noci/",
       "steps": [
@@ -2236,13 +2236,13 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "avena_it": 50,
-        "latte_ps_it": 200,
-        "banana_it": 115,
-        "noci_it": 18,
+        "avena_it": 44,
+        "latte_ps_it": 220,
+        "banana_it": 140,
+        "noci_it": 24,
         "cannella_it": 1
       },
-      "fonte": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
+      "fonte": "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/",
       "steps": [
         "Versa avena e latte in un pentolino a freddo, così i fiocchi si idratano mentre il latte si scalda.",
         "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto è cremoso.",
@@ -3928,9 +3928,9 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "rucola_it": 50,
-        "pera_it": 140,
-        "parmigiano_it": 25,
-        "171413": 5
+        "pera_it": 110,
+        "parmigiano_it": 28,
+        "171413": 6
       },
       "fonte": "https://www.colavita.it/en/blogs/ricette/insalata-di-rucola-pera-parmigiano-e-glassa-classica",
       "steps": [
@@ -3966,9 +3966,9 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "radicchio_it": 70,
-        "pera_it": 120,
-        "noci_it": 15,
-        "parmigiano_it": 20,
+        "pera_it": 100,
+        "noci_it": 20,
+        "parmigiano_it": 25,
         "171413": 4
       },
       "fonte": "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-autunnale-con-pere-noci-e-formaggio-pronta-in-10-minuti/",
@@ -4005,10 +4005,10 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "spinaci_it": 70,
-        "mela_it": 100,
-        "noci_it": 15,
-        "parmigiano_it": 20,
-        "171413": 5
+        "mela_it": 90,
+        "noci_it": 20,
+        "parmigiano_it": 30,
+        "171413": 6
       },
       "fonte": "https://blog.giallozafferano.it/annatorte/insalata-spinaci-mele-e-noci/",
       "steps": [
@@ -4044,10 +4044,10 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "spinaci_it": 70,
-        "pera_it": 110,
-        "noci_it": 15,
-        "parmigiano_it": 20,
-        "171413": 5
+        "pera_it": 90,
+        "noci_it": 20,
+        "parmigiano_it": 25,
+        "171413": 6
       },
       "fonte": "https://www.melarossa.it/?p=8130",
       "steps": [
@@ -4705,6 +4705,330 @@
         "Weigh the corn flakes, because by eye it is easy to use too many.",
         "Add half of the flakes and eat them, so they stay crisp.",
         "Add the remaining flakes at the end, because they soften quickly in the milk."
+      ]
+    },
+    {
+      "name": "Porridge di avena con mele e noci",
+      "name_en": "Oat porridge with apples and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 44,
+        "latte_ps_it": 220,
+        "mela_it": 145,
+        "noci_it": 24,
+        "cannella_it": 1
+      },
+      "fonte": "https://blog.giallozafferano.it/ricettedilibellula/ricetta-porridge-mele-noci/",
+      "steps": [
+        "Taglia la mela a dadini piccoli, così si ammorbidisce in pochi minuti.",
+        "Cuoci la mela con la cannella e due cucchiai di acqua per 5 min, finché è tenera ma non sfatta.",
+        "Versa avena e latte in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+        "Cuoci a fuoco basso per 5 min mescolando spesso, finché diventa cremoso.",
+        "Spezzetta le noci mentre il porridge riposa 1 min, così restano croccanti.",
+        "Versa in una tazza e completa con mela e noci."
+      ],
+      "steps_en": [
+        "Cut the apple into small dice, so it softens in a few minutes.",
+        "Cook the apple with the cinnamon and two tablespoons of water for 5 min, until tender but not mushy.",
+        "Pour oats and milk into a small pan and stir, because heated together they do not form lumps.",
+        "Cook over low heat for 5 min, stirring often, until creamy.",
+        "Break up the walnuts while the porridge rests 1 min, so they stay crunchy.",
+        "Pour into a bowl and top with apple and walnuts."
+      ]
+    },
+    {
+      "name": "Frullato di banana e avena",
+      "name_en": "Banana and oat smoothie",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [
+        "frullatore"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "banana_it": 145,
+        "avena_it": 42,
+        "latte_ps_it": 240,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/rusyna/ricetta-frullato-proteico-con-banana-e-avena-energia-e-benessere/",
+      "steps": [
+        "Frulla l'avena da sola per 1 min, così diventa fine e non lascia grumi.",
+        "Taglia la banana a pezzi, perché quelli grandi si bloccano sotto le lame.",
+        "Aggiungi banana, latte e miele nel bicchiere del frullatore.",
+        "Frulla per 1 min, finché il frullato è liscio.",
+        "Bevi subito, perché l'avena assorbe il latte e addensa."
+      ],
+      "steps_en": [
+        "Blend the oats alone for 1 min, so they become fine and leave no lumps.",
+        "Cut the banana into pieces, because large ones get stuck under the blades.",
+        "Add banana, milk and honey to the blender jug.",
+        "Blend for 1 min, until the smoothie is smooth.",
+        "Drink at once, because the oats absorb the milk and thicken it."
+      ]
+    },
+    {
+      "name": "Spaghetti aglio, olio e peperoncino",
+      "name_en": "Spaghetti with garlic, oil and chilli",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 100,
+        "169230": 4,
+        "peperoncino_it": 1,
+        "prezzemolo_it": 5,
+        "171413": 15
+      },
+      "fonte": "https://www.cookist.it/spaghetti-aglio-olio-e-peperoncino/",
+      "steps": [
+        "Porta a bollore l'acqua in una pentola larga e tuffa la pasta.",
+        "Cuoci per 9 min circa: scolala un minuto prima del tempo scritto sulla confezione.",
+        "Mentre la pasta cuoce, scalda l'olio con aglio a fettine e peperoncino a fuoco basso: l'aglio deve restare chiaro.",
+        "Sciogli il fondo con un mestolo di acqua di cottura, che lega l'olio.",
+        "Salta la pasta nella padella per 1 min, così prende il condimento.",
+        "Completa con il prezzemolo tritato e servi subito."
+      ],
+      "steps_en": [
+        "Bring the water to the boil in a wide pan and drop in the pasta.",
+        "Cook for about 9 min: drain it one minute before the time on the pack.",
+        "While the pasta cooks, warm the oil with sliced garlic and chilli over low heat: the garlic must stay pale.",
+        "Loosen the base with a ladle of cooking water, which binds the oil.",
+        "Toss the pasta in the pan for 1 min, so it takes up the dressing.",
+        "Finish with the chopped parsley and serve at once."
+      ]
+    },
+    {
+      "name": "Pasta con crema di cannellini",
+      "name_en": "Pasta with cannellini bean cream",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "frullatore"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169736": 90,
+        "fagioli_cannellini_it": 170,
+        "169230": 3,
+        "prezzemolo_it": 5,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/annacreazioniincucina/pasta-con-crema-di-fagioli-cannellini/",
+      "steps": [
+        "Frulla i cannellini già cotti con un mestolo di acqua, finché la crema è liscia.",
+        "Porta a bollore l'acqua e cuoci la pasta per 10 min.",
+        "Mentre la pasta cuoce, fai dorare lo spicchio di aglio intero nell'olio per 2 min e toglilo, poi scalda la crema per 3 min a fuoco basso, mescolando.",
+        "Scola la pasta al dente e tieni da parte un mestolo di acqua di cottura.",
+        "Mescola pasta e crema per 1 min, allungando con la sua acqua se serve.",
+        "Completa con il prezzemolo tritato."
+      ],
+      "steps_en": [
+        "Blend the cooked cannellini beans with a ladle of water, until the cream is smooth.",
+        "Bring the water to the boil and cook the pasta for 10 min.",
+        "While the pasta cooks, brown the whole garlic clove in the oil for 2 min and remove it, then warm the cream for 3 min over low heat, stirring.",
+        "Drain the pasta al dente and keep a ladle of the cooking water.",
+        "Stir pasta and cream for 1 min, loosening with its water if needed.",
+        "Finish with the chopped parsley."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine aglio, olio e peperoncino",
+      "name_en": "Gluten-free pasta with garlic, oil and chilli",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 100,
+        "169230": 4,
+        "peperoncino_it": 1,
+        "prezzemolo_it": 5,
+        "171413": 15
+      },
+      "fonte": "https://www.cookist.it/spaghetti-aglio-olio-e-peperoncino/",
+      "steps": [
+        "Porta a bollore l'acqua in una pentola larga e tuffa la pasta senza glutine.",
+        "Cuoci per 9 min circa: scolala un minuto prima del tempo scritto sulla confezione.",
+        "Mentre la pasta cuoce, scalda l'olio con aglio a fettine e peperoncino a fuoco basso: l'aglio deve restare chiaro.",
+        "Sciogli il fondo con un mestolo di acqua di cottura, che lega l'olio.",
+        "Salta la pasta nella padella per 1 min, così prende il condimento.",
+        "Completa con il prezzemolo tritato e servi subito."
+      ],
+      "steps_en": [
+        "Bring the water to the boil in a wide pan and drop in the gluten-free pasta.",
+        "Cook for about 9 min: drain it one minute before the time on the pack.",
+        "While the pasta cooks, warm the oil with sliced garlic and chilli over low heat: the garlic must stay pale.",
+        "Loosen the base with a ladle of cooking water, which binds the oil.",
+        "Toss the pasta in the pan for 1 min, so it takes up the dressing.",
+        "Finish with the chopped parsley and serve at once."
+      ]
+    },
+    {
+      "name": "Pasta senza glutine con crema di cannellini",
+      "name_en": "Gluten-free pasta with cannellini bean cream",
+      "meal_slot": "primo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [
+        "frullatore"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "168899": 90,
+        "fagioli_cannellini_it": 170,
+        "169230": 3,
+        "prezzemolo_it": 5,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/annacreazioniincucina/pasta-con-crema-di-fagioli-cannellini/",
+      "steps": [
+        "Frulla i cannellini già cotti con un mestolo di acqua, finché la crema è liscia.",
+        "Porta a bollore l'acqua e cuoci la pasta senza glutine per 10 min.",
+        "Mentre la pasta cuoce, fai dorare lo spicchio di aglio intero nell'olio per 2 min e toglilo, poi scalda la crema per 3 min a fuoco basso, mescolando.",
+        "Scola la pasta al dente e tieni da parte un mestolo di acqua di cottura.",
+        "Mescola pasta e crema per 1 min, allungando con la sua acqua se serve.",
+        "Completa con il prezzemolo tritato."
+      ],
+      "steps_en": [
+        "Blend the cooked cannellini beans with a ladle of water, until the cream is smooth.",
+        "Bring the water to the boil and cook the gluten-free pasta for 10 min.",
+        "While the pasta cooks, brown the whole garlic clove in the oil for 2 min and remove it, then warm the cream for 3 min over low heat, stirring.",
+        "Drain the pasta al dente and keep a ladle of the cooking water.",
+        "Stir pasta and cream for 1 min, loosening with its water if needed.",
+        "Finish with the chopped parsley."
+      ]
+    },
+    {
+      "name": "Cannellini e cipolla in insalata",
+      "name_en": "Cannellini bean and onion salad",
+      "meal_slot": "secondo",
+      "prep_min": 12,
+      "tecnica": "semplice",
+      "health_score": 9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "estate",
+      "ingredienti": {
+        "fagioli_cannellini_it": 200,
+        "cipolla_rossa_it": 60,
+        "aceto_vino_it": 6,
+        "171413": 12
+      },
+      "fonte": "https://blog.giallozafferano.it/cucinaprediletta/cannellini-e-cipolla-in-insalata/",
+      "steps": [
+        "Scola i cannellini già cotti e sciacquali, così il condimento resta pulito.",
+        "Affetta la cipolla rossa molto sottile e lasciala 5 min in acqua fredda: diventa più dolce.",
+        "Sbatti l'olio con l'aceto e un pizzico di sale per 1 min.",
+        "Asciuga la cipolla e uniscila ai cannellini.",
+        "Condisci e lascia riposare 5 min, così i fagioli prendono sapore."
+      ],
+      "steps_en": [
+        "Drain the cooked cannellini beans and rinse them, so the dressing stays clean.",
+        "Slice the red onion very thinly and leave it 5 min in cold water: it turns sweeter.",
+        "Whisk the oil with the vinegar and a pinch of salt for 1 min.",
+        "Dry the onion and add it to the beans.",
+        "Dress and let it rest 5 min, so the beans take on flavour."
+      ]
+    },
+    {
+      "name": "Insalata di spinaci, noci e parmigiano",
+      "name_en": "Spinach salad with walnuts and Parmesan",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "spinaci_it": 90,
+        "noci_it": 22,
+        "parmigiano_it": 28,
+        "171413": 8
+      },
+      "fonte": "https://blog.giallozafferano.it/vaipinacucina/insalata-di-spinaci-noci-e-parmigiano/",
+      "steps": [
+        "Lava e asciuga bene gli spinaci, perché l'acqua diluisce il condimento.",
+        "Togli i gambi più duri e spezza a mano le foglie grandi.",
+        "Mescola l'olio con un pizzico di sale, così il sale si distribuisce.",
+        "Condisci le foglie e mescola appena, così non appassiscono.",
+        "Completa con noci spezzettate e scaglie di parmigiano."
+      ],
+      "steps_en": [
+        "Wash the spinach and dry it well, because water dilutes the dressing.",
+        "Remove the tougher stems and tear the large leaves by hand.",
+        "Stir the oil with a pinch of salt, so the salt spreads evenly.",
+        "Dress the leaves and toss lightly, so they do not wilt.",
+        "Finish with broken walnuts and Parmesan shavings."
       ]
     }
   ]

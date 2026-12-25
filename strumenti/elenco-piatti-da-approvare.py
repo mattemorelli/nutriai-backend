@@ -10,7 +10,7 @@ REGISTRO = RADICE / 'banco/piatti-nuovi-registro.json'
 NOTA = RADICE / 'dati/notte/PIATTI-DA-APPROVARE.md'
 PER_CHI = RADICE / 'generatore-py/dati/piatti-per-chi.json'
 EVITA = {'latte': 'latte o lattosio'}
-TITOLI = {'colazione': 'Colazioni', 'spuntino': 'Spuntini', 'primo': 'Primi', 'contorno': 'Contorni'}
+TITOLI = {'colazione': 'Colazioni', 'spuntino': 'Spuntini', 'primo': 'Primi', 'secondo': 'Secondi', 'contorno': 'Contorni'}
 
 
 def main():

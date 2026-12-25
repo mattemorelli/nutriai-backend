@@ -67,6 +67,14 @@
   "2705391": {"nome": "Latte senza lattosio", "per": ["latte"]}
  },
  "piatti": {
+  "402111b0-b34b-5f8a-a830-3d936b1c6da2": {"nome": "Insalata di spinaci, noci e parmigiano", "per": "tutti"},
+  "2487db94-85fc-5638-9288-4001708d1530": {"nome": "Porridge di avena con mele e noci", "per": "tutti"},
+  "11d0664e-5787-5ec7-af42-55a4119d6ba5": {"nome": "Frullato di banana e avena", "per": "tutti"},
+  "3b3888c6-64c5-5fe7-91dd-39a9791fde18": {"nome": "Spaghetti aglio, olio e peperoncino", "per": "tutti"},
+  "957956f8-6e7c-5380-bbba-bee5e984539b": {"nome": "Pasta con crema di cannellini", "per": "tutti"},
+  "a8643079-761f-5d7b-bc9b-90c850f029eb": {"nome": "Pasta senza glutine aglio, olio e peperoncino", "per": ["glutine"]},
+  "94e7bb4c-ffd4-536d-87e7-75c12b10104b": {"nome": "Pasta senza glutine con crema di cannellini", "per": ["glutine"]},
+  "7282faef-aebb-5a58-b336-f9e7745a6010": {"nome": "Cannellini e cipolla in insalata", "per": "tutti"},
   "3287d056-ea11-46ab-9070-ca393673de95": {"nome": "Arancia", "per": "tutti"},
   "c4000001-0000-0000-0000-000000000005": {"nome": "Avena con mirtilli", "per": "tutti"},
   "3c249556-1ef7-46b7-9222-e6b217a8073a": {"nome": "Banana", "per": "tutti"},

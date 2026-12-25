@@ -12,7 +12,7 @@ import time
 
 from ortools.sat.python import cp_model
 
-from . import obiettivo, regole as R, regole_pasti
+from . import obiettivo, piatto_normale, regole as R, regole_pasti
 
 # I piatti di pranzo e cena più sostanziosi tenuti accesi: piatti unici, primi senza proteina, secondi, contorni.
 # Primi semplici e secondi da soli sono leggeri, ma insieme fanno il pasto completo, che è il più ricco di tutti.
@@ -20,7 +20,10 @@ from . import obiettivo, regole as R, regole_pasti
 ACCESI = {'unico': 30, 'primo': 12, 'secondo': 20, 'contorno': 40, 'pane': 10}
 # Con tante ricette possibili ogni zona costa di più: si accendono meno piatti, e anche a colazione e spuntino solo i ricchi.
 SCELTA_AMPIA = 4000
-ACCESI_SCELTA_AMPIA = {'unico': 24, 'primo': 8, 'secondo': 14, 'contorno': 24, 'pane': 6, 'colazione': 12, 'spuntino': 20}
+ACCESI_SCELTA_AMPIA = {'unico': 24, 'primo': 8, 'secondo': 14, 'contorno': 24, 'pane': 6, 'spuntino': 20,
+                       'pancake': 6, 'colazione': 8, 'sfuso': 12}
+# I pancake sono i più ricchi ma al massimo 3 a settimana: contati con le altre colazioni prendevano quasi tutti i posti
+# e gli altri quattro giorni restavano senza scelta. Anche gli sfusi stanno a parte: da soli pesano poco, insieme molto.
 MODELLO_GRANDE = 1500        # con meno voci conviene cercare sul modello intero
 DIETA_STRETTA = 2600         # con poche ricette possibili i campioni a caso sbagliano quasi sempre
 THREAD = 6                   # chi arriva qui fa smettere presto gli altri gradini: sei zone per giro
@@ -28,6 +31,9 @@ FERMI = 2                    # giri senza progressi prima di riaprire tre giorni
 LIMITE_PARTENZA, LIMITE_PASSO, PASSO_MASSIMO_S = 12.0, 1.5, 15
 PESO_MANCA, GUSTO_MASSIMO = 20, 500   # il gusto vale al massimo mezza kcal in tutta la zona
 LIMITE_UNIONE = .4
+# Una zona non finisce mai nel suo limite: conta quanto migliora prima. Provate a parità di tempo su 18 zone vere di
+# BR-C11 e BR-C13, queste due togliono circa il doppio dell'energia mancante; tutte e due insieme non tolgono niente.
+MODI_ZONA = ({'cp_model_presolve': False}, {'linearization_level': 2})
 PESO_PROTEINE = 10           # un grammo di proteine che manca conta come 10 kcal
 LIMITE_PASTI, RIPETI_PASTI = 3.0, 4   # stesso pasto su tutta la settimana
 DENSITA_PARTENZA = ((2, 3, 4), (4, 5, 6), (7, 7, 7))   # una per partenza: dalla più svelta alla più larga
@@ -44,7 +50,9 @@ def _energie(w):
         massimo = sum(k * list(w.m.proto.variables[x.index].domain)[-1] for x, k in v.nutrienti['kcal'])
         unico = riga['meal_slot'] == 'primo' and 'proteina_principale' in (riga.get('ruoli_coperti') or [])
         pane = v.ricetta.gruppo_contorno == 'pane'
-        gruppo = gruppi['unico' if unico else 'pane' if pane else riga['meal_slot'] if riga['meal_slot'] in gruppi else 'contorno']
+        colazione = riga['meal_slot'] == 'colazione' and (
+            'pancake' if riga['id'] in piatto_normale.PANCAKE else 'sfuso' if riga['id'].startswith('componente:') else 'colazione')
+        gruppo = gruppi['unico' if unico else 'pane' if pane else colazione or riga['meal_slot'] if riga['meal_slot'] in gruppi else 'contorno']
         gruppo[riga['id']] = max(gruppo.get(riga['id'], 0), massimo)
     return gruppi
 
@@ -147,13 +155,15 @@ def cerca(w, seme, scadenza, thread, accetta):
     inizio, attivi, fine_partenze = time.monotonic(), [], Event()
     variabili = range(len(base.proto.variables))
 
-    def risolvi(modello, limite, numero):
+    def risolvi(modello, limite, numero, modo=()):
         solver = cp_model.CpSolver()
         p = solver.parameters
         p.num_workers = 1
         p.random_seed = (seme + 7919 * numero) % 2147483648
         p.cp_model_probing_level = 0
         p.symmetry_level = 0
+        for nome in modo:
+            setattr(p, nome, modo[nome])
         p.max_deterministic_time = limite
         p.max_time_in_seconds = max(.01, min(PASSO_MASSIMO_S, scadenza - time.monotonic()))
         attivi.append(solver)
@@ -191,7 +201,7 @@ def cerca(w, seme, scadenza, thread, accetta):
                 dominio = modello.proto.variables[v.scelta.index].domain
                 dominio.clear()
                 dominio.extend([punto[v.scelta.index]] * 2)
-        return risolvi(modello, limite, numero)
+        return risolvi(modello, limite, numero, MODI_ZONA[numero % len(MODI_ZONA)])
 
     def porzioni(pronto, accese, numero):
         """Piatti già decisi, solo le porzioni da trovare: dice se due miglioramenti stanno insieme."""

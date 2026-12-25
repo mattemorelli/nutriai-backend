@@ -25514,7 +25514,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 503,
+      "conteggio": 511,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -46462,18 +46462,18 @@
           "ruolo_primario": "frutta",
           "salsa_industriale": false,
           "steps": [
-            "Affetta i finocchi molto sottili, perché crudi a fette spesse sono duri.",
+            "Lava i finocchi e affettali molto sottili, perché crudi a fette spesse sono duri.",
             "Taglia la mela a fettine sottili solo adesso, perché all'aria diventa scura.",
-            "Mescola subito mela e finocchi, così il condimento arriva dappertutto.",
-            "Condisci con l'olio e mescola piano, così la frutta non si rompe.",
+            "Unisci subito mela e finocchi e condisci con l'olio, che protegge la mela dall'aria.",
+            "Mescola piano dal basso, così la frutta non si rompe.",
             "Aggiungi le noci spezzate alla fine, così restano croccanti."
           ],
           "steps_detailed_at": null,
           "steps_en": [
-            "Slice the fennel very thinly, because thick raw slices are tough.",
+            "Wash the fennel and slice it very thinly, because thick raw slices are tough.",
             "Slice the apple thinly only now, because in the air it turns dark.",
-            "Mix the apple and fennel at once, so the dressing reaches everything.",
-            "Dress with the oil and toss gently, so the fruit does not break.",
+            "Combine apple and fennel at once and dress with the oil, which protects the apple from the air.",
+            "Toss gently from the bottom, so the fruit does not break.",
             "Add the broken walnuts last, so they stay crunchy."
           ],
           "steps_en_backup": null,
@@ -51935,6 +51935,469 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.8,
+          "id": "2487db94-85fc-5638-9288-4001708d1530",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge di avena con mele e noci",
+          "name_en": "Oat porridge with apples and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia la mela a dadini piccoli, così si ammorbidisce in pochi minuti.",
+            "Cuoci la mela con la cannella e due cucchiai di acqua per 5 min, finché è tenera ma non sfatta.",
+            "Versa avena e latte in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+            "Cuoci a fuoco basso per 5 min mescolando spesso, finché diventa cremoso.",
+            "Spezzetta le noci mentre il porridge riposa 1 min, così restano croccanti.",
+            "Versa in una tazza e completa con mela e noci."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the apple into small dice, so it softens in a few minutes.",
+            "Cook the apple with the cinnamon and two tablespoons of water for 5 min, until tender but not mushy.",
+            "Pour oats and milk into a small pan and stir, because heated together they do not form lumps.",
+            "Cook over low heat for 5 min, stirring often, until creamy.",
+            "Break up the walnuts while the porridge rests 1 min, so they stay crunchy.",
+            "Pour into a bowl and top with apple and walnuts."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [
+            "frullatore"
+          ],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.8,
+          "id": "11d0664e-5787-5ec7-af42-55a4119d6ba5",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Frullato di banana e avena",
+          "name_en": "Banana and oat smoothie",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Frulla l'avena da sola per 1 min, così diventa fine e non lascia grumi.",
+            "Taglia la banana a pezzi, perché quelli grandi si bloccano sotto le lame.",
+            "Aggiungi banana, latte e miele nel bicchiere del frullatore.",
+            "Frulla per 1 min, finché il frullato è liscio.",
+            "Bevi subito, perché l'avena assorbe il latte e addensa."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Blend the oats alone for 1 min, so they become fine and leave no lumps.",
+            "Cut the banana into pieces, because large ones get stuck under the blades.",
+            "Add banana, milk and honey to the blender jug.",
+            "Blend for 1 min, until the smoothie is smooth.",
+            "Drink at once, because the oats absorb the milk and thicken it."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7,
+          "id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Spaghetti aglio, olio e peperoncino",
+          "name_en": "Spaghetti with garlic, oil and chilli",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Porta a bollore l'acqua in una pentola larga e tuffa la pasta.",
+            "Cuoci per 9 min circa: scolala un minuto prima del tempo scritto sulla confezione.",
+            "Mentre la pasta cuoce, scalda l'olio con aglio a fettine e peperoncino a fuoco basso: l'aglio deve restare chiaro.",
+            "Sciogli il fondo con un mestolo di acqua di cottura, che lega l'olio.",
+            "Salta la pasta nella padella per 1 min, così prende il condimento.",
+            "Completa con il prezzemolo tritato e servi subito."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Bring the water to the boil in a wide pan and drop in the pasta.",
+            "Cook for about 9 min: drain it one minute before the time on the pack.",
+            "While the pasta cooks, warm the oil with sliced garlic and chilli over low heat: the garlic must stay pale.",
+            "Loosen the base with a ladle of cooking water, which binds the oil.",
+            "Toss the pasta in the pan for 1 min, so it takes up the dressing.",
+            "Finish with the chopped parsley and serve at once."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [
+            "frullatore"
+          ],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.5,
+          "id": "957956f8-6e7c-5380-bbba-bee5e984539b",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con crema di cannellini",
+          "name_en": "Pasta with cannellini bean cream",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Frulla i cannellini già cotti con un mestolo di acqua, finché la crema è liscia.",
+            "Porta a bollore l'acqua e cuoci la pasta per 10 min.",
+            "Mentre la pasta cuoce, fai dorare lo spicchio di aglio intero nell'olio per 2 min e toglilo, poi scalda la crema per 3 min a fuoco basso, mescolando.",
+            "Scola la pasta al dente e tieni da parte un mestolo di acqua di cottura.",
+            "Mescola pasta e crema per 1 min, allungando con la sua acqua se serve.",
+            "Completa con il prezzemolo tritato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Blend the cooked cannellini beans with a ladle of water, until the cream is smooth.",
+            "Bring the water to the boil and cook the pasta for 10 min.",
+            "While the pasta cooks, brown the whole garlic clove in the oil for 2 min and remove it, then warm the cream for 3 min over low heat, stirring.",
+            "Drain the pasta al dente and keep a ladle of the cooking water.",
+            "Stir pasta and cream for 1 min, loosening with its water if needed.",
+            "Finish with the chopped parsley."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7,
+          "id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine aglio, olio e peperoncino",
+          "name_en": "Gluten-free pasta with garlic, oil and chilli",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Porta a bollore l'acqua in una pentola larga e tuffa la pasta senza glutine.",
+            "Cuoci per 9 min circa: scolala un minuto prima del tempo scritto sulla confezione.",
+            "Mentre la pasta cuoce, scalda l'olio con aglio a fettine e peperoncino a fuoco basso: l'aglio deve restare chiaro.",
+            "Sciogli il fondo con un mestolo di acqua di cottura, che lega l'olio.",
+            "Salta la pasta nella padella per 1 min, così prende il condimento.",
+            "Completa con il prezzemolo tritato e servi subito."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Bring the water to the boil in a wide pan and drop in the gluten-free pasta.",
+            "Cook for about 9 min: drain it one minute before the time on the pack.",
+            "While the pasta cooks, warm the oil with sliced garlic and chilli over low heat: the garlic must stay pale.",
+            "Loosen the base with a ladle of cooking water, which binds the oil.",
+            "Toss the pasta in the pan for 1 min, so it takes up the dressing.",
+            "Finish with the chopped parsley and serve at once."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [
+            "frullatore"
+          ],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 8.5,
+          "id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine con crema di cannellini",
+          "name_en": "Gluten-free pasta with cannellini bean cream",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Frulla i cannellini già cotti con un mestolo di acqua, finché la crema è liscia.",
+            "Porta a bollore l'acqua e cuoci la pasta senza glutine per 10 min.",
+            "Mentre la pasta cuoce, fai dorare lo spicchio di aglio intero nell'olio per 2 min e toglilo, poi scalda la crema per 3 min a fuoco basso, mescolando.",
+            "Scola la pasta al dente e tieni da parte un mestolo di acqua di cottura.",
+            "Mescola pasta e crema per 1 min, allungando con la sua acqua se serve.",
+            "Completa con il prezzemolo tritato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Blend the cooked cannellini beans with a ladle of water, until the cream is smooth.",
+            "Bring the water to the boil and cook the gluten-free pasta for 10 min.",
+            "While the pasta cooks, brown the whole garlic clove in the oil for 2 min and remove it, then warm the cream for 3 min over low heat, stirring.",
+            "Drain the pasta al dente and keep a ladle of the cooking water.",
+            "Stir pasta and cream for 1 min, loosening with its water if needed.",
+            "Finish with the chopped parsley."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "health_score": 9,
+          "id": "7282faef-aebb-5a58-b336-f9e7745a6010",
+          "meal_slot": "secondo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Cannellini e cipolla in insalata",
+          "name_en": "Cannellini bean and onion salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 12,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Scola i cannellini già cotti e sciacquali, così il condimento resta pulito.",
+            "Affetta la cipolla rossa molto sottile e lasciala 5 min in acqua fredda: diventa più dolce.",
+            "Sbatti l'olio con l'aceto e un pizzico di sale per 1 min.",
+            "Asciuga la cipolla e uniscila ai cannellini.",
+            "Condisci e lascia riposare 5 min, così i fagioli prendono sapore."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Drain the cooked cannellini beans and rinse them, so the dressing stays clean.",
+            "Slice the red onion very thinly and leave it 5 min in cold water: it turns sweeter.",
+            "Whisk the oil with the vinegar and a pinch of salt for 1 min.",
+            "Dry the onion and add it to the beans.",
+            "Dress and let it rest 5 min, so the beans take on flavour."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "estate"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8,
+          "id": "402111b0-b34b-5f8a-a830-3d936b1c6da2",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di spinaci, noci e parmigiano",
+          "name_en": "Spinach salad with walnuts and Parmesan",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Lava e asciuga bene gli spinaci, perché l'acqua diluisce il condimento.",
+            "Togli i gambi più duri e spezza a mano le foglie grandi.",
+            "Mescola l'olio con un pizzico di sale, così il sale si distribuisce.",
+            "Condisci le foglie e mescola appena, così non appassiscono.",
+            "Completa con noci spezzettate e scaglie di parmigiano."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Wash the spinach and dry it well, because water dilutes the dressing.",
+            "Remove the tougher stems and tear the large leaves by hand.",
+            "Stir the oil with a pinch of salt, so the salt spreads evenly.",
+            "Dress the leaves and toss lightly, so they do not wilt.",
+            "Finish with broken walnuts and Parmesan shavings."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -52663,7 +53126,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1923,
+      "conteggio": 1960,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -59559,22 +60022,22 @@
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
           "food_id": "avena_it",
-          "grams": 54
+          "grams": 44
         },
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
           "food_id": "latte_ps_it",
-          "grams": 190
+          "grams": 230
         },
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
           "food_id": "banana_it",
-          "grams": 115
+          "grams": 145
         },
         {
           "dish_id": "51bc4a36-8665-514f-9d23-10661fefbf92",
           "food_id": "cacao_it",
-          "grams": 6
+          "grams": 5
         },
         {
           "dish_id": "8494696a-9449-5a89-b3a3-02fc1637a90d",
@@ -59949,17 +60412,17 @@
         {
           "dish_id": "f3945508-83a6-51bc-ac98-557eb4d33537",
           "food_id": "pera_it",
-          "grams": 150
+          "grams": 120
         },
         {
           "dish_id": "f3945508-83a6-51bc-ac98-557eb4d33537",
           "food_id": "noci_it",
-          "grams": 18
+          "grams": 22
         },
         {
           "dish_id": "f3945508-83a6-51bc-ac98-557eb4d33537",
           "food_id": "171413",
-          "grams": 4
+          "grams": 5
         },
         {
           "dish_id": "34131299-9089-59b7-b77e-e743fe45f032",
@@ -59969,17 +60432,17 @@
         {
           "dish_id": "34131299-9089-59b7-b77e-e743fe45f032",
           "food_id": "mela_it",
-          "grams": 150
+          "grams": 120
         },
         {
           "dish_id": "34131299-9089-59b7-b77e-e743fe45f032",
           "food_id": "noci_it",
-          "grams": 18
+          "grams": 22
         },
         {
           "dish_id": "34131299-9089-59b7-b77e-e743fe45f032",
           "food_id": "171413",
-          "grams": 4
+          "grams": 5
         },
         {
           "dish_id": "0da5158e-94f6-5ca2-8c2b-2fcfc403022c",
@@ -60859,12 +61322,12 @@
         {
           "dish_id": "4bc3e61c-f49a-55f2-b39b-821f331f957c",
           "food_id": "mela_it",
-          "grams": 120
+          "grams": 110
         },
         {
           "dish_id": "4bc3e61c-f49a-55f2-b39b-821f331f957c",
           "food_id": "noci_it",
-          "grams": 18
+          "grams": 22
         },
         {
           "dish_id": "4bc3e61c-f49a-55f2-b39b-821f331f957c",
@@ -60874,7 +61337,7 @@
         {
           "dish_id": "4bc3e61c-f49a-55f2-b39b-821f331f957c",
           "food_id": "171413",
-          "grams": 5
+          "grams": 6
         },
         {
           "dish_id": "47ff9af6-0bda-507f-bec5-76b55594f47b",
@@ -60899,22 +61362,22 @@
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "avena_it",
-          "grams": 50
+          "grams": 44
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "latte_ps_it",
-          "grams": 200
+          "grams": 220
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "banana_it",
-          "grams": 115
+          "grams": 140
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "noci_it",
-          "grams": 18
+          "grams": 24
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
@@ -61824,17 +62287,17 @@
         {
           "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
           "food_id": "pera_it",
-          "grams": 140
+          "grams": 110
         },
         {
           "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
           "food_id": "parmigiano_it",
-          "grams": 25
+          "grams": 28
         },
         {
           "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
           "food_id": "171413",
-          "grams": 5
+          "grams": 6
         },
         {
           "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
@@ -61844,17 +62307,17 @@
         {
           "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
           "food_id": "pera_it",
-          "grams": 120
+          "grams": 100
         },
         {
           "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
           "food_id": "noci_it",
-          "grams": 15
+          "grams": 20
         },
         {
           "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
           "food_id": "parmigiano_it",
-          "grams": 20
+          "grams": 25
         },
         {
           "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
@@ -61869,22 +62332,22 @@
         {
           "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
           "food_id": "mela_it",
-          "grams": 100
+          "grams": 90
         },
         {
           "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
           "food_id": "noci_it",
-          "grams": 15
-        },
-        {
-          "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
-          "food_id": "parmigiano_it",
           "grams": 20
         },
         {
           "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+          "food_id": "parmigiano_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
           "food_id": "171413",
-          "grams": 5
+          "grams": 6
         },
         {
           "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
@@ -61894,22 +62357,22 @@
         {
           "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
           "food_id": "pera_it",
-          "grams": 110
+          "grams": 90
         },
         {
           "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
           "food_id": "noci_it",
-          "grams": 15
-        },
-        {
-          "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
-          "food_id": "parmigiano_it",
           "grams": 20
         },
         {
           "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+          "food_id": "parmigiano_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
           "food_id": "171413",
-          "grams": 5
+          "grams": 6
         },
         {
           "dish_id": "164372aa-a2e1-5672-90bb-72904f531443",
@@ -62280,6 +62743,191 @@
           "dish_id": "8ec2f993-e492-5750-9bfd-831550d5e4b7",
           "food_id": "fiocchi_mais_sg_it",
           "grams": 45
+        },
+        {
+          "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
+          "food_id": "latte_ps_it",
+          "grams": 220
+        },
+        {
+          "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
+          "food_id": "mela_it",
+          "grams": 145
+        },
+        {
+          "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
+          "food_id": "noci_it",
+          "grams": 24
+        },
+        {
+          "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "11d0664e-5787-5ec7-af42-55a4119d6ba5",
+          "food_id": "banana_it",
+          "grams": 145
+        },
+        {
+          "dish_id": "11d0664e-5787-5ec7-af42-55a4119d6ba5",
+          "food_id": "avena_it",
+          "grams": 42
+        },
+        {
+          "dish_id": "11d0664e-5787-5ec7-af42-55a4119d6ba5",
+          "food_id": "latte_ps_it",
+          "grams": 240
+        },
+        {
+          "dish_id": "11d0664e-5787-5ec7-af42-55a4119d6ba5",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
+          "food_id": "169736",
+          "grams": 100
+        },
+        {
+          "dish_id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
+          "food_id": "169230",
+          "grams": 4
+        },
+        {
+          "dish_id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
+          "food_id": "peperoncino_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
+          "food_id": "prezzemolo_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
+          "food_id": "171413",
+          "grams": 15
+        },
+        {
+          "dish_id": "957956f8-6e7c-5380-bbba-bee5e984539b",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "957956f8-6e7c-5380-bbba-bee5e984539b",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 170
+        },
+        {
+          "dish_id": "957956f8-6e7c-5380-bbba-bee5e984539b",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "957956f8-6e7c-5380-bbba-bee5e984539b",
+          "food_id": "prezzemolo_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "957956f8-6e7c-5380-bbba-bee5e984539b",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
+          "food_id": "168899",
+          "grams": 100
+        },
+        {
+          "dish_id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
+          "food_id": "169230",
+          "grams": 4
+        },
+        {
+          "dish_id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
+          "food_id": "peperoncino_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
+          "food_id": "prezzemolo_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
+          "food_id": "171413",
+          "grams": 15
+        },
+        {
+          "dish_id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
+          "food_id": "168899",
+          "grams": 90
+        },
+        {
+          "dish_id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 170
+        },
+        {
+          "dish_id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
+          "food_id": "prezzemolo_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "7282faef-aebb-5a58-b336-f9e7745a6010",
+          "food_id": "fagioli_cannellini_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "7282faef-aebb-5a58-b336-f9e7745a6010",
+          "food_id": "cipolla_rossa_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "7282faef-aebb-5a58-b336-f9e7745a6010",
+          "food_id": "aceto_vino_it",
+          "grams": 6
+        },
+        {
+          "dish_id": "7282faef-aebb-5a58-b336-f9e7745a6010",
+          "food_id": "171413",
+          "grams": 12
+        },
+        {
+          "dish_id": "402111b0-b34b-5f8a-a830-3d936b1c6da2",
+          "food_id": "spinaci_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "402111b0-b34b-5f8a-a830-3d936b1c6da2",
+          "food_id": "noci_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "402111b0-b34b-5f8a-a830-3d936b1c6da2",
+          "food_id": "parmigiano_it",
+          "grams": 28
+        },
+        {
+          "dish_id": "402111b0-b34b-5f8a-a830-3d936b1c6da2",
+          "food_id": "171413",
+          "grams": 8
         }
       ]
     },

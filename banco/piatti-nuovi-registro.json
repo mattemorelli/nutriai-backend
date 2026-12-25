@@ -402,7 +402,8 @@
    }
   ],
   "differenze": "Tolto il radicchio della seconda fonte.",
-  "casi": {}
+  "casi": {},
+  "spiegazione": "Una mela media, noci e olio come nella fonte, che la conta come contorno più piccolo."
  },
  {
   "id": "47ff9af6-0bda-507f-bec5-76b55594f47b",
@@ -2225,6 +2226,23 @@
   "motivo": "Ricetta vera al posto di una che avevamo cambiato troppo.",
   "fonti": [
    {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/",
+    "titolo": "Porridge alla banana e burro di arachidi: cremoso ed energizzante",
+    "ingredienti_letti": [
+     "60 g fiocchi di avena",
+     "250 ml latte (vaccino o vegetale)",
+     "1 banana (matura)",
+     "1 cucchiaio burro di arachidi (o di mandorle)",
+     "1 cucchiaio frutta secca (noci o mandorle)",
+     "1 pizzico sale",
+     "1 cucchiaio sciroppo di acero (o miele o altro dolcificante)",
+     "q.b. frutta fresca (a piacere, facoltativo)",
+     "1 cucchiaio gocce di cioccolato (facoltativo)"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
     "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
     "titolo": "OVERNIGHT OATS BANANA",
     "ingredienti_letti": [
@@ -2241,23 +2259,6 @@
      "miele"
     ],
     "minuti": 15,
-    "letta_il": "2026-12-24"
-   },
-   {
-    "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/",
-    "titolo": "Porridge alla banana e burro di arachidi: cremoso ed energizzante",
-    "ingredienti_letti": [
-     "60 g fiocchi di avena",
-     "250 ml latte (vaccino o vegetale)",
-     "1 banana (matura)",
-     "1 cucchiaio burro di arachidi (o di mandorle)",
-     "1 cucchiaio frutta secca (noci o mandorle)",
-     "1 pizzico sale",
-     "1 cucchiaio sciroppo di acero (o miele o altro dolcificante)",
-     "q.b. frutta fresca (a piacere, facoltativo)",
-     "1 cucchiaio gocce di cioccolato (facoltativo)"
-    ],
-    "minuti": 10,
     "letta_il": "2026-12-24"
    }
   ],
@@ -3722,7 +3723,8 @@
    }
   ],
   "differenze": "Parmigiano al posto del grana come nella seconda fonte, che non ha la mela.",
-  "casi": {}
+  "casi": {},
+  "spiegazione": "Proporzioni della fonte, porzione più grande: la fonte divide per più persone come antipasto."
  },
  {
   "id": "fa97e384-c032-509a-9e18-cc74da018ce2",
@@ -6074,5 +6076,366 @@
   ],
   "differenze": "La fonte dice latte e cereali semplici: qui i fiocchi di mais.",
   "casi": {}
+ },
+ {
+  "id": "2487db94-85fc-5638-9288-4001708d1530",
+  "nome": "Porridge di avena con mele e noci",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ricettedilibellula/ricetta-porridge-mele-noci/",
+    "titolo": "Porridge con mele speziate e noci",
+    "ingredienti_letti": [
+     "45 g fiocchi di avena",
+     "40 g acqua",
+     "100 g latte (latte senza lattosio o bevanda vegetale)",
+     "1 cucchiaino miele",
+     "1 cucchiaino cannella in polvere",
+     "1 mela",
+     "1 cucchiaino cannella in polvere",
+     "succo di mezzo limone",
+     "5 noci",
+     "1 cucchiaino miele",
+     "1 cucchiaino burro di arachidi"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 20
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/ricetta-porridge-alle-mele-buonissimo/",
+    "titolo": "Porridge alle mele e noci",
+    "ingredienti_letti": [
+     "40 g fiocchi di avena integrali",
+     "200 g latte di avena",
+     "1 pizzico sale marino integrale",
+     "1 mela Renetta",
+     "3 cucchiai yogurt greco (di soia)",
+     "3 noci"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/creandosiimpara/ricetta-porridge-mele-e-cannella/",
+    "titolo": "Porridge mele cannella e noci ricetta veg",
+    "ingredienti_letti": [
+     "200 g fiocchi di avena",
+     "350 ml acqua (o latte vegetale)",
+     "2 mele",
+     "3 cucchiai sciroppo di agave",
+     "1 pizzico sale",
+     "1 cucchiaino cannella in polvere",
+     "60 g gherigli di noci"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 20
+   }
+  ],
+  "differenze": "Tutto latte al posto di acqua e latte; senza miele e senza burro di arachidi.",
+  "casi": {},
+  "non_doppione": "Con latte di mucca e noci: il porridge con mele e cannella usa la bevanda di soia."
+ },
+ {
+  "id": "11d0664e-5787-5ec7-af42-55a4119d6ba5",
+  "nome": "Frullato di banana e avena",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/rusyna/ricetta-frullato-proteico-con-banana-e-avena-energia-e-benessere/",
+    "titolo": "Frullato Proteico con Banana e Avena: Energia e Benessere",
+    "ingredienti_letti": [
+     "1 banana",
+     "40 g avena",
+     "250 g latte (a scelta opzioni vegane includono latte di soia o di mandorla)",
+     "1 cucchiaio miele",
+     "cubetti ghiaccio (a piacere)"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 5
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/dolceesalatodop/smoothie-banana-e-yogurt-ricetta-veloce/",
+    "titolo": "Smoothie banana e yogurt, ricetta veloce",
+    "ingredienti_letti": [
+     "2 Banane",
+     "300 g Latte",
+     "4 cucchiai Yogurt greco 0% di grassi",
+     "3 cucchiai Sciroppo di acero",
+     "50 g Fiocchi di avena"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 5
+   }
+  ],
+  "differenze": "Meno miele e senza ghiaccio.",
+  "casi": {}
+ },
+ {
+  "id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
+  "nome": "Spaghetti aglio, olio e peperoncino",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/spaghetti-aglio-olio-e-peperoncino/",
+    "titolo": "Spaghetti aglio olio e peperoncino",
+    "ingredienti_letti": [
+     "Spaghetti, 200 gr",
+     "Aglio, 3 spicchi",
+     "peperoncino (secco o fresco), 1",
+     "Prezzemolo, q.b.",
+     "Sale, q.b.",
+     "Olio extravergine di oliva, 60 ml"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://www.tavolartegusto.it/ricetta/spaghetti-aglio-olio-e-peperoncino/",
+    "titolo": "Spaghetti aglio olio e peperoncino: la Ricetta perfetta per farli cremosi!",
+    "ingredienti_letti": [
+     "320 gr di spaghetti o linguine",
+     "5 - 6 cucchiai di cucchiai di olio",
+     "2 - 3 spicchi d’aglio",
+     "1 mazzetto di prezzemolo fresco",
+     "1 peperoncino rosso piccante",
+     "sale"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Spaghetti-aglio-olio-e-peperoncino.html",
+    "titolo": "Spaghetti aglio olio e peperoncino",
+    "ingredienti_letti": [
+     "Spaghetti grossi 320 g",
+     "Aglio 3 spicchi",
+     "Peperoncino fresco 1",
+     "Prezzemolo q.b.",
+     "Olio extravergine d'oliva 70 g",
+     "Sale fino q.b."
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   }
+  ],
+  "differenze": "Meno olio delle fonti.",
+  "casi": {},
+  "non_doppione": "La pasta con la mollica ha il pangrattato tostato; questa è il classico senza pane."
+ },
+ {
+  "id": "957956f8-6e7c-5380-bbba-bee5e984539b",
+  "nome": "Pasta con crema di cannellini",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/annacreazioniincucina/pasta-con-crema-di-fagioli-cannellini/",
+    "titolo": "PASTA CON CREMA DI FAGIOLI CANNELLINI",
+    "ingredienti_letti": [
+     "250 g di fagioli cannellini già cotti",
+     "250 g di pasta (pappardelle, pasta mista, gramigna, etc)",
+     "5 cucchiai di olio extravergine di oliva",
+     "100 ml di acqua (200 ml se i fagioli sono senza liquido di cottura)",
+     "2 spicchi di aglio",
+     "1 ciuffo di prezzemolo",
+     "sale quanto basta"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/amarelabuonacucina/pasta-con-crema-cannellini-pecorino/",
+    "titolo": "Pasta con crema di cannellini e pecorino",
+    "ingredienti_letti": [
+     "200 g Pasta (formato a scelta)",
+     "200 g Fagioli cannellini (già cotti)",
+     "40 g Pecorino romano",
+     "1 Scalogno",
+     "30 g Olio extravergine d'oliva",
+     "q.b. Sale",
+     "q.b. Pepe"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 25
+   }
+  ],
+  "differenze": "Senza il pecorino della seconda fonte.",
+  "casi": {}
+ },
+ {
+  "id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
+  "nome": "Pasta senza glutine aglio, olio e peperoncino",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/spaghetti-aglio-olio-e-peperoncino/",
+    "titolo": "Spaghetti aglio olio e peperoncino",
+    "ingredienti_letti": [
+     "Spaghetti, 200 gr",
+     "Aglio, 3 spicchi",
+     "peperoncino (secco o fresco), 1",
+     "Prezzemolo, q.b.",
+     "Sale, q.b.",
+     "Olio extravergine di oliva, 60 ml"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://www.tavolartegusto.it/ricetta/spaghetti-aglio-olio-e-peperoncino/",
+    "titolo": "Spaghetti aglio olio e peperoncino: la Ricetta perfetta per farli cremosi!",
+    "ingredienti_letti": [
+     "320 gr di spaghetti o linguine",
+     "5 - 6 cucchiai di cucchiai di olio",
+     "2 - 3 spicchi d’aglio",
+     "1 mazzetto di prezzemolo fresco",
+     "1 peperoncino rosso piccante",
+     "sale"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Spaghetti-aglio-olio-e-peperoncino.html",
+    "titolo": "Spaghetti aglio olio e peperoncino",
+    "ingredienti_letti": [
+     "Spaghetti grossi 320 g",
+     "Aglio 3 spicchi",
+     "Peperoncino fresco 1",
+     "Prezzemolo q.b.",
+     "Olio extravergine d'oliva 70 g",
+     "Sale fino q.b."
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   }
+  ],
+  "differenze": "Meno olio delle fonti. Pasta senza glutine.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: solo a chi evita il glutine."
+ },
+ {
+  "id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
+  "nome": "Pasta senza glutine con crema di cannellini",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/annacreazioniincucina/pasta-con-crema-di-fagioli-cannellini/",
+    "titolo": "PASTA CON CREMA DI FAGIOLI CANNELLINI",
+    "ingredienti_letti": [
+     "250 g di fagioli cannellini già cotti",
+     "250 g di pasta (pappardelle, pasta mista, gramigna, etc)",
+     "5 cucchiai di olio extravergine di oliva",
+     "100 ml di acqua (200 ml se i fagioli sono senza liquido di cottura)",
+     "2 spicchi di aglio",
+     "1 ciuffo di prezzemolo",
+     "sale quanto basta"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/amarelabuonacucina/pasta-con-crema-cannellini-pecorino/",
+    "titolo": "Pasta con crema di cannellini e pecorino",
+    "ingredienti_letti": [
+     "200 g Pasta (formato a scelta)",
+     "200 g Fagioli cannellini (già cotti)",
+     "40 g Pecorino romano",
+     "1 Scalogno",
+     "30 g Olio extravergine d'oliva",
+     "q.b. Sale",
+     "q.b. Pepe"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 25
+   }
+  ],
+  "differenze": "Senza il pecorino della seconda fonte. Pasta senza glutine.",
+  "casi": {},
+  "non_doppione": "Versione senza glutine: solo a chi evita il glutine."
+ },
+ {
+  "id": "7282faef-aebb-5a58-b336-f9e7745a6010",
+  "nome": "Cannellini e cipolla in insalata",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinaprediletta/cannellini-e-cipolla-in-insalata/",
+    "titolo": "Cannellini e cipolla in insalata",
+    "ingredienti_letti": [
+     "500 g fagioli cannellini in scatola (peso sgocciolato)",
+     "2 cipolle rossa di Tropea",
+     "2 peperoncini",
+     "5 cucchiai olio extravergine d'oliva",
+     "3 cucchiai aceto di vino bianco",
+     "q.b. origano secco",
+     "q.b. sale",
+     "q.b. pepe"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 12
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-fagioli/",
+    "titolo": "Insalata di fagioli",
+    "ingredienti_letti": [
+     "400 g fagioli cannellini (in scatola)",
+     "1 cipolla rossa di Tropea",
+     "rosmarino",
+     "olio extravergine d'oliva",
+     "sale"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 10
+   }
+  ],
+  "differenze": "Senza peperoncino e origano.",
+  "casi": {},
+  "non_doppione": "Freddo, in 12 minuti e coi cannellini: quella coi borlotti è tiepida e cotta in padella."
+ },
+ {
+  "id": "402111b0-b34b-5f8a-a830-3d936b1c6da2",
+  "nome": "Insalata di spinaci, noci e parmigiano",
+  "esito": "tenuto",
+  "motivo": "Piatto normale aggiunto dove mancava, fonti lette.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/vaipinacucina/insalata-di-spinaci-noci-e-parmigiano/",
+    "titolo": "Insalata di spinaci noci e parmigiano",
+    "ingredienti_letti": [
+     "160 g spinaci freschi",
+     "50 g noci",
+     "60 g parmigiano Reggiano DOP a scaglie",
+     "30 ml olio extravergine",
+     "10 g senape dolce",
+     "sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/annatorte/insalata-spinaci-mele-e-noci/",
+    "titolo": "INSALATA SPINACI MELE E NOCI",
+    "ingredienti_letti": [
+     "200 g spinaci",
+     "1 mela Granny Smith",
+     "50 g gherigli di noci",
+     "70 g Grana Padano DOP",
+     "2 pizzichi sale",
+     "2 cucchiai olio extravergine d'oliva"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 10
+   }
+  ],
+  "differenze": "Senza senape della prima fonte; la seconda aggiunge la mela.",
+  "casi": {},
+  "non_doppione": "È la versione senza frutta, come nella prima fonte.",
+  "spiegazione": "Proporzioni della fonte, porzione più grande: la fonte divide per più persone come antipasto."
  }
 ]

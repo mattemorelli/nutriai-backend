@@ -148,7 +148,7 @@ def doppioni():
     base_cibi = {f['id']: f for f in BASE['foods']['righe']}
     chiavi = defaultdict(list)
     for d in BASE['dishes']['righe']:
-        if d['meal_slot'] in ('primo', 'colazione', 'spuntino', 'contorno'):
+        if d['meal_slot'] in ('primo', 'secondo', 'colazione', 'spuntino', 'contorno'):
             chiavi[(d['meal_slot'], principali(di_piatto[d['id']], base_cibi))].append(d['name'])
     fuori = []
     for p in OVERLAY:
