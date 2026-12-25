@@ -62,7 +62,7 @@
         "zinc_mg_100g",
         "zinc_mg_100g_stimato"
       ],
-      "conteggio": 234,
+      "conteggio": 235,
       "chiavi_distinte": 232,
       "righe": [
         {
@@ -25468,6 +25468,112 @@
           "vitamin_d_ug_100g_stimato": false,
           "zinc_mg_100g": 0.43,
           "zinc_mg_100g_stimato": false
+        },
+        {
+          "acqua_l_per_kg": null,
+          "aliases": [],
+          "calcium_mg_100g": 155,
+          "calcium_mg_100g_stimato": false,
+          "carb_100g": 5.37,
+          "categoria_impatto": "latte",
+          "co2_kg_per_kg": null,
+          "componente_colazione": true,
+          "componente_colazione_motivo": null,
+          "epa_dha_mg_100g": 0,
+          "epa_dha_mg_100g_stimato": false,
+          "escluso_dati_non_verificabili": null,
+          "fat_100g": 2.33,
+          "fibre_100g": 0.5,
+          "folate_ug_dfe_100g": 2,
+          "folate_ug_dfe_100g_stimato": false,
+          "fonte_ambientale": null,
+          "free_sugar_fonte": {
+            "metodo": "Tutti gli zuccheri della scheda USDA contati come liberi: limite prudente."
+          },
+          "free_sugar_g_100g": 2.04,
+          "free_sugar_g_100g_stimato": false,
+          "green_score": null,
+          "id": "2705412",
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "iron_mg_100g": 0.21,
+          "iron_mg_100g_stimato": false,
+          "kcal_100g": 45,
+          "macro_non_verificabili": null,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "USDA FDC 2705412",
+              "codice_origine": "2705412",
+              "url": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+              "stimato": false
+            },
+            "iron_mg_100g": {
+              "fonte": "USDA FDC 2705412",
+              "codice_origine": "2705412",
+              "url": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+              "stimato": false
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA FDC 2705412",
+              "codice_origine": "2705412",
+              "url": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+              "stimato": false
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA FDC 2705412",
+              "codice_origine": "2705412",
+              "url": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+              "stimato": false
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA FDC 2705412",
+              "codice_origine": "2705412",
+              "url": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+              "stimato": false
+            },
+            "vitamin_d_ug_100g": {
+              "fonte": "USDA FDC 2705412",
+              "codice_origine": "2705412",
+              "url": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+              "stimato": false
+            },
+            "epa_dha_mg_100g": {
+              "fonte": "USDA FDC 2705412",
+              "codice_origine": "2705412",
+              "url": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+              "stimato": false
+            }
+          },
+          "name": "Oat milk",
+          "name_en": "Oat drink",
+          "name_it": "Bevanda di avena",
+          "peso_pezzo_g": 1000,
+          "prezzo_aggiornato": "2026-12-25",
+          "prezzo_fonte": "stima",
+          "prezzo_kg": 2.85,
+          "protein_100g": 0.66,
+          "reparto": "Dairy & eggs",
+          "salt_100g": 0.108,
+          "salt_100g_fonte": null,
+          "salt_100g_stimato": false,
+          "sat_fat_100g": 0.187,
+          "sat_fat_stimato": false,
+          "sinonimi": [
+            "latte di avena",
+            "latte avena"
+          ],
+          "slug": null,
+          "source": "USDA",
+          "stato": "crudo",
+          "sugar_100g": 2.04,
+          "unita": "confezione",
+          "updated_at": null,
+          "vitamin_b12_ug_100g": 0.5,
+          "vitamin_b12_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": 1.7,
+          "vitamin_d_ug_100g_stimato": false,
+          "zinc_mg_100g": 0.19,
+          "zinc_mg_100g_stimato": false
         }
       ]
     },
@@ -25514,7 +25620,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 523,
+      "conteggio": 525,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -53085,6 +53191,119 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 9,
+          "id": "a8936719-1249-5b06-852f-16ecf3dd0b0f",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di valeriana, pere e noci",
+          "name_en": "Lamb's lettuce, pear and walnut salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura",
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Lava la valeriana e asciugala bene, perché l'acqua allungherebbe il condimento.",
+            "Taglia la pera a fettine sottili solo adesso, perché all'aria diventa scura.",
+            "Unisci la pera alla valeriana in una ciotola larga, così le foglie non si schiacciano.",
+            "Condisci con l'olio e mescola piano, perché queste foglie sono tenere.",
+            "Aggiungi le noci spezzate alla fine, così restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Wash the lamb's lettuce and dry it well, because water would dilute the dressing.",
+            "Slice the pear thinly only now, because in the air it turns dark.",
+            "Combine the pear and the lamb's lettuce in a wide bowl, so the leaves are not crushed.",
+            "Dress with the oil and toss gently, because these leaves are tender.",
+            "Add the broken walnuts last, so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "health_score": 8.8,
+          "id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
+          "meal_slot": "secondo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Salmone in padella",
+          "name_en": "Pan-seared salmon",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Asciuga il salmone con carta da cucina, perché bagnato si attacca alla padella.",
+            "Scalda l'olio con l'aglio a fuoco medio, così l'olio prende profumo senza bruciare.",
+            "Cuoci il salmone dalla parte della pelle per 4 min senza muoverlo, così la pelle diventa croccante.",
+            "Gira il salmone e cuocilo altri 3-4 min, finché la carne è opaca e si sfalda con la forchetta.",
+            "Versa il succo di limone a fuoco spento, perché cotto a lungo diventa amaro.",
+            "Completa con il prezzemolo tritato, messo alla fine perché resti verde e profumato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Pat the salmon dry with kitchen paper, because wet fish sticks to the pan.",
+            "Heat the oil with the garlic over medium heat, so the oil takes on flavour without burning.",
+            "Cook the salmon skin side down for 4 min without moving it, so the skin turns crisp.",
+            "Turn the salmon and cook it for another 3-4 min, until the flesh is opaque and flakes with a fork.",
+            "Pour in the lemon juice off the heat, because cooked for long it turns bitter.",
+            "Finish with the chopped parsley, added last so it stays green and fragrant."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -53813,7 +54032,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 2012,
+      "conteggio": 2021,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -63875,6 +64094,51 @@
           "dish_id": "c09d7ad9-cc3f-5e95-baac-400446368e85",
           "food_id": "cioccolato_fondente_it",
           "grams": 6.6
+        },
+        {
+          "dish_id": "a8936719-1249-5b06-852f-16ecf3dd0b0f",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "a8936719-1249-5b06-852f-16ecf3dd0b0f",
+          "food_id": "valeriana_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "a8936719-1249-5b06-852f-16ecf3dd0b0f",
+          "food_id": "pera_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "a8936719-1249-5b06-852f-16ecf3dd0b0f",
+          "food_id": "noci_it",
+          "grams": 22
+        },
+        {
+          "dish_id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
+          "food_id": "173686",
+          "grams": 150
+        },
+        {
+          "dish_id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
+          "food_id": "succo_limone_it",
+          "grams": 15
+        },
+        {
+          "dish_id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
+          "food_id": "169230",
+          "grams": 2
+        },
+        {
+          "dish_id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
+          "food_id": "171413",
+          "grams": 10
         }
       ]
     },
@@ -64253,7 +64517,7 @@
         "categoria",
         "food_id"
       ],
-      "conteggio": 158,
+      "conteggio": 159,
       "chiavi_distinte": 156,
       "righe": [
         {
@@ -64887,6 +65151,10 @@
         {
           "categoria": "proteine_latte",
           "food_id": "2705391"
+        },
+        {
+          "categoria": "glutine",
+          "food_id": "2705412"
         }
       ]
     },

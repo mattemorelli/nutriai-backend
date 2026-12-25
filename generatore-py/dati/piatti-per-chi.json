@@ -8,6 +8,7 @@
   "172475": {"nome": "Tofu sodo", "per": ["latte"]},
   "tempeh_it": {"nome": "Tempeh", "per": ["latte"]},
   "2705391": {"nome": "Latte senza lattosio", "per": ["latte"]},
+  "2705412": {"nome": "Bevanda di avena", "per": ["latte", "soia"]},
   "latte_mandorla_it": {"nome": "Latte di mandorla", "per": ["latte", "soia"]},
   "168899": {"nome": "Pasta senza glutine", "per": ["glutine"]},
   "pane_senza_glutine_it": {"nome": "Pane senza glutine", "per": ["glutine"]},
@@ -64,9 +65,12 @@
   "yogurt_magro_it": {"nome": "Yogurt magro", "per": "tutti"},
   "yogurt_soia_it": {"nome": "Yogurt di soia", "per": ["latte"]},
   "fette_biscottate_sg_it": {"nome": "Fette biscottate senza glutine", "per": ["glutine"]},
-  "2705391": {"nome": "Latte senza lattosio", "per": ["latte"]}
+  "2705391": {"nome": "Latte senza lattosio", "per": ["latte"]},
+  "2705412": {"nome": "Bevanda di avena", "per": ["latte", "soia"]}
  },
  "piatti": {
+  "a8936719-1249-5b06-852f-16ecf3dd0b0f": {"nome": "Insalata di valeriana, pere e noci", "per": "tutti"},
+  "fdc32373-4add-53ee-a8bc-10103688f6b0": {"nome": "Salmone in padella", "per": "tutti"},
   "402111b0-b34b-5f8a-a830-3d936b1c6da2": {"nome": "Insalata di spinaci, noci e parmigiano", "per": "tutti"},
   "2487db94-85fc-5638-9288-4001708d1530": {"nome": "Porridge di avena con mele e noci", "per": "tutti"},
   "11d0664e-5787-5ec7-af42-55a4119d6ba5": {"nome": "Frullato di banana e avena", "per": "tutti"},

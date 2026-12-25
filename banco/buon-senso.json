@@ -1937,6 +1937,16 @@
     "spuntino"
    ],
    "max_g": 250
+  },
+  "2705412": {
+   "nome": "Bevanda di avena",
+   "pasti": [
+    "colazione",
+    "pranzo",
+    "cena",
+    "spuntino"
+   ],
+   "max_g": 250
   }
  },
  "regole_pasti": {
@@ -1948,7 +1958,8 @@
    "172475": ["latte"],
    "tempeh_it": ["latte"],
    "2705391": ["latte"],
-   "latte_mandorla_it": ["latte", "soia"]
+   "latte_mandorla_it": ["latte", "soia"],
+   "2705412": ["latte", "soia"]
   },
   "_fonti": "ufficiale = CREA, Dossier Linee guida 2017, cap. 10 (ripartizione dei pasti) e SINU, LARN, Standard quantitativi delle porzioni 2024. adattamento = scelta nostra approvata da Matteo il 24/12/2026 (dati/notte/REGOLE-PASTI.md).",
   "percentuali": {

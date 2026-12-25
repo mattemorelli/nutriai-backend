@@ -670,5 +670,15 @@
     "prodotto": "Granarolo Accadì parzialmente scremato senza lattosio, 6 confezioni da 1 L a 8,94 euro",
     "url": "https://www.trovaprezzi.it/prezzo_altri-alimentari_6_latte_senza_lattosio.aspx",
     "nota": "Un litro contato come un chilo; spedizione esclusa."
+  },
+  "2705412": {
+    "data_osservazione": "2026-12-25",
+    "eur_per_g": 0.00259806,
+    "eur_per_kg": 2.85,
+    "fonte": "Farmacia Igea",
+    "normalizzazione": 0.9116,
+    "prodotto": "Primavena bevanda all'avena 1 L a 2,85 euro",
+    "url": "https://farmaciaigea.com/primavena-bevanda-allavena-fdl",
+    "nota": "Un litro contato come un chilo; spedizione esclusa."
   }
 }

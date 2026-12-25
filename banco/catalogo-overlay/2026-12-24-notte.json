@@ -95,6 +95,50 @@
         "prezzo_fonte": "stima",
         "prezzo_aggiornato": "2026-12-24"
       }
+    },
+    "2705412": {
+      "fonte": "https://fdc.nal.usda.gov/food-details/2705412/nutrients",
+      "gruppo": "latte",
+      "categorie": [
+        "glutine"
+      ],
+      "campi": {
+        "name": "Oat milk",
+        "name_it": "Bevanda di avena",
+        "name_en": "Oat drink",
+        "stato": "crudo",
+        "unita": "confezione",
+        "reparto": "Dairy & eggs",
+        "peso_pezzo_g": 1000,
+        "categoria_impatto": "latte",
+        "sinonimi": [
+          "latte di avena",
+          "latte avena"
+        ],
+        "kcal_100g": 45,
+        "protein_100g": 0.66,
+        "fat_100g": 2.33,
+        "carb_100g": 5.37,
+        "sugar_100g": 2.04,
+        "fibre_100g": 0.5,
+        "sat_fat_100g": 0.187,
+        "salt_100g": 0.108,
+        "calcium_mg_100g": 155,
+        "iron_mg_100g": 0.21,
+        "zinc_mg_100g": 0.19,
+        "folate_ug_dfe_100g": 2,
+        "vitamin_b12_ug_100g": 0.5,
+        "vitamin_d_ug_100g": 1.7,
+        "epa_dha_mg_100g": 0,
+        "free_sugar_g_100g": 2.04,
+        "free_sugar_fonte": {
+          "metodo": "Tutti gli zuccheri della scheda USDA contati come liberi: limite prudente."
+        },
+        "componente_colazione": true,
+        "prezzo_kg": 2.85,
+        "prezzo_fonte": "stima",
+        "prezzo_aggiornato": "2026-12-25"
+      }
     }
   },
   "piatti": [
@@ -5504,6 +5548,84 @@
         "Slice the banana, which sweetens without sugar.",
         "Chop the dark chocolate with a knife, so there is a little in every spoonful.",
         "Top with banana and chocolate only at the end, so the chocolate stays crunchy."
+      ]
+    },
+    {
+      "name": "Insalata di valeriana, pere e noci",
+      "name_en": "Lamb's lettuce, pear and walnut salad",
+      "meal_slot": "contorno",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 9,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171413": 8,
+        "valeriana_it": 80,
+        "pera_it": 100,
+        "noci_it": 22
+      },
+      "fonte": "https://www.buttalapasta.it/ricette/ricette-contorni-insalata-pere-e-songino/24963/",
+      "steps": [
+        "Lava la valeriana e asciugala bene, perché l'acqua allungherebbe il condimento.",
+        "Taglia la pera a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Unisci la pera alla valeriana in una ciotola larga, così le foglie non si schiacciano.",
+        "Condisci con l'olio e mescola piano, perché queste foglie sono tenere.",
+        "Aggiungi le noci spezzate alla fine, così restano croccanti."
+      ],
+      "steps_en": [
+        "Wash the lamb's lettuce and dry it well, because water would dilute the dressing.",
+        "Slice the pear thinly only now, because in the air it turns dark.",
+        "Combine the pear and the lamb's lettuce in a wide bowl, so the leaves are not crushed.",
+        "Dress with the oil and toss gently, because these leaves are tender.",
+        "Add the broken walnuts last, so they stay crunchy."
+      ]
+    },
+    {
+      "name": "Salmone in padella",
+      "name_en": "Pan-seared salmon",
+      "meal_slot": "secondo",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "173686": 150,
+        "succo_limone_it": 15,
+        "169230": 2,
+        "prezzemolo_it": 3,
+        "171413": 10
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/salmone-in-padella/",
+      "steps": [
+        "Asciuga il salmone con carta da cucina, perché bagnato si attacca alla padella.",
+        "Scalda l'olio con l'aglio a fuoco medio, così l'olio prende profumo senza bruciare.",
+        "Cuoci il salmone dalla parte della pelle per 4 min senza muoverlo, così la pelle diventa croccante.",
+        "Gira il salmone e cuocilo altri 3-4 min, finché la carne è opaca e si sfalda con la forchetta.",
+        "Versa il succo di limone a fuoco spento, perché cotto a lungo diventa amaro.",
+        "Completa con il prezzemolo tritato, messo alla fine perché resti verde e profumato."
+      ],
+      "steps_en": [
+        "Pat the salmon dry with kitchen paper, because wet fish sticks to the pan.",
+        "Heat the oil with the garlic over medium heat, so the oil takes on flavour without burning.",
+        "Cook the salmon skin side down for 4 min without moving it, so the skin turns crisp.",
+        "Turn the salmon and cook it for another 3-4 min, until the flesh is opaque and flakes with a fork.",
+        "Pour in the lemon juice off the heat, because cooked for long it turns bitter.",
+        "Finish with the chopped parsley, added last so it stays green and fragrant."
       ]
     }
   ]

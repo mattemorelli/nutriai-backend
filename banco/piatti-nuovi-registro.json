@@ -7829,5 +7829,84 @@
    "P31": 1,
    "P34": 3
   }
+ },
+ {
+  "id": "a8936719-1249-5b06-852f-16ecf3dd0b0f",
+  "nome": "Insalata di valeriana, pere e noci",
+  "esito": "tenuto",
+  "motivo": "Insalata invernale vera e veloce, per chi mangia molto e ha poco tempo a cena.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.buttalapasta.it/ricette/ricette-contorni-insalata-pere-e-songino/24963/",
+    "titolo": "Insalata con pere e songino",
+    "ingredienti_letti": [
+     "200 g. di songino detto anche valeriana o sarsetto (sarslet in dialetto ligure )",
+     "2 pere mature ma sode (oppure equivalente quantità di pere sciroppate)",
+     "una manciata di gherigli di noci",
+     "aceto balsamico q.b.",
+     "olio di noci q.b.",
+     "olio extra vergine di oliva dal gusto deciso q.b.",
+     "sale e pepe q.b."
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.melarossa.it/?p=129059",
+    "titolo": "Insalata con pere, noci e feta",
+    "ingredienti_letti": [
+     "200 g insalata mista (tipo songino, spinacino, lattughino)",
+     "80 g feta",
+     "2 pere",
+     "8 gherigli di noci",
+     "1 cucchiaio olio extravergine d'oliva",
+     "1/2 cucchiaio aceto balsamico",
+     "sale (q.b.)"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Senza aceto balsamico; la seconda fonte aggiunge la feta e chiama il songino «insalata mista tipo songino» (songino e valeriana sono la stessa insalata).",
+  "casi": {}
+ },
+ {
+  "id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
+  "nome": "Salmone in padella",
+  "esito": "tenuto",
+  "motivo": "Secondo classico e veloce che mancava: c'era solo con la piastra o al forno.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/salmone-in-padella/",
+    "titolo": "Salmone in padella",
+    "ingredienti_letti": [
+     "salmone 2 tranci grandi",
+     "vino bianco 50 ml",
+     "succo di limone 30 ml",
+     "aglio 2 spicchi",
+     "prezzemolo",
+     "olio extravergine di oliva",
+     "sale fino"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tavolartegusto.it/ricetta/salmone-in-padella-morbido-e-succoso/",
+    "titolo": "Salmone in padella morbido e succoso (Ricetta in 6 minuti!)",
+    "ingredienti_letti": [
+     "2 tranci di salmone fresco circa 200 gr l’uno",
+     "2 cucchiai di olio extravergine",
+     "1 spicchio d’aglio",
+     "1 cucchiaio di pepe nero in grani",
+     "2 cucchiai di prezzemolo fresco tritato finemente",
+     "2 – 3 cucchiai di vino bianco secco",
+     "1 pizzico abbondate di sale"
+    ],
+    "minuti": 6,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Senza vino bianco.",
+  "casi": {}
  }
 ]
