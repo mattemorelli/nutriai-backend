@@ -1946,6 +1946,30 @@
    ],
    "max_g": 100
   },
+  "170562": {
+   "nome": "Semi di girasole",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "170556": {
+   "nome": "Semi di zucca",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 30
+  },
+  "1999630": {
+   "nome": "Bevanda di soia con calcio",
+   "pasti": [
+    "colazione",
+    "spuntino"
+   ],
+   "max_g": 250
+  },
   "2705412": {
    "nome": "Bevanda di avena",
    "pasti": [
@@ -1967,7 +1991,8 @@
    "tempeh_it": ["latte"],
    "2705391": ["latte"],
    "latte_mandorla_it": ["latte", "soia"],
-   "2705412": ["latte", "soia"]
+   "2705412": ["latte", "soia"],
+   "1999630": ["latte"]
   },
   "_fonti": "ufficiale = CREA, Dossier Linee guida 2017, cap. 10 (ripartizione dei pasti) e SINU, LARN, Standard quantitativi delle porzioni 2024. adattamento = scelta nostra approvata da Matteo il 24/12/2026 (dati/notte/REGOLE-PASTI.md).",
   "percentuali": {

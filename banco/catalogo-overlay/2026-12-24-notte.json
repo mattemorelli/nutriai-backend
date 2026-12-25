@@ -176,6 +176,124 @@
         "prezzo_fonte": "stima",
         "prezzo_aggiornato": "2026-12-25"
       }
+    },
+    "170556": {
+      "fonte": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+      "gruppo": "frutta_secca",
+      "categorie": [],
+      "campi": {
+        "name": "Seeds, pumpkin and squash seed kernels, dried",
+        "name_it": "Semi di zucca",
+        "name_en": "Pumpkin seeds",
+        "stato": "crudo",
+        "unita": "confezione",
+        "reparto": "Pantry",
+        "peso_pezzo_g": 200,
+        "categoria_impatto": "frutta_secca",
+        "kcal_100g": 559,
+        "protein_100g": 30.2,
+        "fat_100g": 49,
+        "carb_100g": 10.7,
+        "sugar_100g": 1.4,
+        "fibre_100g": 6,
+        "sat_fat_100g": 8.66,
+        "salt_100g": 0.018,
+        "calcium_mg_100g": 46,
+        "iron_mg_100g": 8.82,
+        "zinc_mg_100g": 7.81,
+        "folate_ug_dfe_100g": 58,
+        "vitamin_b12_ug_100g": 0,
+        "vitamin_d_ug_100g": 0,
+        "epa_dha_mg_100g": 0,
+        "free_sugar_g_100g": 0,
+        "free_sugar_fonte": {
+          "metodo": "Scheda USDA: semi al naturale, nessuno zucchero aggiunto."
+        },
+        "prezzo_kg": 10.99,
+        "prezzo_fonte": "stima",
+        "prezzo_aggiornato": "2026-12-25"
+      }
+    },
+    "1999630": {
+      "fonte": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+      "gruppo": "latte",
+      "categorie": [
+        "legumi",
+        "soia"
+      ],
+      "campi": {
+        "name": "Soy milk, unsweetened, plain, shelf stable",
+        "name_it": "Bevanda di soia con calcio",
+        "name_en": "Calcium-enriched soy drink",
+        "sinonimi": [
+          "latte di soia con calcio"
+        ],
+        "stato": "crudo",
+        "unita": "confezione",
+        "reparto": "Dairy & eggs",
+        "peso_pezzo_g": 1000,
+        "categoria_impatto": "latte",
+        "kcal_100g": 38,
+        "protein_100g": 3.55,
+        "fat_100g": 2.12,
+        "carb_100g": 1.29,
+        "sugar_100g": 0.56,
+        "fibre_100g": 0,
+        "sat_fat_100g": 0.314,
+        "salt_100g": 0.085,
+        "calcium_mg_100g": 101,
+        "iron_mg_100g": 0.54,
+        "zinc_mg_100g": 0.31,
+        "folate_ug_dfe_100g": 20,
+        "vitamin_b12_ug_100g": 0.39,
+        "vitamin_d_ug_100g": 0.68,
+        "epa_dha_mg_100g": 0,
+        "free_sugar_g_100g": 0.56,
+        "free_sugar_fonte": {
+          "metodo": "Tutti gli zuccheri della scheda USDA contati come liberi: limite prudente."
+        },
+        "componente_colazione": true,
+        "prezzo_kg": 1.35,
+        "prezzo_fonte": "stima",
+        "prezzo_aggiornato": "2026-12-25"
+      }
+    },
+    "170562": {
+      "fonte": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+      "gruppo": "frutta_secca",
+      "categorie": [],
+      "campi": {
+        "name": "Seeds, sunflower seed kernels, dried",
+        "name_it": "Semi di girasole",
+        "name_en": "Sunflower seeds",
+        "stato": "crudo",
+        "unita": "confezione",
+        "reparto": "Pantry",
+        "peso_pezzo_g": 200,
+        "categoria_impatto": "frutta_secca",
+        "kcal_100g": 584,
+        "protein_100g": 20.8,
+        "fat_100g": 51.5,
+        "carb_100g": 20,
+        "sugar_100g": 2.62,
+        "fibre_100g": 8.6,
+        "sat_fat_100g": 4.46,
+        "salt_100g": 0.022,
+        "calcium_mg_100g": 78,
+        "iron_mg_100g": 5.25,
+        "zinc_mg_100g": 5,
+        "folate_ug_dfe_100g": 227,
+        "vitamin_b12_ug_100g": 0,
+        "vitamin_d_ug_100g": 0,
+        "epa_dha_mg_100g": 14,
+        "free_sugar_g_100g": 0,
+        "free_sugar_fonte": {
+          "metodo": "Scheda USDA: semi al naturale, nessuno zucchero aggiunto."
+        },
+        "prezzo_kg": 6.23,
+        "prezzo_fonte": "stima",
+        "prezzo_aggiornato": "2026-12-25"
+      }
     }
   },
   "piatti": [
@@ -5052,7 +5170,7 @@
       "trasportabile": true,
       "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "estate",
+      "stagione_piatto": "sempre",
       "ingredienti": {
         "fagioli_cannellini_it": 200,
         "cipolla_rossa_it": 60,
@@ -6187,6 +6305,1058 @@
         "Pour the lactose-free milk into a wide cup and add the banana.",
         "Weigh the corn flakes, because by eye it is easy to use too many.",
         "Add the flakes at the last moment and eat at once, so they stay crisp."
+      ]
+    },
+    {
+      "name": "Muesli con yogurt greco, banana e noci",
+      "name_en": "Muesli with Greek yogurt, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "avena_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Muesli con yogurt greco, banana e semi di girasole",
+      "name_en": "Muesli with Greek yogurt, banana and sunflower seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "avena_it": 44,
+        "banana_it": 100,
+        "170562": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con yogurt greco, banana e noci",
+      "name_en": "Corn flakes with Greek yogurt, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "fiocchi_mais_sg_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con yogurt greco, banana e semi di girasole",
+      "name_en": "Corn flakes with Greek yogurt, banana and sunflower seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "fiocchi_mais_sg_it": 44,
+        "banana_it": 100,
+        "170562": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con latte senza lattosio, banana e noci",
+      "name_en": "Corn flakes with lactose-free milk, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 165,
+        "fiocchi_mais_sg_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con latte senza lattosio, banana e semi di girasole",
+      "name_en": "Corn flakes with lactose-free milk, banana and sunflower seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 165,
+        "fiocchi_mais_sg_it": 44,
+        "banana_it": 100,
+        "170562": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di soia, banana e noci",
+      "name_en": "Muesli with soy drink, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "avena_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di soia, banana e semi di girasole",
+      "name_en": "Muesli with soy drink, banana and sunflower seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "avena_it": 44,
+        "banana_it": 100,
+        "170562": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con bevanda di soia, banana e noci",
+      "name_en": "Corn flakes with soy drink, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "fiocchi_mais_sg_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con bevanda di soia, banana e semi di girasole",
+      "name_en": "Corn flakes with soy drink, banana and sunflower seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "fiocchi_mais_sg_it": 44,
+        "banana_it": 100,
+        "170562": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di avena, banana e noci",
+      "name_en": "Muesli with oat drink, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705412": 165,
+        "avena_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di avena, banana e semi di girasole",
+      "name_en": "Muesli with oat drink, banana and sunflower seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705412": 165,
+        "avena_it": 44,
+        "banana_it": 100,
+        "170562": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Muesli con yogurt di soia, banana e noci",
+      "name_en": "Muesli with soy yogurt, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "yogurt_soia_it": 125,
+        "avena_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa lo yogurt di soia in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the soy yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con yogurt di soia, banana e noci",
+      "name_en": "Corn flakes with soy yogurt, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "yogurt_soia_it": 125,
+        "fiocchi_mais_sg_it": 44,
+        "banana_it": 100,
+        "noci_it": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+        "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Versa lo yogurt di soia in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Break the walnuts by hand, so they spread well and stay crunchy.",
+        "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+        "Slice the banana, which sweetens without sugar.",
+        "Pour the soy yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Muesli con yogurt greco, mela e semi di zucca",
+      "name_en": "Muesli with Greek yogurt, apple and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "avena_it": 44,
+        "mela_it": 110,
+        "170556": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi mela e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the apple and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Muesli con yogurt greco, pera e semi di zucca",
+      "name_en": "Muesli with Greek yogurt, pear and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "avena_it": 44,
+        "pera_it": 110,
+        "170556": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi pera e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the pear into small cubes, which sweetens without sugar.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the pear and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con yogurt greco, mela e semi di zucca",
+      "name_en": "Corn flakes with Greek yogurt, apple and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "fiocchi_mais_sg_it": 46,
+        "mela_it": 100,
+        "170556": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi mela e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the apple and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con yogurt greco, pera e semi di zucca",
+      "name_en": "Corn flakes with Greek yogurt, pear and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "fiocchi_mais_sg_it": 46,
+        "pera_it": 100,
+        "170556": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+        "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+        "Aggiungi pera e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the pear into small cubes, which sweetens without sugar.",
+        "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+        "Add the pear and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con latte senza lattosio, mela e semi di zucca",
+      "name_en": "Corn flakes with lactose-free milk, apple and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 165,
+        "fiocchi_mais_sg_it": 46,
+        "mela_it": 100,
+        "170556": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+        "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi mela e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+        "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+        "Add the apple and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con latte senza lattosio, pera e semi di zucca",
+      "name_en": "Corn flakes with lactose-free milk, pear and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 165,
+        "fiocchi_mais_sg_it": 46,
+        "pera_it": 100,
+        "170556": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+        "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi pera e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the pear into small cubes, which sweetens without sugar.",
+        "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+        "Add the pear and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di soia, mela e semi di zucca",
+      "name_en": "Muesli with soy drink, apple and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "avena_it": 44,
+        "mela_it": 110,
+        "170556": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi mela e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the apple and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di soia, pera e semi di zucca",
+      "name_en": "Muesli with soy drink, pear and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "avena_it": 44,
+        "pera_it": 110,
+        "170556": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi pera e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the pear into small cubes, which sweetens without sugar.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the pear and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con bevanda di soia, mela e semi di zucca",
+      "name_en": "Corn flakes with soy drink, apple and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "fiocchi_mais_sg_it": 46,
+        "mela_it": 100,
+        "170556": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi mela e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the apple and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Fiocchi di mais con bevanda di soia, pera e semi di zucca",
+      "name_en": "Corn flakes with soy drink, pear and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 165,
+        "fiocchi_mais_sg_it": 46,
+        "pera_it": 100,
+        "170556": 20,
+        "uvetta_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+        "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi pera e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the pear into small cubes, which sweetens without sugar.",
+        "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the pear and flakes at the last moment, because once wet they soon lose their crunch."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di avena, mela e semi di zucca",
+      "name_en": "Muesli with oat drink, apple and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705412": 165,
+        "avena_it": 44,
+        "mela_it": 110,
+        "170556": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+        "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi mela e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+        "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the apple and muesli and leave for 3 min, because the oats soften without cooking."
+      ]
+    },
+    {
+      "name": "Muesli con bevanda di avena, pera e semi di zucca",
+      "name_en": "Muesli with oat drink, pear and pumpkin seeds",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705412": 165,
+        "avena_it": 44,
+        "pera_it": 110,
+        "170556": 20,
+        "uvetta_it": 20,
+        "albicocche_secche_it": 20
+      },
+      "fonte": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+      "steps": [
+        "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+        "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+        "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+        "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Aggiungi pera e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+      ],
+      "steps_en": [
+        "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+        "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+        "Cut the pear into small cubes, which sweetens without sugar.",
+        "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+        "Add the pear and muesli and leave for 3 min, because the oats soften without cooking."
       ]
     }
   ]

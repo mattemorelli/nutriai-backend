@@ -88,30 +88,44 @@ def test_limite_porta_tutti_i_gradini_alla_quota_minima(monkeypatch, catalogo_po
 
 
 TRE_O_PIU = [('glutine', 'lattosio', 'uova'), ('glutine', 'lattosio', 'uova', 'frutta_guscio')]
+UOMO = {'sesso': 'M', 'eta': 45, 'altezza_cm': 186, 'peso_kg': 92}
+
+
+# Tutti i test di sola colazione usano la ricerca vera: un piano finto non dimostra che il piano esce.
+def sola_colazione(catalogo, id_profilo, evita, kcal, *, lattosio='intolleranza', seme=101, **persona):
+    r = richiesta(id_profilo, 'solo_colazione')
+    r.update(kcal=kcal, seme=seme)
+    r['profilo'].update(kcal=kcal, **persona, vincoli=[
+        {'categoria': c, 'tipo': lattosio if c == 'lattosio' else 'allergia', 'severita': 'assoluto'} for c in evita])
+    out = df.genera_due_fasi(r, catalogo)
+    assert out['esito'] == 'piano', out.get('motivo')
+    piatti = [p for g in out['giorni'] for p in g['pasti']]
+    assert len(piatti) == 7
+    return piatti
+
+
+@pytest.mark.parametrize('evita,kcal,peso', [
+    (('glutine', 'lattosio'), 3100, 92), (('glutine', 'lattosio'), 3250, 92), (('glutine', 'lattosio'), 3600, 92),
+    (('lattosio',), 3250, 92), (('lattosio',), 4200, 92), (('glutine',), 4500, 98), (('glutine',), 5000, 98), ((), 5000, 98)])
+def test_sola_colazione_per_chi_mangia_molto(catalogo, evita, kcal, peso):
+    sola_colazione(catalogo, 'P01', evita, kcal, **{**UOMO, 'peso_kg': peso})
+
+
+@pytest.mark.parametrize('seme', [101, 202, 303])
+def test_sola_colazione_senza_glutine_e_lattosio_a_3073_kcal(catalogo, seme):
+    sola_colazione(catalogo, 'P01', ('glutine', 'lattosio'), 3073, seme=seme, **UOMO)
 
 
 @pytest.mark.parametrize('id_profilo', ['P01', 'P08', 'P10'])
-@pytest.mark.parametrize('evita', [
-    (), ('glutine',), ('uova',), ('glutine', 'lattosio'),
-    # Il test gira davvero: se un giorno il piano esce, strict lo fa diventare rosso e il segno va tolto.
-    *(pytest.param(e, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason='Aperto, da dire a Matteo: con '
-      'massimo 3 pancake a settimana la colazione non arriva alle kcal')) for e in TRE_O_PIU)])
-def test_solo_colazione_a_5000_kcal_non_e_impossibile(monkeypatch, catalogo, id_profilo, evita):
-    # Prima delle colazioni nuove nessuna superava 755 kcal: ne servono almeno 776 di media.
-    _solo_colazione(monkeypatch, catalogo, id_profilo, evita, 5000)
+@pytest.mark.parametrize('evita', [(), ('glutine',), ('uova',), ('glutine', 'lattosio'), *TRE_O_PIU], ids='-'.join)
+def test_sola_colazione_a_5000_kcal(catalogo, id_profilo, evita):
+    sola_colazione(catalogo, id_profilo, evita, 5000)
 
 
+@pytest.mark.parametrize('lattosio', ['intolleranza', 'allergia'])
 @pytest.mark.parametrize('evita', TRE_O_PIU, ids='-'.join)
-def test_solo_colazione_a_4000_kcal_anche_con_tre_o_quattro_allergie(monkeypatch, catalogo, evita):
-    _solo_colazione(monkeypatch, catalogo, 'P01', evita, 4000)
-
-
-def _solo_colazione(monkeypatch, catalogo, id_profilo, evita, kcal):
-    r = richiesta(id_profilo, 'solo_colazione')
-    r['kcal'] = kcal
-    r['profilo']['vincoli'] = [{'categoria': c, 'tipo': 'allergia', 'severita': 'assoluto'} for c in evita]
-    sostituisci_gradini(monkeypatch, lambda *_: None)
-    assert df.genera_due_fasi(r, catalogo)['esito'] == 'piano'
+def test_sola_colazione_a_4000_kcal_anche_con_tre_o_quattro_allergie(catalogo, evita, lattosio):
+    sola_colazione(catalogo, 'P01', evita, 4000, lattosio=lattosio)
 
 
 @pytest.mark.parametrize('kcal,minimo,massimo', [(3199, 0, 2), (3200, 0, 3), (3299, 0, 3), (3300, 2, 3)])

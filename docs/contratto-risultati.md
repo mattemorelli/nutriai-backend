@@ -551,6 +551,10 @@ Esempio per un valore numerico (`eta` = 17): `campo` `eta`, `valore` 17, `limite
 
 Per chi ha meno di 20 minuti a cena ed esclusioni assolute, quando è dimostrato che la cena non arriva alle sue kcal minime (`stato_ricerca` `impossibilita_dimostrata`, risposta 422). `motivo` contiene `cena_min`, `giorno`, `kcal_massime_cena`, `kcal_minime_cena`, `frase` e `frase_en`. `proposta` (`{"cena_min": 20, "attrezzi_aggiunti": ["frullatore"]}`) c'è solo se con quelle scelte è stato trovato davvero un piano. Una ricerca finita per tempo non dà mai questo codice.
 
+### `COLAZIONE_NON_BASTA` (esito `impossibile`, nessun piano)
+
+Per chi sceglie la sola colazione con esclusioni assolute, quando la ricerca vera ha dimostrato che non c'è un piano ed è dimostrato che mancano le calorie (`stato_ricerca` `impossibilita_dimostrata`, risposta 422). `motivo` contiene `criterio` (`giorno` o `media_settimanale`), `kcal_massime_colazione`, `kcal_minime_colazione`, `frase` e `frase_en`. Nessuna proposta. Una ricerca finita per tempo non dà mai questo codice.
+
 ### `GRAVE_SOTTOPESO_MEDICO` (esito `impossibile`, nessun piano)
 
 Con BMI sotto 16 il generatore non prepara un piano e consiglia un medico, con tono gentile. `stato_ricerca` vale `nessun_piano`, `giorni` è vuoto.

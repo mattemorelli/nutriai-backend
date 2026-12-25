@@ -247,9 +247,9 @@ def test_prezzi_normalizzati_a_0_9116(budget):
     aggiornamenti = json.loads((budget.DATI / 'aggiornamenti.json').read_text())
     liquide = {'173469', 'aceto_balsamico_it', 'aceto_vino_it', 'vino_bianco_it'}
     con_kg = [fid for fid, r in aggiornamenti.items() if 'eur_per_kg' in r]
-    # pasta senza glutine e latte senza lattosio (24/12), bevanda di avena e avocado (25/12)
-    assert {'168899', '2705391', '2705412', '171705'} <= set(con_kg)
-    assert len(con_kg) == 59 and not liquide & set(con_kg)
+    # pasta senza glutine e latte senza lattosio (24/12), bevanda di avena, avocado, semi e soia con calcio (25/12)
+    assert {'168899', '2705391', '2705412', '171705', '170562', '170556', '1999630'} <= set(con_kg)
+    assert len(con_kg) == 62 and not liquide & set(con_kg)
     for fid in con_kg:
         r = aggiornamenti[fid]
         assert r['normalizzazione'] == 0.9116, fid

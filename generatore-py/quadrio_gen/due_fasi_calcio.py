@@ -21,7 +21,7 @@ _INIZIO_CLI = time.monotonic() if __name__ == '__main__' else None
 
 from ortools.sat.python import cp_model
 
-from . import ab, budget_ab, capacita_ab, cena_breve, ricerca_campione, ricerca_riparazione, servizio_ab, solve_scadenza
+from . import ab, budget_ab, capacita_ab, cena_breve, colazione_corta, ricerca_campione, ricerca_riparazione, servizio_ab, solve_scadenza
 from .calendario import FLAG_QUOTA_MINIMA, FLAG_SPUNTINI_PASTI_SCELTI, da_profilo, normalizza
 from .catalogo import Catalogo, carica
 from .punto_verificato_ab import verifica as completa_scelte
@@ -823,6 +823,11 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
             out = _nessun_menu_compatibile(request, inizio, minima_provata=True)
             if capacita_esaurita:
                 out['motivo'].update(status='IMPOSSIBILE_CAPACITA', chiusura='impossibile_capacita')
+            elif not variante and not lineare and cat0 is not None and colazione_corta.da_controllare(request):
+                fine_prova = min(deadline, time.monotonic() + colazione_corta.TEMPO_PROVA_S)
+                corta = colazione_corta.avviso(request, cat0, inizio, fine_prova)
+                if corta is not None:
+                    return corta
         if status == 'IMPOSSIBILE_CAPACITA':
             out['motivo']['capacita_per_gradino'] = {
                 f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini

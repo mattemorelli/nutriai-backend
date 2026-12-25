@@ -12,7 +12,8 @@
   "latte_mandorla_it": {"nome": "Latte di mandorla", "per": ["latte", "soia"]},
   "168899": {"nome": "Pasta senza glutine", "per": ["glutine"]},
   "pane_senza_glutine_it": {"nome": "Pane senza glutine", "per": ["glutine"]},
-  "fette_biscottate_sg_it": {"nome": "Fette biscottate senza glutine", "per": ["glutine"]}
+  "fette_biscottate_sg_it": {"nome": "Fette biscottate senza glutine", "per": ["glutine"]},
+  "1999630": {"nome": "Bevanda di soia con calcio", "per": ["latte"]}
  },
  "componenti_colazione": {
   "167557": {"nome": "Gallette di riso sesamo", "per": "tutti"},
@@ -66,7 +67,8 @@
   "yogurt_soia_it": {"nome": "Yogurt di soia", "per": ["latte"]},
   "fette_biscottate_sg_it": {"nome": "Fette biscottate senza glutine", "per": ["glutine"]},
   "2705391": {"nome": "Latte senza lattosio", "per": ["latte"]},
-  "2705412": {"nome": "Bevanda di avena", "per": ["latte", "soia"]}
+  "2705412": {"nome": "Bevanda di avena", "per": ["latte", "soia"]},
+  "1999630": {"nome": "Bevanda di soia con calcio", "per": ["latte"]}
  },
  "piatti": {
   "0b5b56ac-97ba-5480-b960-b64e5424be26": {"nome": "Insalata di avocado e pomodorini", "per": "tutti"},
@@ -606,6 +608,32 @@
   "f43837cc-1f70-59f6-934f-160be49f5fb4": {"nome": "Insalata di funghi e parmigiano", "per": "tutti"},
   "c09d7ad9-cc3f-5e95-baac-400446368e85": {"nome": "Yogurt greco con avena, banana e cioccolato", "per": "tutti"},
   "44c0eee8-faf8-5223-b2a2-1378742eb1b5": {"nome": "Latte con fiocchi di mais e banana", "per": "tutti"},
-  "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705": {"nome": "Latte senza lattosio con fiocchi di mais e banana", "per": ["latte"]}
+  "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705": {"nome": "Latte senza lattosio con fiocchi di mais e banana", "per": ["latte"]},
+  "1c3979aa-9206-5964-b27e-c65d6f7cbe41": {"nome": "Muesli con yogurt greco, banana e noci", "per": "tutti"},
+  "3ef95513-36cb-5406-9e9b-7eeb5186eb7c": {"nome": "Muesli con yogurt greco, banana e semi di girasole", "per": "tutti"},
+  "7738f3e9-75eb-58c3-bd71-6dca37abea37": {"nome": "Fiocchi di mais con yogurt greco, banana e noci", "per": ["glutine"]},
+  "d7cfda88-11ec-5a55-b618-31df8d348117": {"nome": "Fiocchi di mais con yogurt greco, banana e semi di girasole", "per": ["glutine"]},
+  "74211d21-1131-5389-9760-47c8e0ae10f4": {"nome": "Fiocchi di mais con latte senza lattosio, banana e noci", "per": ["glutine", "latte"]},
+  "cf15d2e1-a5a4-517e-8e2b-3d4253e69047": {"nome": "Fiocchi di mais con latte senza lattosio, banana e semi di girasole", "per": ["glutine", "latte"]},
+  "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc": {"nome": "Muesli con bevanda di soia, banana e noci", "per": ["latte"]},
+  "62c74844-6c3d-5560-9837-2523785d14bc": {"nome": "Muesli con bevanda di soia, banana e semi di girasole", "per": ["latte"]},
+  "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a": {"nome": "Fiocchi di mais con bevanda di soia, banana e noci", "per": ["glutine", "latte"]},
+  "bea6a87f-9090-55b7-96d7-5de74222183a": {"nome": "Fiocchi di mais con bevanda di soia, banana e semi di girasole", "per": ["glutine", "latte"]},
+  "87f81a03-be3c-5fb1-88b2-a075a8f5678c": {"nome": "Muesli con bevanda di avena, banana e noci", "per": ["latte", "soia"]},
+  "47ea50c8-7c14-5da5-a23b-5150c495e50d": {"nome": "Muesli con bevanda di avena, banana e semi di girasole", "per": ["latte", "soia"]},
+  "8ed78867-70c2-5f0c-bfe7-539edf8370a5": {"nome": "Muesli con yogurt di soia, banana e noci", "per": ["latte"]},
+  "53e9fc55-05ff-5a90-9055-199a069f1b38": {"nome": "Fiocchi di mais con yogurt di soia, banana e noci", "per": ["glutine", "latte"]},
+  "33598689-7da6-510a-afd8-2c2832a16755": {"nome": "Muesli con yogurt greco, mela e semi di zucca", "per": "tutti"},
+  "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe": {"nome": "Muesli con yogurt greco, pera e semi di zucca", "per": "tutti"},
+  "18e38f10-3b38-5960-a5aa-d3bfb5afb83b": {"nome": "Fiocchi di mais con yogurt greco, mela e semi di zucca", "per": ["glutine"]},
+  "298b4a03-1d8c-59d7-a8d0-34da7c35226e": {"nome": "Fiocchi di mais con yogurt greco, pera e semi di zucca", "per": ["glutine"]},
+  "fa2146cf-abe7-5951-8fe4-e48b840c84d8": {"nome": "Fiocchi di mais con latte senza lattosio, mela e semi di zucca", "per": ["glutine", "latte"]},
+  "dbf91a3b-9656-54d7-8e1d-363d53d26ec6": {"nome": "Fiocchi di mais con latte senza lattosio, pera e semi di zucca", "per": ["glutine", "latte"]},
+  "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873": {"nome": "Muesli con bevanda di soia, mela e semi di zucca", "per": ["latte"]},
+  "71123168-c2e8-53a1-aecc-5db04a34a7e2": {"nome": "Muesli con bevanda di soia, pera e semi di zucca", "per": ["latte"]},
+  "2659a784-4982-5d0e-9d67-1a7bec56002e": {"nome": "Fiocchi di mais con bevanda di soia, mela e semi di zucca", "per": ["glutine", "latte"]},
+  "d99f202e-5fe9-5267-8b49-b883dec76e87": {"nome": "Fiocchi di mais con bevanda di soia, pera e semi di zucca", "per": ["glutine", "latte"]},
+  "366497f2-b51e-5f48-8d8d-0b14acf58127": {"nome": "Muesli con bevanda di avena, mela e semi di zucca", "per": ["latte", "soia"]},
+  "64ef9700-0f1b-53d8-ae4c-a114af39e0a7": {"nome": "Muesli con bevanda di avena, pera e semi di zucca", "per": ["latte", "soia"]}
  }
 }

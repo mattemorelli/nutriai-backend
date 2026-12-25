@@ -62,7 +62,7 @@
         "zinc_mg_100g",
         "zinc_mg_100g_stimato"
       ],
-      "conteggio": 236,
+      "conteggio": 239,
       "chiavi_distinte": 232,
       "righe": [
         {
@@ -25677,6 +25677,317 @@
           "vitamin_d_ug_100g_stimato": false,
           "zinc_mg_100g": 0.64,
           "zinc_mg_100g_stimato": false
+        },
+        {
+          "acqua_l_per_kg": null,
+          "aliases": [],
+          "calcium_mg_100g": 46,
+          "calcium_mg_100g_stimato": false,
+          "carb_100g": 10.7,
+          "categoria_impatto": "frutta_secca",
+          "co2_kg_per_kg": null,
+          "componente_colazione": false,
+          "componente_colazione_motivo": null,
+          "epa_dha_mg_100g": 0,
+          "epa_dha_mg_100g_stimato": false,
+          "escluso_dati_non_verificabili": null,
+          "fat_100g": 49,
+          "fibre_100g": 6,
+          "folate_ug_dfe_100g": 58,
+          "folate_ug_dfe_100g_stimato": false,
+          "fonte_ambientale": null,
+          "free_sugar_fonte": {
+            "metodo": "Scheda USDA: semi al naturale, nessuno zucchero aggiunto."
+          },
+          "free_sugar_g_100g": 0,
+          "free_sugar_g_100g_stimato": false,
+          "green_score": null,
+          "id": "170556",
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "iron_mg_100g": 8.82,
+          "iron_mg_100g_stimato": false,
+          "kcal_100g": 559,
+          "macro_non_verificabili": null,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "USDA FDC 170556",
+              "codice_origine": "170556",
+              "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+              "stimato": false
+            },
+            "iron_mg_100g": {
+              "fonte": "USDA FDC 170556",
+              "codice_origine": "170556",
+              "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+              "stimato": false
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA FDC 170556",
+              "codice_origine": "170556",
+              "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+              "stimato": false
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA FDC 170556",
+              "codice_origine": "170556",
+              "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+              "stimato": false
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA FDC 170556",
+              "codice_origine": "170556",
+              "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+              "stimato": false
+            },
+            "vitamin_d_ug_100g": {
+              "fonte": "USDA FDC 170556",
+              "codice_origine": "170556",
+              "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+              "stimato": false
+            },
+            "epa_dha_mg_100g": {
+              "fonte": "USDA FDC 170556",
+              "codice_origine": "170556",
+              "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+              "stimato": false
+            }
+          },
+          "name": "Seeds, pumpkin and squash seed kernels, dried",
+          "name_en": "Pumpkin seeds",
+          "name_it": "Semi di zucca",
+          "peso_pezzo_g": 200,
+          "prezzo_aggiornato": "2026-12-25",
+          "prezzo_fonte": "stima",
+          "prezzo_kg": 10.99,
+          "protein_100g": 30.2,
+          "reparto": "Pantry",
+          "salt_100g": 0.018,
+          "salt_100g_fonte": null,
+          "salt_100g_stimato": false,
+          "sat_fat_100g": 8.66,
+          "sat_fat_stimato": false,
+          "sinonimi": [],
+          "slug": null,
+          "source": "USDA",
+          "stato": "crudo",
+          "sugar_100g": 1.4,
+          "unita": "confezione",
+          "updated_at": null,
+          "vitamin_b12_ug_100g": 0,
+          "vitamin_b12_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": 0,
+          "vitamin_d_ug_100g_stimato": false,
+          "zinc_mg_100g": 7.81,
+          "zinc_mg_100g_stimato": false
+        },
+        {
+          "acqua_l_per_kg": null,
+          "aliases": [],
+          "calcium_mg_100g": 101,
+          "calcium_mg_100g_stimato": false,
+          "carb_100g": 1.29,
+          "categoria_impatto": "latte",
+          "co2_kg_per_kg": null,
+          "componente_colazione": true,
+          "componente_colazione_motivo": null,
+          "epa_dha_mg_100g": 0,
+          "epa_dha_mg_100g_stimato": false,
+          "escluso_dati_non_verificabili": null,
+          "fat_100g": 2.12,
+          "fibre_100g": 0,
+          "folate_ug_dfe_100g": 20,
+          "folate_ug_dfe_100g_stimato": false,
+          "fonte_ambientale": null,
+          "free_sugar_fonte": {
+            "metodo": "Tutti gli zuccheri della scheda USDA contati come liberi: limite prudente."
+          },
+          "free_sugar_g_100g": 0.56,
+          "free_sugar_g_100g_stimato": false,
+          "green_score": null,
+          "id": "1999630",
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "iron_mg_100g": 0.54,
+          "iron_mg_100g_stimato": false,
+          "kcal_100g": 38,
+          "macro_non_verificabili": null,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "USDA FDC 1999630",
+              "codice_origine": "1999630",
+              "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+              "stimato": false
+            },
+            "iron_mg_100g": {
+              "fonte": "USDA FDC 1999630",
+              "codice_origine": "1999630",
+              "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+              "stimato": false
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA FDC 1999630",
+              "codice_origine": "1999630",
+              "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+              "stimato": false
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA FDC 1999630",
+              "codice_origine": "1999630",
+              "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+              "stimato": false
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA FDC 1999630",
+              "codice_origine": "1999630",
+              "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+              "stimato": false
+            },
+            "vitamin_d_ug_100g": {
+              "fonte": "USDA FDC 1999630",
+              "codice_origine": "1999630",
+              "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+              "stimato": false
+            },
+            "epa_dha_mg_100g": {
+              "fonte": "USDA FDC 1999630",
+              "codice_origine": "1999630",
+              "url": "https://fdc.nal.usda.gov/food-details/1999630/nutrients",
+              "stimato": false
+            }
+          },
+          "name": "Soy milk, unsweetened, plain, shelf stable",
+          "name_en": "Calcium-enriched soy drink",
+          "name_it": "Bevanda di soia con calcio",
+          "peso_pezzo_g": 1000,
+          "prezzo_aggiornato": "2026-12-25",
+          "prezzo_fonte": "stima",
+          "prezzo_kg": 1.35,
+          "protein_100g": 3.55,
+          "reparto": "Dairy & eggs",
+          "salt_100g": 0.085,
+          "salt_100g_fonte": null,
+          "salt_100g_stimato": false,
+          "sat_fat_100g": 0.314,
+          "sat_fat_stimato": false,
+          "sinonimi": [
+            "latte di soia con calcio"
+          ],
+          "slug": null,
+          "source": "USDA",
+          "stato": "crudo",
+          "sugar_100g": 0.56,
+          "unita": "confezione",
+          "updated_at": null,
+          "vitamin_b12_ug_100g": 0.39,
+          "vitamin_b12_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": 0.68,
+          "vitamin_d_ug_100g_stimato": false,
+          "zinc_mg_100g": 0.31,
+          "zinc_mg_100g_stimato": false
+        },
+        {
+          "acqua_l_per_kg": null,
+          "aliases": [],
+          "calcium_mg_100g": 78,
+          "calcium_mg_100g_stimato": false,
+          "carb_100g": 20,
+          "categoria_impatto": "frutta_secca",
+          "co2_kg_per_kg": null,
+          "componente_colazione": false,
+          "componente_colazione_motivo": null,
+          "epa_dha_mg_100g": 14,
+          "epa_dha_mg_100g_stimato": false,
+          "escluso_dati_non_verificabili": null,
+          "fat_100g": 51.5,
+          "fibre_100g": 8.6,
+          "folate_ug_dfe_100g": 227,
+          "folate_ug_dfe_100g_stimato": false,
+          "fonte_ambientale": null,
+          "free_sugar_fonte": {
+            "metodo": "Scheda USDA: semi al naturale, nessuno zucchero aggiunto."
+          },
+          "free_sugar_g_100g": 0,
+          "free_sugar_g_100g_stimato": false,
+          "green_score": null,
+          "id": "170562",
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "iron_mg_100g": 5.25,
+          "iron_mg_100g_stimato": false,
+          "kcal_100g": 584,
+          "macro_non_verificabili": null,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "USDA FDC 170562",
+              "codice_origine": "170562",
+              "url": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+              "stimato": false
+            },
+            "iron_mg_100g": {
+              "fonte": "USDA FDC 170562",
+              "codice_origine": "170562",
+              "url": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+              "stimato": false
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA FDC 170562",
+              "codice_origine": "170562",
+              "url": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+              "stimato": false
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA FDC 170562",
+              "codice_origine": "170562",
+              "url": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+              "stimato": false
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA FDC 170562",
+              "codice_origine": "170562",
+              "url": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+              "stimato": false
+            },
+            "vitamin_d_ug_100g": {
+              "fonte": "USDA FDC 170562",
+              "codice_origine": "170562",
+              "url": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+              "stimato": false
+            },
+            "epa_dha_mg_100g": {
+              "fonte": "USDA FDC 170562",
+              "codice_origine": "170562",
+              "url": "https://fdc.nal.usda.gov/food-details/170562/nutrients",
+              "stimato": false
+            }
+          },
+          "name": "Seeds, sunflower seed kernels, dried",
+          "name_en": "Sunflower seeds",
+          "name_it": "Semi di girasole",
+          "peso_pezzo_g": 200,
+          "prezzo_aggiornato": "2026-12-25",
+          "prezzo_fonte": "stima",
+          "prezzo_kg": 6.23,
+          "protein_100g": 20.8,
+          "reparto": "Pantry",
+          "salt_100g": 0.022,
+          "salt_100g_fonte": null,
+          "salt_100g_stimato": false,
+          "sat_fat_100g": 4.46,
+          "sat_fat_stimato": false,
+          "sinonimi": [],
+          "slug": null,
+          "source": "USDA",
+          "stato": "crudo",
+          "sugar_100g": 2.62,
+          "unita": "confezione",
+          "updated_at": null,
+          "vitamin_b12_ug_100g": 0,
+          "vitamin_b12_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": 0,
+          "vitamin_d_ug_100g_stimato": false,
+          "zinc_mg_100g": 5,
+          "zinc_mg_100g_stimato": false
         }
       ]
     },
@@ -25723,7 +26034,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 538,
+      "conteggio": 564,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -52551,7 +52862,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "estate"
+          "stagione_piatto": "sempre"
         },
         {
           "alt_dish_id": null,
@@ -54162,6 +54473,1488 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "1c3979aa-9206-5964-b27e-c65d6f7cbe41",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con yogurt greco, banana e noci",
+          "name_en": "Muesli with Greek yogurt, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con yogurt greco, banana e semi di girasole",
+          "name_en": "Muesli with Greek yogurt, banana and sunflower seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "7738f3e9-75eb-58c3-bd71-6dca37abea37",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con yogurt greco, banana e noci",
+          "name_en": "Corn flakes with Greek yogurt, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con yogurt greco, banana e semi di girasole",
+          "name_en": "Corn flakes with Greek yogurt, banana and sunflower seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "74211d21-1131-5389-9760-47c8e0ae10f4",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con latte senza lattosio, banana e noci",
+          "name_en": "Corn flakes with lactose-free milk, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con latte senza lattosio, banana e semi di girasole",
+          "name_en": "Corn flakes with lactose-free milk, banana and sunflower seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di soia, banana e noci",
+          "name_en": "Muesli with soy drink, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "62c74844-6c3d-5560-9837-2523785d14bc",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di soia, banana e semi di girasole",
+          "name_en": "Muesli with soy drink, banana and sunflower seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con bevanda di soia, banana e noci",
+          "name_en": "Corn flakes with soy drink, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con bevanda di soia, banana e semi di girasole",
+          "name_en": "Corn flakes with soy drink, banana and sunflower seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "87f81a03-be3c-5fb1-88b2-a075a8f5678c",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di avena, banana e noci",
+          "name_en": "Muesli with oat drink, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di avena, banana e semi di girasole",
+          "name_en": "Muesli with oat drink, banana and sunflower seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di girasole, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di girasole in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the sunflower seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and sunflower seeds in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "8ed78867-70c2-5f0c-bfe7-539edf8370a5",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con yogurt di soia, banana e noci",
+          "name_en": "Muesli with soy yogurt, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di avena, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa lo yogurt di soia in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi banana e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the oats, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the soy yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the banana and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "53e9fc55-05ff-5a90-9055-199a069f1b38",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con yogurt di soia, banana e noci",
+          "name_en": "Corn flakes with soy yogurt, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Spezzetta le noci con le mani, così si distribuiscono bene e restano croccanti.",
+            "Mescola fiocchi di mais, uvetta e noci in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Versa lo yogurt di soia in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi banana e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Break the walnuts by hand, so they spread well and stay crunchy.",
+            "Mix the corn flakes, raisins and walnuts in a bowl, so every spoonful has a bit of everything.",
+            "Slice the banana, which sweetens without sugar.",
+            "Pour the soy yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the banana and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "33598689-7da6-510a-afd8-2c2832a16755",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con yogurt greco, mela e semi di zucca",
+          "name_en": "Muesli with Greek yogurt, apple and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi mela e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the apple and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con yogurt greco, pera e semi di zucca",
+          "name_en": "Muesli with Greek yogurt, pear and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi pera e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the pear into small cubes, which sweetens without sugar.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the pear and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "18e38f10-3b38-5960-a5aa-d3bfb5afb83b",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con yogurt greco, mela e semi di zucca",
+          "name_en": "Corn flakes with Greek yogurt, apple and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi mela e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the apple and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "298b4a03-1d8c-59d7-a8d0-34da7c35226e",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con yogurt greco, pera e semi di zucca",
+          "name_en": "Corn flakes with Greek yogurt, pear and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+            "Versa lo yogurt greco in una tazza larga e mescola 1 min, così torna cremoso.",
+            "Aggiungi pera e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the pear into small cubes, which sweetens without sugar.",
+            "Pour the Greek yogurt into a wide bowl and stir for 1 min, so it turns creamy again.",
+            "Add the pear and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "fa2146cf-abe7-5951-8fe4-e48b840c84d8",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con latte senza lattosio, mela e semi di zucca",
+          "name_en": "Corn flakes with lactose-free milk, apple and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+            "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi mela e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+            "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+            "Add the apple and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "dbf91a3b-9656-54d7-8e1d-363d53d26ec6",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con latte senza lattosio, pera e semi di zucca",
+          "name_en": "Corn flakes with lactose-free milk, pear and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+            "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi pera e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the pear into small cubes, which sweetens without sugar.",
+            "Pour the lactose-free milk into a wide bowl, cold or just warm as you prefer.",
+            "Add the pear and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di soia, mela e semi di zucca",
+          "name_en": "Muesli with soy drink, apple and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi mela e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the apple and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di soia, pera e semi di zucca",
+          "name_en": "Muesli with soy drink, pear and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi pera e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the pear into small cubes, which sweetens without sugar.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the pear and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "2659a784-4982-5d0e-9d67-1a7bec56002e",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con bevanda di soia, mela e semi di zucca",
+          "name_en": "Corn flakes with soy drink, apple and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi mela e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the apple and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "d99f202e-5fe9-5267-8b49-b883dec76e87",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Fiocchi di mais con bevanda di soia, pera e semi di zucca",
+          "name_en": "Corn flakes with soy drink, pear and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di mais, uvetta e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+            "Versa la bevanda di soia in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi pera e fiocchi all'ultimo momento, perché bagnati perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the corn flakes, raisins and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the pear into small cubes, which sweetens without sugar.",
+            "Pour the soy drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the pear and flakes at the last moment, because once wet they soon lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di avena, mela e semi di zucca",
+          "name_en": "Muesli with oat drink, apple and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la mela a cubetti piccoli, così è facile da mangiare con il cucchiaio.",
+            "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi mela e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the apple into small cubes, so it is easy to eat with a spoon.",
+            "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the apple and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Muesli con bevanda di avena, pera e semi di zucca",
+          "name_en": "Muesli with oat drink, pear and pumpkin seeds",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa i semi di zucca, perché a occhio se ne mettono facilmente troppi.",
+            "Mescola fiocchi di avena, uvetta, albicocche secche a pezzetti e semi di zucca in una ciotola, perché così ogni cucchiaiata ha un po' di tutto.",
+            "Taglia la pera a cubetti piccoli, che dolcifica senza zucchero.",
+            "Versa la bevanda di avena in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Aggiungi pera e muesli e lascia riposare 3 min, perché l'avena si ammorbidisce senza cottura."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the pumpkin seeds, because by eye it is easy to use too many.",
+            "Mix the oats, raisins, chopped dried apricots and pumpkin seeds in a bowl, so every spoonful has a bit of everything.",
+            "Cut the pear into small cubes, which sweetens without sugar.",
+            "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
+            "Add the pear and muesli and leave for 3 min, because the oats soften without cooking."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -54890,7 +56683,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 2076,
+      "conteggio": 2218,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -65272,6 +67065,716 @@
           "dish_id": "f9a2ec95-a5aa-5bd1-8d09-ff27780a5705",
           "food_id": "banana_it",
           "grams": 100
+        },
+        {
+          "dish_id": "1c3979aa-9206-5964-b27e-c65d6f7cbe41",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "1c3979aa-9206-5964-b27e-c65d6f7cbe41",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "1c3979aa-9206-5964-b27e-c65d6f7cbe41",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "1c3979aa-9206-5964-b27e-c65d6f7cbe41",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "1c3979aa-9206-5964-b27e-c65d6f7cbe41",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+          "food_id": "170562",
+          "grams": 20
+        },
+        {
+          "dish_id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "7738f3e9-75eb-58c3-bd71-6dca37abea37",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "7738f3e9-75eb-58c3-bd71-6dca37abea37",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "7738f3e9-75eb-58c3-bd71-6dca37abea37",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "7738f3e9-75eb-58c3-bd71-6dca37abea37",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "7738f3e9-75eb-58c3-bd71-6dca37abea37",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+          "food_id": "170562",
+          "grams": 20
+        },
+        {
+          "dish_id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "74211d21-1131-5389-9760-47c8e0ae10f4",
+          "food_id": "2705391",
+          "grams": 165
+        },
+        {
+          "dish_id": "74211d21-1131-5389-9760-47c8e0ae10f4",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "74211d21-1131-5389-9760-47c8e0ae10f4",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "74211d21-1131-5389-9760-47c8e0ae10f4",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "74211d21-1131-5389-9760-47c8e0ae10f4",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+          "food_id": "2705391",
+          "grams": 165
+        },
+        {
+          "dish_id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+          "food_id": "170562",
+          "grams": 20
+        },
+        {
+          "dish_id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "62c74844-6c3d-5560-9837-2523785d14bc",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "62c74844-6c3d-5560-9837-2523785d14bc",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "62c74844-6c3d-5560-9837-2523785d14bc",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "62c74844-6c3d-5560-9837-2523785d14bc",
+          "food_id": "170562",
+          "grams": 20
+        },
+        {
+          "dish_id": "62c74844-6c3d-5560-9837-2523785d14bc",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "62c74844-6c3d-5560-9837-2523785d14bc",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+          "food_id": "170562",
+          "grams": 20
+        },
+        {
+          "dish_id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "87f81a03-be3c-5fb1-88b2-a075a8f5678c",
+          "food_id": "2705412",
+          "grams": 165
+        },
+        {
+          "dish_id": "87f81a03-be3c-5fb1-88b2-a075a8f5678c",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "87f81a03-be3c-5fb1-88b2-a075a8f5678c",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "87f81a03-be3c-5fb1-88b2-a075a8f5678c",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "87f81a03-be3c-5fb1-88b2-a075a8f5678c",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+          "food_id": "2705412",
+          "grams": 165
+        },
+        {
+          "dish_id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+          "food_id": "170562",
+          "grams": 20
+        },
+        {
+          "dish_id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "8ed78867-70c2-5f0c-bfe7-539edf8370a5",
+          "food_id": "yogurt_soia_it",
+          "grams": 125
+        },
+        {
+          "dish_id": "8ed78867-70c2-5f0c-bfe7-539edf8370a5",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "8ed78867-70c2-5f0c-bfe7-539edf8370a5",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "8ed78867-70c2-5f0c-bfe7-539edf8370a5",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "8ed78867-70c2-5f0c-bfe7-539edf8370a5",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "53e9fc55-05ff-5a90-9055-199a069f1b38",
+          "food_id": "yogurt_soia_it",
+          "grams": 125
+        },
+        {
+          "dish_id": "53e9fc55-05ff-5a90-9055-199a069f1b38",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "53e9fc55-05ff-5a90-9055-199a069f1b38",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "53e9fc55-05ff-5a90-9055-199a069f1b38",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "53e9fc55-05ff-5a90-9055-199a069f1b38",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "33598689-7da6-510a-afd8-2c2832a16755",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "33598689-7da6-510a-afd8-2c2832a16755",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "33598689-7da6-510a-afd8-2c2832a16755",
+          "food_id": "mela_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "33598689-7da6-510a-afd8-2c2832a16755",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "33598689-7da6-510a-afd8-2c2832a16755",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "33598689-7da6-510a-afd8-2c2832a16755",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+          "food_id": "pera_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "18e38f10-3b38-5960-a5aa-d3bfb5afb83b",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "18e38f10-3b38-5960-a5aa-d3bfb5afb83b",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "18e38f10-3b38-5960-a5aa-d3bfb5afb83b",
+          "food_id": "mela_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "18e38f10-3b38-5960-a5aa-d3bfb5afb83b",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "18e38f10-3b38-5960-a5aa-d3bfb5afb83b",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "298b4a03-1d8c-59d7-a8d0-34da7c35226e",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "298b4a03-1d8c-59d7-a8d0-34da7c35226e",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "298b4a03-1d8c-59d7-a8d0-34da7c35226e",
+          "food_id": "pera_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "298b4a03-1d8c-59d7-a8d0-34da7c35226e",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "298b4a03-1d8c-59d7-a8d0-34da7c35226e",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "fa2146cf-abe7-5951-8fe4-e48b840c84d8",
+          "food_id": "2705391",
+          "grams": 165
+        },
+        {
+          "dish_id": "fa2146cf-abe7-5951-8fe4-e48b840c84d8",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "fa2146cf-abe7-5951-8fe4-e48b840c84d8",
+          "food_id": "mela_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "fa2146cf-abe7-5951-8fe4-e48b840c84d8",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "fa2146cf-abe7-5951-8fe4-e48b840c84d8",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "dbf91a3b-9656-54d7-8e1d-363d53d26ec6",
+          "food_id": "2705391",
+          "grams": 165
+        },
+        {
+          "dish_id": "dbf91a3b-9656-54d7-8e1d-363d53d26ec6",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "dbf91a3b-9656-54d7-8e1d-363d53d26ec6",
+          "food_id": "pera_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "dbf91a3b-9656-54d7-8e1d-363d53d26ec6",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "dbf91a3b-9656-54d7-8e1d-363d53d26ec6",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+          "food_id": "mela_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+          "food_id": "pera_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "2659a784-4982-5d0e-9d67-1a7bec56002e",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "2659a784-4982-5d0e-9d67-1a7bec56002e",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "2659a784-4982-5d0e-9d67-1a7bec56002e",
+          "food_id": "mela_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "2659a784-4982-5d0e-9d67-1a7bec56002e",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "2659a784-4982-5d0e-9d67-1a7bec56002e",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "d99f202e-5fe9-5267-8b49-b883dec76e87",
+          "food_id": "1999630",
+          "grams": 165
+        },
+        {
+          "dish_id": "d99f202e-5fe9-5267-8b49-b883dec76e87",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "d99f202e-5fe9-5267-8b49-b883dec76e87",
+          "food_id": "pera_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "d99f202e-5fe9-5267-8b49-b883dec76e87",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "d99f202e-5fe9-5267-8b49-b883dec76e87",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+          "food_id": "2705412",
+          "grams": 165
+        },
+        {
+          "dish_id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+          "food_id": "mela_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+          "food_id": "2705412",
+          "grams": 165
+        },
+        {
+          "dish_id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+          "food_id": "pera_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+          "food_id": "170556",
+          "grams": 20
+        },
+        {
+          "dish_id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+          "food_id": "uvetta_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+          "food_id": "albicocche_secche_it",
+          "grams": 20
         }
       ]
     },
@@ -65650,7 +68153,7 @@
         "categoria",
         "food_id"
       ],
-      "conteggio": 159,
+      "conteggio": 161,
       "chiavi_distinte": 156,
       "righe": [
         {
@@ -66288,6 +68791,14 @@
         {
           "categoria": "glutine",
           "food_id": "2705412"
+        },
+        {
+          "categoria": "legumi",
+          "food_id": "1999630"
+        },
+        {
+          "categoria": "soia",
+          "food_id": "1999630"
         }
       ]
     },

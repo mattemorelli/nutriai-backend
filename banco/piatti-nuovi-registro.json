@@ -3392,26 +3392,6 @@
   "al_suo_posto": "Crespelle di riso con ricotta e marmellata"
  },
  {
-  "id": "5acabc4e-bf88-53b7-97db-cf1ff102d22e",
-  "nome": "Fiocchi di mais con latte di soia, pere e uvetta",
-  "esito": "tolto",
-  "motivo": "La fonte parla di yogurt; doppione di «Cereali con latte di soia».",
-  "fonti": [],
-  "differenze": "",
-  "casi": {},
-  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/incucinadaeva/yogurt-greco-e-cereali-integrali/"
- },
- {
-  "id": "84676e92-89fd-5b8b-8196-9f74453adb98",
-  "nome": "Fiocchi di mais con yogurt di soia, banana e uvetta",
-  "esito": "tolto",
-  "motivo": "Stesso piatto di un altro con nome diverso.",
-  "fonti": [],
-  "differenze": "",
-  "casi": {},
-  "fonte_dichiarata_prima": "https://blog.giallozafferano.it/msp/yogurt-con-avena-croccante-e-frutta/"
- },
- {
   "id": "7c97b5c1-721e-5041-af86-a842a3986755",
   "nome": "Frittelle di mele e uvetta con farina di riso",
   "esito": "tolto",
@@ -8524,5 +8504,1673 @@
   "differenze": "La prima fonte dà latte, avena e miele con la banana fra le aggiunte; la seconda latte, avena e una banana con semi di chia, noci e cioccolato: noi teniamo solo latte, avena e banana. L'avena riposa 3 minuti invece di una notte. Latte senza lattosio al posto del latte.",
   "casi": {},
   "spiegazione": "I minuti delle fonti comprendono il riposo in frigorifero o la preparazione di più porzioni; qui non si cuoce niente."
+ },
+ {
+  "id": "1c3979aa-9206-5964-b27e-c65d6f7cbe41",
+  "nome": "Muesli con yogurt greco, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi mangia molto: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "3ef95513-36cb-5406-9e9b-7eeb5186eb7c",
+  "nome": "Muesli con yogurt greco, banana e semi di girasole",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi mangia molto: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.kikakitchen.com/cucina-economica-19-giugno-2025-ricetta-muesli-fatto-in-casa-di-csaba/",
+    "titolo": "Cucina economica, 19 giugno 2025 – Ricetta muesli fatto in casa di Csaba",
+    "ingredienti_letti": [
+     "30 g di semi di girasole",
+     "30 g di semi di zucca",
+     "20 g di semi di lino",
+     "20 g di semi di sesamo",
+     "200 g di cereali in fiocchi (a scelta)",
+     "50 g di uvetta",
+     "30 g di cocco essiccato",
+     "50 g di albicocche secche"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "7738f3e9-75eb-58c3-bd71-6dca37abea37",
+  "nome": "Fiocchi di mais con yogurt greco, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "d7cfda88-11ec-5a55-b618-31df8d348117",
+  "nome": "Fiocchi di mais con yogurt greco, banana e semi di girasole",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.kikakitchen.com/cucina-economica-19-giugno-2025-ricetta-muesli-fatto-in-casa-di-csaba/",
+    "titolo": "Cucina economica, 19 giugno 2025 – Ricetta muesli fatto in casa di Csaba",
+    "ingredienti_letti": [
+     "30 g di semi di girasole",
+     "30 g di semi di zucca",
+     "20 g di semi di lino",
+     "20 g di semi di sesamo",
+     "200 g di cereali in fiocchi (a scelta)",
+     "50 g di uvetta",
+     "30 g di cocco essiccato",
+     "50 g di albicocche secche"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "74211d21-1131-5389-9760-47c8e0ae10f4",
+  "nome": "Fiocchi di mais con latte senza lattosio, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/colazioni-leggere-sane/",
+    "titolo": "Colazioni leggere e sane",
+    "frasi_lette": [
+     "in tutte le ricette dove è presente latte, yogurt o ricotta puoi sempre usare le alternative vegetali o senza lattosio, e viceversa. Quando scriverò una nuova colazione la"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Latte senza lattosio al posto del latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "cf15d2e1-a5a4-517e-8e2b-3d4253e69047",
+  "nome": "Fiocchi di mais con latte senza lattosio, banana e semi di girasole",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.kikakitchen.com/cucina-economica-19-giugno-2025-ricetta-muesli-fatto-in-casa-di-csaba/",
+    "titolo": "Cucina economica, 19 giugno 2025 – Ricetta muesli fatto in casa di Csaba",
+    "ingredienti_letti": [
+     "30 g di semi di girasole",
+     "30 g di semi di zucca",
+     "20 g di semi di lino",
+     "20 g di semi di sesamo",
+     "200 g di cereali in fiocchi (a scelta)",
+     "50 g di uvetta",
+     "30 g di cocco essiccato",
+     "50 g di albicocche secche"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/colazioni-leggere-sane/",
+    "titolo": "Colazioni leggere e sane",
+    "frasi_lette": [
+     "in tutte le ricette dove è presente latte, yogurt o ricotta puoi sempre usare le alternative vegetali o senza lattosio, e viceversa. Quando scriverò una nuova colazione la"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Latte senza lattosio al posto del latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "e6bc0334-dcc1-5d60-acc0-c0e1cd0a18bc",
+  "nome": "Muesli con bevanda di soia, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "62c74844-6c3d-5560-9837-2523785d14bc",
+  "nome": "Muesli con bevanda di soia, banana e semi di girasole",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.kikakitchen.com/cucina-economica-19-giugno-2025-ricetta-muesli-fatto-in-casa-di-csaba/",
+    "titolo": "Cucina economica, 19 giugno 2025 – Ricetta muesli fatto in casa di Csaba",
+    "ingredienti_letti": [
+     "30 g di semi di girasole",
+     "30 g di semi di zucca",
+     "20 g di semi di lino",
+     "20 g di semi di sesamo",
+     "200 g di cereali in fiocchi (a scelta)",
+     "50 g di uvetta",
+     "30 g di cocco essiccato",
+     "50 g di albicocche secche"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "e7b8b4eb-6773-5a0d-88fa-1b3bc40bc62a",
+  "nome": "Fiocchi di mais con bevanda di soia, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "bea6a87f-9090-55b7-96d7-5de74222183a",
+  "nome": "Fiocchi di mais con bevanda di soia, banana e semi di girasole",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.kikakitchen.com/cucina-economica-19-giugno-2025-ricetta-muesli-fatto-in-casa-di-csaba/",
+    "titolo": "Cucina economica, 19 giugno 2025 – Ricetta muesli fatto in casa di Csaba",
+    "ingredienti_letti": [
+     "30 g di semi di girasole",
+     "30 g di semi di zucca",
+     "20 g di semi di lino",
+     "20 g di semi di sesamo",
+     "200 g di cereali in fiocchi (a scelta)",
+     "50 g di uvetta",
+     "30 g di cocco essiccato",
+     "50 g di albicocche secche"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "87f81a03-be3c-5fb1-88b2-a075a8f5678c",
+  "nome": "Muesli con bevanda di avena, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte e soia: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "47ea50c8-7c14-5da5-a23b-5150c495e50d",
+  "nome": "Muesli con bevanda di avena, banana e semi di girasole",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte e soia: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.kikakitchen.com/cucina-economica-19-giugno-2025-ricetta-muesli-fatto-in-casa-di-csaba/",
+    "titolo": "Cucina economica, 19 giugno 2025 – Ricetta muesli fatto in casa di Csaba",
+    "ingredienti_letti": [
+     "30 g di semi di girasole",
+     "30 g di semi di zucca",
+     "20 g di semi di lino",
+     "20 g di semi di sesamo",
+     "200 g di cereali in fiocchi (a scelta)",
+     "50 g di uvetta",
+     "30 g di cocco essiccato",
+     "50 g di albicocche secche"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "8ed78867-70c2-5f0c-bfe7-539edf8370a5",
+  "nome": "Muesli con yogurt di soia, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "53e9fc55-05ff-5a90-9055-199a069f1b38",
+  "nome": "Fiocchi di mais con yogurt di soia, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html",
+    "titolo": "Muesli Fatto in Casa",
+    "ingredienti_letti": [
+     "fiocchi d'avena 100 g",
+     "fiocchi di mais 50 g",
+     "Bacche di Goji 30 g",
+     "mandorle 30 g",
+     "noci 30 g di gherigli",
+     "semi di girasole 30 g",
+     "uvetta sultanina 50 g",
+     "miele 50 g di malto oppure",
+     "cioccolato fondente 50 g"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/",
+    "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+    "frasi_lette": [
+     "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+     " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "33598689-7da6-510a-afd8-2c2832a16755",
+  "nome": "Muesli con yogurt greco, mela e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi mangia molto: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/bircher-muesli-ricetta-originale/",
+    "titolo": "Bircher muesli ricetta originale",
+    "frasi_lette": [
+     "1 cucchiaio raso di fiocchi d’avena 3 cucchiai d’acqua 1 cucchiaio di succo di limone 1 cucchiaio di latte di mandorle senza zucchero la ricetta qui 2 mele bio belle fresche 1 bel cucchiaio di semi di girasole, mandorle, o noci, tutto tritato mezzo cucchiaio di semi di lino pestati nel mortaio o frullati (non devono essere interi) Preparazione: Alla sera "
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero. Mela a cubetti invece che grattugiata, senza limone.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "8cf50b09-8e5f-5736-8c8e-c7a0069cc2fe",
+  "nome": "Muesli con yogurt greco, pera e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi mangia molto: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/muesli-fatto-in-casa/",
+    "titolo": "MUESLI FATTO IN CASA",
+    "frasi_lette": [
+     "con frutta fresca come mele o pere frullate che donano un profumo incredibile così come è possibile ottenere un muesli semplicemente con nocciole, mandorle, noci, noci pekan : perfetto da sgrano"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "18e38f10-3b38-5960-a5aa-d3bfb5afb83b",
+  "nome": "Fiocchi di mais con yogurt greco, mela e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/bircher-muesli-ricetta-originale/",
+    "titolo": "Bircher muesli ricetta originale",
+    "frasi_lette": [
+     "1 cucchiaio raso di fiocchi d’avena 3 cucchiai d’acqua 1 cucchiaio di succo di limone 1 cucchiaio di latte di mandorle senza zucchero la ricetta qui 2 mele bio belle fresche 1 bel cucchiaio di semi di girasole, mandorle, o noci, tutto tritato mezzo cucchiaio di semi di lino pestati nel mortaio o frullati (non devono essere interi) Preparazione: Alla sera "
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero. Mela a cubetti invece che grattugiata, senza limone.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "298b4a03-1d8c-59d7-a8d0-34da7c35226e",
+  "nome": "Fiocchi di mais con yogurt greco, pera e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/muesli-fatto-in-casa/",
+    "titolo": "MUESLI FATTO IN CASA",
+    "frasi_lette": [
+     "con frutta fresca come mele o pere frullate che donano un profumo incredibile così come è possibile ottenere un muesli semplicemente con nocciole, mandorle, noci, noci pekan : perfetto da sgrano"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/",
+    "titolo": "Yogurt Bowl con Pesche e Granola",
+    "ingredienti_letti": [
+     "200 g yogurt",
+     "1 banana",
+     "2 pesche noci",
+     "60 g muesli (granola)",
+     "1 cucchiaio sciroppo di acero"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "fa2146cf-abe7-5951-8fe4-e48b840c84d8",
+  "nome": "Fiocchi di mais con latte senza lattosio, mela e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/bircher-muesli-ricetta-originale/",
+    "titolo": "Bircher muesli ricetta originale",
+    "frasi_lette": [
+     "1 cucchiaio raso di fiocchi d’avena 3 cucchiai d’acqua 1 cucchiaio di succo di limone 1 cucchiaio di latte di mandorle senza zucchero la ricetta qui 2 mele bio belle fresche 1 bel cucchiaio di semi di girasole, mandorle, o noci, tutto tritato mezzo cucchiaio di semi di lino pestati nel mortaio o frullati (non devono essere interi) Preparazione: Alla sera "
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/colazioni-leggere-sane/",
+    "titolo": "Colazioni leggere e sane",
+    "frasi_lette": [
+     "in tutte le ricette dove è presente latte, yogurt o ricotta puoi sempre usare le alternative vegetali o senza lattosio, e viceversa. Quando scriverò una nuova colazione la"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Latte senza lattosio al posto del latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero. Mela a cubetti invece che grattugiata, senza limone.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "dbf91a3b-9656-54d7-8e1d-363d53d26ec6",
+  "nome": "Fiocchi di mais con latte senza lattosio, pera e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/muesli-fatto-in-casa/",
+    "titolo": "MUESLI FATTO IN CASA",
+    "frasi_lette": [
+     "con frutta fresca come mele o pere frullate che donano un profumo incredibile così come è possibile ottenere un muesli semplicemente con nocciole, mandorle, noci, noci pekan : perfetto da sgrano"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/colazioni-leggere-sane/",
+    "titolo": "Colazioni leggere e sane",
+    "frasi_lette": [
+     "in tutte le ricette dove è presente latte, yogurt o ricotta puoi sempre usare le alternative vegetali o senza lattosio, e viceversa. Quando scriverò una nuova colazione la"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Latte senza lattosio al posto del latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "a1e18ab5-bfc4-5e46-9b35-3e7ba787c873",
+  "nome": "Muesli con bevanda di soia, mela e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/bircher-muesli-ricetta-originale/",
+    "titolo": "Bircher muesli ricetta originale",
+    "frasi_lette": [
+     "1 cucchiaio raso di fiocchi d’avena 3 cucchiai d’acqua 1 cucchiaio di succo di limone 1 cucchiaio di latte di mandorle senza zucchero la ricetta qui 2 mele bio belle fresche 1 bel cucchiaio di semi di girasole, mandorle, o noci, tutto tritato mezzo cucchiaio di semi di lino pestati nel mortaio o frullati (non devono essere interi) Preparazione: Alla sera "
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero. Mela a cubetti invece che grattugiata, senza limone.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "71123168-c2e8-53a1-aecc-5db04a34a7e2",
+  "nome": "Muesli con bevanda di soia, pera e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/muesli-fatto-in-casa/",
+    "titolo": "MUESLI FATTO IN CASA",
+    "frasi_lette": [
+     "con frutta fresca come mele o pere frullate che donano un profumo incredibile così come è possibile ottenere un muesli semplicemente con nocciole, mandorle, noci, noci pekan : perfetto da sgrano"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "2659a784-4982-5d0e-9d67-1a7bec56002e",
+  "nome": "Fiocchi di mais con bevanda di soia, mela e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/bircher-muesli-ricetta-originale/",
+    "titolo": "Bircher muesli ricetta originale",
+    "frasi_lette": [
+     "1 cucchiaio raso di fiocchi d’avena 3 cucchiai d’acqua 1 cucchiaio di succo di limone 1 cucchiaio di latte di mandorle senza zucchero la ricetta qui 2 mele bio belle fresche 1 bel cucchiaio di semi di girasole, mandorle, o noci, tutto tritato mezzo cucchiaio di semi di lino pestati nel mortaio o frullati (non devono essere interi) Preparazione: Alla sera "
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero. Mela a cubetti invece che grattugiata, senza limone.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "d99f202e-5fe9-5267-8b49-b883dec76e87",
+  "nome": "Fiocchi di mais con bevanda di soia, pera e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita glutine e latte: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/muesli-fatto-in-casa/",
+    "titolo": "MUESLI FATTO IN CASA",
+    "frasi_lette": [
+     "con frutta fresca come mele o pere frullate che donano un profumo incredibile così come è possibile ottenere un muesli semplicemente con nocciole, mandorle, noci, noci pekan : perfetto da sgrano"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Solo fiocchi di mais al posto dei fiocchi misti o di avena, perché chi lo riceve evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "366497f2-b51e-5f48-8d8d-0b14acf58127",
+  "nome": "Muesli con bevanda di avena, mela e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte e soia: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/bircher-muesli-ricetta-originale/",
+    "titolo": "Bircher muesli ricetta originale",
+    "frasi_lette": [
+     "1 cucchiaio raso di fiocchi d’avena 3 cucchiai d’acqua 1 cucchiaio di succo di limone 1 cucchiaio di latte di mandorle senza zucchero la ricetta qui 2 mele bio belle fresche 1 bel cucchiaio di semi di girasole, mandorle, o noci, tutto tritato mezzo cucchiaio di semi di lino pestati nel mortaio o frullati (non devono essere interi) Preparazione: Alla sera "
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero. Mela a cubetti invece che grattugiata, senza limone.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
+  "nome": "Muesli con bevanda di avena, pera e semi di zucca",
+  "esito": "tenuto",
+  "motivo": "Colazione fredda e sostanziosa per chi evita latte e soia: con la sola colazione restava senza piano.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
+    "titolo": "Muesli con yogurt e frutta",
+    "ingredienti_letti": [
+     "40 g muesli (senza zuccheri, per quello fatto in casa clicca il link)",
+     "120 g yogurt di soia (senza zuccheri)",
+     "frutta fresca",
+     "q.b. cannella in polvere (opzionale)",
+     "Punti per porzione = 6 punti WW"
+    ],
+    "frasi_lette": [
+     "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/studentiaifornelli/muesli-fatto-in-casa/",
+    "titolo": "MUESLI FATTO IN CASA",
+    "frasi_lette": [
+     "con frutta fresca come mele o pere frullate che donano un profumo incredibile così come è possibile ottenere un muesli semplicemente con nocciole, mandorle, noci, noci pekan : perfetto da sgrano"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/",
+    "titolo": "Muesli casalingo senza zucchero",
+    "ingredienti_letti": [
+     "120 g fiocchi di avena integrali (o di grano saraceno)",
+     "20 g mandorle (circa 5 pezzi)",
+     "15 g semi di zucca",
+     "20 g uvetta",
+     "Punti totali = 21 punti WW",
+     "Punti per 10 g = 1,2 punti WW",
+     "Punti per 25 g = 3 punti WW",
+     "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+    ],
+    "frasi_lette": [
+     "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.my-personaltrainer.it/nutrizione/muesli.html",
+    "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+    "frasi_lette": [
+     "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Mescolato a crudo, senza miele, olio e tostatura in forno; la frutta secca e i semi sono solo quelli del nome, con uvetta e albicocche secche. Più semi e uvetta delle fonti, che sono porzioni da dieta: qui è un pasto intero.",
+  "casi": {},
+  "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
  }
 ]

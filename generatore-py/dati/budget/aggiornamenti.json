@@ -690,5 +690,35 @@
     "prodotto": "Avocado, prezzo medio sul bancone: circa 6 euro al chilo",
     "url": "https://www.ilpost.it/2025/10/02/piantagioni-avocado-sicilia-fondi-investimento/",
     "nota": "Media di vendita, non un singolo negozio."
+  },
+  "170562": {
+    "data_osservazione": "2026-12-25",
+    "eur_per_g": 0.00567927,
+    "eur_per_kg": 6.23,
+    "fonte": "Italia Spezie",
+    "normalizzazione": 0.9116,
+    "prodotto": "Semi di girasole decorticati 400 g a 2,49 euro",
+    "url": "https://www.italiaspezie.com/prodotti/girasole-semi",
+    "nota": "Spedizione esclusa."
+  },
+  "170556": {
+    "data_osservazione": "2026-12-25",
+    "eur_per_g": 0.01001848,
+    "eur_per_kg": 10.99,
+    "fonte": "La Madia Store",
+    "normalizzazione": 0.9116,
+    "prodotto": "Semi di zucca sgusciati 1 kg a 10,99 euro",
+    "url": "https://www.lamadiastore.it/it/vendita/semi-di-zucca-sgusciati-kg1.htm",
+    "nota": "Spedizione esclusa."
+  },
+  "1999630": {
+    "data_osservazione": "2026-12-25",
+    "eur_per_g": 0.00123066,
+    "eur_per_kg": 1.35,
+    "fonte": "Todis a casa",
+    "normalizzazione": 0.9116,
+    "prodotto": "Solosano bevanda di soia con calcio e vitamine 1 L a 1,35 euro",
+    "url": "https://todisacasa.it/prodotto/solosano-bevanda-di-soia-con-calcio-e-vitamine-1248326",
+    "nota": "Un litro contato come un chilo; spedizione esclusa."
   }
 }

@@ -615,6 +615,24 @@
   "data": "2026-12-25",
   "porzioni": 1
  },
+ "https://blog.giallozafferano.it/cakefancy/ricetta-muesli-fatto-in-casa/": {
+  "titolo": "Muesli fatto in casa",
+  "ingredienti": [
+   "120 g fiocchi di avena",
+   "45 g noci (o nocciole)",
+   "45 g mandorle",
+   "30 g uva passa",
+   "40 g mirtilli rossi disidratati",
+   "50 g miele millefiori",
+   "2 cucchiai da tavola zucchero di canna",
+   "25 g olio di semi di girasole",
+   "50 g acqua"
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 4,
+  "kcal_dichiarate": 394
+ },
  "https://blog.giallozafferano.it/catiaincucina/insalata-di-finocchi-con-noci-e-uvetta/": {
   "titolo": "Insalata di finocchi con noci e uvetta (e mela)",
   "ingredienti": [
@@ -1876,6 +1894,20 @@
   "porzioni": 2,
   "kcal_dichiarate": 445
  },
+ "https://blog.giallozafferano.it/lydiaincucina/ricetta-yogurt-bowl-con-pesche-e-granola/": {
+  "titolo": "Yogurt Bowl con Pesche e Granola",
+  "ingredienti": [
+   "200 g yogurt",
+   "1 banana",
+   "2 pesche noci",
+   "60 g muesli (granola)",
+   "1 cucchiaio sciroppo di acero"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 2,
+  "kcal_dichiarate": 263
+ },
  "https://blog.giallozafferano.it/mammachepaella/zuppa-di-ceci-con-salsiccia-ed-uova-sode/": {
   "titolo": "Zuppa di ceci con salsiccia ed uova sode",
   "ingredienti": [
@@ -1923,6 +1955,21 @@
   "data": "2026-12-25",
   "minuti": 15,
   "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/marz61/2026/10/30/ricetta-scones-con-uvetta-e-muesli/": {
+  "titolo": "scones con uvetta e muesli",
+  "ingredienti": [
+   "100 g uvetta",
+   "150 g muesli",
+   "100 g farina",
+   "2 uova",
+   "100 g burro",
+   "q.b. sale",
+   "1 cucchiaio lievito vanigliato per dolci"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 6
  },
  "https://blog.giallozafferano.it/max3cocco/calamarata-con-crema-di-ceci/": {
   "titolo": "Calamarata con Crema di Ceci",
@@ -2015,6 +2062,13 @@
   "minuti": 5,
   "porzioni": 3
  },
+ "https://blog.giallozafferano.it/msp/colazioni-leggere-sane/": {
+  "titolo": "Colazioni leggere e sane",
+  "frasi": [
+   "in tutte le ricette dove è presente latte, yogurt o ricotta puoi sempre usare le alternative vegetali o senza lattosio, e viceversa. Quando scriverò una nuova colazione la"
+  ],
+  "data": "2026-12-25"
+ },
  "https://blog.giallozafferano.it/msp/frullato-banana-e-cacao/": {
   "titolo": "Frullato banana e cacao con yogurt",
   "ingredienti": [
@@ -2044,6 +2098,25 @@
   "minuti": 5,
   "porzioni": 2
  },
+ "https://blog.giallozafferano.it/msp/muesli-casalingo-leggero/": {
+  "titolo": "Muesli casalingo senza zucchero",
+  "ingredienti": [
+   "120 g fiocchi di avena integrali (o di grano saraceno)",
+   "20 g mandorle (circa 5 pezzi)",
+   "15 g semi di zucca",
+   "20 g uvetta",
+   "Punti totali = 21 punti WW",
+   "Punti per 10 g = 1,2 punti WW",
+   "Punti per 25 g = 3 punti WW",
+   "Punti per 40 g = 5 punti WW (questa è la porzione consigliata)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 5,
+  "porzioni": 4,
+  "frasi": [
+   "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
+  ]
+ },
  "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/": {
   "titolo": "Muesli con yogurt e frutta",
   "ingredienti": [
@@ -2055,7 +2128,10 @@
   ],
   "data": "2026-12-24",
   "minuti": 5,
-  "porzioni": 1
+  "porzioni": 1,
+  "frasi": [
+   "Tipicamente d’inverno uso banana, uva, arancia o pera e d’estate fragole, pesche, albicocche, prugne. Quando è tempo di ciliegie poi è festa! Questo l’ho preparato qualche giorno fa con una pera che mi guardava tristemente ma poi si è rivelata dolcissima, ho anche aggiunto una spolverata di cannella e ho fatto una colazione da leccarmi i baffi. Andiamo "
+  ]
  },
  "https://blog.giallozafferano.it/msp/ricetta-pasta-zucca-ceci-spinaci/": {
   "titolo": "Pasta zucca, ceci e spinaci",
@@ -2847,6 +2923,13 @@
   "minuti": 10,
   "porzioni": 2
  },
+ "https://blog.giallozafferano.it/studentiaifornelli/muesli-fatto-in-casa/": {
+  "titolo": "MUESLI FATTO IN CASA",
+  "frasi": [
+   "con frutta fresca come mele o pere frullate che donano un profumo incredibile così come è possibile ottenere un muesli semplicemente con nocciole, mandorle, noci, noci pekan : perfetto da sgrano"
+  ],
+  "data": "2026-12-25"
+ },
  "https://blog.giallozafferano.it/studentiaifornelli/pasta-con-ceci-e-pomodorini-ricetta/": {
   "titolo": "Pasta con ceci e pomodorini",
   "ingredienti": [
@@ -2956,6 +3039,13 @@
   "data": "2026-12-25",
   "minuti": 25,
   "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/timoelenticchie/bircher-muesli-ricetta-originale/": {
+  "titolo": "Bircher muesli ricetta originale",
+  "frasi": [
+   "1 cucchiaio raso di fiocchi d’avena 3 cucchiai d’acqua 1 cucchiaio di succo di limone 1 cucchiaio di latte di mandorle senza zucchero la ricetta qui 2 mele bio belle fresche 1 bel cucchiaio di semi di girasole, mandorle, o noci, tutto tritato mezzo cucchiaio di semi di lino pestati nel mortaio o frullati (non devono essere interi) Preparazione: Alla sera "
+  ],
+  "data": "2026-12-25"
  },
  "https://blog.giallozafferano.it/timoelenticchie/porridge-al-microonde-velocissimo/": {
   "titolo": "Porridge al microonde velocissimo",
@@ -3236,6 +3326,29 @@
   "minuti": 10,
   "porzioni": 1
  },
+ "https://cucinasemplicemente.it/muesli-che-passione/": {
+  "titolo": "Muesli che passione!",
+  "ingredienti": [
+   "Capesante al gratin 22 Dicembre 2017",
+   "Sei sfidanti per un solo titolo: miglior maître chocolatier d’Italia 18 Dicembre 2017",
+   "Cooking Experince in Cascina Maddalena 1 Dicembre 2017",
+   "Dicembre 2017"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://fontanellinutrizionista.it/muesli/": {
+  "titolo": "Muesli",
+  "ingredienti": [
+   "300 g: fiocchi d'avena (fiocchi di mais, cereali soffiati)",
+   "30 g mandorle",
+   "30 g nocciole",
+   "30 g uvetta",
+   "40 g cocco grattugiato",
+   "6 cucchiai olio di semi di girasole",
+   "120 g miele o malto di riso"
+  ],
+  "data": "2026-12-25"
+ },
  "https://lospicchiodaglio.it/ricetta/pasta-fagioli-pomodorini": {
   "titolo": "Pasta fagioli e pomodorini",
   "ingredienti": [
@@ -3442,6 +3555,21 @@
   "data": "2026-12-25",
   "porzioni": 4
  },
+ "https://primochef.it/mousse-di-ricotta-con-croccante-di-muesli-e-uva-bianca/ricette/": {
+  "titolo": "Mousse di ricotta con croccante di muesli e uva bianca… che delizia!",
+  "ingredienti": [
+   "350 g di ricotta",
+   "200 g di muesli",
+   "frutta secca a piacere (mandorle",
+   "noci)",
+   "7 cucchiai di miele",
+   "3 cucchiai di olio di semi di girasole",
+   "chicchi di uva bianca q.b.",
+   "cannella q.b."
+  ],
+  "data": "2026-12-25",
+  "porzioni": 4
+ },
  "https://primochef.it/pancake-alle-mele/ricette/": {
   "titolo": "Pancake alle mele",
   "ingredienti": [
@@ -3579,6 +3707,22 @@
   ],
   "data": "2026-12-25",
   "porzioni": 4
+ },
+ "https://primochef.it/porridge/ricette/": {
+  "titolo": "Porridge con fiocchi d’avena, foto e video della ricetta originale per una colazione all’inglese!",
+  "ingredienti": [
+   "80 g di fiocchi di avena",
+   "100 ml di latte",
+   "80 ml di acqua",
+   "1 pizzico di sale",
+   "miele Millefiori q.b.",
+   "2 banane",
+   "mirtilli q.b.",
+   "mandorle q.b."
+  ],
+  "data": "2026-12-25",
+  "porzioni": 2,
+  "kcal_dichiarate": 350
  },
  "https://primochef.it/ricetta-della-pasta-alla-bottarga-in-polvere-con-pangrattato-e-pomodori/ricette/": {
   "titolo": "Provate la pasta alla bottarga con pangrattato e pomodorini freschi",
@@ -3853,6 +3997,20 @@
   "minuti": 20,
   "porzioni": 4,
   "kcal_dichiarate": 114
+ },
+ "https://ricette.giallozafferano.it/Coni-di-bresaola-e-formaggio.html": {
+  "titolo": "Coni di bresaola e formaggio",
+  "ingredienti": [
+   "Bresaola 60 g",
+   "Formaggio fresco spalmabile 300 g",
+   "Erba cipollina q.b.",
+   "Pepe bianco q.b.",
+   "Rucola (o altra insalata) 10 g"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 4,
+  "kcal_dichiarate": 251
  },
  "https://ricette.giallozafferano.it/Coppette-con-insalata-di-rucola-barbabietole-noci-e-ravanelli.html": {
   "titolo": "Coppette con insalata di rucola, barbabietole, noci e ravanelli",
@@ -4175,6 +4333,65 @@
   "porzioni": 4,
   "kcal_dichiarate": 834
  },
+ "https://ricette.giallozafferano.it/Granola-in-padella.html": {
+  "titolo": "Granola in padella",
+  "ingredienti": [
+   "Fiocchi di avena 100 g",
+   "Miele millefiori 50 g",
+   "Acqua 50 g",
+   "Anacardi 30 g",
+   "Arachidi 30 g",
+   "Mandorle 30 g",
+   "Uva passa 30 g"
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 6,
+  "kcal_dichiarate": 190
+ },
+ "https://ricette.giallozafferano.it/Granola-senza-zucchero.html": {
+  "titolo": "Granola senza zucchero",
+  "ingredienti": [
+   "Fiocchi di avena 120 g",
+   "Cocco rapè 50 g",
+   "Semi di zucca 15 g",
+   "Semi di lino 15 g",
+   "Semi di girasole 15 g",
+   "Sale fino q.b.",
+   "Mandorle in scaglie 25 g",
+   "Gherigli di noci 55 g",
+   "Acqua 30 g",
+   "Sciroppo di acero 30 g",
+   "Olio di cocco 50 g",
+   "Datteri 10",
+   "Burro di arachidi 80 g",
+   "Estratto di vaniglia 1 cucchiaino",
+   "Cioccolato fondente q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 4,
+  "kcal_dichiarate": 769
+ },
+ "https://ricette.giallozafferano.it/Granola.html": {
+  "titolo": "Granola fatta in casa",
+  "ingredienti": [
+   "Fiocchi di avena 110 g",
+   "Mandorle 35 g",
+   "Gherigli di noci 35 g",
+   "Nocciole 35 g",
+   "Uva passa 40 g",
+   "Bacche di Goji 20 g",
+   "Miele millefiori 50 g",
+   "Acqua 50 g",
+   "Olio di semi di girasole 25 g",
+   "Zucchero muscovado 1 cucchiaio"
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 4,
+  "kcal_dichiarate": 419
+ },
  "https://ricette.giallozafferano.it/Hamburger-di-salmone.html": {
   "titolo": "Hamburger di salmone",
   "ingredienti": [
@@ -4307,6 +4524,27 @@
   "minuti": 10,
   "porzioni": 4,
   "kcal_dichiarate": 287
+ },
+ "https://ricette.giallozafferano.it/Insalata-di-ceci-estiva.html": {
+  "titolo": "Insalata di ceci estiva",
+  "ingredienti": [
+   "Ceci precotti 300 g",
+   "Peperoni gialli 100 g",
+   "Zucchine tonde 100 g",
+   "Pomodorini datterini 100 g",
+   "Cipolle rosse 80 g",
+   "Cetrioli 50 g",
+   "Feta 60 g",
+   "Menta 12 g",
+   "Limoni 1",
+   "Olio extravergine d'oliva 20 g",
+   "Sale fino q.b.",
+   "Pepe nero q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 4,
+  "kcal_dichiarate": 241
  },
  "https://ricette.giallozafferano.it/Insalata-di-finocchi-e-arance.html": {
   "titolo": "Insalata di finocchi e arance",
@@ -4550,6 +4788,29 @@
   "minuti": 45,
   "porzioni": 4,
   "kcal_dichiarate": 424
+ },
+ "https://ricette.giallozafferano.it/Pancake-allo-yogurt.html": {
+  "titolo": "Pancake allo yogurt",
+  "ingredienti": [
+   "Farina 00 150 g",
+   "Zucchero 20 g",
+   "Uova 2",
+   "Yogurt intero 70 g",
+   "Latte intero 60 g",
+   "Lievito in polvere per dolci 6 g",
+   "Scorza di limone ½",
+   "Burro per ungere la padella q.b.",
+   "Frutti di bosco (lamponi e more) 140 g",
+   "Yogurt intero 20 g",
+   "Zucchero 20 g",
+   "Lamponi q.b.",
+   "Semi di girasole 20 g",
+   "Granella di nocciole 15 g"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 10,
+  "kcal_dichiarate": 121
  },
  "https://ricette.giallozafferano.it/Pane-fritto-dolce.html": {
   "titolo": "Pane fritto dolce",
@@ -5641,6 +5902,25 @@
   "porzioni": 4,
   "kcal_dichiarate": 521
  },
+ "https://ricette.giallozafferano.it/Risotto-radicchio-e-pancetta.html": {
+  "titolo": "Risotto radicchio e pancetta",
+  "ingredienti": [
+   "Riso Carnaroli 320 g",
+   "Radicchio (di Chioggia) 400 g",
+   "Pancetta affumicata 150 g",
+   "Brodo vegetale 1 l",
+   "Vino rosso 100 g",
+   "Olio extravergine d'oliva 30 g",
+   "Scalogno 50 g",
+   "Sale fino q.b.",
+   "Pepe nero q.b.",
+   "Timo 3 rametti"
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 4,
+  "kcal_dichiarate": 561
+ },
  "https://ricette.giallozafferano.it/Risotto-radicchio-noci-e-Sbrinz-DOP.html": {
   "titolo": "Risotto radicchio, noci e Sbrinz DOP",
   "ingredienti": [
@@ -6193,6 +6473,18 @@
    "Sabato: latte fresco e cereali: privilegia quelli semplici (riso soffiato per esempio)"
   ],
   "data": "2026-12-24"
+ },
+ "https://www.bettinaincucina.com/2025/04/bowl-con-yogurt-allibisco-frutta-fresca-e-muesli/": {
+  "titolo": "Bowl con yogurt all’ibisco frutta fresca e muesli",
+  "ingredienti": [
+   "200 g yogurt greco naturale, o vegetale o kefir compatto",
+   "1 cucchiaio di sciroppo d’acero",
+   "100 g lamponi",
+   "100 g mirtilli",
+   "100 g ribes",
+   "3 cucchiaini di ibisco Cannamela"
+  ],
+  "data": "2026-12-25"
  },
  "https://www.blogsicilia.it/food-drink/pasta-pane-cipolla-piatto-veloce-saporito/640173/": {
   "titolo": "Pasta, pane e cipolla: altro che cucina povera, questo è un piatto da gourmet",
@@ -7169,6 +7461,20 @@
   "minuti": 5,
   "porzioni": 1
  },
+ "https://www.buttalapasta.it/ricette/ricette-snack-barrette-di-cereali-casalinghe/25843/": {
+  "titolo": "Barrette di cereali casalinghe",
+  "ingredienti": [
+   "200 g. di muesli non zuccherato",
+   "100 g. di frutta secca con guscio (a piacere noci, mandorle nocciole, pistacchi non salati, arachidi), peso sgusciato",
+   "100 g. di frutta secca senza guscio (a piacere datteri, uvetta, albicocche secche, fichi )",
+   "1 cucchiaino da caffé raso di cannella in polvere",
+   "2 dl. di latte concentrato non zuccherato",
+   "50 g. di pepite di cioccolato (opzionale)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 5,
+  "porzioni": 1
+ },
  "https://www.colavita.it/en/blogs/ricette/insalata-di-rucola-pera-parmigiano-e-glassa-classica": {
   "titolo": "Rocket, pear and parmesan Salad with Original Glaze",
   "ingredienti": [
@@ -7180,6 +7486,17 @@
    "1 cucchiaino glassa di aceto balsamico"
   ],
   "data": "2026-12-24"
+ },
+ "https://www.controsensomagazine.it/muesli-fatto-in-casa/": {
+  "titolo": "Muesli fatto in casa: una colazione energizzate per affrontare le giornate con il giusto tono",
+  "ingredienti": [
+   "Fiocchi di cereali: 200 g di fiocchi d’avena (o un mix di cereali integrali come farro, segale o orzo).",
+   "Frutta secca: 50 g di noci, mandorle, nocciole o anacardi tritati grossolanamente.",
+   "Frutta disidratata: 50 g di uvetta, albicocche secche, fichi secchi o mirtilli rossi a pezzetti.",
+   "Semi: 30 g di semi di chia, lino, girasole o zucca.",
+   "Dolcificante naturale : 1-2 cucchiai di miele."
+  ],
+  "data": "2026-12-25"
  },
  "https://www.cookist.it/biscotti-al-latte/": {
   "titolo": "Biscotti al latte: la ricetta semplice e veloce per farli morbidi",
@@ -7478,6 +7795,42 @@
   ],
   "data": "2026-12-25",
   "minuti": 25,
+  "porzioni": 4
+ },
+ "https://www.cookist.it/granola-la-ricetta/": {
+  "titolo": "Granola fatta in casa",
+  "ingredienti": [
+   "Fiocchi di avena, 170 gr",
+   "Miele, 100 gr",
+   "Mandorle, 70 gr",
+   "Nocciole, 60 gr",
+   "Uvetta, 50 gr",
+   "gherigli di noce, 40 gr",
+   "Cioccolato fondente, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 500
+ },
+ "https://www.cookist.it/granola-speziata-con-zucca-e-miele/": {
+  "titolo": "Granola speziata con zucca e miele",
+  "ingredienti": [
+   "Fiocchi di avena, 300 gr",
+   "Miele di acacia, 150 gr",
+   "Polpa di zucca già cotta, 100 gr",
+   "nocciole pelate, 80 gr",
+   "Gherigli di noci, 80 gr",
+   "Olio di semi, 70 ml",
+   "Uvetta, 60 gr",
+   "Zucchero semolato, 50 gr",
+   "Mandorle, 40 gr",
+   "Semi di zucca, 40 gr",
+   "Cannella in polvere, 1 cucchiaino",
+   "Zenzero in polvere, 1 cucchiaino",
+   "Sale, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
   "porzioni": 4
  },
  "https://www.cookist.it/insalata-con-patate-e-uova/": {
@@ -8425,6 +8778,21 @@
   "minuti": 80,
   "porzioni": 4
  },
+ "https://www.cookist.it/polpette-di-ceci-e-finocchi/": {
+  "titolo": "Polpette di ceci e finocchi: la ricetta del piatto sfizioso e leggero",
+  "ingredienti": [
+   "Finocchi grandi, 2",
+   "ceci cotti e sgocciolati, 250 gr",
+   "Pangrattato, 50 gr",
+   "Farina di mais, q.b.",
+   "semi di sesamo nero, 1 cucchiaio",
+   "olio di girasole alto oleico per fritture, q.b.",
+   "sale marino integrale, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 4
+ },
  "https://www.cookist.it/porridge-al-cioccolato/": {
   "titolo": "Porridge al cioccolato: la ricetta della colazione nutriente e golosa",
   "ingredienti": [
@@ -8739,6 +9107,19 @@
   "minuti": 30,
   "porzioni": 4
  },
+ "https://www.cookist.it/toast-allo-yogurt/": {
+  "titolo": "Toast allo yogurt: la ricetta velocissima e sfiziosa per la colazione o la merenda",
+  "ingredienti": [
+   "Yogurt greco, 4 cucchiai",
+   "Pan bauletto, 4 fette",
+   "Uovo intero, 1",
+   "Miele, 1 cucchiaio",
+   "Frutta a piacere, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 2
+ },
  "https://www.cookist.it/toast-con-uova-e-spinaci-la-ricetta-del-piatto-unico-da-servire-a-cena/": {
   "titolo": "Toast con uova e spinaci: la ricetta del piatto unico da servire a cena",
   "ingredienti": [
@@ -8768,6 +9149,22 @@
   "data": "2026-12-25",
   "minuti": 10,
   "porzioni": 2
+ },
+ "https://www.cookist.it/torta-banane-e-yogurt/": {
+  "titolo": "Torta banane e yogurt: la ricetta velocissima per cuocerla in padella",
+  "ingredienti": [
+   "Farina 00, 130 gr",
+   "Yogurt al caramello, 130 gr",
+   "Zucchero, 120 gr",
+   "Zucchero vanigliato, 16 gr",
+   "Lievito istantaneo per dolci, 8 gr",
+   "Olio di semi, 80 ml",
+   "Uova, 2",
+   "Banana, 1"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 4
  },
  "https://www.cookist.it/torta-latte-e-biscotti/": {
   "titolo": "Torta latte e biscotti",
@@ -8857,6 +9254,20 @@
   ],
   "data": "2026-12-25"
  },
+ "https://www.dissapore.com/ricette/cappuccio-bianco-al-forno/": {
+  "titolo": "Cappuccio bianco al forno, le bistecche di cavolo in agrodolce",
+  "ingredienti": [
+   "700 g Cavoli",
+   "1 Cucchiaio Salsa di soia",
+   "2 Cucchiai Miele",
+   "1 Cucchiaio Olio extravergine di oliva",
+   "1 Pizzico Sale Maldon"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 6,
+  "kcal_dichiarate": 125
+ },
  "https://www.dissapore.com/ricette/ciambelline-al-vino-bianco-i-biscotti-aromatici-senza-latte-e-senza-uova/": {
   "titolo": "Ciambelline al vino bianco, i biscotti senza latte e senza uova",
   "ingredienti": [
@@ -8922,6 +9333,23 @@
   "minuti": 5,
   "porzioni": 2,
   "kcal_dichiarate": 300
+ },
+ "https://www.dissapore.com/ricette/granola-fatta-in-casa/": {
+  "titolo": "Granola per la colazione fatta in casa",
+  "ingredienti": [
+   "700 g Avena in fiocchi",
+   "100 g Mandorle",
+   "100 g Nocciola",
+   "100 g Uvetta",
+   "130 g Sciroppo d'acero",
+   "130 g Miele",
+   "Olio di semi",
+   "0.5 Bicchiere Acqua"
+  ],
+  "data": "2026-12-25",
+  "minuti": 70,
+  "porzioni": 6,
+  "kcal_dichiarate": 471
  },
  "https://www.dissapore.com/ricette/insalata-di-fagiolini-e-feta/": {
   "titolo": "Insalata di fagiolini e feta",
@@ -9868,6 +10296,38 @@
   "minuti": 25,
   "porzioni": 4
  },
+ "https://www.fattoincasadabenedetta.it/ricetta/granola-di-natale/": {
+  "titolo": "Granola di Natale",
+  "ingredienti": [
+   "fiocchi d'avena 200 g",
+   "noci 50 g",
+   "nocciole 50 g",
+   "arachidi 50 g",
+   "zenzero in polvere",
+   "cannella in polvere",
+   "miele",
+   "mele",
+   "cioccolato 100 g"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 7
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/granola/": {
+  "titolo": "Granola",
+  "ingredienti": [
+   "fiocchi d'avena 350 g",
+   "mandorle 100 g",
+   "uvetta 100 g",
+   "miele 130 g",
+   "farina di cocco 30 g",
+   "olio di semi di girasole 60 ml",
+   "estratto di vaniglia"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 1
+ },
  "https://www.fattoincasadabenedetta.it/ricetta/hamburger-di-soia/": {
   "titolo": "Hamburger di soia",
   "ingredienti": [
@@ -10143,6 +10603,22 @@
   "minuti": 20,
   "porzioni": 4
  },
+ "https://www.fattoincasadabenedetta.it/ricetta/muffin-porridge/": {
+  "titolo": "Muffin porridge",
+  "ingredienti": [
+   "fiocchi d'avena 200 g",
+   "latte vegetale 290 ml o vaccino",
+   "banane",
+   "lievito per dolci 4 g",
+   "sciroppo d'agave 30 ml",
+   "burro di arachidi 30 g",
+   "gocce di cioccolato",
+   "cannella in polvere"
+  ],
+  "data": "2026-12-25",
+  "minuti": 70,
+  "porzioni": 12
+ },
  "https://www.fattoincasadabenedetta.it/ricetta/omelette-prosciutto-e-formaggio/": {
   "titolo": "Omelette prosciutto e formaggio",
   "ingredienti": [
@@ -10360,6 +10836,23 @@
   ],
   "data": "2026-12-25",
   "minuti": 65,
+  "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pasta-e-finocchi/": {
+  "titolo": "Pasta e finocchi",
+  "ingredienti": [
+   "pasta 280 g",
+   "finocchi 1",
+   "aglio 1 spicchio",
+   "acciughe 4",
+   "olive nere 100 g",
+   "olio d'oliva",
+   "pepe",
+   "sale fino",
+   "prezzemolo"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
   "porzioni": 4
  },
  "https://www.fattoincasadabenedetta.it/ricetta/pasta-fagioli-e-cozze/": {
@@ -10836,6 +11329,23 @@
   "minuti": 10,
   "porzioni": 4
  },
+ "https://www.fattoincasadabenedetta.it/ricetta/porridge/": {
+  "titolo": "Porridge",
+  "ingredienti": [
+   "fiocchi d'avena 150 g",
+   "latte 450 ml",
+   "miele 2 cucchiai circa (+ q.b. per guarnire)",
+   "cacao amaro",
+   "frutti di bosco",
+   "banane",
+   "gocce di cioccolato",
+   "frutta secca",
+   "zucchero a velo"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 3
+ },
  "https://www.fattoincasadabenedetta.it/ricetta/riso-e-fagioli/": {
   "titolo": "Riso e fagioli",
   "ingredienti": [
@@ -10856,6 +11366,21 @@
   ],
   "data": "2026-12-25",
   "minuti": 100,
+  "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/riso-e-lenticchie/": {
+  "titolo": "Riso e lenticchie",
+  "ingredienti": [
+   "riso 250 g",
+   "lenticchie 250 g",
+   "patate 150 g",
+   "mix per soffritto 200 g",
+   "brodo vegetale 2 l",
+   "olio d'oliva",
+   "sale fino"
+  ],
+  "data": "2026-12-25",
+  "minuti": 65,
   "porzioni": 4
  },
  "https://www.fattoincasadabenedetta.it/ricetta/riso-e-piselli/": {
@@ -11067,6 +11592,22 @@
   "minuti": 16,
   "porzioni": 2
  },
+ "https://www.fattoincasadabenedetta.it/ricetta/tortelli-di-bresaola/": {
+  "titolo": "Tortelli di bresaola",
+  "ingredienti": [
+   "bresaola 16 fette",
+   "ricotta 250 g",
+   "limoni 1",
+   "grana",
+   "olio d'oliva",
+   "pepe",
+   "sale fino",
+   "rucola"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 16
+ },
  "https://www.fattoincasadabenedetta.it/ricetta/trota-salmonata-in-padella/": {
   "titolo": "Trota salmonata in padella",
   "ingredienti": [
@@ -11143,6 +11684,25 @@
   ],
   "data": "2026-12-25"
  },
+ "https://www.fiordifrolla.it/muesli-fatto-in-casa-granola/": {
+  "titolo": "Muesli fatto in casa (granola)",
+  "ingredienti": [
+   "250 g di fiocchi di avena biologici e interi",
+   "30/40 g di cocco a scaglie",
+   "250 g di frutta secca mista: nocciole (noci, pistacchi, mandorle)",
+   "25 g di mirtilli rossi disidratati",
+   "25 g di uvetta",
+   "1 cucchiaio scarso di zucchero di canna",
+   "2 cucchiai di olio di cocco (in alternativa olio di semi di girasole)",
+   "4 cucchiai di miele fluido",
+   "100 ml di acqua",
+   "1 pizzico di sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 60,
+  "porzioni": 8,
+  "kcal_dichiarate": 218
+ },
  "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/": {
   "titolo": "Perché mangiare pane e olio a merenda fa bene",
   "frasi": [
@@ -11173,6 +11733,38 @@
    "1 pizzico di sale o 1 cucchiaio di zucchero"
   ],
   "data": "2026-12-24"
+ },
+ "https://www.kikakitchen.com/cucina-economica-19-giugno-2025-ricetta-muesli-fatto-in-casa-di-csaba/": {
+  "titolo": "Cucina economica, 19 giugno 2025 – Ricetta muesli fatto in casa di Csaba",
+  "ingredienti": [
+   "É sempre mezzogiorno, 23 novembre 2026 – Ravioli cicoria e scampi di Gian Piero Fava",
+   "É sempre mezzogiorno, 23 novembre 2026 – brioche cinnamon rolls di Aurora Cavallo",
+   "É sempre mezzogiorno, 23 novembre 2026 – Millefoglie di crepes salate di Daniele Persegani",
+   "30 g di semi di girasole",
+   "30 g di semi di zucca",
+   "20 g di semi di lino",
+   "20 g di semi di sesamo",
+   "200 g di cereali in fiocchi (a scelta)",
+   "50 g di uvetta",
+   "30 g di cocco essiccato",
+   "50 g di albicocche secche"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.lavongolaverace.it/ricette/porridge-mela-e-cannella/": {
+  "titolo": "Porridge mela e cannella",
+  "ingredienti": [
+   "Fiocchi di avena 40g",
+   "Acqua 110ml",
+   "Latte vegetale 110ml",
+   "Mela 1",
+   "Miele un cucchiaino",
+   "Uvetta un cucchiaino e mezzo",
+   "Nocciole 5",
+   "Cannella mezzo cucchiaino",
+   "Semi di zucca 1 cucchiaio"
+  ],
+  "data": "2026-12-25"
  },
  "https://www.melarossa.it/?p=126855": {
   "titolo": "Pasta fredda con pomodori secchi, cannellini e limone",
@@ -11289,6 +11881,22 @@
   "minuti": 30,
   "porzioni": 4
  },
+ "https://www.melarossa.it/ricette/per-categoria/finocchi-gratinati-light/": {
+  "titolo": "Finocchi gratinati al forno: la ricetta passo passo",
+  "ingredienti": [
+   "800 g di finocchi già puliti",
+   "40 g di Parmigiano reggiano grattugiato",
+   "2 cucchiai di farina abbondanti",
+   "1 cucchiaio di olio extravergine di oliva",
+   "150 ml di latte parzialmente scremato",
+   "150 ml di acqua",
+   "sale (q.b.)",
+   "pepe (q.b.)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 50,
+  "porzioni": 4
+ },
  "https://www.melarossa.it/ricette/per-categoria/frullato-banana-semi-chia-spuntino-dopo-sport/": {
   "titolo": "Frullato di banana: ricetta facile e varianti",
   "ingredienti": [
@@ -11298,6 +11906,23 @@
   ],
   "data": "2026-12-25",
   "minuti": 5,
+  "porzioni": 4
+ },
+ "https://www.melarossa.it/ricette/per-categoria/granola-croccante-con-frutta/": {
+  "titolo": "Granola fatta in casa: ricetta step by step e video ricetta",
+  "ingredienti": [
+   "80 g di fiocchi di avena",
+   "15 g di nocciole",
+   "15 g di mandorle",
+   "10 g di pistacchi",
+   "15 g di semi misti",
+   "1 cucchiaio raso di olio di cocco o olio di semi",
+   "20 g di frutta disidratata (albicocche, frutti rossi)",
+   "1 cucchiaino di miele o sciroppo d'acero ((facoltativo))",
+   "1 pizzico di sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
   "porzioni": 4
  },
  "https://www.melarossa.it/ricette/per-categoria/insalata-di-barbabietola/": {
@@ -11742,6 +12367,19 @@
   "minuti": 30,
   "porzioni": 4
  },
+ "https://www.misya.info/ricetta/carpaccio-di-bresaola.htm": {
+  "titolo": "Carpaccio di bresaola",
+  "ingredienti": [
+   "150 gr di bresaola",
+   "40 gr di rucola",
+   "8 pomodorini",
+   "50 gr di grana",
+   "aceto balsamico"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 2
+ },
  "https://www.misya.info/ricetta/carpaccio-di-zucchine.htm": {
   "titolo": "Carpaccio di zucchine",
   "ingredienti": [
@@ -12092,6 +12730,21 @@
   "minuti": 15,
   "porzioni": 4
  },
+ "https://www.misya.info/ricetta/insalata-di-lenticchie-e-tonno.htm": {
+  "titolo": "Insalata di lenticchie e tonno",
+  "ingredienti": [
+   "200 g di lenticchie",
+   "300 g di pomodori",
+   "100 g di rucola",
+   "200 g di tonno in scatola",
+   "aceto balsamico",
+   "olio extravergine d'oliva",
+   "Sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 70,
+  "porzioni": 4
+ },
  "https://www.misya.info/ricetta/insalata-di-mele-noci-e-grana.htm": {
   "titolo": "Insalata di mele noci e grana",
   "ingredienti": [
@@ -12211,6 +12864,25 @@
   "data": "2026-12-25",
   "minuti": 20,
   "porzioni": 2
+ },
+ "https://www.misya.info/ricetta/muesli-fatto-in-casa.htm": {
+  "titolo": "Muesli fatto in casa",
+  "ingredienti": [
+   "150 gr di avena (fiocchi d'avena)",
+   "40 gr di mandorle",
+   "30 gr di nocciole",
+   "30 gr di frutta essiccata",
+   "30 gr di uvetta",
+   "30 gr di ribes rossi secchi",
+   "40 ml di acqua",
+   "50 ml di sciroppo d'acero",
+   "25 gr di zucchero di canna",
+   "25 ml di olio di semi",
+   "1 pizzico di sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 400
  },
  "https://www.misya.info/ricetta/overnight-oatmeal.htm": {
   "titolo": "Overnight oatmeal",
@@ -12688,6 +13360,23 @@
   "minuti": 25,
   "porzioni": 4
  },
+ "https://www.misya.info/ricetta/ruffled-yogurt-pie.htm": {
+  "titolo": "Ruffled yogurt pie",
+  "ingredienti": [
+   "300 gr di pasta fillo",
+   "50 ml di olio di oliva",
+   "250 gr di yogurt greco",
+   "3 uova",
+   "150 gr di zucchero",
+   "1 buccia di arancia grattugiata",
+   "1cucchiaino di essenza di vaniglia",
+   "cannella",
+   "zucchero a velo per decorare"
+  ],
+  "data": "2026-12-25",
+  "minuti": 85,
+  "porzioni": 1
+ },
  "https://www.misya.info/ricetta/scarola-tatin.htm": {
   "titolo": "Scarola tatin",
   "ingredienti": [
@@ -12827,6 +13516,23 @@
   "minuti": 60,
   "porzioni": 1
  },
+ "https://www.misya.info/ricetta/torta-al-radicchio.htm": {
+  "titolo": "Torta al radicchio",
+  "ingredienti": [
+   "250 gr di radicchio",
+   "3 uova",
+   "250 gr di zucchero",
+   "250 gr di farina 00",
+   "1 bustina di lievito per dolci",
+   "100 gr di burro",
+   "73 gr di farina di mandorle",
+   "1/2 bacca di vaniglia",
+   "zucchero a velo per decorare"
+  ],
+  "data": "2026-12-25",
+  "minuti": 50,
+  "porzioni": 1
+ },
  "https://www.misya.info/ricetta/trota-salmonata-in-padella.htm": {
   "titolo": "Trota salmonata in padella",
   "ingredienti": [
@@ -12886,6 +13592,24 @@
   "minuti": 10,
   "porzioni": 2
  },
+ "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/muesli-fatto-in-casa.html": {
+  "titolo": "Muesli Fatto in Casa",
+  "ingredienti": [
+   "fiocchi d'avena 100 g",
+   "fiocchi di mais 50 g",
+   "Bacche di Goji 30 g",
+   "mandorle 30 g",
+   "noci 30 g di gherigli",
+   "semi di girasole 30 g",
+   "uvetta sultanina 50 g",
+   "miele 50 g di malto oppure",
+   "cioccolato fondente 50 g"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 6,
+  "kcal_dichiarate": 416
+ },
  "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html": {
   "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
   "ingredienti": [
@@ -12900,6 +13624,33 @@
   ],
   "data": "2026-12-24",
   "minuti": 15
+ },
+ "https://www.my-personaltrainer.it/nutrizione/muesli.html": {
+  "titolo": "Muesli: Cosa Sono e Proprietà Nutrizionali",
+  "frasi": [
+   "Altri ingredienti comuni per il muesli fatto in casa sono la frutta fresca in pezzi o tritata (ad es banane, mele, uva , uva, mango ecc), frutta disidratata , semi oleosi, prodotti lattiero-caseari (ad es latte fresco, yogurt , panna , latte condensato ecc) o sostituti del latte vegetali , succo di limone , altri semi (ad es chia , canapa ecc), spezie (in particolare cannella ) e miele. Muesli originale La ricetta originale del muesli è costituita dai se"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.nonnapaperina.it/2020/01/muesli-fatto-in-casa-in-modo-semplice-e-veloce/": {
+  "titolo": "Muesli fatto in casa in modo semplice e veloce",
+  "ingredienti": [
+   "150 gr. di fiocchi d’avena (oppure quinoa; miglio e riso etc)",
+   "150 gr. di noci pecan",
+   "noci di macadamia; anacardi; mandorle e nocciole pelate",
+   "40 gr. di semi di girasole decorticati",
+   "10 gr. di semi di lino",
+   "40 gr. di uvetta sultanina",
+   "40 gr. di ribes disidratati",
+   "65 gr. di sciroppo d’agave",
+   "30 gr. di zucchero di cocco",
+   "30 gr. di olio di semi di girasole",
+   "60 ml. di acqua naturale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 50,
+  "porzioni": 4,
+  "kcal_dichiarate": 350
  },
  "https://www.nostrofiglio.it/famiglia/ricette/banana-ai-bambini-come-proporla": {
   "titolo": "Banana ai bambini: come proporla in modo furbo",
@@ -12992,6 +13743,21 @@
   "minuti": 25,
   "porzioni": 1
  },
+ "https://www.ricettedellanonna.net/bresaola-con-rucola-e-grana/": {
+  "titolo": "Bresaola con rucola e grana",
+  "ingredienti": [
+   "200 g di bresaola",
+   "100 g di formaggio grana",
+   "1 mazzetto di rucola",
+   "limone qb",
+   "olio extravergine d'oliva qb",
+   "sale qb",
+   "pepe qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 5,
+  "porzioni": 4
+ },
  "https://www.ricettedellanonna.net/carbonara-di-zucchine/": {
   "titolo": "Carbonara di zucchine",
   "ingredienti": [
@@ -13077,6 +13843,24 @@
   "minuti": 40,
   "porzioni": 12
  },
+ "https://www.ricettedellanonna.net/e-la-colazione-del-momento-gustosa-ed-energetica-come-fare-in-casa-il-muesli-la-granola-che-ti-fa-cominciare-la-giornata-alla-grande/": {
+  "titolo": "È la colazione del momento, gustosa ed energetica: come fare in casa il muesli, la granola che ti fa cominciare la giornata alla grande",
+  "ingredienti": [
+   "250 g di fiocchi d'avena",
+   "50 g di nocciole",
+   "50 g di mandorle tritate grossolanamente",
+   "1 cucchiaino di cannella",
+   "50 g di semi di lino",
+   "50 g di semi di girasole",
+   "60 g di burro",
+   "25 g di miele",
+   "75 g di zucchero di canna",
+   "mirtilli secchi, prugne secche, uvetta e altra frutta secca a vostro gusto qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 2
+ },
  "https://www.ricettedellanonna.net/filetti-di-platessa-in-padella/": {
   "titolo": "Filetti di platessa in padella",
   "ingredienti": [
@@ -13104,6 +13888,25 @@
   ],
   "data": "2026-12-25",
   "minuti": 20,
+  "porzioni": 4
+ },
+ "https://www.ricettedellanonna.net/flan-di-radicchio/": {
+  "titolo": "Flan di radicchio",
+  "ingredienti": [
+   "180 g di ricotta",
+   "100 g di fagioli cannellini già cotti",
+   "200 g di radicchio tardivo",
+   "20 g di pecorino grattugiato",
+   "1 uovo",
+   "2 cucchiai di panna fresca",
+   "1 scalogno",
+   "aceto balsamico qb",
+   "10 g di burro",
+   "sale qb",
+   "pepe qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 70,
   "porzioni": 4
  },
  "https://www.ricettedellanonna.net/frittata-ai-formaggi-la-ricetta-facile-e-cremosa-che-non-ti-deludera-mai/": {
@@ -13450,6 +14253,38 @@
   "data": "2026-12-25",
   "minuti": 20
  },
+ "https://www.ricettedellanonna.net/polpette-di-finocchi-e-ceci/": {
+  "titolo": "Polpette di finocchi e ceci",
+  "ingredienti": [
+   "2 finocchi medi",
+   "220 g di ceci cotti e sgocciolati",
+   "pangrattato qb",
+   "origano qb",
+   "olio extravergine d'oliva qb",
+   "sale qb",
+   "1 spicchio di aglio a piacere"
+  ],
+  "data": "2026-12-25",
+  "minuti": 50,
+  "porzioni": 4
+ },
+ "https://www.ricettedellanonna.net/polpette-di-lenticchie/": {
+  "titolo": "Polpette di lenticchie",
+  "ingredienti": [
+   "3 patate medie",
+   "250 g di lenticchie lessate",
+   "200 g di pane",
+   "1 spicchio di aglio",
+   "2 cucchiai di olio extravergine d'oliva",
+   "1 cucchiaino di timo essiccato",
+   "peperoncino in polvere qb",
+   "pangrattato qb",
+   "sale e pepe qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 55,
+  "porzioni": 2
+ },
  "https://www.ricettedellanonna.net/ragu-di-lenticchie/": {
   "titolo": "Ragù di lenticchie",
   "ingredienti": [
@@ -13689,6 +14524,18 @@
   "porzioni": 4,
   "kcal_dichiarate": 260
  },
+ "https://www.salepepe.it/ricette/contorni/di-verdure/cavolo-cappuccio-insalata-ricetta/": {
+  "titolo": "Cavolo cappuccio in insalata con ravanelli e salsa di acciughe",
+  "ingredienti": [
+   "500 g di",
+   "100 g di",
+   "1 cucchiaino di"
+  ],
+  "data": "2026-12-25",
+  "minuti": 2400,
+  "porzioni": 4,
+  "kcal_dichiarate": 170
+ },
  "https://www.salepepe.it/ricette/contorni/di-verdure/crude-in-insalata/finocchi-arance-grana-zenzero/": {
   "titolo": "Finocchi con arance, grana e zenzero",
   "ingredienti": [
@@ -13850,6 +14697,31 @@
   "data": "2026-12-25",
   "minuti": 900,
   "porzioni": 4
+ },
+ "https://www.salepepe.it/ricette/dolci-dessert/macedonia-dessert-di-frutta/colazione-vegana-power-bowl-di-frutta/": {
+  "titolo": "Power bowl di frutta con granola di grano saraceno",
+  "ingredienti": [
+   "250 G di Fragole",
+   "1 Cucchiaio di Alchechengi",
+   "1 Banana",
+   "1 Cucchiaio di Cocco",
+   "1/2 Finocchio",
+   "1 Cucchiaio di Bacche di goji",
+   "1 Cucchiaio di Cranberry",
+   "100 g di Grano saraceno",
+   "1/2 Limone",
+   "1/2 Mango",
+   "1 Mela renetta",
+   "100 g di Mirtilli",
+   "60 g di More",
+   "1 Cucchiaio di Acai in polvere",
+   "2 Cucchiai di Sciroppo di acero",
+   "20 g di Semi di chia",
+   "1 Cucchiaio di Semi di zucca",
+   "Fiori eduli",
+   "Sale"
+  ],
+  "data": "2026-12-25"
  },
  "https://www.salepepe.it/ricette/pasta-e-fagioli/": {
   "titolo": "Pasta e fagioli alla veneta con lardo",
@@ -15034,6 +15906,24 @@
   "porzioni": 4,
   "kcal_dichiarate": 213
  },
+ "https://www.tavolartegusto.it/ricetta/insalata-di-ceci/": {
+  "titolo": "Insalata di ceci: Ricetta base e 6 varianti sfiziose!",
+  "ingredienti": [
+   "10 pomodorini pachino o qualità che preferite",
+   "1 cetriolo grande",
+   "150 gr di lattuga e o rucola o indivia belga",
+   "4 ravanelli ( facoltativo)",
+   "3 - 4 cucchiai di olio extravergine (per il dressing)",
+   "prezzemolo fresco tritato (per il dressing)",
+   "buccia di 1 limone (facoltativo) (per il dressing)",
+   "sale",
+   "pepe"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 4,
+  "kcal_dichiarate": 236
+ },
  "https://www.tavolartegusto.it/ricetta/insalata-di-finocchi-e-arance/": {
   "titolo": "Insalata di finocchi e arance (light, golosa)",
   "ingredienti": [
@@ -15071,6 +15961,17 @@
   "minuti": 30,
   "porzioni": 4,
   "kcal_dichiarate": 550
+ },
+ "https://www.tavolartegusto.it/ricetta/involtini-di-bresaola-su-mousse-di-rucola/": {
+  "titolo": "Involtini di bresaola su mousse di rucola",
+  "ingredienti": [
+   "9 fette",
+   "100 gr",
+   "120 gr",
+   "un pizzico",
+   "un pizzico di pepe"
+  ],
+  "data": "2026-12-25"
  },
  "https://www.tavolartegusto.it/ricetta/muesli-fatto-in-casa/": {
   "titolo": "Muesli fatto in casa, facile e veloce (Granola)",
@@ -15451,6 +16352,38 @@
   "porzioni": 4,
   "kcal_dichiarate": 319
  },
+ "https://www.tgcom24.mediaset.it/cucina/ricetta/bowl-con-yogurt-allibisco-frutta-fresca-e-muesli_102616026.shtml": {
+  "titolo": "Bowl con yogurt all’ibisco, frutta fresca e muesli",
+  "ingredienti": [
+   "yogurt greco naturale, o vegetale o kefir compatto, sciroppo d’acero, lamponi, mirtilli, ribes, Ibisco Cannamela",
+   "fiocchi d'avena, noci, mandirle, nocchiole, semi misti, uvetta"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.theblackfig.com/2013/01/muesli-personalizzato-a-colazione-una-ricetta-per-prepararlo-a-casa.html": {
+  "titolo": "Muesli personalizzato a colazione: una ricetta per prepararlo a casa",
+  "ingredienti": [
+   "350 g fiocchi d'avena",
+   "70 g nocciole (a pezzi)",
+   "50 g mandorle (a pezzi)",
+   "50 g semi di girasole",
+   "50 g semi di zucca",
+   "1 cannella",
+   "3/4 cucchiaino cardamomo in polvere",
+   "1/2 cucchiaino noce moscata",
+   "1 cucchiaino scarso di sale",
+   "70 g farina di cocco",
+   "40 g zucchero di canna",
+   "40 g miele di acacia",
+   "74 ml Olio extravergine",
+   "2 cucchiaini estratto di vaniglia",
+   "1-2 albumi leggermente sbattuti (opzionale: se vi piace un muesli con pezzetti più grossi)",
+   "130 g uvetta"
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 8
+ },
  "https://www.tn.camcom.it/sites/default/files/uploads/accademiadimpresa/images/enogastronomia/RicettaAmbletiFortaieAllaRicottaDiCapraEMiele.pdf": {
   "titolo": "Ambleti (fortaie) alla ricotta di capra e miele",
   "ingredienti": [
@@ -15465,11 +16398,30 @@
   ],
   "data": "2026-12-24"
  },
+ "https://www.tortealcioccolato.com/2014/01/01/ricetta-sana-colazione-banane-yogurt-noci/": {
+  "titolo": "Ricetta per una sana colazione con banane, yogurt e noci",
+  "frasi": [
+   "Ricetta per una sana colazione con banane, yogurt e noci – Torte al Cioccolato Vai al contenuto Cioccolata & Co Dice",
+   " frutta Ricetta per una sana colazione con banane, yogurt e noci Dolci alla frutta Ricetta per una sana colazione con banane",
+   " frutta Ricetta per una sana colazione con banane, yogurt e noci Seguici su Google Di Gianni Puglisi Gennaio 1, 2014 2 minut",
+   "ptando spesso una colazione sana a base di banane, yogurt e noci, ma non solo, come vedremo a breve. Iniziare la giornata co",
+   " non troppo sottili e una manciata abbondante di gherigi di noci . Infine completo con un cucchiaino raso di cannella macina"
+  ],
+  "data": "2026-12-25"
+ },
  "https://www.tuttofarma.it/altri-alimenti-biologici/153911-gallette-riso-rosso-bio-200-g.html": {
   "titolo": "Gallette Riso Rosso Bio snack senza glutine ricche di fibre 200 g",
   "frasi": [
    "Le gallette si consumano da sole o come base per farciture: spalmate con creme di frutta secca, marmellata, formaggio fresco, paté o affettati. Ideali a colazione, co",
    "Le gallette si consumano da sole o come base per farciture: spalmate con creme di frutta secca, marmellata, formaggio fresco, pat\\u00e9 o affettati. Ideali a colazion"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.vegolosi.it/come-cucinare-guide-pratiche/come-cucinare-i-finocchi-tecniche-di-cottura-e-ricette/": {
+  "titolo": "Come cucinare i finocchi: tecniche di cottura e ricette",
+  "ingredienti": [
+   "Menu Natale 2026",
+   "Dolci al cucchiaio"
   ],
   "data": "2026-12-25"
  },
@@ -15608,6 +16560,39 @@
   "minuti": 20,
   "porzioni": 4
  },
+ "https://www.vegolosi.it/ricette-vegane/granola-ai-fichi-secchi-e-noci/": {
+  "titolo": "Granola ai fichi secchi e noci",
+  "ingredienti": [
+   "150 g di fiocchi d’avena",
+   "60 g di noci",
+   "25 g di semi di girasole",
+   "70 g di fichi secchi",
+   "60 g di sciroppo d’acero",
+   "20 g di olio di semi di girasole",
+   "1 pizzico di vaniglia in polvere",
+   "1 pizzico di cannella",
+   "1 pizzico di sale",
+   "Placca da forno",
+   "Tappetino da forno in silicone"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 1
+ },
+ "https://www.vegolosi.it/ricette-vegane/granola-vegana-fatta-in-casa/": {
+  "titolo": "Granola fatta in casa di amaranto e avena",
+  "ingredienti": [
+   "150 g di frutta secca mista (mandorle, nocciole e pistacchi)",
+   "100 g di fiocchi di avena integrale",
+   "100 g di sciroppo di acero o agave",
+   "40 g di fiocchi di amaranto",
+   "30 g di semi di zucca",
+   "70 g di bacche di aronia (in alternativa, bacche di goji oppure uvetta)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
+  "porzioni": 4
+ },
  "https://www.vegolosi.it/ricette-vegane/insalata-di-carote-con-noci-e-uva-passa-con-dressing-alla-tahina/": {
   "titolo": "Insalata di carote con noci e uvetta con dressing alla tahina",
   "ingredienti": [
@@ -15619,6 +16604,23 @@
    "1 cucchiaino di prezzemolo fresco",
    "Sale e pepe",
    "Grattugia a fori larghi"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 4
+ },
+ "https://www.vegolosi.it/ricette-vegane/insalata-di-cavolo-cappuccio-alla-libanese/": {
+  "titolo": "Insalata di cavolo cappuccio alla libanese",
+  "ingredienti": [
+   "400 g di cavolo cappuccio",
+   "1 cipollotto",
+   "2 cucchiai di prezzemolo fresco tritato",
+   "1 cucchiaio di menta fresca tritata",
+   "1 cucchiaio di aneto fresco tritato",
+   "Succo di ½ limone",
+   "1 cucchiaino di za’atar",
+   "1 cucchiaino di zucchero di canna (facoltativo)",
+   "Sale e olio extravergine d’oliva"
   ],
   "data": "2026-12-25",
   "minuti": 10,
@@ -15799,6 +16801,20 @@
   "minuti": 55,
   "porzioni": 6
  },
+ "https://www.vegolosi.it/ricette-vegane/zuppa-di-ceci-alla-greca/": {
+  "titolo": "Zuppa di ceci alla greca facilissima",
+  "ingredienti": [
+   "600 g di ceci cotti",
+   "2 cipolle",
+   "1 limone",
+   "1 cucchiaio di origano",
+   "250 ml di brodo vegetale",
+   "Sale e pepe"
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
+  "porzioni": 4
+ },
  "https://www.vegolosi.it/veg-blogger/pasta-piselli-e-asparagi-in-crema-di-ceci/": {
   "titolo": "Pasta piselli e asparagi in crema di ceci",
   "ingredienti": [
@@ -15852,6 +16868,17 @@
    "1 cuore di insalata riccia",
    "10 gherigli di noci",
    "2 carote (facoltative)"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.vivibio.it/ricette/breakfast-bowl-con-frutta-di-stagione": {
+  "titolo": "Breakfast bowl con frutta di stagione",
+  "ingredienti": [
+   "Ingredienti: 40 g di Porridge mix (circa 3-4 cucchiai)",
+   "150 ml di acqua, latte o bevanda vegetale",
+   "1 mela",
+   "1 kiwi",
+   "1 grappolo d’uva"
   ],
   "data": "2026-12-25"
  }
