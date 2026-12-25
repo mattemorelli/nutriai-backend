@@ -28,7 +28,8 @@ MODELLO_GRANDE = 1500        # con meno voci conviene cercare sul modello intero
 DIETA_STRETTA = 2600         # con poche ricette possibili i campioni a caso sbagliano quasi sempre
 THREAD = 6                   # chi arriva qui fa smettere presto gli altri gradini: sei zone per giro
 FERMI = 2                    # giri senza progressi prima di riaprire tre giorni alla volta
-LIMITE_PARTENZA, LIMITE_PASSO, PASSO_MASSIMO_S = 12.0, 1.5, 15
+LIMITE_PARTENZA, LIMITE_PASSO, PASSO_MASSIMO_S = 12.0, 1.0, 15
+FINALE, PAZIENZA_FINALE = 400, 2     # sotto queste kcal mancanti ogni zona ha più tempo: i passi brevi non chiudono
 PESO_MANCA, GUSTO_MASSIMO = 20, 500   # il gusto vale al massimo mezza kcal in tutta la zona
 LIMITE_UNIONE = .4
 # Una zona non finisce mai nel suo limite: conta quanto migliora prima. Provate a parità di tempo su 18 zone vere di
@@ -121,11 +122,16 @@ def _giorni_dei_minimi(w):
     return [{di_variabile[i] for i in w.m.proto.constraints[c].linear.vars if i in di_variabile} for c in _minimi(w)]
 
 
-def _scegli(zone, giorni, quante):
-    """Le prime zone che toccano un giorno a cui manca energia; None se non ce ne sono abbastanza."""
+def _scegli(zone, giorni, quante, completa=False):
+    """Le prime zone che toccano un giorno a cui manca energia; se sono poche None, o con `completa` anche le altre.
+
+    Un giorno solo sta in sei coppie: con più di sei processi il resto riapre altri giorni, che possono cedere un piatto.
+    """
     utili = [z for z in zone if z[2] & giorni][:quante]
     if len(utili) < quante:
-        return None
+        if not completa:
+            return None
+        utili += [z for z in zone if not z[2] & giorni][:quante - len(utili)]
     for z in utili:
         zone.remove(z)
     return utili
@@ -186,7 +192,7 @@ def cerca(w, seme, scadenza, thread, accetta):
         modello.minimize(sum(modello.get_int_var_from_proto_index(x.index) for x in scarti))
         return modello
 
-    def ripara(pronto, punto, zona, numero, cambia):
+    def ripara(pronto, punto, zona, numero, cambia, pazienza):
         libera, limite, _ = zona
         modello = pronto.clone()
         if cambia:
@@ -201,7 +207,7 @@ def cerca(w, seme, scadenza, thread, accetta):
                 dominio = modello.proto.variables[v.scelta.index].domain
                 dominio.clear()
                 dominio.extend([punto[v.scelta.index]] * 2)
-        return risolvi(modello, limite, numero, MODI_ZONA[numero % len(MODI_ZONA)])
+        return risolvi(modello, limite * pazienza, numero, MODI_ZONA[numero % len(MODI_ZONA)])
 
     def porzioni(pronto, accese, numero):
         """Piatti già decisi, solo le porzioni da trovare: dice se due miglioramenti stanno insieme."""
@@ -239,9 +245,10 @@ def cerca(w, seme, scadenza, thread, accetta):
                 if scelte is None:
                     gruppi[quanti] = _zone(w, quanti)
                     caso.shuffle(gruppi[quanti])
-                    scelte = _scegli(gruppi[quanti], mancanti, thread)
+                    scelte = _scegli(gruppi[quanti], mancanti, thread, completa=True)
                 pronto = prepara(migliore[1])
-                giro = [(pronto, migliore[1], zona, numero + i, fermi and i % 2) for i, zona in enumerate(scelte)]
+                pazienza = PAZIENZA_FINALE if quanti == 2 and migliore[0] < FINALE * 1000 else 1
+                giro = [(pronto, migliore[1], zona, numero + i, fermi and i % 2, pazienza) for i, zona in enumerate(scelte)]
                 numero += thread
                 prima = migliore[0]
                 esiti = []

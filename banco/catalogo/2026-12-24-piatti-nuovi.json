@@ -25514,7 +25514,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 511,
+      "conteggio": 523,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -45428,7 +45428,7 @@
             "Aggiungi il latte poco alla volta mescolando, perché versato tutto insieme lascerebbe il cacao in superficie.",
             "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto diventa cremoso e non si attacca al fondo.",
             "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
-            "Versa in una tazza e completa con la banana, messa alla fine perché resti ben distinta al gusto."
+            "Versa in una tazza e completa con la banana, messa alla fine perché resti soda."
           ],
           "steps_detailed_at": null,
           "steps_en": [
@@ -45436,7 +45436,7 @@
             "Add the milk a little at a time while stirring, because poured in all at once it would leave the cocoa on top.",
             "Cook over low heat for 5 min, stirring often, until the mixture turns creamy and does not stick to the bottom.",
             "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
-            "Pour into a bowl and top with the banana, added last so its flavour stays distinct."
+            "Pour into a bowl and top with the banana, added last so it stays firm."
           ],
           "steps_en_backup": null,
           "tecnica": "semplice",
@@ -50234,7 +50234,7 @@
           "steps": [
             "Grattugia metà della mela e taglia il resto a fettine sottili.",
             "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-            "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici.",
+            "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
             "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
             "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
             "Gira i pancake, cuoci 2 min e servili con le fettine di mela."
@@ -50243,7 +50243,7 @@
           "steps_en": [
             "Grate half of the apple and slice the rest thinly.",
             "Beat the egg with the milk for 1 min, so the batter takes in air.",
-            "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy.",
+            "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
             "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
             "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
             "Flip the pancakes, cook for 2 min and serve with the apple slices."
@@ -50293,7 +50293,7 @@
           "steps": [
             "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
             "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-            "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+            "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
             "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
             "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
             "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
@@ -50302,7 +50302,7 @@
           "steps_en": [
             "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
             "Beat the egg with the milk for 1 min, so the batter takes in air.",
-            "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy.",
+            "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
             "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
             "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
             "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
@@ -50352,7 +50352,7 @@
           "steps": [
             "Lavora la ricotta con lo zucchero per 1 min, finché diventa una crema senza grumi.",
             "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-            "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+            "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
             "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
             "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
             "Gira i pancake, cuoci 2 min finché sono dorati e servili caldi."
@@ -50361,7 +50361,7 @@
           "steps_en": [
             "Work the ricotta with the sugar for 1 min, until it becomes a cream without lumps.",
             "Beat the egg with the milk for 1 min, so the batter takes in air.",
-            "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+            "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
             "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
             "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
             "Flip the pancakes, cook for 2 min until golden and serve hot."
@@ -50411,7 +50411,7 @@
           "steps": [
             "Grattugia metà della mela e taglia il resto a fettine sottili.",
             "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-            "Unisci la farina e la mela grattugiata con la cannella e mescola poco, perché così i pancake restano soffici.",
+            "Unisci la farina e la mela grattugiata con la cannella e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
             "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
             "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
             "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
@@ -50421,7 +50421,7 @@
           "steps_en": [
             "Grate half of the apple and slice the rest thinly.",
             "Beat the egg with the milk for 1 min, so the batter takes in air.",
-            "Add the flour and the grated apple with the cinnamon and mix briefly, so the pancakes stay fluffy.",
+            "Add the flour and the grated apple with the cinnamon and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
             "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
             "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
             "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
@@ -50472,7 +50472,7 @@
           "steps": [
             "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
             "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-            "Unisci la farina e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+            "Unisci la farina e la banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
             "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
             "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
             "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
@@ -50482,7 +50482,7 @@
           "steps_en": [
             "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
             "Beat the egg with the milk for 1 min, so the batter takes in air.",
-            "Add the flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+            "Add the flour and the mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
             "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
             "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
             "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
@@ -50533,7 +50533,7 @@
           "steps": [
             "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
             "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-            "Unisci la farina di riso e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+            "Unisci la farina di riso e la banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci senza glutine.",
             "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
             "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
             "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
@@ -50543,7 +50543,7 @@
           "steps_en": [
             "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
             "Beat the egg with the milk for 1 min, so the batter takes in air.",
-            "Add the rice flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+            "Add the rice flour and the mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of gluten-free baking powder.",
             "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
             "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
             "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
@@ -50773,7 +50773,7 @@
           "steps": [
             "Schiaccia metà della banana con la ricotta, finché diventa una crema senza grumi.",
             "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-            "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+            "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
             "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
             "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
             "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
@@ -50782,7 +50782,7 @@
           "steps_en": [
             "Mash half of the banana with the ricotta, until it becomes a cream without lumps.",
             "Beat the egg with the milk for 1 min, so the batter takes in air.",
-            "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+            "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
             "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
             "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
             "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
@@ -52398,6 +52398,693 @@
           "tecnica": "semplice",
           "trasportabile": true,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "549f9fac-cbe9-569e-8ac5-6dccf2a1dcd3",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge con latte senza lattosio, banana e noci",
+          "name_en": "Lactose-free milk porridge with banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa avena e latte senza lattosio in un pentolino a freddo, così i fiocchi si idratano mentre il latte si scalda.",
+            "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto è cremoso.",
+            "Mentre il porridge cuoce, schiaccia metà della banana con la forchetta, perché dolcifica senza zucchero.",
+            "Unisci la banana schiacciata e la cannella, che si sciolgono bene nella crema calda.",
+            "Completa con il resto della banana a rondelle e le noci spezzate, messe alla fine perché restino croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the oats and lactose-free milk in a small pan while cold, so the flakes hydrate as the milk warms.",
+            "Cook over low heat for 5 min, stirring often, until creamy.",
+            "While the porridge cooks, mash half of the banana with a fork, because it sweetens without sugar.",
+            "Stir in the mashed banana and cinnamon, which blend well into the warm cream.",
+            "Top with the rest of the banana in slices and the broken walnuts, added last so they stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.8,
+          "id": "81e2eece-cdf7-54da-b443-14b6d3452224",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge con latte senza lattosio, mele e noci",
+          "name_en": "Lactose-free milk porridge with apple and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia la mela a dadini piccoli, così si ammorbidisce in pochi minuti.",
+            "Cuoci la mela con la cannella e due cucchiai di acqua per 5 min, finché è tenera ma non sfatta.",
+            "Versa avena e latte senza lattosio in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+            "Cuoci a fuoco basso per 5 min mescolando spesso, finché diventa cremoso.",
+            "Spezzetta le noci mentre il porridge riposa 1 min, così restano croccanti.",
+            "Versa in una tazza e completa con mela e noci."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the apple into small dice, so it softens in a few minutes.",
+            "Cook the apple with the cinnamon and two tablespoons of water for 5 min, until tender but not mushy.",
+            "Pour oats and lactose-free milk into a small pan and stir, because heated together they do not form lumps.",
+            "Cook over low heat for 5 min, stirring often, until creamy.",
+            "Break up the walnuts while the porridge rests 1 min, so they stay crunchy.",
+            "Pour into a bowl and top with apple and walnuts."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "15f3d852-1b1b-51b4-8323-873cfef76733",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge con latte senza lattosio, banana e cacao",
+          "name_en": "Lactose-free milk porridge with banana and cocoa",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa i fiocchi di avena e il cacao in un pentolino e mescolali a secco, così il cacao non fa grumi.",
+            "Aggiungi il latte senza lattosio poco alla volta mescolando, perché versato tutto insieme lascerebbe il cacao in superficie.",
+            "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto diventa cremoso e non si attacca al fondo.",
+            "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
+            "Versa in una tazza e completa con la banana, messa alla fine perché resti soda."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the oats and cocoa in a small pan and stir them dry, so the cocoa does not form lumps.",
+            "Add the lactose-free milk a little at a time while stirring, because poured in all at once it would leave the cocoa on top.",
+            "Cook over low heat for 5 min, stirring often, until the mixture turns creamy and does not stick to the bottom.",
+            "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
+            "Pour into a bowl and top with the banana, added last so it stays firm."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [
+            "frullatore"
+          ],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.8,
+          "id": "6a563ffb-f7fe-5209-98ec-ea0545f99579",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Frullato di banana e avena senza lattosio",
+          "name_en": "Lactose-free banana and oat smoothie",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Frulla l'avena da sola per 1 min, così diventa fine e non lascia grumi.",
+            "Taglia la banana a pezzi, perché quelli grandi si bloccano sotto le lame.",
+            "Aggiungi banana, latte senza lattosio e miele nel bicchiere del frullatore.",
+            "Frulla per 1 min, finché il frullato è liscio.",
+            "Bevi subito, perché l'avena assorbe il latte e addensa."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Blend the oats alone for 1 min, so they become fine and leave no lumps.",
+            "Cut the banana into pieces, because large ones get stuck under the blades.",
+            "Add banana, lactose-free milk and honey to the blender jug.",
+            "Blend for 1 min, until the smoothie is smooth.",
+            "Drink at once, because the oats absorb the milk and thicken it."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "26b13fe8-1ae0-5f26-9364-7c944cc94ac1",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake alla banana senza lattosio",
+          "name_en": "Lactose-free banana pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+            "Sbatti l'uovo con il latte senza lattosio per 1 min, così la pastella prende aria.",
+            "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+            "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+            "Beat the egg with the lactose-free milk for 1 min, so the batter takes in air.",
+            "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+            "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pancake alle mele senza lattosio",
+          "name_en": "Lactose-free apple pancakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Grattugia metà della mela e taglia il resto a fettine sottili.",
+            "Sbatti l'uovo con il latte senza lattosio per 1 min, così la pastella prende aria.",
+            "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
+            "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+            "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+            "Gira i pancake, cuoci 2 min e servili con le fettine di mela."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Grate half of the apple and slice the rest thinly.",
+            "Beat the egg with the lactose-free milk for 1 min, so the batter takes in air.",
+            "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
+            "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+            "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+            "Flip the pancakes, cook for 2 min and serve with the apple slices."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.8,
+          "id": "fa55d0bc-96a3-5b8e-af4d-c935222fa833",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt greco con avena, banana e noci",
+          "name_en": "Greek yogurt with oats, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+            "Unisci l'avena e lasciala 5 min, perché assorbe lo yogurt e si ammorbidisce senza cottura. Se è troppo densa, aggiungi due cucchiai di acqua.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Spezzetta le noci con le mani, così restano croccanti.",
+            "Completa con banana e noci solo alla fine, perché non diventino molli."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+            "Add the oats and leave them for 5 min, because they absorb the yogurt and soften without cooking. If it is too thick, add two tablespoons of water.",
+            "Slice the banana, which sweetens without sugar.",
+            "Break the walnuts by hand, so they stay crunchy.",
+            "Top with banana and walnuts only at the end, so they do not go soft."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.5,
+          "id": "4128849e-ce47-5a5b-93a7-43f6687f52a9",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt con avena, banana e noci",
+          "name_en": "Yogurt with oats, banana and walnuts",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 8,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+            "Unisci l'avena e lasciala 5 min, perché assorbe lo yogurt e si ammorbidisce senza cottura. Se è troppo densa, aggiungi due cucchiai di acqua.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Spezzetta le noci con le mani, così restano croccanti.",
+            "Completa con banana e noci solo alla fine, perché non diventino molli."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+            "Add the oats and leave them for 5 min, because they absorb the yogurt and soften without cooking. If it is too thick, add two tablespoons of water.",
+            "Slice the banana, which sweetens without sugar.",
+            "Break the walnuts by hand, so they stay crunchy.",
+            "Top with banana and walnuts only at the end, so they do not go soft."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8,
+          "id": "7c40cef2-45c5-5e5f-bfb1-5d07a66dc304",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt con banana e fiocchi di mais",
+          "name_en": "Yogurt with banana and corn flakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+            "Unisci la banana allo yogurt e mescola piano.",
+            "Aggiungi i fiocchi all'ultimo momento, perché nello yogurt perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+            "Slice the banana, which sweetens without sugar.",
+            "Weigh the corn flakes, because by eye it is easy to use too many.",
+            "Add the banana to the yogurt and stir gently.",
+            "Add the corn flakes at the last moment, because they soon lose their crunch in yogurt."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8,
+          "id": "991639c5-06d1-53b4-a2c1-f81ac2087cce",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt di soia con banana e fiocchi di mais",
+          "name_en": "Soy yogurt with banana and corn flakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+            "Unisci la banana allo yogurt e mescola piano.",
+            "Aggiungi i fiocchi all'ultimo momento, perché nello yogurt perdono presto la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+            "Slice the banana, which sweetens without sugar.",
+            "Weigh the corn flakes, because by eye it is easy to use too many.",
+            "Add the banana to the yogurt and stir gently.",
+            "Add the corn flakes at the last moment, because they soon lose their crunch in yogurt."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.3,
+          "id": "f43837cc-1f70-59f6-934f-160be49f5fb4",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di funghi e parmigiano",
+          "name_en": "Raw mushroom and parmesan salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Scegli funghi champignon freschi e ben chiusi, perché qui si mangiano crudi.",
+            "Puliscili con carta umida e togli la base del gambo: sotto l'acqua si inzuppano.",
+            "Affettali sottilissimi e bagnali subito con il limone, così restano chiari.",
+            "Condisci con olio, prezzemolo tritato e un pizzico di sale e lascia riposare 5 min, perché prendano sapore.",
+            "Aggiungi il parmigiano a scaglie alla fine, così resta intero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Choose fresh, tightly closed button mushrooms, because here they are eaten raw.",
+            "Clean them with damp paper and trim the base of the stem: under water they get soggy.",
+            "Slice them very thinly and wet them with the lemon at once, so they stay pale.",
+            "Dress with oil, chopped parsley and a pinch of salt and let rest for 5 min, so they take on flavour.",
+            "Add the shaved parmesan last, so it stays whole."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8,
+          "id": "c09d7ad9-cc3f-5e95-baac-400446368e85",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt greco con avena, banana e cioccolato",
+          "name_en": "Greek yogurt with oats, banana and dark chocolate",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Metti lo yogurt greco in una ciotola e mescolalo per 1 min, così torna cremoso.",
+            "Unisci l'avena e lasciala 5 min, perché assorba lo yogurt e si ammorbidisca. Se è troppo densa, aggiungi due cucchiai di acqua.",
+            "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+            "Trita il cioccolato fondente con il coltello, così se ne sente un po' in ogni cucchiaio.",
+            "Completa con banana e cioccolato solo alla fine, così il cioccolato resta croccante."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the Greek yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+            "Add the oats and leave them for 5 min, so they absorb the yogurt and soften. If it is too thick, add two tablespoons of water.",
+            "Slice the banana, which sweetens without sugar.",
+            "Chop the dark chocolate with a knife, so there is a little in every spoonful.",
+            "Top with banana and chocolate only at the end, so the chocolate stays crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -53126,7 +53813,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1960,
+      "conteggio": 2012,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -60087,7 +60774,7 @@
         {
           "dish_id": "362757b8-3749-57d9-9b51-c0df8f9ac8b3",
           "food_id": "miele_it",
-          "grams": 5
+          "grams": 4
         },
         {
           "dish_id": "c5f5ece7-1ad9-51cf-b400-27ab28557479",
@@ -60102,7 +60789,7 @@
         {
           "dish_id": "c5f5ece7-1ad9-51cf-b400-27ab28557479",
           "food_id": "miele_it",
-          "grams": 5
+          "grams": 4
         },
         {
           "dish_id": "40b22512-3898-5323-9482-546b8d292bf5",
@@ -60112,7 +60799,7 @@
         {
           "dish_id": "40b22512-3898-5323-9482-546b8d292bf5",
           "food_id": "lenticchie_cotte_it",
-          "grams": 165
+          "grams": 150
         },
         {
           "dish_id": "40b22512-3898-5323-9482-546b8d292bf5",
@@ -60252,7 +60939,7 @@
         {
           "dish_id": "00b9ee9a-6568-5be5-a275-cb6823d8ec0f",
           "food_id": "fagioli_borlotti_it",
-          "grams": 170
+          "grams": 150
         },
         {
           "dish_id": "00b9ee9a-6568-5be5-a275-cb6823d8ec0f",
@@ -60337,7 +61024,7 @@
         {
           "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
           "food_id": "fagioli_borlotti_it",
-          "grams": 160
+          "grams": 150
         },
         {
           "dish_id": "324cc57a-879e-50f0-aa7b-75f4bdd10aca",
@@ -60382,7 +61069,7 @@
         {
           "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
           "food_id": "ceci_scatola_sciacquati_it",
-          "grams": 160
+          "grams": 150
         },
         {
           "dish_id": "82753875-7c27-5765-a408-2ae89b5dd93a",
@@ -60472,7 +61159,7 @@
         {
           "dish_id": "62227ded-5027-5f09-9677-41044e58f574",
           "food_id": "fagioli_borlotti_it",
-          "grams": 160
+          "grams": 150
         },
         {
           "dish_id": "62227ded-5027-5f09-9677-41044e58f574",
@@ -60497,7 +61184,7 @@
         {
           "dish_id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
           "food_id": "lenticchie_cotte_it",
-          "grams": 165
+          "grams": 150
         },
         {
           "dish_id": "a0e44594-7e79-51ae-acb6-dd429abd58db",
@@ -60552,7 +61239,7 @@
         {
           "dish_id": "adabaa5b-97c4-53ba-a440-71d0f540ea39",
           "food_id": "lenticchie_cotte_it",
-          "grams": 160
+          "grams": 150
         },
         {
           "dish_id": "adabaa5b-97c4-53ba-a440-71d0f540ea39",
@@ -60587,7 +61274,7 @@
         {
           "dish_id": "b25b5f12-7fdc-5356-8ae7-a9a666817781",
           "food_id": "ceci_scatola_sciacquati_it",
-          "grams": 155
+          "grams": 150
         },
         {
           "dish_id": "b25b5f12-7fdc-5356-8ae7-a9a666817781",
@@ -60617,7 +61304,7 @@
         {
           "dish_id": "0f00a179-ef1b-5493-a52d-ebc290d1b745",
           "food_id": "ceci_scatola_sciacquati_it",
-          "grams": 155
+          "grams": 150
         },
         {
           "dish_id": "0f00a179-ef1b-5493-a52d-ebc290d1b745",
@@ -60682,7 +61369,7 @@
         {
           "dish_id": "4daf9cdd-cda6-5f47-bbef-56ef16905d75",
           "food_id": "ceci_scatola_sciacquati_it",
-          "grams": 160
+          "grams": 150
         },
         {
           "dish_id": "4daf9cdd-cda6-5f47-bbef-56ef16905d75",
@@ -60737,7 +61424,7 @@
         {
           "dish_id": "b10bb575-0b02-55e2-9b54-670108a380e2",
           "food_id": "lenticchie_cotte_it",
-          "grams": 170
+          "grams": 150
         },
         {
           "dish_id": "b10bb575-0b02-55e2-9b54-670108a380e2",
@@ -60802,7 +61489,7 @@
         {
           "dish_id": "3b0fec30-e879-5594-aa63-efcb8577a5fa",
           "food_id": "lenticchie_cotte_it",
-          "grams": 155
+          "grams": 150
         },
         {
           "dish_id": "3b0fec30-e879-5594-aa63-efcb8577a5fa",
@@ -61362,22 +62049,22 @@
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "avena_it",
-          "grams": 44
+          "grams": 36
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "latte_ps_it",
-          "grams": 220
+          "grams": 175
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "banana_it",
-          "grams": 140
+          "grams": 105
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
           "food_id": "noci_it",
-          "grams": 24
+          "grams": 21
         },
         {
           "dish_id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
@@ -61507,42 +62194,42 @@
         {
           "dish_id": "453798e5-ae34-5856-8e73-e18c04464174",
           "food_id": "yogurt_soia_it",
-          "grams": 140
+          "grams": 125
         },
         {
           "dish_id": "453798e5-ae34-5856-8e73-e18c04464174",
           "food_id": "avena_it",
-          "grams": 25
+          "grams": 35
         },
         {
           "dish_id": "453798e5-ae34-5856-8e73-e18c04464174",
           "food_id": "banana_it",
-          "grams": 90
+          "grams": 100
         },
         {
           "dish_id": "9b2d7f07-6756-581c-a327-06657831363d",
           "food_id": "171284",
-          "grams": 140
+          "grams": 125
         },
         {
           "dish_id": "9b2d7f07-6756-581c-a327-06657831363d",
           "food_id": "avena_it",
-          "grams": 22
+          "grams": 35
         },
         {
           "dish_id": "9b2d7f07-6756-581c-a327-06657831363d",
           "food_id": "pera_it",
-          "grams": 110
+          "grams": 100
         },
         {
           "dish_id": "2d991d91-44f7-52e2-9f15-25f13bf8520f",
           "food_id": "yogurt_soia_it",
-          "grams": 160
+          "grams": 125
         },
         {
           "dish_id": "2d991d91-44f7-52e2-9f15-25f13bf8520f",
           "food_id": "fiocchi_mais_sg_it",
-          "grams": 32
+          "grams": 38
         },
         {
           "dish_id": "718180c0-e1e4-5203-8150-410540c06b57",
@@ -61992,7 +62679,7 @@
         {
           "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
           "food_id": "mela_it",
-          "grams": 140
+          "grams": 105
         },
         {
           "dish_id": "06c38579-5a1d-559c-a72c-1cc079d043aa",
@@ -62022,7 +62709,7 @@
         {
           "dish_id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
           "food_id": "banana_it",
-          "grams": 120
+          "grams": 95
         },
         {
           "dish_id": "fa3a400f-4e6c-52d6-8380-6383f2503af7",
@@ -62272,7 +62959,7 @@
         {
           "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
           "food_id": "banana_it",
-          "grams": 120
+          "grams": 105
         },
         {
           "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
@@ -62287,7 +62974,7 @@
         {
           "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
           "food_id": "pera_it",
-          "grams": 110
+          "grams": 80
         },
         {
           "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
@@ -62462,7 +63149,7 @@
         {
           "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
           "food_id": "fagioli_borlotti_it",
-          "grams": 170
+          "grams": 150
         },
         {
           "dish_id": "49af3e8a-d81f-555c-b81a-ff18d327956e",
@@ -62512,7 +63199,7 @@
         {
           "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
           "food_id": "lenticchie_cotte_it",
-          "grams": 155
+          "grams": 150
         },
         {
           "dish_id": "6aced265-64d3-516a-bfa4-817d21ef4eaf",
@@ -62712,32 +63399,32 @@
         {
           "dish_id": "bcd54995-5920-5058-8139-1150bca669cb",
           "food_id": "171284",
-          "grams": 140
+          "grams": 125
         },
         {
           "dish_id": "bcd54995-5920-5058-8139-1150bca669cb",
           "food_id": "avena_it",
-          "grams": 25
+          "grams": 35
         },
         {
           "dish_id": "bcd54995-5920-5058-8139-1150bca669cb",
           "food_id": "banana_it",
-          "grams": 90
+          "grams": 100
         },
         {
           "dish_id": "79b9cc8e-7b6c-5fd0-af07-6a68763c4b81",
           "food_id": "171284",
-          "grams": 160
+          "grams": 125
         },
         {
           "dish_id": "79b9cc8e-7b6c-5fd0-af07-6a68763c4b81",
           "food_id": "fiocchi_mais_sg_it",
-          "grams": 32
+          "grams": 38
         },
         {
           "dish_id": "8ec2f993-e492-5750-9bfd-831550d5e4b7",
           "food_id": "latte_ps_it",
-          "grams": 200
+          "grams": 170
         },
         {
           "dish_id": "8ec2f993-e492-5750-9bfd-831550d5e4b7",
@@ -62747,22 +63434,22 @@
         {
           "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
           "food_id": "avena_it",
-          "grams": 44
+          "grams": 36
         },
         {
           "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
           "food_id": "latte_ps_it",
-          "grams": 220
+          "grams": 175
         },
         {
           "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
           "food_id": "mela_it",
-          "grams": 145
+          "grams": 105
         },
         {
           "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
           "food_id": "noci_it",
-          "grams": 24
+          "grams": 21
         },
         {
           "dish_id": "2487db94-85fc-5638-9288-4001708d1530",
@@ -62822,7 +63509,7 @@
         {
           "dish_id": "957956f8-6e7c-5380-bbba-bee5e984539b",
           "food_id": "fagioli_cannellini_it",
-          "grams": 170
+          "grams": 150
         },
         {
           "dish_id": "957956f8-6e7c-5380-bbba-bee5e984539b",
@@ -62872,7 +63559,7 @@
         {
           "dish_id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
           "food_id": "fagioli_cannellini_it",
-          "grams": 170
+          "grams": 150
         },
         {
           "dish_id": "94e7bb4c-ffd4-536d-87e7-75c12b10104b",
@@ -62928,6 +63615,266 @@
           "dish_id": "402111b0-b34b-5f8a-a830-3d936b1c6da2",
           "food_id": "171413",
           "grams": 8
+        },
+        {
+          "dish_id": "549f9fac-cbe9-569e-8ac5-6dccf2a1dcd3",
+          "food_id": "avena_it",
+          "grams": 36
+        },
+        {
+          "dish_id": "549f9fac-cbe9-569e-8ac5-6dccf2a1dcd3",
+          "food_id": "2705391",
+          "grams": 175
+        },
+        {
+          "dish_id": "549f9fac-cbe9-569e-8ac5-6dccf2a1dcd3",
+          "food_id": "banana_it",
+          "grams": 105
+        },
+        {
+          "dish_id": "549f9fac-cbe9-569e-8ac5-6dccf2a1dcd3",
+          "food_id": "noci_it",
+          "grams": 21
+        },
+        {
+          "dish_id": "549f9fac-cbe9-569e-8ac5-6dccf2a1dcd3",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "81e2eece-cdf7-54da-b443-14b6d3452224",
+          "food_id": "avena_it",
+          "grams": 36
+        },
+        {
+          "dish_id": "81e2eece-cdf7-54da-b443-14b6d3452224",
+          "food_id": "2705391",
+          "grams": 175
+        },
+        {
+          "dish_id": "81e2eece-cdf7-54da-b443-14b6d3452224",
+          "food_id": "mela_it",
+          "grams": 105
+        },
+        {
+          "dish_id": "81e2eece-cdf7-54da-b443-14b6d3452224",
+          "food_id": "noci_it",
+          "grams": 21
+        },
+        {
+          "dish_id": "81e2eece-cdf7-54da-b443-14b6d3452224",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "15f3d852-1b1b-51b4-8323-873cfef76733",
+          "food_id": "avena_it",
+          "grams": 44
+        },
+        {
+          "dish_id": "15f3d852-1b1b-51b4-8323-873cfef76733",
+          "food_id": "2705391",
+          "grams": 230
+        },
+        {
+          "dish_id": "15f3d852-1b1b-51b4-8323-873cfef76733",
+          "food_id": "banana_it",
+          "grams": 145
+        },
+        {
+          "dish_id": "15f3d852-1b1b-51b4-8323-873cfef76733",
+          "food_id": "cacao_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "6a563ffb-f7fe-5209-98ec-ea0545f99579",
+          "food_id": "banana_it",
+          "grams": 145
+        },
+        {
+          "dish_id": "6a563ffb-f7fe-5209-98ec-ea0545f99579",
+          "food_id": "avena_it",
+          "grams": 42
+        },
+        {
+          "dish_id": "6a563ffb-f7fe-5209-98ec-ea0545f99579",
+          "food_id": "2705391",
+          "grams": 240
+        },
+        {
+          "dish_id": "6a563ffb-f7fe-5209-98ec-ea0545f99579",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "26b13fe8-1ae0-5f26-9364-7c944cc94ac1",
+          "food_id": "farina_00_it",
+          "grams": 72
+        },
+        {
+          "dish_id": "26b13fe8-1ae0-5f26-9364-7c944cc94ac1",
+          "food_id": "uovo_grande_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "26b13fe8-1ae0-5f26-9364-7c944cc94ac1",
+          "food_id": "2705391",
+          "grams": 120
+        },
+        {
+          "dish_id": "26b13fe8-1ae0-5f26-9364-7c944cc94ac1",
+          "food_id": "banana_it",
+          "grams": 95
+        },
+        {
+          "dish_id": "26b13fe8-1ae0-5f26-9364-7c944cc94ac1",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+          "food_id": "farina_00_it",
+          "grams": 75
+        },
+        {
+          "dish_id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+          "food_id": "uovo_grande_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+          "food_id": "2705391",
+          "grams": 120
+        },
+        {
+          "dish_id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+          "food_id": "mela_it",
+          "grams": 105
+        },
+        {
+          "dish_id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+          "food_id": "cannella_it",
+          "grams": 1
+        },
+        {
+          "dish_id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "fa55d0bc-96a3-5b8e-af4d-c935222fa833",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "fa55d0bc-96a3-5b8e-af4d-c935222fa833",
+          "food_id": "avena_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "fa55d0bc-96a3-5b8e-af4d-c935222fa833",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "fa55d0bc-96a3-5b8e-af4d-c935222fa833",
+          "food_id": "noci_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "4128849e-ce47-5a5b-93a7-43f6687f52a9",
+          "food_id": "171284",
+          "grams": 125
+        },
+        {
+          "dish_id": "4128849e-ce47-5a5b-93a7-43f6687f52a9",
+          "food_id": "avena_it",
+          "grams": 35
+        },
+        {
+          "dish_id": "4128849e-ce47-5a5b-93a7-43f6687f52a9",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "4128849e-ce47-5a5b-93a7-43f6687f52a9",
+          "food_id": "noci_it",
+          "grams": 15
+        },
+        {
+          "dish_id": "7c40cef2-45c5-5e5f-bfb1-5d07a66dc304",
+          "food_id": "171284",
+          "grams": 125
+        },
+        {
+          "dish_id": "7c40cef2-45c5-5e5f-bfb1-5d07a66dc304",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "7c40cef2-45c5-5e5f-bfb1-5d07a66dc304",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 35
+        },
+        {
+          "dish_id": "991639c5-06d1-53b4-a2c1-f81ac2087cce",
+          "food_id": "yogurt_soia_it",
+          "grams": 125
+        },
+        {
+          "dish_id": "991639c5-06d1-53b4-a2c1-f81ac2087cce",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "991639c5-06d1-53b4-a2c1-f81ac2087cce",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 35
+        },
+        {
+          "dish_id": "f43837cc-1f70-59f6-934f-160be49f5fb4",
+          "food_id": "funghi_champignon_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "f43837cc-1f70-59f6-934f-160be49f5fb4",
+          "food_id": "parmigiano_it",
+          "grams": 30
+        },
+        {
+          "dish_id": "f43837cc-1f70-59f6-934f-160be49f5fb4",
+          "food_id": "succo_limone_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "f43837cc-1f70-59f6-934f-160be49f5fb4",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "f43837cc-1f70-59f6-934f-160be49f5fb4",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "c09d7ad9-cc3f-5e95-baac-400446368e85",
+          "food_id": "171304",
+          "grams": 125
+        },
+        {
+          "dish_id": "c09d7ad9-cc3f-5e95-baac-400446368e85",
+          "food_id": "avena_it",
+          "grams": 46
+        },
+        {
+          "dish_id": "c09d7ad9-cc3f-5e95-baac-400446368e85",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "c09d7ad9-cc3f-5e95-baac-400446368e85",
+          "food_id": "cioccolato_fondente_it",
+          "grams": 6.6
         }
       ]
     },

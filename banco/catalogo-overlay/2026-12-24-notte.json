@@ -127,14 +127,14 @@
         "Aggiungi il latte poco alla volta mescolando, perché versato tutto insieme lascerebbe il cacao in superficie.",
         "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto diventa cremoso e non si attacca al fondo.",
         "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
-        "Versa in una tazza e completa con la banana, messa alla fine perché resti ben distinta al gusto."
+        "Versa in una tazza e completa con la banana, messa alla fine perché resti soda."
       ],
       "steps_en": [
         "Put the oats and cocoa in a small pan and stir them dry, so the cocoa does not form lumps.",
         "Add the milk a little at a time while stirring, because poured in all at once it would leave the cocoa on top.",
         "Cook over low heat for 5 min, stirring often, until the mixture turns creamy and does not stick to the bottom.",
         "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
-        "Pour into a bowl and top with the banana, added last so its flavour stays distinct."
+        "Pour into a bowl and top with the banana, added last so it stays firm."
       ]
     },
     {
@@ -233,7 +233,7 @@
       "ingredienti": {
         "pane_comune_crea": 60,
         "ricotta_it": 100,
-        "miele_it": 5
+        "miele_it": 4
       },
       "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
       "steps": [
@@ -270,7 +270,7 @@
       "ingredienti": {
         "pane_senza_glutine_it": 60,
         "ricotta_it": 100,
-        "miele_it": 5
+        "miele_it": 4
       },
       "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
       "steps": [
@@ -307,7 +307,7 @@
       "stagione_piatto": "inverno",
       "ingredienti": {
         "168877": 90,
-        "lenticchie_cotte_it": 165,
+        "lenticchie_cotte_it": 150,
         "170393": 50,
         "passata_pomodoro_it": 80,
         "169230": 3,
@@ -555,7 +555,7 @@
       "stagione_piatto": "inverno",
       "ingredienti": {
         "169736": 90,
-        "fagioli_borlotti_it": 170,
+        "fagioli_borlotti_it": 150,
         "passata_pomodoro_it": 80,
         "170393": 30,
         "170000": 30,
@@ -683,7 +683,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "168877": 90,
-        "fagioli_borlotti_it": 160,
+        "fagioli_borlotti_it": 150,
         "170393": 30,
         "170000": 30,
         "passata_pomodoro_it": 60,
@@ -760,7 +760,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "168877": 90,
-        "ceci_scatola_sciacquati_it": 160,
+        "ceci_scatola_sciacquati_it": 150,
         "168448": 100,
         "170000": 20,
         "salvia_it": 1,
@@ -917,7 +917,7 @@
       "stagione_piatto": "inverno",
       "ingredienti": {
         "polenta_taragna_it": 90,
-        "fagioli_borlotti_it": 160,
+        "fagioli_borlotti_it": 150,
         "passata_pomodoro_it": 100,
         "170000": 30,
         "171413": 12
@@ -959,7 +959,7 @@
       "stagione_piatto": "inverno",
       "ingredienti": {
         "polenta_taragna_it": 90,
-        "lenticchie_cotte_it": 165,
+        "lenticchie_cotte_it": 150,
         "passata_pomodoro_it": 80,
         "170393": 40,
         "171413": 12
@@ -1044,7 +1044,7 @@
       "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
-        "lenticchie_cotte_it": 160,
+        "lenticchie_cotte_it": 150,
         "170393": 60,
         "sedano_it": 30,
         "prezzemolo_it": 3,
@@ -1088,7 +1088,7 @@
       "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
-        "ceci_scatola_sciacquati_it": 155,
+        "ceci_scatola_sciacquati_it": 150,
         "pomodorini_it": 100,
         "169094": 20,
         "basilico_it": 3,
@@ -1131,7 +1131,7 @@
       "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
-        "ceci_scatola_sciacquati_it": 155,
+        "ceci_scatola_sciacquati_it": 150,
         "169291": 120,
         "170393": 40,
         "prezzemolo_it": 3,
@@ -1220,7 +1220,7 @@
       "stagione_piatto": "inverno",
       "ingredienti": {
         "168877": 90,
-        "ceci_scatola_sciacquati_it": 160,
+        "ceci_scatola_sciacquati_it": 150,
         "170393": 30,
         "170000": 30,
         "rosmarino_it": 1,
@@ -1304,7 +1304,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "couscous_integrale_it": 90,
-        "lenticchie_cotte_it": 170,
+        "lenticchie_cotte_it": 150,
         "170393": 80,
         "170000": 30,
         "timo_it": 1,
@@ -1391,7 +1391,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "169736": 90,
-        "lenticchie_cotte_it": 155,
+        "lenticchie_cotte_it": 150,
         "passata_pomodoro_it": 120,
         "170393": 30,
         "170000": 30,
@@ -2236,10 +2236,10 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "avena_it": 44,
-        "latte_ps_it": 220,
-        "banana_it": 140,
-        "noci_it": 24,
+        "avena_it": 36,
+        "latte_ps_it": 175,
+        "banana_it": 105,
+        "noci_it": 21,
         "cannella_it": 1
       },
       "fonte": "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/",
@@ -2480,9 +2480,9 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "yogurt_soia_it": 140,
-        "avena_it": 25,
-        "banana_it": 90
+        "yogurt_soia_it": 125,
+        "avena_it": 35,
+        "banana_it": 100
       },
       "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
       "steps": [
@@ -2517,9 +2517,9 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "171284": 140,
-        "avena_it": 22,
-        "pera_it": 110
+        "171284": 125,
+        "avena_it": 35,
+        "pera_it": 100
       },
       "fonte": "https://www.nostrofiglio.it/famiglia/ricette/cosa-dare-a-merenda-ai-bambini-le-combinazioni-furbe",
       "steps": [
@@ -2553,8 +2553,8 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "yogurt_soia_it": 160,
-        "fiocchi_mais_sg_it": 32
+        "yogurt_soia_it": 125,
+        "fiocchi_mais_sg_it": 38
       },
       "fonte": "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/",
       "steps": [
@@ -3492,7 +3492,7 @@
         "farina_00_it": 75,
         "uovo_grande_it": 45,
         "latte_ps_it": 120,
-        "mela_it": 140,
+        "mela_it": 105,
         "cannella_it": 1,
         "171413": 6
       },
@@ -3500,7 +3500,7 @@
       "steps": [
         "Grattugia metà della mela e taglia il resto a fettine sottili.",
         "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-        "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici.",
+        "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
         "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
         "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
         "Gira i pancake, cuoci 2 min e servili con le fettine di mela."
@@ -3508,7 +3508,7 @@
       "steps_en": [
         "Grate half of the apple and slice the rest thinly.",
         "Beat the egg with the milk for 1 min, so the batter takes in air.",
-        "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy.",
+        "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
         "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
         "Flip the pancakes, cook for 2 min and serve with the apple slices."
@@ -3535,14 +3535,14 @@
         "farina_00_it": 72,
         "uovo_grande_it": 45,
         "latte_ps_it": 120,
-        "banana_it": 120,
+        "banana_it": 95,
         "171413": 6
       },
       "fonte": "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/",
       "steps": [
         "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
         "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-        "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+        "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
         "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
         "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
         "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
@@ -3550,7 +3550,7 @@
       "steps_en": [
         "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
         "Beat the egg with the milk for 1 min, so the batter takes in air.",
-        "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy.",
+        "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
         "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
         "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
@@ -3585,7 +3585,7 @@
       "steps": [
         "Lavora la ricotta con lo zucchero per 1 min, finché diventa una crema senza grumi.",
         "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-        "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+        "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
         "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
         "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
         "Gira i pancake, cuoci 2 min finché sono dorati e servili caldi."
@@ -3593,7 +3593,7 @@
       "steps_en": [
         "Work the ricotta with the sugar for 1 min, until it becomes a cream without lumps.",
         "Beat the egg with the milk for 1 min, so the batter takes in air.",
-        "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+        "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
         "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
         "Flip the pancakes, cook for 2 min until golden and serve hot."
@@ -3629,7 +3629,7 @@
       "steps": [
         "Grattugia metà della mela e taglia il resto a fettine sottili.",
         "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-        "Unisci la farina e la mela grattugiata con la cannella e mescola poco, perché così i pancake restano soffici.",
+        "Unisci la farina e la mela grattugiata con la cannella e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
         "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
         "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
         "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
@@ -3638,7 +3638,7 @@
       "steps_en": [
         "Grate half of the apple and slice the rest thinly.",
         "Beat the egg with the milk for 1 min, so the batter takes in air.",
-        "Add the flour and the grated apple with the cinnamon and mix briefly, so the pancakes stay fluffy.",
+        "Add the flour and the grated apple with the cinnamon and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
         "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
         "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
@@ -3674,7 +3674,7 @@
       "steps": [
         "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
         "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-        "Unisci la farina e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+        "Unisci la farina e la banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
         "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
         "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
         "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
@@ -3683,7 +3683,7 @@
       "steps_en": [
         "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
         "Beat the egg with the milk for 1 min, so the batter takes in air.",
-        "Add the flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+        "Add the flour and the mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
         "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
         "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
@@ -3719,7 +3719,7 @@
       "steps": [
         "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
         "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-        "Unisci la farina di riso e la banana schiacciata e mescola poco, perché così i pancake restano soffici.",
+        "Unisci la farina di riso e la banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci senza glutine.",
         "Unisci metà delle noci tritate, il resto serve sopra per dare croccantezza.",
         "Scalda una padella antiaderente unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
         "Versa la pastella a cucchiaiate, cuoci 2 min finché compaiono le bolle, poi gira.",
@@ -3728,7 +3728,7 @@
       "steps_en": [
         "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
         "Beat the egg with the milk for 1 min, so the batter takes in air.",
-        "Add the rice flour and the mashed banana and mix briefly, so the pancakes stay fluffy.",
+        "Add the rice flour and the mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of gluten-free baking powder.",
         "Add half of the chopped walnuts and keep the rest for the top, for crunch.",
         "Heat an oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter, cook for 2 min until bubbles appear, then flip.",
@@ -3889,14 +3889,14 @@
         "uovo_grande_it": 55,
         "latte_ps_it": 45,
         "ricotta_it": 90,
-        "banana_it": 120,
+        "banana_it": 105,
         "171413": 8
       },
       "fonte": "https://blog.giallozafferano.it/inventaricette/banana-pancakes-con-ricotta/",
       "steps": [
         "Schiaccia metà della banana con la ricotta, finché diventa una crema senza grumi.",
         "Sbatti l'uovo con il latte per 1 min, così la pastella prende aria.",
-        "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici.",
+        "Unisci la crema di ricotta e la farina e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
         "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
         "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
         "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
@@ -3904,7 +3904,7 @@
       "steps_en": [
         "Mash half of the banana with the ricotta, until it becomes a cream without lumps.",
         "Beat the egg with the milk for 1 min, so the batter takes in air.",
-        "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy.",
+        "Add the ricotta cream and the flour and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
         "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
         "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
@@ -3928,7 +3928,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "rucola_it": 50,
-        "pera_it": 110,
+        "pera_it": 80,
         "parmigiano_it": 28,
         "171413": 6
       },
@@ -4207,7 +4207,7 @@
       "stagione_piatto": "inverno",
       "ingredienti": {
         "168899": 90,
-        "fagioli_borlotti_it": 170,
+        "fagioli_borlotti_it": 150,
         "passata_pomodoro_it": 80,
         "170393": 30,
         "170000": 30,
@@ -4291,7 +4291,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "168899": 90,
-        "lenticchie_cotte_it": 155,
+        "lenticchie_cotte_it": 150,
         "passata_pomodoro_it": 120,
         "170393": 30,
         "170000": 30,
@@ -4616,9 +4616,9 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "171284": 140,
-        "avena_it": 25,
-        "banana_it": 90
+        "171284": 125,
+        "avena_it": 35,
+        "banana_it": 100
       },
       "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
       "steps": [
@@ -4652,8 +4652,8 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "171284": 160,
-        "fiocchi_mais_sg_it": 32
+        "171284": 125,
+        "fiocchi_mais_sg_it": 38
       },
       "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-cosa-dare-davvero-a-meta-pomeriggio-per-evitare-i-cali-di-energia-e-i-capricci-a-cena.html",
       "steps": [
@@ -4688,7 +4688,7 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "latte_ps_it": 200,
+        "latte_ps_it": 170,
         "fiocchi_mais_sg_it": 45
       },
       "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
@@ -4725,10 +4725,10 @@
       "attrezzi": [],
       "stagione_piatto": "sempre",
       "ingredienti": {
-        "avena_it": 44,
-        "latte_ps_it": 220,
-        "mela_it": 145,
-        "noci_it": 24,
+        "avena_it": 36,
+        "latte_ps_it": 175,
+        "mela_it": 105,
+        "noci_it": 21,
         "cannella_it": 1
       },
       "fonte": "https://blog.giallozafferano.it/ricettedilibellula/ricetta-porridge-mele-noci/",
@@ -4850,7 +4850,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "169736": 90,
-        "fagioli_cannellini_it": 170,
+        "fagioli_cannellini_it": 150,
         "169230": 3,
         "prezzemolo_it": 5,
         "171413": 12
@@ -4933,7 +4933,7 @@
       "stagione_piatto": "sempre",
       "ingredienti": {
         "168899": 90,
-        "fagioli_cannellini_it": 170,
+        "fagioli_cannellini_it": 150,
         "169230": 3,
         "prezzemolo_it": 5,
         "171413": 12
@@ -5029,6 +5029,481 @@
         "Stir the oil with a pinch of salt, so the salt spreads evenly.",
         "Dress the leaves and toss lightly, so they do not wilt.",
         "Finish with broken walnuts and Parmesan shavings."
+      ]
+    },
+    {
+      "name": "Porridge con latte senza lattosio, banana e noci",
+      "name_en": "Lactose-free milk porridge with banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 36,
+        "2705391": 175,
+        "banana_it": 105,
+        "noci_it": 21,
+        "cannella_it": 1
+      },
+      "fonte": "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/",
+      "steps": [
+        "Versa avena e latte senza lattosio in un pentolino a freddo, così i fiocchi si idratano mentre il latte si scalda.",
+        "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto è cremoso.",
+        "Mentre il porridge cuoce, schiaccia metà della banana con la forchetta, perché dolcifica senza zucchero.",
+        "Unisci la banana schiacciata e la cannella, che si sciolgono bene nella crema calda.",
+        "Completa con il resto della banana a rondelle e le noci spezzate, messe alla fine perché restino croccanti."
+      ],
+      "steps_en": [
+        "Put the oats and lactose-free milk in a small pan while cold, so the flakes hydrate as the milk warms.",
+        "Cook over low heat for 5 min, stirring often, until creamy.",
+        "While the porridge cooks, mash half of the banana with a fork, because it sweetens without sugar.",
+        "Stir in the mashed banana and cinnamon, which blend well into the warm cream.",
+        "Top with the rest of the banana in slices and the broken walnuts, added last so they stay crunchy."
+      ]
+    },
+    {
+      "name": "Porridge con latte senza lattosio, mele e noci",
+      "name_en": "Lactose-free milk porridge with apple and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 36,
+        "2705391": 175,
+        "mela_it": 105,
+        "noci_it": 21,
+        "cannella_it": 1
+      },
+      "fonte": "https://blog.giallozafferano.it/ricettedilibellula/ricetta-porridge-mele-noci/",
+      "steps": [
+        "Taglia la mela a dadini piccoli, così si ammorbidisce in pochi minuti.",
+        "Cuoci la mela con la cannella e due cucchiai di acqua per 5 min, finché è tenera ma non sfatta.",
+        "Versa avena e latte senza lattosio in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+        "Cuoci a fuoco basso per 5 min mescolando spesso, finché diventa cremoso.",
+        "Spezzetta le noci mentre il porridge riposa 1 min, così restano croccanti.",
+        "Versa in una tazza e completa con mela e noci."
+      ],
+      "steps_en": [
+        "Cut the apple into small dice, so it softens in a few minutes.",
+        "Cook the apple with the cinnamon and two tablespoons of water for 5 min, until tender but not mushy.",
+        "Pour oats and lactose-free milk into a small pan and stir, because heated together they do not form lumps.",
+        "Cook over low heat for 5 min, stirring often, until creamy.",
+        "Break up the walnuts while the porridge rests 1 min, so they stay crunchy.",
+        "Pour into a bowl and top with apple and walnuts."
+      ]
+    },
+    {
+      "name": "Porridge con latte senza lattosio, banana e cacao",
+      "name_en": "Lactose-free milk porridge with banana and cocoa",
+      "meal_slot": "colazione",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 44,
+        "2705391": 230,
+        "banana_it": 145,
+        "cacao_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/cucinaprediletta/porridge-alla-banana-con-cacao/",
+      "steps": [
+        "Versa i fiocchi di avena e il cacao in un pentolino e mescolali a secco, così il cacao non fa grumi.",
+        "Aggiungi il latte senza lattosio poco alla volta mescolando, perché versato tutto insieme lascerebbe il cacao in superficie.",
+        "Cuoci a fuoco basso per 5 min mescolando spesso, finché il composto diventa cremoso e non si attacca al fondo.",
+        "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
+        "Versa in una tazza e completa con la banana, messa alla fine perché resti soda."
+      ],
+      "steps_en": [
+        "Put the oats and cocoa in a small pan and stir them dry, so the cocoa does not form lumps.",
+        "Add the lactose-free milk a little at a time while stirring, because poured in all at once it would leave the cocoa on top.",
+        "Cook over low heat for 5 min, stirring often, until the mixture turns creamy and does not stick to the bottom.",
+        "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
+        "Pour into a bowl and top with the banana, added last so it stays firm."
+      ]
+    },
+    {
+      "name": "Frullato di banana e avena senza lattosio",
+      "name_en": "Lactose-free banana and oat smoothie",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [
+        "frullatore"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "banana_it": 145,
+        "avena_it": 42,
+        "2705391": 240,
+        "miele_it": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/rusyna/ricetta-frullato-proteico-con-banana-e-avena-energia-e-benessere/",
+      "steps": [
+        "Frulla l'avena da sola per 1 min, così diventa fine e non lascia grumi.",
+        "Taglia la banana a pezzi, perché quelli grandi si bloccano sotto le lame.",
+        "Aggiungi banana, latte senza lattosio e miele nel bicchiere del frullatore.",
+        "Frulla per 1 min, finché il frullato è liscio.",
+        "Bevi subito, perché l'avena assorbe il latte e addensa."
+      ],
+      "steps_en": [
+        "Blend the oats alone for 1 min, so they become fine and leave no lumps.",
+        "Cut the banana into pieces, because large ones get stuck under the blades.",
+        "Add banana, lactose-free milk and honey to the blender jug.",
+        "Blend for 1 min, until the smoothie is smooth.",
+        "Drink at once, because the oats absorb the milk and thicken it."
+      ]
+    },
+    {
+      "name": "Pancake alla banana senza lattosio",
+      "name_en": "Lactose-free banana pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 72,
+        "uovo_grande_it": 45,
+        "2705391": 120,
+        "banana_it": 95,
+        "171413": 6
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/",
+      "steps": [
+        "Schiaccia metà della banana con la forchetta: matura si scioglie nella pastella e la addolcisce.",
+        "Sbatti l'uovo con il latte senza lattosio per 1 min, così la pastella prende aria.",
+        "Unisci farina e banana schiacciata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+        "Gira i pancake, cuoci 2 min e servili con il resto della banana a fettine."
+      ],
+      "steps_en": [
+        "Mash half of the banana with a fork: when ripe it melts into the batter and sweetens it.",
+        "Beat the egg with the lactose-free milk for 1 min, so the batter takes in air.",
+        "Add the flour and mashed banana and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+        "Flip the pancakes, cook for 2 min and serve with the rest of the banana, sliced."
+      ]
+    },
+    {
+      "name": "Pancake alle mele senza lattosio",
+      "name_en": "Lactose-free apple pancakes",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "farina_00_it": 75,
+        "uovo_grande_it": 45,
+        "2705391": 120,
+        "mela_it": 105,
+        "cannella_it": 1,
+        "171413": 6
+      },
+      "fonte": "https://www.misya.info/ricetta/pancakes-alle-mele.htm",
+      "steps": [
+        "Grattugia metà della mela e taglia il resto a fettine sottili.",
+        "Sbatti l'uovo con il latte senza lattosio per 1 min, così la pastella prende aria.",
+        "Unisci farina, cannella e mela grattugiata e mescola poco, perché così i pancake restano soffici; se ce l'hai, aggiungi un cucchiaino di lievito per dolci.",
+        "Scalda una padella antiaderente appena unta d'olio per 1 min, perché i pancake devono gonfiarsi subito.",
+        "Versa la pastella a cucchiaiate e cuoci 2 min, finché in superficie compaiono le bolle.",
+        "Gira i pancake, cuoci 2 min e servili con le fettine di mela."
+      ],
+      "steps_en": [
+        "Grate half of the apple and slice the rest thinly.",
+        "Beat the egg with the lactose-free milk for 1 min, so the batter takes in air.",
+        "Add the flour, cinnamon and grated apple and mix briefly, so the pancakes stay fluffy; if you have it, add a teaspoon of baking powder.",
+        "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
+        "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
+        "Flip the pancakes, cook for 2 min and serve with the apple slices."
+      ]
+    },
+    {
+      "name": "Yogurt greco con avena, banana e noci",
+      "name_en": "Greek yogurt with oats, banana and walnuts",
+      "meal_slot": "colazione",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "avena_it": 46,
+        "banana_it": 100,
+        "noci_it": 20
+      },
+      "fonte": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
+      "steps": [
+        "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+        "Unisci l'avena e lasciala 5 min, perché assorbe lo yogurt e si ammorbidisce senza cottura. Se è troppo densa, aggiungi due cucchiai di acqua.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Spezzetta le noci con le mani, così restano croccanti.",
+        "Completa con banana e noci solo alla fine, perché non diventino molli."
+      ],
+      "steps_en": [
+        "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+        "Add the oats and leave them for 5 min, because they absorb the yogurt and soften without cooking. If it is too thick, add two tablespoons of water.",
+        "Slice the banana, which sweetens without sugar.",
+        "Break the walnuts by hand, so they stay crunchy.",
+        "Top with banana and walnuts only at the end, so they do not go soft."
+      ]
+    },
+    {
+      "name": "Yogurt con avena, banana e noci",
+      "name_en": "Yogurt with oats, banana and walnuts",
+      "meal_slot": "spuntino",
+      "prep_min": 8,
+      "tecnica": "semplice",
+      "health_score": 8.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171284": 125,
+        "avena_it": 35,
+        "banana_it": 100,
+        "noci_it": 15
+      },
+      "fonte": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
+      "steps": [
+        "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+        "Unisci l'avena e lasciala 5 min, perché assorbe lo yogurt e si ammorbidisce senza cottura. Se è troppo densa, aggiungi due cucchiai di acqua.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Spezzetta le noci con le mani, così restano croccanti.",
+        "Completa con banana e noci solo alla fine, perché non diventino molli."
+      ],
+      "steps_en": [
+        "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+        "Add the oats and leave them for 5 min, because they absorb the yogurt and soften without cooking. If it is too thick, add two tablespoons of water.",
+        "Slice the banana, which sweetens without sugar.",
+        "Break the walnuts by hand, so they stay crunchy.",
+        "Top with banana and walnuts only at the end, so they do not go soft."
+      ]
+    },
+    {
+      "name": "Yogurt con banana e fiocchi di mais",
+      "name_en": "Yogurt with banana and corn flakes",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171284": 125,
+        "banana_it": 100,
+        "fiocchi_mais_sg_it": 35
+      },
+      "fonte": "https://www.nostrofiglio.it/famiglia/ricette/banana-ai-bambini-come-proporla",
+      "steps": [
+        "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+        "Unisci la banana allo yogurt e mescola piano.",
+        "Aggiungi i fiocchi all'ultimo momento, perché nello yogurt perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+        "Slice the banana, which sweetens without sugar.",
+        "Weigh the corn flakes, because by eye it is easy to use too many.",
+        "Add the banana to the yogurt and stir gently.",
+        "Add the corn flakes at the last moment, because they soon lose their crunch in yogurt."
+      ]
+    },
+    {
+      "name": "Yogurt di soia con banana e fiocchi di mais",
+      "name_en": "Soy yogurt with banana and corn flakes",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "yogurt_soia_it": 125,
+        "banana_it": 100,
+        "fiocchi_mais_sg_it": 35
+      },
+      "fonte": "https://www.nostrofiglio.it/famiglia/ricette/banana-ai-bambini-come-proporla",
+      "steps": [
+        "Metti lo yogurt in una ciotola e mescolalo per 1 min, così torna cremoso.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+        "Unisci la banana allo yogurt e mescola piano.",
+        "Aggiungi i fiocchi all'ultimo momento, perché nello yogurt perdono presto la croccantezza."
+      ],
+      "steps_en": [
+        "Put the yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+        "Slice the banana, which sweetens without sugar.",
+        "Weigh the corn flakes, because by eye it is easy to use too many.",
+        "Add the banana to the yogurt and stir gently.",
+        "Add the corn flakes at the last moment, because they soon lose their crunch in yogurt."
+      ]
+    },
+    {
+      "name": "Insalata di funghi e parmigiano",
+      "name_en": "Raw mushroom and parmesan salad",
+      "meal_slot": "contorno",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.3,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "funghi_champignon_it": 120,
+        "parmigiano_it": 30,
+        "succo_limone_it": 10,
+        "prezzemolo_it": 3,
+        "171413": 8
+      },
+      "fonte": "https://blog.giallozafferano.it/valeriaciccotti/insalata-di-funghi-e-grana/",
+      "steps": [
+        "Scegli funghi champignon freschi e ben chiusi, perché qui si mangiano crudi.",
+        "Puliscili con carta umida e togli la base del gambo: sotto l'acqua si inzuppano.",
+        "Affettali sottilissimi e bagnali subito con il limone, così restano chiari.",
+        "Condisci con olio, prezzemolo tritato e un pizzico di sale e lascia riposare 5 min, perché prendano sapore.",
+        "Aggiungi il parmigiano a scaglie alla fine, così resta intero."
+      ],
+      "steps_en": [
+        "Choose fresh, tightly closed button mushrooms, because here they are eaten raw.",
+        "Clean them with damp paper and trim the base of the stem: under water they get soggy.",
+        "Slice them very thinly and wet them with the lemon at once, so they stay pale.",
+        "Dress with oil, chopped parsley and a pinch of salt and let rest for 5 min, so they take on flavour.",
+        "Add the shaved parmesan last, so it stays whole."
+      ]
+    },
+    {
+      "name": "Yogurt greco con avena, banana e cioccolato",
+      "name_en": "Greek yogurt with oats, banana and dark chocolate",
+      "meal_slot": "colazione",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171304": 125,
+        "avena_it": 46,
+        "banana_it": 100,
+        "cioccolato_fondente_it": 6.6
+      },
+      "fonte": "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/",
+      "steps": [
+        "Metti lo yogurt greco in una ciotola e mescolalo per 1 min, così torna cremoso.",
+        "Unisci l'avena e lasciala 5 min, perché assorba lo yogurt e si ammorbidisca. Se è troppo densa, aggiungi due cucchiai di acqua.",
+        "Taglia la banana a rondelle, che dolcificano senza zucchero.",
+        "Trita il cioccolato fondente con il coltello, così se ne sente un po' in ogni cucchiaio.",
+        "Completa con banana e cioccolato solo alla fine, così il cioccolato resta croccante."
+      ],
+      "steps_en": [
+        "Put the Greek yogurt in a bowl and stir it for 1 min, so it turns creamy again.",
+        "Add the oats and leave them for 5 min, so they absorb the yogurt and soften. If it is too thick, add two tablespoons of water.",
+        "Slice the banana, which sweetens without sugar.",
+        "Chop the dark chocolate with a knife, so there is a little in every spoonful.",
+        "Top with banana and chocolate only at the end, so the chocolate stays crunchy."
       ]
     }
   ]

@@ -46,6 +46,18 @@ MINIMO_TENTATIVO_S = 4.0
 MINIMO_ULTIMO_SOLVE_S = 0.75
 RICERCA_A_CAMPIONE = True  # spenta solo nei test della vecchia ricerca in due fasi
 TENTATIVI_GRADINI_STRETTI = 6
+
+
+def _tentativi(step, ultimo, da_riparare, thread):
+    """Quanti campioni prova un gradino; None = fino alla fine del tempo.
+
+    Se l'ultimo gradino deve riparare, gli altri fanno un giro solo: per BR-A17 tenevano 8 processori su 10
+    per 40-57 secondi senza mai trovare un piano, e la riparazione finiva a pochi grammi dalla fine.
+    """
+    if da_riparare and not ultimo:
+        return thread
+    return TENTATIVI_GRADINI_STRETTI if step < ab.PASSO_C else None
+
 MINIMO_FASE2_S = 1.0
 RISERVA_USCITA_S = 0.35
 RISERVA_FASE_S = 0.15
@@ -336,12 +348,13 @@ def _cerca_gradino(request, cat0, t0, deadline, step, workers, variante='', *, l
             argomenti = (w, seme, fine_ricerca, solve_scadenza.thread_per_solve or solve_scadenza.THREAD_CP_SAT,
                          lambda punto: _recupera_punto(request, w, t0, fine_ricerca, punto))
             out = None
-            if step == ab.ultimo_passo(profilo) and not budget_attivo and ricerca_riparazione.serve(w):
+            ultimo, da_riparare = step == ab.ultimo_passo(profilo), not budget_attivo and ricerca_riparazione.serve(w)
+            if ultimo and da_riparare:
                 out, status, tempi['riparazione'] = ricerca_riparazione.cerca(*argomenti)
             if out is None:
                 # I gradini senza concessioni si arrendono prima: se no la persona aspetta sempre tutti i 60 secondi.
                 out, status, tempi['campione'] = ricerca_campione.cerca(
-                    *argomenti, TENTATIVI_GRADINI_STRETTI if step < ab.PASSO_C else None)
+                    *argomenti, _tentativi(step, ultimo, da_riparare, argomenti[3]))
             tempi['integrale_iniziale'] = {'tempo_ms': (time.monotonic() - inizio_campione) * 1000, 'esito': status}
             tempo_gradino('campione_fine')
             return _diagnostica(out, t0, tentativi, tempi) if out is not None else chiudi(status)

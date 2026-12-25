@@ -5,7 +5,7 @@ test('adattatore: processo senza credenziali, formato v1 accettato e nutrienti v
  const cp=require('node:child_process'),originale=cp.spawn;let ambiente,risposta="";
  cp.spawn=(file,args,opzioni)=>{ambiente=opzioni.env;const figlio=originale(file,args,opzioni);figlio.stdout.on("data",b=>risposta+=b);return figlio;};
  const {genera}=require('../../banco/adattatori/python');cp.spawn=originale;
- const profilo=require('../../banco/profili.json').find(p=>p.id==='P20');
+ const profilo=require('../../banco/profili.json').find(p=>p.id==='P01');
  const {validaFormato,valuta}=require('../../banco/criteri');
  const foto=JSON.parse(require('node:fs').readFileSync(fotografia));
  const p=await genera({profilo,seme:101,fotografia});

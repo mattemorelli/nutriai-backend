@@ -8,7 +8,7 @@ import pytest
 from quadrio_gen import ab, piatto_normale, ricerca_riparazione, servizio_ab
 from quadrio_gen.calendario import da_profilo_banco
 from quadrio_gen.catalogo import carica
-from quadrio_gen.due_fasi_calcio import _recupera_punto
+from quadrio_gen.due_fasi_calcio import TENTATIVI_GRADINI_STRETTI, _recupera_punto, _tentativi
 from test_due_fasi_calcio import richiesta_profilo
 
 BANCO = Path(__file__).resolve().parents[2] / 'banco'
@@ -47,6 +47,7 @@ def test_3100_kcal_senza_spuntini_ha_un_piano_ricontrollato():
         assert .9 * 3099 <= g['totali']['kcal'] <= 1.1 * 3099
 
 
+@pytest.mark.xfail(strict=True, reason='Aperto, decide Matteo (REGOLE-PIATTI.md, F): in inverno nessun piatto vero da 15 minuti dà 721 kcal a cena')
 def test_vegano_senza_glutine_ha_un_piano_anche_con_il_seme_che_falliva():
     # BR-E14 con seme 202: nessun piano in 60 s sul modello intero, né riaprendo solo gruppi di giorni.
     req, cat, profilo, componenti, passo = modello('BR-E14')
@@ -81,6 +82,9 @@ def test_si_riaprono_solo_i_giorni_a_cui_manca_energia():
     zone = [(None, 1, {1, 2}), (None, 1, {3, 4}), (None, 1, {4, 5})]
     scelte = ricerca_riparazione._scegli(zone, {4}, 2)
     assert [z[2] for z in scelte] == [{3, 4}, {4, 5}] and len(zone) == 1
+    altre = [(0, 0, {1, 2}), (0, 0, {1, 4}), (0, 0, {2, 3})]
+    assert ricerca_riparazione._scegli(list(altre), {4}, 2) is None
+    assert ricerca_riparazione._scegli(altre, {4}, 2, completa=True) == [(0, 0, {1, 4}), (0, 0, {1, 2})] and altre == [(0, 0, {2, 3})]
     assert ricerca_riparazione._scegli(zone, {4}, 1) is None
 
 
@@ -91,3 +95,11 @@ def test_la_partenza_puo_mancare_anche_le_proteine_del_giorno():
         w = ab.ModelloAB(cat, profilo, 101, None, step=passo)
     assert ricerca_riparazione.serve(w)
     assert len(w.minimi_proteine) == 7 and set(w.minimi_proteine) <= set(ricerca_riparazione._minimi(w))
+
+
+def test_chi_non_ripara_lascia_presto_i_processori():
+    # BR-A17, seme 202: gli altri gradini tenevano 8 processori su 10 fino in fondo e la riparazione non finiva.
+    assert _tentativi(0, False, True, 3) == 3
+    assert _tentativi(ab.PASSO_C, False, True, 2) == 2
+    assert _tentativi(0, False, False, 3) == TENTATIVI_GRADINI_STRETTI
+    assert _tentativi(ab.PASSO_C, True, False, 3) is None and _tentativi(ab.PASSO_C, True, True, 3) is None

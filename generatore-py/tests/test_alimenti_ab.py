@@ -30,7 +30,7 @@ def test_coefficiente_fv_da_grammi_di_frutta_intera_non_succo():
  tt=ModelloAB.quantita(w,v,'frutta_verdura_g');assert len(tt)==1 and tt[0][0].index==f.index and tt[0][1]>0
 
 
-@pytest.mark.parametrize(('grammi_pera','esito'), [(74.95, cp_model.OPTIMAL), (74.96, cp_model.INFEASIBLE)])
+@pytest.mark.parametrize(('grammi_pera','esito'), [(149.95, cp_model.OPTIMAL), (149.96, cp_model.INFEASIBLE)])
 def test_tetto_frutta_somma_le_portate_con_grammi_esatti(grammi_pera, esito):
  m=cp_model.CpModel()
  foods={'mela':{'name_it':'Mela'}, 'pera':{'name_it':'Pera'}, 'succo':{'name_it':'Succo di mela'}}
@@ -51,7 +51,7 @@ def test_ricontrollo_esatto_rifiuta_due_portate_di_frutta_oltre_la_porzione():
          'protein_100g':1,'sat_fat_100g':0,'salt_100g':0,'fibre_100g':2} for fid in ('mela','pera')]
  dishes=[{'id':f['id'],'name':f['name'],'meal_slot':'colazione','prep_min':0,
           'paese':'italia','profilo':'neutro','mercati':['it']} for f in foods]
- ingredients=[{'dish_id':f['id'],'food_id':f['id'],'grams':76} for f in foods]
+ ingredients=[{'dish_id':f['id'],'food_id':f['id'],'grams':113} for f in foods]
  foto={'tabelle':{k:{'righe':righe} for k,righe in {
   'foods':foods,'dishes':dishes,'dish_ingredients':ingredients,'categorie_alimenti':[],
  }.items()}}

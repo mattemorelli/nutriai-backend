@@ -338,7 +338,7 @@ function valuta(p, scelta, piano, foto, parete_ms) {
         for (const gr of gruppi) frequenze[gr] = (frequenze[gr] || 0)+1;
         const limite = budget(m.tipo,g,p);
         max('tempo_pasto',minuti,m.modello==='freddo_veloce' ? Math.min(10,limite) : limite);
-        max('frutta_fresca',frutta,150);
+        max('frutta_fresca',frutta,225); // REGOLE-PASTI.md, punto 2 (Matteo, 24/12)
         max('olio',olioP,15);
         if (p.kcal>=3300) max('pane',paneP,p.kcal>=4000 ? 90 : 80);
         olio += olioP;

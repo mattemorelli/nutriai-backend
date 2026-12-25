@@ -46,7 +46,8 @@ def test_impossibili_calorici_minimi_con_testimoni_integrali(catalogo,monkeypatc
     del w,d;gc.collect()
 
 
-@pytest.mark.parametrize('id,seme,target,esito',[('P07',101,152,'impossibile'),('P25',303,103,'piano')])
+# P13 al posto di P25 dal 25/12: senza i piatti di soia, solo per chi evita il latte, P25 non basta più a questa fotografia di novembre.
+@pytest.mark.parametrize('id,seme,target,esito',[('P07',101,152,'impossibile'),('P13',303,60,'piano')])
 def test_riproducibilita_fra_processi_distinti(id,seme,target,esito):
     from test_generazione import avvia,richiesta
     p=PROFILI[id];req=richiesta(seme);req.update(profilo=p,kcal=p['kcal'],protein_g_min=target)

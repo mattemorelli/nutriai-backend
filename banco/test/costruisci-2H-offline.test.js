@@ -29,7 +29,7 @@ test('verifica Python indipendente accetta la copia e boccia grammi alterati',as
   const verificaScript=path.join(dir,'strumenti/verifica-2H-offline.py');
   fs.mkdirSync(path.dirname(verificaScript));fs.mkdirSync(path.join(dir,'dati'));
   fs.copyFileSync(path.join(ROOT,'generatore-py/strumenti/verifica-2H-offline.py'),verificaScript);
-  fs.copyFileSync(path.join(ROOT,'generatore-py/dati/ruoli-colazione.json'),path.join(dir,'dati/ruoli-colazione.json'));
+  for(const n of ['ruoli-colazione.json','piatti-per-chi.json'])fs.copyFileSync(path.join(ROOT,'generatore-py/dati',n),path.join(dir,'dati',n));
   fs.symlinkSync(path.join(ROOT,'generatore-py/quadrio_gen'),path.join(dir,'quadrio_gen'),'dir');
   function save(){const b=Buffer.from(JSON.stringify(r.fotografia,null,2)+'\n');fs.writeFileSync(dest,b);const digest=hash(b);fs.writeFileSync(path.join(dir,'dati','classificazione-'+digest+'.json'),JSON.stringify({fotografia_sha256:digest,alimenti:cl}));}
   function verify(){return require('node:child_process').spawnSync(path.join(ROOT,'generatore-py/.venv/bin/python'),['-B',verificaScript,'--base',base,'--fotografia',dest,'--lotti-dir',dir,'--output',out],{encoding:'utf8',env:{PATH:process.env.PATH,TZ:'Europe/Rome'}});}

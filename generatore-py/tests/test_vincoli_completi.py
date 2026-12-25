@@ -70,6 +70,9 @@ def test_un_piatto_che_contiene_l_allergene_e_escluso_e_gli_altri_restano(cat, c
     assert base & con_allergene, f'nessun piatto della fotografia contiene {chiave}'
     assert not ammessi & con_allergene
     riservate = ricette_riservate({'vincoli': comuni}) - ricette_riservate(persona) - con_allergene  # piatti solo per chi ne ha bisogno
+    if chiave == 'lattosio':
+        # Chi scrive «allergia» può essere allergico al latte: neanche il latte senza lattosio gli va dato.
+        riservate -= {r.riga['id'] for r in cat.ricette if any(i['food_id'] == '2705391' for i in r.ingredienti)}
     assert ammessi == (base - con_allergene) | riservate  # 0 esclusi per errore
 
 

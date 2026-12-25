@@ -6437,5 +6437,503 @@
   "casi": {},
   "non_doppione": "È la versione senza frutta, come nella prima fonte.",
   "spiegazione": "Proporzioni della fonte, porzione più grande: la fonte divide per più persone come antipasto."
+ },
+ {
+  "id": "549f9fac-cbe9-569e-8ac5-6dccf2a1dcd3",
+  "nome": "Porridge con latte senza lattosio, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/",
+    "titolo": "Porridge alla banana e burro di arachidi: cremoso ed energizzante",
+    "ingredienti_letti": [
+     "60 g fiocchi di avena",
+     "250 ml latte (vaccino o vegetale)",
+     "1 banana (matura)",
+     "1 cucchiaio burro di arachidi (o di mandorle)",
+     "1 cucchiaio frutta secca (noci o mandorle)",
+     "1 pizzico sale",
+     "1 cucchiaio sciroppo di acero (o miele o altro dolcificante)",
+     "q.b. frutta fresca (a piacere, facoltativo)",
+     "1 cucchiaio gocce di cioccolato (facoltativo)"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
+    "titolo": "OVERNIGHT OATS BANANA",
+    "ingredienti_letti": [
+     "1 banana (matura circa 100 g tagliata a fette)",
+     "50 g fiocchi di avena",
+     "120 ml latte (vegetale o latte parzialmente scremato)",
+     "2 cucchiaini sciroppo di acero (o miele)",
+     "1 cucchiaino vaniglia (estratto o essenza)",
+     "2 cucchiai yogurt greco 0% di grassi",
+     "1/4 cucchiaino cannella in polvere",
+     "30 g noci",
+     "banana (a fettine)",
+     "noci",
+     "miele"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Cotto sul fuoco e non lasciato in frigo la notte; tolti miele e burro di arachidi.",
+  "casi": {},
+  "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
+ },
+ {
+  "id": "81e2eece-cdf7-54da-b443-14b6d3452224",
+  "nome": "Porridge con latte senza lattosio, mele e noci",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ricettedilibellula/ricetta-porridge-mele-noci/",
+    "titolo": "Porridge con mele speziate e noci",
+    "ingredienti_letti": [
+     "45 g fiocchi di avena",
+     "40 g acqua",
+     "100 g latte (latte senza lattosio o bevanda vegetale)",
+     "1 cucchiaino miele",
+     "1 cucchiaino cannella in polvere",
+     "1 mela",
+     "1 cucchiaino cannella in polvere",
+     "succo di mezzo limone",
+     "5 noci",
+     "1 cucchiaino miele",
+     "1 cucchiaino burro di arachidi"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 20
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/timoelenticchie/ricetta-porridge-alle-mele-buonissimo/",
+    "titolo": "Porridge alle mele e noci",
+    "ingredienti_letti": [
+     "40 g fiocchi di avena integrali",
+     "200 g latte di avena",
+     "1 pizzico sale marino integrale",
+     "1 mela Renetta",
+     "3 cucchiai yogurt greco (di soia)",
+     "3 noci"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 15
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/creandosiimpara/ricetta-porridge-mele-e-cannella/",
+    "titolo": "Porridge mele cannella e noci ricetta veg",
+    "ingredienti_letti": [
+     "200 g fiocchi di avena",
+     "350 ml acqua (o latte vegetale)",
+     "2 mele",
+     "3 cucchiai sciroppo di agave",
+     "1 pizzico sale",
+     "1 cucchiaino cannella in polvere",
+     "60 g gherigli di noci"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 20
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Tutto latte al posto di acqua e latte; senza miele e senza burro di arachidi.",
+  "casi": {},
+  "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
+ },
+ {
+  "id": "15f3d852-1b1b-51b4-8323-873cfef76733",
+  "nome": "Porridge con latte senza lattosio, banana e cacao",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinaprediletta/porridge-alla-banana-con-cacao/",
+    "titolo": "Porridge alla banana con cacao",
+    "ingredienti_letti": [
+     "400 g Latte",
+     "100 g Fiocchi di avena",
+     "2 Banane",
+     "2 cucchiaini Cacao amaro in polvere",
+     "2 cucchiaini Zucchero",
+     "1 pizzico Sale",
+     "q.b. Granella di nocciole"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinaconlucy/ricetta-porridge-con-banana-e-cacao/",
+    "titolo": "Porridge con banana e cacao",
+    "ingredienti_letti": [
+     "350 g latte intero",
+     "100 g fiocchi di avena",
+     "2 cucchiaini cacao amaro in polvere",
+     "1 cucchiaino zucchero (raso)",
+     "2 banane (medie)",
+     "q.b. gocce di cioccolato"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Senza zucchero.",
+  "casi": {},
+  "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
+ },
+ {
+  "id": "6a563ffb-f7fe-5209-98ec-ea0545f99579",
+  "nome": "Frullato di banana e avena senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/rusyna/ricetta-frullato-proteico-con-banana-e-avena-energia-e-benessere/",
+    "titolo": "Frullato Proteico con Banana e Avena: Energia e Benessere",
+    "ingredienti_letti": [
+     "1 banana",
+     "40 g avena",
+     "250 g latte (a scelta opzioni vegane includono latte di soia o di mandorla)",
+     "1 cucchiaio miele",
+     "cubetti ghiaccio (a piacere)"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 5
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/dolceesalatodop/smoothie-banana-e-yogurt-ricetta-veloce/",
+    "titolo": "Smoothie banana e yogurt, ricetta veloce",
+    "ingredienti_letti": [
+     "2 Banane",
+     "300 g Latte",
+     "4 cucchiai Yogurt greco 0% di grassi",
+     "3 cucchiai Sciroppo di acero",
+     "50 g Fiocchi di avena"
+    ],
+    "letta_il": "2026-12-25",
+    "minuti": 5
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Meno miele e senza ghiaccio.",
+  "casi": {},
+  "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
+ },
+ {
+  "id": "26b13fe8-1ae0-5f26-9364-7c944cc94ac1",
+  "nome": "Pancake alla banana senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/",
+    "titolo": "Pancake alla banana",
+    "ingredienti_letti": [
+     "1 banana (matura, pari a 130 g di polpa)",
+     "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
+     "35 ml latte (vaccino o vegetale)",
+     "1 uovo (medio)",
+     "1 pizzico cannella in polvere",
+     "1/2 cucchiaino scorza di limone (grattugiata)",
+     "1 cucchiaino lievito in polvere per dolci",
+     "1 filo olio di semi di girasole (oppure una noce di burro)",
+     "q.b. sciroppo di acero"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/",
+    "titolo": "Pancake alla banana",
+    "ingredienti_letti": [
+     "banane 2",
+     "uova 2",
+     "zucchero 100 g",
+     "latte 500 ml",
+     "farina 400 g",
+     "lievito per dolci 0,5 bustina",
+     "cannella in polvere",
+     "burro",
+     "banane",
+     "cioccolato in scaglie",
+     "miele"
+    ],
+    "minuti": 21,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Senza scorza di limone.",
+  "casi": {},
+  "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro.",
+  "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
+ },
+ {
+  "id": "ba2aeec5-b769-5b67-ab00-feb50fefa000",
+  "nome": "Pancake alle mele senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/pancakes-alle-mele.htm",
+    "titolo": "Pancakes alle mele",
+    "ingredienti_letti": [
+     "200 gr di farina",
+     "50 gr di zucchero",
+     "1 cucchiaino di lievito per dolci",
+     "1 pizzico di sale",
+     "1 pizzico di cannella",
+     "1 uovo",
+     "220 ml di latte",
+     "20 gr di burro",
+     "2 mele"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://primochef.it/pancake-alle-mele/ricette/",
+    "titolo": "Pancake alle mele",
+    "ingredienti_letti": [
+     "2 Uova",
+     "50 g Zucchero semolato",
+     "50 ml Latte intero",
+     "30 ml Olio di semi",
+     "150 g Farina 00",
+     "1/2 bustina Lievito per dolci",
+     "100 g Mele",
+     "1/2 cucchiaino Cannella in polvere (facoltativa)",
+     "q.b. Olio di semi",
+     "q.b. Sciroppo d'acero"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.cookist.it/pancake-alle-mele-la-ricetta-del-dolce-dal-gusto-delicato/",
+    "titolo": "Pancake alle mele: la ricetta del dolce dal gusto delicato",
+    "ingredienti_letti": [
+     "Uova, 1",
+     "Zucchero, 2 cucchiai",
+     "Latte, 250 ml",
+     "Farina, 200 g",
+     "Vanillina, 3 g",
+     "Lievito in polvere per dolci, 1 cucchiaino",
+     "Cannella, q.b.",
+     "Mele, 2",
+     "Fragole, q.b.",
+     "Crema di nocciole, q.b.",
+     "Granella di nocciole, q.b.",
+     "Cioccolato bianco, q.b."
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Olio al posto del burro, meno zucchero.",
+  "casi": {},
+  "spiegazione": "Dose per una persona, una sola padellata.",
+  "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
+ },
+ {
+  "id": "fa55d0bc-96a3-5b8e-af4d-c935222fa833",
+  "nome": "Yogurt greco con avena, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Colazione ricca e normale, per chi mangia molto e ha già usato i pancake.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
+    "titolo": "OVERNIGHT OATS BANANA",
+    "ingredienti_letti": [
+     "1 banana (matura circa 100 g tagliata a fette)",
+     "50 g fiocchi di avena",
+     "120 ml latte (vegetale o latte parzialmente scremato)",
+     "2 cucchiaini sciroppo di acero (o miele)",
+     "1 cucchiaino vaniglia (estratto o essenza)",
+     "2 cucchiai yogurt greco 0% di grassi",
+     "1/4 cucchiaino cannella in polvere",
+     "30 g noci",
+     "banana (a fettine)",
+     "noci",
+     "miele"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Tutto yogurt greco al posto di latte e yogurt; avena ammorbidita pochi minuti, non tutta la notte; senza miele e vaniglia. Dosi più piccole di avena e noci; se serve si allunga con acqua.",
+  "casi": {},
+  "spiegazione": "Minuti: la fonte ne dichiara 15 perché prepara due strati; qui si mescola tutto in una ciotola, con 5 minuti di riposo. Calorie: la fonte conta 573 kcal con miele e più yogurt; noi abbiamo dosi più piccole, ricalcolate dagli ingredienti."
+ },
+ {
+  "id": "4128849e-ce47-5a5b-93a7-43f6687f52a9",
+  "nome": "Yogurt con avena, banana e noci",
+  "esito": "tenuto",
+  "motivo": "Merenda ricca e normale, per chi mangia molto.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/",
+    "titolo": "OVERNIGHT OATS BANANA",
+    "ingredienti_letti": [
+     "1 banana (matura circa 100 g tagliata a fette)",
+     "50 g fiocchi di avena",
+     "120 ml latte (vegetale o latte parzialmente scremato)",
+     "2 cucchiaini sciroppo di acero (o miele)",
+     "1 cucchiaino vaniglia (estratto o essenza)",
+     "2 cucchiai yogurt greco 0% di grassi",
+     "1/4 cucchiaino cannella in polvere",
+     "30 g noci",
+     "banana (a fettine)",
+     "noci",
+     "miele"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Yogurt bianco al posto di latte e yogurt greco; avena ammorbidita pochi minuti, non tutta la notte; senza miele e vaniglia. Dosi più piccole di avena e noci; se serve si allunga con acqua.",
+  "casi": {},
+  "spiegazione": "Minuti: la fonte ne dichiara 15 perché prepara due strati; qui si mescola tutto in una ciotola, con 5 minuti di riposo. Calorie: la fonte conta 573 kcal con miele e più yogurt; noi abbiamo dosi più piccole, ricalcolate dagli ingredienti."
+ },
+ {
+  "id": "7c40cef2-45c5-5e5f-bfb1-5d07a66dc304",
+  "nome": "Yogurt con banana e fiocchi di mais",
+  "esito": "tenuto",
+  "motivo": "Merenda normale e un po' più ricca di yogurt e cereali.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.nostrofiglio.it/famiglia/ricette/banana-ai-bambini-come-proporla",
+    "titolo": "Banana ai bambini: come proporla in modo furbo",
+    "frasi_lette": [
+     "a 100% frutta secca (es. mandorle) senza zuccheri aggiunti. Yogurt con banana e cereali Per i bambini sopra l’anno: yogurt bianco intero, fettine d"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "La fonte dice cereali integrali poco zuccherati: qui sono fiocchi di mais semplici.",
+  "casi": {}
+ },
+ {
+  "id": "991639c5-06d1-53b4-a2c1-f81ac2087cce",
+  "nome": "Yogurt di soia con banana e fiocchi di mais",
+  "esito": "tenuto",
+  "motivo": "Stessa merenda, per chi non prende latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.nostrofiglio.it/famiglia/ricette/banana-ai-bambini-come-proporla",
+    "titolo": "Banana ai bambini: come proporla in modo furbo",
+    "frasi_lette": [
+     "a 100% frutta secca (es. mandorle) senza zuccheri aggiunti. Yogurt con banana e cereali Per i bambini sopra l’anno: yogurt bianco intero, fettine d"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "La fonte dice cereali integrali poco zuccherati: qui sono fiocchi di mais semplici. Yogurt di soia al posto di quello di latte, solo per chi evita il latte.",
+  "casi": {},
+  "non_doppione": "Versione senza latte: esce solo a chi evita il latte."
+ },
+ {
+  "id": "e9136a42-f7de-5946-aa3a-360b965059fa",
+  "nome": "Yogurt greco con avena, banana e uvetta",
+  "esito": "tolto",
+  "motivo": "Secondo parere: dubbio, e nessuna altra fonte unisce banana e uvetta nello yogurt.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/yogurt-con-avena-croccante-e-frutta/",
+    "titolo": "Yogurt con avena croccante e frutta",
+    "ingredienti_letti": [
+     "20 g fiocchi di avena integrali",
+     "125 ml yogurt di soia (non zuccherato)",
+     "1 cucchiaino sciroppo di agave (o di acero)",
+     "10 g uvetta",
+     "5 g mandorle sgusciate (a scaglie o tritate)",
+     "2 cucchiai succo d'arancia (opzionale)",
+     "frutta fresca (2 pezzi a piacere)",
+     "Punti per porzione = 5 punti WW"
+    ],
+    "minuti": 7,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Yogurt greco di latte al posto di quello di soia; la frutta fresca della fonte qui è la banana; tolti mandorle e sciroppo; avena non tostata.",
+  "casi": {}
+ },
+ {
+  "id": "f43837cc-1f70-59f6-934f-160be49f5fb4",
+  "nome": "Insalata di funghi e parmigiano",
+  "esito": "tenuto",
+  "motivo": "Insalata classica e ricca senza frutta a guscio, per chi mangia molto.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/valeriaciccotti/insalata-di-funghi-e-grana/",
+    "titolo": "INSALATA DI FUNGHI E GRANA",
+    "ingredienti_letti": [
+     "200 g funghi champignon",
+     "100 g grana",
+     "Olio Extra Vergine Di Oliva Toscano IGP",
+     "limone",
+     "1 spicchio aglio",
+     "sale",
+     "pepe"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/crisemaxincucina/champignon-in-insalata-con-parmigiano-ricetta-veloce/",
+    "titolo": "Champignon in insalata con parmigiano, ricetta veloce",
+    "frasi_lette": [
+     "champignon in insalata con parmigiano Accedi al blog Segnala abuso by Altervista Disclaimer Crea ",
+     "E FRIGGITRICE AD ARIA RICETTE CON IL MULTICOOKER Pubblicità Champignon in insalata con parmigiano, ricetta veloce crisemaxincucina Champignon in insalata con parmigiano un contorno leggero ma molto gustoso data la presenza del p",
+     "ggero ma molto gustoso data la presenza del parmigiano. Gli champignon in insalata con parmigiano può essere trasformato anche in un leggero antipasto magari",
+     "ne di carne cruda. Ingredienti per 4 persone: 600 grammi di champignon olio 1 limone piccolo (solo succo) sale scaglie di parmigiano Pulire i champignon togliendo la terra e la pellicina che l",
+     "hiai) ed il sale. In una ciotola capiente mettere i funghi, scaglie di parmigiano (quantità a piacere) e l’emulsione di olio e "
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.ricettedalmondo.it/carpaccio-di-funghi-champignon-freschi.html",
+    "titolo": "Carpaccio di funghi champignon freschi",
+    "ingredienti_letti": [
+     "500 gr di funghi champignon",
+     "200 gr di rucola",
+     "2 limone",
+     "80 ml di olio d'oliva",
+     "1 ciuffo di prezzemolo",
+     "q.b. di sale",
+     "q.b. di pepe"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Parmigiano al posto del grana e in dose minore; senza aglio.",
+  "casi": {},
+  "non_doppione": "I funghi trifolati sono cotti e senza formaggio; qui sono crudi, con limone e scaglie di parmigiano."
+ },
+ {
+  "id": "c09d7ad9-cc3f-5e95-baac-400446368e85",
+  "nome": "Yogurt greco con avena, banana e cioccolato",
+  "esito": "tenuto",
+  "motivo": "Colazione ricca e normale senza frutta a guscio, per chi mangia molto.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/",
+    "titolo": "YOGURT E FIOCCHI DI AVENA BANANA E CIOCCOLATO",
+    "ingredienti_letti": [
+     "30 g fiocchi di avena",
+     "1/2 banana",
+     "1 pizzico cannella in polvere (o vaniglia)",
+     "100 ml acqua",
+     "1 cucchiaino miele (o sciroppo di acero)",
+     "150 g yogurt greco 0% di grassi",
+     "30 g cioccolato fondente",
+     "granella di nocciole (o altra frutta secca)"
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Più avena e meno cioccolato della fonte; una banana piccola intera invece di mezza; yogurt greco intero invece di quello magro, e un po' meno; avena ammorbidita nello yogurt e non cotta in acqua; senza miele, cannella e granella.",
+  "casi": {}
  }
 ]

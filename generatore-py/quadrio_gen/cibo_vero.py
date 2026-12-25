@@ -16,7 +16,12 @@ PROTEINE_ENERGIA_MAX = F(27, 100)
 TETTI_ALIMENTO = {'fave_secche_it': 80, 'rucola_it': 100, 'valeriana_it': 100,
                   '170000': 200, 'cipolla_rossa_it': 200, 'polenta_it': 350}
 # Un ingrediente in due portate dello stesso pasto resta una porzione sola.
-TETTI_SENZA_GRUPPO = {'169230': 10}  # aglio: circa tre spicchi
+# Aglio (169230, circa tre spicchi), erbe, spezie, limone e aceti: stessi numeri del giudice, un test lo controlla.
+TETTI_SENZA_GRUPPO = {
+    '169230': 10, 'aceto_balsamico_it': 25, 'aceto_vino_it': 25, 'basilico_it': 15, 'limone_it': 60,
+    'maggiorana_it': 8, 'menta_it': 10, 'pepe_nero_it': 8, 'prezzemolo_it': 20, 'rosmarino_it': 8, 'salvia_it': 8,
+    'succo_limone_it': 30, 'timo_it': 8, 'vino_bianco_it': 60,
+}
 
 
 def proteine_massime(profilo):
@@ -27,7 +32,7 @@ def proteine_massime(profilo):
 
 def tetto_pasto(catalogo, fid):
     gruppo = catalogo.classificazione[fid]['gruppo']
-    if gruppo in (None, 'olio', 'pane', 'frutta_fresca'):  # olio, pane e frutta hanno già il loro tetto di pasto
+    if gruppo in (None, 'olio', 'pane'):  # olio e pane hanno già il loro tetto di pasto
         return TETTI_SENZA_GRUPPO.get(fid)
     return R.tetto_porzione(gruppo, catalogo.foods[fid], True)
 

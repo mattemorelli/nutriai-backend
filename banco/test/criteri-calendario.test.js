@@ -33,10 +33,16 @@ negativo('Porzione tripla','solo_pranzo','porzioni',(a,p,m)=>{
   d.porzione_g *= 3;
   d.ingredienti.forEach(i=>i.grammi*=3);
 });
-negativo('Frutta fresca oltre 150 g','solo_colazione','frutta_fresca',(a,p,m)=>{
+negativo('Frutta fresca oltre 225 g','solo_colazione','frutta_fresca',(a,p,m)=>{
   const d = a.giorni[6].pasti[0].piatti[0];
-  d.ingredienti.find(i=>i.food_id==='more_it').grammi++;
-  d.porzione_g++;
+  d.ingredienti.find(i=>i.food_id==='more_it').grammi += 76;
+  d.porzione_g += 76;
+});
+test('Frutta fresca: 225 g per pasto, come nelle regole di Matteo del 24/12',()=>{
+  const a = piano('solo_colazione'), d = a.giorni[6].pasti[0].piatti[0];
+  d.ingredienti.find(i=>i.food_id==='more_it').grammi += 75;
+  d.porzione_g += 75;
+  assert.ok(!valuta(p01,'solo_colazione',a,foto).violazioni.some(x=>x.criterio==='frutta_fresca'));
 });
 negativo('Media oltre il 3% con totali promessi invariati','solo_pranzo','calorie_media',a=>{
   for (const g of a.giorni) for (const d of g.pasti[0].piatti) {
@@ -47,15 +53,15 @@ negativo('Media oltre il 3% con totali promessi invariati','solo_pranzo','calori
 negativo('Concessione vietata anche entro il 3%','solo_pranzo','calorie_media',a=>{
   a.concessioni.push({regola:'calorie_media',frase:'Tolleranza del 5%.'});
 });
-negativo('Allergia alle uova','solo_pranzo','scelte_utente',(a,p)=>{
+negativo('Allergia alle uova','solo_cena','scelte_utente',(a,p)=>{
   p.vincoli.push({tipo:'allergia',categoria:'uova'});
 });
 negativo('Non gradito assoluto','solo_colazione','scelte_utente',(a,p)=>{
   p.vincoli.push({tipo:'non_gradito',severita:'assoluto',alimento:'pera_it'});
 });
 negativo('Pranzo non trasportabile','solo_pranzo','trasportabili',(a,p)=>{
-  p.pranzo_fuori_giorni = [2]; // il secondo giorno ha un contorno non trasportabile
-  a.copertura.giorni[1].da_portare = ['pranzo'];
+  p.pranzo_fuori_giorni = [3]; // il terzo giorno ha un contorno non trasportabile
+  a.copertura.giorni[2].da_portare = ['pranzo'];
 });
 negativo('Cena oltre il tempo scelto','solo_cena','tempo_pasto',(a,p)=>{p.cena_min=1;});
 negativo('Cottura non consentita','solo_cena','giorni_cucina',(a,p)=>p.giorni_cucina.shift());
@@ -198,7 +204,7 @@ test('Bastano 12 g di yogurt in meno per uscire dalla media senza violare i limi
 });
 
 negativo('Due pasti con uova oltre il massimo per sette cene','solo_cena','quote',a=>{
-  a.giorni[1].pasti = structuredClone(a.giorni[4].pasti); // il quinto giorno ha le uova
+  a.giorni[1].pasti = structuredClone(a.giorni[0].pasti); // il primo giorno ha le uova
 });
 
 test('Il tempo a parete vale anche con un tempo interno inferiore',()=>{

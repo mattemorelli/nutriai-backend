@@ -46,3 +46,27 @@ def test_ricontrollo(cat):
 def test_proteine_massime():
     assert float(cibo_vero.proteine_massime(PROFILO)) == pytest.approx(154)
     assert float(cibo_vero.proteine_massime({**PROFILO, 'kcal': 3500})) == pytest.approx(236.25)
+
+
+def test_condimenti_con_lo_stesso_tetto_del_giudice(cat):
+    # Coda 10, P07/202: 20 g di succo di limone sull'insalata e 10,11 sulla carne nella stessa cena, oltre i 30 del giudice.
+    giudice = json.loads((ROOT / 'banco/buon-senso.json').read_text())['alimenti']
+    altrove = {'171413', '173468', '172738', 'pangrattato_it'}  # olio, sale, sfoglia e pangrattato hanno già una loro regola
+    usati = {i['food_id'] for r in cat.ricette if r.riga['meal_slot'] not in ('colazione', 'spuntino') for i in r.ingredienti}
+    soli = {f for f in usati if cat.classificazione[f]['gruppo'] is None and f in giudice} - altrove
+    assert 'succo_limone_it' in soli
+    assert {f: cibo_vero.tetto_pasto(cat, f) for f in soli} == {f: giudice[f]['max_g'] for f in soli}
+    with pytest.raises(ValueError, match='troppo succo_limone_it'):
+        cibo_vero.verifica(piano('cena', {'uovo_grande_it': 100, 'pane_comune_crea': 60, '171413': 15, 'succo_limone_it': 20},
+                                 {'succo_limone_it': 10.11}), cat, PROFILO)
+
+
+def test_un_frutto_solo_al_massimo_150_g_due_frutti_fino_a_225(cat):
+    # I 225 g di REGOLE-PASTI.md sono la somma del pasto; il giudice accetta al massimo 150 g dello stesso frutto.
+    from quadrio_gen import ab
+    giudice = json.loads((ROOT / 'banco/buon-senso.json').read_text())['alimenti']
+    profilo = {**PROFILO, 'eta': 30, 'sesso': 'M', 'vincoli': [], 'dieta': 'onnivoro'}
+    for kcal in (2200, 3400, 4900):
+        with ab.contesto({**profilo, 'kcal': kcal}, 0):
+            assert {float(cibo_vero.tetto_pasto(cat, f)) for f in ('banana_it', 'pera_it', 'kiwi_it')} == {giudice['banana_it']['max_g']} == {150}
+            assert R.FRUTTA_FRESCA_PASTO == 225
