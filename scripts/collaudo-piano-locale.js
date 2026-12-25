@@ -186,7 +186,7 @@ async function collauda(p) {
       if (r.stato !== 200) continue;
       id = r.json.id_locale;
       let motivo = '';
-      try { sgarro.verifica(senzaSegni(base), senzaSegni(r.json), [5], p.kcal, idx.alimenti); } catch (e) { motivo = e.message.slice(0, 200); }
+      try { sgarro.verifica(senzaSegni(base), senzaSegni(r.json), [5], p, idx.alimenti); } catch (e) { motivo = e.message.slice(0, 200); }
       if (nuova) nota('giudice degli sgarri', !motivo, motivo);
       else console.log(p.id, '    fuori dal giudice:', motivo || 'nessuna differenza', `; piatti invariati ${r.json.cambio?.piatti_invariati ?? r.json.piatti_invariati}/${r.json.cambio?.piatti_totali_modificabili ?? r.json.piatti_totali_modificabili}`);
       nota('sabato sera senza piatti ' + caso, !piatti().some(d => d.g === 6 && d.pasto === 'cena'));

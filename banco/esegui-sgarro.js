@@ -8,13 +8,15 @@ const {carica, ROOT, sha} = require('./util');
 const {fotografiaCorrente} = require('./catalogo-corrente');
 const {datiProfilo} = require('./client-memoria');
 const {indici} = require('./catalogo');
+const {copertura} = require('./criteri-calendario');
+const {limitiPasto} = require('./regole-pasti');
 const profili = require('./profili.json');
 
 const PROFILI = ['P01','P02','P04','P05','P08','P10','P12','P16','P19','P23','P28','P30'];
 const SEMI = [101, 202, 303];
 const GRUPPI = [[6], [4, 6], [2, 4, 6]];
 const OGGI = 1;
-const PESI = {colazione: .2, pranzo: .4, cena: .4};
+const PRINCIPALI = ['colazione', 'pranzo', 'cena'];
 const LIMITE_MS = 60_000;
 const CARTELLA = path.join(__dirname, 'risultati', '2026-12-19-blocco5-sgarro');
 
@@ -67,7 +69,16 @@ function piattiModificabili(piano, giorni) {
     .flatMap(m => m.piatti.map(p => JSON.stringify([g.giorno, m.id, p.dish_id]))));
 }
 
-function verifica(base, out, giorni, kcal, alimenti) {
+/** Quota di ogni giorno con le quote misurate (Fase 2, punto 3); le cene libere non contano. */
+function quoteGiorni(base, giorni, profilo) {
+  const stati = Object.fromEntries(base.copertura.giorni.map((g, i) => [g.giorno, Object.fromEntries(PRINCIPALI.map(pasto =>
+    [pasto, giorni.includes(i) && pasto === 'cena' ? 'fuori' : g.richiesti.includes(pasto) ? 'a_casa' : 'non_richiesto']))]));
+  return copertura({...profilo, calendario: {stati}}, base.copertura.scelta, base.copertura.quota_pasti === 'minima')
+    .giorni.map(g => g.quota);
+}
+
+function verifica(base, out, giorni, profilo, alimenti) {
+  const {kcal} = profilo;
   if (out.esito === 'nessun_piano') {
     const m = out.motivo;
     assert.ok(['VINCOLI_INCOMPATIBILI', 'ricerca_non_conclusa'].includes(m.codice)
@@ -89,12 +100,12 @@ function verifica(base, out, giorni, kcal, alimenti) {
     JSON.stringify(base.giorni.slice(0, OGGI + 1)), 'Giorni fissi modificati');
 
   let coperta = 0, pastiPrincipali = 0;
-  const giaParziale = base.copertura.D < 7;
+  const quote = quoteGiorni(base, giorni, profilo);
   for (const [indice, cop] of nuovo.copertura.giorni.entries()) {
     const libero = giorni.includes(indice);
     const prima = base.copertura.giorni[indice];
     const richiesti = prima.richiesti.filter(p => p !== 'cena' || !libero);
-    const quota = richiesti.reduce((q, p) => q + PESI[p], 0);
+    const quota = quote[indice];
     assert.deepEqual(cop.libero, libero ? ['cena'] : []);
     assert.deepEqual(cop.richiesti, richiesti);
     for (const stato of ['fuori', 'non_richiesto', 'da_portare']) {
@@ -106,14 +117,16 @@ function verifica(base, out, giorni, kcal, alimenti) {
     pastiPrincipali += richiesti.filter(p => p !== 'colazione').length;
     const g = nuovo.giorni[indice];
     assert.equal(g.giorno, indice + 1);
-    assert.deepEqual(g.pasti.filter(m => Object.hasOwn(PESI, m.id)).map(m => m.id).sort(),
+    assert.deepEqual(g.pasti.filter(m => PRINCIPALI.includes(m.id)).map(m => m.id).sort(),
       [...richiesti].sort());
     if (indice <= OGGI) continue;
+    // Limiti di ogni pasto (REGOLE-PASTI.md, punto 1) al posto del ±20%: valgono in ogni giorno, anche in quelli interi.
+    const spuntini = base.copertura.scelta === 'tutti' ? g.pasti.filter(m => m.tipo === 'spuntino').length : null;
     const valori = g.pasti.map(m => {
       const k = energia(m, alimenti);
-      if ((giaParziale || quota < 1) && Object.hasOwn(PESI, m.id)) {
-        verificaQuota(k, kcal * PESI[m.id], .20, 'Giorno ' + g.giorno + ', ' + m.id);
-      }
+      const [basso, alto] = limitiPasto(m.tipo, Math.min(kcal, 5000), spuntini);
+      assert.ok(k >= basso - 1e-7 && k <= alto + 1e-7,
+        'Giorno ' + g.giorno + ', ' + m.id + ' fuori dai limiti: ' + k + ' kcal, limiti ' + basso + '-' + alto);
       return k;
     });
     verificaQuota(valori.reduce((n, k) => n + k, 0), kcal * quota, .03, 'Giorno ' + g.giorno);
@@ -162,7 +175,7 @@ function esegui() {
           fase = giorni.length + ' sgarri';
           const {out, parete: ms} = python('sgarro', {...richiesta, piano_corrente: base, giorni, oggi: OGGI});
           conti.corse++;
-          verifica(base, out, giorni, kcal, alimenti);
+          verifica(base, out, giorni, {...profilo, kcal}, alimenti);
           conti[out.esito]++;
           perNumero[giorni.length - 1][out.esito]++;
           max = Math.max(max, ms);

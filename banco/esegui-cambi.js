@@ -9,6 +9,7 @@ const {fotografiaCorrente} = require('./catalogo-corrente');
 const {datiProfilo} = require('./client-memoria');
 const {valuta: valutaAB} = require('./criteri-ab');
 const {valuta: valutaCalendario, copertura} = require('./criteri-calendario');
+const {limitiPasto} = require('./regole-pasti');
 const {indici} = require('./catalogo');
 const profili = require('./profili.json');
 
@@ -134,11 +135,13 @@ async function verifica(base, {out, parete_ms}, cambio, profilo, foto, idx) {
       errore('calorie_modificabili', 'Fuori dal ±3% dei pasti scelti nel giorno', {giorno:g.giorno, kcal, obiettivo});
     }
     if (g.giorno === cambio.giorno+1) {
+      const spuntini = calendario.scelta === 'tutti' ? g.pasti.filter(m => m.tipo === 'spuntino').length : null;
       const energia = verificaCal.misure.giorni.find(m => m.giorno === g.giorno)?.energie || {};
       for (const [pasto, valore] of Object.entries(energia)) {
-        const quota = p.kcal * cop.pesi[pasto] / cop.intero;
-        if (Math.abs(valore-quota) > .2*quota + 1e-7) {
-          errore('calorie_pasto', 'Fuori dalla fascia del pasto coperto', {giorno:g.giorno, pasto, valore, quota});
+        // Limiti di ogni pasto (REGOLE-PASTI.md, punto 1) al posto del ±20% sulla quota, come in criteri-calendario.js.
+        const [basso, alto] = limitiPasto(pasto, Math.min(p.kcal, 5000), spuntini);
+        if (valore < basso - 1e-7 || valore > alto + 1e-7) {
+          errore('calorie_pasto', 'Fuori dai limiti del pasto', {giorno:g.giorno, pasto, valore, basso, alto});
         }
       }
     }
