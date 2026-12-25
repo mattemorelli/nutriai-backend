@@ -201,7 +201,7 @@ def test_piano_con_spuntino_e_ricontrollo_senza_modalita(catalogo):
         avviso, = [a for a in risultato['avvisi'] if isinstance(a, dict) and a.get('codice') == 'SPUNTINO_AGGIUNTO']
         assert avviso['frase'] and avviso['frase_en']
         assert FLAG not in json.dumps(risultato)
-        assert risultato['copertura']['giorni'][0]['quota'] == 0.35
+        assert risultato['copertura']['giorni'][0]['quota'] == 0.36
         senza_modalita = {k: v for k, v in profilo.items() if k != FLAG}
         with pytest.raises(ValueError, match='spuntino non richiesto'):
             piano(cat, scelte, r['seme'], None, False, None, [], senza_modalita, r['kcal'])

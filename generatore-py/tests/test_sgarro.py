@@ -242,8 +242,8 @@ def test_previsione_esatta_e_senza_modifiche(base, pasto):
     out = previsione_sgarro(piano, [1, 3], pasto, kcal=2000)
     assert out['esito'] == 'previsione'
     assert piano == prima
-    quota = {'colazione': 340, 'pranzo': 700, 'cena': 600}[pasto]
-    stimata, minima = (340, 340) if pasto == 'colazione' else (1205, 977)
+    quota = {'colazione': 380, 'pranzo': 740, 'cena': 640}[pasto]
+    stimata, minima = (380, 380) if pasto == 'colazione' else (1205, 977)
     surplus = {'centrale': stimata-quota, 'min': minima-quota, 'max': stimata-quota}
     assert out['sgarri'] == [
         {'giorno': g, 'pasto': pasto, 'quota_normale_kcal': quota,

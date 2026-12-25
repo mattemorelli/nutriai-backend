@@ -135,8 +135,8 @@ def parziale(scelta):
 
 
 @pytest.mark.parametrize('scelta,D,N', [
-    ('pranzo_e_cena',4.55,14), ('solo_colazione',1.19,0),
-    ('solo_pranzo',2.45,7), ('solo_cena',2.1,7),
+    ('pranzo_e_cena',4.76,14), ('solo_colazione',1.33,0),
+    ('solo_pranzo',2.52,7), ('solo_cena',2.24,7),
 ])
 def test_scelte(catalogo, scelta, D, N):
     req = parziale(scelta)
@@ -178,7 +178,7 @@ def test_giorno_vuoto_e_prima_colazione_martedi(catalogo, vuota):
         stati[g]['colazione'] = 'fuori'
     out, _ = genera(req, catalogo)
     assert out['esito']=='piano'
-    assert out['copertura']['D'] == (0 if vuota else 1.02)
+    assert out['copertura']['D'] == (0 if vuota else 1.14)
     assert out['copertura']['giorni'][0]['fuori'] == ['colazione']
     primo = out['giorni'][0]
     assert primo['pasti'] == [] and primo['motivo'] and 'totali' not in primo

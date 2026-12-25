@@ -2,12 +2,12 @@
   "stato": "misurato",
   "unita": "EUR/1000_kcal",
   "data": {
-    "giorno": "2026-12-24",
-    "ora": "1011"
+    "giorno": "2026-12-25",
+    "ora": "1828"
   },
-  "origine": "banco/risultati/notte-f4-tutti",
-  "commit": "7c0b39aa3f03d0daecd5b82b90e19334517da3c4",
-  "fotografia_sha256": "f4646569f9a815c8632a65497c4fbd89d09bf030d21edb60f6e92b1585f39e9a",
+  "origine": "banco/risultati/notte-f7-tutti",
+  "commit": "5d6885d959296cc8efb44ceee11df8eab5234b81",
+  "fotografia_sha256": "c624039c09808713eabab6a1116a50eabc7576e60b859ebf8ae904ca1d8d8e80",
   "semi": [
     101,
     202,
@@ -21,50 +21,50 @@
   },
   "metodo": "EUR ogni 1.000 kcal = moltiplicatore × (curva.base + curva.per_1000_kcal × 1000/kcal). Curva ai minimi quadrati sulle diete senza esclusione del glutine; moltiplicatori = percentili del rapporto costo/curva, arrotondati per eccesso al millesimo.",
   "curva": {
-    "base": 1.812,
-    "per_1000_kcal": 4.396
+    "base": 1.679,
+    "per_1000_kcal": 2.977
   },
   "soglie": {
-    "bassa": 0.847,
-    "media": 1.016,
-    "alta": 1.139
+    "bassa": 0.851,
+    "media": 0.999,
+    "alta": 1.13
   },
   "soglie_diete": {
     "senza_glutine": {
-      "bassa": 0.932,
-      "media": 1.079,
-      "alta": 1.285
+      "bassa": 1.037,
+      "media": 1.174,
+      "alta": 1.248
     }
   },
   "misura": {
     "altre": {
       "settimane": 93,
       "percentili": {
-        "0": 0.7510550793392321,
-        "10": 0.8467839871310144,
-        "50": 1.0156091265647946,
-        "90": 1.138473489630717,
-        "100": 1.4504414859348118
+        "0": 0.7553844161371072,
+        "10": 0.8508980154723802,
+        "50": 0.9989670996788814,
+        "90": 1.1299517340503404,
+        "100": 1.3726141543456984
       },
       "soglie": {
-        "bassa": 0.847,
-        "media": 1.016,
-        "alta": 1.139
+        "bassa": 0.851,
+        "media": 0.999,
+        "alta": 1.13
       }
     },
     "senza_glutine": {
       "settimane": 15,
       "percentili": {
-        "0": 0.8682751247682399,
-        "10": 0.9315644307473737,
-        "50": 1.0786044012670353,
-        "90": 1.2849356149421802,
-        "100": 1.3493918174447044
+        "0": 1.009138662915396,
+        "10": 1.0366681169173222,
+        "50": 1.1731975293770118,
+        "90": 1.2471580479119075,
+        "100": 1.3502069033566242
       },
       "soglie": {
-        "bassa": 0.932,
-        "media": 1.079,
-        "alta": 1.285
+        "bassa": 1.037,
+        "media": 1.174,
+        "alta": 1.248
       }
     }
   }

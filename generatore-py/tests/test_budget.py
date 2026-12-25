@@ -184,7 +184,7 @@ def test_fasce_scalano_con_i_pasti_coperti(budget, monkeypatch):
     monkeypatch.setattr(budget, 'curva', lambda: (Fraction(1), Fraction(0)))
     intero = da_profilo_banco({'pranzo_fuori': False}, scelta='tutti')
     parziale = da_profilo_banco({'pranzo_fuori': False, 'kcal': 2000}, scelta='solo_pranzo')
-    for fascia, atteso in [('bassa', 196), ('media', 294), ('alta', 392)]:
+    for fascia, atteso in [('bassa', Fraction('207.2')), ('media', Fraction('310.8')), ('alta', Fraction('414.4'))]:
         nome, euro = budget.richiesta({'budget_fascia': fascia})
         assert nome == fascia
         assert budget.limite_persona(nome, euro, intero, 2000) == euro * 14
@@ -478,11 +478,11 @@ def test_tetto_fisso_e_fascia_sul_calendario_effettivo(budget, monkeypatch):
     cal['stati']['2']['cena'] = 'libero'
     cal['stati']['3']['pranzo'] = 'da_portare'
     profilo = {'calendario': cal, 'kcal': 2000}
-    # 6 pranzi al 35% e 6 cene al 30% del target di 2000 kcal.
+    # 6 pranzi al 37% e 6 cene al 32% del target di 2000 kcal.
     calendario = da_profilo(profilo)
-    assert calendario.copertura(2000)['target_coperto_kcal'] == 7800
+    assert calendario.copertura(2000)['target_coperto_kcal'] == 8280
     for campo, valore, atteso in (
-        ('budget_fascia', 'media', Fraction('31.2')),
+        ('budget_fascia', 'media', Fraction('33.12')),
         ('budget_settimanale_eur', 50, Fraction(50)),
     ):
         w = SimpleNamespace(profilo={**profilo, campo: valore}, m=cp_model.CpModel(), voci=[])
