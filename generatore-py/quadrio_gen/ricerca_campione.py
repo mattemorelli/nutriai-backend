@@ -17,6 +17,8 @@ from . import obiettivo, regole as R
 # Giorni accesi per piatto: (primi e secondi, contorni/colazioni/spuntini, componenti sfusi). 7 = sempre.
 DENSITA = ((2, 3, 4), (2, 3, 4), (3, 4, 4), (2, 3, 4), (4, 5, 6), (3, 4, 4), (7, 7, 7), (4, 5, 6))
 SENZA_SCELTE_SCOMODE = 4  # nei primi tentativi niente non graditi, recenti o rifiutati
+# Se senza non graditi non si riesce, prima si prova con pochi e solo dopo senza contarli.
+POCHI_NON_GRADITI, TENTATIVI_CON_POCHI = 4, 8
 MODELLO_PICCOLO = 700     # sotto questo numero di voci si accende tutto
 LIMITE_DETERMINISTICO = 12.0
 # Chi ha molte esclusioni ha pochi piatti: dopo tre campioni falliti si cerca a lungo sul modello intero.
@@ -79,6 +81,11 @@ def cerca(w, seme, scadenza, thread, accetta, massimo_tentativi=None):
     obiettivo.togli(w, base)
     base.clear_hints()
     scomodi, fissi = _scomodi(w), _fissi(w)
+    # Solo dove i non graditi sono ammessi. I piatti bloccati dalla persona non contano.
+    sgraditi = [] if w.sgraditi_esclusi else [
+        v.scelta for v in w.voci if v.scelta.index not in fissi
+        and any(i['food_id'] in w.sgraditi and i['grams'] > 0 for i in v.ricetta.ingredienti)]
+    tentativo_intero = SENZA_SCELTE_SCOMODE + 1 if sgraditi else TENTATIVO_INTERO
     piccolo = len(w.voci) < MODELLO_PICCOLO
     medio = not piccolo and len(w.voci) < MODELLO_MEDIO and massimo_tentativi is None
     traccia, coda, solver_attivi = [], deque(), []
@@ -87,10 +94,15 @@ def cerca(w, seme, scadenza, thread, accetta, massimo_tentativi=None):
         inizio = time.monotonic()
         if scadenza - inizio <= 0:
             return None, None, None, 0
-        intero = medio and k == TENTATIVO_INTERO
+        intero = medio and k == tentativo_intero
         densita = (7, 7, 7) if piccolo or intero else DENSITA[k % len(DENSITA)]
         esclusi = scomodi if k < SENZA_SCELTE_SCOMODE and not intero else set()
         modello = _campione(base, w, densita, random.Random(f'{seme}/{k}'), esclusi, fissi)
+        if sgraditi and SENZA_SCELTE_SCOMODE <= k < TENTATIVI_CON_POCHI and not intero:
+            modello.add(sum(sgraditi) <= POCHI_NON_GRADITI)
+            contati = True
+        else:
+            contati = False
         solver = cp_model.CpSolver()
         p = solver.parameters
         p.num_workers = 1
@@ -102,7 +114,7 @@ def cerca(w, seme, scadenza, thread, accetta, massimo_tentativi=None):
             p.linearization_level = 2
         p.max_time_in_seconds = max(.01, scadenza - time.monotonic())
         solver_attivi.append(solver)
-        return solver, solver.solve(modello), densita == (7, 7, 7) and not esclusi, time.monotonic() - inizio
+        return solver, solver.solve(modello), densita == (7, 7, 7) and not esclusi and not contati, time.monotonic() - inizio
 
     with ThreadPoolExecutor(thread) as squadra:
         k = 0

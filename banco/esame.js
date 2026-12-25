@@ -16,8 +16,17 @@ const LIMITE_MS = 60000;
 // Decisione di Matteo, 25/12/2026 (STATO.md e REGOLE-PIATTI.md, parte F): solo per questa persona un avviso dimostrato, con
 // la proposta verificata, sta al posto del piano. Si conta a parte, mai come piano. Per tutti gli altri è «senza piano».
 const AVVISO_DECISO = 'BR-E14';
+// Seconda decisione, 25/12 ore 22:06: sola colazione da 5.000 kcal con allergia a glutine, lattosio e uova.
+const colazioneDecisa = c => {
+  const p = c.profilo, m = c.piano?.motivo;
+  const allergia = x => (p.vincoli || []).some(v => v.categoria === x && v.tipo === 'allergia' && v.severita === 'assoluto');
+  return m?.codice === 'COLAZIONE_NON_BASTA' && c.piano.stato_ricerca === 'impossibilita_dimostrata'
+    && (c.scelta || p?.scelta) === 'solo_colazione' && p?.kcal === 5000
+    && ['glutine', 'lattosio', 'uova'].every(allergia) && m.kcal_massime_colazione < m.kcal_minime_colazione;
+};
 const avvisoDeciso = c => c.profilo?.id === AVVISO_DECISO && c.piano?.motivo?.codice === 'CENA_TROPPO_BREVE'
-  && c.piano.stato_ricerca === 'impossibilita_dimostrata' && Boolean(c.piano.motivo.proposta);
+  && c.piano.stato_ricerca === 'impossibilita_dimostrata' && Boolean(c.piano.motivo.proposta)
+  || colazioneDecisa(c);
 const foto = new Map();
 const fotografia = file => {
   const f = path.resolve(ROOT, file);

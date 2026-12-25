@@ -24,7 +24,7 @@ def finto(piatti=6, *, obbligo=None, cucina=(1, 2, 3, 4, 5, 6, 7), sgraditi=()):
         m.add_exactly_one(giorno)
     if obbligo is not None:
         m.add(sum(v.scelta for v in voci if v.ricetta.riga['id'] == str(obbligo)) >= 1)
-    return NS(m=m, vincoli_obiettivo=[], voci=voci, cucina=set(cucina), profilo={}, storico_pesi={}, hint_blocchi={}, sgraditi=set(sgraditi),
+    return NS(m=m, vincoli_obiettivo=[], voci=voci, cucina=set(cucina), profilo={}, storico_pesi={}, hint_blocchi={}, sgraditi=set(sgraditi), sgraditi_esclusi=set(),
               gruppi_quote={str(p): None for p in range(piatti)}, gruppi_non_graditi=set())
 
 
@@ -88,3 +88,11 @@ def test_modello_medio_cerca_una_volta_su_tutto(monkeypatch):
         w.m.add(sum(v.scelta for v in w.voci if v.giorno == g and v.ricetta.riga['id'] == '0') == 1)
     out, stato, traccia = rc.cerca(w, 101, time.monotonic() + 20, 2, lambda p: 'ok')
     assert (out, stato, traccia[-1]['tentativo']) == ('ok', 'piano', rc.TENTATIVO_INTERO)
+
+
+@pytest.mark.parametrize('seme', range(4))
+def test_se_i_non_graditi_servono_prima_si_prova_con_pochi(seme):
+    # Prima, appena un piatto non gradito serviva, si smetteva di contarli (N20261224-046: 12 pasti su 14).
+    w = finto(sgraditi={f'a{p}' for p in range(5)}, obbligo=0)
+    out, stato, _ = menu(w, seme)
+    assert stato == 'piano' and sum(p != '5' for p in out) <= rc.POCHI_NON_GRADITI
