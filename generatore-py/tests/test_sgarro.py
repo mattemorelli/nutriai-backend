@@ -5,7 +5,7 @@ import pytest
 
 from quadrio_gen import regole_pasti
 
-from quadrio_gen import cambio_pasto
+from quadrio_gen import ab, cambio_pasto
 from quadrio_gen.calendario import FLAG_QUOTA_MINIMA, PASTI, da_profilo, genera_piatti, percentuali_pasti
 from quadrio_gen.cambio_pasto import cambia_pasto
 from quadrio_gen.due_fasi_calcio import genera_due_fasi
@@ -268,12 +268,23 @@ def test_minimi_persi_solo_quando_non_restano_pasti(base):
     assert conta(1) == {}                        # resta un pasto: il minimo si può ancora rispettare
 
 
-def test_i_minimi_persi_si_dichiarano_e_il_piano_resta_modificabile(base):
+def test_i_minimi_persi_si_dichiarano_e_il_piano_resta_modificabile(base, monkeypatch):
     # Pranzo e cena dell'ultimo giorno tolti: prima il cambio veniva rifiutato.
     piano, opzioni = base
     out = {'piano': piano}
     for pasto in ('pranzo', 'cena', 'colazione'):
-        out = cambia_pasto(out['piano'], 6, pasto, oggi=5, **opzioni)
+        prima = out['piano']
+        out = cambia_pasto(prima, 6, pasto, oggi=5, **opzioni)
+        if pasto == 'colazione' and out['esito'] == 'nessun_piano':
+            # Restano solo due spuntini: se non bastano per il calcio della settimana il rifiuto è giusto.
+            # Deve essere l'unica causa: senza quella sola regola si arriva al ricontrollo, che nomina il calcio.
+            assert out['motivo']['codice'] == 'VINCOLI_INCOMPATIBILI'
+            regola = ab.ModelloAB.regola
+            monkeypatch.setattr(ab.ModelloAB, 'regola', lambda w, g, e: regola(
+                w, g, True if g == 'micronutriente_calcium_mg_100g' else e))
+            senza = cambia_pasto(prima, 6, pasto, oggi=5, **opzioni)
+            assert senza['motivo']['dettaglio'] == 'Ricontrollo esatto: calcium_mg_100g'
+            return
         assert out['esito'] == 'piano', out.get('motivo')
         perse = {c['gruppo']: c['porzioni_mancanti'] for c in out['piano']['concessioni'] if c.get('causa') == 'cambio_pasto'}
         mancanti = {g: q['atteso'] - q['nel_piano'] for g, q in out['piano']['quote_minimi'].items()

@@ -40,7 +40,17 @@
    }
   ],
   "differenze": "Lenticchie già cotte; tolte le spezie della prima fonte.",
-  "casi": {}
+  "casi": {
+   "BR-C11": 1,
+   "BR-E01": 1,
+   "BR-E04": 2,
+   "BR-E08": 2,
+   "BR-N12": 3,
+   "N20261224-089": 3,
+   "P06": 1,
+   "P09": 1,
+   "P25": 6
+  }
  },
  {
   "id": "c59cd56a-7427-51d0-8f36-b122524daa42",
@@ -88,7 +98,9 @@
    }
   ],
   "differenze": "Senza spezie.",
-  "casi": {}
+  "casi": {
+   "P31": 1
+  }
  },
  {
   "id": "1fe40294-9698-548f-b25d-3a65cda62593",
@@ -129,7 +141,11 @@
    }
   ],
   "differenze": "Tolta la scamorza della prima fonte. Dosi riportate alle proporzioni della fonte.",
-  "casi": {},
+  "casi": {
+   "BR-E18": 1,
+   "N20261224-014": 2,
+   "P25": 3
+  },
   "spiegazione": "Le fonti contano anche il raffreddamento; il couscous si reidrata in 5 minuti."
  },
  {
@@ -170,7 +186,9 @@
    }
   ],
   "differenze": "Le crespelle vengono dalla prima fonte, il ripieno dalla seconda.",
-  "casi": {}
+  "casi": {
+   "P13": 2
+  }
  },
  {
   "id": "d9f31318-aa8c-508e-b69e-45d5ed70c512",
@@ -213,7 +231,11 @@
    }
   ],
   "differenze": "Senza zucchero e senza burro.",
-  "casi": {},
+  "casi": {
+   "P01": 1,
+   "P06": 1,
+   "P25": 2
+  },
   "spiegazione": "La fonte conta 30 minuti di riposo della pastella; qui la dose è per una persona e la pastella si usa subito."
  },
  {
@@ -262,7 +284,9 @@
    }
   ],
   "differenze": "Tolti mais, mozzarella e olive delle fonti.",
-  "casi": {}
+  "casi": {
+   "P04": 1
+  }
  },
  {
   "id": "718180c0-e1e4-5203-8150-410540c06b57",
@@ -294,7 +318,11 @@
    }
   ],
   "differenze": "Senza la copertura di cioccolato.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 1,
+   "BR-E18": 1,
+   "N20261224-014": 1
+  },
   "spiegazione": "Senza la copertura di cioccolato, che richiede fusione e raffreddamento."
  },
  {
@@ -319,7 +347,10 @@
    }
   ],
   "differenze": "Senza zucchero.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-E12": 3
+  }
  },
  {
   "id": "0da5158e-94f6-5ca2-8c2b-2fcfc403022c",
@@ -360,7 +391,23 @@
    }
   ],
   "differenze": "Tolta la rucola.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 2,
+   "BR-E11": 1,
+   "BR-E18": 2,
+   "BR-N05": 2,
+   "N20261224-014": 2,
+   "P01": 3,
+   "P04": 3,
+   "P06": 3,
+   "P07": 1,
+   "P09": 3,
+   "P13": 2,
+   "P20": 1,
+   "P25": 2,
+   "P31": 1,
+   "P34": 3
+  },
   "spiegazione": "Barbabietole già cotte. Calorie: la fonte dichiara 166 kcal a porzione, noi 241, ricalcolate dagli ingredienti. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -402,7 +449,25 @@
    }
   ],
   "differenze": "Tolto il radicchio della seconda fonte.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 2,
+   "BR-C11": 3,
+   "BR-C13": 2,
+   "BR-E01": 2,
+   "BR-E11": 1,
+   "BR-E18": 3,
+   "BR-N05": 3,
+   "N20261224-014": 2,
+   "P04": 3,
+   "P06": 2,
+   "P07": 2,
+   "P09": 2,
+   "P13": 1,
+   "P20": 1,
+   "P25": 3,
+   "P31": 3,
+   "P34": 2
+  },
   "spiegazione": "Una mela media, noci e olio come nella fonte, che la conta come contorno più piccolo."
  },
  {
@@ -443,7 +508,21 @@
    }
   ],
   "differenze": "Tolti senape e miele della prima fonte.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 2,
+   "BR-E11": 3,
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "N20261224-014": 2,
+   "P01": 1,
+   "P04": 1,
+   "P06": 3,
+   "P07": 1,
+   "P09": 1,
+   "P13": 3,
+   "P20": 2,
+   "P25": 1
+  }
  },
  {
   "id": "4bc3e61c-f49a-55f2-b39b-821f331f957c",
@@ -487,7 +566,21 @@
    }
   ],
   "differenze": "Tolti speck e senape.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 2,
+   "BR-C13": 3,
+   "BR-E01": 1,
+   "BR-E11": 1,
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "N20261224-014": 1,
+   "P06": 1,
+   "P07": 1,
+   "P09": 1,
+   "P13": 2,
+   "P20": 1
+  }
  },
  {
   "id": "f3945508-83a6-51bc-ac98-557eb4d33537",
@@ -528,7 +621,26 @@
    }
   ],
   "differenze": "Senza formaggio, burro e miele.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 2,
+   "BR-E01": 2,
+   "BR-E11": 1,
+   "BR-E18": 3,
+   "BR-N05": 2,
+   "N20261224-014": 2,
+   "P01": 1,
+   "P04": 2,
+   "P06": 3,
+   "P07": 3,
+   "P09": 2,
+   "P13": 2,
+   "P20": 1,
+   "P25": 5,
+   "P31": 3,
+   "P34": 1
+  }
  },
  {
   "id": "40fe597c-33f4-5d36-8dcb-dfca90451e03",
@@ -810,7 +922,17 @@
    }
   ],
   "differenze": "Solo la frutta di stagione fra quella delle fonti; senza zucchero.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 2,
+   "BR-E08": 1,
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "N20261224-014": 1,
+   "P01": 1,
+   "P04": 1,
+   "P13": 3,
+   "P31": 2
+  },
   "spiegazione": "Una porzione sola."
  },
  {
@@ -879,7 +1001,10 @@
    }
   ],
   "differenze": "Impasto della prima fonte, che non usa lievito; sopra banana al posto di fragole e mirtilli, fuori stagione.",
-  "casi": {},
+  "casi": {
+   "P13": 2,
+   "P20": 3
+  },
   "spiegazione": "Una porzione sola invece di 3-4: meno pancake da cuocere uno dopo l’altro."
  },
  {
@@ -921,7 +1046,13 @@
    }
   ],
   "differenze": "Senza lievito e senza zucchero.",
-  "casi": {}
+  "casi": {
+   "BR-E18": 1,
+   "N20261224-031": 1,
+   "P04": 1,
+   "P07": 1,
+   "P09": 2
+  }
  },
  {
   "id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
@@ -976,7 +1107,23 @@
    }
   ],
   "differenze": "Nessuna.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 1,
+   "BR-E04": 1,
+   "BR-E08": 3,
+   "BR-E12": 1,
+   "BR-E18": 1,
+   "BR-N05": 1,
+   "BR-N12": 2,
+   "N20261224-089": 2,
+   "P04": 1,
+   "P06": 1,
+   "P07": 1,
+   "P09": 1,
+   "P25": 4,
+   "P31": 1,
+   "P34": 1
+  }
  },
  {
   "id": "362757b8-3749-57d9-9b51-c0df8f9ac8b3",
@@ -996,7 +1143,18 @@
    }
   ],
   "differenze": "Pane comune al posto di quello integrale.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-E04": 3,
+   "BR-E12": 3,
+   "BR-N12": 3,
+   "P04": 2,
+   "P06": 3,
+   "P07": 2,
+   "P09": 2,
+   "P25": 6,
+   "P34": 2
+  }
  },
  {
   "id": "4a84c98d-a96f-5174-8a94-6624d4973a8b",
@@ -1035,7 +1193,15 @@
    }
   ],
   "differenze": "Nessuna: la fonte lo propone così.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 2,
+   "BR-E12": 1,
+   "BR-E18": 1,
+   "BR-N05": 1,
+   "P01": 2,
+   "P04": 1,
+   "P09": 1
+  }
  },
  {
   "id": "c5f5ece7-1ad9-51cf-b400-27ab28557479",
@@ -1055,7 +1221,10 @@
    }
   ],
   "differenze": "Pane senza glutine: si propone solo a chi evita il glutine.",
-  "casi": {}
+  "casi": {
+   "P13": 3,
+   "P20": 3
+  }
  },
  {
   "id": "53dfce5f-415c-5e24-9dc5-f01d13735bd1",
@@ -1130,7 +1299,16 @@
    }
   ],
   "differenze": "Lenticchie già cotte, per questo bastano 25 minuti.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 1,
+   "BR-E08": 1,
+   "BR-E12": 1,
+   "BR-E18": 2,
+   "BR-N05": 2,
+   "P04": 1,
+   "P06": 3,
+   "P09": 2
+  },
   "spiegazione": "Lenticchie già cotte; le fonti partono da quelle secche."
  },
  {
@@ -1174,7 +1352,14 @@
    }
   ],
   "differenze": "Uova intere come nella prima fonte.",
-  "casi": {},
+  "casi": {
+   "BR-E12": 2,
+   "P06": 2,
+   "P07": 2,
+   "P09": 2,
+   "P25": 5,
+   "P34": 1
+  },
   "spiegazione": "Zucchine e pasta cuociono insieme, per una porzione."
  },
  {
@@ -1208,7 +1393,13 @@
    }
   ],
   "differenze": "Meno pecorino delle fonti, per il sale.",
-  "casi": {},
+  "casi": {
+   "BR-E04": 1,
+   "BR-E12": 1,
+   "P04": 1,
+   "P31": 3,
+   "P34": 1
+  },
   "spiegazione": "Solo la cottura della pasta più la crema, per una porzione."
  },
  {
@@ -1249,7 +1440,15 @@
    }
   ],
   "differenze": "Pomodorini al posto di acciughe e vino.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C13": 1,
+   "P04": 1,
+   "P06": 1,
+   "P07": 1,
+   "P25": 1,
+   "P34": 1
+  }
  },
  {
   "id": "57536c0a-4ff1-57b7-b8de-c4c54636b32b",
@@ -1288,7 +1487,24 @@
    }
   ],
   "differenze": "Pangrattato al posto della mollica sbriciolata; senza formaggio.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "BR-E01": 2,
+   "BR-E04": 2,
+   "BR-E08": 2,
+   "BR-E18": 3,
+   "BR-N05": 1,
+   "BR-N12": 1,
+   "N20261224-089": 3,
+   "P04": 2,
+   "P06": 2,
+   "P07": 1,
+   "P09": 1,
+   "P25": 3,
+   "P34": 1
+  }
  },
  {
   "id": "cd2d7a24-8e0b-5130-bd0f-05588a9e34bb",
@@ -1370,7 +1586,17 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": {}
+  "casi": {
+   "BR-E04": 1,
+   "BR-E12": 2,
+   "BR-N12": 2,
+   "P01": 1,
+   "P04": 3,
+   "P07": 1,
+   "P09": 2,
+   "P25": 2,
+   "P34": 2
+  }
  },
  {
   "id": "ea044715-87c9-54bf-b8d1-8b981f13f5c4",
@@ -1409,7 +1635,22 @@
    }
   ],
   "differenze": "Basilico al posto del rosmarino della seconda fonte.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 1,
+   "BR-C13": 3,
+   "BR-E01": 1,
+   "BR-E04": 2,
+   "BR-E08": 3,
+   "BR-E12": 2,
+   "BR-E18": 2,
+   "BR-N12": 1,
+   "N20261224-089": 3,
+   "P06": 3,
+   "P07": 2,
+   "P09": 2,
+   "P25": 1
+  },
   "spiegazione": "Calorie: la fonte dichiara 410 kcal a porzione, noi 672, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno.",
   "non_doppione": "Pasta asciutta con pomodorini freschi e cannellini; «Pasta e fagioli» è una minestra di borlotti e passata."
  },
@@ -1451,7 +1692,18 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 1,
+   "BR-C11": 1,
+   "BR-C13": 1,
+   "BR-E04": 1,
+   "BR-N12": 3,
+   "P06": 1,
+   "P09": 1,
+   "P25": 2,
+   "P31": 3,
+   "P34": 1
+  }
  },
  {
   "id": "90244bc6-8aa2-5049-aa40-cf73f3ee7603",
@@ -1492,7 +1744,14 @@
    }
   ],
   "differenze": "Tolta la scorza di limone.",
-  "casi": {}
+  "casi": {
+   "P04": 1,
+   "P07": 2,
+   "P09": 1,
+   "P25": 3,
+   "P31": 1,
+   "P34": 2
+  }
  },
  {
   "id": "18cc9534-53bb-5007-99fe-0a5b997c0cf7",
@@ -1536,7 +1795,11 @@
    }
   ],
   "differenze": "Tolto il pecorino della prima fonte.",
-  "casi": {}
+  "casi": {
+   "P01": 1,
+   "P04": 1,
+   "P31": 3
+  }
  },
  {
   "id": "dfda978a-a791-57b4-ac62-9f395ade2018",
@@ -1580,7 +1843,10 @@
    }
   ],
   "differenze": "Tolta la noce moscata.",
-  "casi": {},
+  "casi": {
+   "P25": 1,
+   "P31": 3
+  },
   "spiegazione": "Calorie: la fonte dichiara 320 kcal a porzione, noi 622, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -1624,7 +1890,10 @@
    }
   ],
   "differenze": "Salmone fresco, come nella prima fonte; la seconda usa quello affumicato.",
-  "casi": {},
+  "casi": {
+   "P07": 1,
+   "P34": 1
+  },
   "spiegazione": "Calorie: la fonte dichiara 360 kcal a porzione, noi 619, ricalcolate dagli ingredienti. La fonte dà 80-100 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -1671,7 +1940,16 @@
    }
   ],
   "differenze": "Pasta normale; tolte le acciughe.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 2,
+   "BR-E18": 1,
+   "P06": 1,
+   "P07": 3,
+   "P25": 4,
+   "P34": 2
+  },
   "spiegazione": "La fonte conta 60 minuti con la pulizia per 4 persone; qui è una porzione, con 13 minuti di cottura."
  },
  {
@@ -1717,7 +1995,17 @@
    }
   ],
   "differenze": "Tolte le olive. Dosi riportate alle proporzioni della fonte.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 1,
+   "BR-E12": 1,
+   "BR-E18": 2,
+   "N20261224-014": 1,
+   "P04": 1,
+   "P06": 2,
+   "P07": 1,
+   "P25": 5,
+   "P34": 3
+  }
  },
  {
   "id": "7f01ba23-3a2f-5c4e-94b3-4a73119c69b1",
@@ -1758,7 +2046,9 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": {},
+  "casi": {
+   "P34": 2
+  },
   "spiegazione": "Pasta e condimento cuociono insieme, non uno dopo l’altro."
  },
  {
@@ -1803,7 +2093,21 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 1,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "BR-E01": 1,
+   "BR-E08": 2,
+   "BR-E12": 1,
+   "BR-E18": 1,
+   "BR-N05": 2,
+   "BR-N12": 1,
+   "N20261224-089": 2,
+   "P04": 1,
+   "P06": 2,
+   "P25": 1
+  },
   "spiegazione": "Calorie: la fonte dichiara 217-248 kcal a porzione, noi 684, ricalcolate dagli ingredienti. La fonte dà 40-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -1846,7 +2150,22 @@
    }
   ],
   "differenze": "Tolti la passata e il parmigiano della prima fonte.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 2,
+   "BR-C11": 1,
+   "BR-E01": 1,
+   "BR-E04": 1,
+   "BR-E08": 1,
+   "BR-E12": 2,
+   "BR-N05": 1,
+   "BR-N12": 1,
+   "N20261224-014": 2,
+   "P06": 2,
+   "P07": 2,
+   "P09": 2,
+   "P25": 3,
+   "P34": 1
+  }
  },
  {
   "id": "4dc70e0e-e415-574e-80db-3faaad26e3ea",
@@ -1883,7 +2202,22 @@
    }
   ],
   "differenze": "Tolti i pomodorini della seconda fonte.",
-  "casi": {},
+  "casi": {
+   "BR-C11": 2,
+   "BR-C13": 3,
+   "BR-E04": 2,
+   "BR-E08": 1,
+   "BR-E12": 1,
+   "BR-E18": 2,
+   "BR-N12": 2,
+   "N20261224-089": 2,
+   "P04": 1,
+   "P06": 2,
+   "P07": 1,
+   "P09": 1,
+   "P25": 2,
+   "P34": 2
+  },
   "spiegazione": "La fonte conta anche il raffreddamento della pasta fredda; si serve calda."
  },
  {
@@ -1933,7 +2267,22 @@
    }
   ],
   "differenze": "Fagioli già cotti; tolti lardo e prosciutto.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 2,
+   "BR-E04": 3,
+   "BR-E08": 2,
+   "BR-E18": 1,
+   "BR-N05": 1,
+   "BR-N12": 2,
+   "N20261224-014": 1,
+   "N20261224-089": 3,
+   "P06": 1,
+   "P07": 1,
+   "P09": 2,
+   "P25": 6,
+   "P34": 2
+  }
  },
  {
   "id": "7a6cc291-ff4f-5b6c-9fe0-af4f1a0f6961",
@@ -1975,7 +2324,16 @@
    }
   ],
   "differenze": "Senza formaggio.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 1,
+   "BR-E08": 2,
+   "BR-E12": 2,
+   "BR-N05": 2,
+   "BR-N12": 2,
+   "N20261224-014": 2,
+   "P09": 2,
+   "P34": 1
+  }
  },
  {
   "id": "e0a09e59-5c09-5a31-ba0d-71b11c6fb22c",
@@ -2038,7 +2396,12 @@
    }
   ],
   "differenze": "Tolto il peperoncino. Le cozze sono pesate sgusciate.",
-  "casi": {}
+  "casi": {
+   "BR-C11": 2,
+   "BR-C13": 3,
+   "P06": 1,
+   "P07": 1
+  }
  },
  {
   "id": "62227ded-5027-5f09-9677-41044e58f574",
@@ -2089,7 +2452,13 @@
    }
   ],
   "differenze": "Borlotti già cotti e farina istantanea.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 2,
+   "BR-N05": 1,
+   "BR-N12": 1,
+   "N20261224-014": 1,
+   "P20": 1
+  },
   "spiegazione": "Farina istantanea e borlotti già cotti; la fonte usa farina bramata e fagioli secchi. Calorie: la fonte dichiara 300 kcal a porzione, noi 671, ricalcolate dagli ingredienti. La fonte dà 42-88 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2138,7 +2507,13 @@
    }
   ],
   "differenze": "Lenticchie già cotte e farina istantanea; tolti asparagi e pancetta.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 2,
+   "BR-N05": 2,
+   "N20261224-014": 1,
+   "P04": 1,
+   "P13": 2
+  },
   "spiegazione": "Farina istantanea e lenticchie già cotte. Calorie: la fonte dichiara 333 kcal a porzione, noi 659, ricalcolate dagli ingredienti. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2217,7 +2592,14 @@
    }
   ],
   "differenze": "Senza zucchero.",
-  "casi": {}
+  "casi": {
+   "BR-E04": 1,
+   "BR-N12": 2,
+   "P06": 2,
+   "P09": 2,
+   "P25": 3,
+   "P31": 1
+  }
  },
  {
   "id": "9e6378e2-4ef8-5769-9609-fb607ff286b9",
@@ -2263,7 +2645,9 @@
    }
   ],
   "differenze": "Cotto sul fuoco e non lasciato in frigo la notte; tolti miele e burro di arachidi.",
-  "casi": {}
+  "casi": {
+   "P09": 1
+  }
  },
  {
   "id": "82753875-7c27-5765-a408-2ae89b5dd93a",
@@ -2305,7 +2689,20 @@
    }
   ],
   "differenze": "Salvia al posto del prezzemolo; senza zafferano.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 2,
+   "BR-E01": 1,
+   "BR-E04": 1,
+   "BR-E08": 1,
+   "N20261224-089": 1,
+   "P04": 1,
+   "P06": 1,
+   "P07": 1,
+   "P20": 2,
+   "P34": 2
+  }
  },
  {
   "id": "6305872e-8a81-5e6c-9207-8d7aa3606dc3",
@@ -2346,7 +2743,12 @@
    }
   ],
   "differenze": "Tolte le spezie (curry e curcuma) della prima fonte.",
-  "casi": {},
+  "casi": {
+   "P06": 2,
+   "P07": 2,
+   "P13": 3,
+   "P25": 3
+  },
   "spiegazione": "Calorie: la fonte dichiara 236-323 kcal a porzione, noi 643, ricalcolate dagli ingredienti. La fonte dà 75-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2389,7 +2791,13 @@
    }
   ],
   "differenze": "Senza burro e senza le mandorle della seconda fonte. Dosi riportate alle proporzioni della fonte.",
-  "casi": {},
+  "casi": {
+   "BR-E18": 2,
+   "P01": 1,
+   "P13": 3,
+   "P20": 3,
+   "P25": 1
+  },
   "spiegazione": "Il riso si lessa mentre si cuoce il condimento, invece di fare il risotto."
  },
  {
@@ -2436,7 +2844,27 @@
    }
   ],
   "differenze": "Borlotti già cotti.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 1,
+   "BR-C13": 1,
+   "BR-E01": 3,
+   "BR-E04": 1,
+   "BR-E08": 2,
+   "BR-E11": 3,
+   "BR-E12": 2,
+   "BR-E18": 1,
+   "BR-N05": 3,
+   "N20261224-014": 2,
+   "N20261224-089": 2,
+   "P04": 1,
+   "P06": 2,
+   "P07": 2,
+   "P09": 1,
+   "P13": 2,
+   "P20": 3,
+   "P34": 1
+  },
   "spiegazione": "Calorie: la fonte dichiara 340 kcal a porzione, noi 669, ricalcolate dagli ingredienti. La fonte dà 58-62 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2481,7 +2909,23 @@
    }
   ],
   "differenze": "Tolta la poca passata della seconda fonte.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "BR-E01": 1,
+   "BR-E04": 2,
+   "BR-E08": 3,
+   "BR-E11": 3,
+   "BR-N05": 2,
+   "BR-N12": 1,
+   "N20261224-089": 2,
+   "P04": 1,
+   "P07": 1,
+   "P09": 1,
+   "P13": 2,
+   "P20": 3
+  }
  },
  {
   "id": "40b22512-3898-5323-9482-546b8d292bf5",
@@ -2523,7 +2967,16 @@
    }
   ],
   "differenze": "Nessuna, a parte le dosi: la passata è nella seconda fonte. Dosi riportate alle proporzioni della fonte.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 2,
+   "BR-C11": 1,
+   "BR-E11": 2,
+   "BR-N05": 2,
+   "P09": 1,
+   "P13": 1,
+   "P20": 2,
+   "P34": 1
+  },
   "spiegazione": "Lenticchie già cotte: resta solo la cottura del riso. Calorie: la fonte dichiara 292 kcal a porzione, noi 689, ricalcolate dagli ingredienti. La fonte dà 45-50 g di cereali a testa, noi 100 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno."
  },
  {
@@ -2608,7 +3061,15 @@
    }
   ],
   "differenze": "Olio al posto del burro. Dosi riportate alle proporzioni della fonte.",
-  "casi": {}
+  "casi": {
+   "BR-E04": 2,
+   "P01": 1,
+   "P07": 1,
+   "P09": 1,
+   "P13": 1,
+   "P20": 1,
+   "P34": 2
+  }
  },
  {
   "id": "9b2d7f07-6756-581c-a327-06657831363d",
@@ -2627,7 +3088,20 @@
    }
   ],
   "differenze": "Nessuna: la fonte lo propone così.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-E04": 3,
+   "BR-E12": 3,
+   "BR-N12": 3,
+   "P01": 1,
+   "P04": 1,
+   "P06": 3,
+   "P07": 3,
+   "P09": 3,
+   "P25": 6,
+   "P31": 1,
+   "P34": 3
+  }
  },
  {
   "id": "453798e5-ae34-5856-8e73-e18c04464174",
@@ -2647,7 +3121,13 @@
    }
   ],
   "differenze": "La fonte usa yogurt di latte: qui quello di soia, per chi evita il lattosio.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 2,
+   "BR-E08": 3,
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "N20261224-089": 3
+  }
  },
  {
   "id": "451de6ca-879d-51b9-9fdf-68e99bc6646c",
@@ -2673,7 +3153,9 @@
    }
   ],
   "differenze": "La frutta fresca della fonte qui è la banana; tolti uvetta e sciroppo.",
-  "casi": {}
+  "casi": {
+   "BR-E18": 1
+  }
  },
  {
   "id": "2d991d91-44f7-52e2-9f15-25f13bf8520f",
@@ -2696,7 +3178,13 @@
    }
   ],
   "differenze": "La fonte usa il muesli e la frutta: qui i soli fiocchi di mais, adatti a chi evita il glutine.",
-  "casi": {}
+  "casi": {
+   "BR-E08": 3,
+   "BR-E18": 1,
+   "BR-N05": 1,
+   "N20261224-014": 1,
+   "N20261224-089": 3
+  }
  },
  {
   "id": "dea18651-9b6f-5e4e-8602-695d870acef3",
@@ -2719,7 +3207,9 @@
    }
   ],
   "differenze": "La fonte usa il muesli: qui ci sono i soli fiocchi di mais, adatti a chi evita il glutine.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 1
+  }
  },
  {
   "id": "8494696a-9449-5a89-b3a3-02fc1637a90d",
@@ -2737,7 +3227,14 @@
    }
   ],
   "differenze": "Senza cannella.",
-  "casi": {}
+  "casi": {
+   "P04": 1,
+   "P07": 2,
+   "P09": 1,
+   "P13": 2,
+   "P20": 2,
+   "P34": 1
+  }
  },
  {
   "id": "36f736d3-fbf1-59df-8fe8-df085c573897",
@@ -3628,7 +4125,21 @@
    }
   ],
   "differenze": "Senza glassa di aceto balsamico; la seconda fonte aggiunge le noci.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "BR-E04": 3,
+   "BR-E12": 1,
+   "BR-N12": 2,
+   "P01": 2,
+   "P04": 2,
+   "P09": 2,
+   "P13": 3,
+   "P20": 3,
+   "P25": 2,
+   "P34": 1
+  }
  },
  {
   "id": "b3255a73-864f-59f7-80ae-074e78719904",
@@ -3686,7 +4197,21 @@
    }
   ],
   "differenze": "Solo radicchio come insalata, senza miele; le altre fonti sono quelle di radicchio, pere e noci, senza parmigiano.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "P01": 2,
+   "P04": 3,
+   "P06": 3,
+   "P07": 2,
+   "P09": 2,
+   "P13": 2,
+   "P20": 3,
+   "P25": 5,
+   "P31": 2,
+   "P34": 2
+  },
   "non_doppione": "Con il parmigiano è un contorno più ricco: la ricetta vera li mette insieme."
  },
  {
@@ -3723,7 +4248,18 @@
    }
   ],
   "differenze": "Parmigiano al posto del grana come nella seconda fonte, che non ha la mela.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "P06": 2,
+   "P07": 1,
+   "P09": 2,
+   "P13": 2,
+   "P20": 2,
+   "P25": 2,
+   "P34": 2
+  },
   "spiegazione": "Proporzioni della fonte, porzione più grande: la fonte divide per più persone come antipasto."
  },
  {
@@ -3762,7 +4298,20 @@
    }
   ],
   "differenze": "Senza aceto balsamico.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "P01": 1,
+   "P06": 3,
+   "P07": 1,
+   "P09": 3,
+   "P13": 1,
+   "P20": 2,
+   "P25": 5,
+   "P31": 1,
+   "P34": 3
+  }
  },
  {
   "id": "164372aa-a2e1-5672-90bb-72904f531443",
@@ -3798,7 +4347,20 @@
    }
   ],
   "differenze": "Senza prezzemolo.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "BR-E04": 2,
+   "BR-N12": 3,
+   "P04": 1,
+   "P07": 1,
+   "P13": 2,
+   "P20": 3,
+   "P25": 2,
+   "P31": 3,
+   "P34": 2
+  },
   "non_doppione": "Carciofi crudi in insalata: gli altri due sono cotti in padella."
  },
  {
@@ -3840,7 +4402,19 @@
    }
   ],
   "differenze": "Aglio tolto; più ceci per porzione.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 2,
+   "BR-C11": 1,
+   "BR-C13": 2,
+   "BR-E04": 3,
+   "BR-E08": 3,
+   "BR-E12": 1,
+   "BR-N05": 2,
+   "BR-N12": 3,
+   "N20261224-089": 2,
+   "P09": 2,
+   "P25": 2
+  },
   "spiegazione": "Porzione da piatto unico di 90 g di pasta e più ceci; la seconda fonte dichiara 400 kcal per una porzione più piccola e fredda."
  },
  {
@@ -3884,7 +4458,18 @@
    }
   ],
   "differenze": "Come la prima fonte; la seconda ha anche la zucca, qui tolta. Più spinaci della prima, come nella seconda.",
-  "casi": {}
+  "casi": {
+   "BR-C11": 2,
+   "BR-C13": 3,
+   "BR-E04": 3,
+   "BR-E08": 3,
+   "BR-N12": 3,
+   "N20261224-089": 3,
+   "P07": 1,
+   "P09": 1,
+   "P25": 3,
+   "P34": 1
+  }
  },
  {
   "id": "48643d48-fa12-54fe-8f6f-63893748f29e",
@@ -4010,7 +4595,11 @@
    }
   ],
   "differenze": "Senza sciroppo di agave.",
-  "casi": {}
+  "casi": {
+   "BR-E18": 3,
+   "N20261224-014": 2,
+   "N20261224-089": 3
+  }
  },
  {
   "id": "642dde9b-87cc-5aec-94df-22392c7c269f",
@@ -4028,7 +4617,14 @@
    }
   ],
   "differenze": "La fonte dice frutta fresca di stagione: qui banana.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 1,
+   "BR-E08": 3,
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "N20261224-014": 1,
+   "N20261224-089": 2
+  }
  },
  {
   "id": "cc2daa44-e295-5c39-94cc-5cb8dee82807",
@@ -4048,7 +4644,12 @@
    }
   ],
   "differenze": "La fonte dice latte e cereali: qui bevanda di soia per chi non prende latte.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 1,
+   "BR-E08": 3,
+   "BR-E18": 3,
+   "N20261224-089": 3
+  }
  },
  {
   "id": "a9eec3a6-9704-5414-8e10-fe6e132aabae",
@@ -4070,7 +4671,22 @@
    }
   ],
   "differenze": "Senza rosmarino.",
-  "casi": {}
+  "casi": {
+   "BR-E04": 3,
+   "BR-E08": 3,
+   "BR-E12": 1,
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "BR-N12": 3,
+   "N20261224-089": 3,
+   "P04": 1,
+   "P06": 3,
+   "P07": 1,
+   "P09": 2,
+   "P25": 6,
+   "P31": 1,
+   "P34": 3
+  }
  },
  {
   "id": "9186d59b-7903-52f5-a1bc-b884e150bfb1",
@@ -4088,7 +4704,21 @@
    }
   ],
   "differenze": "Nessuna: pane e olio.",
-  "casi": {}
+  "casi": {
+   "BR-E01": 1,
+   "BR-E04": 1,
+   "BR-E08": 1,
+   "BR-E12": 3,
+   "BR-E18": 1,
+   "BR-N05": 2,
+   "BR-N12": 2,
+   "N20261224-089": 2,
+   "P06": 2,
+   "P07": 2,
+   "P09": 2,
+   "P25": 2,
+   "P34": 2
+  }
  },
  {
   "id": "7d19e6c5-0575-5869-8093-1c04b51e80e7",
@@ -4107,7 +4737,11 @@
    }
   ],
   "differenze": "Nessuna: gallette e un cucchiaio di marmellata.",
-  "casi": {},
+  "casi": {
+   "BR-E08": 1,
+   "P01": 1,
+   "P31": 1
+  },
   "non_doppione": "Gallette di riso, non fette biscottate: vanno bene anche senza glutine."
  },
  {
@@ -4312,7 +4946,9 @@
    }
   ],
   "differenze": "Nessun uovo come le prime tre fonti, farina di riso come la prima e la terza; la seconda indica la bevanda di mandorla al posto del latte. Banana della quarta, senza caramello.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 3
+  },
   "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
  },
  {
@@ -4409,7 +5045,10 @@
    }
   ],
   "differenze": "La fonte dice frutta fresca per guarnire: qui banana.",
-  "casi": {},
+  "casi": {
+   "BR-E08": 3,
+   "N20261224-089": 3
+  },
   "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
  },
  {
@@ -4530,7 +5169,13 @@
    }
   ],
   "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Olio al posto del burro, meno zucchero.",
-  "casi": {},
+  "casi": {
+   "BR-E12": 1,
+   "P04": 1,
+   "P07": 3,
+   "P31": 1,
+   "P34": 1
+  },
   "spiegazione": "Dose per una persona, una sola padellata."
  },
  {
@@ -4577,7 +5222,15 @@
    }
   ],
   "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Senza scorza di limone.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 1,
+   "BR-E12": 3,
+   "P01": 1,
+   "P06": 1,
+   "P07": 2,
+   "P25": 1,
+   "P34": 2
+  },
   "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
  },
  {
@@ -4619,7 +5272,13 @@
    }
   ],
   "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Meno zucchero, olio al posto del burro.",
-  "casi": {},
+  "casi": {
+   "P04": 2,
+   "P06": 1,
+   "P25": 1,
+   "P31": 1,
+   "P34": 1
+  },
   "spiegazione": "Dose per una persona, una sola padellata."
  },
  {
@@ -4825,7 +5484,9 @@
    }
   ],
   "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Senza miele e senza zucchero.",
-  "casi": {},
+  "casi": {
+   "P04": 1
+  },
   "spiegazione": "Porzione da colazione piena, con noci; la seconda fonte dichiara le calorie di una porzione piccola."
  },
  {
@@ -4868,7 +5529,11 @@
    }
   ],
   "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Latte al posto del kefir, senza gocce di cioccolato; farina 00 come la seconda fonte.",
-  "casi": {}
+  "casi": {
+   "P04": 1,
+   "P31": 1,
+   "P34": 1
+  }
  },
  {
   "id": "8c8798ce-500b-5bd4-8339-941bea648a22",
@@ -4927,7 +5592,9 @@
    }
   ],
   "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Farina di riso, ammessa dalla seconda fonte; latte al posto del kefir, senza cioccolato.",
-  "casi": {},
+  "casi": {
+   "P20": 2
+  },
   "spiegazione": "Porzione da colazione piena, con noci; la seconda fonte dichiara le calorie senza noci e per una dose più piccola."
  },
  {
@@ -4969,7 +5636,14 @@
    }
   ],
   "differenze": "Ricotta di mucca al posto di quella di capra, senza grappa.",
-  "casi": {},
+  "casi": {
+   "P04": 1,
+   "P07": 1,
+   "P09": 1,
+   "P25": 2,
+   "P31": 1,
+   "P34": 2
+  },
   "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
  },
  {
@@ -5015,7 +5689,15 @@
    }
   ],
   "differenze": "Senza panna, canditi e cannella; meno zucchero.",
-  "casi": {},
+  "casi": {
+   "BR-C11": 3,
+   "BR-C13": 3,
+   "P06": 2,
+   "P07": 2,
+   "P09": 2,
+   "P25": 5,
+   "P34": 1
+  },
   "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro."
  },
  {
@@ -5059,7 +5741,15 @@
    }
   ],
   "differenze": "Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Latte al posto dell'acqua, come la seconda fonte; senza miele.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-E12": 2,
+   "P04": 1,
+   "P06": 2,
+   "P09": 1,
+   "P25": 6,
+   "P34": 1
+  }
  },
  {
   "id": "d23428eb-2640-5cce-87e3-73dc96091a68",
@@ -5114,7 +5804,9 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Tolti i pomodorini della seconda fonte.",
-  "casi": {},
+  "casi": {
+   "P20": 2
+  },
   "spiegazione": "La fonte conta anche il raffreddamento della pasta fredda; si serve calda.",
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
@@ -5173,7 +5865,11 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Basilico al posto del rosmarino della seconda fonte.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 3,
+   "P13": 2,
+   "P20": 3
+  },
   "spiegazione": "Calorie: la fonte dichiara 410 kcal a porzione, noi 672, ricalcolate dagli ingredienti. La fonte dà 80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno.",
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
@@ -5242,7 +5938,11 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Fagioli già cotti; tolti lardo e prosciutto.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 3,
+   "P13": 3,
+   "P20": 3
+  },
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
  {
@@ -5303,7 +6003,9 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Senza formaggio.",
-  "casi": {},
+  "casi": {
+   "P20": 2
+  },
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
  {
@@ -5377,7 +6079,11 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Lenticchie già cotte, per questo bastano 25 minuti.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 2,
+   "P13": 2,
+   "P20": 2
+  },
   "spiegazione": "Lenticchie già cotte; le fonti partono da quelle secche.",
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
@@ -5441,7 +6147,10 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Nessuna, a parte le dosi.",
-  "casi": {},
+  "casi": {
+   "P13": 2,
+   "P20": 1
+  },
   "spiegazione": "Calorie: la fonte dichiara 217-248 kcal a porzione, noi 684, ricalcolate dagli ingredienti. La fonte dà 40-80 g di cereali a testa, noi 90 g. La nostra è una porzione da piatto unico, dentro i limiti; il generatore la riduce a chi mangia meno.",
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
@@ -5503,7 +6212,11 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Tolti la passata e il parmigiano della prima fonte.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 1,
+   "P13": 2,
+   "P20": 2
+  },
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
  {
@@ -5563,7 +6276,11 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Aglio tolto; più ceci per porzione.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 1,
+   "P13": 1,
+   "P20": 1
+  },
   "spiegazione": "Porzione da piatto unico di 90 g di pasta e più ceci; la seconda fonte dichiara 400 kcal per una porzione più piccola e fredda.",
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
@@ -5626,7 +6343,10 @@
    }
   ],
   "differenze": "Pasta senza glutine al posto di quella normale, solo per chi evita il glutine. Come la prima fonte; la seconda ha anche la zucca, qui tolta. Più spinaci della prima, come nella seconda.",
-  "casi": {},
+  "casi": {
+   "P13": 2,
+   "P20": 1
+  },
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
  {
@@ -5995,7 +6715,10 @@
    }
   ],
   "differenze": "Pane senza glutine al posto di quello normale, solo per chi evita il glutine. Nessuna.",
-  "casi": {},
+  "casi": {
+   "P13": 2,
+   "P20": 2
+  },
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
  {
@@ -6014,7 +6737,10 @@
    }
   ],
   "differenze": "Pane senza glutine al posto di quello normale, solo per chi evita il glutine. Nessuna: pane e olio.",
-  "casi": {},
+  "casi": {
+   "P13": 2,
+   "P20": 3
+  },
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
  },
  {
@@ -6035,7 +6761,19 @@
    }
   ],
   "differenze": "Nessuna: la fonte lo propone così.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-E04": 3,
+   "BR-E12": 3,
+   "BR-N12": 3,
+   "P04": 3,
+   "P06": 3,
+   "P07": 3,
+   "P09": 3,
+   "P25": 6,
+   "P31": 1,
+   "P34": 3
+  },
   "non_doppione": "Versione normale: quella di soia va solo a chi evita latte o lattosio."
  },
  {
@@ -6054,7 +6792,20 @@
    }
   ],
   "differenze": "La fonte dice cereali semplici: qui i fiocchi di mais.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-E04": 3,
+   "BR-E12": 2,
+   "BR-N12": 2,
+   "P04": 1,
+   "P06": 2,
+   "P07": 3,
+   "P09": 3,
+   "P13": 3,
+   "P20": 3,
+   "P25": 4,
+   "P34": 3
+  },
   "non_doppione": "Versione normale: quella di soia va solo a chi evita latte o lattosio."
  },
  {
@@ -6075,7 +6826,21 @@
    }
   ],
   "differenze": "La fonte dice latte e cereali semplici: qui i fiocchi di mais.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-E04": 2,
+   "BR-E12": 1,
+   "BR-N12": 3,
+   "P04": 1,
+   "P06": 3,
+   "P07": 3,
+   "P09": 2,
+   "P13": 2,
+   "P20": 3,
+   "P25": 6,
+   "P31": 1,
+   "P34": 1
+  }
  },
  {
   "id": "2487db94-85fc-5638-9288-4001708d1530",
@@ -6133,7 +6898,9 @@
    }
   ],
   "differenze": "Tutto latte al posto di acqua e latte; senza miele e senza burro di arachidi.",
-  "casi": {},
+  "casi": {
+   "P06": 1
+  },
   "non_doppione": "Con latte di mucca e noci: il porridge con mele e cannella usa la bevanda di soia."
  },
  {
@@ -6170,7 +6937,9 @@
    }
   ],
   "differenze": "Meno miele e senza ghiaccio.",
-  "casi": {}
+  "casi": {
+   "BR-E12": 1
+  }
  },
  {
   "id": "3b3888c6-64c5-5fe7-91dd-39a9791fde18",
@@ -6222,7 +6991,21 @@
    }
   ],
   "differenze": "Meno olio delle fonti.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 1,
+   "BR-E08": 1,
+   "BR-E12": 3,
+   "BR-E18": 1,
+   "BR-N05": 2,
+   "N20261224-014": 1,
+   "N20261224-089": 1,
+   "P01": 2,
+   "P04": 2,
+   "P06": 2,
+   "P25": 2,
+   "P31": 2,
+   "P34": 1
+  },
   "non_doppione": "La pasta con la mollica ha il pangrattato tostato; questa è il classico senza pane."
  },
  {
@@ -6263,7 +7046,14 @@
    }
   ],
   "differenze": "Senza il pecorino della seconda fonte.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 2,
+   "BR-E12": 1,
+   "BR-E18": 2,
+   "N20261224-014": 2,
+   "N20261224-089": 3
+  }
  },
  {
   "id": "a8643079-761f-5d7b-bc9b-90c850f029eb",
@@ -6315,7 +7105,11 @@
    }
   ],
   "differenze": "Meno olio delle fonti. Pasta senza glutine.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 3,
+   "P13": 1,
+   "P20": 3
+  },
   "non_doppione": "Versione senza glutine: solo a chi evita il glutine."
  },
  {
@@ -6356,7 +7150,9 @@
    }
   ],
   "differenze": "Senza il pecorino della seconda fonte. Pasta senza glutine.",
-  "casi": {},
+  "casi": {
+   "BR-E11": 3
+  },
   "non_doppione": "Versione senza glutine: solo a chi evita il glutine."
  },
  {
@@ -6434,7 +7230,19 @@
    }
   ],
   "differenze": "Senza senape della prima fonte; la seconda aggiunge la mela.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "BR-C11": 2,
+   "BR-C13": 3,
+   "P01": 1,
+   "P06": 1,
+   "P07": 1,
+   "P09": 1,
+   "P13": 3,
+   "P20": 2,
+   "P25": 3,
+   "P31": 1
+  },
   "non_doppione": "È la versione senza frutta, come nella prima fonte.",
   "spiegazione": "Proporzioni della fonte, porzione più grande: la fonte divide per più persone come antipasto."
  },
@@ -6482,7 +7290,11 @@
    }
   ],
   "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Cotto sul fuoco e non lasciato in frigo la notte; tolti miele e burro di arachidi.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 1,
+   "BR-N05": 1,
+   "P15": 3
+  },
   "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
  },
  {
@@ -6541,7 +7353,13 @@
    }
   ],
   "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Tutto latte al posto di acqua e latte; senza miele e senza burro di arachidi.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 1,
+   "BR-E18": 1,
+   "BR-N05": 1,
+   "N20261224-014": 1,
+   "P15": 3
+  },
   "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
  },
  {
@@ -6581,7 +7399,12 @@
    }
   ],
   "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Senza zucchero.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 2,
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "N20261224-014": 2
+  },
   "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
  },
  {
@@ -6618,7 +7441,11 @@
    }
   ],
   "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Meno miele e senza ghiaccio.",
-  "casi": {},
+  "casi": {
+   "BR-E18": 1,
+   "N20261224-014": 3,
+   "N20261224-031": 2
+  },
   "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
  },
  {
@@ -6665,7 +7492,12 @@
    }
   ],
   "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Senza scorza di limone.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 1,
+   "BR-E18": 1,
+   "BR-N05": 2,
+   "P15": 3
+  },
   "spiegazione": "Dose per una persona: poche crespelle, si cuociono in meno tempo delle dosi per quattro.",
   "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
  },
@@ -6731,7 +7563,12 @@
    }
   ],
   "differenze": "Latte senza lattosio al posto di quello normale, solo per chi evita il lattosio. Il lievito non è nel catalogo: si aggiunge un cucchiaino a piacere. Olio al posto del burro, meno zucchero.",
-  "casi": {},
+  "casi": {
+   "BR-E18": 2,
+   "BR-N05": 1,
+   "N20261224-014": 1,
+   "P15": 3
+  },
   "spiegazione": "Dose per una persona, una sola padellata.",
   "non_doppione": "Versione senza lattosio: esce solo a chi evita il lattosio."
  },
@@ -6762,7 +7599,12 @@
    }
   ],
   "differenze": "Tutto yogurt greco al posto di latte e yogurt; avena ammorbidita pochi minuti, non tutta la notte; senza miele e vaniglia. Dosi più piccole di avena e noci; se serve si allunga con acqua.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "P06": 1,
+   "P09": 1,
+   "P25": 1
+  },
   "spiegazione": "Minuti: la fonte ne dichiara 15 perché prepara due strati; qui si mescola tutto in una ciotola, con 5 minuti di riposo. Calorie: la fonte conta 573 kcal con miele e più yogurt; noi abbiamo dosi più piccole, ricalcolate dagli ingredienti."
  },
  {
@@ -6792,7 +7634,14 @@
    }
   ],
   "differenze": "Yogurt bianco al posto di latte e yogurt greco; avena ammorbidita pochi minuti, non tutta la notte; senza miele e vaniglia. Dosi più piccole di avena e noci; se serve si allunga con acqua.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 3,
+   "P06": 2,
+   "P07": 1,
+   "P09": 1,
+   "P25": 2,
+   "P34": 3
+  },
   "spiegazione": "Minuti: la fonte ne dichiara 15 perché prepara due strati; qui si mescola tutto in una ciotola, con 5 minuti di riposo. Calorie: la fonte conta 573 kcal con miele e più yogurt; noi abbiamo dosi più piccole, ricalcolate dagli ingredienti."
  },
  {
@@ -6811,7 +7660,21 @@
    }
   ],
   "differenze": "La fonte dice cereali integrali poco zuccherati: qui sono fiocchi di mais semplici.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-E04": 3,
+   "BR-E12": 2,
+   "BR-N12": 3,
+   "P04": 2,
+   "P06": 3,
+   "P07": 3,
+   "P09": 2,
+   "P13": 3,
+   "P20": 3,
+   "P25": 6,
+   "P31": 1,
+   "P34": 3
+  }
  },
  {
   "id": "991639c5-06d1-53b4-a2c1-f81ac2087cce",
@@ -6829,7 +7692,13 @@
    }
   ],
   "differenze": "La fonte dice cereali integrali poco zuccherati: qui sono fiocchi di mais semplici. Yogurt di soia al posto di quello di latte, solo per chi evita il latte.",
-  "casi": {},
+  "casi": {
+   "BR-E01": 1,
+   "BR-E08": 3,
+   "BR-E18": 3,
+   "BR-N05": 2,
+   "N20261224-089": 3
+  },
   "non_doppione": "Versione senza latte: esce solo a chi evita il latte."
  },
  {
@@ -6908,7 +7777,21 @@
    }
   ],
   "differenze": "Parmigiano al posto del grana e in dose minore; senza aglio.",
-  "casi": {},
+  "casi": {
+   "BR-A17": 2,
+   "BR-C11": 3,
+   "BR-C13": 2,
+   "BR-E12": 1,
+   "P01": 1,
+   "P04": 1,
+   "P06": 2,
+   "P07": 1,
+   "P13": 1,
+   "P20": 2,
+   "P25": 4,
+   "P31": 1,
+   "P34": 1
+  },
   "non_doppione": "I funghi trifolati sono cotti e senza formaggio; qui sono crudi, con limone e scaglie di parmigiano."
  },
  {
@@ -6934,6 +7817,17 @@
    }
   ],
   "differenze": "Più avena e meno cioccolato della fonte; una banana piccola intera invece di mezza; yogurt greco intero invece di quello magro, e un po' meno; avena ammorbidita nello yogurt e non cotta in acqua; senza miele, cannella e granella.",
-  "casi": {}
+  "casi": {
+   "BR-A17": 3,
+   "BR-E04": 3,
+   "BR-E12": 1,
+   "BR-N12": 2,
+   "P01": 1,
+   "P04": 2,
+   "P07": 3,
+   "P25": 1,
+   "P31": 1,
+   "P34": 3
+  }
  }
 ]
