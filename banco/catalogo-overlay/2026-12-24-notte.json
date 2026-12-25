@@ -139,6 +139,43 @@
         "prezzo_fonte": "stima",
         "prezzo_aggiornato": "2026-12-25"
       }
+    },
+    "171705": {
+      "fonte": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+      "gruppo": "verdura",
+      "categorie": [],
+      "campi": {
+        "name": "Avocados, raw, all commercial varieties",
+        "name_it": "Avocado",
+        "name_en": "Avocado",
+        "stato": "crudo",
+        "unita": "confezione",
+        "reparto": null,
+        "peso_pezzo_g": 150,
+        "categoria_impatto": "verdura",
+        "kcal_100g": 160,
+        "protein_100g": 2.0,
+        "fat_100g": 14.66,
+        "carb_100g": 8.53,
+        "sugar_100g": 0.66,
+        "fibre_100g": 6.7,
+        "sat_fat_100g": 2.126,
+        "salt_100g": 0.018,
+        "calcium_mg_100g": 12,
+        "iron_mg_100g": 0.55,
+        "zinc_mg_100g": 0.64,
+        "folate_ug_dfe_100g": 81,
+        "vitamin_b12_ug_100g": 0,
+        "vitamin_d_ug_100g": 0,
+        "epa_dha_mg_100g": 0,
+        "free_sugar_g_100g": 0,
+        "free_sugar_fonte": {
+          "metodo": "Frutto intero: nessuno zucchero libero."
+        },
+        "prezzo_kg": 6,
+        "prezzo_fonte": "stima",
+        "prezzo_aggiornato": "2026-12-25"
+      }
     }
   },
   "piatti": [
@@ -5626,6 +5663,454 @@
         "Turn the salmon and cook it for another 3-4 min, until the flesh is opaque and flakes with a fork.",
         "Pour in the lemon juice off the heat, because cooked for long it turns bitter.",
         "Finish with the chopped parsley, added last so it stays green and fragrant."
+      ]
+    },
+    {
+      "name": "Latte senza lattosio con fiocchi di mais",
+      "name_en": "Lactose-free milk with corn flakes",
+      "meal_slot": "spuntino",
+      "prep_min": 3,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 170,
+        "fiocchi_mais_sg_it": 45
+      },
+      "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+      "steps": [
+        "Togli il latte senza lattosio dal frigorifero qualche minuto prima, così non è troppo freddo.",
+        "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+        "Aggiungi metà dei fiocchi e mangiali, così restano croccanti.",
+        "Unisci gli altri fiocchi alla fine, perché nel latte senza lattosio si ammorbidiscono in fretta."
+      ],
+      "steps_en": [
+        "Take the lactose-free milk out of the fridge a few minutes earlier, so it is not too cold.",
+        "Pour the lactose-free milk into a wide cup, cold or just warm as you prefer.",
+        "Weigh the corn flakes, because by eye it is easy to use too many.",
+        "Add half of the flakes and eat them, so they stay crisp.",
+        "Add the remaining flakes at the end, because they soften quickly in the lactose-free milk."
+      ]
+    },
+    {
+      "name": "Frullato di banana e cacao senza lattosio",
+      "name_en": "Lactose-free banana and cocoa smoothie",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.4,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "frutta",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [
+        "frullatore"
+      ],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "banana_it": 110,
+        "2705391": 190,
+        "cacao_it": 4
+      },
+      "fonte": "https://www.cookist.it/frullato-banana-e-cioccolato-ricetta/",
+      "steps": [
+        "Taglia la banana a pezzi, così il frullatore lavora senza lasciare grumi.",
+        "Metti nel frullatore prima il latte senza lattosio e poi la banana, perché le lame girino libere.",
+        "Unisci il cacao setacciato, che in polvere fine si scioglie meglio.",
+        "Frulla 1 min, finché il frullato è liscio e un po' spumoso.",
+        "Bevilo subito, perché dopo poco la banana si scurisce e la schiuma si smonta."
+      ],
+      "steps_en": [
+        "Cut the banana into pieces, so the blender works without leaving lumps.",
+        "Put the lactose-free milk in the blender first and then the banana, so the blades turn freely.",
+        "Add the sifted cocoa, because a fine powder dissolves better.",
+        "Blend for 1 min, until smooth and slightly frothy.",
+        "Drink it at once, because the banana soon darkens and the froth collapses."
+      ]
+    },
+    {
+      "name": "Porridge di avena con banana e cioccolato",
+      "name_en": "Oat porridge with banana and chocolate",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.4,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 45,
+        "latte_ps_it": 225,
+        "banana_it": 145,
+        "cioccolato_fondente_it": 10
+      },
+      "fonte": "https://blog.giallozafferano.it/lacucinastregatadiste/ricetta-porridge-alla-banana-e-cioccolato/",
+      "steps": [
+        "Versa avena e latte in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+        "Cuoci a fuoco basso per 8 min mescolando spesso, finché il composto è cremoso e non si attacca.",
+        "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
+        "Spezzetta il cioccolato fondente, perché a pezzi piccoli si scioglie subito.",
+        "Versa il porridge in una tazza e unisci il cioccolato, così il calore lo scioglie a metà.",
+        "Completa con la banana, messa alla fine perché resti soda."
+      ],
+      "steps_en": [
+        "Put the oats and milk in a small pan and stir, because heated together they do not form lumps.",
+        "Cook over low heat for 8 min, stirring often, until the mixture is creamy and does not stick.",
+        "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
+        "Chop the dark chocolate, because small pieces melt at once.",
+        "Pour the porridge into a bowl and add the chocolate, so the heat half melts it.",
+        "Top with the banana, added last so it stays firm."
+      ]
+    },
+    {
+      "name": "Porridge con latte senza lattosio, banana e cioccolato",
+      "name_en": "Lactose-free milk porridge with banana and chocolate",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.4,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "avena_it": 45,
+        "2705391": 225,
+        "banana_it": 145,
+        "cioccolato_fondente_it": 10
+      },
+      "fonte": "https://blog.giallozafferano.it/lacucinastregatadiste/ricetta-porridge-alla-banana-e-cioccolato/",
+      "steps": [
+        "Versa avena e latte senza lattosio in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+        "Cuoci a fuoco basso per 8 min mescolando spesso, finché il composto è cremoso e non si attacca.",
+        "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
+        "Spezzetta il cioccolato fondente, perché a pezzi piccoli si scioglie subito.",
+        "Versa il porridge in una tazza e unisci il cioccolato, così il calore lo scioglie a metà.",
+        "Completa con la banana, messa alla fine perché resti soda."
+      ],
+      "steps_en": [
+        "Put the oats and lactose-free milk in a small pan and stir, because heated together they do not form lumps.",
+        "Cook over low heat for 8 min, stirring often, until the mixture is creamy and does not stick.",
+        "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
+        "Chop the dark chocolate, because small pieces melt at once.",
+        "Pour the porridge into a bowl and add the chocolate, so the heat half melts it.",
+        "Top with the banana, added last so it stays firm."
+      ]
+    },
+    {
+      "tecnica": "semplice",
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "meal_slot": "primo",
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "verdura"
+      ],
+      "name": "Pasta con cipolle e pangrattato",
+      "name_en": "Pasta with onions and toasted breadcrumbs",
+      "prep_min": 15,
+      "health_score": 8.0,
+      "ingredienti": {
+        "169736": 95,
+        "170000": 120,
+        "pangrattato_it": 18,
+        "171413": 14
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/pasta-cipolle-e-mollica/",
+      "steps": [
+        "Affetta le cipolle molto sottili, perché così diventano dolci in pochi minuti.",
+        "Lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Mentre la pasta cuoce, stufa le cipolle coperte con metà dell'olio e poca acqua per 9 min, così si ammorbidiscono senza bruciare.",
+        "Tosta il pangrattato in un padellino con l'olio rimasto per 2 min mescolando sempre, finché è dorato.",
+        "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega le cipolle.",
+        "Mescola la pasta con le cipolle e l'acqua tenuta da parte, così il condimento diventa cremoso.",
+        "Completa con il pangrattato all'ultimo, perché bagnato perderebbe la croccantezza."
+      ],
+      "steps_en": [
+        "Slice the onions very thinly, because this way they turn sweet in a few minutes.",
+        "Boil the pasta in salted water for 10 min, until al dente.",
+        "While the pasta cooks, stew the onions covered with half of the oil and a little water for 9 min, so they soften without burning.",
+        "Toast the breadcrumbs in a small pan with the remaining oil for 2 min, stirring constantly, until golden.",
+        "Drain the pasta keeping a little of its water, whose starch binds the onions.",
+        "Toss the pasta with the onions and the reserved water, so the sauce turns creamy.",
+        "Top with the breadcrumbs at the last moment, because once wet they lose their crunch."
+      ]
+    },
+    {
+      "tecnica": "semplice",
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "meal_slot": "primo",
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "verdura"
+      ],
+      "name": "Pasta con zucchine e pangrattato",
+      "name_en": "Pasta with zucchini and toasted breadcrumbs",
+      "prep_min": 15,
+      "health_score": 8.2,
+      "ingredienti": {
+        "169736": 90,
+        "169291": 120,
+        "170000": 15,
+        "pangrattato_it": 25,
+        "171413": 14
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/pasta-pane-e-zucchine/",
+      "steps": [
+        "Taglia le zucchine a rondelle sottili, così cuociono nel tempo della pasta.",
+        "Lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Mentre la pasta cuoce, rosola le zucchine con la cipolla tritata e metà dell'olio per 8 min, finché sono tenere e dorate.",
+        "Tosta il pangrattato in un padellino con l'olio rimasto per 2 min mescolando sempre, perché brucia in fretta.",
+        "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il condimento.",
+        "Mescola la pasta con le zucchine e un po' di acqua, così non si asciuga.",
+        "Completa con il pangrattato all'ultimo, perché bagnato perderebbe la croccantezza."
+      ],
+      "steps_en": [
+        "Slice the zucchini into thin rounds, so they cook in the same time as the pasta.",
+        "Boil the pasta in salted water for 10 min, until al dente.",
+        "While the pasta cooks, brown the zucchini with the chopped onion and half of the oil for 8 min, until tender and golden.",
+        "Toast the breadcrumbs in a small pan with the remaining oil for 2 min, stirring constantly, because they burn quickly.",
+        "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+        "Toss the pasta with the zucchini and a little water, so it does not dry out.",
+        "Top with the breadcrumbs at the last moment, because once wet they lose their crunch."
+      ]
+    },
+    {
+      "tecnica": "semplice",
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "meal_slot": "primo",
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "verdura"
+      ],
+      "name": "Spaghetti con pomodorini e mollica",
+      "name_en": "Spaghetti with cherry tomatoes and toasted breadcrumbs",
+      "prep_min": 20,
+      "health_score": 8.1,
+      "ingredienti": {
+        "169736": 90,
+        "pomodorini_it": 120,
+        "pangrattato_it": 25,
+        "169230": 3,
+        "171413": 14
+      },
+      "fonte": "https://blog.giallozafferano.it/cucinadichicca/pasta-con-pomodorini-e-mollica/",
+      "steps": [
+        "Taglia i pomodorini a metà, così rilasciano subito il loro succo.",
+        "Lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Mentre la pasta cuoce, salta i pomodorini con l'aglio e metà dell'olio per 7 min, finché si ammorbidiscono.",
+        "Tosta il pangrattato in un padellino con l'olio rimasto per 3 min mescolando sempre, finché è dorato e croccante.",
+        "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il sugo.",
+        "Mescola la pasta con i pomodorini, così prende tutto il sapore.",
+        "Completa con il pangrattato all'ultimo, perché bagnato perderebbe la croccantezza."
+      ],
+      "steps_en": [
+        "Halve the cherry tomatoes, so they release their juice at once.",
+        "Boil the pasta in salted water for 10 min, until al dente.",
+        "While the pasta cooks, sauté the tomatoes with the garlic and half of the oil for 7 min, until they soften.",
+        "Toast the breadcrumbs in a small pan with the remaining oil for 3 min, stirring constantly, until golden and crisp.",
+        "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+        "Toss the pasta with the tomatoes, so it takes on all the flavour.",
+        "Top with the breadcrumbs at the last moment, because once wet they lose their crunch."
+      ]
+    },
+    {
+      "tecnica": "semplice",
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "meal_slot": "primo",
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "verdura"
+      ],
+      "name": "Penne all'arrabbiata",
+      "name_en": "Penne all'arrabbiata",
+      "prep_min": 20,
+      "health_score": 8.1,
+      "ingredienti": {
+        "169736": 100,
+        "passata_pomodoro_it": 130,
+        "169230": 3,
+        "peperoncino_it": 2,
+        "prezzemolo_it": 3,
+        "171413": 13
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/penne-all-arrabbiata/",
+      "steps": [
+        "Scalda l'olio con l'aglio e il peperoncino a fuoco basso per 2 min, così l'olio diventa piccante senza bruciare.",
+        "Unisci la passata e cuocila per 15 min, perché restringendosi perde l'acidità.",
+        "Mentre il sugo cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il sugo.",
+        "Salta la pasta nel sugo per 1 min, così lo assorbe.",
+        "Completa con il prezzemolo tritato, messo alla fine perché resti profumato."
+      ],
+      "steps_en": [
+        "Warm the oil with the garlic and chilli over low heat for 2 min, so the oil turns spicy without burning.",
+        "Add the tomato purée and cook it for 15 min, because as it thickens it loses acidity.",
+        "While the sauce cooks, boil the pasta in salted water for 10 min, until al dente.",
+        "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+        "Toss the pasta in the sauce for 1 min, so it absorbs it.",
+        "Finish with the chopped parsley, added last so it stays fragrant."
+      ]
+    },
+    {
+      "tecnica": "semplice",
+      "trasportabile": true,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "meal_slot": "primo",
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "verdura"
+      ],
+      "name": "Pasta senza glutine all'arrabbiata",
+      "name_en": "Gluten-free pasta all'arrabbiata",
+      "prep_min": 20,
+      "health_score": 8.1,
+      "ingredienti": {
+        "168899": 100,
+        "passata_pomodoro_it": 130,
+        "169230": 3,
+        "peperoncino_it": 2,
+        "prezzemolo_it": 3,
+        "171413": 13
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/penne-all-arrabbiata/",
+      "steps": [
+        "Scalda l'olio con l'aglio e il peperoncino a fuoco basso per 2 min, così l'olio diventa piccante senza bruciare.",
+        "Unisci la passata e cuocila per 15 min, perché restringendosi perde l'acidità.",
+        "Mentre il sugo cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+        "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il sugo.",
+        "Salta la pasta nel sugo per 1 min, così lo assorbe.",
+        "Completa con il prezzemolo tritato, messo alla fine perché resti profumato."
+      ],
+      "steps_en": [
+        "Warm the oil with the garlic and chilli over low heat for 2 min, so the oil turns spicy without burning.",
+        "Add the tomato purée and cook it for 15 min, because as it thickens it loses acidity.",
+        "While the sauce cooks, boil the pasta in salted water for 10 min, until al dente.",
+        "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+        "Toss the pasta in the sauce for 1 min, so it absorbs it.",
+        "Finish with the chopped parsley, added last so it stays fragrant."
+      ]
+    },
+    {
+      "name": "Insalata di arance e olive nere",
+      "name_en": "Orange and black olive salad",
+      "meal_slot": "contorno",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "frutta",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "inverno",
+      "ingredienti": {
+        "arancia_it": 150,
+        "169094": 12,
+        "cipolla_rossa_it": 25,
+        "171413": 8
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/insalata-di-arance/",
+      "steps": [
+        "Affetta la cipolla sottile e lasciala in acqua fredda per 10 min, così diventa più dolce.",
+        "Mentre la cipolla riposa, sbuccia le arance fino alla polpa, perché la parte bianca è amara.",
+        "Taglia le arance a fette e raccogli il succo, che serve per condire.",
+        "Scola la cipolla e uniscila alle arance con le olive, così i sapori si mescolano.",
+        "Condisci con l'olio e il succo raccolto solo prima di mangiare, perché l'arancia rilascia acqua."
+      ],
+      "steps_en": [
+        "Slice the onion thinly and leave it in cold water for 10 min, so it turns sweeter.",
+        "While the onion rests, peel the oranges down to the flesh, because the white part is bitter.",
+        "Slice the oranges and collect the juice, which is used for the dressing.",
+        "Drain the onion and add it to the oranges with the olives, so the flavours mix.",
+        "Dress with the oil and the collected juice only before eating, because orange releases water."
+      ]
+    },
+    {
+      "name": "Insalata di avocado e pomodorini",
+      "name_en": "Avocado and cherry tomato salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8.8,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171705": 75,
+        "pomodorini_it": 65,
+        "170000": 15,
+        "succo_limone_it": 8,
+        "prezzemolo_it": 3,
+        "171413": 5
+      },
+      "fonte": "https://www.fattoincasadabenedetta.it/ricetta/insalata-di-avocado/",
+      "steps": [
+        "Lava i pomodorini e tagliali a metà, così il loro succo diventa parte del condimento.",
+        "Affetta la cipolla sottile, perché cruda ha un sapore forte.",
+        "Apri l'avocado, togli il nocciolo e taglia la polpa a cubetti.",
+        "Bagna subito l'avocado con il succo di limone, perché all'aria diventa scuro.",
+        "Unisci tutto, condisci con l'olio e mescola piano, così l'avocado non si schiaccia.",
+        "Completa con il prezzemolo tritato, che dà freschezza."
+      ],
+      "steps_en": [
+        "Wash the cherry tomatoes and halve them, so their juice becomes part of the dressing.",
+        "Slice the onion thinly, because raw it has a strong taste.",
+        "Open the avocado, remove the stone and dice the flesh.",
+        "Wet the avocado with the lemon juice at once, because in the air it turns dark.",
+        "Combine everything, dress with the oil and toss gently, so the avocado is not crushed.",
+        "Finish with the chopped parsley, which adds freshness."
       ]
     }
   ]

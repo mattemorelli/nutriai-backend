@@ -69,6 +69,17 @@
   "2705412": {"nome": "Bevanda di avena", "per": ["latte", "soia"]}
  },
  "piatti": {
+  "0b5b56ac-97ba-5480-b960-b64e5424be26": {"nome": "Insalata di avocado e pomodorini", "per": "tutti"},
+  "a331e299-04f8-53e6-8386-f95eb23bb7d9": {"nome": "Insalata di arance e olive nere", "per": "tutti"},
+  "28760f74-2567-5d26-81db-9a66a7e3389a": {"nome": "Pasta senza glutine all'arrabbiata", "per": ["glutine"]},
+  "a36b023a-301d-5d2c-8ce9-326b3346762e": {"nome": "Penne all'arrabbiata", "per": "tutti"},
+  "6d4125fc-c628-53f6-8e06-4c816db4620e": {"nome": "Spaghetti con pomodorini e mollica", "per": "tutti"},
+  "23c7ac9e-e85d-5472-a70b-9873d1325772": {"nome": "Pasta con zucchine e pangrattato", "per": "tutti"},
+  "f4975f0b-9e05-52e4-8354-ce1228118e1b": {"nome": "Pasta con cipolle e pangrattato", "per": "tutti"},
+  "cf08be4e-a757-553d-86d3-87f5fe95cdba": {"nome": "Porridge con latte senza lattosio, banana e cioccolato", "per": ["latte"]},
+  "53c72e64-da5d-53c8-b680-ed20db3efe22": {"nome": "Porridge di avena con banana e cioccolato", "per": "tutti"},
+  "8261adaf-2eb1-510f-a124-f04352451083": {"nome": "Frullato di banana e cacao senza lattosio", "per": ["latte"]},
+  "399a7641-a743-5114-84ca-adfeb3b0987d": {"nome": "Latte senza lattosio con fiocchi di mais", "per": ["latte"]},
   "a8936719-1249-5b06-852f-16ecf3dd0b0f": {"nome": "Insalata di valeriana, pere e noci", "per": "tutti"},
   "fdc32373-4add-53ee-a8bc-10103688f6b0": {"nome": "Salmone in padella", "per": "tutti"},
   "402111b0-b34b-5f8a-a830-3d936b1c6da2": {"nome": "Insalata di spinaci, noci e parmigiano", "per": "tutti"},

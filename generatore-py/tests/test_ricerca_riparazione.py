@@ -72,6 +72,22 @@ def test_restano_accese_abbastanza_colazioni_senza_pancake():
     assert len(accese) - len(normali) >= piatto_normale.PANCAKE_MAX
 
 
+def test_alla_fine_si_riaccendono_tutti_i_piatti():
+    # BR-E06 si fermava a 101 kcal dalla fine: con i soli piatti ricchi non c'era niente da scambiare.
+    req, cat, profilo, componenti, passo = modello('BR-E06')
+    with ab.contesto(profilo, passo, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, None, step=passo)
+        ricchi, _ = ricerca_riparazione._con_scarti(w, set())
+        tutti, _ = ricerca_riparazione._con_scarti(w, set(), tutti=True)
+        inizio = time.monotonic()
+        out, stato, _ = ricerca_riparazione.cerca(
+            w, 101, inizio + 55, 3, lambda punto: _recupera_punto(req, w, inizio, inizio + 55, punto))
+    aperti = lambda m: {v.scelta.index for v in w.voci if list(m.proto.variables[v.scelta.index].domain)[-1]}
+    assert len(ricchi.proto.variables) == len(tutti.proto.variables)
+    assert aperti(ricchi) < aperti(tutti) == aperti(w.m)
+    assert stato == 'piano' and out['esito'] == 'piano'
+
+
 def test_si_uniscono_solo_miglioramenti_di_giorni_diversi():
     # Prima si teneva solo la zona migliore di ogni giro e le altre cinque erano lavoro perso.
     esiti = [(50, {1, 2}), (60, {3, 4}), (70, {2, 5}), (100, {6, 7})]

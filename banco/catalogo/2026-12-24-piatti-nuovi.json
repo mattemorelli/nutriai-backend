@@ -62,7 +62,7 @@
         "zinc_mg_100g",
         "zinc_mg_100g_stimato"
       ],
-      "conteggio": 235,
+      "conteggio": 236,
       "chiavi_distinte": 232,
       "righe": [
         {
@@ -25574,6 +25574,109 @@
           "vitamin_d_ug_100g_stimato": false,
           "zinc_mg_100g": 0.19,
           "zinc_mg_100g_stimato": false
+        },
+        {
+          "acqua_l_per_kg": null,
+          "aliases": [],
+          "calcium_mg_100g": 12,
+          "calcium_mg_100g_stimato": false,
+          "carb_100g": 8.53,
+          "categoria_impatto": "verdura",
+          "co2_kg_per_kg": null,
+          "componente_colazione": false,
+          "componente_colazione_motivo": null,
+          "epa_dha_mg_100g": 0,
+          "epa_dha_mg_100g_stimato": false,
+          "escluso_dati_non_verificabili": null,
+          "fat_100g": 14.66,
+          "fibre_100g": 6.7,
+          "folate_ug_dfe_100g": 81,
+          "folate_ug_dfe_100g_stimato": false,
+          "fonte_ambientale": null,
+          "free_sugar_fonte": {
+            "metodo": "Frutto intero: nessuno zucchero libero."
+          },
+          "free_sugar_g_100g": 0,
+          "free_sugar_g_100g_stimato": false,
+          "green_score": null,
+          "id": "171705",
+          "iodine_ug_100g": null,
+          "iodine_ug_100g_stimato": false,
+          "iron_mg_100g": 0.55,
+          "iron_mg_100g_stimato": false,
+          "kcal_100g": 160,
+          "macro_non_verificabili": null,
+          "micronutrienti_fonti": {
+            "calcium_mg_100g": {
+              "fonte": "USDA FDC 171705",
+              "codice_origine": "171705",
+              "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+              "stimato": false
+            },
+            "iron_mg_100g": {
+              "fonte": "USDA FDC 171705",
+              "codice_origine": "171705",
+              "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+              "stimato": false
+            },
+            "zinc_mg_100g": {
+              "fonte": "USDA FDC 171705",
+              "codice_origine": "171705",
+              "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+              "stimato": false
+            },
+            "folate_ug_dfe_100g": {
+              "fonte": "USDA FDC 171705",
+              "codice_origine": "171705",
+              "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+              "stimato": false
+            },
+            "vitamin_b12_ug_100g": {
+              "fonte": "USDA FDC 171705",
+              "codice_origine": "171705",
+              "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+              "stimato": false
+            },
+            "vitamin_d_ug_100g": {
+              "fonte": "USDA FDC 171705",
+              "codice_origine": "171705",
+              "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+              "stimato": false
+            },
+            "epa_dha_mg_100g": {
+              "fonte": "USDA FDC 171705",
+              "codice_origine": "171705",
+              "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+              "stimato": false
+            }
+          },
+          "name": "Avocados, raw, all commercial varieties",
+          "name_en": "Avocado",
+          "name_it": "Avocado",
+          "peso_pezzo_g": 150,
+          "prezzo_aggiornato": "2026-12-25",
+          "prezzo_fonte": "stima",
+          "prezzo_kg": 6,
+          "protein_100g": 2.0,
+          "reparto": null,
+          "salt_100g": 0.018,
+          "salt_100g_fonte": null,
+          "salt_100g_stimato": false,
+          "sat_fat_100g": 2.126,
+          "sat_fat_stimato": false,
+          "sinonimi": [],
+          "slug": null,
+          "source": "USDA",
+          "stato": "crudo",
+          "sugar_100g": 0.66,
+          "unita": "confezione",
+          "updated_at": null,
+          "vitamin_b12_ug_100g": 0,
+          "vitamin_b12_ug_100g_stimato": false,
+          "vitamin_d_ug_100g": 0,
+          "vitamin_d_ug_100g_stimato": false,
+          "zinc_mg_100g": 0.64,
+          "zinc_mg_100g_stimato": false
         }
       ]
     },
@@ -25620,7 +25723,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 525,
+      "conteggio": 536,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -53304,6 +53407,647 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "399a7641-a743-5114-84ca-adfeb3b0987d",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte senza lattosio con fiocchi di mais",
+          "name_en": "Lactose-free milk with corn flakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 3,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Togli il latte senza lattosio dal frigorifero qualche minuto prima, così non è troppo freddo.",
+            "Versa il latte senza lattosio in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+            "Aggiungi metà dei fiocchi e mangiali, così restano croccanti.",
+            "Unisci gli altri fiocchi alla fine, perché nel latte senza lattosio si ammorbidiscono in fretta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Take the lactose-free milk out of the fridge a few minutes earlier, so it is not too cold.",
+            "Pour the lactose-free milk into a wide cup, cold or just warm as you prefer.",
+            "Weigh the corn flakes, because by eye it is easy to use too many.",
+            "Add half of the flakes and eat them, so they stay crisp.",
+            "Add the remaining flakes at the end, because they soften quickly in the lactose-free milk."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [
+            "frullatore"
+          ],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.4,
+          "id": "8261adaf-2eb1-510f-a124-f04352451083",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Frullato di banana e cacao senza lattosio",
+          "name_en": "Lactose-free banana and cocoa smoothie",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "frutta",
+            "latticino"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia la banana a pezzi, così il frullatore lavora senza lasciare grumi.",
+            "Metti nel frullatore prima il latte senza lattosio e poi la banana, perché le lame girino libere.",
+            "Unisci il cacao setacciato, che in polvere fine si scioglie meglio.",
+            "Frulla 1 min, finché il frullato è liscio e un po' spumoso.",
+            "Bevilo subito, perché dopo poco la banana si scurisce e la schiuma si smonta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Cut the banana into pieces, so the blender works without leaving lumps.",
+            "Put the lactose-free milk in the blender first and then the banana, so the blades turn freely.",
+            "Add the sifted cocoa, because a fine powder dissolves better.",
+            "Blend for 1 min, until smooth and slightly frothy.",
+            "Drink it at once, because the banana soon darkens and the froth collapses."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.4,
+          "id": "53c72e64-da5d-53c8-b680-ed20db3efe22",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge di avena con banana e cioccolato",
+          "name_en": "Oat porridge with banana and chocolate",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa avena e latte in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+            "Cuoci a fuoco basso per 8 min mescolando spesso, finché il composto è cremoso e non si attacca.",
+            "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
+            "Spezzetta il cioccolato fondente, perché a pezzi piccoli si scioglie subito.",
+            "Versa il porridge in una tazza e unisci il cioccolato, così il calore lo scioglie a metà.",
+            "Completa con la banana, messa alla fine perché resti soda."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the oats and milk in a small pan and stir, because heated together they do not form lumps.",
+            "Cook over low heat for 8 min, stirring often, until the mixture is creamy and does not stick.",
+            "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
+            "Chop the dark chocolate, because small pieces melt at once.",
+            "Pour the porridge into a bowl and add the chocolate, so the heat half melts it.",
+            "Top with the banana, added last so it stays firm."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.4,
+          "id": "cf08be4e-a757-553d-86d3-87f5fe95cdba",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Porridge con latte senza lattosio, banana e cioccolato",
+          "name_en": "Lactose-free milk porridge with banana and chocolate",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Versa avena e latte senza lattosio in un pentolino e mescola, perché scaldati insieme non fanno grumi.",
+            "Cuoci a fuoco basso per 8 min mescolando spesso, finché il composto è cremoso e non si attacca.",
+            "Mentre il porridge cuoce, taglia la banana a rondelle, così è pronta quando la crema è ancora calda.",
+            "Spezzetta il cioccolato fondente, perché a pezzi piccoli si scioglie subito.",
+            "Versa il porridge in una tazza e unisci il cioccolato, così il calore lo scioglie a metà.",
+            "Completa con la banana, messa alla fine perché resti soda."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Put the oats and lactose-free milk in a small pan and stir, because heated together they do not form lumps.",
+            "Cook over low heat for 8 min, stirring often, until the mixture is creamy and does not stick.",
+            "While the porridge cooks, slice the banana, so it is ready when the cream is still warm.",
+            "Chop the dark chocolate, because small pieces melt at once.",
+            "Pour the porridge into a bowl and add the chocolate, so the heat half melts it.",
+            "Top with the banana, added last so it stays firm."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.0,
+          "id": "f4975f0b-9e05-52e4-8354-ce1228118e1b",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con cipolle e pangrattato",
+          "name_en": "Pasta with onions and toasted breadcrumbs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Affetta le cipolle molto sottili, perché così diventano dolci in pochi minuti.",
+            "Lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Mentre la pasta cuoce, stufa le cipolle coperte con metà dell'olio e poca acqua per 9 min, così si ammorbidiscono senza bruciare.",
+            "Tosta il pangrattato in un padellino con l'olio rimasto per 2 min mescolando sempre, finché è dorato.",
+            "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega le cipolle.",
+            "Mescola la pasta con le cipolle e l'acqua tenuta da parte, così il condimento diventa cremoso.",
+            "Completa con il pangrattato all'ultimo, perché bagnato perderebbe la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Slice the onions very thinly, because this way they turn sweet in a few minutes.",
+            "Boil the pasta in salted water for 10 min, until al dente.",
+            "While the pasta cooks, stew the onions covered with half of the oil and a little water for 9 min, so they soften without burning.",
+            "Toast the breadcrumbs in a small pan with the remaining oil for 2 min, stirring constantly, until golden.",
+            "Drain the pasta keeping a little of its water, whose starch binds the onions.",
+            "Toss the pasta with the onions and the reserved water, so the sauce turns creamy.",
+            "Top with the breadcrumbs at the last moment, because once wet they lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.2,
+          "id": "23c7ac9e-e85d-5472-a70b-9873d1325772",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta con zucchine e pangrattato",
+          "name_en": "Pasta with zucchini and toasted breadcrumbs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia le zucchine a rondelle sottili, così cuociono nel tempo della pasta.",
+            "Lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Mentre la pasta cuoce, rosola le zucchine con la cipolla tritata e metà dell'olio per 8 min, finché sono tenere e dorate.",
+            "Tosta il pangrattato in un padellino con l'olio rimasto per 2 min mescolando sempre, perché brucia in fretta.",
+            "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il condimento.",
+            "Mescola la pasta con le zucchine e un po' di acqua, così non si asciuga.",
+            "Completa con il pangrattato all'ultimo, perché bagnato perderebbe la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Slice the zucchini into thin rounds, so they cook in the same time as the pasta.",
+            "Boil the pasta in salted water for 10 min, until al dente.",
+            "While the pasta cooks, brown the zucchini with the chopped onion and half of the oil for 8 min, until tender and golden.",
+            "Toast the breadcrumbs in a small pan with the remaining oil for 2 min, stirring constantly, because they burn quickly.",
+            "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+            "Toss the pasta with the zucchini and a little water, so it does not dry out.",
+            "Top with the breadcrumbs at the last moment, because once wet they lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.1,
+          "id": "6d4125fc-c628-53f6-8e06-4c816db4620e",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Spaghetti con pomodorini e mollica",
+          "name_en": "Spaghetti with cherry tomatoes and toasted breadcrumbs",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Taglia i pomodorini a metà, così rilasciano subito il loro succo.",
+            "Lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Mentre la pasta cuoce, salta i pomodorini con l'aglio e metà dell'olio per 7 min, finché si ammorbidiscono.",
+            "Tosta il pangrattato in un padellino con l'olio rimasto per 3 min mescolando sempre, finché è dorato e croccante.",
+            "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il sugo.",
+            "Mescola la pasta con i pomodorini, così prende tutto il sapore.",
+            "Completa con il pangrattato all'ultimo, perché bagnato perderebbe la croccantezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Halve the cherry tomatoes, so they release their juice at once.",
+            "Boil the pasta in salted water for 10 min, until al dente.",
+            "While the pasta cooks, sauté the tomatoes with the garlic and half of the oil for 7 min, until they soften.",
+            "Toast the breadcrumbs in a small pan with the remaining oil for 3 min, stirring constantly, until golden and crisp.",
+            "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+            "Toss the pasta with the tomatoes, so it takes on all the flavour.",
+            "Top with the breadcrumbs at the last moment, because once wet they lose their crunch."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.1,
+          "id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Penne all'arrabbiata",
+          "name_en": "Penne all'arrabbiata",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Scalda l'olio con l'aglio e il peperoncino a fuoco basso per 2 min, così l'olio diventa piccante senza bruciare.",
+            "Unisci la passata e cuocila per 15 min, perché restringendosi perde l'acidità.",
+            "Mentre il sugo cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il sugo.",
+            "Salta la pasta nel sugo per 1 min, così lo assorbe.",
+            "Completa con il prezzemolo tritato, messo alla fine perché resti profumato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Warm the oil with the garlic and chilli over low heat for 2 min, so the oil turns spicy without burning.",
+            "Add the tomato purée and cook it for 15 min, because as it thickens it loses acidity.",
+            "While the sauce cooks, boil the pasta in salted water for 10 min, until al dente.",
+            "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+            "Toss the pasta in the sauce for 1 min, so it absorbs it.",
+            "Finish with the chopped parsley, added last so it stays fragrant."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 8.1,
+          "id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+          "meal_slot": "primo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pasta senza glutine all'arrabbiata",
+          "name_en": "Gluten-free pasta all'arrabbiata",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 20,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "verdura"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Scalda l'olio con l'aglio e il peperoncino a fuoco basso per 2 min, così l'olio diventa piccante senza bruciare.",
+            "Unisci la passata e cuocila per 15 min, perché restringendosi perde l'acidità.",
+            "Mentre il sugo cuoce, lessa la pasta in acqua salata per 10 min, finché è al dente.",
+            "Scola la pasta tenendo un po' della sua acqua, che con l'amido lega il sugo.",
+            "Salta la pasta nel sugo per 1 min, così lo assorbe.",
+            "Completa con il prezzemolo tritato, messo alla fine perché resti profumato."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Warm the oil with the garlic and chilli over low heat for 2 min, so the oil turns spicy without burning.",
+            "Add the tomato purée and cook it for 15 min, because as it thickens it loses acidity.",
+            "While the sauce cooks, boil the pasta in salted water for 10 min, until al dente.",
+            "Drain the pasta keeping a little of its water, whose starch binds the sauce.",
+            "Toss the pasta in the sauce for 1 min, so it absorbs it.",
+            "Finish with the chopped parsley, added last so it stays fragrant."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.6,
+          "id": "a331e299-04f8-53e6-8386-f95eb23bb7d9",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di arance e olive nere",
+          "name_en": "Orange and black olive salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura",
+            "frutta"
+          ],
+          "ruolo_primario": "frutta",
+          "salsa_industriale": false,
+          "steps": [
+            "Affetta la cipolla sottile e lasciala in acqua fredda per 10 min, così diventa più dolce.",
+            "Mentre la cipolla riposa, sbuccia le arance fino alla polpa, perché la parte bianca è amara.",
+            "Taglia le arance a fette e raccogli il succo, che serve per condire.",
+            "Scola la cipolla e uniscila alle arance con le olive, così i sapori si mescolano.",
+            "Condisci con l'olio e il succo raccolto solo prima di mangiare, perché l'arancia rilascia acqua."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Slice the onion thinly and leave it in cold water for 10 min, so it turns sweeter.",
+            "While the onion rests, peel the oranges down to the flesh, because the white part is bitter.",
+            "Slice the oranges and collect the juice, which is used for the dressing.",
+            "Drain the onion and add it to the oranges with the olives, so the flavours mix.",
+            "Dress with the oil and the collected juice only before eating, because orange releases water."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "inverno"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.8,
+          "id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di avocado e pomodorini",
+          "name_en": "Avocado and cherry tomato salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Lava i pomodorini e tagliali a metà, così il loro succo diventa parte del condimento.",
+            "Affetta la cipolla sottile, perché cruda ha un sapore forte.",
+            "Apri l'avocado, togli il nocciolo e taglia la polpa a cubetti.",
+            "Bagna subito l'avocado con il succo di limone, perché all'aria diventa scuro.",
+            "Unisci tutto, condisci con l'olio e mescola piano, così l'avocado non si schiaccia.",
+            "Completa con il prezzemolo tritato, che dà freschezza."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Wash the cherry tomatoes and halve them, so their juice becomes part of the dressing.",
+            "Slice the onion thinly, because raw it has a strong taste.",
+            "Open the avocado, remove the stone and dice the flesh.",
+            "Wet the avocado with the lemon juice at once, because in the air it turns dark.",
+            "Combine everything, dress with the oil and toss gently, so the avocado is not crushed.",
+            "Finish with the chopped parsley, which adds freshness."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -54032,7 +54776,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 2021,
+      "conteggio": 2070,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -64139,6 +64883,251 @@
           "dish_id": "fdc32373-4add-53ee-a8bc-10103688f6b0",
           "food_id": "171413",
           "grams": 10
+        },
+        {
+          "dish_id": "399a7641-a743-5114-84ca-adfeb3b0987d",
+          "food_id": "2705391",
+          "grams": 170
+        },
+        {
+          "dish_id": "399a7641-a743-5114-84ca-adfeb3b0987d",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "8261adaf-2eb1-510f-a124-f04352451083",
+          "food_id": "banana_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "8261adaf-2eb1-510f-a124-f04352451083",
+          "food_id": "2705391",
+          "grams": 190
+        },
+        {
+          "dish_id": "8261adaf-2eb1-510f-a124-f04352451083",
+          "food_id": "cacao_it",
+          "grams": 4
+        },
+        {
+          "dish_id": "53c72e64-da5d-53c8-b680-ed20db3efe22",
+          "food_id": "avena_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "53c72e64-da5d-53c8-b680-ed20db3efe22",
+          "food_id": "latte_ps_it",
+          "grams": 225
+        },
+        {
+          "dish_id": "53c72e64-da5d-53c8-b680-ed20db3efe22",
+          "food_id": "banana_it",
+          "grams": 145
+        },
+        {
+          "dish_id": "53c72e64-da5d-53c8-b680-ed20db3efe22",
+          "food_id": "cioccolato_fondente_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "cf08be4e-a757-553d-86d3-87f5fe95cdba",
+          "food_id": "avena_it",
+          "grams": 45
+        },
+        {
+          "dish_id": "cf08be4e-a757-553d-86d3-87f5fe95cdba",
+          "food_id": "2705391",
+          "grams": 225
+        },
+        {
+          "dish_id": "cf08be4e-a757-553d-86d3-87f5fe95cdba",
+          "food_id": "banana_it",
+          "grams": 145
+        },
+        {
+          "dish_id": "cf08be4e-a757-553d-86d3-87f5fe95cdba",
+          "food_id": "cioccolato_fondente_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "f4975f0b-9e05-52e4-8354-ce1228118e1b",
+          "food_id": "169736",
+          "grams": 95
+        },
+        {
+          "dish_id": "f4975f0b-9e05-52e4-8354-ce1228118e1b",
+          "food_id": "170000",
+          "grams": 120
+        },
+        {
+          "dish_id": "f4975f0b-9e05-52e4-8354-ce1228118e1b",
+          "food_id": "pangrattato_it",
+          "grams": 18
+        },
+        {
+          "dish_id": "f4975f0b-9e05-52e4-8354-ce1228118e1b",
+          "food_id": "171413",
+          "grams": 14
+        },
+        {
+          "dish_id": "23c7ac9e-e85d-5472-a70b-9873d1325772",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "23c7ac9e-e85d-5472-a70b-9873d1325772",
+          "food_id": "169291",
+          "grams": 120
+        },
+        {
+          "dish_id": "23c7ac9e-e85d-5472-a70b-9873d1325772",
+          "food_id": "170000",
+          "grams": 15
+        },
+        {
+          "dish_id": "23c7ac9e-e85d-5472-a70b-9873d1325772",
+          "food_id": "pangrattato_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "23c7ac9e-e85d-5472-a70b-9873d1325772",
+          "food_id": "171413",
+          "grams": 14
+        },
+        {
+          "dish_id": "6d4125fc-c628-53f6-8e06-4c816db4620e",
+          "food_id": "169736",
+          "grams": 90
+        },
+        {
+          "dish_id": "6d4125fc-c628-53f6-8e06-4c816db4620e",
+          "food_id": "pomodorini_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "6d4125fc-c628-53f6-8e06-4c816db4620e",
+          "food_id": "pangrattato_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "6d4125fc-c628-53f6-8e06-4c816db4620e",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "6d4125fc-c628-53f6-8e06-4c816db4620e",
+          "food_id": "171413",
+          "grams": 14
+        },
+        {
+          "dish_id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+          "food_id": "169736",
+          "grams": 100
+        },
+        {
+          "dish_id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+          "food_id": "passata_pomodoro_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+          "food_id": "peperoncino_it",
+          "grams": 2
+        },
+        {
+          "dish_id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+          "food_id": "171413",
+          "grams": 13
+        },
+        {
+          "dish_id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+          "food_id": "168899",
+          "grams": 100
+        },
+        {
+          "dish_id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+          "food_id": "passata_pomodoro_it",
+          "grams": 130
+        },
+        {
+          "dish_id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+          "food_id": "169230",
+          "grams": 3
+        },
+        {
+          "dish_id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+          "food_id": "peperoncino_it",
+          "grams": 2
+        },
+        {
+          "dish_id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+          "food_id": "171413",
+          "grams": 13
+        },
+        {
+          "dish_id": "a331e299-04f8-53e6-8386-f95eb23bb7d9",
+          "food_id": "arancia_it",
+          "grams": 150
+        },
+        {
+          "dish_id": "a331e299-04f8-53e6-8386-f95eb23bb7d9",
+          "food_id": "169094",
+          "grams": 12
+        },
+        {
+          "dish_id": "a331e299-04f8-53e6-8386-f95eb23bb7d9",
+          "food_id": "cipolla_rossa_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "a331e299-04f8-53e6-8386-f95eb23bb7d9",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+          "food_id": "171705",
+          "grams": 75
+        },
+        {
+          "dish_id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+          "food_id": "pomodorini_it",
+          "grams": 65
+        },
+        {
+          "dish_id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+          "food_id": "170000",
+          "grams": 15
+        },
+        {
+          "dish_id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+          "food_id": "succo_limone_it",
+          "grams": 8
+        },
+        {
+          "dish_id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+          "food_id": "prezzemolo_it",
+          "grams": 3
+        },
+        {
+          "dish_id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+          "food_id": "171413",
+          "grams": 5
         }
       ]
     },

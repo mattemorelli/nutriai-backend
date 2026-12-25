@@ -159,6 +159,14 @@ def test_un_piatto_speciale_esce_solo_se_servono_tutte_le_condizioni(profilo, si
     assert not riservati & set(si) and set(no) <= riservati
 
 
+def test_la_bevanda_di_avena_va_solo_a_chi_evita_latte_e_soia():
+    # BR-E17 (vegano, senza soia e senza frutta secca) non aveva nessun «latte» per la colazione componibile.
+    fuori = lambda p: '2705412' in regole_pasti.alimenti_esclusi(CIBI, {}, p)
+    assert not fuori(NETTO('latte', 'soia')) and not fuori({'dieta': 'vegano', **NETTO('soia')})
+    assert fuori({'vincoli': []}) and fuori(NETTO('latte')) and fuori(NETTO('soia'))
+    assert 'glutine' in OVERLAY['foods']['2705412']['categorie'] if '2705412' in OVERLAY['foods'] else OVERLAY['alimenti_nuovi']['2705412']['categorie']
+
+
 def test_nessun_nome_resta_monco_senza_le_parole_senza_glutine():
     for nome in [d['name'] for d in FOTO['dishes']['righe']] + [f['name_it'] for f in CIBI.values()] + ['Pancake senza glutine e senza lattosio']:
         corto = regole_pasti.SENZA_GLUTINE.sub('', nome)

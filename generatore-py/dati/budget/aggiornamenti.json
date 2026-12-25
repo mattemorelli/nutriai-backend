@@ -680,5 +680,15 @@
     "prodotto": "Primavena bevanda all'avena 1 L a 2,85 euro",
     "url": "https://farmaciaigea.com/primavena-bevanda-allavena-fdl",
     "nota": "Un litro contato come un chilo; spedizione esclusa."
+  },
+  "171705": {
+    "data_osservazione": "2025-10-02",
+    "eur_per_g": 0.0054696,
+    "eur_per_kg": 6.0,
+    "fonte": "Il Post",
+    "normalizzazione": 0.9116,
+    "prodotto": "Avocado, prezzo medio sul bancone: circa 6 euro al chilo",
+    "url": "https://www.ilpost.it/2025/10/02/piantagioni-avocado-sicilia-fondi-investimento/",
+    "nota": "Media di vendita, non un singolo negozio."
   }
 }

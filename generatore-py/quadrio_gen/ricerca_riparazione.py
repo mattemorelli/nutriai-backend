@@ -30,6 +30,8 @@ THREAD = 6                   # chi arriva qui fa smettere presto gli altri gradi
 FERMI = 2                    # giri senza progressi prima di riaprire tre giorni alla volta
 LIMITE_PARTENZA, LIMITE_PASSO, PASSO_MASSIMO_S = 12.0, 1.0, 15
 FINALE, PAZIENZA_FINALE = 400, 2     # sotto queste kcal mancanti ogni zona ha più tempo: i passi brevi non chiudono
+# Alla fine servono piatti con le calorie giuste, non solo i più ricchi: metà delle zone può usare tutti i piatti.
+# Su BR-E16 fermo a 39 kcal, con i soli piatti ricchi le coppie di giorni erano dimostrate chiuse; con tutti no.
 PESO_MANCA, GUSTO_MASSIMO = 20, 500   # il gusto vale al massimo mezza kcal in tutta la zona
 LIMITE_UNIONE = .4
 # Una zona non finisce mai nel suo limite: conta quanto migliora prima. Provate a parità di tempo su 18 zone vere di
@@ -77,8 +79,8 @@ def _minimi(w):
     return [*w.minimi_energia, *w.minimi_proteine]
 
 
-def _con_scarti(w, fissi):
-    """Modello senza obiettivo, con i soli piatti ricchi e una variabile «manca» in ogni minimo di energia o proteine."""
+def _con_scarti(w, fissi, tutti=False):
+    """Modello senza obiettivo, con i soli piatti ricchi (o `tutti`) e una variabile «manca» in ogni minimo di energia o proteine."""
     base = w.m.clone()
     obiettivo.togli(w, base)
     base.clear_hints()
@@ -89,6 +91,8 @@ def _con_scarti(w, fissi):
         lineare.vars.append(manca.index)
         lineare.coeffs.append(SCALA if i in w.minimi_energia else SCALA // PESO_PROTEINE)
         scarti.append(manca)
+    if tutti:
+        return base, scarti
     accesi, quanti_accesi = set(), ACCESI_SCELTA_AMPIA if len(w.voci) >= SCELTA_AMPIA else ACCESI
     for nome, energie in _energie(w).items():
         quanti = quanti_accesi.get(nome, len(energie))
@@ -157,6 +161,7 @@ def cerca(w, seme, scadenza, thread, accetta):
     thread = max(thread, THREAD)
     fissi = _fissi(w)
     base, scarti = _con_scarti(w, fissi)
+    intera = None                # stesse variabili di `base`, con tutti i piatti accesi: si fa solo quando serve
     dei_minimi = _giorni_dei_minimi(w)
     inizio, attivi, fine_partenze = time.monotonic(), [], Event()
     variabili = range(len(base.proto.variables))
@@ -184,7 +189,7 @@ def cerca(w, seme, scadenza, thread, accetta):
         modello = _campione(base, w, DENSITA_PARTENZA[k % len(DENSITA_PARTENZA)], random.Random(f'{seme}/{k}'), set(), fissi)
         return risolvi(modello, LIMITE_PARTENZA, k)
 
-    def prepara(punto):
+    def prepara(punto, base):
         """La parte uguale per tutte le zone di un giro: farla una volta sola lascia il tempo al risolutore."""
         modello = base.clone()
         modello.proto.solution_hint.vars.extend(variabili)
@@ -246,9 +251,13 @@ def cerca(w, seme, scadenza, thread, accetta):
                     gruppi[quanti] = _zone(w, quanti)
                     caso.shuffle(gruppi[quanti])
                     scelte = _scegli(gruppi[quanti], mancanti, thread, completa=True)
-                pronto = prepara(migliore[1])
-                pazienza = PAZIENZA_FINALE if quanti == 2 and migliore[0] < FINALE * 1000 else 1
-                giro = [(pronto, migliore[1], zona, numero + i, fermi and i % 2, pazienza) for i, zona in enumerate(scelte)]
+                pronto = prepara(migliore[1], base)
+                finale = migliore[0] < FINALE * 1000
+                if finale and intera is None:
+                    intera = _con_scarti(w, fissi, tutti=True)[0]
+                largo = prepara(migliore[1], intera) if finale else pronto
+                pazienza = PAZIENZA_FINALE if quanti == 2 and finale else 1
+                giro = [(largo if i // 2 % 2 else pronto, migliore[1], zona, numero + i, fermi and i % 2, pazienza) for i, zona in enumerate(scelte)]
                 numero += thread
                 prima = migliore[0]
                 esiti = []
@@ -260,7 +269,7 @@ def cerca(w, seme, scadenza, thread, accetta):
                     esiti.sort(key=lambda e: e[0])
                     migliore = esiti[0][:4]
                     insiemi = _da_unire([(e[0], e[4]) for e in esiti], prima)[:thread]
-                    unioni = [(pronto, _unisci(w, [esiti[i] for i in gruppo]), numero + n) for n, gruppo in enumerate(insiemi)]
+                    unioni = [(largo, _unisci(w, [esiti[i] for i in gruppo]), numero + n) for n, gruppo in enumerate(insiemi)]
                     for solver, stato in squadra.map(lambda x: porzioni(*x), unioni):
                         if stato in FATTIBILE and (manca := sum(solver.value(x) for x in scarti)) < migliore[0]:
                             migliore = manca, valori(solver), solver, stato

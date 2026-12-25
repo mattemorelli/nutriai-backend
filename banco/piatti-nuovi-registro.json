@@ -7908,5 +7908,465 @@
   ],
   "differenze": "Senza vino bianco.",
   "casi": {}
+ },
+ {
+  "id": "399a7641-a743-5114-84ca-adfeb3b0987d",
+  "nome": "Latte senza lattosio con fiocchi di mais",
+  "esito": "tenuto",
+  "motivo": "Stessa merenda vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i",
+     "Sabato: latte fresco e cereali: privilegia quelli semplici (riso soffiato per esempio)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte dice latte e cereali semplici: qui i fiocchi di mais. Latte senza lattosio al posto del latte.",
+  "casi": {}
+ },
+ {
+  "id": "8261adaf-2eb1-510f-a124-f04352451083",
+  "nome": "Frullato di banana e cacao senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Stessa merenda vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.cookist.it/frullato-banana-e-cioccolato-ricetta/",
+    "titolo": "Frullato banana e cioccolato",
+    "ingredienti_letti": [
+     "Banane, 2",
+     "Latte, 150 ml",
+     "Cacao amaro in polvere, 15 gr",
+     "Zucchero semolato, 12 gr",
+     "Cubetti di ghiaccio, 6",
+     "Cacao amaro in polvere, q.b."
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/incucinadaeva/ricetta-frullato-banana-mela-e-cacao/",
+    "titolo": "Frullato banana mela e cacao con cannella, preparato con il Bimby",
+    "ingredienti_letti": [
+     "230 g banane (mature)",
+     "80 g mela Golden Delicious",
+     "150 g latte senza lattosio",
+     "1 cucchiaino miele millefiori",
+     "5 g cacao amaro in polvere",
+     "q.b. cannella"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Senza zucchero. Latte senza lattosio al posto del latte.",
+  "casi": {}
+ },
+ {
+  "id": "53c72e64-da5d-53c8-b680-ed20db3efe22",
+  "nome": "Porridge di avena con banana e cioccolato",
+  "esito": "tenuto",
+  "motivo": "Colazione ricca e normale senza frutta secca.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lacucinastregatadiste/ricetta-porridge-alla-banana-e-cioccolato/",
+    "titolo": "Porridge alla Banana e Cioccolato",
+    "ingredienti_letti": [
+     "1 banana",
+     "200 ml latte",
+     "50 g fiocchi di avena",
+     "15 g cioccolato"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Nessuna, solo dosi.",
+  "casi": {}
+ },
+ {
+  "id": "cf08be4e-a757-553d-86d3-87f5fe95cdba",
+  "nome": "Porridge con latte senza lattosio, banana e cioccolato",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi non digerisce il lattosio.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/lacucinastregatadiste/ricetta-porridge-alla-banana-e-cioccolato/",
+    "titolo": "Porridge alla Banana e Cioccolato",
+    "ingredienti_letti": [
+     "1 banana",
+     "200 ml latte",
+     "50 g fiocchi di avena",
+     "15 g cioccolato"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto del latte.",
+  "casi": {}
+ },
+ {
+  "id": "f4975f0b-9e05-52e4-8354-ce1228118e1b",
+  "nome": "Pasta con cipolle e pangrattato",
+  "esito": "tenuto",
+  "motivo": "Primo di casa sostanzioso senza lattosio e senza uova, per chi mangia molto.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-cipolle-e-mollica/",
+    "titolo": "Pasta cipolle e mollica",
+    "ingredienti_letti": [
+     "pasta 350 g rigatoni",
+     "cipolle rosse 4",
+     "vino bianco 100 ml mezzo bicchiere",
+     "pangrattato 48 g quattro cucchiai",
+     "formaggio grattugiato",
+     "olio extravergine di oliva"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/apparecchiatelatavola/pasta-con-cipolle-origano-e-pangrattato/",
+    "titolo": "PASTA CON CIPOLLE, ORIGANO E PANGRATTATO",
+    "ingredienti_letti": [
+     "320 g pasta (tipo lungo come spaghetti, linguine, vermicelli ecc.)",
+     "2 cipolle rosse",
+     "2 spicchi aglio",
+     "100 ml olio extravergine d'oliva",
+     "3 cucchiai pangrattato",
+     "1 ciuffo prezzemolo",
+     "q.b. origano",
+     "q.b. pepe",
+     "q.b. sale"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Senza vino e senza formaggio, come nella seconda fonte; meno cipolla.",
+  "casi": {}
+ },
+ {
+  "id": "23c7ac9e-e85d-5472-a70b-9873d1325772",
+  "nome": "Pasta con zucchine e pangrattato",
+  "esito": "tenuto",
+  "motivo": "Primo di casa sostanzioso senza lattosio e senza uova, per chi mangia molto.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/pasta-pane-e-zucchine/",
+    "titolo": "Pasta pane e zucchine",
+    "ingredienti_letti": [
+     "fusilli 320 g",
+     "cipolle 0.5 tritata",
+     "zucchine 400 g a rondelle",
+     "pangrattato 100 g",
+     "olio extravergine di oliva",
+     "sale fino"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-con-zucchine-e-pangrattato/",
+    "titolo": "Pasta con zucchine e pangrattato",
+    "ingredienti_letti": [
+     "160 g pasta",
+     "3 zucchine (piccole)",
+     "1 spicchio aglio",
+     "40 g pane grattugiato",
+     "1 cucchiaio pinoli (a piacere)",
+     "basilico",
+     "timo (a piacere)",
+     "olio extravergine d'oliva",
+     "sale"
+    ],
+    "minuti": 35,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Nessuna, solo dosi. La seconda fonte dichiara 35 minuti, la prima 15.",
+  "casi": {},
+  "spiegazione": "La fonte dichiara 285 kcal, meno della sola pasta che elenca (80 g a testa, circa 280) più pane e olio: il suo numero non torna. Il nostro è contato dagli ingredienti."
+ },
+ {
+  "id": "6d4125fc-c628-53f6-8e06-4c816db4620e",
+  "nome": "Spaghetti con pomodorini e mollica",
+  "esito": "tenuto",
+  "motivo": "Primo di casa sostanzioso senza lattosio e senza uova, per chi mangia molto.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/cucinadichicca/pasta-con-pomodorini-e-mollica/",
+    "titolo": "Pasta con pomodorini e mollica",
+    "ingredienti_letti": [
+     "200 g pomodori (gialli e rossi)",
+     "100 g pane raffermo",
+     "1 spicchio aglio",
+     "2 cucchiai olio extravergine d'oliva",
+     "320 g pasta",
+     "basilico",
+     "sale"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/spaghetti-ammollicati-con-pomodorini/",
+    "titolo": "Spaghetti ammollicati con pomodorini",
+    "ingredienti_letti": [
+     "spaghetti 320 g",
+     "pomodorini 300 g",
+     "pangrattato 100 g",
+     "acciughe sott'olio 5 filetti",
+     "aglio 2 spicchi",
+     "peperoncino 1",
+     "acqua 0,5 bicchiere",
+     "basilico",
+     "olio extravergine di oliva",
+     "sale fino"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Senza basilico; la seconda fonte aggiunge acciughe.",
+  "casi": {},
+  "spiegazione": "La fonte dichiara 242 kcal, meno della sola pasta che elenca (80 g a testa, circa 280): il suo numero non torna. Il nostro è contato dagli ingredienti.",
+  "non_doppione": "Asciutta con pomodorini saltati e mollica croccante, senza formaggio: due ricette diverse anche nelle fonti."
+ },
+ {
+  "id": "a36b023a-301d-5d2c-8ce9-326b3346762e",
+  "nome": "Penne all'arrabbiata",
+  "esito": "tenuto",
+  "motivo": "Primo di casa sostanzioso senza lattosio e senza uova, per chi mangia molto.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/penne-all-arrabbiata/",
+    "titolo": "Penne all’arrabbiata",
+    "ingredienti_letti": [
+     "penne rigate 320 g",
+     "pomodori pelati 400 g",
+     "aglio 1 spicchio",
+     "peperoncino",
+     "olio d'oliva",
+     "sale fino",
+     "prezzemolo"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/penne-all-arrabbiata.htm",
+    "titolo": "Penne all’arrabbiata",
+    "ingredienti_letti": [
+     "300 gr di penne",
+     "350 gr di pomodori pelati",
+     "1 spicchio di aglio",
+     "1 peperoncino",
+     "olio di oliva extravergine",
+     "sale",
+     "prezzemolo"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Penne-all-Arrabbiata.html",
+    "titolo": "Penne all'arrabbiata",
+    "ingredienti_letti": [
+     "Penne Rigate 320 g",
+     "Pomodori pelati 420 g",
+     "Aglio 1 spicchio",
+     "Peperoncino fresco 1",
+     "Prezzemolo q.b.",
+     "Olio extravergine d'oliva q.b.",
+     "Sale fino q.b."
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Passata al posto dei pelati.",
+  "casi": {},
+  "spiegazione": "Porzione da 100 g di pasta, la fonte ne conta 80 a testa.",
+  "non_doppione": "Sugo piccante di aglio e peperoncino, senza formaggio: è un piatto con un nome suo."
+ },
+ {
+  "id": "28760f74-2567-5d26-81db-9a66a7e3389a",
+  "nome": "Pasta senza glutine all'arrabbiata",
+  "esito": "tenuto",
+  "motivo": "Stessa ricetta vera, per chi evita il glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/penne-all-arrabbiata/",
+    "titolo": "Penne all’arrabbiata",
+    "ingredienti_letti": [
+     "penne rigate 320 g",
+     "pomodori pelati 400 g",
+     "aglio 1 spicchio",
+     "peperoncino",
+     "olio d'oliva",
+     "sale fino",
+     "prezzemolo"
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/penne-all-arrabbiata.htm",
+    "titolo": "Penne all’arrabbiata",
+    "ingredienti_letti": [
+     "300 gr di penne",
+     "350 gr di pomodori pelati",
+     "1 spicchio di aglio",
+     "1 peperoncino",
+     "olio di oliva extravergine",
+     "sale",
+     "prezzemolo"
+    ],
+    "minuti": 25,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Penne-all-Arrabbiata.html",
+    "titolo": "Penne all'arrabbiata",
+    "ingredienti_letti": [
+     "Penne Rigate 320 g",
+     "Pomodori pelati 420 g",
+     "Aglio 1 spicchio",
+     "Peperoncino fresco 1",
+     "Prezzemolo q.b.",
+     "Olio extravergine d'oliva q.b.",
+     "Sale fino q.b."
+    ],
+    "minuti": 30,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Passata al posto dei pelati; pasta senza glutine.",
+  "casi": {},
+  "spiegazione": "Porzione da 100 g di pasta, la fonte ne conta 80 a testa."
+ },
+ {
+  "id": "a331e299-04f8-53e6-8386-f95eb23bb7d9",
+  "nome": "Insalata di arance e olive nere",
+  "esito": "tenuto",
+  "motivo": "Contorno invernale senza latte e senza frutta secca.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/insalata-di-arance/",
+    "titolo": "Insalata di arance",
+    "ingredienti_letti": [
+     "arance 2",
+     "gambo di sedano 2",
+     "cipolle rosse 0,5",
+     "olive taggiasche 30 g",
+     "olio d'oliva 30 ml",
+     "aceto di mele 15 ml",
+     "sale fino 6 g",
+     "pepe",
+     "timo"
+    ],
+    "minuti": 15,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://www.buttalapasta.it/ricette/ricetta-insalata-arance-ed-olive-nere/21956/",
+    "titolo": "Insalata arance ed olive nere",
+    "ingredienti_letti": [
+     "2 o 3 arance",
+     "1 manciata di olive nere",
+     "olio d’oliva extra vergine q.b.",
+     "pepe nero macinato o pestato al momento q.b.",
+     "sale q.b."
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Senza sedano, come nella seconda fonte; cipolla della prima.",
+  "casi": {}
+ },
+ {
+  "id": "0b5b56ac-97ba-5480-b960-b64e5424be26",
+  "nome": "Insalata di avocado e pomodorini",
+  "esito": "tenuto",
+  "motivo": "Contorno veloce senza latte e senza frutta secca.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.fattoincasadabenedetta.it/ricetta/insalata-di-avocado/",
+    "titolo": "Insalata di avocado",
+    "ingredienti_letti": [
+     "avocado 2 maturi",
+     "pomodorini 250 g",
+     "cipolle 1 piccola",
+     "succo di limone",
+     "prezzemolo",
+     "olio d'oliva",
+     "pepe",
+     "sale fino"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Insalata-con-avocado.html",
+    "titolo": "Insalata con avocado",
+    "ingredienti_letti": [
+     "Avocado maturo 1",
+     "Rucola 80 g",
+     "Pomodorini datterini 200 g",
+     "Semi di zucca 20 g",
+     "Olive taggiasche 50 g",
+     "Succo di limone 1",
+     "Peperoncino fresco 2",
+     "Olio extravergine d'oliva 40 g",
+     "Sale fino q.b.",
+     "Pepe nero (facoltativo) q.b."
+    ],
+    "minuti": 20,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/annatorte/insalata-avocado-pomodori-e-olive/",
+    "titolo": "Insalata avocado pomodori e olive",
+    "ingredienti_letti": [
+     "2 Avocado",
+     "8 Pomodori piccadilly",
+     "1 spicchio Aglio",
+     "20 Olive nere (Snocciolate)",
+     "Limone (solo il succo)",
+     "q.b. Basilico",
+     "2 cucchiai Olio extravergine d'oliva",
+     "2 pizzichi Sale e Pepe"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/insalata-mais-avocado-pomodorini-ricetta/",
+    "titolo": "Insalata di Mais e Avocado: la Ricetta Estiva Fresca con Pomodorini",
+    "ingredienti_letti": [
+     "450 g pomodorini ciliegino",
+     "350 g mais, dolce, in scatola, sgocciolato",
+     "2 avocado (grandi e maturi)",
+     "1/2 cipolla rossa di Tropea",
+     "1 ciuffo prezzemolo",
+     "2 cucchiai olio extravergine d'oliva",
+     "1/2 succo di limone",
+     "2 spicchi aglio",
+     "1 cucchiaino sale fino",
+     "1 pizzico pepe nero (macinato)"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "Le altre fonti aggiungono olive, rucola o mais. Secondo parere «dubbio» (non è di tutte le case): tenuta perché ci sono altre fonti con avocado e pomodorini, come dice la regola D.",
+  "casi": {}
  }
 ]

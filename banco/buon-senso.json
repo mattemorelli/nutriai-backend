@@ -1938,6 +1938,14 @@
    ],
    "max_g": 250
   },
+  "171705": {
+   "nome": "Avocado",
+   "pasti": [
+    "pranzo",
+    "cena"
+   ],
+   "max_g": 100
+  },
   "2705412": {
    "nome": "Bevanda di avena",
    "pasti": [
