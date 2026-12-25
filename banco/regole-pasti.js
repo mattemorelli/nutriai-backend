@@ -7,6 +7,7 @@ const {regole_pasti: R} = require('./buon-senso.json');
 const stagioni = require('../generatore-py/dati/stagionalita-approvata.json');
 
 const EPS = 1e-6;
+const PESCE = new Set(['pesce_fresco','pesce_conservato','crostacei_molluschi']), polenta = new Set(R.polenta);
 const Q = R.quantita_pasto_g, LIMITI = R.percentuali.adattamento;
 const MESI = new Map();
 for (const {food_id, mesi} of Object.values(stagioni)) for (const id of food_id) MESI.set(id, [...(MESI.get(id) || []), ...mesi]);
@@ -72,7 +73,7 @@ function valuta(p, piano, foto) {
     for (const m of g.pasti) {
       const dove = {giorno:g.giorno, pasto:m.tipo}, somme = {}, principale = ['pranzo','cena'].includes(m.tipo);
       const somma = (k, x) => { somme[k] = (somme[k] || 0) + x; };
-      let energia = 0, proteine = 0, massa = 0, zuppa = false;
+      let energia = 0, proteine = 0, massa = 0, zuppa = false, cereali = false, pescePatate = null;
       if (m.piatti.filter(d => d.ingredienti.some(i => i.food_id === 'pangrattato_it' && i.grammi > 0)).length > 1) no('due_piatti_col_pangrattato', dove);
       for (const d of m.piatti) {
         // Filtro «piatto normale» (REGOLE-PIATTI.md, parte I), dai soli ingredienti e dal nome.
@@ -86,10 +87,14 @@ function valuta(p, piano, foto) {
         if ([...serve].some(x => !evitati.has(x))) no('piatto_speciale_a_tutti', {...dove, alimento:d.nome});
         zuppa ||= Object.hasOwn(R.zuppe, d.dish_id);
         if (!glutine && /senza glutine/i.test(d.nome || '')) no('senza_glutine_a_tutti', {...dove, alimento:d.nome});
+        let pesce = false, patate = false;
         for (const i of d.ingredienti) {
           const f = alimenti.get(i.food_id);
           if (!f || !(i.grammi > 0)) continue;
           const gr = gruppoIngrediente(f, categorie[f.id] || new Set()), pronto = i.grammi*(R.conversioni_in_pronto_o_crudo[f.id] ?? 1);
+          pesce ||= PESCE.has(gr);
+          patate ||= gr === 'patate';
+          cereali ||= gr === 'pasta_riso' || polenta.has(f.id);
           energia += i.grammi*f.kcal_100g/100;
           proteine += i.grammi*f.protein_100g/100;
           massa += i.grammi;
@@ -108,7 +113,10 @@ function valuta(p, piano, foto) {
           if (!glutine && (speciali.has(f.id) || /senza glutine/i.test(i.nome || ''))) no('senza_glutine_a_tutti', {...dove, alimento:f.name_it});
           if (!lattosio && delattosati.has(f.id)) no('senza_lattosio_a_tutti', {...dove, alimento:f.name_it});
         }
+        if (pesce && patate) pescePatate = d.nome || d.dish_id;
       }
+      // Decisione di Matteo del 25/12/2026: accanto a un piatto di pesce con patate va una verdura, non pasta, riso o altri cereali.
+      if (principale && pescePatate && cereali) no('pesce_con_patate_e_cereali', {...dove, alimento:pescePatate});
       for (const [k, x] of Object.entries(somme)) {
         const limite = SOMMATI.includes(k) ? tettoGruppo(k, kcal) : tettoQuantita(k, kcal);
         if (x > limite+EPS) no('quantita_pasto', {...dove, alimento:k, valore:x, limite});

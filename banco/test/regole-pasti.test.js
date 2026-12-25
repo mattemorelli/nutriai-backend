@@ -125,3 +125,14 @@ test('mai due piatti col pangrattato nello stesso pasto', () => {
   p.giorni[0].pasti[0].piatti.push({dish_id:'altro', nome:'Altro', ingredienti:cibo({pangrattato_it:10})});
   assert.equal(criteri(p).includes('due_piatti_col_pangrattato'), true);
 });
+test('pesce con patate: accanto una verdura, mai pasta, riso o altri cereali', () => {
+  const con = (...piatti) => ({...pasto('cena', {}), piatti:piatti.map((o, k) => ({dish_id:'p'+k, nome:'Piatto '+k, ingredienti:cibo(o)}))});
+  const bocciato = m => criteri(giornata(m)).includes('pesce_con_patate_e_cereali');
+  const pescePatate = {'173686':120, '170028':150};
+  for (const cereale of ['169736', '168877', 'farro_perlato_it', 'orzo_it', 'couscous_integrale_it', 'polenta_taragna_it', '168899'])
+    assert.ok(bocciato(con(pescePatate, {[cereale]:60})), cereale);
+  assert.ok(bocciato(con({polpo_it:150, '170028':150}, {'169736':60})));
+  assert.ok(!bocciato(con(pescePatate, {'170393':200}, {pane_comune_crea:50})));
+  assert.ok(!bocciato(con({'173686':120}, {'169736':60})), 'il pesce senza patate resta come prima');
+  assert.ok(!bocciato(con({'171077':120, '170028':150}, {'169736':60})), 'la carne non è decisa');
+});

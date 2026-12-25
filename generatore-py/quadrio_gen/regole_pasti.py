@@ -30,6 +30,8 @@ SOMMATI = ('carne_rossa', 'carne_bianca', 'pesce_fresco', 'pesce_conservato', 'c
 # Il giudice mette la pasta sfoglia fra le uova e somma il pangrattato di tutto il pasto: qui si conta allo stesso modo.
 SFOGLIA, PANGRATTATO, PANGRATTATO_MAX_G = '172738', 'pangrattato_it', 50
 KCAL_MASSIME = 5000
+PESCE = frozenset(('pesce_fresco', 'pesce_conservato', 'crostacei_molluschi'))
+POLENTA = frozenset(REGOLE['polenta'])
 SENZA_GLUTINE = re.compile(r'\s*\(?\bsenza glutine\b\)?(?:\s+e(?=\s+senza\b))?', re.I)
 
 
@@ -52,6 +54,17 @@ def alimenti_esclusi(foods, classificazione, profilo):
     if not senza_lattosio(profilo):
         esclusi |= set(REGOLE['solo_senza_lattosio'])
     return esclusi if evita_glutine(profilo) else esclusi | set(REGOLE['solo_senza_glutine'])
+
+
+def pesce_con_patate(catalogo, ricetta):
+    gruppi = {catalogo.classificazione[i['food_id']]['gruppo'] for i in ricetta.ingredienti if i['grams']}
+    return 'patate' in gruppi and bool(gruppi & PESCE)
+
+
+def con_cereali(catalogo, ricetta):
+    """Pasta, riso e altri cereali in chicco, couscous, polenta. Pane, farina e pangrattato non contano."""
+    return any(i['grams'] and (i['food_id'] in POLENTA or catalogo.classificazione[i['food_id']]['gruppo'] == 'pasta_riso')
+               for i in ricetta.ingredienti)
 
 
 def in_stagione(catalogo, ricetta, mese):
@@ -247,6 +260,17 @@ def aggiungi(w):
                 if tipo in PRINCIPALI or tipo == 'colazione' and nome == 'frutta_fresca':
                     tetto_somma(righe, tetto(nome, kcal))
             if tipo in PRINCIPALI:
+                # Decisione di Matteo del 25/12/2026: accanto al pesce con patate una verdura, mai pasta, riso o altri cereali.
+                pesce = [v.scelta for v in voci if pesce_con_patate(w.catalogo, v.ricetta)]
+                cereali = defaultdict(list)
+                for v in voci:
+                    if con_cereali(w.catalogo, v.ricetta):
+                        portata = v.ricetta.riga['meal_slot']   # un solo primo e un solo secondo per pasto: vincolo unico
+                        cereali[portata if portata in ('primo', 'secondo') else v.scelta.index].append(v.scelta)
+                if pesce:
+                    for scelte in cereali.values():
+                        for s in pesce:
+                            w.regola('modelli', sum(scelte) + s <= 1)
                 olio = sum(o for v in voci for o in v.oli.values())
                 righe = [(v, w._massa_cache[v.ricetta.riga['id']][0]) for v in voci]
                 den = lcm(*(m.denominator for _, m in righe))
@@ -305,6 +329,10 @@ def verifica(out, catalogo, profilo, cal, *, media_colazione=True):
             energia = proteine = massa = 0
             if sum(any(i['food_id'] == PANGRATTATO and i['grammi'] for i in d['ingredienti']) for d in m['piatti']) > 1:
                 no('due piatti col pangrattato')
+            finti = [type('R', (), {'ingredienti': [{'food_id': i['food_id'], 'grams': i['grammi']} for i in d['ingredienti']]})
+                     for d in m['piatti']]
+            if tipo in PRINCIPALI and any(pesce_con_patate(catalogo, r) for r in finti) and any(con_cereali(catalogo, r) for r in finti):
+                no('pesce con patate insieme a pasta, riso o altri cereali')
             for d in m['piatti']:
                 for i in d['ingredienti']:
                     fid, g = i['food_id'], i['grammi']

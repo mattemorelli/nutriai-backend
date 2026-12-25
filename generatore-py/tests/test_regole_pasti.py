@@ -2,6 +2,7 @@
 import copy
 from datetime import date, timedelta
 from fractions import Fraction as F
+from pathlib import Path
 
 import pytest
 
@@ -99,6 +100,42 @@ def test_mai_due_piatti_col_pangrattato_nello_stesso_pasto():
     primo = next(v for v in impanati if v.ricetta.riga['meal_slot'] == 'primo')
     altro = next(v for v in impanati if v.ricetta.riga['meal_slot'] != 'primo')
     assert fattibile(w, [altro.scelta]) and not fattibile(w, [primo.scelta, altro.scelta])
+
+
+def test_pesce_con_patate_mai_con_i_cereali():
+    # Decisione di Matteo del 25/12/2026: nei piani di prova c'erano 42 pasti così, per esempio salmone con patate e pasta.
+    from test_ricerca_riparazione import modello
+    req, cat, profilo, componenti, _ = modello('P34')
+    with ab.contesto(profilo, 0, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, req['protein_g_min'])
+    cena = [v for v in w.voci if (v.giorno, v.pasto) == (1, 'cena')]
+    gruppi = lambda v: {cat.classificazione[i['food_id']]['gruppo'] for i in v.ricetta.ingredienti if i['grams']}
+    pesce = [v for v in cena if rp.pesce_con_patate(cat, v.ricetta)]
+    senza = [v for v in cena if gruppi(v) & rp.PESCE and 'patate' not in gruppi(v) and v.ricetta.riga['meal_slot'] == 'secondo']
+    primi = [next(v for v in cena if v.ricetta.riga['meal_slot'] == 'primo'
+                  and 'proteina_principale' not in v.ricetta.riga['ruoli_coperti'] and any(i['food_id'] == fid for i in v.ricetta.ingredienti))
+             for fid in ('169736', '168877')]
+    assert len(pesce) >= 3
+    for primo in primi:
+        assert not any(fattibile(w, [p.scelta, primo.scelta]) for p in pesce[:3])
+    # Il pesce senza patate accanto a un primo resta permesso.
+    assert fattibile(w, [pesce[0].scelta]) and any(fattibile(w, [s.scelta, p.scelta]) for s in senza for p in primi)
+
+
+def test_il_ricontrollo_ferma_il_pesce_con_patate_e_pasta(settimana):
+    def aggiungi(out):
+        cena = next(m for m in out['giorni'][0]['pasti'] if m['tipo'] == 'cena')
+        cena['piatti'] = [{'dish_id': str(n), 'ingredienti': [{'food_id': f, 'nome': '', 'grammi': g} for f, g in piatto]}
+                          for n, piatto in enumerate(([('173686', 100), ('170028', 100)], [('169736', 50)]))]
+
+    with pytest.raises(ValueError, match='pesce con patate'):
+        controlla(settimana, aggiungi)
+
+
+def test_generatore_e_giudice_leggono_la_stessa_polenta():
+    import json
+    giudice = json.loads((Path(__file__).parents[2] / 'banco/buon-senso.json').read_text())['regole_pasti']
+    assert set(giudice['polenta']) == rp.POLENTA
 
 
 def fattibile(w, accese):
