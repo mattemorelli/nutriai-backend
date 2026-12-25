@@ -13,6 +13,7 @@ import time
 from ortools.sat.python import cp_model
 
 from . import obiettivo, piatto_normale, regole as R, regole_pasti
+from .ricerca_campione import solo_pronti
 
 # I piatti di pranzo e cena più sostanziosi tenuti accesi: piatti unici, primi senza proteina, secondi, contorni.
 # Primi semplici e secondi da soli sono leggeri, ma insieme fanno il pasto completo, che è il più ricco di tutti.
@@ -97,7 +98,10 @@ def _con_scarti(w, fissi, tutti=False):
     for nome, energie in _energie(w).items():
         quanti = quanti_accesi.get(nome, len(energie))
         accesi.update(sorted(energie, key=lambda r: (-energie[r], r))[:quanti])
+    sempre = solo_pronti(w)
     for v in w.voci:
+        if v.ricetta.pronto and v.giorno in sempre:
+            continue
         if v.ricetta.riga['id'] not in accesi and v.scelta.index not in fissi:
             for x in (v.scelta, v.fattore, *v.oli.values()):
                 dominio = base.proto.variables[x.index].domain

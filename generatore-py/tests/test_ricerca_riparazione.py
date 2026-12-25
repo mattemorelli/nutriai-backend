@@ -1,18 +1,19 @@
 """Tante kcal in pochi pasti: si parte da una settimana povera e la si ripara fino a rispettare tutto."""
 import json
 from pathlib import Path
+import random
 import time
 
 import pytest
 
-from quadrio_gen import ab, piatto_normale, ricerca_riparazione, servizio_ab
+from quadrio_gen import ab, piatto_normale, ricerca_campione, ricerca_riparazione, servizio_ab
 from quadrio_gen.calendario import da_profilo_banco
 from quadrio_gen.catalogo import carica
 from quadrio_gen.due_fasi_calcio import TENTATIVI_GRADINI_STRETTI, _recupera_punto, _tentativi
 from test_due_fasi_calcio import richiesta_profilo
 
 BANCO = Path(__file__).resolve().parents[2] / 'banco'
-PERSONE = {p['id']: p for f in ('profili-realistici-non-graditi', 'profili') for p in json.loads((BANCO / f'{f}.json').read_text())}
+PERSONE = {p['id']: p for f in ('persone-e2', 'profili-realistici-non-graditi', 'profili') for p in json.loads((BANCO / f'{f}.json').read_text())}
 
 
 def modello(ident):
@@ -86,6 +87,21 @@ def test_alla_fine_si_riaccendono_tutti_i_piatti():
     assert len(ricchi.proto.variables) == len(tutti.proto.variables)
     assert aperti(ricchi) < aperti(tutti) == aperti(w.m)
     assert stato == 'piano' and out['esito'] == 'piano'
+
+
+def test_nei_giorni_senza_cucina_e_senza_avanzi_i_piatti_pronti_restano_accesi():
+    # N20261224-082 il lunedì non cucina: ha due soli secondi pronti e i campioni ne spegnevano quasi sempre uno.
+    req, cat, profilo, componenti, passo = modello('N20261224-082')
+    with ab.contesto(profilo, passo, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, None, step=passo)
+        ricchi, _ = ricerca_riparazione._con_scarti(w, set())
+    pronti = [v for v in w.voci if v.giorno == 1 and v.ricetta.pronto and v.pasto in ('pranzo', 'cena')]
+    assert {v.ricetta.riga['meal_slot'] for v in pronti} == {'secondo', 'contorno'}
+    for k in range(20):
+        accesi = ricerca_campione.giorni_accesi(w, (2, 3, 4), random.Random(k))
+        assert all(1 in accesi[v.ricetta.riga['id']] for v in pronti)
+        assert any(6 not in accesi[v.ricetta.riga['id']] for v in pronti)  # il sabato ha gli avanzi del venerdì
+    assert all(list(ricchi.proto.variables[v.scelta.index].domain)[-1] for v in pronti)
 
 
 def test_si_uniscono_solo_miglioramenti_di_giorni_diversi():

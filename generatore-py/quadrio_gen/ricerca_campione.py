@@ -36,16 +36,23 @@ def _fissi(w):
     return {i for i, valore in w.hint_blocchi.items() if valore}
 
 
+def solo_pronti(w):
+    """Giorni in cui non si cucina e non c'è ancora un avanzo valido: lì si mangiano solo piatti pronti, e sono pochi."""
+    return {g for g in range(1, 8) if g not in w.cucina and not w.cucina & set(range(max(1, g - R.AVANZO_GIORNI), g))}
+
+
 def giorni_accesi(w, densita, caso):
     """Giorni in cui ogni piatto è acceso. Gli avanzi seguono i giorni in cui lo si è potuto cucinare."""
-    cucina = sorted(w.cucina)
+    cucina, sempre = sorted(w.cucina), solo_pronti(w)
     accesi = {}
     for rid, ricetta in {v.ricetta.riga['id']: v.ricetta for v in w.voci}.items():
         riga = ricetta.riga
         quanti = densita[2 if riga.get('_ab_componente') else 0 if riga['meal_slot'] in ('primo', 'secondo') else 1]
         possibili = list(range(1, 8)) if ricetta.pronto else cucina
         scelti = set(caso.sample(possibili, min(quanti, len(possibili))))
-        if not ricetta.pronto:
+        if ricetta.pronto:
+            scelti |= sempre
+        else:
             scelti |= {g for g in range(1, 8) if g not in w.cucina
                        and scelti & set(range(max(1, g - R.AVANZO_GIORNI), g))}
         accesi[rid] = scelti
