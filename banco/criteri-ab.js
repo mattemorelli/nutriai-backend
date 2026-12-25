@@ -8,7 +8,8 @@ const {violazioni:violazioniAbbinamenti}=require('./abbinamenti');
 const {gruppi:GRUPPI_COLAZIONE,tetto_latte_yogurt_g:TETTO_LATTE_COLAZIONE}=require('../generatore-py/dati/ruoli-colazione.json');
 const {indici,gruppoIngrediente,modello,CAMPI}=require('./catalogo');
 // Eccezione alla colazione approvata il 6 dicembre, identificata dal piatto di catalogo.
-const UOVA_STRAPAZZATE_CON_PANE='c0000001-0000-0000-0000-000000000004';
+// Elenco esplicito dei piatti col pane ammessi a colazione (Matteo, 25/12): lo stesso del generatore.
+const PANE_A_COLAZIONE=new Set(Object.keys(require('../generatore-py/dati/pane-colazione.json').piatti));
 const PANE_SENZA_GLUTINE_CONTORNO='950107bb-00a2-4b6b-9983-b01e4f8c779e';
 const MESI_ESCLUSI_STAGIONE_PIATTO=soglie.criteri.stagione_piatto.valore;
 
@@ -206,7 +207,7 @@ async function valuta(piano,p,foto,riferimento){
       max('porzioni',i.grammi,cap,'Porzione ingrediente sopra tetto',{...ctx,food_id:i.food_id});
      }
      if(gr==='olio')olioP+=i.grammi;
-     if(gr==='pane'){pane+=i.grammi;paneP+=i.grammi;if(meal.tipo==='colazione'&&i.grammi>EPS&&base?.id!==UOVA_STRAPAZZATE_CON_PANE)err('pane_colazione','Pane a colazione',i.grammi,0,ctx);}
+     if(gr==='pane'){pane+=i.grammi;paneP+=i.grammi;if(meal.tipo==='colazione'&&i.grammi>EPS&&!PANE_A_COLAZIONE.has(base?.id))err('pane_colazione','Pane a colazione',i.grammi,0,ctx);}
      if(['verdura','frutta_fresca'].includes(gr))fv+=i.grammi;
      if(!valid(food.free_sugar_g_100g)){err('zuccheri_liberi','Zuccheri liberi non verificabili',i.food_id,null,ctx);}else sugar+=i.grammi*food.free_sugar_g_100g/100;
      for(const field of [...MICRO,...Object.keys(AI)]){if(valid(food[field]))micro[field]=(micro[field]||0)+i.grammi*food[field]/100;else unk[field]=(unk[field]||0)+i.grammi;}

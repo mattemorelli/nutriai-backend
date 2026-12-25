@@ -12527,9 +12527,10 @@
    "frutta",
    "sciroppo d'acero"
   ],
-  "data": "2026-12-25",
-  "minuti": 10,
-  "porzioni": 14
+  "frasi": [
+   "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+  ],
+  "data": "2026-12-26"
  },
  "https://www.misya.info/ricetta/frullato-di-banana-e-cocco.htm": {
   "titolo": "Frullato di banana e cocco",
@@ -16881,5 +16882,101 @@
    "1 grappolo d’uva"
   ],
   "data": "2026-12-25"
+ },
+ "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/": {
+  "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+  "ingredienti": [
+   "4 fette pan brioche (senza glutine e lattosio)",
+   "200 ml latte vegetale",
+   "3 uova",
+   "50 g zucchero di canna",
+   "1 baccello di vaniglia",
+   "1/2 limone",
+   "olio di cocco"
+  ],
+  "frasi": [
+   "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+   "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+  ],
+  "data": "2026-12-26"
+ },
+ "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/": {
+  "titolo": "French toast senza glutine",
+  "ingredienti": [
+   "2 fette pane per tramezzini senza glutine",
+   "1 cucchiaio crema di nocciole",
+   "1 uovo",
+   "20 ml latte",
+   "1 noce burro",
+   "q.b. zucchero a velo senza glutine"
+  ],
+  "data": "2026-12-26"
+ },
+ "https://www.dissapore.com/ricette/french-toast/": {
+  "titolo": "French toast, una ricetta veloce per la colazione",
+  "ingredienti": [
+   "8 Fette Pane casereccio",
+   "4 Uova",
+   "170 ml Latte intero",
+   "40 g Farina bianca",
+   "1 Pizzico Sale fino",
+   "50 g Zucchero semolato bianco",
+   "1 Pizzico Cannella in polvere",
+   "1 Cucchiaino Vaniglia essenza",
+   "q.b. Burro",
+   "q.b. Zucchero a velo"
+  ],
+  "frasi": [
+   "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+  ],
+  "data": "2026-12-26"
+ },
+ "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/": {
+  "titolo": "FRENCH TOAST ricetta originale",
+  "ingredienti": [
+   "12 fette pan brioche (o pancarrè a fette)",
+   "3 uova (intere)",
+   "150 ml latte",
+   "100 g burro",
+   "2 cucchiai zucchero",
+   "miele (o sciroppo d'acero)",
+   "frutti di bosco",
+   "marmellata (o confettura)"
+  ],
+  "data": "2026-12-26"
+ },
+ "https://www.greenme.it/?p=1433703": {
+  "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+  "frasi": [
+   "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+  ],
+  "data": "2026-12-26"
+ },
+ "https://melarossa.it/?p=12102": {
+  "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+  "frasi": [
+   "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+  ],
+  "data": "2026-12-26"
+ },
+ "https://italysegreta.com/it/colazione-italiana/": {
+  "titolo": "Colazione all'Italiana",
+  "frasi": [
+   "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+   "Pane ricotta, miele e noci, imbattibile."
+  ],
+  "data": "2026-12-26"
+ },
+ "https://blog.giallozafferano.it/msp/pane-ricotta-e-marmellata/": {
+  "titolo": "Pane, ricotta e marmellata",
+  "ingredienti": [
+   "50 g pane o panino",
+   "50 g ricotta",
+   "2 cucchiaini (10 g) marmellata light o una delle mie composte di frutta"
+  ],
+  "frasi": [
+   "Stempera la ricotta in una ciotolina e distribuiscila sul pane caldo schiacciandola bene."
+  ],
+  "data": "2026-12-26"
  }
 }

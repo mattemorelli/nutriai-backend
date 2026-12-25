@@ -7358,6 +7358,1110 @@
         "Pour the oat drink into a wide bowl, cold or just warm as you prefer.",
         "Add the pear and muesli and leave for 3 min, because the oats soften without cooking."
       ]
+    },
+    {
+      "name": "French toast con banana",
+      "name_en": "French toast with banana",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "latte_ps_it": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast con miele",
+      "name_en": "French toast with honey",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "latte_ps_it": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Latte, pane e marmellata",
+      "name_en": "Milk, bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_ps_it": 200,
+        "pane_comune_crea": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the milk for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of milk on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "Latte, pane e miele",
+      "name_en": "Milk, bread and honey",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_ps_it": 200,
+        "pane_comune_crea": 60,
+        "miele_it": 5
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa il miele, perché a occhio se ne mette facilmente troppo.",
+        "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+        "Spalma il miele sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the honey, because by eye it is easy to use too much.",
+        "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the milk for 2 min without boiling it, or drink it cold.",
+        "Spread the honey on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of milk on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "French toast con banana e latte senza lattosio",
+      "name_en": "French toast with banana and lactose-free milk",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "2705391": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast con miele e latte senza lattosio",
+      "name_en": "French toast with honey and lactose-free milk",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "2705391": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Latte senza lattosio, pane e marmellata",
+      "name_en": "Lactose-free milk, bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 200,
+        "pane_comune_crea": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda il latte senza lattosio per 2 min senza farlo bollire, oppure bevilo freddo.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di latte senza lattosio a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the lactose-free milk for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of lactose-free milk on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "French toast con banana e bevanda di soia",
+      "name_en": "French toast with banana and soy drink",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "1999630": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast con miele e bevanda di soia",
+      "name_en": "French toast with honey and soy drink",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "1999630": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Bevanda di soia, pane e marmellata",
+      "name_en": "Soy drink, bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 200,
+        "pane_comune_crea": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda la bevanda di soia per 2 min senza farla bollire, oppure bevila fredda.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di bevanda di soia a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the soy drink for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of soy drink on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "French toast con banana e bevanda di avena",
+      "name_en": "French toast with banana and oat drink",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "2705412": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con la bevanda di avena in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the oat drink in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast con miele e bevanda di avena",
+      "name_en": "French toast with honey and oat drink",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "uovo_grande_it": 80,
+        "2705412": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://www.dissapore.com/ricette/french-toast/",
+      "steps": [
+        "Sbatti le uova con la bevanda di avena in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the oat drink in a deep plate for 1 min, until smooth.",
+        "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Bevanda di avena, pane e marmellata",
+      "name_en": "Oat drink, bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705412": 200,
+        "pane_comune_crea": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda la bevanda di avena per 2 min senza farla bollire, oppure bevila fredda.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di bevanda di avena a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the oat drink for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of oat drink on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "Pane con ricotta e marmellata",
+      "name_en": "Bread with ricotta and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_comune_crea": 60,
+        "ricotta_it": 100,
+        "marmellata_it": 10
+      },
+      "fonte": "https://blog.giallozafferano.it/msp/pane-ricotta-e-marmellata/",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane a fette e tostalo 2 min, finché è dorato, così regge la ricotta.",
+        "Lavora la ricotta con un cucchiaio per 1 min, finché diventa cremosa.",
+        "Spalma la ricotta sul pane caldo, che la ammorbidisce ancora.",
+        "Completa con la marmellata a cucchiaini, perché così ne basta poca."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the bread and toast it for 2 min, until golden, so it holds the ricotta.",
+        "Work the ricotta with a spoon for 1 min, until creamy.",
+        "Spread the ricotta on the hot bread, which softens it further.",
+        "Finish with small spoonfuls of jam, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con banana",
+      "name_en": "Gluten-free French toast with banana",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "latte_ps_it": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con miele",
+      "name_en": "Gluten-free French toast with honey",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "latte_ps_it": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Latte, pane senza glutine e marmellata",
+      "name_en": "Milk, gluten-free bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_ps_it": 200,
+        "pane_senza_glutine_it": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the milk for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of milk on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "Latte, pane senza glutine e miele",
+      "name_en": "Milk, gluten-free bread and honey",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_ps_it": 200,
+        "pane_senza_glutine_it": 60,
+        "miele_it": 5
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa il miele, perché a occhio se ne mette facilmente troppo.",
+        "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+        "Spalma il miele sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the honey, because by eye it is easy to use too much.",
+        "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the milk for 2 min without boiling it, or drink it cold.",
+        "Spread the honey on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of milk on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con banana e latte senza lattosio",
+      "name_en": "Gluten-free French toast with banana and lactose-free milk",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "2705391": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con miele e latte senza lattosio",
+      "name_en": "Gluten-free French toast with honey and lactose-free milk",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "2705391": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Latte senza lattosio, pane senza glutine e marmellata",
+      "name_en": "Lactose-free milk, gluten-free bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "2705391": 200,
+        "pane_senza_glutine_it": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda il latte senza lattosio per 2 min senza farlo bollire, oppure bevilo freddo.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di latte senza lattosio a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the lactose-free milk for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of lactose-free milk on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con banana e bevanda di soia",
+      "name_en": "Gluten-free French toast with banana and soy drink",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "1999630": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con miele e bevanda di soia",
+      "name_en": "Gluten-free French toast with honey and soy drink",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "1999630": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Bevanda di soia, pane senza glutine e marmellata",
+      "name_en": "Soy drink, gluten-free bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "1999630": 200,
+        "pane_senza_glutine_it": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda la bevanda di soia per 2 min senza farla bollire, oppure bevila fredda.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di bevanda di soia a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the soy drink for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of soy drink on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con banana e latte di mandorla",
+      "name_en": "Gluten-free French toast with banana and almond milk",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "latte_mandorla_it": 70,
+        "banana_it": 100,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con il latte di mandorla in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+      ],
+      "steps_en": [
+        "Beat the eggs with the almond milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Slice the banana and put it on top, so no sugar is needed."
+      ]
+    },
+    {
+      "name": "French toast senza glutine con miele e latte di mandorla",
+      "name_en": "Gluten-free French toast with honey and almond milk",
+      "meal_slot": "colazione",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "base_amidacea",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "proteina_principale",
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "uovo_grande_it": 80,
+        "latte_mandorla_it": 70,
+        "miele_it": 5,
+        "171413": 6
+      },
+      "fonte": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+      "steps": [
+        "Sbatti le uova con il latte di mandorla in un piatto fondo per 1 min, finché il composto è uniforme.",
+        "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+        "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+        "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+        "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+      ],
+      "steps_en": [
+        "Beat the eggs with the almond milk in a deep plate for 1 min, until smooth.",
+        "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+        "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+        "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+        "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+      ]
+    },
+    {
+      "name": "Latte di mandorla, pane senza glutine e marmellata",
+      "name_en": "Almond milk, gluten-free bread and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_mandorla_it": 200,
+        "pane_senza_glutine_it": 60,
+        "marmellata_it": 10
+      },
+      "fonte": "https://www.greenme.it/?p=1433703",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+        "Scalda il latte di mandorla per 2 min senza farlo bollire, oppure bevilo freddo.",
+        "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+        "Servi il pane con la tazza di latte di mandorla a parte, da inzuppare se ti piace."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+        "Warm the almond milk for 2 min without boiling it, or drink it cold.",
+        "Spread the jam on the warm bread, where it spreads better.",
+        "Serve the bread with the cup of almond milk on the side, for dipping if you like."
+      ]
+    },
+    {
+      "name": "Pane senza glutine con ricotta e marmellata",
+      "name_en": "Gluten-free bread with ricotta and jam",
+      "meal_slot": "colazione",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "base_amidacea",
+        "latticino",
+        "condimento"
+      ],
+      "trasportabile": false,
+      "freddo": false,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "pane_senza_glutine_it": 60,
+        "ricotta_it": 100,
+        "marmellata_it": 10
+      },
+      "fonte": "https://blog.giallozafferano.it/msp/pane-ricotta-e-marmellata/",
+      "steps": [
+        "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+        "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così regge la ricotta.",
+        "Lavora la ricotta con un cucchiaio per 1 min, finché diventa cremosa.",
+        "Spalma la ricotta sul pane caldo, che la ammorbidisce ancora.",
+        "Completa con la marmellata a cucchiaini, perché così ne basta poca."
+      ],
+      "steps_en": [
+        "Weigh the jam, because by eye it is easy to use too much.",
+        "Slice the gluten-free bread and toast it for 2 min, until golden, so it holds the ricotta.",
+        "Work the ricotta with a spoon for 1 min, until creamy.",
+        "Spread the ricotta on the hot bread, which softens it further.",
+        "Finish with small spoonfuls of jam, because this way a little is enough."
+      ]
     }
   ]
 }

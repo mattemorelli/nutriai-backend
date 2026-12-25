@@ -10172,5 +10172,1578 @@
   "casi": {},
   "spiegazione": "Minuti: le fonti contano la tostatura in forno o la cottura del porridge, qui si mescola tutto a crudo. Calorie: le fonti danno porzioni diverse e il dolcificante; le nostre sono ricalcolate dagli ingredienti.",
   "non_doppione": "Stessa famiglia di muesli, ma cambia per chi è: ogni versione ha una bevanda, un cereale o dei semi diversi secondo le allergie."
+ },
+ {
+  "id": "3e897112-be4b-50e6-b63a-93767bd3a340",
+  "nome": "French toast con banana",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per tutti.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "12cb60e1-ff1c-5429-9aee-24d3cbbdb985",
+  "nome": "French toast con miele",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per tutti.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "d91864e1-8a73-53cc-a237-a1ecc96a58f4",
+  "nome": "Latte, pane e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per tutti.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "9bc70920-078d-59ef-9f8f-c7421805306e",
+  "nome": "Latte, pane e miele",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per tutti.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "76009c7b-2263-56f1-988f-a7fb56bdbbca",
+  "nome": "French toast con banana e latte senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto del latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "b91cdfee-2335-5b97-b2af-d5367802b8be",
+  "nome": "French toast con miele e latte senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto del latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "87771a46-fc68-5f7b-a43f-4d3c3044d69c",
+  "nome": "Latte senza lattosio, pane e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Latte senza lattosio al posto del latte. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "e09582cb-68c2-5cba-b8ea-dd3f41daf460",
+  "nome": "French toast con banana e bevanda di soia",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "991a70ad-428e-50c7-b46b-b552b9d8df3d",
+  "nome": "French toast con miele e bevanda di soia",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "217c4801-078d-5e22-81f4-cdb406cc8f18",
+  "nome": "Bevanda di soia, pane e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "5531f2ef-b799-5b51-b5d6-77a8da85552f",
+  "nome": "French toast con banana e bevanda di avena",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte e soia.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "df24b94c-0f32-5a9d-8cb4-2035114c7d28",
+  "nome": "French toast con miele e bevanda di avena",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte e soia.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "5acb2c29-e4ab-57ee-af22-577080548d98",
+  "nome": "Bevanda di avena, pane e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita latte e soia.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "850f61f2-a9d7-505d-bb70-476e9bce103d",
+  "nome": "Pane con ricotta e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per tutti.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/pane-ricotta-e-marmellata/",
+    "titolo": "Pane, ricotta e marmellata",
+    "ingredienti_letti": [
+     "50 g pane o panino",
+     "50 g ricotta",
+     "2 cucchiaini (10 g) marmellata light o una delle mie composte di frutta"
+    ],
+    "frasi_lette": [
+     "Stempera la ricotta in una ciotolina e distribuiscila sul pane caldo schiacciandola bene."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Più ricotta (100 g invece di 50) e 60 g di pane invece di 50: la fonte è una porzione da dieta.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "36fbbc7a-d24a-5f75-9c26-c6056f398338",
+  "nome": "French toast senza glutine con banana",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "9ead7d07-ea6e-5380-bd25-f83c9cce4fd9",
+  "nome": "French toast senza glutine con miele",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "c39b03e5-495c-5ad3-a6db-87f8b7d23c53",
+  "nome": "Latte, pane senza glutine e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "cbe3746d-f933-5c99-bfa1-74bd344d5c17",
+  "nome": "Latte, pane senza glutine e miele",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "00b9ce11-e76a-5662-b7c7-f2c526577e90",
+  "nome": "French toast senza glutine con banana e latte senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Latte senza lattosio al posto del latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "925b6b88-a726-5778-b0c3-917922d82dde",
+  "nome": "French toast senza glutine con miele e latte senza lattosio",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Latte senza lattosio al posto del latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "dfe0fa47-e17b-5225-8845-b64a753fc6d2",
+  "nome": "Latte senza lattosio, pane senza glutine e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Latte senza lattosio al posto del latte. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "e4d55d47-1f73-5c98-aef6-25bbbf87fd1d",
+  "nome": "French toast senza glutine con banana e bevanda di soia",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "ef2f9ee7-7b1f-587c-b6a4-abaf5e29e292",
+  "nome": "French toast senza glutine con miele e bevanda di soia",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "5268ca6e-4f4f-5ea0-904a-d0f944d4486a",
+  "nome": "Bevanda di soia, pane senza glutine e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "1c8f3594-3cc3-5749-8072-4fac0bc6deea",
+  "nome": "French toast senza glutine con banana e latte di mandorla",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte e soia.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.dissapore.com/ricette/french-toast/",
+    "titolo": "French toast, una ricetta veloce per la colazione",
+    "ingredienti_letti": [
+     "8 Fette Pane casereccio",
+     "4 Uova",
+     "170 ml Latte intero",
+     "40 g Farina bianca",
+     "1 Pizzico Sale fino",
+     "50 g Zucchero semolato bianco",
+     "1 Pizzico Cannella in polvere",
+     "1 Cucchiaino Vaniglia essenza",
+     "q.b. Burro",
+     "q.b. Zucchero a velo"
+    ],
+    "frasi_lette": [
+     "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "fb127282-27ee-5329-8830-abb710313f95",
+  "nome": "French toast senza glutine con miele e latte di mandorla",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte e soia.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/",
+    "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+    "ingredienti_letti": [
+     "4 fette pan brioche (senza glutine e lattosio)",
+     "200 ml latte vegetale",
+     "3 uova",
+     "50 g zucchero di canna",
+     "1 baccello di vaniglia",
+     "1/2 limone",
+     "olio di cocco"
+    ],
+    "frasi_lette": [
+     "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+     "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/",
+    "titolo": "French toast senza glutine",
+    "ingredienti_letti": [
+     "2 fette pane per tramezzini senza glutine",
+     "1 cucchiaio crema di nocciole",
+     "1 uovo",
+     "20 ml latte",
+     "1 noce burro",
+     "q.b. zucchero a velo senza glutine"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://www.misya.info/ricetta/french-toast.htm",
+    "titolo": "French toast",
+    "ingredienti_letti": [
+     "1 pan brioche",
+     "100 ml di latte",
+     "2 uova",
+     "100 gr di burro",
+     "frutta",
+     "sciroppo d'acero"
+    ],
+    "frasi_lette": [
+     "servite con zucchero, marmellata, miele, frutta fresca o sciroppo d'acero."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/",
+    "titolo": "FRENCH TOAST ricetta originale",
+    "ingredienti_letti": [
+     "12 fette pan brioche (o pancarrè a fette)",
+     "3 uova (intere)",
+     "150 ml latte",
+     "100 g burro",
+     "2 cucchiai zucchero",
+     "miele (o sciroppo d'acero)",
+     "frutti di bosco",
+     "marmellata (o confettura)"
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Pane al posto del pan brioche, olio al posto del burro, senza zucchero, farina, sale, cannella e vaniglia; latte parzialmente scremato.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "365638fb-1896-50a6-8a18-0c31cbd63501",
+  "nome": "Latte di mandorla, pane senza glutine e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine e latte e soia.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.greenme.it/?p=1433703",
+    "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+    "frasi_lette": [
+     "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://melarossa.it/?p=12102",
+    "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+    "frasi_lette": [
+     "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Bevanda vegetale al posto del latte: lo riceve solo chi evita il latte. Senza burro.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "9863af37-9f07-5b9d-9aab-e7fa556ec1e5",
+  "nome": "Pane senza glutine con ricotta e marmellata",
+  "esito": "tenuto",
+  "motivo": "Pane a colazione, ammesso da Matteo il 25/12; per chi evita glutine.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/msp/pane-ricotta-e-marmellata/",
+    "titolo": "Pane, ricotta e marmellata",
+    "ingredienti_letti": [
+     "50 g pane o panino",
+     "50 g ricotta",
+     "2 cucchiaini (10 g) marmellata light o una delle mie composte di frutta"
+    ],
+    "frasi_lette": [
+     "Stempera la ricotta in una ciotolina e distribuiscila sul pane caldo schiacciandola bene."
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://italysegreta.com/it/colazione-italiana/",
+    "titolo": "Colazione all'Italiana",
+    "frasi_lette": [
+     "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+     "Pane ricotta, miele e noci, imbattibile."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Pane senza glutine: si propone solo a chi evita il glutine. Più ricotta (100 g invece di 50) e 60 g di pane invece di 50: la fonte è una porzione da dieta.",
+  "casi": {},
+  "spiegazione": "Calorie: le fonti usano pan brioche, burro e zucchero o porzioni da dieta; le nostre sono ricalcolate dagli ingredienti.",
+  "non_doppione": "Stessa famiglia, ma ogni versione cambia per chi è (pane senza glutine, latte senza lattosio o bevanda vegetale) o per quello che va sul pane."
+ },
+ {
+  "id": "fdd46ea7-d870-53ca-86bf-e06412855e99",
+  "nome": "Uova strapazzate con pane senza glutine",
+  "esito": "tolto",
+  "motivo": "Dubbio nel secondo parere del 26/12: colazione salata poco abituale.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.misya.info/ricetta/uova-strapazzate.htm",
+    "titolo": "Uova strapazzate",
+    "ingredienti_letti": [
+     "4 uova",
+     "4 cucchiai di latte",
+     "1 noce di burro",
+     "sale",
+     "pepe",
+     "2 fette di pancarrè",
+     "4 fette di bacon"
+    ],
+    "letta_il": "2026-12-25"
+   },
+   {
+    "indirizzo": "https://ricette.giallozafferano.it/Uova-strapazzate.html",
+    "titolo": "Uova strapazzate",
+    "ingredienti_letti": [
+     "Uova medie 4",
+     "Olio extravergine d'oliva q.b.",
+     "Sale fino q.b.",
+     "Pepe nero q.b."
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "",
+  "casi": {}
  }
 ]

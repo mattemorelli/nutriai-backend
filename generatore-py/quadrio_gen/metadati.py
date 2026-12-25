@@ -1,13 +1,21 @@
 """Metadati calcolati in Python dai dati della fotografia e classificazione offline."""
 import re,json
+from functools import lru_cache
+from pathlib import Path
 from . import regole as R
 
 # Eccezione alla colazione approvata il 6 dicembre, identificata dal piatto di catalogo.
 UOVA_STRAPAZZATE_CON_PANE = 'c0000001-0000-0000-0000-000000000004'
 
 
+@lru_cache
+def pane_a_colazione():
+    """Elenco unico dei piatti col pane ammessi, letto anche dal giudice (banco/criteri-ab.js)."""
+    return frozenset(json.loads((Path(__file__).parents[1] / 'dati/pane-colazione.json').read_text())['piatti'])
+
+
 def pane_ammesso_a_colazione(dish_id):
-    return dish_id == UOVA_STRAPAZZATE_CON_PANE
+    return dish_id in pane_a_colazione()
 
 
 def gruppo_proteico(ingredienti,catalogo):

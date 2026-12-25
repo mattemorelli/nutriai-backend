@@ -1,0 +1,3581 @@
+[
+ {
+  "id": "C18-3-G-nessuna-3000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-nessuna-3500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-nessuna-4000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-nessuna-4500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-nessuna-5000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 5000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut-3000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut-3500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut-4000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut-4500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut-4500-2",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 2
+ },
+ {
+  "id": "C18-3-G-glut-5000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 5000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut-5000-2",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 5000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 2
+ },
+ {
+  "id": "C18-3-G-glut+latt-3000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt-3500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt-4000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt-4500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt-5000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 5000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt+uova-3000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt+uova-3500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt+uova-4000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt+uova-4500-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 4500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-3-G-glut+latt+uova-5000-1",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 5000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-data-21",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-data-14",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-14",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-data-gen",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-normopeso",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-normopeso-21",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-sp-null",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-sp0",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 191,
+  "peso_kg": 98,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 0,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-1600-12-21",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 1600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-1600-12-28",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 1600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-1600-01-11",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 1600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-1900-12-21",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 1900,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-1900-12-28",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 1900,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-1900-01-11",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 1900,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-2200-12-21",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 2200,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-2200-12-28",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 2200,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-2200-01-11",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 2200,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-2600-12-21",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 2600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-2600-12-28",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 2600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-28",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-donna-2600-01-11",
+  "sesso": "F",
+  "eta": 35,
+  "altezza_cm": 167,
+  "peso_kg": 62,
+  "kcal": 2600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-uomo-2400-21",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 2400,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-uomo-2800-21",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 2800,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-uomo-3200-21",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 3200,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-uomo-3000-tutti",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "tutti",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-uomo-3000-solo_pranzo",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_pranzo",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-uomo-3000-solo_cena",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_cena",
+  "seme": 1
+ },
+ {
+  "id": "C18-4-uomo-3000-pranzo_e_cena",
+  "sesso": "M",
+  "eta": 27,
+  "altezza_cm": 182,
+  "peso_kg": 78,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "molto_fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 1
+ },
+ {
+  "id": "C18-5-A-11",
+  "sesso": "M",
+  "eta": 30,
+  "altezza_cm": 183,
+  "peso_kg": 80,
+  "kcal": 3320,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-5-A-22",
+  "sesso": "M",
+  "eta": 30,
+  "altezza_cm": 183,
+  "peso_kg": 80,
+  "kcal": 3320,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 22
+ },
+ {
+  "id": "C18-5-A-33",
+  "sesso": "M",
+  "eta": 30,
+  "altezza_cm": 183,
+  "peso_kg": 80,
+  "kcal": 3320,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 33
+ },
+ {
+  "id": "C18-5-B-11",
+  "sesso": "M",
+  "eta": 24,
+  "altezza_cm": 180,
+  "peso_kg": 75,
+  "kcal": 3026,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-5-B-22",
+  "sesso": "M",
+  "eta": 24,
+  "altezza_cm": 180,
+  "peso_kg": 75,
+  "kcal": 3026,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 22
+ },
+ {
+  "id": "C18-5-B-33",
+  "sesso": "M",
+  "eta": 24,
+  "altezza_cm": 180,
+  "peso_kg": 75,
+  "kcal": 3026,
+  "obiettivo": "massa",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 33
+ },
+ {
+  "id": "C18-5-C-11",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3073,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-5-C-22",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3073,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 22
+ },
+ {
+  "id": "C18-5-C-33",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3073,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 33
+ },
+ {
+  "id": "C18-5-D-11",
+  "sesso": "M",
+  "eta": 38,
+  "altezza_cm": 178,
+  "peso_kg": 84,
+  "kcal": 2916,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-70-2700",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 70,
+  "kcal": 2700,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-70-2900",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 70,
+  "kcal": 2900,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-70-3100",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 70,
+  "kcal": 3100,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-70-3250",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 70,
+  "kcal": 3250,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-70-3350",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 70,
+  "kcal": 3350,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-70-3600",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 70,
+  "kcal": 3600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-80-2700",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 80,
+  "kcal": 2700,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-80-2900",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 80,
+  "kcal": 2900,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-80-3100",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 80,
+  "kcal": 3100,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-80-3250",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 80,
+  "kcal": 3250,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-80-3350",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 80,
+  "kcal": 3350,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-80-3600",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 80,
+  "kcal": 3600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-92-2700",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 2700,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-92-2900",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 2900,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-92-3100",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3100,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-92-3250",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3250,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-92-3350",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3350,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-gl-92-3600",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-glutine-3100",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3100,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-glutine-3250",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3250,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-glutine-4200",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 4200,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-lattosio-3100",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3100,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-lattosio-3250",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3250,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-lattosio-4200",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 4200,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "lattosio",
+    "tipo": "intolleranza",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-nessuna-3100",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3100,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-nessuna-3250",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 3250,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ },
+ {
+  "id": "C18-6-nessuna-4200",
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 186,
+  "peso_kg": 92,
+  "kcal": 4200,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "fisico",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 11
+ }
+]

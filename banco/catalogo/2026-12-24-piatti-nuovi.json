@@ -26034,7 +26034,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 564,
+      "conteggio": 592,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -55955,6 +55955,1610 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "3e897112-be4b-50e6-b63a-93767bd3a340",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con banana",
+          "name_en": "French toast with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "12cb60e1-ff1c-5429-9aee-24d3cbbdb985",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con miele",
+          "name_en": "French toast with honey",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "d91864e1-8a73-53cc-a237-a1ecc96a58f4",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte, pane e marmellata",
+          "name_en": "Milk, bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the milk for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of milk on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "9bc70920-078d-59ef-9f8f-c7421805306e",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte, pane e miele",
+          "name_en": "Milk, bread and honey",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa il miele, perché a occhio se ne mette facilmente troppo.",
+            "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+            "Spalma il miele sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the honey, because by eye it is easy to use too much.",
+            "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the milk for 2 min without boiling it, or drink it cold.",
+            "Spread the honey on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of milk on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "76009c7b-2263-56f1-988f-a7fb56bdbbca",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con banana e latte senza lattosio",
+          "name_en": "French toast with banana and lactose-free milk",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "b91cdfee-2335-5b97-b2af-d5367802b8be",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con miele e latte senza lattosio",
+          "name_en": "French toast with honey and lactose-free milk",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "87771a46-fc68-5f7b-a43f-4d3c3044d69c",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte senza lattosio, pane e marmellata",
+          "name_en": "Lactose-free milk, bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda il latte senza lattosio per 2 min senza farlo bollire, oppure bevilo freddo.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di latte senza lattosio a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the lactose-free milk for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of lactose-free milk on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "e09582cb-68c2-5cba-b8ea-dd3f41daf460",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con banana e bevanda di soia",
+          "name_en": "French toast with banana and soy drink",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "991a70ad-428e-50c7-b46b-b552b9d8df3d",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con miele e bevanda di soia",
+          "name_en": "French toast with honey and soy drink",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "217c4801-078d-5e22-81f4-cdb406cc8f18",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Bevanda di soia, pane e marmellata",
+          "name_en": "Soy drink, bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda la bevanda di soia per 2 min senza farla bollire, oppure bevila fredda.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di bevanda di soia a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the soy drink for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of soy drink on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "5531f2ef-b799-5b51-b5d6-77a8da85552f",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con banana e bevanda di avena",
+          "name_en": "French toast with banana and oat drink",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con la bevanda di avena in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the oat drink in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "df24b94c-0f32-5a9d-8cb4-2035114c7d28",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast con miele e bevanda di avena",
+          "name_en": "French toast with honey and oat drink",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con la bevanda di avena in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the oat drink in a deep plate for 1 min, until smooth.",
+            "Dip the slices of bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "5acb2c29-e4ab-57ee-af22-577080548d98",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Bevanda di avena, pane e marmellata",
+          "name_en": "Oat drink, bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda la bevanda di avena per 2 min senza farla bollire, oppure bevila fredda.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di bevanda di avena a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the oat drink for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of oat drink on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "850f61f2-a9d7-505d-bb70-476e9bce103d",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pane con ricotta e marmellata",
+          "name_en": "Bread with ricotta and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane a fette e tostalo 2 min, finché è dorato, così regge la ricotta.",
+            "Lavora la ricotta con un cucchiaio per 1 min, finché diventa cremosa.",
+            "Spalma la ricotta sul pane caldo, che la ammorbidisce ancora.",
+            "Completa con la marmellata a cucchiaini, perché così ne basta poca."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the bread and toast it for 2 min, until golden, so it holds the ricotta.",
+            "Work the ricotta with a spoon for 1 min, until creamy.",
+            "Spread the ricotta on the hot bread, which softens it further.",
+            "Finish with small spoonfuls of jam, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "36fbbc7a-d24a-5f75-9c26-c6056f398338",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con banana",
+          "name_en": "Gluten-free French toast with banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "9ead7d07-ea6e-5380-bd25-f83c9cce4fd9",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con miele",
+          "name_en": "Gluten-free French toast with honey",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "c39b03e5-495c-5ad3-a6db-87f8b7d23c53",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte, pane senza glutine e marmellata",
+          "name_en": "Milk, gluten-free bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the milk for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of milk on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "cbe3746d-f933-5c99-bfa1-74bd344d5c17",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte, pane senza glutine e miele",
+          "name_en": "Milk, gluten-free bread and honey",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa il miele, perché a occhio se ne mette facilmente troppo.",
+            "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda il latte per 2 min senza farlo bollire, oppure bevilo freddo.",
+            "Spalma il miele sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di latte a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the honey, because by eye it is easy to use too much.",
+            "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the milk for 2 min without boiling it, or drink it cold.",
+            "Spread the honey on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of milk on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "00b9ce11-e76a-5662-b7c7-f2c526577e90",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con banana e latte senza lattosio",
+          "name_en": "Gluten-free French toast with banana and lactose-free milk",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "925b6b88-a726-5778-b0c3-917922d82dde",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con miele e latte senza lattosio",
+          "name_en": "Gluten-free French toast with honey and lactose-free milk",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte senza lattosio in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the lactose-free milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "dfe0fa47-e17b-5225-8845-b64a753fc6d2",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte senza lattosio, pane senza glutine e marmellata",
+          "name_en": "Lactose-free milk, gluten-free bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda il latte senza lattosio per 2 min senza farlo bollire, oppure bevilo freddo.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di latte senza lattosio a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the lactose-free milk for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of lactose-free milk on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "e4d55d47-1f73-5c98-aef6-25bbbf87fd1d",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con banana e bevanda di soia",
+          "name_en": "Gluten-free French toast with banana and soy drink",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "ef2f9ee7-7b1f-587c-b6a4-abaf5e29e292",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con miele e bevanda di soia",
+          "name_en": "Gluten-free French toast with honey and soy drink",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con la bevanda di soia in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the soy drink in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "5268ca6e-4f4f-5ea0-904a-d0f944d4486a",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Bevanda di soia, pane senza glutine e marmellata",
+          "name_en": "Soy drink, gluten-free bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda la bevanda di soia per 2 min senza farla bollire, oppure bevila fredda.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di bevanda di soia a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the soy drink for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of soy drink on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "1c8f3594-3cc3-5749-8072-4fac0bc6deea",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con banana e latte di mandorla",
+          "name_en": "Gluten-free French toast with banana and almond milk",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte di mandorla in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Taglia la banana a rondelle e mettila sopra, così non serve zucchero."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the almond milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Slice the banana and put it on top, so no sugar is needed."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": true,
+          "health_score": 7.5,
+          "id": "fb127282-27ee-5329-8830-abb710313f95",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "French toast senza glutine con miele e latte di mandorla",
+          "name_en": "Gluten-free French toast with honey and almond milk",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "proteina_principale",
+            "latticino"
+          ],
+          "ruolo_primario": "base_amidacea",
+          "salsa_industriale": false,
+          "steps": [
+            "Sbatti le uova con il latte di mandorla in un piatto fondo per 1 min, finché il composto è uniforme.",
+            "Immergi le fette di pane senza glutine 30 secondi per lato, perché devono bagnarsi senza rompersi.",
+            "Scalda l'olio in una padella antiaderente a fuoco medio per 1 min, così il pane non si attacca.",
+            "Metti in padella le fette con il composto rimasto e cuocile 3 min per lato, finché l'uovo è rappreso e la superficie dorata.",
+            "Completa con il miele a filo sul pane caldo, perché così ne basta poco."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Beat the eggs with the almond milk in a deep plate for 1 min, until smooth.",
+            "Dip the slices of gluten-free bread for 30 seconds per side, because they must soak without breaking.",
+            "Heat the oil in a non-stick pan over medium heat for 1 min, so the bread does not stick.",
+            "Put the slices in the pan with the leftover mixture and cook for 3 min per side, until the egg is set and the surface is golden.",
+            "Finish with a drizzle of honey on the hot bread, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "365638fb-1896-50a6-8a18-0c31cbd63501",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte di mandorla, pane senza glutine e marmellata",
+          "name_en": "Almond milk, gluten-free bread and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così resta croccante.",
+            "Scalda il latte di mandorla per 2 min senza farlo bollire, oppure bevilo freddo.",
+            "Spalma la marmellata sul pane tiepido, dove si stende meglio.",
+            "Servi il pane con la tazza di latte di mandorla a parte, da inzuppare se ti piace."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the gluten-free bread and toast it for 2 min, until golden, so it stays crunchy.",
+            "Warm the almond milk for 2 min without boiling it, or drink it cold.",
+            "Spread the jam on the warm bread, where it spreads better.",
+            "Serve the bread with the cup of almond milk on the side, for dipping if you like."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": false,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "9863af37-9f07-5b9d-9aab-e7fa556ec1e5",
+          "meal_slot": "colazione",
+          "mercati": [
+            "it"
+          ],
+          "name": "Pane senza glutine con ricotta e marmellata",
+          "name_en": "Gluten-free bread with ricotta and jam",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "base_amidacea",
+            "latticino",
+            "condimento"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Pesa la marmellata, perché a occhio se ne mette facilmente troppa.",
+            "Taglia il pane senza glutine a fette e tostalo 2 min, finché è dorato, così regge la ricotta.",
+            "Lavora la ricotta con un cucchiaio per 1 min, finché diventa cremosa.",
+            "Spalma la ricotta sul pane caldo, che la ammorbidisce ancora.",
+            "Completa con la marmellata a cucchiaini, perché così ne basta poca."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Weigh the jam, because by eye it is easy to use too much.",
+            "Slice the gluten-free bread and toast it for 2 min, until golden, so it holds the ricotta.",
+            "Work the ricotta with a spoon for 1 min, until creamy.",
+            "Spread the ricotta on the hot bread, which softens it further.",
+            "Finish with small spoonfuls of jam, because this way a little is enough."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
         }
       ]
     },
@@ -56683,7 +58287,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 2218,
+      "conteggio": 2334,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -67775,6 +69379,586 @@
           "dish_id": "64ef9700-0f1b-53d8-ae4c-a114af39e0a7",
           "food_id": "albicocche_secche_it",
           "grams": 20
+        },
+        {
+          "dish_id": "3e897112-be4b-50e6-b63a-93767bd3a340",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "3e897112-be4b-50e6-b63a-93767bd3a340",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "3e897112-be4b-50e6-b63a-93767bd3a340",
+          "food_id": "latte_ps_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "3e897112-be4b-50e6-b63a-93767bd3a340",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "3e897112-be4b-50e6-b63a-93767bd3a340",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "12cb60e1-ff1c-5429-9aee-24d3cbbdb985",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "12cb60e1-ff1c-5429-9aee-24d3cbbdb985",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "12cb60e1-ff1c-5429-9aee-24d3cbbdb985",
+          "food_id": "latte_ps_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "12cb60e1-ff1c-5429-9aee-24d3cbbdb985",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "12cb60e1-ff1c-5429-9aee-24d3cbbdb985",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "d91864e1-8a73-53cc-a237-a1ecc96a58f4",
+          "food_id": "latte_ps_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "d91864e1-8a73-53cc-a237-a1ecc96a58f4",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "d91864e1-8a73-53cc-a237-a1ecc96a58f4",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "9bc70920-078d-59ef-9f8f-c7421805306e",
+          "food_id": "latte_ps_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "9bc70920-078d-59ef-9f8f-c7421805306e",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "9bc70920-078d-59ef-9f8f-c7421805306e",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "76009c7b-2263-56f1-988f-a7fb56bdbbca",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "76009c7b-2263-56f1-988f-a7fb56bdbbca",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "76009c7b-2263-56f1-988f-a7fb56bdbbca",
+          "food_id": "2705391",
+          "grams": 70
+        },
+        {
+          "dish_id": "76009c7b-2263-56f1-988f-a7fb56bdbbca",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "76009c7b-2263-56f1-988f-a7fb56bdbbca",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "b91cdfee-2335-5b97-b2af-d5367802b8be",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "b91cdfee-2335-5b97-b2af-d5367802b8be",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "b91cdfee-2335-5b97-b2af-d5367802b8be",
+          "food_id": "2705391",
+          "grams": 70
+        },
+        {
+          "dish_id": "b91cdfee-2335-5b97-b2af-d5367802b8be",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "b91cdfee-2335-5b97-b2af-d5367802b8be",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "87771a46-fc68-5f7b-a43f-4d3c3044d69c",
+          "food_id": "2705391",
+          "grams": 200
+        },
+        {
+          "dish_id": "87771a46-fc68-5f7b-a43f-4d3c3044d69c",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "87771a46-fc68-5f7b-a43f-4d3c3044d69c",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "e09582cb-68c2-5cba-b8ea-dd3f41daf460",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "e09582cb-68c2-5cba-b8ea-dd3f41daf460",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "e09582cb-68c2-5cba-b8ea-dd3f41daf460",
+          "food_id": "1999630",
+          "grams": 70
+        },
+        {
+          "dish_id": "e09582cb-68c2-5cba-b8ea-dd3f41daf460",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "e09582cb-68c2-5cba-b8ea-dd3f41daf460",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "991a70ad-428e-50c7-b46b-b552b9d8df3d",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "991a70ad-428e-50c7-b46b-b552b9d8df3d",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "991a70ad-428e-50c7-b46b-b552b9d8df3d",
+          "food_id": "1999630",
+          "grams": 70
+        },
+        {
+          "dish_id": "991a70ad-428e-50c7-b46b-b552b9d8df3d",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "991a70ad-428e-50c7-b46b-b552b9d8df3d",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "217c4801-078d-5e22-81f4-cdb406cc8f18",
+          "food_id": "1999630",
+          "grams": 200
+        },
+        {
+          "dish_id": "217c4801-078d-5e22-81f4-cdb406cc8f18",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "217c4801-078d-5e22-81f4-cdb406cc8f18",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "5531f2ef-b799-5b51-b5d6-77a8da85552f",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "5531f2ef-b799-5b51-b5d6-77a8da85552f",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "5531f2ef-b799-5b51-b5d6-77a8da85552f",
+          "food_id": "2705412",
+          "grams": 70
+        },
+        {
+          "dish_id": "5531f2ef-b799-5b51-b5d6-77a8da85552f",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "5531f2ef-b799-5b51-b5d6-77a8da85552f",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "df24b94c-0f32-5a9d-8cb4-2035114c7d28",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "df24b94c-0f32-5a9d-8cb4-2035114c7d28",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "df24b94c-0f32-5a9d-8cb4-2035114c7d28",
+          "food_id": "2705412",
+          "grams": 70
+        },
+        {
+          "dish_id": "df24b94c-0f32-5a9d-8cb4-2035114c7d28",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "df24b94c-0f32-5a9d-8cb4-2035114c7d28",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "5acb2c29-e4ab-57ee-af22-577080548d98",
+          "food_id": "2705412",
+          "grams": 200
+        },
+        {
+          "dish_id": "5acb2c29-e4ab-57ee-af22-577080548d98",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "5acb2c29-e4ab-57ee-af22-577080548d98",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "850f61f2-a9d7-505d-bb70-476e9bce103d",
+          "food_id": "pane_comune_crea",
+          "grams": 60
+        },
+        {
+          "dish_id": "850f61f2-a9d7-505d-bb70-476e9bce103d",
+          "food_id": "ricotta_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "850f61f2-a9d7-505d-bb70-476e9bce103d",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "36fbbc7a-d24a-5f75-9c26-c6056f398338",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "36fbbc7a-d24a-5f75-9c26-c6056f398338",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "36fbbc7a-d24a-5f75-9c26-c6056f398338",
+          "food_id": "latte_ps_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "36fbbc7a-d24a-5f75-9c26-c6056f398338",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "36fbbc7a-d24a-5f75-9c26-c6056f398338",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "9ead7d07-ea6e-5380-bd25-f83c9cce4fd9",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "9ead7d07-ea6e-5380-bd25-f83c9cce4fd9",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "9ead7d07-ea6e-5380-bd25-f83c9cce4fd9",
+          "food_id": "latte_ps_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "9ead7d07-ea6e-5380-bd25-f83c9cce4fd9",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "9ead7d07-ea6e-5380-bd25-f83c9cce4fd9",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "c39b03e5-495c-5ad3-a6db-87f8b7d23c53",
+          "food_id": "latte_ps_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "c39b03e5-495c-5ad3-a6db-87f8b7d23c53",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "c39b03e5-495c-5ad3-a6db-87f8b7d23c53",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "cbe3746d-f933-5c99-bfa1-74bd344d5c17",
+          "food_id": "latte_ps_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "cbe3746d-f933-5c99-bfa1-74bd344d5c17",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "cbe3746d-f933-5c99-bfa1-74bd344d5c17",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "00b9ce11-e76a-5662-b7c7-f2c526577e90",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "00b9ce11-e76a-5662-b7c7-f2c526577e90",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "00b9ce11-e76a-5662-b7c7-f2c526577e90",
+          "food_id": "2705391",
+          "grams": 70
+        },
+        {
+          "dish_id": "00b9ce11-e76a-5662-b7c7-f2c526577e90",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "00b9ce11-e76a-5662-b7c7-f2c526577e90",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "925b6b88-a726-5778-b0c3-917922d82dde",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "925b6b88-a726-5778-b0c3-917922d82dde",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "925b6b88-a726-5778-b0c3-917922d82dde",
+          "food_id": "2705391",
+          "grams": 70
+        },
+        {
+          "dish_id": "925b6b88-a726-5778-b0c3-917922d82dde",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "925b6b88-a726-5778-b0c3-917922d82dde",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "dfe0fa47-e17b-5225-8845-b64a753fc6d2",
+          "food_id": "2705391",
+          "grams": 200
+        },
+        {
+          "dish_id": "dfe0fa47-e17b-5225-8845-b64a753fc6d2",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "dfe0fa47-e17b-5225-8845-b64a753fc6d2",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "e4d55d47-1f73-5c98-aef6-25bbbf87fd1d",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "e4d55d47-1f73-5c98-aef6-25bbbf87fd1d",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "e4d55d47-1f73-5c98-aef6-25bbbf87fd1d",
+          "food_id": "1999630",
+          "grams": 70
+        },
+        {
+          "dish_id": "e4d55d47-1f73-5c98-aef6-25bbbf87fd1d",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "e4d55d47-1f73-5c98-aef6-25bbbf87fd1d",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "ef2f9ee7-7b1f-587c-b6a4-abaf5e29e292",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "ef2f9ee7-7b1f-587c-b6a4-abaf5e29e292",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "ef2f9ee7-7b1f-587c-b6a4-abaf5e29e292",
+          "food_id": "1999630",
+          "grams": 70
+        },
+        {
+          "dish_id": "ef2f9ee7-7b1f-587c-b6a4-abaf5e29e292",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "ef2f9ee7-7b1f-587c-b6a4-abaf5e29e292",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "5268ca6e-4f4f-5ea0-904a-d0f944d4486a",
+          "food_id": "1999630",
+          "grams": 200
+        },
+        {
+          "dish_id": "5268ca6e-4f4f-5ea0-904a-d0f944d4486a",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "5268ca6e-4f4f-5ea0-904a-d0f944d4486a",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "1c8f3594-3cc3-5749-8072-4fac0bc6deea",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "1c8f3594-3cc3-5749-8072-4fac0bc6deea",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "1c8f3594-3cc3-5749-8072-4fac0bc6deea",
+          "food_id": "latte_mandorla_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "1c8f3594-3cc3-5749-8072-4fac0bc6deea",
+          "food_id": "banana_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "1c8f3594-3cc3-5749-8072-4fac0bc6deea",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "fb127282-27ee-5329-8830-abb710313f95",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "fb127282-27ee-5329-8830-abb710313f95",
+          "food_id": "uovo_grande_it",
+          "grams": 80
+        },
+        {
+          "dish_id": "fb127282-27ee-5329-8830-abb710313f95",
+          "food_id": "latte_mandorla_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "fb127282-27ee-5329-8830-abb710313f95",
+          "food_id": "miele_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "fb127282-27ee-5329-8830-abb710313f95",
+          "food_id": "171413",
+          "grams": 6
+        },
+        {
+          "dish_id": "365638fb-1896-50a6-8a18-0c31cbd63501",
+          "food_id": "latte_mandorla_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "365638fb-1896-50a6-8a18-0c31cbd63501",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "365638fb-1896-50a6-8a18-0c31cbd63501",
+          "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "9863af37-9f07-5b9d-9aab-e7fa556ec1e5",
+          "food_id": "pane_senza_glutine_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "9863af37-9f07-5b9d-9aab-e7fa556ec1e5",
+          "food_id": "ricotta_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "9863af37-9f07-5b9d-9aab-e7fa556ec1e5",
+          "food_id": "marmellata_it",
+          "grams": 10
         }
       ]
     },
