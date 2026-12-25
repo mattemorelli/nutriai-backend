@@ -27,6 +27,8 @@ PRINCIPALI = ('pranzo', 'cena')
 # Tetti di gruppo già decisi, qui sommati su tutte le portate del pasto. L'olio ha già il suo tetto di pasto.
 SOMMATI = ('carne_rossa', 'carne_bianca', 'pesce_fresco', 'pesce_conservato', 'crostacei_molluschi', 'uova',
            'formaggio_leggero', 'formaggio_grasso', 'pane', 'patate')
+# Il giudice mette la pasta sfoglia fra le uova e somma il pangrattato di tutto il pasto: qui si conta allo stesso modo.
+SFOGLIA, PANGRATTATO, PANGRATTATO_MAX_G = '172738', 'pangrattato_it', 50
 KCAL_MASSIME = 5000
 SENZA_GLUTINE = re.compile(r'\s*\(?\bsenza glutine\b\)?', re.I)
 
@@ -125,10 +127,16 @@ def somme_ricetta(catalogo, ricetta):
             out['frutta_secca'] += g
         if gruppo in SOMMATI:
             out[gruppo] += g
+        if fid == SFOGLIA:
+            out['uova'] += g
+        if fid == PANGRATTATO:
+            out['pangrattato'] += g
     return {k: v for k, v in out.items() if v}
 
 
 def tetto(nome, kcal):
+    if nome == 'pangrattato':
+        return PANGRATTATO_MAX_G
     return R.TETTI[nome] if nome in SOMMATI else tetto_quantita(nome, kcal)
 
 

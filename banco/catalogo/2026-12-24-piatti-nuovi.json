@@ -25514,7 +25514,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 504,
+      "conteggio": 509,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -51085,6 +51085,285 @@
           "base_amidacea": false,
           "contiene_frutta_secca": false,
           "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.6,
+          "id": "2ab5e184-34e4-5712-9914-362064548a18",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di rucola, pere e parmigiano",
+          "name_en": "Rocket, pear and parmesan salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura",
+            "frutta"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Lava la rucola e asciugala bene, perché con l'acqua il condimento scivola via.",
+            "Lava la pera, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+            "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+            "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+            "Aggiungi il parmigiano alla fine, così le scaglie restano intere."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Wash the rocket and dry well, because wet leaves do not hold the dressing.",
+            "Wash and core the pear, then slice it thinly only now, because in the air it turns dark.",
+            "Shave the parmesan thinly, so you taste it in every bite.",
+            "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+            "Add the parmesan last, so the shavings stay whole."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.6,
+          "id": "b3255a73-864f-59f7-80ae-074e78719904",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di radicchio, pere, noci e parmigiano",
+          "name_en": "Radicchio, pear, walnut and parmesan salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura",
+            "frutta"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Lava il radicchio e asciugalo bene, perché con l'acqua il condimento scivola via.",
+            "Lava la pera, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+            "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+            "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+            "Aggiungi il parmigiano e le noci spezzate alla fine, così le noci restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Wash the radicchio and dry well, because wet leaves do not hold the dressing.",
+            "Wash and core the pear, then slice it thinly only now, because in the air it turns dark.",
+            "Shave the parmesan thinly, so you taste it in every bite.",
+            "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+            "Add the parmesan and broken walnuts last, so the nuts stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.6,
+          "id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di spinaci, mele, noci e parmigiano",
+          "name_en": "Spinach, apple, walnut and parmesan salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura",
+            "frutta"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Lava gli spinaci teneri e asciugali bene, perché con l'acqua il condimento scivola via.",
+            "Lava la mela, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+            "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+            "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+            "Aggiungi il parmigiano e le noci spezzate alla fine, così le noci restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Wash the tender spinach and dry well, because wet leaves do not hold the dressing.",
+            "Wash and core the apple, then slice it thinly only now, because in the air it turns dark.",
+            "Shave the parmesan thinly, so you taste it in every bite.",
+            "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+            "Add the parmesan and broken walnuts last, so the nuts stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.6,
+          "id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di spinaci, pere, noci e parmigiano",
+          "name_en": "Spinach, pear, walnut and parmesan salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 10,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura",
+            "frutta"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Lava gli spinaci teneri e asciugali bene, perché con l'acqua il condimento scivola via.",
+            "Lava la pera, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+            "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+            "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+            "Aggiungi il parmigiano e le noci spezzate alla fine, così le noci restano croccanti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Wash the tender spinach and dry well, because wet leaves do not hold the dressing.",
+            "Wash and core the pear, then slice it thinly only now, because in the air it turns dark.",
+            "Shave the parmesan thinly, so you taste it in every bite.",
+            "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+            "Add the parmesan and broken walnuts last, so the nuts stay crunchy."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 8.6,
+          "id": "164372aa-a2e1-5672-90bb-72904f531443",
+          "meal_slot": "contorno",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di carciofi e parmigiano",
+          "name_en": "Raw artichoke and parmesan salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "verdura"
+          ],
+          "ruolo_primario": "verdura",
+          "salsa_industriale": false,
+          "steps": [
+            "Togli ai carciofi gambo, punte, foglie dure esterne e barba interna, che crudi non si mangiano.",
+            "Affettali sottilissimi e bagnali subito con il limone, così non diventano neri.",
+            "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+            "Condisci i carciofi con l'olio e un pizzico di sale e mescola bene, perché si ammorbidiscano.",
+            "Aggiungi il parmigiano alla fine, così le scaglie restano intere."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Remove the stem, tips, tough outer leaves and choke of the artichokes, which cannot be eaten raw.",
+            "Slice them very thinly and wet them with the lemon at once, so they do not turn black.",
+            "Shave the parmesan thinly, so you taste it in every bite.",
+            "Dress the artichokes with the oil and a pinch of salt and mix well, so they soften.",
+            "Add the parmesan last, so the shavings stay whole."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
           "contiene_lattosio": false,
           "cucina": "europea",
           "famiglia": "neutra",
@@ -52730,7 +53009,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1945,
+      "conteggio": 1968,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -62025,6 +62304,121 @@
         },
         {
           "dish_id": "3cb738a5-f3a1-5252-bdd2-556fcd3f3291",
+          "food_id": "171413",
+          "grams": 8
+        },
+        {
+          "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
+          "food_id": "rucola_it",
+          "grams": 50
+        },
+        {
+          "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
+          "food_id": "pera_it",
+          "grams": 140
+        },
+        {
+          "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
+          "food_id": "parmigiano_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "2ab5e184-34e4-5712-9914-362064548a18",
+          "food_id": "171413",
+          "grams": 5
+        },
+        {
+          "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
+          "food_id": "radicchio_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
+          "food_id": "pera_it",
+          "grams": 120
+        },
+        {
+          "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
+          "food_id": "noci_it",
+          "grams": 15
+        },
+        {
+          "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
+          "food_id": "parmigiano_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "b3255a73-864f-59f7-80ae-074e78719904",
+          "food_id": "171413",
+          "grams": 4
+        },
+        {
+          "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+          "food_id": "spinaci_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+          "food_id": "mela_it",
+          "grams": 100
+        },
+        {
+          "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+          "food_id": "noci_it",
+          "grams": 15
+        },
+        {
+          "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+          "food_id": "parmigiano_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+          "food_id": "171413",
+          "grams": 5
+        },
+        {
+          "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+          "food_id": "spinaci_it",
+          "grams": 70
+        },
+        {
+          "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+          "food_id": "pera_it",
+          "grams": 110
+        },
+        {
+          "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+          "food_id": "noci_it",
+          "grams": 15
+        },
+        {
+          "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+          "food_id": "parmigiano_it",
+          "grams": 20
+        },
+        {
+          "dish_id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+          "food_id": "171413",
+          "grams": 5
+        },
+        {
+          "dish_id": "164372aa-a2e1-5672-90bb-72904f531443",
+          "food_id": "169205",
+          "grams": 130
+        },
+        {
+          "dish_id": "164372aa-a2e1-5672-90bb-72904f531443",
+          "food_id": "parmigiano_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "164372aa-a2e1-5672-90bb-72904f531443",
+          "food_id": "succo_limone_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "164372aa-a2e1-5672-90bb-72904f531443",
           "food_id": "171413",
           "grams": 8
         },

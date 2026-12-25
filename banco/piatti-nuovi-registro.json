@@ -3593,6 +3593,213 @@
   "fonte_dichiarata_prima": "https://www.my-personaltrainer.it/alimentazione/quali-snack-sani-portare-al-lavoro-idee-per-spuntini-light-e-proteici.html"
  },
  {
+  "id": "2ab5e184-34e4-5712-9914-362064548a18",
+  "nome": "Insalata di rucola, pere e parmigiano",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.colavita.it/en/blogs/ricette/insalata-di-rucola-pera-parmigiano-e-glassa-classica",
+    "titolo": "Rocket, pear and parmesan Salad with Original Glaze",
+    "ingredienti_letti": [
+     "1 manciata di rucola",
+     "1 pera Williams rossa",
+     "mezzo limone",
+     "30 g parmigiano reggiano",
+     "1 cucchiaio olio extravergine",
+     "1 cucchiaino glassa di aceto balsamico"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.agriturismi.it/blog/?p=909",
+    "titolo": "Insalata golosa",
+    "ingredienti_letti": [
+     "100 g rucola fresca",
+     "2 pere Williams",
+     "8 noci",
+     "60 g scaglie di parmigiano reggiano",
+     "sale e pepe",
+     "olio extravergine",
+     "aceto balsamico"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza glassa di aceto balsamico; la seconda fonte aggiunge le noci.",
+  "casi": {}
+ },
+ {
+  "id": "b3255a73-864f-59f7-80ae-074e78719904",
+  "nome": "Insalata di radicchio, pere, noci e parmigiano",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-autunnale-con-pere-noci-e-formaggio-pronta-in-10-minuti/",
+    "titolo": "Insalata autunnale con pere, noci e formaggio: pronta in 10 minuti",
+    "ingredienti_letti": [
+     "150 g misticanza, spinacino o insalata verde",
+     "100 g radicchio rosso",
+     "2 pere",
+     "80 g scaglie di parmigiano",
+     "50 g gherigli di noce",
+     "olio extravergine",
+     "sale e pepe",
+     "succo di limone",
+     "2 cucchiai miele"
+    ],
+    "minuti": 10,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/millegrammi/ricetta-insalata-di-radicchio-noci-e-pera/",
+    "titolo": "Insalata di radicchio, noci e pera",
+    "ingredienti_letti": [
+     "1 radicchio (rosso, lungo o tondo)",
+     "1 pera",
+     "gherigli di noci (una manciata a piacere)",
+     "olio extravergine d'oliva (un giro)",
+     "1 pizzico sale fino",
+     "glassa all'aceto balsamico (un giro)"
+    ],
+    "minuti": 5,
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/asilannablu/insalata-tiepida-radicchio-pere-noci/",
+    "titolo": "Insalata tiepida di radicchio, pere e noci",
+    "ingredienti_letti": [
+     "2 cespi radicchio rosso di Treviso IGP, tardivo",
+     "2 pere (mature William o Kaiser)",
+     "60 g gherigli di noci",
+     "40 g raspadura (o parmigiano tagliato col pelapatate)",
+     "30 g burro (oppure 2 cucchiai di olio extravergine d'oliva)",
+     "1 cucchiaino miele di acacia (anche un cucchiaio anche millefiori)",
+     "2 cucchiai glassa di aceto balsamico",
+     "q.b. sale",
+     "q.b. pepe"
+    ],
+    "minuti": 13,
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Solo radicchio come insalata, senza miele; le altre fonti sono quelle di radicchio, pere e noci, senza parmigiano.",
+  "casi": {},
+  "non_doppione": "Con il parmigiano è un contorno più ricco: la ricetta vera li mette insieme."
+ },
+ {
+  "id": "9e0d97c2-2433-5a47-90f1-28fc245213f8",
+  "nome": "Insalata di spinaci, mele, noci e parmigiano",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/annatorte/insalata-spinaci-mele-e-noci/",
+    "titolo": "INSALATA SPINACI MELE E NOCI",
+    "ingredienti_letti": [
+     "200 g spinaci",
+     "1 mela Granny Smith",
+     "50 g gherigli di noci",
+     "70 g Grana Padano DOP",
+     "2 pizzichi sale",
+     "2 cucchiai olio extravergine"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/vaipinacucina/insalata-di-spinaci-noci-e-parmigiano/",
+    "titolo": "Insalata di spinaci noci e parmigiano",
+    "ingredienti_letti": [
+     "160 g spinaci freschi",
+     "50 g noci",
+     "60 g parmigiano Reggiano DOP a scaglie",
+     "30 ml olio extravergine",
+     "10 g senape dolce",
+     "sale"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Parmigiano al posto del grana come nella seconda fonte, che non ha la mela.",
+  "casi": {}
+ },
+ {
+  "id": "fa97e384-c032-509a-9e18-cc74da018ce2",
+  "nome": "Insalata di spinaci, pere, noci e parmigiano",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.melarossa.it/?p=8130",
+    "titolo": "Insalata di spinaci",
+    "ingredienti_letti": [
+     "250 g spinacino",
+     "30 g parmigiano reggiano a scaglie",
+     "4 noci (o 12 pinoli)",
+     "1 pera kaiser (o abate)",
+     "1 cucchiaio aceto balsamico",
+     "1 cucchiaio olio extravergine",
+     "sale"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://www.gustoblog.it/2016/04/06/insalata-spinaci-crudi-pere-ricetta-leggera",
+    "titolo": "Insalata di spinaci crudi e pere",
+    "ingredienti_letti": [
+     "400 g spinaci crudi in foglie",
+     "1 pera soda e matura",
+     "50 g gherigli di noce",
+     "50 g scaglie di grana",
+     "olio extravergine",
+     "succo di limone",
+     "sale e pepe"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza aceto balsamico.",
+  "casi": {}
+ },
+ {
+  "id": "164372aa-a2e1-5672-90bb-72904f531443",
+  "nome": "Insalata di carciofi e parmigiano",
+  "esito": "tenuto",
+  "motivo": "Ricetta vera trovata e letta.",
+  "fonti": [
+   {
+    "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-carciofi/",
+    "titolo": "INSALATA DI CARCIOFI",
+    "ingredienti_letti": [
+     "6 carciofi",
+     "80 g parmigiano Reggiano DOP",
+     "1 limone",
+     "prezzemolo",
+     "olio extravergine",
+     "sale",
+     "pepe"
+    ],
+    "letta_il": "2026-12-24"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/renatabriano/carciofi-crudi-in-insalata/",
+    "titolo": "Carciofi crudi in insalata",
+    "ingredienti_letti": [
+     "2 carciofi",
+     "1 limone",
+     "50 g parmigiano Reggiano DOP",
+     "sale e pepe",
+     "olio extravergine"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Senza prezzemolo.",
+  "casi": {},
+  "non_doppione": "Carciofi crudi in insalata: gli altri due sono cotti in padella."
+ },
+ {
   "id": "b2673dd4-a852-5d2e-a3f7-68793d5602a4",
   "nome": "Pasta con ceci e pomodorini",
   "esito": "tenuto",

@@ -4115,6 +4115,198 @@
       ]
     },
     {
+      "name": "Insalata di rucola, pere e parmigiano",
+      "name_en": "Rocket, pear and parmesan salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "rucola_it": 50,
+        "pera_it": 140,
+        "parmigiano_it": 25,
+        "171413": 5
+      },
+      "fonte": "https://www.colavita.it/en/blogs/ricette/insalata-di-rucola-pera-parmigiano-e-glassa-classica",
+      "steps": [
+        "Lava la rucola e asciugala bene, perché con l'acqua il condimento scivola via.",
+        "Lava la pera, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+        "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+        "Aggiungi il parmigiano alla fine, così le scaglie restano intere."
+      ],
+      "steps_en": [
+        "Wash the rocket and dry well, because wet leaves do not hold the dressing.",
+        "Wash and core the pear, then slice it thinly only now, because in the air it turns dark.",
+        "Shave the parmesan thinly, so you taste it in every bite.",
+        "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+        "Add the parmesan last, so the shavings stay whole."
+      ]
+    },
+    {
+      "name": "Insalata di radicchio, pere, noci e parmigiano",
+      "name_en": "Radicchio, pear, walnut and parmesan salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "radicchio_it": 70,
+        "pera_it": 120,
+        "noci_it": 15,
+        "parmigiano_it": 20,
+        "171413": 4
+      },
+      "fonte": "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-autunnale-con-pere-noci-e-formaggio-pronta-in-10-minuti/",
+      "steps": [
+        "Lava il radicchio e asciugalo bene, perché con l'acqua il condimento scivola via.",
+        "Lava la pera, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+        "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+        "Aggiungi il parmigiano e le noci spezzate alla fine, così le noci restano croccanti."
+      ],
+      "steps_en": [
+        "Wash the radicchio and dry well, because wet leaves do not hold the dressing.",
+        "Wash and core the pear, then slice it thinly only now, because in the air it turns dark.",
+        "Shave the parmesan thinly, so you taste it in every bite.",
+        "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+        "Add the parmesan and broken walnuts last, so the nuts stay crunchy."
+      ]
+    },
+    {
+      "name": "Insalata di spinaci, mele, noci e parmigiano",
+      "name_en": "Spinach, apple, walnut and parmesan salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "spinaci_it": 70,
+        "mela_it": 100,
+        "noci_it": 15,
+        "parmigiano_it": 20,
+        "171413": 5
+      },
+      "fonte": "https://blog.giallozafferano.it/annatorte/insalata-spinaci-mele-e-noci/",
+      "steps": [
+        "Lava gli spinaci teneri e asciugali bene, perché con l'acqua il condimento scivola via.",
+        "Lava la mela, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+        "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+        "Aggiungi il parmigiano e le noci spezzate alla fine, così le noci restano croccanti."
+      ],
+      "steps_en": [
+        "Wash the tender spinach and dry well, because wet leaves do not hold the dressing.",
+        "Wash and core the apple, then slice it thinly only now, because in the air it turns dark.",
+        "Shave the parmesan thinly, so you taste it in every bite.",
+        "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+        "Add the parmesan and broken walnuts last, so the nuts stay crunchy."
+      ]
+    },
+    {
+      "name": "Insalata di spinaci, pere, noci e parmigiano",
+      "name_en": "Spinach, pear, walnut and parmesan salad",
+      "meal_slot": "contorno",
+      "prep_min": 10,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura",
+        "frutta"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "spinaci_it": 70,
+        "pera_it": 110,
+        "noci_it": 15,
+        "parmigiano_it": 20,
+        "171413": 5
+      },
+      "fonte": "https://www.melarossa.it/?p=8130",
+      "steps": [
+        "Lava gli spinaci teneri e asciugali bene, perché con l'acqua il condimento scivola via.",
+        "Lava la pera, togli il torsolo e tagliala a fettine sottili solo adesso, perché all'aria diventa scura.",
+        "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+        "Condisci verdura e frutta con olio e un pizzico di sale e mescola piano, così la frutta non si rompe.",
+        "Aggiungi il parmigiano e le noci spezzate alla fine, così le noci restano croccanti."
+      ],
+      "steps_en": [
+        "Wash the tender spinach and dry well, because wet leaves do not hold the dressing.",
+        "Wash and core the pear, then slice it thinly only now, because in the air it turns dark.",
+        "Shave the parmesan thinly, so you taste it in every bite.",
+        "Dress the leaves and fruit with the oil and a pinch of salt and toss gently, so the fruit does not break.",
+        "Add the parmesan and broken walnuts last, so the nuts stay crunchy."
+      ]
+    },
+    {
+      "name": "Insalata di carciofi e parmigiano",
+      "name_en": "Raw artichoke and parmesan salad",
+      "meal_slot": "contorno",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 8.6,
+      "ruolo_primario": "verdura",
+      "ruoli_coperti": [
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "169205": 130,
+        "parmigiano_it": 25,
+        "succo_limone_it": 10,
+        "171413": 8
+      },
+      "fonte": "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-carciofi/",
+      "steps": [
+        "Togli ai carciofi gambo, punte, foglie dure esterne e barba interna, che crudi non si mangiano.",
+        "Affettali sottilissimi e bagnali subito con il limone, così non diventano neri.",
+        "Taglia il parmigiano a scaglie sottili, perché così se ne sente il sapore a ogni boccone.",
+        "Condisci i carciofi con l'olio e un pizzico di sale e mescola bene, perché si ammorbidiscano.",
+        "Aggiungi il parmigiano alla fine, così le scaglie restano intere."
+      ],
+      "steps_en": [
+        "Remove the stem, tips, tough outer leaves and choke of the artichokes, which cannot be eaten raw.",
+        "Slice them very thinly and wet them with the lemon at once, so they do not turn black.",
+        "Shave the parmesan thinly, so you taste it in every bite.",
+        "Dress the artichokes with the oil and a pinch of salt and mix well, so they soften.",
+        "Add the parmesan last, so the shavings stay whole."
+      ]
+    },
+    {
       "name": "Pasta senza glutine con zucchine e ceci",
       "name_en": "Gluten-free pasta with courgettes and chickpeas",
       "meal_slot": "primo",

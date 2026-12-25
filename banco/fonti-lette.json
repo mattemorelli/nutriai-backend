@@ -1943,174 +1943,49 @@
   "porzioni": 4,
   "kcal_dichiarate": 292
  },
- "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/": {
-  "titolo": "Pasta ceci e pomodorini",
+ "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/": {
+  "titolo": "Pancake alla banana",
   "ingredienti": [
-   "200 g pomodorini ciliegino",
-   "160 g mezze maniche rigate",
-   "100 g ceci in scatola (sgocciolati)",
-   "1 spicchio aglio",
-   "q.b. olio extravergine d'oliva",
-   "q.b. sale",
-   "Qualche foglia basilico"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 2
- },
- "https://www.salepepe.it/ricette/primi/pasta-secca/penne-o-pennette/pasta-farro-lenticchie-pomodorini/": {
-  "titolo": "La pasta di farro con lenticchie e pomodorini",
-  "ingredienti": [
-   "Q.b. Pepe",
-   "500 Grammi Pomodorini ciliegia",
-   "Q.b. Sale",
-   "1 Cipolla",
-   "150 Grammi Lenticchie secche",
-   "Q.b. Olio di oliva extravergine",
-   "1 Mazzetto Prezzemolo",
-   "Q.b. Ricotta dura",
-   "2 Acciughe o alici",
-   "1 Spicchio Aglio"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/vickyart/ricetta-pancake-alle-noci-pronti-in-5-minuti/": {
-  "titolo": "PANCAKE alle NOCI pronti in 5 minuti",
-  "ingredienti": [
-   "80 g noci",
-   "70 g farina (quella che preferisci)",
-   "1 uovo",
-   "30 g zucchero",
-   "2 cucchiai olio di semi",
+   "1 banana (matura, pari a 130 g di polpa)",
+   "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
+   "35 ml latte (vaccino o vegetale)",
+   "1 uovo (medio)",
+   "1 pizzico cannella in polvere",
+   "1/2 cucchiaino scorza di limone (grattugiata)",
    "1 cucchiaino lievito in polvere per dolci",
-   "200 ml acqua",
-   "1 pizzico sale"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 10
- },
- "https://blog.giallozafferano.it/inventaricette/banana-pancakes-con-ricotta/": {
-  "titolo": "Banana pancakes con ricotta",
-  "ingredienti": [
-   "1 Uova",
-   "175 g Farina 00",
-   "120 g Banane (Mature)",
-   "125 g Ricotta",
-   "160 g Acqua (160-170 g)",
-   "2 cucchiai Olio di semi di girasole",
-   "1 cucchiaio Zucchero (Io di canna muscovado)",
-   "1 cucchiaio Miele",
-   "1 1/2 bustina Lievito in polvere per dolci"
+   "1 filo olio di semi di girasole (oppure una noce di burro)",
+   "q.b. sciroppo di acero"
   ],
   "data": "2026-12-24",
   "minuti": 15,
-  "porzioni": 18
+  "porzioni": 2,
+  "kcal_dichiarate": 238
  },
- "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/": {
-  "titolo": "Pasta fredda con ceci, pomodorini e olive",
+ "https://www.misya.info/ricetta/pancakes-alle-mele.htm": {
+  "titolo": "Pancakes alle mele",
   "ingredienti": [
-   "350 gr di pasta (fusilli o penne)",
-   "1 scatola di ceci",
-   "50 gr di olive nere snocciolate",
-   "200 gr di pomodorini",
-   "Sale q.b.",
-   "Pepe q.b.",
-   "4 cucchiai di olio di oliva",
-   "Basilico fresco q.b."
-  ],
-  "data": "2026-12-24",
-  "minuti": 10,
-  "porzioni": 4,
-  "kcal_dichiarate": 400
- },
- "https://www.misya.info/ricetta/pasta-e-fagioli-e-pomodorini.htm": {
-  "titolo": "Pasta e fagioli e pomodorini",
-  "ingredienti": [
-   "450 gr di fagioli cannellini già cotti",
-   "320 gr di pasta tipo gnocchetti sardi",
-   "400 gr di pomodorini",
-   "1/2 cipolla",
-   "prezzemolo",
-   "basilico",
-   "sale",
-   "pepe",
-   "olio di oliva extravergine"
-  ],
-  "data": "2026-12-24",
-  "minuti": 40,
-  "porzioni": 4
- },
- "https://www.tn.camcom.it/sites/default/files/uploads/accademiadimpresa/images/enogastronomia/RicettaAmbletiFortaieAllaRicottaDiCapraEMiele.pdf": {
-  "titolo": "Ambleti (fortaie) alla ricotta di capra e miele",
-  "ingredienti": [
-   "5 uova",
-   "1 l latte",
-   "250 g farina",
-   "limone",
-   "grappa",
-   "1 kg ricotta di capra",
-   "100 g miele",
-   "200 g noci"
-  ],
-  "data": "2026-12-24"
- },
- "https://www.donnaglamour.it/idee-per-una-colazione-vegana/benessere/": {
-  "titolo": "Colazione vegana: 5 idee per una colazione gustosa",
-  "frasi": [
-   "Un'idea golosa per una colazione vegana è lo yogurt di soia con l'aggiunta di frutta fresca di stagione tagliata a cubetti."
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/": {
-  "titolo": "Crepes 2 ingredienti",
-  "ingredienti": [
-   "100 g farina 00",
-   "250 ml latte di riso (o latte di soia)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 17,
-  "porzioni": 10,
-  "kcal_dichiarate": 44
- },
- "https://www.misya.info/ricetta/pancake-alla-ricotta.htm": {
-  "titolo": "Pancake alla ricotta",
-  "ingredienti": [
-   "2 uova",
-   "200 ml di latte",
-   "200 gr di ricotta",
-   "100 gr di zucchero",
-   "200 gr di farina 00",
-   "1 biccia di limone grattugiata",
+   "200 gr di farina",
+   "50 gr di zucchero",
    "1 cucchiaino di lievito per dolci",
-   "burro per la cottura"
+   "1 pizzico di sale",
+   "1 pizzico di cannella",
+   "1 uovo",
+   "220 ml di latte",
+   "20 gr di burro",
+   "2 mele"
   ],
   "data": "2026-12-24",
-  "minuti": 40,
+  "minuti": 25,
   "porzioni": 12
  },
- "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/": {
-  "titolo": "Perché mangiare pane e olio a merenda fa bene",
-  "frasi": [
-   "La merenda della nonna, fatta di pane e olio, si riconferma essere la migliore merenda da offrire ai nostri bimbi."
-  ],
-  "data": "2026-12-24"
- },
- "https://www.salepepe.it/ricette/dolci-dessert/crepes-crema-ricotta/": {
-  "titolo": "Crepes alla crema di ricotta",
+ "https://www.gustoblog.it/2023/05/05/crepes-vegane": {
+  "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
   "ingredienti": [
-   "120 g di Farina",
-   "1 Uova",
-   "Lievito in polvere",
-   "4 dl di Latte intero",
-   "4 Cucchiai di Panna per dolci",
-   "2 Cucchiai di Uvetta / uva passa / uva sultanina / uva secca",
-   "300 g di Ricotta",
-   "Arancia scorza candita",
-   "Cannella",
-   "Vaniglia",
-   "3 Cucchiai di Zucchero a velo",
-   "Olio di oliva"
+   "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
+   "100 g di farina di riso",
+   "100 ml di latte di riso",
+   "100 ml di acqua",
+   "1 pizzico di sale o 1 cucchiaio di zucchero"
   ],
   "data": "2026-12-24"
  },
@@ -2132,53 +2007,6 @@
   "minuti": 30,
   "porzioni": 2
  },
- "https://blog.giallozafferano.it/studentiaifornelli/ricetta-crepes-vegane-al-cacao/": {
-  "titolo": "CREPES VEGAN AL CACAO Senza Burro,Uova E Zucchero",
-  "ingredienti": [
-   "300 ml latte di soia",
-   "100 g farina",
-   "30 g cacao amaro in polvere",
-   "frutta fresca per guarnire (mirtilli, lamponi, fragole...)",
-   "yogurt vegetale (o spalmabile)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 30,
-  "porzioni": 8
- },
- "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/": {
-  "titolo": "PASTA FREDDA CON LENTICCHIE",
-  "ingredienti": [
-   "300 g mezze maniche rigate",
-   "1 barattolo di lenticchie da 400 g",
-   "30 pomodorini",
-   "peperoncino",
-   "50 g formaggio pecorino",
-   "4 cucchiai olio d'oliva",
-   "foglie di basilico",
-   "sale"
-  ],
-  "data": "2026-12-24",
-  "porzioni": 4
- },
- "https://blog.giallozafferano.it/atavolacontea/ricetta-crepes-senza-uova/": {
-  "titolo": "CREPES (crespelle) SENZA UOVA E SENZA LATTOSIO",
-  "frasi": [
-   "in caso di intolleranza al lattosio o di ospiti vegani è possibile sostituirlo con una bevanda vegetale come soia o mandorle"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-con-fagioli-e-verdure/": {
-  "titolo": "Pasta fredda con fagioli e verdure",
-  "ingredienti": [
-   "150 g pasta corta",
-   "100 g fagioli borlotti in scatola",
-   "2 zucchine",
-   "1 cipolla rossa fresca",
-   "3 cucchiai olio extravergine d'oliva",
-   "q.b. sale"
-  ],
-  "data": "2026-12-24"
- },
  "https://blog.giallozafferano.it/studentiaifornelli/ricetta-spaghetti-con-pomodorini-e-tofu/": {
   "titolo": "SPAGHETTI CON POMODORINI E TOFU",
   "ingredienti": [
@@ -2194,112 +2022,6 @@
   "data": "2026-12-24",
   "minuti": 25,
   "porzioni": 2
- },
- "https://blog.giallozafferano.it/msp/frullato-banana-e-cacao/": {
-  "titolo": "Frullato banana e cacao con yogurt",
-  "ingredienti": [
-   "1 banana",
-   "125 ml latte di soia (senza zuccheri)",
-   "125 ml yogurt di soia (senza zuccheri)",
-   "1 cucchiaino sciroppo di agave (o di acero)",
-   "1/2 cucchiaino cacao amaro in polvere (per spolverizzare)",
-   "Punti per porzione = 1 punto WW"
-  ],
-  "data": "2026-12-24",
-  "minuti": 5,
-  "porzioni": 2
- },
- "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/": {
-  "titolo": "Crepe vegan senza glutine con crema light",
-  "ingredienti": [
-   "30 g Farina di riso",
-   "30 g Bevanda di riso s.z. o latte p.s",
-   "Q.B. q.b. Acqua frizzante",
-   "5 g Cacao amaro in polvere",
-   "Dolcificante a piacere",
-   "q.b. essenza di vaniglia",
-   "100 ml Bevanda di riso s.z. o latte p.s.",
-   "10 g Amido di mais (maizena)",
-   "dolcificante e aroma a piacere",
-   "2 fette Ananas",
-   "1 cucchiaio Sciroppo d'acero 0 o miele",
-   "A piacere Cannella in polvere"
-  ],
-  "data": "2026-12-24",
-  "minuti": 30,
-  "porzioni": 2
- },
- "https://blog.giallozafferano.it/ledolcezzedimammanene/ricetta-pancake-alle-mele-con-noci-e-miele/": {
-  "titolo": "PANCAKE ALLE MELE CON NOCI E MIELE",
-  "ingredienti": [
-   "115 g latte",
-   "100 g farina 00",
-   "30 g zucchero",
-   "10 g olio di semi di girasole",
-   "1 uovo",
-   "1 cucchiaino lievito in polvere per dolci",
-   "1 cucchiaino cannella in polvere",
-   "1 cucchiaio succo di limone",
-   "1 mela (circa 100 grammi)",
-   "q.b. miele millefiori (a piacere)",
-   "q.b. gherigli di noci (a piacere)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 10,
-  "porzioni": 2
- },
- "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/": {
-  "titolo": "Pancake al kefir e banane",
-  "ingredienti": [
-   "2 banane (piccole mature)",
-   "1 uovo",
-   "1 cucchiaino cannella",
-   "110 g kefir di latte",
-   "90 g farina per dolci senza glutine (io ho usato più Gusto)",
-   "1 cucchiaino lievito i polvere per dolci",
-   "30 g gocce di cioccolato",
-   "50 g noci (sgusciate)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 15,
-  "porzioni": 6
- },
- "https://www.vegolosi.it/ricette-vegane/crepes-vegane/": {
-  "titolo": "Crepes vegane dolci e salate: la ricetta base",
-  "ingredienti": [
-   "140 g di farina di integrale",
-   "350 ml di latte di soia",
-   "un pizzico di sale",
-   "30 g di zucchero di canna (solo per la versione dolce)",
-   "olio di semi",
-   "Padella antiaderente di 20 cm di diametro"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 4
- },
- "https://blog.giallozafferano.it/studentiaifornelli/pasta-fredda-con-fagioli-e-tonno/": {
-  "titolo": "Pasta fredda con fagioli e tonno",
-  "ingredienti": [
-   "320 g di pasta corta",
-   "160 g di tonno all’olio di oliva",
-   "150 g di fagioli borlotti precotti",
-   "150 g di formaggio tipo Asiago",
-   "100 g di pomodorini ciliegino"
-  ],
-  "data": "2026-12-24"
- },
- "https://www.misya.info/ricetta/pane-guttiau.htm": {
-  "titolo": "Pane guttiau",
-  "ingredienti": [
-   "150 gr di pane carasau",
-   "olio di oliva",
-   "sale",
-   "rosmarino"
-  ],
-  "data": "2026-12-24",
-  "minuti": 5,
-  "porzioni": 4
  },
  "https://www.cookist.it/pancake-alle-mele-la-ricetta-del-dolce-dal-gusto-delicato/": {
   "titolo": "Pancake alle mele: la ricetta del dolce dal gusto delicato",
@@ -2321,6 +2043,13 @@
   "minuti": 15,
   "porzioni": 2
  },
+ "https://www.donnaglamour.it/idee-per-una-colazione-vegana/benessere/": {
+  "titolo": "Colazione vegana: 5 idee per una colazione gustosa",
+  "frasi": [
+   "Un'idea golosa per una colazione vegana è lo yogurt di soia con l'aggiunta di frutta fresca di stagione tagliata a cubetti."
+  ],
+  "data": "2026-12-24"
+ },
  "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/": {
   "titolo": "Pasta fredda vegana con tofu e pomodorini: cremosa, fresca e pronta in pochi minuti",
   "ingredienti": [
@@ -2337,166 +2066,29 @@
   "minuti": 18,
   "porzioni": 3
  },
- "https://www.gustoblog.it/2023/05/05/crepes-vegane": {
-  "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
+ "https://blog.giallozafferano.it/renatabriano/carciofi-crudi-in-insalata/": {
+  "titolo": "Carciofi crudi in insalata",
   "ingredienti": [
-   "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
-   "100 g di farina di riso",
-   "100 ml di latte di riso",
-   "100 ml di acqua",
-   "1 pizzico di sale o 1 cucchiaio di zucchero"
+   "2 carciofi",
+   "1 limone",
+   "50 g parmigiano Reggiano DOP",
+   "sale e pepe",
+   "olio extravergine"
   ],
   "data": "2026-12-24"
  },
- "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/": {
-  "titolo": "Pancake alla banana",
+ "https://www.gustoblog.it/2016/04/06/insalata-spinaci-crudi-pere-ricetta-leggera": {
+  "titolo": "Insalata di spinaci crudi e pere",
   "ingredienti": [
-   "banane 2",
-   "uova 2",
-   "zucchero 100 g",
-   "latte 500 ml",
-   "farina 400 g",
-   "lievito per dolci 0,5 bustina",
-   "cannella in polvere",
-   "burro",
-   "banane",
-   "cioccolato in scaglie",
-   "miele"
-  ],
-  "data": "2026-12-24",
-  "minuti": 21,
-  "porzioni": 10
- },
- "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html": {
-  "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
-  "ingredienti": [
-   "50 ml latte",
-   "90 g yogurt greco",
-   "5 g lievito per dolci",
-   "1 uovo medio",
-   "100 g banana matura",
-   "100 g farina di riso",
-   "sciroppo d'acero",
-   "2 cucchiai olio di arachide"
-  ],
-  "data": "2026-12-24",
-  "minuti": 15
- },
- "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/": {
-  "titolo": "PASTA CECI E SPINACI Veloce e Vegana",
-  "ingredienti": [
-   "160 g pasta corta",
-   "1 cipolla dorata",
-   "200 g ceci cotti",
-   "50 ml passata di pomodoro",
-   "50 g spinaci in foglie",
-   "q.b. olio extravergine d'oliva",
-   "q.b. sale fino"
-  ],
-  "data": "2026-12-24",
-  "minuti": 25,
-  "porzioni": 2
- },
- "https://www.dissapore.com/ricette/crepes-senza-uova-con-banane-caramellate-ricetta/": {
-  "titolo": "Crêpes senza uova con banane caramellate",
-  "ingredienti": [
-   "Farina 0 120 g",
-   "Latte intero 270 g",
-   "Olio evo 1 Cucchiaio",
-   "Zucchero di canna grezzo 2 Cucchiai",
-   "Sale 1 Pizzico",
-   "Burro 30 g",
-   "Zucchero di canna grezzo 80 g",
-   "Banana 2",
-   "Lime succo 2 Cucchiai",
-   "Sale 1 Pizzico",
-   "Yogurt greco 200 g",
-   "Cocco rapè 2 Cucchiai",
-   "Lime non trattato 1"
+   "400 g spinaci crudi in foglie",
+   "1 pera soda e matura",
+   "50 g gherigli di noce",
+   "50 g scaglie di grana",
+   "olio extravergine",
+   "succo di limone",
+   "sale e pepe"
   ],
   "data": "2026-12-24"
- },
- "https://www.melarossa.it/?p=126855": {
-  "titolo": "Pasta fredda con pomodori secchi, cannellini e limone",
-  "ingredienti": [
-   "280 g tortiglioni",
-   "240 g cannellini (già lessati)",
-   "2 limone ((per la scorza grattugiata))",
-   "80 g pomodori secchi",
-   "2 cucchiai di aceto di mele",
-   "4 cucchiai d'olio extravergine di oliva",
-   "sale (q.b.)",
-   "pepe (q.b.)",
-   "timo fresco (q.b.)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 4
- },
- "https://blog.giallozafferano.it/incucinaconlucy/ricetta-pasta-fredda-con-ceci-pomodorini-e-olive/": {
-  "titolo": "Pasta fredda con ceci pomodorini e olive",
-  "ingredienti": [
-   "240 g pasta",
-   "20 olive nere",
-   "12 pomodorini datterini",
-   "250 g ceci in scatola (già lessati e sgocciolati)",
-   "10 capperi sotto sale",
-   "q.b. sale",
-   "q.b. pepe nero"
-  ],
-  "data": "2026-12-24",
-  "minuti": 26,
-  "porzioni": 3
- },
- "https://primochef.it/pancake-alle-mele/ricette/": {
-  "titolo": "Pancake alle mele",
-  "ingredienti": [
-   "2 Uova",
-   "50 g Zucchero semolato",
-   "50 ml Latte intero",
-   "30 ml Olio di semi",
-   "150 g Farina 00",
-   "1/2 bustina Lievito per dolci",
-   "100 g Mele",
-   "1/2 cucchiaino Cannella in polvere (facoltativa)",
-   "q.b. Olio di semi",
-   "q.b. Sciroppo d'acero"
-  ],
-  "data": "2026-12-24",
-  "porzioni": 4
- },
- "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-ricotta/": {
-  "titolo": "Pancake alla ricotta",
-  "ingredienti": [
-   "uova 2",
-   "ricotta 250 g",
-   "latte 100 ml",
-   "zucchero 40 g",
-   "farina 00 100 g",
-   "lievito per dolci 8 g",
-   "burro"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 10
- },
- "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/": {
-  "titolo": "Pasta e fagioli fredda",
-  "ingredienti": [
-   "160 g pasta",
-   "230 g fagioli borlotti in scatola",
-   "1 carota",
-   "1 costa sedano",
-   "Mezza cipolla",
-   "rucola (a piacere)",
-   "olio extravergine d'oliva",
-   "sale",
-   "pepe"
-  ],
-  "data": "2026-12-24",
-  "minuti": 25,
-  "porzioni": 2,
-  "kcal_dichiarate": 222
  },
  "https://blog.giallozafferano.it/chezbibia/ricetta-pasta-e-ceci-estiva/": {
   "titolo": "Pasta e ceci estiva",
@@ -2513,83 +2105,120 @@
   "minuti": 20,
   "porzioni": 4
  },
- "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/": {
-  "titolo": "Pasta e ceci cremosa con ceci in scatola",
+ "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/": {
+  "titolo": "Perché mangiare pane e olio a merenda fa bene",
+  "frasi": [
+   "La merenda della nonna, fatta di pane e olio, si riconferma essere la migliore merenda da offrire ai nostri bimbi."
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-ricotta/": {
+  "titolo": "Pancake alla ricotta",
   "ingredienti": [
-   "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
-   "600 g ceci in scatola (peso sgocciolato)",
-   "1 l brodo vegetale (caldo)",
-   "1 cipolla (piccola)",
-   "1 spicchio aglio",
-   "1 rametto rosmarino",
-   "20 g concentrato di pomodoro",
-   "3 cucchiai olio extravergine d'oliva",
+   "uova 2",
+   "ricotta 250 g",
+   "latte 100 ml",
+   "zucchero 40 g",
+   "farina 00 100 g",
+   "lievito per dolci 8 g",
+   "burro"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 10
+ },
+ "https://blog.giallozafferano.it/annatorte/insalata-spinaci-mele-e-noci/": {
+  "titolo": "INSALATA SPINACI MELE E NOCI",
+  "ingredienti": [
+   "200 g spinaci",
+   "1 mela Granny Smith",
+   "50 g gherigli di noci",
+   "70 g Grana Padano DOP",
+   "2 pizzichi sale",
+   "2 cucchiai olio extravergine"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.melarossa.it/?p=8130": {
+  "titolo": "Insalata di spinaci",
+  "ingredienti": [
+   "250 g spinacino",
+   "30 g parmigiano reggiano a scaglie",
+   "4 noci (o 12 pinoli)",
+   "1 pera kaiser (o abate)",
+   "1 cucchiaio aceto balsamico",
+   "1 cucchiaio olio extravergine",
+   "sale"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/incucinaconlucy/ricetta-pasta-fredda-con-ceci-pomodorini-e-olive/": {
+  "titolo": "Pasta fredda con ceci pomodorini e olive",
+  "ingredienti": [
+   "240 g pasta",
+   "20 olive nere",
+   "12 pomodorini datterini",
+   "250 g ceci in scatola (già lessati e sgocciolati)",
+   "10 capperi sotto sale",
    "q.b. sale",
    "q.b. pepe nero"
   ],
   "data": "2026-12-24",
-  "minuti": 35,
-  "porzioni": 4
+  "minuti": 26,
+  "porzioni": 3
  },
- "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/": {
-  "titolo": "Dieta delle gallette di riso per dimagrire subito: menù",
+ "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/": {
+  "titolo": "Pasta ceci e pomodorini",
+  "ingredienti": [
+   "200 g pomodorini ciliegino",
+   "160 g mezze maniche rigate",
+   "100 g ceci in scatola (sgocciolati)",
+   "1 spicchio aglio",
+   "q.b. olio extravergine d'oliva",
+   "q.b. sale",
+   "Qualche foglia basilico"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/atavolacontea/ricetta-crepes-senza-uova/": {
+  "titolo": "CREPES (crespelle) SENZA UOVA E SENZA LATTOSIO",
   "frasi": [
-   "un cucchiaio di marmellata di frutta o formaggio a pasta dura magro"
+   "in caso di intolleranza al lattosio o di ospiti vegani è possibile sostituirlo con una bevanda vegetale come soia o mandorle"
   ],
   "data": "2026-12-24"
  },
- "https://www.cookist.it/crepes-alle-mele-ricetta/": {
-  "titolo": "Crêpes alle mele: la ricetta del dessert semplice e delizioso",
+ "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/": {
+  "titolo": "PASTA CECI E SPINACI Veloce e Vegana",
   "ingredienti": [
-   "Farina, 150 gr",
-   "Zucchero, 30 gr",
-   "Latte, 250 ml",
-   "Uova, 2",
-   "Mele, 3",
-   "Zucchero, 2 cucchiai",
-   "Cannella in polvere, 1 cucchiaino",
-   "Confettura di albicocche, q.b.",
-   "Zucchero a velo, q.b.",
-   "Burro, q.b."
-  ],
-  "data": "2026-12-24",
-  "minuti": 45,
-  "porzioni": 8
- },
- "https://www.misya.info/ricetta/pancakes-alle-mele.htm": {
-  "titolo": "Pancakes alle mele",
-  "ingredienti": [
-   "200 gr di farina",
-   "50 gr di zucchero",
-   "1 cucchiaino di lievito per dolci",
-   "1 pizzico di sale",
-   "1 pizzico di cannella",
-   "1 uovo",
-   "220 ml di latte",
-   "20 gr di burro",
-   "2 mele"
+   "160 g pasta corta",
+   "1 cipolla dorata",
+   "200 g ceci cotti",
+   "50 ml passata di pomodoro",
+   "50 g spinaci in foglie",
+   "q.b. olio extravergine d'oliva",
+   "q.b. sale fino"
   ],
   "data": "2026-12-24",
   "minuti": 25,
-  "porzioni": 12
+  "porzioni": 2
  },
- "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/": {
-  "titolo": "Pancake alla banana",
+ "https://www.misya.info/ricetta/pancake-alla-ricotta.htm": {
+  "titolo": "Pancake alla ricotta",
   "ingredienti": [
-   "1 banana (matura, pari a 130 g di polpa)",
-   "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
-   "35 ml latte (vaccino o vegetale)",
-   "1 uovo (medio)",
-   "1 pizzico cannella in polvere",
-   "1/2 cucchiaino scorza di limone (grattugiata)",
-   "1 cucchiaino lievito in polvere per dolci",
-   "1 filo olio di semi di girasole (oppure una noce di burro)",
-   "q.b. sciroppo di acero"
+   "2 uova",
+   "200 ml di latte",
+   "200 gr di ricotta",
+   "100 gr di zucchero",
+   "200 gr di farina 00",
+   "1 biccia di limone grattugiata",
+   "1 cucchiaino di lievito per dolci",
+   "burro per la cottura"
   ],
   "data": "2026-12-24",
-  "minuti": 15,
-  "porzioni": 2,
-  "kcal_dichiarate": 238
+  "minuti": 40,
+  "porzioni": 12
  },
  "https://www.buttalapasta.it/ricette/ricetta-pancakes-di-noci-e-mele/27912/": {
   "titolo": "Pancakes di noci e mele",
@@ -2612,5 +2241,491 @@
   "minuti": 20,
   "porzioni": 9,
   "kcal_dichiarate": 295
+ },
+ "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/": {
+  "titolo": "PASTA FREDDA CON LENTICCHIE",
+  "ingredienti": [
+   "300 g mezze maniche rigate",
+   "1 barattolo di lenticchie da 400 g",
+   "30 pomodorini",
+   "peperoncino",
+   "50 g formaggio pecorino",
+   "4 cucchiai olio d'oliva",
+   "foglie di basilico",
+   "sale"
+  ],
+  "data": "2026-12-24",
+  "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/studentiaifornelli/ricetta-crepes-vegane-al-cacao/": {
+  "titolo": "CREPES VEGAN AL CACAO Senza Burro,Uova E Zucchero",
+  "ingredienti": [
+   "300 ml latte di soia",
+   "100 g farina",
+   "30 g cacao amaro in polvere",
+   "frutta fresca per guarnire (mirtilli, lamponi, fragole...)",
+   "yogurt vegetale (o spalmabile)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 30,
+  "porzioni": 8
+ },
+ "https://www.misya.info/ricetta/pasta-e-fagioli-e-pomodorini.htm": {
+  "titolo": "Pasta e fagioli e pomodorini",
+  "ingredienti": [
+   "450 gr di fagioli cannellini già cotti",
+   "320 gr di pasta tipo gnocchetti sardi",
+   "400 gr di pomodorini",
+   "1/2 cipolla",
+   "prezzemolo",
+   "basilico",
+   "sale",
+   "pepe",
+   "olio di oliva extravergine"
+  ],
+  "data": "2026-12-24",
+  "minuti": 40,
+  "porzioni": 4
+ },
+ "https://www.vegolosi.it/ricette-vegane/crepes-vegane/": {
+  "titolo": "Crepes vegane dolci e salate: la ricetta base",
+  "ingredienti": [
+   "140 g di farina di integrale",
+   "350 ml di latte di soia",
+   "un pizzico di sale",
+   "30 g di zucchero di canna (solo per la versione dolce)",
+   "olio di semi",
+   "Padella antiaderente di 20 cm di diametro"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/": {
+  "titolo": "Pancake alla banana",
+  "ingredienti": [
+   "banane 2",
+   "uova 2",
+   "zucchero 100 g",
+   "latte 500 ml",
+   "farina 400 g",
+   "lievito per dolci 0,5 bustina",
+   "cannella in polvere",
+   "burro",
+   "banane",
+   "cioccolato in scaglie",
+   "miele"
+  ],
+  "data": "2026-12-24",
+  "minuti": 21,
+  "porzioni": 10
+ },
+ "https://blog.giallozafferano.it/msp/frullato-banana-e-cacao/": {
+  "titolo": "Frullato banana e cacao con yogurt",
+  "ingredienti": [
+   "1 banana",
+   "125 ml latte di soia (senza zuccheri)",
+   "125 ml yogurt di soia (senza zuccheri)",
+   "1 cucchiaino sciroppo di agave (o di acero)",
+   "1/2 cucchiaino cacao amaro in polvere (per spolverizzare)",
+   "Punti per porzione = 1 punto WW"
+  ],
+  "data": "2026-12-24",
+  "minuti": 5,
+  "porzioni": 2
+ },
+ "https://www.dissapore.com/ricette/crepes-senza-uova-con-banane-caramellate-ricetta/": {
+  "titolo": "Crêpes senza uova con banane caramellate",
+  "ingredienti": [
+   "Farina 0 120 g",
+   "Latte intero 270 g",
+   "Olio evo 1 Cucchiaio",
+   "Zucchero di canna grezzo 2 Cucchiai",
+   "Sale 1 Pizzico",
+   "Burro 30 g",
+   "Zucchero di canna grezzo 80 g",
+   "Banana 2",
+   "Lime succo 2 Cucchiai",
+   "Sale 1 Pizzico",
+   "Yogurt greco 200 g",
+   "Cocco rapè 2 Cucchiai",
+   "Lime non trattato 1"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.misya.info/ricetta/pane-guttiau.htm": {
+  "titolo": "Pane guttiau",
+  "ingredienti": [
+   "150 gr di pane carasau",
+   "olio di oliva",
+   "sale",
+   "rosmarino"
+  ],
+  "data": "2026-12-24",
+  "minuti": 5,
+  "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/": {
+  "titolo": "Crepe vegan senza glutine con crema light",
+  "ingredienti": [
+   "30 g Farina di riso",
+   "30 g Bevanda di riso s.z. o latte p.s",
+   "Q.B. q.b. Acqua frizzante",
+   "5 g Cacao amaro in polvere",
+   "Dolcificante a piacere",
+   "q.b. essenza di vaniglia",
+   "100 ml Bevanda di riso s.z. o latte p.s.",
+   "10 g Amido di mais (maizena)",
+   "dolcificante e aroma a piacere",
+   "2 fette Ananas",
+   "1 cucchiaio Sciroppo d'acero 0 o miele",
+   "A piacere Cannella in polvere"
+  ],
+  "data": "2026-12-24",
+  "minuti": 30,
+  "porzioni": 2
+ },
+ "https://www.cookist.it/crepes-alle-mele-ricetta/": {
+  "titolo": "Crêpes alle mele: la ricetta del dessert semplice e delizioso",
+  "ingredienti": [
+   "Farina, 150 gr",
+   "Zucchero, 30 gr",
+   "Latte, 250 ml",
+   "Uova, 2",
+   "Mele, 3",
+   "Zucchero, 2 cucchiai",
+   "Cannella in polvere, 1 cucchiaino",
+   "Confettura di albicocche, q.b.",
+   "Zucchero a velo, q.b.",
+   "Burro, q.b."
+  ],
+  "data": "2026-12-24",
+  "minuti": 45,
+  "porzioni": 8
+ },
+ "https://primochef.it/pancake-alle-mele/ricette/": {
+  "titolo": "Pancake alle mele",
+  "ingredienti": [
+   "2 Uova",
+   "50 g Zucchero semolato",
+   "50 ml Latte intero",
+   "30 ml Olio di semi",
+   "150 g Farina 00",
+   "1/2 bustina Lievito per dolci",
+   "100 g Mele",
+   "1/2 cucchiaino Cannella in polvere (facoltativa)",
+   "q.b. Olio di semi",
+   "q.b. Sciroppo d'acero"
+  ],
+  "data": "2026-12-24",
+  "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/studentiaifornelli/pasta-fredda-con-fagioli-e-tonno/": {
+  "titolo": "Pasta fredda con fagioli e tonno",
+  "ingredienti": [
+   "320 g di pasta corta",
+   "160 g di tonno all’olio di oliva",
+   "150 g di fagioli borlotti precotti",
+   "150 g di formaggio tipo Asiago",
+   "100 g di pomodorini ciliegino"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.agriturismi.it/blog/?p=909": {
+  "titolo": "Insalata golosa",
+  "ingredienti": [
+   "100 g rucola fresca",
+   "2 pere Williams",
+   "8 noci",
+   "60 g scaglie di parmigiano reggiano",
+   "sale e pepe",
+   "olio extravergine",
+   "aceto balsamico"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/inventaricette/banana-pancakes-con-ricotta/": {
+  "titolo": "Banana pancakes con ricotta",
+  "ingredienti": [
+   "1 Uova",
+   "175 g Farina 00",
+   "120 g Banane (Mature)",
+   "125 g Ricotta",
+   "160 g Acqua (160-170 g)",
+   "2 cucchiai Olio di semi di girasole",
+   "1 cucchiaio Zucchero (Io di canna muscovado)",
+   "1 cucchiaio Miele",
+   "1 1/2 bustina Lievito in polvere per dolci"
+  ],
+  "data": "2026-12-24",
+  "minuti": 15,
+  "porzioni": 18
+ },
+ "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/": {
+  "titolo": "Pasta e fagioli fredda",
+  "ingredienti": [
+   "160 g pasta",
+   "230 g fagioli borlotti in scatola",
+   "1 carota",
+   "1 costa sedano",
+   "Mezza cipolla",
+   "rucola (a piacere)",
+   "olio extravergine d'oliva",
+   "sale",
+   "pepe"
+  ],
+  "data": "2026-12-24",
+  "minuti": 25,
+  "porzioni": 2,
+  "kcal_dichiarate": 222
+ },
+ "https://www.salepepe.it/ricette/dolci-dessert/crepes-crema-ricotta/": {
+  "titolo": "Crepes alla crema di ricotta",
+  "ingredienti": [
+   "120 g di Farina",
+   "1 Uova",
+   "Lievito in polvere",
+   "4 dl di Latte intero",
+   "4 Cucchiai di Panna per dolci",
+   "2 Cucchiai di Uvetta / uva passa / uva sultanina / uva secca",
+   "300 g di Ricotta",
+   "Arancia scorza candita",
+   "Cannella",
+   "Vaniglia",
+   "3 Cucchiai di Zucchero a velo",
+   "Olio di oliva"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html": {
+  "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
+  "ingredienti": [
+   "50 ml latte",
+   "90 g yogurt greco",
+   "5 g lievito per dolci",
+   "1 uovo medio",
+   "100 g banana matura",
+   "100 g farina di riso",
+   "sciroppo d'acero",
+   "2 cucchiai olio di arachide"
+  ],
+  "data": "2026-12-24",
+  "minuti": 15
+ },
+ "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/": {
+  "titolo": "Pasta e ceci cremosa con ceci in scatola",
+  "ingredienti": [
+   "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+   "600 g ceci in scatola (peso sgocciolato)",
+   "1 l brodo vegetale (caldo)",
+   "1 cipolla (piccola)",
+   "1 spicchio aglio",
+   "1 rametto rosmarino",
+   "20 g concentrato di pomodoro",
+   "3 cucchiai olio extravergine d'oliva",
+   "q.b. sale",
+   "q.b. pepe nero"
+  ],
+  "data": "2026-12-24",
+  "minuti": 35,
+  "porzioni": 4
+ },
+ "https://www.colavita.it/en/blogs/ricette/insalata-di-rucola-pera-parmigiano-e-glassa-classica": {
+  "titolo": "Rocket, pear and parmesan Salad with Original Glaze",
+  "ingredienti": [
+   "1 manciata di rucola",
+   "1 pera Williams rossa",
+   "mezzo limone",
+   "30 g parmigiano reggiano",
+   "1 cucchiaio olio extravergine",
+   "1 cucchiaino glassa di aceto balsamico"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-autunnale-con-pere-noci-e-formaggio-pronta-in-10-minuti/": {
+  "titolo": "Insalata autunnale con pere, noci e formaggio: pronta in 10 minuti",
+  "ingredienti": [
+   "150 g misticanza, spinacino o insalata verde",
+   "100 g radicchio rosso",
+   "2 pere",
+   "80 g scaglie di parmigiano",
+   "50 g gherigli di noce",
+   "olio extravergine",
+   "sale e pepe",
+   "succo di limone",
+   "2 cucchiai miele"
+  ],
+  "data": "2026-12-24",
+  "minuti": 10
+ },
+ "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-con-fagioli-e-verdure/": {
+  "titolo": "Pasta fredda con fagioli e verdure",
+  "ingredienti": [
+   "150 g pasta corta",
+   "100 g fagioli borlotti in scatola",
+   "2 zucchine",
+   "1 cipolla rossa fresca",
+   "3 cucchiai olio extravergine d'oliva",
+   "q.b. sale"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/ledolcezzedimammanene/ricetta-pancake-alle-mele-con-noci-e-miele/": {
+  "titolo": "PANCAKE ALLE MELE CON NOCI E MIELE",
+  "ingredienti": [
+   "115 g latte",
+   "100 g farina 00",
+   "30 g zucchero",
+   "10 g olio di semi di girasole",
+   "1 uovo",
+   "1 cucchiaino lievito in polvere per dolci",
+   "1 cucchiaino cannella in polvere",
+   "1 cucchiaio succo di limone",
+   "1 mela (circa 100 grammi)",
+   "q.b. miele millefiori (a piacere)",
+   "q.b. gherigli di noci (a piacere)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 10,
+  "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/vickyart/ricetta-pancake-alle-noci-pronti-in-5-minuti/": {
+  "titolo": "PANCAKE alle NOCI pronti in 5 minuti",
+  "ingredienti": [
+   "80 g noci",
+   "70 g farina (quella che preferisci)",
+   "1 uovo",
+   "30 g zucchero",
+   "2 cucchiai olio di semi",
+   "1 cucchiaino lievito in polvere per dolci",
+   "200 ml acqua",
+   "1 pizzico sale"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 10
+ },
+ "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/": {
+  "titolo": "Pancake al kefir e banane",
+  "ingredienti": [
+   "2 banane (piccole mature)",
+   "1 uovo",
+   "1 cucchiaino cannella",
+   "110 g kefir di latte",
+   "90 g farina per dolci senza glutine (io ho usato più Gusto)",
+   "1 cucchiaino lievito i polvere per dolci",
+   "30 g gocce di cioccolato",
+   "50 g noci (sgusciate)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 15,
+  "porzioni": 6
+ },
+ "https://www.tn.camcom.it/sites/default/files/uploads/accademiadimpresa/images/enogastronomia/RicettaAmbletiFortaieAllaRicottaDiCapraEMiele.pdf": {
+  "titolo": "Ambleti (fortaie) alla ricotta di capra e miele",
+  "ingredienti": [
+   "5 uova",
+   "1 l latte",
+   "250 g farina",
+   "limone",
+   "grappa",
+   "1 kg ricotta di capra",
+   "100 g miele",
+   "200 g noci"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/": {
+  "titolo": "Dieta delle gallette di riso per dimagrire subito: menù",
+  "frasi": [
+   "un cucchiaio di marmellata di frutta o formaggio a pasta dura magro"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/": {
+  "titolo": "Crepes 2 ingredienti",
+  "ingredienti": [
+   "100 g farina 00",
+   "250 ml latte di riso (o latte di soia)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 17,
+  "porzioni": 10,
+  "kcal_dichiarate": 44
+ },
+ "https://www.melarossa.it/?p=126855": {
+  "titolo": "Pasta fredda con pomodori secchi, cannellini e limone",
+  "ingredienti": [
+   "280 g tortiglioni",
+   "240 g cannellini (già lessati)",
+   "2 limone ((per la scorza grattugiata))",
+   "80 g pomodori secchi",
+   "2 cucchiai di aceto di mele",
+   "4 cucchiai d'olio extravergine di oliva",
+   "sale (q.b.)",
+   "pepe (q.b.)",
+   "timo fresco (q.b.)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 4
+ },
+ "https://www.salepepe.it/ricette/primi/pasta-secca/penne-o-pennette/pasta-farro-lenticchie-pomodorini/": {
+  "titolo": "La pasta di farro con lenticchie e pomodorini",
+  "ingredienti": [
+   "Q.b. Pepe",
+   "500 Grammi Pomodorini ciliegia",
+   "Q.b. Sale",
+   "1 Cipolla",
+   "150 Grammi Lenticchie secche",
+   "Q.b. Olio di oliva extravergine",
+   "1 Mazzetto Prezzemolo",
+   "Q.b. Ricotta dura",
+   "2 Acciughe o alici",
+   "1 Spicchio Aglio"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/vaipinacucina/insalata-di-spinaci-noci-e-parmigiano/": {
+  "titolo": "Insalata di spinaci noci e parmigiano",
+  "ingredienti": [
+   "160 g spinaci freschi",
+   "50 g noci",
+   "60 g parmigiano Reggiano DOP a scaglie",
+   "30 ml olio extravergine",
+   "10 g senape dolce",
+   "sale"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-carciofi/": {
+  "titolo": "INSALATA DI CARCIOFI",
+  "ingredienti": [
+   "6 carciofi",
+   "80 g parmigiano Reggiano DOP",
+   "1 limone",
+   "prezzemolo",
+   "olio extravergine",
+   "sale",
+   "pepe"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/": {
+  "titolo": "Pasta fredda con ceci, pomodorini e olive",
+  "ingredienti": [
+   "350 gr di pasta (fusilli o penne)",
+   "1 scatola di ceci",
+   "50 gr di olive nere snocciolate",
+   "200 gr di pomodorini",
+   "Sale q.b.",
+   "Pepe q.b.",
+   "4 cucchiai di olio di oliva",
+   "Basilico fresco q.b."
+  ],
+  "data": "2026-12-24",
+  "minuti": 10,
+  "porzioni": 4,
+  "kcal_dichiarate": 400
  }
 }

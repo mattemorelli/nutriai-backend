@@ -76,3 +76,13 @@ def test_il_latte_di_soia_nello_spuntino_non_supera_200_g():
     r = next(r for r in cat.ricette if r.riga['name'] == 'Latte di soia con fiocchi di mais')
     soia = next(F(str(i['grams'])) for i in r.ingredienti if i['food_id'] == 'latte_soia_it')
     assert soia * rp.limiti_fattore(w, r, 'spuntino')[1] <= 200 * rp.R.FATTORE_SCALA
+
+
+def test_sfoglia_e_pangrattato_si_sommano_come_nel_giudice(settimana):
+    # BR-C11 e BR-C13: torta pasqualina con 158 g fra uova e sfoglia, due piatti insieme con 53 g di pangrattato.
+    cat = settimana[1]
+    torta = next(r for r in cat.ricette if r.riga['name'] == 'Torta pasqualina')
+    grammi = {i['food_id']: F(str(i['grams'])) for i in torta.ingredienti}
+    assert rp.somme_ricetta(cat, torta)['uova'] == grammi['uovo_grande_it'] + grammi['172738']
+    sarde = next(r for r in cat.ricette if r.riga['name'] == 'Sardine gratinate veloci')
+    assert rp.somme_ricetta(cat, sarde)['pangrattato'] > 0 and rp.tetto('pangrattato', 3100) == 50
