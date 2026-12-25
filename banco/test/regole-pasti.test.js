@@ -95,3 +95,33 @@ test('il latte senza lattosio esce solo a chi è intollerante, mai a chi è alle
   assert.equal(con('allergia'), true);
   assert.equal(con('intolleranza', 'allergia'), true);
 });
+
+test('piatti speciali solo a chi ne ha bisogno, al massimo tre colazioni con pancake', () => {
+  const speciale = (nome, o, p = persona) => {
+    const piano = giornata(colazione(o));
+    piano.giorni[0].pasti[0].piatti[0].nome = nome;
+    return criteri(piano, p).includes('piatto_speciale_a_tutti');
+  };
+  const con = (...categorie) => ({...persona, vincoli:categorie.map(categoria => ({categoria, tipo:'intolleranza', severita:'assoluto'}))});
+  assert.equal(speciale('Yogurt', {yogurt_soia_it:200}), true);
+  assert.equal(speciale('Yogurt', {yogurt_soia_it:200}, con('lattosio')), false);
+  assert.equal(speciale('Latte', {latte_mandorla_it:200}, con('lattosio')), true);
+  assert.equal(speciale('Latte', {latte_mandorla_it:200}, con('lattosio', 'soia')), false);
+  assert.equal(speciale('Pancake con farina di riso', {farina_riso_it:50, uovo_grande_it:50}), true);
+  assert.equal(speciale('Pancake con farina di riso', {farina_riso_it:50, uovo_grande_it:50}, con('glutine')), false);
+  assert.equal(speciale('Crêpes vegane', {farina_00_it:50, latte_soia_it:100}, con('lattosio')), true);
+  assert.equal(speciale('Crêpes vegane', {farina_00_it:50, latte_soia_it:100}, {...persona, dieta:'vegano'}), false);
+  const piano = n => ({...giornata(), giorni:Array.from({length:n}, (_, i) => {
+    const p = colazione({farina_00_it:50, uovo_grande_it:50, latte_ps_it:100});
+    p.piatti[0].nome = 'Pancake alla banana';
+    return {giorno:i+1, pasti:[p]};
+  })});
+  assert.equal(criteri(piano(3)).includes('troppi_pancake'), false);
+  assert.equal(criteri(piano(4)).includes('troppi_pancake'), true);
+});
+test('mai due piatti col pangrattato nello stesso pasto', () => {
+  const p = giornata(pranzo({'169736':90, pangrattato_it:20}));
+  assert.equal(criteri(p).includes('due_piatti_col_pangrattato'), false);
+  p.giorni[0].pasti[0].piatti.push({dish_id:'altro', nome:'Altro', ingredienti:cibo({pangrattato_it:10})});
+  assert.equal(criteri(p).includes('due_piatti_col_pangrattato'), true);
+});

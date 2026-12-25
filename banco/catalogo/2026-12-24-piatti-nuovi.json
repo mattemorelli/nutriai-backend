@@ -25514,7 +25514,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 509,
+      "conteggio": 503,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -45726,7 +45726,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "inverno"
         },
         {
           "alt_dish_id": null,
@@ -46078,7 +46078,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "inverno"
         },
         {
           "alt_dish_id": null,
@@ -46594,7 +46594,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "inverno"
         },
         {
           "alt_dish_id": null,
@@ -46653,7 +46653,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "inverno"
         },
         {
           "alt_dish_id": null,
@@ -46667,7 +46667,7 @@
           "cucina": "europea",
           "famiglia": "neutra",
           "fonti_sicurezza": null,
-          "freddo": false,
+          "freddo": true,
           "freddo_stimato": false,
           "ha_amido": true,
           "ha_proteina": true,
@@ -46712,7 +46712,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "estate"
         },
         {
           "alt_dish_id": null,
@@ -46726,7 +46726,7 @@
           "cucina": "europea",
           "famiglia": "neutra",
           "fonti_sicurezza": null,
-          "freddo": false,
+          "freddo": true,
           "freddo_stimato": false,
           "ha_amido": true,
           "ha_proteina": true,
@@ -46771,7 +46771,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "estate"
         },
         {
           "alt_dish_id": null,
@@ -46785,7 +46785,7 @@
           "cucina": "europea",
           "famiglia": "neutra",
           "fonti_sicurezza": null,
-          "freddo": false,
+          "freddo": true,
           "freddo_stimato": false,
           "ha_amido": true,
           "ha_proteina": true,
@@ -46830,7 +46830,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "estate"
         },
         {
           "alt_dish_id": null,
@@ -46844,7 +46844,7 @@
           "cucina": "europea",
           "famiglia": "neutra",
           "fonti_sicurezza": null,
-          "freddo": false,
+          "freddo": true,
           "freddo_stimato": false,
           "ha_amido": true,
           "ha_proteina": true,
@@ -46889,7 +46889,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "estate"
         },
         {
           "alt_dish_id": null,
@@ -46903,7 +46903,7 @@
           "cucina": "europea",
           "famiglia": "neutra",
           "fonti_sicurezza": null,
-          "freddo": false,
+          "freddo": true,
           "freddo_stimato": false,
           "ha_amido": true,
           "ha_proteina": true,
@@ -46950,7 +46950,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "estate"
         },
         {
           "alt_dish_id": null,
@@ -47009,64 +47009,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": false,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": false,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": false,
-          "health_score": 8.4,
-          "id": "f911192b-814e-5499-a49c-d3db82d92a34",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Riso e patate",
-          "name_en": "Rice and potato soup",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 30,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea"
-          ],
-          "ruolo_primario": "base_amidacea",
-          "salsa_industriale": false,
-          "steps": [
-            "Sbuccia le patate e tagliale a dadini di 1 cm, così cuociono nello stesso tempo del riso.",
-            "Trita la cipolla fine e falla appassire nell'olio per 3 min, finché diventa trasparente.",
-            "Unisci patate e rosmarino e falli insaporire 3 min, perché le patate prendano il gusto del fondo.",
-            "Copri con acqua calda e cuoci 6 min, così le patate iniziano ad ammorbidirsi prima del riso.",
-            "Aggiungi il riso e cuoci 15 min mescolando spesso, perché l'amido tende ad attaccarsi al fondo.",
-            "Completa con il prezzemolo tritato a fuoco spento, così resta verde e profumato."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Peel the potatoes and dice them into 1 cm cubes, so they cook in the same time as the rice.",
-            "Finely chop the onion and soften it in the oil for 3 min, until it turns translucent.",
-            "Add the potatoes and rosemary and cook for 3 min, so the potatoes take on the flavour of the base.",
-            "Cover with hot water and cook for 6 min, so the potatoes start softening before the rice.",
-            "Add the rice and cook for 15 min, stirring often, because the starch tends to stick to the bottom.",
-            "Finish with chopped parsley off the heat, so it stays green and fragrant."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": false,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "inverno"
         },
         {
           "alt_dish_id": null,
@@ -49288,13 +49231,13 @@
           "ha_amido": true,
           "ha_proteina": true,
           "health_score": 7.4,
-          "id": "56700c61-dfd1-58dc-a080-569250bc69e0",
+          "id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
           "meal_slot": "colazione",
           "mercati": [
             "it"
           ],
-          "name": "Pancake senza glutine e senza lattosio",
-          "name_en": "Gluten-free and lactose-free pancakes",
+          "name": "Pancake con farina di riso e latte di soia",
+          "name_en": "Pancakes with rice flour and soy milk",
           "note_conservazione": null,
           "note_ingredienti": null,
           "occasione": "quotidiano",
@@ -49624,64 +49567,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": true,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 9.0,
-          "id": "5be211d4-bd12-5060-b570-3ec53b1432be",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta fredda con lenticchie e pomodorini",
-          "name_en": "Cold pasta with lentils and cherry tomatoes",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
-            "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
-            "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
-            "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
-            "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
-            "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
-            "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
-            "Add the pasta to the lentils with hand-torn basil and mix well before serving."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "estate"
         },
         {
           "alt_dish_id": null,
@@ -50483,177 +50369,6 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": true,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 8.9,
-          "id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta fredda con borlotti, carote e rucola",
-          "name_en": "Cold pasta with borlotti beans, carrots and rocket",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
-            "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
-            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-            "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-            "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
-            "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
-            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-            "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": true,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 8.9,
-          "id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta fredda con cannellini, pomodorini e limone",
-          "name_en": "Cold pasta with cannellini beans, cherry tomatoes and lemon",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
-            "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
-            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-            "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-            "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
-            "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
-            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-            "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": true,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 8.7,
-          "id": "5875c610-b217-5278-a06e-b3a898a3537e",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta fredda con tofu, pomodorini e olive",
-          "name_en": "Cold pasta with tofu, cherry tomatoes and olives",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
-            "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
-            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-            "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-            "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
-            "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
-            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-            "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
           "stagione_piatto": "sempre"
         },
         {
@@ -51531,7 +51246,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": false,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "inverno"
         },
         {
           "alt_dish_id": null,
@@ -51942,235 +51657,7 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": false,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 9.0,
-          "id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta senza glutine fredda con lenticchie e pomodorini",
-          "name_en": "Cold gluten-free pasta with lentils and cherry tomatoes",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
-            "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
-            "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
-            "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
-            "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
-            "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
-            "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
-            "Add the pasta to the lentils with hand-torn basil and mix well before serving."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": false,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 8.9,
-          "id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta senza glutine fredda con borlotti, carote e rucola",
-          "name_en": "Cold gluten-free pasta with borlotti beans, carrots and rocket",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
-            "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
-            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-            "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-            "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
-            "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
-            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-            "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": false,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 8.9,
-          "id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta senza glutine fredda con cannellini, pomodorini e limone",
-          "name_en": "Cold gluten-free pasta with cannellini beans, cherry tomatoes and lemon",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
-            "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
-            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-            "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-            "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
-            "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
-            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-            "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
-          "stagione_piatto": "sempre"
-        },
-        {
-          "alt_dish_id": null,
-          "attrezzi": [],
-          "attrezzi_da_controllare": false,
-          "attrezzi_stimato": false,
-          "base_amidacea": false,
-          "contiene_frutta_secca": false,
-          "contiene_glutine": false,
-          "contiene_lattosio": false,
-          "cucina": "europea",
-          "famiglia": "neutra",
-          "fonti_sicurezza": null,
-          "freddo": true,
-          "freddo_stimato": false,
-          "ha_amido": true,
-          "ha_proteina": true,
-          "health_score": 8.7,
-          "id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
-          "meal_slot": "primo",
-          "mercati": [
-            "it"
-          ],
-          "name": "Pasta senza glutine fredda con tofu, pomodorini e olive",
-          "name_en": "Cold gluten-free pasta with tofu, cherry tomatoes and olives",
-          "note_conservazione": null,
-          "note_ingredienti": null,
-          "occasione": "quotidiano",
-          "paese": "italia",
-          "prep_min": 15,
-          "profilo": "neutro",
-          "ruoli_coperti": [
-            "base_amidacea",
-            "proteina_principale",
-            "verdura"
-          ],
-          "ruolo_primario": "proteina_principale",
-          "salsa_industriale": false,
-          "steps": [
-            "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-            "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
-            "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
-            "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-            "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
-          ],
-          "steps_detailed_at": null,
-          "steps_en": [
-            "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-            "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
-            "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
-            "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-            "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
-          ],
-          "steps_en_backup": null,
-          "tecnica": "semplice",
-          "trasportabile": true,
-          "stagione_piatto": "sempre"
+          "stagione_piatto": "estate"
         },
         {
           "alt_dish_id": null,
@@ -52280,6 +51767,173 @@
           "steps_en_backup": null,
           "tecnica": "semplice",
           "trasportabile": true,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": true,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.8,
+          "id": "bcd54995-5920-5058-8139-1150bca669cb",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt con avena e banana",
+          "name_en": "Yogurt with oats and banana",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "frutta"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola lo yogurt per 1 min, così torna cremoso.",
+            "Unisci l'avena e lasciala 3 min, perché assorbe un po' di yogurt e si ammorbidisce.",
+            "Taglia la banana a pezzetti, che dolcificano senza zucchero.",
+            "Aggiungi la banana alla fine, così resta soda e chiara.",
+            "Mangia subito, perché tagliata la banana diventa scura in poco tempo."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Stir the yogurt for 1 min, so it turns creamy again.",
+            "Add the oats and leave them for 3 min, because they absorb some yogurt and soften.",
+            "Cut the banana into small pieces, which sweeten without sugar.",
+            "Add the banana last, so it stays firm and pale.",
+            "Eat at once, because cut banana turns brown quickly."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "79b9cc8e-7b6c-5fd0-af07-6a68763c4b81",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Yogurt con fiocchi di mais",
+          "name_en": "Yogurt with corn flakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 5,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Mescola lo yogurt per 1 min, così torna cremoso.",
+            "Versalo in una tazza larga, perché i fiocchi devono restare in superficie.",
+            "Assaggia lo yogurt prima di aggiungere altro, perché quello non zuccherato è già gradevole con i fiocchi.",
+            "Aggiungi i fiocchi di mais solo al momento di mangiare, perché bagnati perdono croccantezza.",
+            "Mescola dal basso solo una parte, così gli altri fiocchi restano asciutti."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Stir the yogurt for 1 min, so it turns creamy again.",
+            "Pour it into a wide bowl, because the flakes must stay on the surface.",
+            "Taste the yogurt before adding anything, because the unsweetened kind already works with the flakes.",
+            "Add the corn flakes only when you are about to eat, because once wet they lose their crunch.",
+            "Stir up only a part from the bottom, so the other flakes stay dry."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
+          "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": false,
+          "contiene_glutine": false,
+          "contiene_lattosio": true,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": true,
+          "ha_proteina": false,
+          "health_score": 7.5,
+          "id": "8ec2f993-e492-5750-9bfd-831550d5e4b7",
+          "meal_slot": "spuntino",
+          "mercati": [
+            "it"
+          ],
+          "name": "Latte con fiocchi di mais",
+          "name_en": "Milk with corn flakes",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 3,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "latticino",
+            "base_amidacea"
+          ],
+          "ruolo_primario": "latticino",
+          "salsa_industriale": false,
+          "steps": [
+            "Togli il latte dal frigorifero qualche minuto prima, così non è troppo freddo.",
+            "Versa il latte in una tazza larga, freddo o appena tiepido come preferisci.",
+            "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+            "Aggiungi metà dei fiocchi e mangiali, così restano croccanti.",
+            "Unisci gli altri fiocchi alla fine, perché nel latte si ammorbidiscono in fretta."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Take the milk out of the fridge a few minutes earlier, so it is not too cold.",
+            "Pour the milk into a wide cup, cold or just warm as you prefer.",
+            "Weigh the corn flakes, because by eye it is easy to use too many.",
+            "Add half of the flakes and eat them, so they stay crisp.",
+            "Add the remaining flakes at the end, because they soften quickly in the milk."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": false,
           "stagione_piatto": "sempre"
         }
       ]
@@ -53009,7 +52663,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 1968,
+      "conteggio": 1923,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -60588,36 +60242,6 @@
           "grams": 12
         },
         {
-          "dish_id": "f911192b-814e-5499-a49c-d3db82d92a34",
-          "food_id": "168877",
-          "grams": 90
-        },
-        {
-          "dish_id": "f911192b-814e-5499-a49c-d3db82d92a34",
-          "food_id": "170028",
-          "grams": 180
-        },
-        {
-          "dish_id": "f911192b-814e-5499-a49c-d3db82d92a34",
-          "food_id": "170000",
-          "grams": 30
-        },
-        {
-          "dish_id": "f911192b-814e-5499-a49c-d3db82d92a34",
-          "food_id": "rosmarino_it",
-          "grams": 1
-        },
-        {
-          "dish_id": "f911192b-814e-5499-a49c-d3db82d92a34",
-          "food_id": "prezzemolo_it",
-          "grams": 3
-        },
-        {
-          "dish_id": "f911192b-814e-5499-a49c-d3db82d92a34",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
           "dish_id": "6305872e-8a81-5e6c-9207-8d7aa3606dc3",
           "food_id": "168877",
           "grams": 90
@@ -61548,27 +61172,27 @@
           "grams": 5
         },
         {
-          "dish_id": "56700c61-dfd1-58dc-a080-569250bc69e0",
+          "dish_id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
           "food_id": "farina_riso_it",
           "grams": 88
         },
         {
-          "dish_id": "56700c61-dfd1-58dc-a080-569250bc69e0",
+          "dish_id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
           "food_id": "uovo_grande_it",
           "grams": 60
         },
         {
-          "dish_id": "56700c61-dfd1-58dc-a080-569250bc69e0",
+          "dish_id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
           "food_id": "latte_soia_it",
           "grams": 100
         },
         {
-          "dish_id": "56700c61-dfd1-58dc-a080-569250bc69e0",
+          "dish_id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
           "food_id": "banana_it",
           "grams": 90
         },
         {
-          "dish_id": "56700c61-dfd1-58dc-a080-569250bc69e0",
+          "dish_id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
           "food_id": "171413",
           "grams": 7
         },
@@ -61699,31 +61323,6 @@
         },
         {
           "dish_id": "48643d48-fa12-54fe-8f6f-63893748f29e",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
-          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
-          "food_id": "169736",
-          "grams": 90
-        },
-        {
-          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
-          "food_id": "lenticchie_cotte_it",
-          "grams": 150
-        },
-        {
-          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
-          "food_id": "pomodorini_it",
-          "grams": 130
-        },
-        {
-          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
-          "food_id": "basilico_it",
-          "grams": 3
-        },
-        {
-          "dish_id": "5be211d4-bd12-5060-b570-3ec53b1432be",
           "food_id": "171413",
           "grams": 12
         },
@@ -61996,96 +61595,6 @@
           "dish_id": "d1d4c41b-fe93-59a7-8aa9-8fb275623479",
           "food_id": "171413",
           "grams": 5
-        },
-        {
-          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
-          "food_id": "169736",
-          "grams": 90
-        },
-        {
-          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
-          "food_id": "fagioli_borlotti_it",
-          "grams": 150
-        },
-        {
-          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
-          "food_id": "170393",
-          "grams": 70
-        },
-        {
-          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
-          "food_id": "rucola_it",
-          "grams": 30
-        },
-        {
-          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
-          "food_id": "170000",
-          "grams": 20
-        },
-        {
-          "dish_id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
-          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
-          "food_id": "169736",
-          "grams": 90
-        },
-        {
-          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
-          "food_id": "fagioli_cannellini_it",
-          "grams": 150
-        },
-        {
-          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
-          "food_id": "pomodorini_it",
-          "grams": 120
-        },
-        {
-          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
-          "food_id": "limone_it",
-          "grams": 10
-        },
-        {
-          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
-          "food_id": "basilico_it",
-          "grams": 3
-        },
-        {
-          "dish_id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
-          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
-          "food_id": "169736",
-          "grams": 90
-        },
-        {
-          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
-          "food_id": "172475",
-          "grams": 100
-        },
-        {
-          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
-          "food_id": "pomodorini_it",
-          "grams": 130
-        },
-        {
-          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
-          "food_id": "169094",
-          "grams": 20
-        },
-        {
-          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
-          "food_id": "prezzemolo_it",
-          "grams": 3
-        },
-        {
-          "dish_id": "5875c610-b217-5278-a06e-b3a898a3537e",
-          "food_id": "171413",
-          "grams": 12
         },
         {
           "dish_id": "b87c5258-afbd-5eb0-a042-ac76fb8a9bd8",
@@ -62718,121 +62227,6 @@
           "grams": 12
         },
         {
-          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
-          "food_id": "168899",
-          "grams": 90
-        },
-        {
-          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
-          "food_id": "lenticchie_cotte_it",
-          "grams": 150
-        },
-        {
-          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
-          "food_id": "pomodorini_it",
-          "grams": 130
-        },
-        {
-          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
-          "food_id": "basilico_it",
-          "grams": 3
-        },
-        {
-          "dish_id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
-          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
-          "food_id": "168899",
-          "grams": 90
-        },
-        {
-          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
-          "food_id": "fagioli_borlotti_it",
-          "grams": 150
-        },
-        {
-          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
-          "food_id": "170393",
-          "grams": 70
-        },
-        {
-          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
-          "food_id": "rucola_it",
-          "grams": 30
-        },
-        {
-          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
-          "food_id": "170000",
-          "grams": 20
-        },
-        {
-          "dish_id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
-          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
-          "food_id": "168899",
-          "grams": 90
-        },
-        {
-          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
-          "food_id": "fagioli_cannellini_it",
-          "grams": 150
-        },
-        {
-          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
-          "food_id": "pomodorini_it",
-          "grams": 120
-        },
-        {
-          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
-          "food_id": "limone_it",
-          "grams": 10
-        },
-        {
-          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
-          "food_id": "basilico_it",
-          "grams": 3
-        },
-        {
-          "dish_id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
-          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
-          "food_id": "168899",
-          "grams": 90
-        },
-        {
-          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
-          "food_id": "172475",
-          "grams": 100
-        },
-        {
-          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
-          "food_id": "pomodorini_it",
-          "grams": 130
-        },
-        {
-          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
-          "food_id": "169094",
-          "grams": 20
-        },
-        {
-          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
-          "food_id": "prezzemolo_it",
-          "grams": 3
-        },
-        {
-          "dish_id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
-          "food_id": "171413",
-          "grams": 12
-        },
-        {
           "dish_id": "6efc9401-f665-5533-bbff-01c7b7fe762a",
           "food_id": "pane_senza_glutine_it",
           "grams": 54
@@ -62851,6 +62245,41 @@
           "dish_id": "e1008481-9048-5d0c-93db-fa262f93ed01",
           "food_id": "171413",
           "grams": 8
+        },
+        {
+          "dish_id": "bcd54995-5920-5058-8139-1150bca669cb",
+          "food_id": "171284",
+          "grams": 140
+        },
+        {
+          "dish_id": "bcd54995-5920-5058-8139-1150bca669cb",
+          "food_id": "avena_it",
+          "grams": 25
+        },
+        {
+          "dish_id": "bcd54995-5920-5058-8139-1150bca669cb",
+          "food_id": "banana_it",
+          "grams": 90
+        },
+        {
+          "dish_id": "79b9cc8e-7b6c-5fd0-af07-6a68763c4b81",
+          "food_id": "171284",
+          "grams": 160
+        },
+        {
+          "dish_id": "79b9cc8e-7b6c-5fd0-af07-6a68763c4b81",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 32
+        },
+        {
+          "dish_id": "8ec2f993-e492-5750-9bfd-831550d5e4b7",
+          "food_id": "latte_ps_it",
+          "grams": 200
+        },
+        {
+          "dish_id": "8ec2f993-e492-5750-9bfd-831550d5e4b7",
+          "food_id": "fiocchi_mais_sg_it",
+          "grams": 45
         }
       ]
     },

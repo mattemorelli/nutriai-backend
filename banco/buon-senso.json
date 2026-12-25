@@ -1940,6 +1940,16 @@
   }
  },
  "regole_pasti": {
+  "pancake_max_settimana": 3,
+  "solo_per_chi_evita": {
+   "latte_soia_it": ["latte"],
+   "yogurt_soia_it": ["latte"],
+   "tofu_it": ["latte"],
+   "172475": ["latte"],
+   "tempeh_it": ["latte"],
+   "2705391": ["latte"],
+   "latte_mandorla_it": ["latte", "soia"]
+  },
   "_fonti": "ufficiale = CREA, Dossier Linee guida 2017, cap. 10 (ripartizione dei pasti) e SINU, LARN, Standard quantitativi delle porzioni 2024. adattamento = scelta nostra approvata da Matteo il 24/12/2026 (dati/notte/REGOLE-PASTI.md).",
   "percentuali": {
    "ufficiale": {

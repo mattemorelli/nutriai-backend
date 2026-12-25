@@ -653,20 +653,20 @@
   },
   "168899": {
     "data_osservazione": "2026-12-24",
-    "eur_per_g": 0.00583,
+    "eur_per_g": 0.00531463,
     "eur_per_kg": 5.83,
     "fonte": "Topfarmacia",
-    "normalizzazione": 1,
+    "normalizzazione": 0.9116,
     "prodotto": "Barilla penne rigate senza glutine 400 g a 2,33 euro",
     "url": "https://www.topfarmacia.it/p-barilla-penne-rigate-senza-glutine-400g",
     "nota": "Prezzo di mezzo fra tre negozi italiani in rete (4,78, 5,83 e 6,23 euro al kg)."
   },
   "2705391": {
     "data_osservazione": "2026-12-24",
-    "eur_per_g": 0.00149,
+    "eur_per_g": 0.00135828,
     "eur_per_kg": 1.49,
     "fonte": "Trovaprezzi",
-    "normalizzazione": 1,
+    "normalizzazione": 0.9116,
     "prodotto": "Granarolo Accadì parzialmente scremato senza lattosio, 6 confezioni da 1 L a 8,94 euro",
     "url": "https://www.trovaprezzi.it/prezzo_altri-alimentari_6_latte_senza_lattosio.aspx",
     "nota": "Un litro contato come un chilo; spedizione esclusa."

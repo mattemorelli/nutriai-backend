@@ -2,10 +2,11 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 
 import pytest
 
-from quadrio_gen import regole_pasti
+from quadrio_gen import piatto_normale, regole_pasti
 from quadrio_gen.catalogo import ricette_riservate
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -120,3 +121,52 @@ def test_un_alimento_nuovo_viene_solo_da_una_scheda_ufficiale():
     for fid, scheda in (('pasta_inventata_it', a), ('168899', {**a, 'fonte': 'https://example.org'}), ('168899', {**a, 'categorie': ['boh']})):
         with pytest.raises(ValueError):
             modulo.alimento(fid, scheda, colonne, codici)
+
+
+CHI = piatto_normale.TABELLA
+NETTO = lambda *cc: {'vincoli': [V(c, 'intolleranza') for c in cc]}
+
+
+def test_ogni_piatto_e_componente_dice_per_chi_e():
+    assert set(CHI['piatti']) == {d['id'] for d in PIATTI.values()} | {d['id'] for d in FOTO['dishes']['righe']}
+    assert set(CHI['componenti_colazione']) == {f for f, r in CIBI.items() if r.get('componente_colazione')}
+    assert {i: r['per'] for i, r in CHI['alimenti'].items() if i in regole_pasti.REGOLE['solo_per_chi_evita']} == regole_pasti.REGOLE['solo_per_chi_evita']
+    di_piatto = {}
+    for r in FOTO['dish_ingredients']['righe']:
+        di_piatto.setdefault(r['dish_id'], set()).add(r['food_id'])
+    for i, r in CHI['piatti'].items():
+        for f in di_piatto[i] & set(CHI['alimenti']):
+            assert set(CHI['alimenti'][f]['per']) <= set(r['per']), r['nome']
+
+
+def test_a_chi_mangia_di_tutto_nessun_piatto_speciale():
+    riservati = {CHI['piatti'][i]['nome'] for i in piatto_normale.piatti_riservati({'vincoli': []})}
+    assert {'Yogurt di soia', 'Cereali con latte di mandorla', 'Pancake con farina di riso', 'Pasta senza glutine e piselli'} <= riservati
+    assert not {'Pancake alla banana', 'Yogurt con avena e banana', 'Riso e piselli', 'Gallette di riso'} & riservati
+    leggero = {'vincoli': [{'categoria': 'lattosio', 'tipo': 'non_gradito', 'severita': 'preferibile'}]}
+    assert piatto_normale.evita(leggero) == set()
+    assert 'latte_soia_it' in regole_pasti.alimenti_esclusi(CIBI, {}, leggero)
+
+
+@pytest.mark.parametrize('profilo, si, no', [
+    (NETTO('lattosio'), ['Yogurt di soia'], ['Cereali con latte di mandorla', 'Pancake con farina di riso e latte di soia', 'Crêpes vegane al cacao con banana']),
+    (NETTO('lattosio', 'soia'), ['Cereali con latte di mandorla'], ['Pancake con farina di riso']),
+    (NETTO('glutine'), ['Pancake con farina di riso'], ['Crêpes vegane di riso con banana', 'Yogurt di soia']),
+    (NETTO('glutine', 'latte'), ['Pancake con farina di riso e latte di soia'], ['Crêpes vegane di riso con banana']),
+    ({'dieta': 'vegano'}, ['Crêpes vegane al cacao con banana', 'Yogurt di soia'], ['Crêpes vegane di riso con banana'])])
+def test_un_piatto_speciale_esce_solo_se_servono_tutte_le_condizioni(profilo, si, no):
+    riservati = {CHI['piatti'][i]['nome'] for i in piatto_normale.piatti_riservati(profilo)}
+    assert not riservati & set(si) and set(no) <= riservati
+
+
+def test_nessun_nome_resta_monco_senza_le_parole_senza_glutine():
+    for nome in [d['name'] for d in FOTO['dishes']['righe']] + [f['name_it'] for f in CIBI.values()] + ['Pancake senza glutine e senza lattosio']:
+        corto = regole_pasti.SENZA_GLUTINE.sub('', nome)
+        assert corto and not re.search(r'\b(e|con|di|senza)$|\b(e|con) e\b|\(\)', corto), nome
+    assert regole_pasti.SENZA_GLUTINE.sub('', 'Pancake senza glutine e senza lattosio') == 'Pancake senza lattosio'
+
+
+def test_i_primi_freddi_non_sono_sempre():
+    for p in OVERLAY['piatti']:
+        if p['meal_slot'] == 'primo' and (p['freddo'] or 'fredda' in p['name'] or p['name'].startswith('Insalata di riso')):
+            assert p['freddo'] and p['stagione_piatto'] == 'estate', p['name']

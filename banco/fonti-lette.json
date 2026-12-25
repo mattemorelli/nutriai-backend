@@ -31,6 +31,19 @@
   "data": "2026-12-24",
   "porzioni": 3
  },
+ "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-carciofi/": {
+  "titolo": "INSALATA DI CARCIOFI",
+  "ingredienti": [
+   "6 carciofi",
+   "80 g parmigiano Reggiano DOP",
+   "1 limone",
+   "prezzemolo",
+   "olio extravergine",
+   "sale",
+   "pepe"
+  ],
+  "data": "2026-12-24"
+ },
  "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-riso-tonno-e-fagioli/": {
   "titolo": "INSALATA DI RISO TONNO E FAGIOLI",
   "ingredienti": [
@@ -72,6 +85,65 @@
   "data": "2026-12-24",
   "minuti": 40,
   "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/amarelabuonacucina/pasta-con-crema-cannellini-pecorino/": {
+  "titolo": "Pasta con crema di cannellini e pecorino",
+  "ingredienti": [
+   "200 g Pasta (formato a scelta)",
+   "200 g Fagioli cannellini (già cotti)",
+   "40 g Pecorino romano",
+   "1 Scalogno",
+   "30 g Olio extravergine d'oliva",
+   "q.b. Sale",
+   "q.b. Pepe"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/annacreazioniincucina/pasta-con-crema-di-fagioli-cannellini/": {
+  "titolo": "PASTA CON CREMA DI FAGIOLI CANNELLINI",
+  "ingredienti": [
+   "250 g di fagioli cannellini già cotti",
+   "250 g di pasta (pappardelle, pasta mista, gramigna, etc)",
+   "5 cucchiai di olio extravergine di oliva",
+   "100 ml di acqua (200 ml se i fagioli sono senza liquido di cottura)",
+   "2 spicchi di aglio",
+   "1 ciuffo di prezzemolo",
+   "sale quanto basta"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 3
+ },
+ "https://blog.giallozafferano.it/annal/pasta-e-lenticchie/": {
+  "titolo": "Pasta e lenticchie",
+  "ingredienti": [
+   "400 g Lenticchie secche",
+   "400 g Pasta tipo ditalini",
+   "1 Pomodoro pelato",
+   "1 costa Sedano",
+   "1 Cipolla piccola",
+   "3 cucchiai Passata di pomodoro",
+   "q.b. Olio extravergine d'oliva",
+   "q.b. Sale",
+   "q.b. Pepe"
+  ],
+  "data": "2026-12-25",
+  "minuti": 75,
+  "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/annatorte/insalata-spinaci-mele-e-noci/": {
+  "titolo": "INSALATA SPINACI MELE E NOCI",
+  "ingredienti": [
+   "200 g spinaci",
+   "1 mela Granny Smith",
+   "50 g gherigli di noci",
+   "70 g Grana Padano DOP",
+   "2 pizzichi sale",
+   "2 cucchiai olio extravergine"
+  ],
+  "data": "2026-12-24"
  },
  "https://blog.giallozafferano.it/annatorte/riso-basmati-pollo-e-piselli-in-insalata/": {
   "titolo": "Riso basmati pollo e piselli in insalata",
@@ -140,6 +212,13 @@
   "minuti": 30,
   "porzioni": 2
  },
+ "https://blog.giallozafferano.it/atavolacontea/ricetta-crepes-senza-uova/": {
+  "titolo": "CREPES (crespelle) SENZA UOVA E SENZA LATTOSIO",
+  "frasi": [
+   "in caso di intolleranza al lattosio o di ospiti vegani è possibile sostituirlo con una bevanda vegetale come soia o mandorle"
+  ],
+  "data": "2026-12-24"
+ },
  "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/": {
   "titolo": "OVERNIGHT OATS BANANA",
   "ingredienti": [
@@ -159,6 +238,40 @@
   "minuti": 15,
   "porzioni": 1,
   "kcal_dichiarate": 573
+ },
+ "https://blog.giallozafferano.it/atavolacontea/ricetta-porridge-overnight-oats-alle-noci/": {
+  "titolo": "Porridge Fiocchi di Avena con le NOCI",
+  "ingredienti": [
+   "50 g fiocchi di avena",
+   "100 ml latte di mandorle (acqua o latte vaccino o bevanda vegetale)",
+   "1 cucchiaino miele (o sciroppo di acero)",
+   "120 g yogurt greco 0% di grassi",
+   "20 g noci (tritate finissime o farina di noci)",
+   "100 g yogurt greco 0% di grassi (alla vaniglia)",
+   "30 g noci (a pezzetti grossolani)",
+   "noci (a piacere)",
+   "miele (facoltativo)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 2,
+  "kcal_dichiarate": 315
+ },
+ "https://blog.giallozafferano.it/atavolacontea/ricetta-yogurt-fiocchi-avena-banana-cioccolato/": {
+  "titolo": "YOGURT E FIOCCHI DI AVENA BANANA E CIOCCOLATO",
+  "ingredienti": [
+   "30 g fiocchi di avena",
+   "1/2 banana",
+   "1 pizzico cannella in polvere (o vaniglia)",
+   "100 ml acqua",
+   "1 cucchiaino miele (o sciroppo di acero)",
+   "150 g yogurt greco 0% di grassi",
+   "30 g cioccolato fondente",
+   "granella di nocciole (o altra frutta secca)"
+  ],
+  "data": "2026-12-25",
+  "porzioni": 1,
+  "kcal_dichiarate": 512
  },
  "https://blog.giallozafferano.it/azuccherozero/ragu-di-lenticchie-light-e-veloce/": {
   "titolo": "Ragù di lenticchie light e veloce | vegan ricco di gusto",
@@ -205,6 +318,21 @@
   "data": "2026-12-24",
   "minuti": 30,
   "porzioni": 1
+ },
+ "https://blog.giallozafferano.it/chezbibia/ricetta-pasta-e-ceci-estiva/": {
+  "titolo": "Pasta e ceci estiva",
+  "ingredienti": [
+   "350 g pasta",
+   "150 g ceci (precotti)",
+   "200 g pomodorini",
+   "50 g olive",
+   "rucola",
+   "olio extravergine d'oliva",
+   "sale"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 4
  },
  "https://blog.giallozafferano.it/cosacucinoggi/porridge-cremoso-mela-e-cannella/": {
   "titolo": "Porridge cremoso mela e cannella con Monsieur Cuisine",
@@ -291,6 +419,20 @@
   "minuti": 10,
   "porzioni": 2
  },
+ "https://blog.giallozafferano.it/cucinavistamare/pasta-con-crema-di-ceci/": {
+  "titolo": "Pasta con crema di ceci",
+  "ingredienti": [
+   "320 g Fusilli",
+   "250 g Ceci (già lessati)",
+   "1 spicchio Aglio",
+   "q.b. Rosmarino",
+   "q.b. Olio extravergine d'oliva",
+   "q.b. Sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 4
+ },
  "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-ceci-e-zucchine/": {
   "titolo": "Pasta fredda ceci e zucchine",
   "ingredienti": [
@@ -305,6 +447,33 @@
   "minuti": 45,
   "porzioni": 2
  },
+ "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-con-fagioli-e-verdure/": {
+  "titolo": "Pasta fredda con fagioli e verdure",
+  "ingredienti": [
+   "150 g pasta corta",
+   "100 g fagioli borlotti in scatola",
+   "2 zucchine",
+   "1 cipolla rossa fresca",
+   "3 cucchiai olio extravergine d'oliva",
+   "q.b. sale"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/": {
+  "titolo": "Pasta ceci e pomodorini",
+  "ingredienti": [
+   "200 g pomodorini ciliegino",
+   "160 g mezze maniche rigate",
+   "100 g ceci in scatola (sgocciolati)",
+   "1 spicchio aglio",
+   "q.b. olio extravergine d'oliva",
+   "q.b. sale",
+   "Qualche foglia basilico"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 2
+ },
  "https://blog.giallozafferano.it/cuordiricetta/ricetta-fichi-ripieni-di-noci-e-ricoperti-di-cioccolato/": {
   "titolo": "Fichi ripieni di noci e ricoperti di cioccolato",
   "ingredienti": [
@@ -315,6 +484,26 @@
   "data": "2026-12-24",
   "minuti": 15,
   "porzioni": 12
+ },
+ "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/": {
+  "titolo": "Crepe vegan senza glutine con crema light",
+  "ingredienti": [
+   "30 g Farina di riso",
+   "30 g Bevanda di riso s.z. o latte p.s",
+   "Q.B. q.b. Acqua frizzante",
+   "5 g Cacao amaro in polvere",
+   "Dolcificante a piacere",
+   "q.b. essenza di vaniglia",
+   "100 ml Bevanda di riso s.z. o latte p.s.",
+   "10 g Amido di mais (maizena)",
+   "dolcificante e aroma a piacere",
+   "2 fette Ananas",
+   "1 cucchiaio Sciroppo d'acero 0 o miele",
+   "A piacere Cannella in polvere"
+  ],
+  "data": "2026-12-24",
+  "minuti": 30,
+  "porzioni": 2
  },
  "https://blog.giallozafferano.it/dulcisinforno/insalata-di-riso/": {
   "titolo": "Insalata di riso",
@@ -356,6 +545,22 @@
   "minuti": 30,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/": {
+  "titolo": "Pasta fredda vegana con tofu e pomodorini: cremosa, fresca e pronta in pochi minuti",
+  "ingredienti": [
+   "300 g pasta",
+   "200 g tofu",
+   "200 g pomodorini",
+   "1 mazzetto prezzemolo",
+   "aglio",
+   "olio extravergine d'oliva",
+   "sale",
+   "50 g olive"
+  ],
+  "data": "2026-12-24",
+  "minuti": 18,
+  "porzioni": 3
+ },
  "https://blog.giallozafferano.it/gessincucina/ricetta-pasta-con-piselli-e-crema-di-ricotta-alla-menta/": {
   "titolo": "Pasta con piselli e crema di ricotta alla menta",
   "ingredienti": [
@@ -387,6 +592,53 @@
   "minuti": 35,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/": {
+  "titolo": "Pancake alla banana",
+  "ingredienti": [
+   "1 banana (matura, pari a 130 g di polpa)",
+   "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
+   "35 ml latte (vaccino o vegetale)",
+   "1 uovo (medio)",
+   "1 pizzico cannella in polvere",
+   "1/2 cucchiaino scorza di limone (grattugiata)",
+   "1 cucchiaino lievito in polvere per dolci",
+   "1 filo olio di semi di girasole (oppure una noce di burro)",
+   "q.b. sciroppo di acero"
+  ],
+  "data": "2026-12-24",
+  "minuti": 15,
+  "porzioni": 2,
+  "kcal_dichiarate": 238
+ },
+ "https://blog.giallozafferano.it/incucinaconlucy/porridge-con-avena-banana-e-kiwi/": {
+  "titolo": "Porridge con avena, banana e kiwi",
+  "ingredienti": [
+   "100 g fiocchi di avena",
+   "150 ml acqua",
+   "2 cucchiai miele di acacia",
+   "1 banana",
+   "1 kiwi",
+   "150 ml latte"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/incucinaconlucy/ricetta-pasta-fredda-con-ceci-pomodorini-e-olive/": {
+  "titolo": "Pasta fredda con ceci pomodorini e olive",
+  "ingredienti": [
+   "240 g pasta",
+   "20 olive nere",
+   "12 pomodorini datterini",
+   "250 g ceci in scatola (già lessati e sgocciolati)",
+   "10 capperi sotto sale",
+   "q.b. sale",
+   "q.b. pepe nero"
+  ],
+  "data": "2026-12-24",
+  "minuti": 26,
+  "porzioni": 3
+ },
  "https://blog.giallozafferano.it/incucinaconlucy/ricetta-porridge-con-banana-e-cacao/": {
   "titolo": "Porridge con banana e cacao",
   "ingredienti": [
@@ -400,6 +652,21 @@
   "data": "2026-12-24",
   "minuti": 10,
   "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/": {
+  "titolo": "PASTA FREDDA CON LENTICCHIE",
+  "ingredienti": [
+   "300 g mezze maniche rigate",
+   "1 barattolo di lenticchie da 400 g",
+   "30 pomodorini",
+   "peperoncino",
+   "50 g formaggio pecorino",
+   "4 cucchiai olio d'oliva",
+   "foglie di basilico",
+   "sale"
+  ],
+  "data": "2026-12-24",
+  "porzioni": 4
  },
  "https://blog.giallozafferano.it/incucinaconmary/ricetta-porridge-alla-banana-e-burro-di-arachidi-cremoso-ed-energizzante/": {
   "titolo": "Porridge alla banana e burro di arachidi: cremoso ed energizzante",
@@ -418,6 +685,17 @@
   "minuti": 10,
   "porzioni": 1
  },
+ "https://blog.giallozafferano.it/incucinaconnadia/pasta-integrale-con-crema-di-ceci-e-rosmarino/": {
+  "titolo": "Pasta integrale con crema di ceci e rosmarino",
+  "ingredienti": [
+   "170 gr di pasta integrale",
+   "100 gr di ceci già cotti",
+   "1 mazzetto di rosmarino",
+   "sale q.b.",
+   "Olio EVO q.b."
+  ],
+  "data": "2026-12-25"
+ },
  "https://blog.giallozafferano.it/incucinaconpeppa/riso-con-lenticchie/": {
   "titolo": "Riso con lenticchie – primo piatto gustoso",
   "ingredienti": [
@@ -433,6 +711,23 @@
   "data": "2026-12-24",
   "minuti": 60,
   "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/inventaricette/banana-pancakes-con-ricotta/": {
+  "titolo": "Banana pancakes con ricotta",
+  "ingredienti": [
+   "1 Uova",
+   "175 g Farina 00",
+   "120 g Banane (Mature)",
+   "125 g Ricotta",
+   "160 g Acqua (160-170 g)",
+   "2 cucchiai Olio di semi di girasole",
+   "1 cucchiaio Zucchero (Io di canna muscovado)",
+   "1 cucchiaio Miele",
+   "1 1/2 bustina Lievito in polvere per dolci"
+  ],
+  "data": "2026-12-24",
+  "minuti": 15,
+  "porzioni": 18
  },
  "https://blog.giallozafferano.it/inventaricette/pasta-zucca-e-fagioli/": {
   "titolo": "PASTA ZUCCA E FAGIOLI",
@@ -451,6 +746,21 @@
   "data": "2026-12-24",
   "minuti": 30,
   "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/laciambellasenzabuco/porridge-alla-banana/": {
+  "titolo": "porridge alla banana",
+  "ingredienti": [
+   "60 g latte parzialmente scremato",
+   "40 g albume",
+   "30 g fiocchi di avena",
+   "60 g banana",
+   "q.b. gocce di cioccolato",
+   "q.b. burro di arachidi"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 1,
+  "kcal_dichiarate": 240
  },
  "https://blog.giallozafferano.it/lacucinadiloredana/ricetta-pasta-con-zucca-e-ceci/": {
   "titolo": "PASTA CON ZUCCA E CECI cremosa e squisita",
@@ -487,6 +797,25 @@
   ],
   "data": "2026-12-24",
   "minuti": 25,
+  "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/ledolcezzedimammanene/ricetta-pancake-alle-mele-con-noci-e-miele/": {
+  "titolo": "PANCAKE ALLE MELE CON NOCI E MIELE",
+  "ingredienti": [
+   "115 g latte",
+   "100 g farina 00",
+   "30 g zucchero",
+   "10 g olio di semi di girasole",
+   "1 uovo",
+   "1 cucchiaino lievito in polvere per dolci",
+   "1 cucchiaino cannella in polvere",
+   "1 cucchiaio succo di limone",
+   "1 mela (circa 100 grammi)",
+   "q.b. miele millefiori (a piacere)",
+   "q.b. gherigli di noci (a piacere)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 10,
   "porzioni": 2
  },
  "https://blog.giallozafferano.it/lericettedibea/finocchi-in-insalata-con-mela-e-noci/": {
@@ -589,6 +918,22 @@
   "minuti": 25,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/mezzestagioni/pasta-e-fagioli-cremosa-in-bianco/": {
+  "titolo": "Pasta e fagioli cremosa in bianco",
+  "ingredienti": [
+   "200 g pasta (a tubetti o mista)",
+   "250 g fagioli borlotti (precotti)",
+   "1 spicchio aglio",
+   "1 mazzetto prezzemolo",
+   "1 peperoncino (facoltativo)",
+   "q.b. sale fino",
+   "q.b. pepe",
+   "q.b. olio extravergine d'oliva"
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4
+ },
  "https://blog.giallozafferano.it/millegrammi/ricetta-insalata-di-radicchio-noci-e-pera/": {
   "titolo": "Insalata di radicchio, noci e pera",
   "ingredienti": [
@@ -603,6 +948,20 @@
   "minuti": 5,
   "porzioni": 3
  },
+ "https://blog.giallozafferano.it/msp/frullato-banana-e-cacao/": {
+  "titolo": "Frullato banana e cacao con yogurt",
+  "ingredienti": [
+   "1 banana",
+   "125 ml latte di soia (senza zuccheri)",
+   "125 ml yogurt di soia (senza zuccheri)",
+   "1 cucchiaino sciroppo di agave (o di acero)",
+   "1/2 cucchiaino cacao amaro in polvere (per spolverizzare)",
+   "Punti per porzione = 1 punto WW"
+  ],
+  "data": "2026-12-24",
+  "minuti": 5,
+  "porzioni": 2
+ },
  "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/": {
   "titolo": "Muesli con yogurt e frutta",
   "ingredienti": [
@@ -615,6 +974,24 @@
   "data": "2026-12-24",
   "minuti": 5,
   "porzioni": 1
+ },
+ "https://blog.giallozafferano.it/msp/ricetta-pasta-zucca-ceci-spinaci/": {
+  "titolo": "Pasta zucca, ceci e spinaci",
+  "ingredienti": [
+   "140 g pasta integrale",
+   "10 ml olio extravergine d'oliva (2 cucchiaini dosatori)",
+   "1 spicchio aglio",
+   "Qualche foglia salvia (o un po' di salvia secca)",
+   "400 g zucca (con tutta la buccia)",
+   "225 g ceci cotti",
+   "300 ml brodo vegetale",
+   "400 g spinaci (freschi o surgelati)",
+   "q.b. sale",
+   "Punti per porzione = 11 punti WW"
+  ],
+  "data": "2026-12-24",
+  "minuti": 30,
+  "porzioni": 2
  },
  "https://blog.giallozafferano.it/msp/yogurt-con-avena-croccante-e-frutta/": {
   "titolo": "Yogurt con avena croccante e frutta",
@@ -649,6 +1026,24 @@
   "minuti": 15,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/": {
+  "titolo": "Pasta e ceci cremosa con ceci in scatola",
+  "ingredienti": [
+   "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
+   "600 g ceci in scatola (peso sgocciolato)",
+   "1 l brodo vegetale (caldo)",
+   "1 cipolla (piccola)",
+   "1 spicchio aglio",
+   "1 rametto rosmarino",
+   "20 g concentrato di pomodoro",
+   "3 cucchiai olio extravergine d'oliva",
+   "q.b. sale",
+   "q.b. pepe nero"
+  ],
+  "data": "2026-12-24",
+  "minuti": 35,
+  "porzioni": 4
+ },
  "https://blog.giallozafferano.it/ortaggichepassionebysara/insalata-di-radicchio-rosso-ricetta/": {
   "titolo": "Insalata di radicchio rosso – antipasto light",
   "ingredienti": [
@@ -662,6 +1057,18 @@
   "minuti": 20,
   "porzioni": 4,
   "kcal_dichiarate": 103
+ },
+ "https://blog.giallozafferano.it/passionecuoca/pasta-alla-crema-di-cannellini/": {
+  "titolo": "Pasta alla crema di cannellini",
+  "ingredienti": [
+   "320 gr fusilli",
+   "1 scatola di fagioli cannellini (oppure 70 gr fagioli cannellini secchi)",
+   "1 rametto di rosmarino",
+   "1 spicchio d’aglio",
+   "3 cucchiai di olio",
+   "40 gr speck a fette"
+  ],
+  "data": "2026-12-25"
  },
  "https://blog.giallozafferano.it/patcarchia/insalata-di-riso-con-lenticchie-e-pomodorini/": {
   "titolo": "Insalata di riso con lenticchie e pomodorini",
@@ -692,6 +1099,21 @@
   "data": "2026-12-24",
   "minuti": 25,
   "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/patcarchia/pasta-con-lenticchie-in-scatola/": {
+  "titolo": "Pasta con lenticchie in scatola",
+  "ingredienti": [
+   "1 Scalogno",
+   "1 Carota",
+   "250 g Lenticchie (in scatola)",
+   "400 g Polpa di pomodoro",
+   "1 cucchiaio Olio extravergine d'oliva",
+   "1 bicchiere Acqua",
+   "150 g Ditalini"
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 3
  },
  "https://blog.giallozafferano.it/pelledipollo/ricetta-insalata-di-barbabietole-e-arance/": {
   "titolo": "Insalata di barbabietole e arance",
@@ -764,6 +1186,24 @@
   "porzioni": 2,
   "kcal_dichiarate": 217
  },
+ "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/": {
+  "titolo": "Pasta e fagioli fredda",
+  "ingredienti": [
+   "160 g pasta",
+   "230 g fagioli borlotti in scatola",
+   "1 carota",
+   "1 costa sedano",
+   "Mezza cipolla",
+   "rucola (a piacere)",
+   "olio extravergine d'oliva",
+   "sale",
+   "pepe"
+  ],
+  "data": "2026-12-24",
+  "minuti": 25,
+  "porzioni": 2,
+  "kcal_dichiarate": 222
+ },
  "https://blog.giallozafferano.it/pelledipollo/ricetta-polenta-con-ragu-di-lenticchie/": {
   "titolo": "Polenta con ragù di lenticchie",
   "ingredienti": [
@@ -824,6 +1264,33 @@
   "minuti": 40,
   "porzioni": 6
  },
+ "https://blog.giallozafferano.it/renatabriano/carciofi-crudi-in-insalata/": {
+  "titolo": "Carciofi crudi in insalata",
+  "ingredienti": [
+   "2 carciofi",
+   "1 limone",
+   "50 g parmigiano Reggiano DOP",
+   "sale e pepe",
+   "olio extravergine"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-autunnale-con-pere-noci-e-formaggio-pronta-in-10-minuti/": {
+  "titolo": "Insalata autunnale con pere, noci e formaggio: pronta in 10 minuti",
+  "ingredienti": [
+   "150 g misticanza, spinacino o insalata verde",
+   "100 g radicchio rosso",
+   "2 pere",
+   "80 g scaglie di parmigiano",
+   "50 g gherigli di noce",
+   "olio extravergine",
+   "sale e pepe",
+   "succo di limone",
+   "2 cucchiai miele"
+  ],
+  "data": "2026-12-24",
+  "minuti": 10
+ },
  "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-di-riso-venere-con-ceci-mais-olive-e-pomodorini/": {
   "titolo": "Insalata di riso venere con ceci, mais, olive e pomodorini",
   "ingredienti": [
@@ -877,6 +1344,104 @@
   "minuti": 40,
   "porzioni": 2
  },
+ "https://blog.giallozafferano.it/ricettedilibellula/ricetta-porridge-mele-noci/": {
+  "titolo": "Porridge con mele speziate e noci",
+  "ingredienti": [
+   "45 g fiocchi di avena",
+   "40 g acqua",
+   "100 g latte (latte senza lattosio o bevanda vegetale)",
+   "1 cucchiaino miele",
+   "1 cucchiaino cannella in polvere",
+   "1 mela",
+   "1 cucchiaino cannella in polvere",
+   "succo di mezzo limone",
+   "5 noci",
+   "1 cucchiaino miele",
+   "1 cucchiaino burro di arachidi"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 1
+ },
+ "https://blog.giallozafferano.it/rusyna/ricetta-frullato-proteico-con-banana-e-avena-energia-e-benessere/": {
+  "titolo": "Frullato Proteico con Banana e Avena: Energia e Benessere",
+  "ingredienti": [
+   "1 banana",
+   "40 g avena",
+   "250 g latte (a scelta opzioni vegane includono latte di soia o di mandorla)",
+   "1 cucchiaio miele",
+   "cubetti ghiaccio (a piacere)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 5,
+  "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/semplicecucinare/ricetta-pasta-e-fagioli-cannellini/": {
+  "titolo": "Pasta e fagioli cannellini",
+  "ingredienti": [
+   "350 g fagioli cannellini già lessati",
+   "280 g pasta ( in questo caso ditalini rigati )",
+   "6 pomodorini datterini",
+   "1 rametto prezzemolo",
+   "1 spicchio aglio",
+   "q.b. olio extravergine d’oliva",
+   "2 cucchiai formaggio grattugiato ( tipo Grana )",
+   "q.b. peperoncino ( facoltativo )"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 3
+ },
+ "https://blog.giallozafferano.it/studentiaifornelli/pasta-con-ceci-e-pomodorini-ricetta/": {
+  "titolo": "Pasta con ceci e pomodorini",
+  "ingredienti": [
+   "160 g di pasta corta",
+   "150 g di ceci lessati",
+   "10 pomodorini ciliegino",
+   "1 rametto di rosmarino",
+   "1 spicchio di aglio"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://blog.giallozafferano.it/studentiaifornelli/pasta-fredda-con-fagioli-e-tonno/": {
+  "titolo": "Pasta fredda con fagioli e tonno",
+  "ingredienti": [
+   "320 g di pasta corta",
+   "160 g di tonno all’olio di oliva",
+   "150 g di fagioli borlotti precotti",
+   "150 g di formaggio tipo Asiago",
+   "100 g di pomodorini ciliegino"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/studentiaifornelli/ricetta-crepes-vegane-al-cacao/": {
+  "titolo": "CREPES VEGAN AL CACAO Senza Burro,Uova E Zucchero",
+  "ingredienti": [
+   "300 ml latte di soia",
+   "100 g farina",
+   "30 g cacao amaro in polvere",
+   "frutta fresca per guarnire (mirtilli, lamponi, fragole...)",
+   "yogurt vegetale (o spalmabile)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 30,
+  "porzioni": 8
+ },
+ "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/": {
+  "titolo": "PASTA CECI E SPINACI Veloce e Vegana",
+  "ingredienti": [
+   "160 g pasta corta",
+   "1 cipolla dorata",
+   "200 g ceci cotti",
+   "50 ml passata di pomodoro",
+   "50 g spinaci in foglie",
+   "q.b. olio extravergine d'oliva",
+   "q.b. sale fino"
+  ],
+  "data": "2026-12-24",
+  "minuti": 25,
+  "porzioni": 2
+ },
  "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-con-pomodorini-e-fagioli/": {
   "titolo": "PASTA CON POMODORINI E CANNELLINI Piatto Unico 100% Vegetale",
   "ingredienti": [
@@ -888,6 +1453,22 @@
   ],
   "data": "2026-12-24",
   "minuti": 20,
+  "porzioni": 2
+ },
+ "https://blog.giallozafferano.it/studentiaifornelli/ricetta-spaghetti-con-pomodorini-e-tofu/": {
+  "titolo": "SPAGHETTI CON POMODORINI E TOFU",
+  "ingredienti": [
+   "200 g semola rimacinata di grano duro",
+   "20 g basilico",
+   "1 cucchiaino olio extravergine d'oliva",
+   "60 ml acqua",
+   "200 g pomodorini",
+   "50 g tofu vellutato (silken tofu)",
+   "q.b. olio extravergine d'oliva",
+   "sale fino (no svezzamento)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 25,
   "porzioni": 2
  },
  "https://blog.giallozafferano.it/timoelenticchie/ricetta-lenticchie-in-umido-con-polenta/": {
@@ -908,6 +1489,20 @@
   "minuti": 40,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/timoelenticchie/ricetta-porridge-alle-mele-buonissimo/": {
+  "titolo": "Porridge alle mele e noci",
+  "ingredienti": [
+   "40 g fiocchi di avena integrali",
+   "200 g latte di avena",
+   "1 pizzico sale marino integrale",
+   "1 mela Renetta",
+   "3 cucchiai yogurt greco (di soia)",
+   "3 noci"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 1
+ },
  "https://blog.giallozafferano.it/unaricciachepasticcia/ricetta-insalata-di-riso-con-ceci-e-verdure/": {
   "titolo": "Insalata di riso con ceci e verdure",
   "ingredienti": [
@@ -922,6 +1517,29 @@
   "data": "2026-12-24",
   "minuti": 25,
   "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/vaipinacucina/insalata-di-spinaci-noci-e-parmigiano/": {
+  "titolo": "Insalata di spinaci noci e parmigiano",
+  "ingredienti": [
+   "160 g spinaci freschi",
+   "50 g noci",
+   "60 g parmigiano Reggiano DOP a scaglie",
+   "30 ml olio extravergine",
+   "10 g senape dolce",
+   "sale"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/": {
+  "titolo": "Crepes 2 ingredienti",
+  "ingredienti": [
+   "100 g farina 00",
+   "250 ml latte di riso (o latte di soia)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 17,
+  "porzioni": 10,
+  "kcal_dichiarate": 44
  },
  "https://blog.giallozafferano.it/valeriaciccotti/risotto-con-ceci-e-zucca/": {
   "titolo": "RISOTTO CON CECI E ZUCCA",
@@ -938,6 +1556,38 @@
   "data": "2026-12-24",
   "minuti": 30,
   "porzioni": 4
+ },
+ "https://blog.giallozafferano.it/vickyart/ricetta-pancake-alle-noci-pronti-in-5-minuti/": {
+  "titolo": "PANCAKE alle NOCI pronti in 5 minuti",
+  "ingredienti": [
+   "80 g noci",
+   "70 g farina (quella che preferisci)",
+   "1 uovo",
+   "30 g zucchero",
+   "2 cucchiai olio di semi",
+   "1 cucchiaino lievito in polvere per dolci",
+   "200 ml acqua",
+   "1 pizzico sale"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 10
+ },
+ "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/": {
+  "titolo": "Pancake al kefir e banane",
+  "ingredienti": [
+   "2 banane (piccole mature)",
+   "1 uovo",
+   "1 cucchiaino cannella",
+   "110 g kefir di latte",
+   "90 g farina per dolci senza glutine (io ho usato più Gusto)",
+   "1 cucchiaino lievito i polvere per dolci",
+   "30 g gocce di cioccolato",
+   "50 g noci (sgusciate)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 15,
+  "porzioni": 6
  },
  "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-alla-banana-e-farina-davena-senza-zucchero/": {
   "titolo": "Pancake alla banana e farina d’avena senza zucchero",
@@ -981,6 +1631,23 @@
    "q.b. Sale fino",
    "q.b. Pepe nero (facoltativo)",
    "2 cucchiai Succo di limone (facoltativo)"
+  ],
+  "data": "2026-12-24",
+  "porzioni": 4
+ },
+ "https://primochef.it/pancake-alle-mele/ricette/": {
+  "titolo": "Pancake alle mele",
+  "ingredienti": [
+   "2 Uova",
+   "50 g Zucchero semolato",
+   "50 ml Latte intero",
+   "30 ml Olio di semi",
+   "150 g Farina 00",
+   "1/2 bustina Lievito per dolci",
+   "100 g Mele",
+   "1/2 cucchiaino Cannella in polvere (facoltativa)",
+   "q.b. Olio di semi",
+   "q.b. Sciroppo d'acero"
   ],
   "data": "2026-12-24",
   "porzioni": 4
@@ -1032,6 +1699,39 @@
   "data": "2026-12-24",
   "porzioni": 4
  },
+ "https://ricette.giallozafferano.it/Gamberi-aglio-e-peperoncino.html": {
+  "titolo": "Gamberi aglio e peperoncino",
+  "ingredienti": [
+   "Gamberi 500 g",
+   "Olio extravergine d'oliva 6 cucchiai",
+   "Aglio 2 spicchi",
+   "Sale fino q.b.",
+   "Pepe nero q.b.",
+   "Peperoncino fresco 1"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 4,
+  "kcal_dichiarate": 271
+ },
+ "https://ricette.giallozafferano.it/Gnocchetti-con-crema-di-piselli.html": {
+  "titolo": "Gnocchetti con crema di piselli",
+  "ingredienti": [
+   "Gnocchetti sardi 400 g",
+   "Pisellini 500 g",
+   "Grana Padano DOP da grattugiare 20 g",
+   "Pecorino sardo 30 g",
+   "Brodo vegetale q.b.",
+   "Noce moscata q.b.",
+   "Burro 30 g",
+   "Scalogno 30 g",
+   "Sale fino q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4,
+  "kcal_dichiarate": 370
+ },
  "https://ricette.giallozafferano.it/Macedonia.html": {
   "titolo": "Macedonia",
   "ingredienti": [
@@ -1065,6 +1765,48 @@
   "porzioni": 2,
   "kcal_dichiarate": 268
  },
+ "https://ricette.giallozafferano.it/Pasta-ceci-e-zucchine.html": {
+  "titolo": "Pasta ceci e zucchine",
+  "ingredienti": [
+   "Fusilli 320 g",
+   "Zucchine 400 g",
+   "Ceci precotti (peso sgocciolato) 200 g",
+   "Pinoli 50 g",
+   "Basilico 30 g",
+   "Parmigiano Reggiano DOP 30 g",
+   "Aglio 1 spicchio",
+   "Peperoncino secco 2",
+   "Olio extravergine d'oliva 30 g",
+   "Sale fino q.b.",
+   "Pepe nero q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4,
+  "kcal_dichiarate": 579
+ },
+ "https://ricette.giallozafferano.it/Pasta-e-ceci.html": {
+  "titolo": "Pasta e ceci ricetta tradizionale facile e veloce",
+  "ingredienti": [
+   "Pipe Rigate 320 g",
+   "Ceci precotti (peso sgocciolato) 500 g",
+   "Passata di pomodoro 250 g",
+   "Pancetta affumicata 100 g",
+   "Cipolle dorate 1",
+   "Carote 1",
+   "Sedano 1 costa",
+   "Concentrato di pomodoro 1 cucchiaino",
+   "Vino bianco 50 g",
+   "Rosmarino 1 rametto",
+   "Olio extravergine d'oliva q.b.",
+   "Sale fino 1 pizzico",
+   "Pepe nero q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 50,
+  "porzioni": 4,
+  "kcal_dichiarate": 703
+ },
  "https://ricette.giallozafferano.it/Pasta-e-fagioli.html": {
   "titolo": "Pasta e fagioli",
   "ingredienti": [
@@ -1083,10 +1825,52 @@
    "Sale fino q.b.",
    "Pepe nero q.b."
   ],
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "minuti": 125,
   "porzioni": 4,
   "kcal_dichiarate": 610
+ },
+ "https://ricette.giallozafferano.it/Pasta-e-lenticchie.html": {
+  "titolo": "Pasta e lenticchie",
+  "ingredienti": [
+   "Ditaloni Rigati 350 g",
+   "Lenticchie 200 g",
+   "Pancetta affumicata 80 g",
+   "Passata di pomodoro 100 g",
+   "Carote 80 g",
+   "Cipolle 80 g",
+   "Sedano 60 g",
+   "Brodo vegetale 1 l",
+   "Aglio 1 spicchio",
+   "Rosmarino 1 rametto",
+   "Timo 1 rametto",
+   "Parmigiano Reggiano DOP da grattugiare 40 g",
+   "Peperoncino secco 2",
+   "Olio extravergine d'oliva 30 g",
+   "Sale fino q.b.",
+   "Pepe nero q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 70,
+  "porzioni": 4,
+  "kcal_dichiarate": 723
+ },
+ "https://ricette.giallozafferano.it/Pasta-e-piselli-cremosa.html": {
+  "titolo": "Pasta e piselli cremosa",
+  "ingredienti": [
+   "Fusilli 320 g",
+   "Pisellini 300 g",
+   "Cipollotto fresco 1",
+   "Grana Padano DOP 50 g",
+   "Stracchino 80 g",
+   "Olio extravergine d'oliva q.b.",
+   "Sale fino q.b.",
+   "Pepe nero q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 4,
+  "kcal_dichiarate": 499
  },
  "https://ricette.giallozafferano.it/Pasta-e-piselli.html": {
   "titolo": "Pasta e piselli",
@@ -1120,6 +1904,26 @@
   "minuti": 30,
   "porzioni": 4,
   "kcal_dichiarate": 455
+ },
+ "https://ricette.giallozafferano.it/Pasta-pesto-e-pomodorini.html": {
+  "titolo": "Pasta pesto e pomodorini",
+  "ingredienti": [
+   "Linguine 320 g",
+   "Pomodorini datterini 200 g",
+   "Aglio 1 spicchio",
+   "Olio extravergine d'oliva 2 cucchiaini",
+   "Sale fino q.b.",
+   "Basilico 60 g",
+   "Pecorino Romano DOP (da grattugiare) 40 g",
+   "Pinoli 20 g",
+   "Aglio ½ spicchio",
+   "Olio extravergine d'oliva 60 g",
+   "Sale fino q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
+  "porzioni": 4,
+  "kcal_dichiarate": 527
  },
  "https://ricette.giallozafferano.it/Pasta-ricotta-e-noci.html": {
   "titolo": "Pasta ricotta e noci",
@@ -1157,6 +1961,22 @@
   "porzioni": 4,
   "kcal_dichiarate": 494
  },
+ "https://ricette.giallozafferano.it/Penne-all-Arrabbiata.html": {
+  "titolo": "Penne all'arrabbiata",
+  "ingredienti": [
+   "Penne Rigate 320 g",
+   "Pomodori pelati 420 g",
+   "Aglio 1 spicchio",
+   "Peperoncino fresco 1",
+   "Prezzemolo q.b.",
+   "Olio extravergine d'oliva q.b.",
+   "Sale fino q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4,
+  "kcal_dichiarate": 374
+ },
  "https://ricette.giallozafferano.it/Polenta-e-fagioli.html": {
   "titolo": "Polenta e fagioli",
   "ingredienti": [
@@ -1175,10 +1995,56 @@
    "Sale fino q.b.",
    "Pepe nero q.b."
   ],
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "minuti": 170,
   "porzioni": 6,
   "kcal_dichiarate": 300
+ },
+ "https://ricette.giallozafferano.it/Riso-e-fagioli.html": {
+  "titolo": "Riso e fagioli",
+  "ingredienti": [
+   "Fagioli rossi secchi 220 g",
+   "Riso Ribe 250 g",
+   "Carote da pulire",
+   "Sedano da pulire 60 g",
+   "Cipolle dorate 60 g",
+   "Olio extravergine d'oliva q.b.",
+   "Sale q.b.",
+   "Pepe nero q.b.",
+   "Prezzemolo tritato q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 100,
+  "porzioni": 4,
+  "kcal_dichiarate": 454
+ },
+ "https://ricette.giallozafferano.it/Spaghetti-al-pomodoro.html": {
+  "titolo": "Spaghetti al pomodoro",
+  "ingredienti": [
+   "Spaghetti 320 g",
+   "Pomodori pelati 800 g",
+   "Olio extravergine d'oliva 30 g",
+   "Aglio 1 spicchio",
+   "Basilico q.b.",
+   "Sale fino q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 80,
+  "porzioni": 4,
+  "kcal_dichiarate": 400
+ },
+ "https://www.agriturismi.it/blog/?p=909": {
+  "titolo": "Insalata golosa",
+  "ingredienti": [
+   "100 g rucola fresca",
+   "2 pere Williams",
+   "8 noci",
+   "60 g scaglie di parmigiano reggiano",
+   "sale e pepe",
+   "olio extravergine",
+   "aceto balsamico"
+  ],
+  "data": "2026-12-24"
  },
  "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare": {
   "titolo": "Merenda sana per bambini: quale scegliere?",
@@ -1186,6 +2052,99 @@
    "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
    "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i",
    "Sabato: latte fresco e cereali: privilegia quelli semplici (riso soffiato per esempio)"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.buttalapasta.it/articolo/mi-ha-stancato-il-solito-hummus-io-lo-faccio-alle-melanzane-puoi-condirci-persino-la-pasta-per-quanto-e-buono/236205/": {
+  "titolo": "Mi ha stancato il solito hummus, io lo faccio alle melanzane: puoi condirci persino la pasta per quanto è buono",
+  "ingredienti": [
+   "3 melanzane medie lunghe;",
+   "1 ciuffo di prezzemolo fresco;",
+   "1 ciuffo di menta fresca;",
+   "1 spicchio d’aglio;",
+   "1/2 peperoncino fresco;",
+   "Sale, pepe, origano, noce moscata, paprika dolce q.b.",
+   "Olio EVO q.b.",
+   "Poniamole su una leccarda rivestita di carta forno e cuociamo a 180° per 40/45 minuti circa ."
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.buttalapasta.it/articolo/pasta-crema-peperoni-feta/246776/": {
+  "titolo": "Pasta con Crema di Peperoni Arrostiti e Feta, e vorrai che il pranzo non finisse mai",
+  "ingredienti": [
+   "pasta 180g (formati corti come fusilli o radiatori sono ideali per raccogliere la crema).",
+   "peperoni 1 grande (rosso o giallo).",
+   "feta 50-70g.",
+   "menta fresca 4-5 foglioline.",
+   "mandorle o pinoli un cucchiaino (opzionale, per il crunch)."
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.buttalapasta.it/ricette/ricetta-pancakes-di-noci-e-mele/27912/": {
+  "titolo": "Pancakes di noci e mele",
+  "ingredienti": [
+   "450 gr di farina",
+   "200 gr di farina d'avena",
+   "2 cucchiaini di lievito e di bicarbonato di sodio",
+   "Mezzo cucchiaino di sale",
+   "500 ml di latte",
+   "1 cucchiaino di aroma vaniglia",
+   "2 cucchiai di succo di limone fresco",
+   "Mezzo cucchiaino di scorza di limone",
+   "3 uova",
+   "200 ml di panna",
+   "100 gr di noci pecan tritate",
+   "2 mele tritate",
+   "100 gr di uvetta"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 9,
+  "kcal_dichiarate": 295
+ },
+ "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/": {
+  "titolo": "Pasta fredda con ceci, pomodorini e olive",
+  "ingredienti": [
+   "350 gr di pasta (fusilli o penne)",
+   "1 scatola di ceci",
+   "50 gr di olive nere snocciolate",
+   "200 gr di pomodorini",
+   "Sale q.b.",
+   "Pepe q.b.",
+   "4 cucchiai di olio di oliva",
+   "Basilico fresco q.b."
+  ],
+  "data": "2026-12-24",
+  "minuti": 10,
+  "porzioni": 4,
+  "kcal_dichiarate": 400
+ },
+ "https://www.buttalapasta.it/ricette/ricetta-pasta-e-fagioli-con-le-cozze/27098/": {
+  "titolo": "Pasta e fagioli con le cozze",
+  "ingredienti": [
+   "1,5 kg. circa di cozze fresche",
+   "1 kg. di fagioli borlotti freschi",
+   "1 lattina di polpa di pomodori a pezzetti o di pelati triturati grossolanamente",
+   "200 gr. di pasta formato ditalini rigati",
+   "1 cipolla",
+   "olio d’oliva extra vergine q.b.",
+   "peperoncino rosso piccante q.b.",
+   "sale q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 50,
+  "porzioni": 6,
+  "kcal_dichiarate": 230
+ },
+ "https://www.colavita.it/en/blogs/ricette/insalata-di-rucola-pera-parmigiano-e-glassa-classica": {
+  "titolo": "Rocket, pear and parmesan Salad with Original Glaze",
+  "ingredienti": [
+   "1 manciata di rucola",
+   "1 pera Williams rossa",
+   "mezzo limone",
+   "30 g parmigiano reggiano",
+   "1 cucchiaio olio extravergine",
+   "1 cucchiaino glassa di aceto balsamico"
   ],
   "data": "2026-12-24"
  },
@@ -1205,6 +2164,24 @@
   "data": "2026-12-24",
   "minuti": 45,
   "porzioni": 2
+ },
+ "https://www.cookist.it/crepes-alle-mele-ricetta/": {
+  "titolo": "Crêpes alle mele: la ricetta del dessert semplice e delizioso",
+  "ingredienti": [
+   "Farina, 150 gr",
+   "Zucchero, 30 gr",
+   "Latte, 250 ml",
+   "Uova, 2",
+   "Mele, 3",
+   "Zucchero, 2 cucchiai",
+   "Cannella in polvere, 1 cucchiaino",
+   "Confettura di albicocche, q.b.",
+   "Zucchero a velo, q.b.",
+   "Burro, q.b."
+  ],
+  "data": "2026-12-24",
+  "minuti": 45,
+  "porzioni": 8
  },
  "https://www.cookist.it/frullato-banana-e-cioccolato-ricetta/": {
   "titolo": "Frullato banana e cioccolato",
@@ -1235,6 +2212,43 @@
   ],
   "data": "2026-12-24",
   "minuti": 70,
+  "porzioni": 4
+ },
+ "https://www.cookist.it/pancake-alle-mele-la-ricetta-del-dolce-dal-gusto-delicato/": {
+  "titolo": "Pancake alle mele: la ricetta del dolce dal gusto delicato",
+  "ingredienti": [
+   "Uova, 1",
+   "Zucchero, 2 cucchiai",
+   "Latte, 250 ml",
+   "Farina, 200 g",
+   "Vanillina, 3 g",
+   "Lievito in polvere per dolci, 1 cucchiaino",
+   "Cannella, q.b.",
+   "Mele, 2",
+   "Fragole, q.b.",
+   "Crema di nocciole, q.b.",
+   "Granella di nocciole, q.b.",
+   "Cioccolato bianco, q.b."
+  ],
+  "data": "2026-12-24",
+  "minuti": 15,
+  "porzioni": 2
+ },
+ "https://www.cookist.it/pasta-con-crema-di-ceci/": {
+  "titolo": "Pasta con crema di ceci e pancetta",
+  "ingredienti": [
+   "Pasta corta tipo fusilli, 400 gr",
+   "Ceci precotti, 400 gr",
+   "pancetta a fette, 150 gr",
+   "Aglio, 1 spicchio",
+   "Rosmarino, 1 rametto",
+   "Olio extravergine di oliva, q.b.",
+   "pepe, q.b.",
+   "Sale, q.b.",
+   "Pecorino grattugiato, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 47,
   "porzioni": 4
  },
  "https://www.cookist.it/pasta-con-la-mollica-la-ricetta/": {
@@ -1286,6 +2300,39 @@
   "minuti": 35,
   "porzioni": 4
  },
+ "https://www.cookist.it/pasta-fagioli-e-tonno/": {
+  "titolo": "Pasta fagioli e tonno",
+  "ingredienti": [
+   "Pasta corta tipo fusilli, 320 gr",
+   "fagioli borlotti precotti, 400 gr",
+   "Filetti di tonno sott’olio, 200 gr",
+   "Cipolla rossa, 1",
+   "pezzemolo, 1 ciuffo",
+   "Olio extravergine di oliva, q.b.",
+   "Sale, q.b.",
+   "pepe, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4
+ },
+ "https://www.cookist.it/pasta-fave-e-piselli/": {
+  "titolo": "Pasta fave e piselli",
+  "ingredienti": [
+   "Pasta corta tipo mezze maniche, 320 gr",
+   "fave fresche, 150 gr (al netto degli scarti)",
+   "Piselli freschi, 150 gr (al netto degli scarti)",
+   "Olio extravergine di oliva, 50 ml",
+   "Scalogno, 1",
+   "Pecorino romano grattugiato, q.b.",
+   "Curcuma, q.b.",
+   "Sale, q.b.",
+   "pepe, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
+  "porzioni": 4
+ },
  "https://www.cookist.it/pasta-ricotta-e-piselli/": {
   "titolo": "Pasta ricotta e piselli",
   "ingredienti": [
@@ -1317,9 +2364,25 @@
    "Sale, q.b.",
    "Prezzemolo tritato, q.b."
   ],
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "minuti": 80,
   "porzioni": 4
+ },
+ "https://www.cookist.it/ricetta-pasta-e-lenticchie/": {
+  "titolo": "Pasta e lenticchie",
+  "ingredienti": [
+   "Tubetti o altra pasta corta, 170 g",
+   "lenticchie già lessate, 300 g",
+   "pomodorini datterini, q.b.",
+   "Prezzemolo fresco, q.b.",
+   "Sale, q.b.",
+   "Acqua, q.b.",
+   "Aglio, 1 spicchio",
+   "Olio extravergine di oliva, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
+  "porzioni": 2
  },
  "https://www.cookist.it/riso-con-i-ceci-ricetta/": {
   "titolo": "Riso con i ceci",
@@ -1336,6 +2399,67 @@
   "data": "2026-12-24",
   "minuti": 50,
   "porzioni": 4
+ },
+ "https://www.cookist.it/spaghetti-con-crema-di-piselli-la-ricetta-del-primo-cremoso-e-delicato/": {
+  "titolo": "Spaghetti con crema di piselli: la ricetta del primo cremoso e delicato",
+  "ingredienti": [
+   "Spaghetti, 320 gr",
+   "pisellini primavera Findus, 300 gr",
+   "Guanciale, 200 gr",
+   "Cipolla, 1 spicchio",
+   "Pecorino grattugiato, 4 cucchiai",
+   "Erbe aromatiche (a piacere), q.b.",
+   "Sale, q.b.",
+   "pepe, q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
+  "porzioni": 4
+ },
+ "https://www.dissapore.com/ricette/crepes-senza-uova-con-banane-caramellate-ricetta/": {
+  "titolo": "Crêpes senza uova con banane caramellate",
+  "ingredienti": [
+   "Farina 0 120 g",
+   "Latte intero 270 g",
+   "Olio evo 1 Cucchiaio",
+   "Zucchero di canna grezzo 2 Cucchiai",
+   "Sale 1 Pizzico",
+   "Burro 30 g",
+   "Zucchero di canna grezzo 80 g",
+   "Banana 2",
+   "Lime succo 2 Cucchiai",
+   "Sale 1 Pizzico",
+   "Yogurt greco 200 g",
+   "Cocco rapè 2 Cucchiai",
+   "Lime non trattato 1"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.dissapore.com/ricette/pasta-e-ceci-ricetta/": {
+  "titolo": "Pasta e ceci",
+  "ingredienti": [
+   "Ceci secchi 180 g",
+   "Pasta 220 g",
+   "Sedano 1 Costa",
+   "Aglio 2 Spicchio",
+   "Peperoncino 1"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.dissapore.com/ricette/pasta-piselli-e-pancetta/": {
+  "titolo": "Pasta piselli e pancetta, la ricetta per farla cremosa",
+  "ingredienti": [
+   "400 g Pasta",
+   "1 Cipolla bianca piccola",
+   "100 g Pancetta stesa",
+   "100 g Piselli freschi o surgelati",
+   "3 Cucchiai Olio extravergine di oliva",
+   "Sale",
+   "40 g Parmigiano reggiano grattugiato"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 4430
  },
  "https://www.dissapore.com/ricette/pasta-ricotta-pomodorini/": {
   "titolo": "Pasta con ricotta e pomodorini, la ricetta leggera e cremosa",
@@ -1441,10 +2565,17 @@
    "q.b. Pepe nero macinato",
    "q.b. Sale fino"
   ],
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "minuti": 55,
   "porzioni": 4,
   "kcal_dichiarate": 340
+ },
+ "https://www.donnaglamour.it/idee-per-una-colazione-vegana/benessere/": {
+  "titolo": "Colazione vegana: 5 idee per una colazione gustosa",
+  "frasi": [
+   "Un'idea golosa per una colazione vegana è lo yogurt di soia con l'aggiunta di frutta fresca di stagione tagliata a cubetti."
+  ],
+  "data": "2026-12-24"
  },
  "https://www.ecoseven.net/alimentazione/yogurt-greco-con-frutta/": {
   "titolo": "Yogurt greco con frutta: la ricetta fresca e proteica per l’estate",
@@ -1463,6 +2594,18 @@
   "data": "2026-12-24",
   "minuti": 23,
   "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/crema-di-piselli/": {
+  "titolo": "Crema di piselli",
+  "ingredienti": [
+   "piselli surgelati 300 g",
+   "stracchino 100 g",
+   "basilico",
+   "sale fino"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 1
  },
  "https://www.fattoincasadabenedetta.it/ricetta/crepes-con-ricotta-e-marmellata/": {
   "titolo": "Crepes con ricotta e marmellata",
@@ -1500,6 +2643,40 @@
   "minuti": 15,
   "porzioni": 4
  },
+ "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/": {
+  "titolo": "Pancake alla banana",
+  "ingredienti": [
+   "banane 2",
+   "uova 2",
+   "zucchero 100 g",
+   "latte 500 ml",
+   "farina 400 g",
+   "lievito per dolci 0,5 bustina",
+   "cannella in polvere",
+   "burro",
+   "banane",
+   "cioccolato in scaglie",
+   "miele"
+  ],
+  "data": "2026-12-24",
+  "minuti": 21,
+  "porzioni": 10
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-ricotta/": {
+  "titolo": "Pancake alla ricotta",
+  "ingredienti": [
+   "uova 2",
+   "ricotta 250 g",
+   "latte 100 ml",
+   "zucchero 40 g",
+   "farina 00 100 g",
+   "lievito per dolci 8 g",
+   "burro"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 10
+ },
  "https://www.fattoincasadabenedetta.it/ricetta/pancake-con-farina-di-riso/": {
   "titolo": "Pancake con farina di riso",
   "ingredienti": [
@@ -1533,8 +2710,53 @@
    "sale fino",
    "pepe"
   ],
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "minuti": 25,
+  "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pasta-con-pesto-di-pomodorini/": {
+  "titolo": "Pasta con pesto di pomodorini",
+  "ingredienti": [
+   "fusilli 320 g",
+   "pomodorini 300 g",
+   "formaggio grattugiato 80 g",
+   "mandorle 50 g",
+   "basilico 3 foglie",
+   "olio extravergine di oliva",
+   "sale fino"
+  ],
+  "data": "2026-12-25",
+  "minuti": 13,
+  "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pasta-cremosa-con-peperoni-e-formaggio/": {
+  "titolo": "Pasta cremosa con peperoni e formaggio",
+  "ingredienti": [
+   "pasta 400 g",
+   "peperoni 2",
+   "formaggio spalmabile 100 g",
+   "rosmarino",
+   "sale fino",
+   "olio extravergine di oliva"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pasta-e-ceci/": {
+  "titolo": "Pasta e ceci",
+  "ingredienti": [
+   "pasta 200 g ditali rigati o qualsiasi tipo di pasta corta",
+   "aglio 1 spicchio",
+   "ceci secchi 300 g",
+   "rosmarino 1 rametto",
+   "bicarbonato 1 cucchiaino per agevolare la cottura dei ceci",
+   "olio extravergine di oliva",
+   "sale fino",
+   "pepe"
+  ],
+  "data": "2026-12-25",
+  "minuti": 65,
   "porzioni": 4
  },
  "https://www.fattoincasadabenedetta.it/ricetta/pasta-fagioli-e-cozze/": {
@@ -1568,6 +2790,22 @@
   "data": "2026-12-24",
   "minuti": 20,
   "porzioni": 2
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/pasta-pomodoro-e-olive/": {
+  "titolo": "Pasta pomodoro e olive",
+  "ingredienti": [
+   "penne rigate 320 g",
+   "cipolle 1",
+   "olive nere denocciolate 70 g",
+   "passata di pomodoro 500 ml",
+   "acqua 120 ml",
+   "olio extravergine di oliva 2 cucchiai q.b.",
+   "basilico",
+   "sale fino"
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4
  },
  "https://www.fattoincasadabenedetta.it/ricetta/pasta-ricotta-e-noci/": {
   "titolo": "Pasta ricotta e noci",
@@ -1652,6 +2890,43 @@
   "minuti": 30,
   "porzioni": 4
  },
+ "https://www.fattoincasadabenedetta.it/ricetta/penne-all-arrabbiata/": {
+  "titolo": "Penne all’arrabbiata",
+  "ingredienti": [
+   "penne rigate 320 g",
+   "pomodori pelati 400 g",
+   "aglio 1 spicchio",
+   "peperoncino",
+   "olio d'oliva",
+   "sale fino",
+   "prezzemolo"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 4
+ },
+ "https://www.fattoincasadabenedetta.it/ricetta/riso-e-fagioli/": {
+  "titolo": "Riso e fagioli",
+  "ingredienti": [
+   "fagioli cannellini 150 g secchi",
+   "riso 150 g",
+   "aglio 1 spicchio",
+   "cotica di prosciutto 20 g",
+   "cipolle 1",
+   "carote 1",
+   "gambo di sedano 1",
+   "brodo vegetale 1 l",
+   "alloro",
+   "rosmarino",
+   "olio d'oliva",
+   "sale fino",
+   "pepe",
+   "acqua"
+  ],
+  "data": "2026-12-25",
+  "minuti": 100,
+  "porzioni": 4
+ },
  "https://www.fattoincasadabenedetta.it/ricetta/riso-e-piselli/": {
   "titolo": "Riso e piselli",
   "ingredienti": [
@@ -1670,6 +2945,100 @@
   "minuti": 33,
   "porzioni": 4
  },
+ "https://www.fattoincasadabenedetta.it/ricetta/spaghetti-aglio-olio-peperoncino/": {
+  "titolo": "Spaghetti aglio, olio e peperoncino di Benedetta",
+  "ingredienti": [
+   "spaghetti 180 g",
+   "olio extravergine di oliva",
+   "aglio 1 spicchio",
+   "peperoncino 1",
+   "pomodori secchi sott'olio",
+   "pangrattato 2 cucchiai",
+   "prezzemolo"
+  ],
+  "data": "2026-12-25",
+  "minuti": 10,
+  "porzioni": 2
+ },
+ "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/": {
+  "titolo": "Perché mangiare pane e olio a merenda fa bene",
+  "frasi": [
+   "La merenda della nonna, fatta di pane e olio, si riconferma essere la migliore merenda da offrire ai nostri bimbi."
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.gustoblog.it/2016/04/06/insalata-spinaci-crudi-pere-ricetta-leggera": {
+  "titolo": "Insalata di spinaci crudi e pere",
+  "ingredienti": [
+   "400 g spinaci crudi in foglie",
+   "1 pera soda e matura",
+   "50 g gherigli di noce",
+   "50 g scaglie di grana",
+   "olio extravergine",
+   "succo di limone",
+   "sale e pepe"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.gustoblog.it/2023/05/05/crepes-vegane": {
+  "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
+  "ingredienti": [
+   "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
+   "100 g di farina di riso",
+   "100 ml di latte di riso",
+   "100 ml di acqua",
+   "1 pizzico di sale o 1 cucchiaio di zucchero"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.melarossa.it/?p=126855": {
+  "titolo": "Pasta fredda con pomodori secchi, cannellini e limone",
+  "ingredienti": [
+   "280 g tortiglioni",
+   "240 g cannellini (già lessati)",
+   "2 limone ((per la scorza grattugiata))",
+   "80 g pomodori secchi",
+   "2 cucchiai di aceto di mele",
+   "4 cucchiai d'olio extravergine di oliva",
+   "sale (q.b.)",
+   "pepe (q.b.)",
+   "timo fresco (q.b.)"
+  ],
+  "data": "2026-12-24",
+  "minuti": 20,
+  "porzioni": 4
+ },
+ "https://www.melarossa.it/?p=8130": {
+  "titolo": "Insalata di spinaci",
+  "ingredienti": [
+   "250 g spinacino",
+   "30 g parmigiano reggiano a scaglie",
+   "4 noci (o 12 pinoli)",
+   "1 pera kaiser (o abate)",
+   "1 cucchiaio aceto balsamico",
+   "1 cucchiaio olio extravergine",
+   "sale"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.melarossa.it/ricette/per-categoria/pasta-e-fagioli/": {
+  "titolo": "Pasta e fagioli: ricetta facile e cremosa con video",
+  "ingredienti": [
+   "350 g di fagioli borlotti (già cotti e scolati)",
+   "240 g di pasta corta",
+   "250 g di passata di pomodoro",
+   "50 g di cipolla",
+   "1 carota",
+   "1 costa di sedano",
+   "1 spicchio d'aglio",
+   "2 cucchiai di olio extravergine d'oliva",
+   "sale (q.b.)",
+   "pepe (q.b.)"
+  ],
+  "data": "2026-12-25",
+  "minuti": 45,
+  "porzioni": 4
+ },
  "https://www.melarossa.it/ricette/per-categoria/pasta-fagioli-e-cozze/": {
   "titolo": "Pasta fagioli e cozze: la ricetta napoletana facile e saporita",
   "ingredienti": [
@@ -1686,6 +3055,22 @@
   ],
   "data": "2026-12-24",
   "minuti": 50,
+  "porzioni": 4
+ },
+ "https://www.melarossa.it/ricette/per-categoria/yogurt-bowl/": {
+  "titolo": "Yogurt bowl: ricetta facile per una colazione gustosa",
+  "ingredienti": [
+   "100 g di fiocchi d'avena",
+   "24 g di Lecinova Semi del Cuore Céréal",
+   "2 cucchiai di cocco in scaglie",
+   "2 datteri",
+   "8 noci pecan",
+   "2 cucchiai di olio di semi",
+   "250 g di yogurt greco",
+   "1 o 2 pesche"
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
   "porzioni": 4
  },
  "https://www.misya.info/ricetta/carbonara-con-zucchine.htm": {
@@ -1720,6 +3105,80 @@
   "minuti": 20,
   "porzioni": 4
  },
+ "https://www.misya.info/ricetta/pancake-alla-ricotta.htm": {
+  "titolo": "Pancake alla ricotta",
+  "ingredienti": [
+   "2 uova",
+   "200 ml di latte",
+   "200 gr di ricotta",
+   "100 gr di zucchero",
+   "200 gr di farina 00",
+   "1 biccia di limone grattugiata",
+   "1 cucchiaino di lievito per dolci",
+   "burro per la cottura"
+  ],
+  "data": "2026-12-24",
+  "minuti": 40,
+  "porzioni": 12
+ },
+ "https://www.misya.info/ricetta/pancakes-alle-mele.htm": {
+  "titolo": "Pancakes alle mele",
+  "ingredienti": [
+   "200 gr di farina",
+   "50 gr di zucchero",
+   "1 cucchiaino di lievito per dolci",
+   "1 pizzico di sale",
+   "1 pizzico di cannella",
+   "1 uovo",
+   "220 ml di latte",
+   "20 gr di burro",
+   "2 mele"
+  ],
+  "data": "2026-12-24",
+  "minuti": 25,
+  "porzioni": 12
+ },
+ "https://www.misya.info/ricetta/pane-guttiau.htm": {
+  "titolo": "Pane guttiau",
+  "ingredienti": [
+   "150 gr di pane carasau",
+   "olio di oliva",
+   "sale",
+   "rosmarino"
+  ],
+  "data": "2026-12-24",
+  "minuti": 5,
+  "porzioni": 4
+ },
+ "https://www.misya.info/ricetta/pasta-al-pomodoro.htm": {
+  "titolo": "Pasta al pomodoro",
+  "ingredienti": [
+   "340 gr di spaghetti",
+   "1 kg di pomodori da salsa maturi",
+   "1 spicchio di aglio",
+   "basilico",
+   "sale",
+   "olio di oliva extravergine"
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 4
+ },
+ "https://www.misya.info/ricetta/pasta-ceci-e-fiori-di-zucca.htm": {
+  "titolo": "Pasta ceci e fiori di zucca",
+  "ingredienti": [
+   "160 gr di pasta tipo trofie",
+   "100 gr di ceci già cotti",
+   "25 gr di anacardi al naturale + altri per guarnire",
+   "7-8 fiori di zucca",
+   "1/2 bustina di zafferano (o 1 puntina di curcuma)",
+   "sale",
+   "olio di oliva extravergine"
+  ],
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 2
+ },
  "https://www.misya.info/ricetta/pasta-con-ragu-di-lenticchie.htm": {
   "titolo": "Pasta con ragù di lenticchie",
   "ingredienti": [
@@ -1738,6 +3197,71 @@
   "minuti": 80,
   "porzioni": 4
  },
+ "https://www.misya.info/ricetta/pasta-e-fagioli-e-pomodorini.htm": {
+  "titolo": "Pasta e fagioli e pomodorini",
+  "ingredienti": [
+   "450 gr di fagioli cannellini già cotti",
+   "320 gr di pasta tipo gnocchetti sardi",
+   "400 gr di pomodorini",
+   "1/2 cipolla",
+   "prezzemolo",
+   "basilico",
+   "sale",
+   "pepe",
+   "olio di oliva extravergine"
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 4
+ },
+ "https://www.misya.info/ricetta/pasta-lenticchie-e-cavolo-nero.htm": {
+  "titolo": "Pasta lenticchie e cavolo nero",
+  "ingredienti": [
+   "100 gr di lenticchie secche",
+   "120 gr di pasta",
+   "1/2 ciuffo di cavolo nero",
+   "1 costa di sedano",
+   "1 e 1/2 cipolle",
+   "2 carote",
+   "250 gr di passata di pomodoro",
+   "sale",
+   "pepe",
+   "olio di oliva extravergine"
+  ],
+  "data": "2026-12-25",
+  "minuti": 80,
+  "porzioni": 2
+ },
+ "https://www.misya.info/ricetta/pasta-pesto-rucola-e-fagioli.htm": {
+  "titolo": "Pasta pesto rucola e fagioli",
+  "ingredienti": [
+   "180 gr di pasta tipo mezzi rigatoni o tubettoni",
+   "100 gr di fagioli borlotti già cotti",
+   "100 gr di rucola",
+   "7 pomodori secchi (5 + 2)",
+   "50 gr di noci",
+   "sale",
+   "30 ml di olio di oliva extravergine"
+  ],
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 2
+ },
+ "https://www.misya.info/ricetta/penne-all-arrabbiata.htm": {
+  "titolo": "Penne all’arrabbiata",
+  "ingredienti": [
+   "300 gr di penne",
+   "350 gr di pomodori pelati",
+   "1 spicchio di aglio",
+   "1 peperoncino",
+   "olio di oliva extravergine",
+   "sale",
+   "prezzemolo"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 4
+ },
  "https://www.misya.info/ricetta/riso-e-fagioli.htm": {
   "titolo": "Riso e fagioli",
   "ingredienti": [
@@ -1750,9 +3274,24 @@
    "250 gr di brodo vegetale",
    "sale"
   ],
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "minuti": 35,
   "porzioni": 4
+ },
+ "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html": {
+  "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
+  "ingredienti": [
+   "50 ml latte",
+   "90 g yogurt greco",
+   "5 g lievito per dolci",
+   "1 uovo medio",
+   "100 g banana matura",
+   "100 g farina di riso",
+   "sciroppo d'acero",
+   "2 cucchiai olio di arachide"
+  ],
+  "data": "2026-12-24",
+  "minuti": 15
  },
  "https://www.nostrofiglio.it/famiglia/ricette/cosa-dare-a-merenda-ai-bambini-le-combinazioni-furbe": {
   "titolo": "Cosa dare a merenda ai bambini: le combinazioni furbe per ogni età",
@@ -1774,12 +3313,26 @@
   ],
   "data": "2026-12-24"
  },
+ "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-cosa-dare-davvero-a-meta-pomeriggio-per-evitare-i-cali-di-energia-e-i-capricci-a-cena.html": {
+  "titolo": "Merenda dei bambini: cosa dare davvero a metà pomeriggio per evitare i cali di energia e i capricci a cena",
+  "frasi": [
+   "pezzetti colorati pane e olio + pomodorini tagliati piccoli yogurt + qualche cucchiaino di fiocchi d’avena o cereali semplici una fetta di ciambella fatta in "
+  ],
+  "data": "2026-12-25"
+ },
  "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html": {
   "titolo": "Merenda dei bambini: gli abbinamenti furbi per evitare il pieno di zuccheri e i capricci del pomeriggio",
   "frasi": [
    "nazioni pratiche per tutta la famiglia: Pane integrale con ricotta e miele + una mela a fette Unisce carboidrati, proteine del latte e",
    "dopo la scuola. Yogurt bianco intero + pezzi di banana + un cucchiaino di fiocchi d’avena Merenda cremosa, saziante,",
    "dolce veloce Una fetta di pane tostato, ricotta o formaggio spalmabile, sopra fettine di banana o mela e un pizzico di cannella. Croccante, profumato, con"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/": {
+  "titolo": "Dieta delle gallette di riso per dimagrire subito: menù",
+  "frasi": [
+   "un cucchiaio di marmellata di frutta o formaggio a pasta dura magro"
   ],
   "data": "2026-12-24"
  },
@@ -1832,6 +3385,24 @@
   "minuti": 30,
   "porzioni": 4
  },
+ "https://www.ricettedellanonna.net/pasta-ceci-e-gamberi/": {
+  "titolo": "Pasta ceci e gamberi",
+  "ingredienti": [
+   "320 g di pasta",
+   "200 g di code di gambero",
+   "200 g di ceci già cotti",
+   "2 scalogni",
+   "1 carota",
+   "1 cucchiaino di rosmarino tritato",
+   "100 ml di brodo",
+   "vino bianco qb",
+   "sale qb",
+   "pepe qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4
+ },
  "https://www.ricettedellanonna.net/pasta-con-la-mollica/": {
   "titolo": "Pasta con la mollica",
   "ingredienti": [
@@ -1844,6 +3415,44 @@
   ],
   "data": "2026-12-24",
   "minuti": 20,
+  "porzioni": 4
+ },
+ "https://www.ricettedellanonna.net/pasta-e-ceci-come-si-faceva-una-volta-il-piccolo-segreto-per-renderla-cremosa-senza-panna/": {
+  "titolo": "Pasta e ceci come si faceva una volta: il piccolo segreto per renderla cremosa senza panna",
+  "ingredienti": [
+   "Preparazione: circa 15 minuti, escluso l’ammollo",
+   "Ammollo : circa 12 ore",
+   "Cottura : circa 2 ore e 30 minuti",
+   "Tempo totale: circa 2 ore e 45 minuti, escluso l’ammollo",
+   "Porzioni: 4 persone",
+   "300 g di ceci secchi",
+   "180 g di pasta corta (ditalini, cannolicchi o pasta spezzata)",
+   "1 spicchio d’aglio",
+   "3 filetti di acciughe sott’olio",
+   "2 cucchiai di pomodori pelati",
+   "2 rametti di rosmarino",
+   "4 cucchiai di olio extravergine d’oliva"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.ricettedellanonna.net/pasta-e-ceci/": {
+  "titolo": "Pasta e ceci",
+  "ingredienti": [
+   "300 g di ceci secchi",
+   "200 g di pasta all'uovo (maltagliati)",
+   "100 g di patate",
+   "1 carota media",
+   "1 cipolla piccola",
+   "2 sedano (coste)",
+   "2 cucchiai di polpa di pomodoro",
+   "50 g di lardo di colonnata (facoltativo)",
+   "rosmarino qb",
+   "olio extravergine d'oliva qb",
+   "sale qb",
+   "pepe qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 50,
   "porzioni": 4
  },
  "https://www.ricettedellanonna.net/pasta-pomodorini-e-mozzarella/": {
@@ -1862,6 +3471,35 @@
   "minuti": 20,
   "porzioni": 4
  },
+ "https://www.ricettedellanonna.net/pasta-pomodoro-e-olive/": {
+  "titolo": "Pasta pomodoro e olive",
+  "ingredienti": [
+   "320 g di spaghetti",
+   "400 g di pomodori pelati",
+   "2 cucchiai di olive taggiasche",
+   "1 cucchiaio di capperi",
+   "2 cucchiai di cipolla tritata",
+   "50 g di pecorino toscano",
+   "prezzemolo qb",
+   "2 cucchiai di olio extravergine d'oliva",
+   "sale qb",
+   "pepe qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 4
+ },
+ "https://www.ricettedellanonna.net/penne-allarrabbiata/": {
+  "titolo": "Penne all’arrabbiata",
+  "ingredienti": [
+   "aglio",
+   "pasta",
+   "peperoncino"
+  ],
+  "data": "2026-12-25",
+  "minuti": 40,
+  "porzioni": 4
+ },
  "https://www.ricettedellanonna.net/ragu-di-lenticchie/": {
   "titolo": "Ragù di lenticchie",
   "ingredienti": [
@@ -1873,6 +3511,19 @@
   ],
   "data": "2026-12-24",
   "minuti": 50,
+  "porzioni": 4
+ },
+ "https://www.ricettedellanonna.net/spaghetti-aglio-olio-e-peperoncino/": {
+  "titolo": "Spaghetti aglio olio e peperoncino",
+  "ingredienti": [
+   "400 g di spaghetti",
+   "70 g di olio extravergine d'oliva",
+   "3 peperoncino rosso, grande",
+   "3 spicchi di aglio",
+   "sale qb"
+  ],
+  "data": "2026-12-25",
+  "minuti": 22,
   "porzioni": 4
  },
  "https://www.salepepe.it/ricette/dolci-dessert/crepes-con-ricotta-miele-e-cardamomo/": {
@@ -1890,6 +3541,164 @@
    "Sale"
   ],
   "data": "2026-12-24"
+ },
+ "https://www.salepepe.it/ricette/dolci-dessert/crepes-crema-ricotta/": {
+  "titolo": "Crepes alla crema di ricotta",
+  "ingredienti": [
+   "120 g di Farina",
+   "1 Uova",
+   "Lievito in polvere",
+   "4 dl di Latte intero",
+   "4 Cucchiai di Panna per dolci",
+   "2 Cucchiai di Uvetta / uva passa / uva sultanina / uva secca",
+   "300 g di Ricotta",
+   "Arancia scorza candita",
+   "Cannella",
+   "Vaniglia",
+   "3 Cucchiai di Zucchero a velo",
+   "Olio di oliva"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.salepepe.it/ricette/pasta-e-fagioli/": {
+  "titolo": "Pasta e fagioli alla veneta con lardo",
+  "ingredienti": [
+   "600 g di",
+   "200 grammi",
+   "100 g di",
+   "2 coste di",
+   "2 foglie di",
+   "1 spicchio di",
+   "1 rametto di"
+  ],
+  "data": "2026-12-25",
+  "minuti": 6300,
+  "porzioni": 4,
+  "kcal_dichiarate": 620
+ },
+ "https://www.salepepe.it/ricette/piatto-freddo/insalata-pasta-acciuga-pomodorini/": {
+  "titolo": "Insalata di pasta con acciuga e pomodorini",
+  "ingredienti": [
+   "320 g di",
+   "250 g di",
+   "1 spicchio di",
+   "1/2"
+  ],
+  "data": "2026-12-25",
+  "minuti": 2100,
+  "porzioni": 8,
+  "kcal_dichiarate": 280
+ },
+ "https://www.salepepe.it/ricette/piatto-unico/misto/pasta-e-fagioli-gluten-free/": {
+  "titolo": "Pasta e fagioli (gluten free)",
+  "ingredienti": [
+   "150 g di",
+   "120 g di",
+   "3 cucchiai di"
+  ],
+  "data": "2026-12-25",
+  "minuti": 900,
+  "porzioni": 4
+ },
+ "https://www.salepepe.it/ricette/primi/pasta-fresca/tagliatelle-alla-crema-di-piselli/": {
+  "titolo": "Tagliatelle alla crema di piselli",
+  "ingredienti": [
+   "500 g di",
+   "200 g di",
+   "100 ml di",
+   "120 g di",
+   "20 g di"
+  ],
+  "data": "2026-12-25",
+  "minuti": 900,
+  "porzioni": 4,
+  "kcal_dichiarate": 630
+ },
+ "https://www.salepepe.it/ricette/primi/pasta-secca/penne-o-pennette/pasta-farro-lenticchie-pomodorini/": {
+  "titolo": "La pasta di farro con lenticchie e pomodorini",
+  "ingredienti": [
+   "Q.b. Pepe",
+   "500 Grammi Pomodorini ciliegia",
+   "Q.b. Sale",
+   "1 Cipolla",
+   "150 Grammi Lenticchie secche",
+   "Q.b. Olio di oliva extravergine",
+   "1 Mazzetto Prezzemolo",
+   "Q.b. Ricotta dura",
+   "2 Acciughe o alici",
+   "1 Spicchio Aglio"
+  ],
+  "data": "2026-12-24"
+ },
+ "https://www.salepepe.it/ricette/primi/pasta-secca/sedani-di-lenticchie-rosse-con-saute-di-foglie-verdi/": {
+  "titolo": "Sedani di lenticchie rosse con sauté di foglie verdi",
+  "ingredienti": [
+   "350 g di sedani di Lenticchie rosse",
+   "50 g di fave sgranate o surgelate",
+   "50 g di Fagiolini",
+   "3 Carciofi",
+   "1 mazzetto di Bietoline a costa rossa",
+   "1 mazzetto di Bietoline",
+   "1 mazzetto di Tarassaco",
+   "3 cm di Zenzero fresco",
+   "1 spicchio di Aglio",
+   "1 Peperoncino rosso",
+   "1 Limone",
+   "2 cucchiai di Tahina",
+   "1 cucchiaio di Miso chiaro",
+   "Olio extravergine d'oliva",
+   "Sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 1800,
+  "porzioni": 4,
+  "kcal_dichiarate": 390
+ },
+ "https://www.salepepe.it/ricette/risotto-con-pasta-di-salame-e-fagioli-dellocchio/": {
+  "titolo": "Risotto con pasta di salame e fagioli dell’occhio",
+  "ingredienti": [
+   "320 Grammi Riso carnaroli",
+   "1 Litro Brodo di carne",
+   "80 Grammi Cipolla rossa",
+   "50 Grammi Fagioli dall'occhio",
+   "40 Grammi Grana",
+   "2 Cucchiaio Olio di oliva extravergine",
+   "300 Grammi Pasta di salame",
+   "QB Prezzemolo",
+   "180 Millilitri Vino bonarda"
+  ],
+  "data": "2026-12-25"
+ },
+ "https://www.salepepe.it/vegetariano/pasta-allavocado-pomodoro-e-cipollotto/": {
+  "titolo": "Pasta all’avocado, pomodoro e cipollotto",
+  "ingredienti": [
+   "320 g di Linguine",
+   "1 Avocado",
+   "1 Cipollotto",
+   "3 pomodori maturi e sodi",
+   "succo di 1 Limone",
+   "10 gocce di Tabasco",
+   "3-4 rametti di Prezzemolo",
+   "Olio extravergine d'oliva",
+   "Sale",
+   "Pepe"
+  ],
+  "data": "2026-12-25",
+  "minuti": 900,
+  "porzioni": 4
+ },
+ "https://www.salepepe.it/vegetariano/pasta-con-i-ceci/": {
+  "titolo": "Pasta con i ceci (massa con i ciceri)",
+  "ingredienti": [
+   "600 g di Farina di grano tenero",
+   "300 g di acqua",
+   "200 g di Ceci secchi",
+   "Olio di oliva",
+   "Sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 12000,
+  "porzioni": 4
  },
  "https://www.tavolartegusto.it/ricetta/cacio-e-pepe-ricetta-originale/": {
   "titolo": "Cacio e pepe: Ricetta originale e Trucchi per Pasta cacio e pepe cremosa!",
@@ -1926,6 +3735,54 @@
   "porzioni": 4,
   "kcal_dichiarate": 550
  },
+ "https://www.tavolartegusto.it/ricetta/pasta-e-lenticchie/": {
+  "titolo": "Pasta e lenticchie, la ricetta originale (veloce, facile e saporita)",
+  "ingredienti": [
+   "150 gr pasta corta (tubetti o pasta mista)",
+   "250 gr di lenticchie secche oppure 350 gr di lenticchie in scatola",
+   "6 pomodorini ciliegia oppure pachino",
+   "2 spicchi d’aglio",
+   "3 cucchiai di olio extravergine",
+   "1 mazzetto di prezzemolo fresco",
+   "sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 25,
+  "porzioni": 4,
+  "kcal_dichiarate": 440
+ },
+ "https://www.tavolartegusto.it/ricetta/penne-all-arrabbiata/": {
+  "titolo": "Penne all arrabbiata: Ricetta originale e Segreti per l’Arrabbiata perfetta!",
+  "ingredienti": [
+   "320 gr di penne rigate",
+   "400 gr di pomodori pelati",
+   "2 peperoncini rossi secchi",
+   "1 spicchio d’aglio",
+   "4 cucchiai di olio extravergine",
+   "prezzemolo fresco da tritare finissimo",
+   "sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4,
+  "kcal_dichiarate": 433
+ },
+ "https://www.tavolartegusto.it/ricetta/ricetta-pasta-e-ceci/": {
+  "titolo": "Pasta e ceci : Ricetta originale, cremosa",
+  "ingredienti": [
+   "260 gr di pasta corta (casarecce, tubetti, pasta mista, ruote)",
+   "400 gr di ceci in scatola oppure",
+   "220 gr di ceci secchi",
+   "2 spicchi d’aglio",
+   "3 cucchiai di olio extravergine",
+   "1 mazzetto di prezzemolo fresco (oppure leggi varianti*)",
+   "1 presa di sale"
+  ],
+  "data": "2026-12-25",
+  "minuti": 30,
+  "porzioni": 4,
+  "kcal_dichiarate": 183
+ },
  "https://www.tavolartegusto.it/ricetta/riso-e-lenticchie/": {
   "titolo": "Riso e lenticchie: una minestra invernale deliziosa! (Ricetta facile e veloce)",
   "ingredienti": [
@@ -1943,683 +3800,20 @@
   "porzioni": 4,
   "kcal_dichiarate": 292
  },
- "https://blog.giallozafferano.it/ilchiccodimais/ricetta-pancake-alla-banana/": {
-  "titolo": "Pancake alla banana",
+ "https://www.tavolartegusto.it/ricetta/spaghetti-aglio-olio-e-peperoncino/": {
+  "titolo": "Spaghetti aglio olio e peperoncino: la Ricetta perfetta per farli cremosi!",
   "ingredienti": [
-   "1 banana (matura, pari a 130 g di polpa)",
-   "60 g farina 00 (oppure farina di riso per la versione senza glutine)",
-   "35 ml latte (vaccino o vegetale)",
-   "1 uovo (medio)",
-   "1 pizzico cannella in polvere",
-   "1/2 cucchiaino scorza di limone (grattugiata)",
-   "1 cucchiaino lievito in polvere per dolci",
-   "1 filo olio di semi di girasole (oppure una noce di burro)",
-   "q.b. sciroppo di acero"
-  ],
-  "data": "2026-12-24",
-  "minuti": 15,
-  "porzioni": 2,
-  "kcal_dichiarate": 238
- },
- "https://www.misya.info/ricetta/pancakes-alle-mele.htm": {
-  "titolo": "Pancakes alle mele",
-  "ingredienti": [
-   "200 gr di farina",
-   "50 gr di zucchero",
-   "1 cucchiaino di lievito per dolci",
-   "1 pizzico di sale",
-   "1 pizzico di cannella",
-   "1 uovo",
-   "220 ml di latte",
-   "20 gr di burro",
-   "2 mele"
-  ],
-  "data": "2026-12-24",
-  "minuti": 25,
-  "porzioni": 12
- },
- "https://www.gustoblog.it/2023/05/05/crepes-vegane": {
-  "titolo": "Crepes vegane, l’impasto perfetto per dolci e salati",
-  "ingredienti": [
-   "A questo punto scaldate una padella antiaderente di 24 cm di diametro e oliatela aiutandovi con un pennello.",
-   "100 g di farina di riso",
-   "100 ml di latte di riso",
-   "100 ml di acqua",
-   "1 pizzico di sale o 1 cucchiaio di zucchero"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/msp/ricetta-pasta-zucca-ceci-spinaci/": {
-  "titolo": "Pasta zucca, ceci e spinaci",
-  "ingredienti": [
-   "140 g pasta integrale",
-   "10 ml olio extravergine d'oliva (2 cucchiaini dosatori)",
-   "1 spicchio aglio",
-   "Qualche foglia salvia (o un po' di salvia secca)",
-   "400 g zucca (con tutta la buccia)",
-   "225 g ceci cotti",
-   "300 ml brodo vegetale",
-   "400 g spinaci (freschi o surgelati)",
-   "q.b. sale",
-   "Punti per porzione = 11 punti WW"
-  ],
-  "data": "2026-12-24",
-  "minuti": 30,
-  "porzioni": 2
- },
- "https://blog.giallozafferano.it/studentiaifornelli/ricetta-spaghetti-con-pomodorini-e-tofu/": {
-  "titolo": "SPAGHETTI CON POMODORINI E TOFU",
-  "ingredienti": [
-   "200 g semola rimacinata di grano duro",
-   "20 g basilico",
-   "1 cucchiaino olio extravergine d'oliva",
-   "60 ml acqua",
-   "200 g pomodorini",
-   "50 g tofu vellutato (silken tofu)",
-   "q.b. olio extravergine d'oliva",
-   "sale fino (no svezzamento)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 25,
-  "porzioni": 2
- },
- "https://www.cookist.it/pancake-alle-mele-la-ricetta-del-dolce-dal-gusto-delicato/": {
-  "titolo": "Pancake alle mele: la ricetta del dolce dal gusto delicato",
-  "ingredienti": [
-   "Uova, 1",
-   "Zucchero, 2 cucchiai",
-   "Latte, 250 ml",
-   "Farina, 200 g",
-   "Vanillina, 3 g",
-   "Lievito in polvere per dolci, 1 cucchiaino",
-   "Cannella, q.b.",
-   "Mele, 2",
-   "Fragole, q.b.",
-   "Crema di nocciole, q.b.",
-   "Granella di nocciole, q.b.",
-   "Cioccolato bianco, q.b."
-  ],
-  "data": "2026-12-24",
-  "minuti": 15,
-  "porzioni": 2
- },
- "https://www.donnaglamour.it/idee-per-una-colazione-vegana/benessere/": {
-  "titolo": "Colazione vegana: 5 idee per una colazione gustosa",
-  "frasi": [
-   "Un'idea golosa per una colazione vegana è lo yogurt di soia con l'aggiunta di frutta fresca di stagione tagliata a cubetti."
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/": {
-  "titolo": "Pasta fredda vegana con tofu e pomodorini: cremosa, fresca e pronta in pochi minuti",
-  "ingredienti": [
-   "300 g pasta",
-   "200 g tofu",
-   "200 g pomodorini",
-   "1 mazzetto prezzemolo",
-   "aglio",
-   "olio extravergine d'oliva",
-   "sale",
-   "50 g olive"
-  ],
-  "data": "2026-12-24",
-  "minuti": 18,
-  "porzioni": 3
- },
- "https://blog.giallozafferano.it/renatabriano/carciofi-crudi-in-insalata/": {
-  "titolo": "Carciofi crudi in insalata",
-  "ingredienti": [
-   "2 carciofi",
-   "1 limone",
-   "50 g parmigiano Reggiano DOP",
-   "sale e pepe",
-   "olio extravergine"
-  ],
-  "data": "2026-12-24"
- },
- "https://www.gustoblog.it/2016/04/06/insalata-spinaci-crudi-pere-ricetta-leggera": {
-  "titolo": "Insalata di spinaci crudi e pere",
-  "ingredienti": [
-   "400 g spinaci crudi in foglie",
-   "1 pera soda e matura",
-   "50 g gherigli di noce",
-   "50 g scaglie di grana",
-   "olio extravergine",
-   "succo di limone",
-   "sale e pepe"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/chezbibia/ricetta-pasta-e-ceci-estiva/": {
-  "titolo": "Pasta e ceci estiva",
-  "ingredienti": [
-   "350 g pasta",
-   "150 g ceci (precotti)",
-   "200 g pomodorini",
-   "50 g olive",
-   "rucola",
-   "olio extravergine d'oliva",
+   "320 gr di spaghetti o linguine",
+   "5 - 6 cucchiai di cucchiai di olio",
+   "2 - 3 spicchi d’aglio",
+   "1 mazzetto di prezzemolo fresco",
+   "1 peperoncino rosso piccante",
    "sale"
   ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 4
- },
- "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/": {
-  "titolo": "Perché mangiare pane e olio a merenda fa bene",
-  "frasi": [
-   "La merenda della nonna, fatta di pane e olio, si riconferma essere la migliore merenda da offrire ai nostri bimbi."
-  ],
-  "data": "2026-12-24"
- },
- "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-ricotta/": {
-  "titolo": "Pancake alla ricotta",
-  "ingredienti": [
-   "uova 2",
-   "ricotta 250 g",
-   "latte 100 ml",
-   "zucchero 40 g",
-   "farina 00 100 g",
-   "lievito per dolci 8 g",
-   "burro"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 10
- },
- "https://blog.giallozafferano.it/annatorte/insalata-spinaci-mele-e-noci/": {
-  "titolo": "INSALATA SPINACI MELE E NOCI",
-  "ingredienti": [
-   "200 g spinaci",
-   "1 mela Granny Smith",
-   "50 g gherigli di noci",
-   "70 g Grana Padano DOP",
-   "2 pizzichi sale",
-   "2 cucchiai olio extravergine"
-  ],
-  "data": "2026-12-24"
- },
- "https://www.melarossa.it/?p=8130": {
-  "titolo": "Insalata di spinaci",
-  "ingredienti": [
-   "250 g spinacino",
-   "30 g parmigiano reggiano a scaglie",
-   "4 noci (o 12 pinoli)",
-   "1 pera kaiser (o abate)",
-   "1 cucchiaio aceto balsamico",
-   "1 cucchiaio olio extravergine",
-   "sale"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/incucinaconlucy/ricetta-pasta-fredda-con-ceci-pomodorini-e-olive/": {
-  "titolo": "Pasta fredda con ceci pomodorini e olive",
-  "ingredienti": [
-   "240 g pasta",
-   "20 olive nere",
-   "12 pomodorini datterini",
-   "250 g ceci in scatola (già lessati e sgocciolati)",
-   "10 capperi sotto sale",
-   "q.b. sale",
-   "q.b. pepe nero"
-  ],
-  "data": "2026-12-24",
-  "minuti": 26,
-  "porzioni": 3
- },
- "https://blog.giallozafferano.it/cuordiricetta/pasta-ceci-e-pomodorini/": {
-  "titolo": "Pasta ceci e pomodorini",
-  "ingredienti": [
-   "200 g pomodorini ciliegino",
-   "160 g mezze maniche rigate",
-   "100 g ceci in scatola (sgocciolati)",
-   "1 spicchio aglio",
-   "q.b. olio extravergine d'oliva",
-   "q.b. sale",
-   "Qualche foglia basilico"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 2
- },
- "https://blog.giallozafferano.it/atavolacontea/ricetta-crepes-senza-uova/": {
-  "titolo": "CREPES (crespelle) SENZA UOVA E SENZA LATTOSIO",
-  "frasi": [
-   "in caso di intolleranza al lattosio o di ospiti vegani è possibile sostituirlo con una bevanda vegetale come soia o mandorle"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/studentiaifornelli/ricetta-pasta-ceci-e-spinaci/": {
-  "titolo": "PASTA CECI E SPINACI Veloce e Vegana",
-  "ingredienti": [
-   "160 g pasta corta",
-   "1 cipolla dorata",
-   "200 g ceci cotti",
-   "50 ml passata di pomodoro",
-   "50 g spinaci in foglie",
-   "q.b. olio extravergine d'oliva",
-   "q.b. sale fino"
-  ],
-  "data": "2026-12-24",
-  "minuti": 25,
-  "porzioni": 2
- },
- "https://www.misya.info/ricetta/pancake-alla-ricotta.htm": {
-  "titolo": "Pancake alla ricotta",
-  "ingredienti": [
-   "2 uova",
-   "200 ml di latte",
-   "200 gr di ricotta",
-   "100 gr di zucchero",
-   "200 gr di farina 00",
-   "1 biccia di limone grattugiata",
-   "1 cucchiaino di lievito per dolci",
-   "burro per la cottura"
-  ],
-  "data": "2026-12-24",
-  "minuti": 40,
-  "porzioni": 12
- },
- "https://www.buttalapasta.it/ricette/ricetta-pancakes-di-noci-e-mele/27912/": {
-  "titolo": "Pancakes di noci e mele",
-  "ingredienti": [
-   "450 gr di farina",
-   "200 gr di farina d'avena",
-   "2 cucchiaini di lievito e di bicarbonato di sodio",
-   "Mezzo cucchiaino di sale",
-   "500 ml di latte",
-   "1 cucchiaino di aroma vaniglia",
-   "2 cucchiai di succo di limone fresco",
-   "Mezzo cucchiaino di scorza di limone",
-   "3 uova",
-   "200 ml di panna",
-   "100 gr di noci pecan tritate",
-   "2 mele tritate",
-   "100 gr di uvetta"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 9,
-  "kcal_dichiarate": 295
- },
- "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/": {
-  "titolo": "PASTA FREDDA CON LENTICCHIE",
-  "ingredienti": [
-   "300 g mezze maniche rigate",
-   "1 barattolo di lenticchie da 400 g",
-   "30 pomodorini",
-   "peperoncino",
-   "50 g formaggio pecorino",
-   "4 cucchiai olio d'oliva",
-   "foglie di basilico",
-   "sale"
-  ],
-  "data": "2026-12-24",
-  "porzioni": 4
- },
- "https://blog.giallozafferano.it/studentiaifornelli/ricetta-crepes-vegane-al-cacao/": {
-  "titolo": "CREPES VEGAN AL CACAO Senza Burro,Uova E Zucchero",
-  "ingredienti": [
-   "300 ml latte di soia",
-   "100 g farina",
-   "30 g cacao amaro in polvere",
-   "frutta fresca per guarnire (mirtilli, lamponi, fragole...)",
-   "yogurt vegetale (o spalmabile)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 30,
-  "porzioni": 8
- },
- "https://www.misya.info/ricetta/pasta-e-fagioli-e-pomodorini.htm": {
-  "titolo": "Pasta e fagioli e pomodorini",
-  "ingredienti": [
-   "450 gr di fagioli cannellini già cotti",
-   "320 gr di pasta tipo gnocchetti sardi",
-   "400 gr di pomodorini",
-   "1/2 cipolla",
-   "prezzemolo",
-   "basilico",
-   "sale",
-   "pepe",
-   "olio di oliva extravergine"
-  ],
-  "data": "2026-12-24",
-  "minuti": 40,
-  "porzioni": 4
- },
- "https://www.vegolosi.it/ricette-vegane/crepes-vegane/": {
-  "titolo": "Crepes vegane dolci e salate: la ricetta base",
-  "ingredienti": [
-   "140 g di farina di integrale",
-   "350 ml di latte di soia",
-   "un pizzico di sale",
-   "30 g di zucchero di canna (solo per la versione dolce)",
-   "olio di semi",
-   "Padella antiaderente di 20 cm di diametro"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 4
- },
- "https://www.fattoincasadabenedetta.it/ricetta/pancake-alla-banana/": {
-  "titolo": "Pancake alla banana",
-  "ingredienti": [
-   "banane 2",
-   "uova 2",
-   "zucchero 100 g",
-   "latte 500 ml",
-   "farina 400 g",
-   "lievito per dolci 0,5 bustina",
-   "cannella in polvere",
-   "burro",
-   "banane",
-   "cioccolato in scaglie",
-   "miele"
-  ],
-  "data": "2026-12-24",
-  "minuti": 21,
-  "porzioni": 10
- },
- "https://blog.giallozafferano.it/msp/frullato-banana-e-cacao/": {
-  "titolo": "Frullato banana e cacao con yogurt",
-  "ingredienti": [
-   "1 banana",
-   "125 ml latte di soia (senza zuccheri)",
-   "125 ml yogurt di soia (senza zuccheri)",
-   "1 cucchiaino sciroppo di agave (o di acero)",
-   "1/2 cucchiaino cacao amaro in polvere (per spolverizzare)",
-   "Punti per porzione = 1 punto WW"
-  ],
-  "data": "2026-12-24",
-  "minuti": 5,
-  "porzioni": 2
- },
- "https://www.dissapore.com/ricette/crepes-senza-uova-con-banane-caramellate-ricetta/": {
-  "titolo": "Crêpes senza uova con banane caramellate",
-  "ingredienti": [
-   "Farina 0 120 g",
-   "Latte intero 270 g",
-   "Olio evo 1 Cucchiaio",
-   "Zucchero di canna grezzo 2 Cucchiai",
-   "Sale 1 Pizzico",
-   "Burro 30 g",
-   "Zucchero di canna grezzo 80 g",
-   "Banana 2",
-   "Lime succo 2 Cucchiai",
-   "Sale 1 Pizzico",
-   "Yogurt greco 200 g",
-   "Cocco rapè 2 Cucchiai",
-   "Lime non trattato 1"
-  ],
-  "data": "2026-12-24"
- },
- "https://www.misya.info/ricetta/pane-guttiau.htm": {
-  "titolo": "Pane guttiau",
-  "ingredienti": [
-   "150 gr di pane carasau",
-   "olio di oliva",
-   "sale",
-   "rosmarino"
-  ],
-  "data": "2026-12-24",
-  "minuti": 5,
-  "porzioni": 4
- },
- "https://blog.giallozafferano.it/diariodiunacicciona/crepe-vegane-senza-glutine-con-crema-light/": {
-  "titolo": "Crepe vegan senza glutine con crema light",
-  "ingredienti": [
-   "30 g Farina di riso",
-   "30 g Bevanda di riso s.z. o latte p.s",
-   "Q.B. q.b. Acqua frizzante",
-   "5 g Cacao amaro in polvere",
-   "Dolcificante a piacere",
-   "q.b. essenza di vaniglia",
-   "100 ml Bevanda di riso s.z. o latte p.s.",
-   "10 g Amido di mais (maizena)",
-   "dolcificante e aroma a piacere",
-   "2 fette Ananas",
-   "1 cucchiaio Sciroppo d'acero 0 o miele",
-   "A piacere Cannella in polvere"
-  ],
-  "data": "2026-12-24",
-  "minuti": 30,
-  "porzioni": 2
- },
- "https://www.cookist.it/crepes-alle-mele-ricetta/": {
-  "titolo": "Crêpes alle mele: la ricetta del dessert semplice e delizioso",
-  "ingredienti": [
-   "Farina, 150 gr",
-   "Zucchero, 30 gr",
-   "Latte, 250 ml",
-   "Uova, 2",
-   "Mele, 3",
-   "Zucchero, 2 cucchiai",
-   "Cannella in polvere, 1 cucchiaino",
-   "Confettura di albicocche, q.b.",
-   "Zucchero a velo, q.b.",
-   "Burro, q.b."
-  ],
-  "data": "2026-12-24",
-  "minuti": 45,
-  "porzioni": 8
- },
- "https://primochef.it/pancake-alle-mele/ricette/": {
-  "titolo": "Pancake alle mele",
-  "ingredienti": [
-   "2 Uova",
-   "50 g Zucchero semolato",
-   "50 ml Latte intero",
-   "30 ml Olio di semi",
-   "150 g Farina 00",
-   "1/2 bustina Lievito per dolci",
-   "100 g Mele",
-   "1/2 cucchiaino Cannella in polvere (facoltativa)",
-   "q.b. Olio di semi",
-   "q.b. Sciroppo d'acero"
-  ],
-  "data": "2026-12-24",
-  "porzioni": 4
- },
- "https://blog.giallozafferano.it/studentiaifornelli/pasta-fredda-con-fagioli-e-tonno/": {
-  "titolo": "Pasta fredda con fagioli e tonno",
-  "ingredienti": [
-   "320 g di pasta corta",
-   "160 g di tonno all’olio di oliva",
-   "150 g di fagioli borlotti precotti",
-   "150 g di formaggio tipo Asiago",
-   "100 g di pomodorini ciliegino"
-  ],
-  "data": "2026-12-24"
- },
- "https://www.agriturismi.it/blog/?p=909": {
-  "titolo": "Insalata golosa",
-  "ingredienti": [
-   "100 g rucola fresca",
-   "2 pere Williams",
-   "8 noci",
-   "60 g scaglie di parmigiano reggiano",
-   "sale e pepe",
-   "olio extravergine",
-   "aceto balsamico"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/inventaricette/banana-pancakes-con-ricotta/": {
-  "titolo": "Banana pancakes con ricotta",
-  "ingredienti": [
-   "1 Uova",
-   "175 g Farina 00",
-   "120 g Banane (Mature)",
-   "125 g Ricotta",
-   "160 g Acqua (160-170 g)",
-   "2 cucchiai Olio di semi di girasole",
-   "1 cucchiaio Zucchero (Io di canna muscovado)",
-   "1 cucchiaio Miele",
-   "1 1/2 bustina Lievito in polvere per dolci"
-  ],
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "minuti": 15,
-  "porzioni": 18
- },
- "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/": {
-  "titolo": "Pasta e fagioli fredda",
-  "ingredienti": [
-   "160 g pasta",
-   "230 g fagioli borlotti in scatola",
-   "1 carota",
-   "1 costa sedano",
-   "Mezza cipolla",
-   "rucola (a piacere)",
-   "olio extravergine d'oliva",
-   "sale",
-   "pepe"
-  ],
-  "data": "2026-12-24",
-  "minuti": 25,
-  "porzioni": 2,
-  "kcal_dichiarate": 222
- },
- "https://www.salepepe.it/ricette/dolci-dessert/crepes-crema-ricotta/": {
-  "titolo": "Crepes alla crema di ricotta",
-  "ingredienti": [
-   "120 g di Farina",
-   "1 Uova",
-   "Lievito in polvere",
-   "4 dl di Latte intero",
-   "4 Cucchiai di Panna per dolci",
-   "2 Cucchiai di Uvetta / uva passa / uva sultanina / uva secca",
-   "300 g di Ricotta",
-   "Arancia scorza candita",
-   "Cannella",
-   "Vaniglia",
-   "3 Cucchiai di Zucchero a velo",
-   "Olio di oliva"
-  ],
-  "data": "2026-12-24"
- },
- "https://www.my-personaltrainer.it/Tv/Ricette/Dolci_Dessert/pancake-banana-senza-glutine-burro.html": {
-  "titolo": "Pancake alla Banana Senza Burro e Senza Glutine",
-  "ingredienti": [
-   "50 ml latte",
-   "90 g yogurt greco",
-   "5 g lievito per dolci",
-   "1 uovo medio",
-   "100 g banana matura",
-   "100 g farina di riso",
-   "sciroppo d'acero",
-   "2 cucchiai olio di arachide"
-  ],
-  "data": "2026-12-24",
-  "minuti": 15
- },
- "https://blog.giallozafferano.it/nutellaandfriends/ricetta-pasta-ceci-cremosa/": {
-  "titolo": "Pasta e ceci cremosa con ceci in scatola",
-  "ingredienti": [
-   "280 g ditalini senza glutine (vanno benissimo anche quelli rigati normali)",
-   "600 g ceci in scatola (peso sgocciolato)",
-   "1 l brodo vegetale (caldo)",
-   "1 cipolla (piccola)",
-   "1 spicchio aglio",
-   "1 rametto rosmarino",
-   "20 g concentrato di pomodoro",
-   "3 cucchiai olio extravergine d'oliva",
-   "q.b. sale",
-   "q.b. pepe nero"
-  ],
-  "data": "2026-12-24",
-  "minuti": 35,
-  "porzioni": 4
- },
- "https://www.colavita.it/en/blogs/ricette/insalata-di-rucola-pera-parmigiano-e-glassa-classica": {
-  "titolo": "Rocket, pear and parmesan Salad with Original Glaze",
-  "ingredienti": [
-   "1 manciata di rucola",
-   "1 pera Williams rossa",
-   "mezzo limone",
-   "30 g parmigiano reggiano",
-   "1 cucchiaio olio extravergine",
-   "1 cucchiaino glassa di aceto balsamico"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/renatabriano/ricetta-insalata-autunnale-con-pere-noci-e-formaggio-pronta-in-10-minuti/": {
-  "titolo": "Insalata autunnale con pere, noci e formaggio: pronta in 10 minuti",
-  "ingredienti": [
-   "150 g misticanza, spinacino o insalata verde",
-   "100 g radicchio rosso",
-   "2 pere",
-   "80 g scaglie di parmigiano",
-   "50 g gherigli di noce",
-   "olio extravergine",
-   "sale e pepe",
-   "succo di limone",
-   "2 cucchiai miele"
-  ],
-  "data": "2026-12-24",
-  "minuti": 10
- },
- "https://blog.giallozafferano.it/cucinavistamare/pasta-fredda-con-fagioli-e-verdure/": {
-  "titolo": "Pasta fredda con fagioli e verdure",
-  "ingredienti": [
-   "150 g pasta corta",
-   "100 g fagioli borlotti in scatola",
-   "2 zucchine",
-   "1 cipolla rossa fresca",
-   "3 cucchiai olio extravergine d'oliva",
-   "q.b. sale"
-  ],
-  "data": "2026-12-24"
- },
- "https://blog.giallozafferano.it/ledolcezzedimammanene/ricetta-pancake-alle-mele-con-noci-e-miele/": {
-  "titolo": "PANCAKE ALLE MELE CON NOCI E MIELE",
-  "ingredienti": [
-   "115 g latte",
-   "100 g farina 00",
-   "30 g zucchero",
-   "10 g olio di semi di girasole",
-   "1 uovo",
-   "1 cucchiaino lievito in polvere per dolci",
-   "1 cucchiaino cannella in polvere",
-   "1 cucchiaio succo di limone",
-   "1 mela (circa 100 grammi)",
-   "q.b. miele millefiori (a piacere)",
-   "q.b. gherigli di noci (a piacere)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 10,
-  "porzioni": 2
- },
- "https://blog.giallozafferano.it/vickyart/ricetta-pancake-alle-noci-pronti-in-5-minuti/": {
-  "titolo": "PANCAKE alle NOCI pronti in 5 minuti",
-  "ingredienti": [
-   "80 g noci",
-   "70 g farina (quella che preferisci)",
-   "1 uovo",
-   "30 g zucchero",
-   "2 cucchiai olio di semi",
-   "1 cucchiaino lievito in polvere per dolci",
-   "200 ml acqua",
-   "1 pizzico sale"
-  ],
-  "data": "2026-12-24",
-  "minuti": 20,
-  "porzioni": 10
- },
- "https://blog.giallozafferano.it/zeroglutine/ricetta-pancake-al-kefir-e-banane/": {
-  "titolo": "Pancake al kefir e banane",
-  "ingredienti": [
-   "2 banane (piccole mature)",
-   "1 uovo",
-   "1 cucchiaino cannella",
-   "110 g kefir di latte",
-   "90 g farina per dolci senza glutine (io ho usato più Gusto)",
-   "1 cucchiaino lievito i polvere per dolci",
-   "30 g gocce di cioccolato",
-   "50 g noci (sgusciate)"
-  ],
-  "data": "2026-12-24",
-  "minuti": 15,
-  "porzioni": 6
+  "porzioni": 4,
+  "kcal_dichiarate": 456
  },
  "https://www.tn.camcom.it/sites/default/files/uploads/accademiadimpresa/images/enogastronomia/RicettaAmbletiFortaieAllaRicottaDiCapraEMiele.pdf": {
   "titolo": "Ambleti (fortaie) alla ricotta di capra e miele",
@@ -2635,97 +3829,136 @@
   ],
   "data": "2026-12-24"
  },
- "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/": {
-  "titolo": "Dieta delle gallette di riso per dimagrire subito: menù",
+ "https://www.tuttofarma.it/altri-alimenti-biologici/153911-gallette-riso-rosso-bio-200-g.html": {
+  "titolo": "Gallette Riso Rosso Bio snack senza glutine ricche di fibre 200 g",
   "frasi": [
-   "un cucchiaio di marmellata di frutta o formaggio a pasta dura magro"
+   "Le gallette si consumano da sole o come base per farciture: spalmate con creme di frutta secca, marmellata, formaggio fresco, paté o affettati. Ideali a colazione, co",
+   "Le gallette si consumano da sole o come base per farciture: spalmate con creme di frutta secca, marmellata, formaggio fresco, pat\\u00e9 o affettati. Ideali a colazion"
   ],
-  "data": "2026-12-24"
+  "data": "2026-12-25"
  },
- "https://blog.giallozafferano.it/valeriaciccotti/crepes-2-ingredienti/": {
-  "titolo": "Crepes 2 ingredienti",
+ "https://www.vegolosi.it/ricette-vegane-semplici-veloci/pasta-al-tonno-vegan-e-pomodorini/": {
+  "titolo": "Pasta al “tonno” vegan e pomodorini",
   "ingredienti": [
-   "100 g farina 00",
-   "250 ml latte di riso (o latte di soia)"
+   "360 g di caserecce integrali",
+   "½ dose di tonno vegan (trovate qui la nostra ricetta)",
+   "350 g di pomodorini",
+   "½ cucchiaino di origano"
   ],
-  "data": "2026-12-24",
-  "minuti": 17,
-  "porzioni": 10,
-  "kcal_dichiarate": 44
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 4
  },
- "https://www.melarossa.it/?p=126855": {
-  "titolo": "Pasta fredda con pomodori secchi, cannellini e limone",
+ "https://www.vegolosi.it/ricette-vegane/canape-di-pasta-frolla-vegan-con-hummus-alle-erbe/": {
+  "titolo": "Canapè di pasta frolla vegan con hummus alle erbe",
   "ingredienti": [
-   "280 g tortiglioni",
-   "240 g cannellini (già lessati)",
-   "2 limone ((per la scorza grattugiata))",
-   "80 g pomodori secchi",
-   "2 cucchiai di aceto di mele",
-   "4 cucchiai d'olio extravergine di oliva",
-   "sale (q.b.)",
-   "pepe (q.b.)",
-   "timo fresco (q.b.)"
+   "200 g di farina 0",
+   "50 g di olio di oliva extravergine",
+   "70 ml di acqua",
+   "sale q.b.",
+   "230 g di ceci cotti (oppure 1 confezione di ceci scolati) + 3 cucchiai di acqua di cottura o liquido di governo",
+   "il succo di 1/2 limone",
+   "1 cucchiaino di semi di sesamo",
+   "1 pizzico di sale",
+   "1 cucchiaino di curcuma",
+   "2 rametti di rosmarino fresco",
+   "2 rametti di timo fresco",
+   "2 cucchiai di olio extravergine di oliva",
+   "stampini da mini muffin o da biscotti diametro 4,5 cm",
+   "coppa pasta diametro 5,5 cm",
+   "mixer con lame"
+  ],
+  "data": "2026-12-25",
+  "minuti": 140,
+  "porzioni": 36
+ },
+ "https://www.vegolosi.it/ricette-vegane/crepes-vegane/": {
+  "titolo": "Crepes vegane dolci e salate: la ricetta base",
+  "ingredienti": [
+   "140 g di farina di integrale",
+   "350 ml di latte di soia",
+   "un pizzico di sale",
+   "30 g di zucchero di canna (solo per la versione dolce)",
+   "olio di semi",
+   "Padella antiaderente di 20 cm di diametro"
   ],
   "data": "2026-12-24",
   "minuti": 20,
   "porzioni": 4
  },
- "https://www.salepepe.it/ricette/primi/pasta-secca/penne-o-pennette/pasta-farro-lenticchie-pomodorini/": {
-  "titolo": "La pasta di farro con lenticchie e pomodorini",
+ "https://www.vegolosi.it/ricette-vegane/pasta-con-lenticchie-cremose-zenzero-e-cipollotto/": {
+  "titolo": "Pasta con lenticchie cremose, zenzero e cipollotto",
   "ingredienti": [
-   "Q.b. Pepe",
-   "500 Grammi Pomodorini ciliegia",
-   "Q.b. Sale",
-   "1 Cipolla",
-   "150 Grammi Lenticchie secche",
-   "Q.b. Olio di oliva extravergine",
-   "1 Mazzetto Prezzemolo",
-   "Q.b. Ricotta dura",
-   "2 Acciughe o alici",
-   "1 Spicchio Aglio"
+   "320 g di farfalle (o qualsiasi altro formato)",
+   "350 g di lenticchie cotte",
+   "1 radice fresca di zenzero",
+   "2 cipollotti freschi",
+   "Succo di un limone",
+   "Lievito alimentare in scaglie",
+   "Olio extravergine di oliva",
+   "Sale e pepe",
+   "Salsa di soia (opzionale)",
+   "Mixer dotato di lame",
+   "Grattugia per zenzero"
   ],
-  "data": "2026-12-24"
+  "data": "2026-12-25",
+  "minuti": 35,
+  "porzioni": 4
  },
- "https://blog.giallozafferano.it/vaipinacucina/insalata-di-spinaci-noci-e-parmigiano/": {
-  "titolo": "Insalata di spinaci noci e parmigiano",
+ "https://www.vegolosi.it/ricette-vegane/riso-con-fagioli-neri-lime-e-prezzemolo/": {
+  "titolo": "Riso con fagioli neri, lime e prezzemolo",
   "ingredienti": [
-   "160 g spinaci freschi",
-   "50 g noci",
-   "60 g parmigiano Reggiano DOP a scaglie",
-   "30 ml olio extravergine",
-   "10 g senape dolce",
-   "sale"
+   "350 g di riso basmati",
+   "200 g di fagioli neri cotti",
+   "1 spicchio di aglio",
+   "½ cucchiaino di paprika forte",
+   "1 lime",
+   "2 cucchiai di prezzemolo fresco tritato"
   ],
-  "data": "2026-12-24"
+  "data": "2026-12-25",
+  "minuti": 20,
+  "porzioni": 4
  },
- "https://blog.giallozafferano.it/allacciateilgrembiule/insalata-di-carciofi/": {
-  "titolo": "INSALATA DI CARCIOFI",
+ "https://www.vegolosi.it/ricette-vegane/spaghetti-aglio-olio-e-peperoncino-al-vino-rosso/": {
+  "titolo": "Spaghetti aglio olio e peperoncino al vino rosso",
   "ingredienti": [
-   "6 carciofi",
-   "80 g parmigiano Reggiano DOP",
-   "1 limone",
-   "prezzemolo",
-   "olio extravergine",
-   "sale",
-   "pepe"
+   "360 g di spaghetti",
+   "2 spicchi di aglio",
+   "Peperoncino a piacere",
+   "250 ml di vino rosso",
+   "2 cucchiai di prezzemolo fresco tritato"
   ],
-  "data": "2026-12-24"
+  "data": "2026-12-25",
+  "minuti": 15,
+  "porzioni": 4
  },
- "https://www.buttalapasta.it/ricette/ricetta-pasta-con-ceci-pomodorini-e-olive/26992/": {
-  "titolo": "Pasta fredda con ceci, pomodorini e olive",
+ "https://www.vegolosi.it/veg-blogger/pasta-piselli-e-asparagi-in-crema-di-ceci/": {
+  "titolo": "Pasta piselli e asparagi in crema di ceci",
   "ingredienti": [
-   "350 gr di pasta (fusilli o penne)",
-   "1 scatola di ceci",
-   "50 gr di olive nere snocciolate",
-   "200 gr di pomodorini",
-   "Sale q.b.",
-   "Pepe q.b.",
-   "4 cucchiai di olio di oliva",
-   "Basilico fresco q.b."
+   "Menu Natale 2026",
+   "Dolci al cucchiaio"
   ],
-  "data": "2026-12-24",
-  "minuti": 10,
-  "porzioni": 4,
-  "kcal_dichiarate": 400
+  "data": "2026-12-25"
+ },
+ "https://www.vegolosi.it/veg-blogger/polenta-con-fagioli-e-verza/": {
+  "titolo": "Crostini di polenta con fagioli speziati e verza",
+  "ingredienti": [
+   "mezzo cespo di verza",
+   "300 g di fagioli borlotti cotti",
+   "200 g di tofu",
+   "500 g di polenta taragna",
+   "1 gambo di sedano",
+   "cipolla di tropea q.b.",
+   "1 spicchio di aglio",
+   "peperoncino q.b.",
+   "cumino q.b.",
+   "coriandolo q.b.",
+   "curry q.b.",
+   "sale q.b.",
+   "olio extra vergine di oliva q.b."
+  ],
+  "data": "2026-12-25",
+  "minuti": 70,
+  "porzioni": 4
  }
 }

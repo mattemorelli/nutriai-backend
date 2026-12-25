@@ -11,7 +11,7 @@ from math import ceil, floor, lcm
 from pathlib import Path
 import re
 
-from . import regole as R
+from . import piatto_normale, regole as R
 from .cibo_vero import KCAL_MINIME
 
 _DATI = Path(__file__).parents[1] / 'dati'
@@ -30,7 +30,7 @@ SOMMATI = ('carne_rossa', 'carne_bianca', 'pesce_fresco', 'pesce_conservato', 'c
 # Il giudice mette la pasta sfoglia fra le uova e somma il pangrattato di tutto il pasto: qui si conta allo stesso modo.
 SFOGLIA, PANGRATTATO, PANGRATTATO_MAX_G = '172738', 'pangrattato_it', 50
 KCAL_MASSIME = 5000
-SENZA_GLUTINE = re.compile(r'\s*\(?\bsenza glutine\b\)?', re.I)
+SENZA_GLUTINE = re.compile(r'\s*\(?\bsenza glutine\b\)?(?:\s+e(?=\s+senza\b))?', re.I)
 
 
 def evita_glutine(profilo):
@@ -45,8 +45,9 @@ def senza_lattosio(profilo):
 
 
 def alimenti_esclusi(foods, classificazione, profilo):
-    """Frutta senza mesi approvati per tutti; versioni speciali solo a chi evita il glutine o il lattosio."""
-    esclusi = {fid for fid in foods if classificazione.get(fid, {}).get('gruppo') == 'frutta_fresca'
+    """Frutta senza mesi approvati per tutti; soia, tofu, mandorla e versioni speciali solo a chi ne ha bisogno."""
+    esclusi = piatto_normale.alimenti_riservati(profilo) & set(foods)
+    esclusi |= {fid for fid in foods if classificazione.get(fid, {}).get('gruppo') == 'frutta_fresca'
                and not MESI_FRUTTA.get(fid)}
     if not senza_lattosio(profilo):
         esclusi |= set(REGOLE['solo_senza_lattosio'])
@@ -231,6 +232,10 @@ def aggiungi(w):
                 colazioni.append(energia[p])
                 colazione_min.append(limite(a, R.MARGINE_KCAL, ceil))
                 colazione_max.append(limite(b, -R.MARGINE_KCAL, floor))
+            # Due piatti col pangrattato nello stesso pasto non si mangiano mai.
+            impanati = [v.scelta for v in voci if any(i['food_id'] == PANGRATTATO and i['grams'] for i in v.ricetta.ingredienti)]
+            if len(impanati) > 1:
+                w.regola('modelli', sum(impanati) <= 1)
             gruppi = defaultdict(list)
             for v in voci:
                 rid = v.ricetta.riga['id']
@@ -252,6 +257,9 @@ def aggiungi(w):
                          >= ceil((minimo_proteine + R.MARGINE_G)*S))
         if secca:
             tetto_somma(secca, _QUANTITA['frutta_secca_giorno'])
+    pancake = [v.scelta for v in w.voci if v.ricetta.riga['id'] in piatto_normale.PANCAKE]
+    if len(pancake) > piatto_normale.PANCAKE_MAX:
+        w.regola('varieta_settimanale', sum(pancake) <= piatto_normale.PANCAKE_MAX)
     # Dopo un cambio i giorni rimasti possono avere una media diversa: lì valgono i limiti di ogni giorno.
     if colazioni and getattr(w, 'calorie_modificabili', None) is None:
         w.regola('calorie', sum(colazioni) >= sum(colazione_min))
@@ -283,12 +291,20 @@ def verifica(out, catalogo, profilo, cal, *, media_colazione=True):
     esclusi = alimenti_esclusi(catalogo.foods, catalogo.classificazione, profilo)
     minimo_proteine = float(proteine_minime(profilo))*REGOLE['proteine_pranzo_cena_quota_minimo']
     totale = media_min = media_max = 0
+    riservati = piatto_normale.piatti_riservati(profilo)
+    piatti = [d['dish_id'] for giorno in out['giorni'] for m in giorno['pasti'] for d in m['piatti']]
+    if riservati & set(piatti):
+        no('piatto speciale a chi non ne ha bisogno')
+    if sum(x in piatto_normale.PANCAKE for x in piatti) > piatto_normale.PANCAKE_MAX:
+        no('troppi pancake nella settimana')
     for giorno in out['giorni']:
         spuntini = sum(m['tipo'] == 'spuntino' for m in giorno['pasti']) if cal.scelta == 'tutti' else 2
         energie, secca = {}, 0
         for m in giorno['pasti']:
             tipo, somme = m['tipo'], defaultdict(float)
             energia = proteine = massa = 0
+            if sum(any(i['food_id'] == PANGRATTATO and i['grammi'] for i in d['ingredienti']) for d in m['piatti']) > 1:
+                no('due piatti col pangrattato')
             for d in m['piatti']:
                 for i in d['ingredienti']:
                     fid, g = i['food_id'], i['grammi']

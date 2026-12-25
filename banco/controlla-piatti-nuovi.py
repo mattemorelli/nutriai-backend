@@ -25,6 +25,7 @@ SENSO = leggi('banco/buon-senso.json')['alimenti']
 QUANTITA = leggi('generatore-py/dati/regole-pasti.json')['quantita_pasto_g']['adattamento']
 CIBI = {f['id']: f for f in FOTO['foods']['righe']}
 CATEGORIE = defaultdict(set)
+PER_CHI = leggi('generatore-py/dati/piatti-per-chi.json')['piatti']
 for r in FOTO['categorie_alimenti']['righe']:
     CATEGORIE[r['food_id']].add(r['categoria'])
 ALLERGENI = {c['codice'] for c in FOTO['categorie']['righe'] if c['tipo'] == 'allergene'} | {'lattosio'}
@@ -124,6 +125,11 @@ def controlla(p):
         errori.append(f"i passaggi durano {attivi} min, il piatto ne dichiara {p['prep_min']}")
     if spiegare and r.get('spiegazione'):
         spiegare = []
+    # 6. un piatto freddo di pasta o riso non si mangia tutto l'anno; ogni piatto dice per chi è
+    if p['meal_slot'] == 'primo' and p['stagione_piatto'] == 'sempre' and (p['freddo'] or re.search(r'fredd|^insalata di (riso|pasta)', p['name'], re.I)):
+        errori.append('primo freddo segnato «sempre»')
+    if d['id'] not in PER_CHI:
+        errori.append('manca in piatti-per-chi.json')
     # 7. ogni ingrediente nei passaggi, passaggi nelle due lingue
     testo = ' '.join(p['steps']).lower()
     for f in ing:

@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from quadrio_gen import due_fasi_calcio as due
-from quadrio_gen import regole as R, regole_pasti
+from quadrio_gen import regole as R
 from quadrio_gen.ab import prepara_catalogo
 from quadrio_gen.catalogo import Catalogo, canonica_categoria, carica, ricette_riservate
 
@@ -46,8 +46,11 @@ def test_nessun_piatto_ammesso_contiene_l_alimento_escluso(cat, chiave):
 @pytest.mark.parametrize('chiave', VINCOLI)
 def test_un_piatto_che_contiene_l_allergene_e_escluso_e_gli_altri_restano(cat, chiave):
     tag = con_tag(cat, chiave)
-    base = {r.riga['id'] for r in cat.ammesse({'dieta': 'onnivoro', 'vincoli': []})}
-    ammessi = {r.riga['id'] for r in cat.ammesse(profilo(chiave))}
+    # La soia esce solo a chi evita il latte: lì si confronta con quella persona.
+    comuni = profilo('lattosio')['vincoli'] if chiave == 'soia' else []
+    persona = {**profilo(chiave), 'vincoli': comuni + profilo(chiave)['vincoli']}
+    base = {r.riga['id'] for r in cat.ammesse({'dieta': 'onnivoro', 'vincoli': comuni})}
+    ammessi = {r.riga['id'] for r in cat.ammesse(persona)}
     con_allergene = {r.riga['id'] for r in cat.ricette if any(i['food_id'] in tag for i in r.ingredienti)}
     if not tag:
         # arachidi, lupini, carne processata: nessun alimento nella fotografia, il vincolo non toglie niente.
@@ -66,11 +69,7 @@ def test_un_piatto_che_contiene_l_allergene_e_escluso_e_gli_altri_restano(cat, c
         return
     assert base & con_allergene, f'nessun piatto della fotografia contiene {chiave}'
     assert not ammessi & con_allergene
-    riservate = ricette_riservate({'vincoli': []}) - ricette_riservate(profilo(chiave))  # pane senza glutine
-    if chiave == 'glutine':  # pane e fette biscottate senza glutine: solo a chi lo evita
-        riservate |= {r.riga['id'] for r in cat.ricette if not r.riga['contiene_glutine']
-                      and {i['food_id'] for i in r.ingredienti} & set(regole_pasti.REGOLE['solo_senza_glutine'])}
-        riservate -= con_allergene
+    riservate = ricette_riservate({'vincoli': comuni}) - ricette_riservate(persona) - con_allergene  # piatti solo per chi ne ha bisogno
     assert ammessi == (base - con_allergene) | riservate  # 0 esclusi per errore
 
 
@@ -101,8 +100,10 @@ def test_latte_animale_esclude_formaggi_e_yogurt_ma_non_i_latti_vegetali(cat):
     vietati = cat.vietati(profilo('latte'))
     for fid in ('yogurt_magro_it', '170848', 'ricotta_it', 'latte_ps_it'):
         assert fid in vietati
-    for fid in ('latte_mandorla_it', 'latte_soia_it'):
-        assert fid not in vietati
+    assert 'latte_soia_it' not in vietati
+    # La mandorla è l'alternativa alla soia: solo se evita anche quella (REGOLE-PIATTI.md, I2).
+    assert 'latte_mandorla_it' in vietati
+    assert 'latte_mandorla_it' not in cat.vietati({'vincoli': profilo('latte')['vincoli'] + profilo('soia')['vincoli']})
 
 
 def test_glutine_prudente_include_avena_e_non_i_prodotti_senza_glutine(cat):
@@ -117,7 +118,8 @@ def test_la_dieta_si_somma_ai_vincoli(cat):
     p = {'dieta': 'vegetariano', 'vincoli': [{'tipo': 'allergia', 'severita': 'assoluto', 'categoria': 'uova'}]}
     vietati = cat.vietati(p)
     assert 'uovo_grande_it' in vietati and 'salmone_selvaggio_it' in vietati
-    assert 'tofu_it' not in vietati
+    assert 'tofu_it' in vietati  # solo a chi evita il latte o è vegano (REGOLE-PIATTI.md, I2)
+    assert 'tofu_it' not in cat.vietati({**p, 'vincoli': p['vincoli'] + profilo('lattosio')['vincoli']})
 
 
 def test_non_gradito_preferibile_non_e_un_vincolo_assoluto(cat):

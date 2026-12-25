@@ -11,7 +11,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from ortools.sat.python import cp_model
-from . import regole as R, regole_pasti, solve_scadenza
+from . import piatto_normale, regole as R, regole_pasti, solve_scadenza
 from .catalogo import Catalogo,Ricetta,CAMPI
 from .modello import Settimana,lin
 from .quote import assetto
@@ -256,8 +256,7 @@ class ModelloAB(Settimana):
   if not self.colazione_catalogo:
    self.ammessi=list(self.ammessi)
    self._componenti_disponibili=list(ricette_colazione_componenti(self.catalogo))
-   # Chi non evita il glutine ha già i cornflakes normali.
-   self.solo_ricette=set() if regole_pasti.evita_glutine(self.profilo) else {'fiocchi_mais_sg_it'}
+   self.solo_ricette=piatto_normale.componenti_riservati(self.profilo)
   m=self.m;vv=[];normal=m.new_bool_var(f'colazione_catalogo_{g}');self.colazione_catalogo[g]=normal;vietati=self.vietati
   for r in self.ammessi:
    if r.riga['meal_slot']!='colazione'or r.riga.get('_ab_componente'):continue

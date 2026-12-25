@@ -923,10 +923,10 @@
   "casi": {}
  },
  {
-  "id": "56700c61-dfd1-58dc-a080-569250bc69e0",
-  "nome": "Pancake senza glutine e senza lattosio",
-  "esito": "tenuto",
-  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "id": "21035d0a-5232-5f8d-8ea8-4adef94b185f",
+  "nome": "Pancake con farina di riso e latte di soia",
+  "esito": "corretto",
+  "motivo": "Nome cambiato: quello di prima restava monco senza le parole «senza glutine».",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/atavolacontea/pancake-senza-glutine-e-senza-lattosio/",
@@ -2528,8 +2528,8 @@
  {
   "id": "f911192b-814e-5499-a49c-d3db82d92a34",
   "nome": "Riso e patate",
-  "esito": "tenuto",
-  "motivo": "Piatto tipico aggiunto, fonti lette.",
+  "esito": "tolto",
+  "motivo": "Due amidi nello stesso piatto: a pranzo e a cena ce ne va uno solo.",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/allacciateilgrembiule/riso-e-patate/",
@@ -3945,8 +3945,8 @@
  {
   "id": "5be211d4-bd12-5060-b570-3ec53b1432be",
   "nome": "Pasta fredda con lenticchie e pomodorini",
-  "esito": "tenuto",
-  "motivo": "Ricetta vera trovata e letta.",
+  "esito": "tolto",
+  "motivo": "Ricetta di singoli blog, non un piatto che una famiglia riconosce dal nome.",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
@@ -4091,16 +4091,17 @@
  {
   "id": "7d19e6c5-0575-5869-8093-1c04b51e80e7",
   "nome": "Gallette di riso con marmellata",
-  "esito": "tenuto",
-  "motivo": "Ricetta vera trovata e letta.",
+  "esito": "corretto",
+  "motivo": "Fonte cambiata: quella di prima parlava di una dieta per dimagrire.",
   "fonti": [
    {
-    "indirizzo": "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/",
-    "titolo": "Dieta delle gallette di riso per dimagrire subito: menù",
+    "indirizzo": "https://www.tuttofarma.it/altri-alimenti-biologici/153911-gallette-riso-rosso-bio-200-g.html",
+    "titolo": "Gallette Riso Rosso Bio snack senza glutine ricche di fibre 200 g",
     "frasi_lette": [
-     "un cucchiaio di marmellata di frutta o formaggio a pasta dura magro"
+     "Le gallette si consumano da sole o come base per farciture: spalmate con creme di frutta secca, marmellata, formaggio fresco, paté o affettati. Ideali a colazione, co",
+     "Le gallette si consumano da sole o come base per farciture: spalmate con creme di frutta secca, marmellata, formaggio fresco, pat\\u00e9 o affettati. Ideali a colazion"
     ],
-    "letta_il": "2026-12-24"
+    "letta_il": "2026-12-25"
    }
   ],
   "differenze": "Nessuna: gallette e un cucchiaio di marmellata.",
@@ -4622,8 +4623,8 @@
  {
   "id": "3c048667-d3ae-516c-85e2-6dd6a53070b1",
   "nome": "Pasta fredda con borlotti, carote e rucola",
-  "esito": "tenuto",
-  "motivo": "Ricetta vera trovata e letta.",
+  "esito": "tolto",
+  "motivo": "Ricetta di singoli blog, non un piatto che una famiglia riconosce dal nome.",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
@@ -4675,8 +4676,8 @@
  {
   "id": "d28d6073-5c85-5cd2-b9e5-9f3ba3d66ff5",
   "nome": "Pasta fredda con cannellini, pomodorini e limone",
-  "esito": "tenuto",
-  "motivo": "Ricetta vera trovata e letta.",
+  "esito": "tolto",
+  "motivo": "Il limone è in una sola fonte, che usa pomodori secchi; senza limone è il doppione di Pasta con pomodorini e cannellini.",
   "fonti": [
    {
     "indirizzo": "https://www.melarossa.it/?p=126855",
@@ -4734,8 +4735,8 @@
  {
   "id": "5875c610-b217-5278-a06e-b3a898a3537e",
   "nome": "Pasta fredda con tofu, pomodorini e olive",
-  "esito": "tenuto",
-  "motivo": "Ricetta vera trovata e letta.",
+  "esito": "tolto",
+  "motivo": "Le fonti esistono, ma non è cucina di casa italiana.",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
@@ -5705,8 +5706,8 @@
  {
   "id": "79dc3cb3-1126-518d-b149-fd1af66f3147",
   "nome": "Pasta senza glutine fredda con lenticchie e pomodorini",
-  "esito": "tenuto",
-  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "esito": "tolto",
+  "motivo": "Ricetta di singoli blog, non un piatto che una famiglia riconosce dal nome.",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
@@ -5767,8 +5768,8 @@
  {
   "id": "9113e7f0-37cb-5378-99ce-4c7d14e7cd53",
   "nome": "Pasta senza glutine fredda con borlotti, carote e rucola",
-  "esito": "tenuto",
-  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "esito": "tolto",
+  "motivo": "Ricetta di singoli blog, non un piatto che una famiglia riconosce dal nome.",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
@@ -5839,8 +5840,8 @@
  {
   "id": "360b9807-16af-5fa3-bfa7-fe212b9ad031",
   "nome": "Pasta senza glutine fredda con cannellini, pomodorini e limone",
-  "esito": "tenuto",
-  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "esito": "tolto",
+  "motivo": "Il limone è in una sola fonte, che usa pomodori secchi; senza limone è il doppione di Pasta con pomodorini e cannellini.",
   "fonti": [
    {
     "indirizzo": "https://www.melarossa.it/?p=126855",
@@ -5916,8 +5917,8 @@
  {
   "id": "a27707c3-512e-505d-a2e7-582b73ba1e5b",
   "nome": "Pasta senza glutine fredda con tofu, pomodorini e olive",
-  "esito": "tenuto",
-  "motivo": "Stessa ricetta vera, per chi non può mangiare glutine.",
+  "esito": "tolto",
+  "motivo": "Le fonti esistono, ma non è cucina di casa italiana.",
   "fonti": [
    {
     "indirizzo": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
@@ -6013,5 +6014,65 @@
   "differenze": "Pane senza glutine al posto di quello normale, solo per chi evita il glutine. Nessuna: pane e olio.",
   "casi": {},
   "non_doppione": "Versione senza glutine: esce solo a chi evita il glutine."
+ },
+ {
+  "id": "bcd54995-5920-5058-8139-1150bca669cb",
+  "nome": "Yogurt con avena e banana",
+  "esito": "tenuto",
+  "motivo": "Versione normale, con latte di mucca, di un piatto già letto (REGOLE-PIATTI.md, I4).",
+  "fonti": [
+   {
+    "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+    "titolo": "Merenda dei bambini: gli abbinamenti furbi per evitare il pieno di zuccheri e i capricci del pomeriggio",
+    "frasi_lette": [
+     "nazioni pratiche per tutta la famiglia: Pane integrale con ricotta e miele + una mela a fette Unisce carboidrati, proteine del latte e",
+     "dopo la scuola. Yogurt bianco intero + pezzi di banana + un cucchiaino di fiocchi d’avena Merenda cremosa, saziante,",
+     "dolce veloce Una fetta di pane tostato, ricotta o formaggio spalmabile, sopra fettine di banana o mela e un pizzico di cannella. Croccante, profumato, con"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "Nessuna: la fonte lo propone così.",
+  "casi": {},
+  "non_doppione": "Versione normale: quella di soia va solo a chi evita latte o lattosio."
+ },
+ {
+  "id": "79b9cc8e-7b6c-5fd0-af07-6a68763c4b81",
+  "nome": "Yogurt con fiocchi di mais",
+  "esito": "tenuto",
+  "motivo": "Versione normale, con latte di mucca, di un piatto già letto (REGOLE-PIATTI.md, I4).",
+  "fonti": [
+   {
+    "indirizzo": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-cosa-dare-davvero-a-meta-pomeriggio-per-evitare-i-cali-di-energia-e-i-capricci-a-cena.html",
+    "titolo": "Merenda dei bambini: cosa dare davvero a metà pomeriggio per evitare i cali di energia e i capricci a cena",
+    "frasi_lette": [
+     "pezzetti colorati pane e olio + pomodorini tagliati piccoli yogurt + qualche cucchiaino di fiocchi d’avena o cereali semplici una fetta di ciambella fatta in "
+    ],
+    "letta_il": "2026-12-25"
+   }
+  ],
+  "differenze": "La fonte dice cereali semplici: qui i fiocchi di mais.",
+  "casi": {},
+  "non_doppione": "Versione normale: quella di soia va solo a chi evita latte o lattosio."
+ },
+ {
+  "id": "8ec2f993-e492-5750-9bfd-831550d5e4b7",
+  "nome": "Latte con fiocchi di mais",
+  "esito": "tenuto",
+  "motivo": "Versione normale, con latte di mucca, di un piatto già letto (REGOLE-PIATTI.md, I4).",
+  "fonti": [
+   {
+    "indirizzo": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+    "titolo": "Merenda sana per bambini: quale scegliere?",
+    "frasi_lette": [
+     "one della nonna , oppure, semplicemente pane e marmellata , pane e miele o un po' di cioccolato fondente . Anche un b",
+     "a. Venerdì : una merenda fai da te come pane e marmellata, miele o cioccolato fondente: più fibre se scegli il pane i",
+     "Sabato: latte fresco e cereali: privilegia quelli semplici (riso soffiato per esempio)"
+    ],
+    "letta_il": "2026-12-24"
+   }
+  ],
+  "differenze": "La fonte dice latte e cereali semplici: qui i fiocchi di mais.",
+  "casi": {}
  }
 ]

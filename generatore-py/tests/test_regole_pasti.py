@@ -86,3 +86,48 @@ def test_sfoglia_e_pangrattato_si_sommano_come_nel_giudice(settimana):
     assert rp.somme_ricetta(cat, torta)['uova'] == grammi['uovo_grande_it'] + grammi['172738']
     sarde = next(r for r in cat.ricette if r.riga['name'] == 'Sardine gratinate veloci')
     assert rp.somme_ricetta(cat, sarde)['pangrattato'] > 0 and rp.tetto('pangrattato', 3100) == 50
+
+
+def test_mai_due_piatti_col_pangrattato_nello_stesso_pasto():
+    # P25 e P34, seme 303: pasta con la mollica e un altro piatto impanato, 53-67 g in tutto.
+    from test_ricerca_riparazione import modello
+    req, cat, profilo, componenti, _ = modello('P34')
+    with ab.contesto(profilo, 0, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, req['protein_g_min'])
+    impanati = [v for v in w.voci if (v.giorno, v.pasto) == (1, 'cena')
+                and any(i['food_id'] == rp.PANGRATTATO for i in v.ricetta.ingredienti)]
+    primo = next(v for v in impanati if v.ricetta.riga['meal_slot'] == 'primo')
+    altro = next(v for v in impanati if v.ricetta.riga['meal_slot'] != 'primo')
+    assert fattibile(w, [altro.scelta]) and not fattibile(w, [primo.scelta, altro.scelta])
+
+
+def fattibile(w, accese):
+    """Solo le regole con tutte le variabili di scelta: basta la propagazione."""
+    from ortools.sat.python import cp_model
+    m = w.m.clone()
+    for x in accese:
+        m.add(m.get_bool_var_from_proto_index(x.index) == 1)
+    solver = cp_model.CpSolver()
+    solver.parameters.max_deterministic_time = 0
+    solver.parameters.max_time_in_seconds = 10
+    return solver.solve(m) != cp_model.INFEASIBLE
+
+
+def test_massimo_tre_colazioni_con_pancake_e_niente_speciali(settimana):
+    out, cat, p, cal = settimana
+    from quadrio_gen import piatto_normale as pn
+    ids = [d['dish_id'] for g in out['giorni'] for m in g['pasti'] for d in m['piatti']]
+    assert sum(i in pn.PANCAKE for i in ids) <= 3 and not set(ids) & pn.piatti_riservati(p)
+
+    def pancake(quanti, rid):
+        def cambia(out):
+            for g in out['giorni'][:quanti]:
+                next(m for m in g['pasti'] if m['tipo'] == 'colazione')['piatti'][0]['dish_id'] = rid
+        return cambia
+
+    normale = next(i for i in sorted(pn.PANCAKE) if pn.TABELLA['piatti'][i]['per'] == 'tutti')
+    speciale = next(i for i, r in pn.TABELLA['piatti'].items() if r['nome'] == 'Yogurt di soia')
+    with pytest.raises(ValueError, match='troppi pancake'):
+        controlla(settimana, pancake(7, normale))
+    with pytest.raises(ValueError, match='piatto speciale'):
+        controlla(settimana, pancake(1, speciale))

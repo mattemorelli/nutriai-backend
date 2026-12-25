@@ -304,7 +304,7 @@
       "trasportabile": false,
       "freddo": false,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "inverno",
       "ingredienti": {
         "168877": 90,
         "lenticchie_cotte_it": 165,
@@ -552,7 +552,7 @@
       "trasportabile": false,
       "freddo": false,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "inverno",
       "ingredienti": {
         "169736": 90,
         "fagioli_borlotti_it": 170,
@@ -914,7 +914,7 @@
       "trasportabile": false,
       "freddo": false,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "inverno",
       "ingredienti": {
         "polenta_taragna_it": 90,
         "fagioli_borlotti_it": 160,
@@ -956,7 +956,7 @@
       "trasportabile": false,
       "freddo": false,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "inverno",
       "ingredienti": {
         "polenta_taragna_it": 90,
         "lenticchie_cotte_it": 165,
@@ -996,9 +996,9 @@
         "verdura"
       ],
       "trasportabile": true,
-      "freddo": false,
+      "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
         "171988": 60,
@@ -1039,9 +1039,9 @@
         "verdura"
       ],
       "trasportabile": true,
-      "freddo": false,
+      "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
         "lenticchie_cotte_it": 160,
@@ -1083,9 +1083,9 @@
         "verdura"
       ],
       "trasportabile": true,
-      "freddo": false,
+      "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
         "ceci_scatola_sciacquati_it": 155,
@@ -1126,9 +1126,9 @@
         "verdura"
       ],
       "trasportabile": true,
-      "freddo": false,
+      "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
         "ceci_scatola_sciacquati_it": 155,
@@ -1169,9 +1169,9 @@
         "verdura"
       ],
       "trasportabile": true,
-      "freddo": false,
+      "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "estate",
       "ingredienti": {
         "168877": 90,
         "171988": 50,
@@ -1217,7 +1217,7 @@
       "trasportabile": false,
       "freddo": false,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "inverno",
       "ingredienti": {
         "168877": 90,
         "ceci_scatola_sciacquati_it": 160,
@@ -1242,47 +1242,6 @@
         "Add all the chickpeas and the rice, stirring for 1 min so the grains take on flavour.",
         "Cover with hot water and cook for 16 min, adding more when needed, until the rice is tender.",
         "Turn off the heat and rest for 2 min, because the rice absorbs the broth and the soup thickens."
-      ]
-    },
-    {
-      "name": "Riso e patate",
-      "name_en": "Rice and potato soup",
-      "meal_slot": "primo",
-      "prep_min": 30,
-      "tecnica": "semplice",
-      "health_score": 8.4,
-      "ruolo_primario": "base_amidacea",
-      "ruoli_coperti": [
-        "base_amidacea"
-      ],
-      "trasportabile": false,
-      "freddo": false,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "168877": 90,
-        "170028": 180,
-        "170000": 30,
-        "rosmarino_it": 1,
-        "prezzemolo_it": 3,
-        "171413": 12
-      },
-      "fonte": "https://blog.giallozafferano.it/allacciateilgrembiule/riso-e-patate/",
-      "steps": [
-        "Sbuccia le patate e tagliale a dadini di 1 cm, così cuociono nello stesso tempo del riso.",
-        "Trita la cipolla fine e falla appassire nell'olio per 3 min, finché diventa trasparente.",
-        "Unisci patate e rosmarino e falli insaporire 3 min, perché le patate prendano il gusto del fondo.",
-        "Copri con acqua calda e cuoci 6 min, così le patate iniziano ad ammorbidirsi prima del riso.",
-        "Aggiungi il riso e cuoci 15 min mescolando spesso, perché l'amido tende ad attaccarsi al fondo.",
-        "Completa con il prezzemolo tritato a fuoco spento, così resta verde e profumato."
-      ],
-      "steps_en": [
-        "Peel the potatoes and dice them into 1 cm cubes, so they cook in the same time as the rice.",
-        "Finely chop the onion and soften it in the oil for 3 min, until it turns translucent.",
-        "Add the potatoes and rosemary and cook for 3 min, so the potatoes take on the flavour of the base.",
-        "Cover with hot water and cook for 6 min, so the potatoes start softening before the rice.",
-        "Add the rice and cook for 15 min, stirring often, because the starch tends to stick to the bottom.",
-        "Finish with chopped parsley off the heat, so it stays green and fragrant."
       ]
     },
     {
@@ -2839,8 +2798,8 @@
       ]
     },
     {
-      "name": "Pancake senza glutine e senza lattosio",
-      "name_en": "Gluten-free and lactose-free pancakes",
+      "name": "Pancake con farina di riso e latte di soia",
+      "name_en": "Pancakes with rice flour and soy milk",
       "meal_slot": "colazione",
       "prep_min": 15,
       "tecnica": "semplice",
@@ -3067,7 +3026,7 @@
       "trasportabile": true,
       "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "estate",
       "ingredienti": {
         "169736": 90,
         "ceci_scatola_sciacquati_it": 150,
@@ -3090,46 +3049,6 @@
         "Mix the tomatoes, olives, rinsed chickpeas and oil in a bowl, so the flavours blend.",
         "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
         "Add the pasta to the bowl with hand-torn basil and mix well before serving."
-      ]
-    },
-    {
-      "name": "Pasta fredda con lenticchie e pomodorini",
-      "name_en": "Cold pasta with lentils and cherry tomatoes",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 9.0,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "169736": 90,
-        "lenticchie_cotte_it": 150,
-        "pomodorini_it": 130,
-        "basilico_it": 3,
-        "171413": 12
-      },
-      "fonte": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
-      "steps": [
-        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
-        "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
-        "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
-        "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
-      ],
-      "steps_en": [
-        "Boil the pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
-        "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
-        "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
-        "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
-        "Add the pasta to the lentils with hand-torn basil and mix well before serving."
       ]
     },
     {
@@ -3333,7 +3252,7 @@
         "gallette_riso_it": 27,
         "marmellata_it": 9
       },
-      "fonte": "https://www.quotidianodiragusa.it/2022/06/25/salute-e-benessere/dieta-delle-gallette-di-riso-per-dimagrire-subito-menu/",
+      "fonte": "https://www.tuttofarma.it/altri-alimenti-biologici/153911-gallette-riso-rosso-bio-200-g.html",
       "steps": [
         "Disponi le gallette su un piatto senza sovrapporle, così si spalmano senza rompersi.",
         "Prendi poca marmellata alla volta, perché troppa ammorbidisce la galletta.",
@@ -3678,129 +3597,6 @@
         "Heat a lightly oiled non-stick pan for 1 min, because the pancakes must rise straight away.",
         "Drop in spoonfuls of batter and cook for 2 min, until bubbles appear on top.",
         "Flip the pancakes, cook for 2 min until golden and serve hot."
-      ]
-    },
-    {
-      "name": "Pasta fredda con borlotti, carote e rucola",
-      "name_en": "Cold pasta with borlotti beans, carrots and rocket",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 8.9,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "169736": 90,
-        "fagioli_borlotti_it": 150,
-        "170393": 70,
-        "rucola_it": 30,
-        "170000": 20,
-        "171413": 12
-      },
-      "fonte": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
-      "steps": [
-        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
-        "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
-        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-        "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
-      ],
-      "steps_en": [
-        "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-        "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
-        "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
-        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-        "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
-      ]
-    },
-    {
-      "name": "Pasta fredda con cannellini, pomodorini e limone",
-      "name_en": "Cold pasta with cannellini beans, cherry tomatoes and lemon",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 8.9,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "169736": 90,
-        "fagioli_cannellini_it": 150,
-        "pomodorini_it": 120,
-        "limone_it": 10,
-        "basilico_it": 3,
-        "171413": 12
-      },
-      "fonte": "https://www.melarossa.it/?p=126855",
-      "steps": [
-        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
-        "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
-        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-        "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
-      ],
-      "steps_en": [
-        "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-        "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
-        "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
-        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-        "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
-      ]
-    },
-    {
-      "name": "Pasta fredda con tofu, pomodorini e olive",
-      "name_en": "Cold pasta with tofu, cherry tomatoes and olives",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 8.7,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "169736": 90,
-        "172475": 100,
-        "pomodorini_it": 130,
-        "169094": 20,
-        "prezzemolo_it": 3,
-        "171413": 12
-      },
-      "fonte": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
-      "steps": [
-        "Lessa la pasta in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
-        "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
-        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-        "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
-      ],
-      "steps_en": [
-        "Boil the pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-        "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
-        "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
-        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-        "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
       ]
     },
     {
@@ -4408,7 +4204,7 @@
       "trasportabile": false,
       "freddo": false,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "inverno",
       "ingredienti": {
         "168899": 90,
         "fagioli_borlotti_it": 170,
@@ -4708,7 +4504,7 @@
       "trasportabile": true,
       "freddo": true,
       "attrezzi": [],
-      "stagione_piatto": "sempre",
+      "stagione_piatto": "estate",
       "ingredienti": {
         "168899": 90,
         "ceci_scatola_sciacquati_it": 150,
@@ -4731,169 +4527,6 @@
         "Mix the tomatoes, olives, rinsed chickpeas and oil in a bowl, so the flavours blend.",
         "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
         "Add the pasta to the bowl with hand-torn basil and mix well before serving."
-      ]
-    },
-    {
-      "name": "Pasta senza glutine fredda con lenticchie e pomodorini",
-      "name_en": "Cold gluten-free pasta with lentils and cherry tomatoes",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 9.0,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "168899": 90,
-        "lenticchie_cotte_it": 150,
-        "pomodorini_it": 130,
-        "basilico_it": 3,
-        "171413": 12
-      },
-      "fonte": "https://blog.giallozafferano.it/incucinaconmary/pasta-fredda-lenticchie/",
-      "steps": [
-        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, taglia i pomodorini a spicchi, così il succo entra nel condimento.",
-        "Condisci le lenticchie già cotte con olio, pomodorini e un pizzico di sale, perché prendano sapore.",
-        "Passa la pasta sotto acqua fredda per 1 min, così smette di cuocere e non si incolla.",
-        "Unisci la pasta alle lenticchie con il basilico spezzato a mano e mescola bene prima di servire."
-      ],
-      "steps_en": [
-        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it softens further once dressed cold.",
-        "While the pasta cooks, cut the cherry tomatoes into wedges, so their juice goes into the dressing.",
-        "Dress the cooked lentils with oil, tomatoes and a pinch of salt, so they take on flavour.",
-        "Rinse the pasta under cold water for 1 min, so it stops cooking and does not stick.",
-        "Add the pasta to the lentils with hand-torn basil and mix well before serving."
-      ]
-    },
-    {
-      "name": "Pasta senza glutine fredda con borlotti, carote e rucola",
-      "name_en": "Cold gluten-free pasta with borlotti beans, carrots and rocket",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 8.9,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "168899": 90,
-        "fagioli_borlotti_it": 150,
-        "170393": 70,
-        "rucola_it": 30,
-        "170000": 20,
-        "171413": 12
-      },
-      "fonte": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-e-fagioli-fredda/",
-      "steps": [
-        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, fai appassire nell'olio la carota a julienne e la cipolla sottile per 4 min, così diventano dolci.",
-        "Mescola carota, cipolla e borlotti sciacquati in una ciotola, perché i sapori si leghino.",
-        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-        "Unisci la pasta al condimento e aggiungi la rucola alla fine, perché non appassisca."
-      ],
-      "steps_en": [
-        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-        "While the pasta cooks, soften the carrot matchsticks and thinly sliced onion in the oil for 4 min, so they turn sweet.",
-        "Mix the carrot, onion and rinsed borlotti beans in a bowl, so the flavours blend.",
-        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-        "Combine the pasta with the dressing and add the rocket at the end, so it does not wilt."
-      ]
-    },
-    {
-      "name": "Pasta senza glutine fredda con cannellini, pomodorini e limone",
-      "name_en": "Cold gluten-free pasta with cannellini beans, cherry tomatoes and lemon",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 8.9,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "168899": 90,
-        "fagioli_cannellini_it": 150,
-        "pomodorini_it": 120,
-        "limone_it": 10,
-        "basilico_it": 3,
-        "171413": 12
-      },
-      "fonte": "https://www.melarossa.it/?p=126855",
-      "steps": [
-        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, taglia i pomodorini a metà, così il succo entra nel condimento.",
-        "Mescola i cannellini sciacquati con olio e succo di limone in una ciotola, perché così prendono sapore.",
-        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-        "Unisci pasta, cannellini e pomodorini e aggiungi il basilico alla fine, perché resti profumato."
-      ],
-      "steps_en": [
-        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-        "While the pasta cooks, halve the cherry tomatoes, so their juice goes into the dressing.",
-        "Mix the rinsed cannellini beans with the oil and lemon juice in a bowl, so they take on flavour.",
-        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-        "Combine the pasta, beans and cherry tomatoes and add the basil at the end, so it keeps its scent."
-      ]
-    },
-    {
-      "name": "Pasta senza glutine fredda con tofu, pomodorini e olive",
-      "name_en": "Cold gluten-free pasta with tofu, cherry tomatoes and olives",
-      "meal_slot": "primo",
-      "prep_min": 15,
-      "tecnica": "semplice",
-      "health_score": 8.7,
-      "ruolo_primario": "proteina_principale",
-      "ruoli_coperti": [
-        "base_amidacea",
-        "proteina_principale",
-        "verdura"
-      ],
-      "trasportabile": true,
-      "freddo": true,
-      "attrezzi": [],
-      "stagione_piatto": "sempre",
-      "ingredienti": {
-        "168899": 90,
-        "172475": 100,
-        "pomodorini_it": 130,
-        "169094": 20,
-        "prezzemolo_it": 3,
-        "171413": 12
-      },
-      "fonte": "https://blog.giallozafferano.it/esplosionedigusto/ricetta-pasta-fredda-vegana-con-tofu-e-pomodorini/",
-      "steps": [
-        "Lessa la pasta senza glutine in acqua salata per 10 min e scolala al dente, perché condita fredda si ammorbidisce ancora.",
-        "Mentre la pasta cuoce, taglia il tofu a cubetti e i pomodorini a metà, così il succo entra nel condimento.",
-        "Mescola tofu, pomodorini, olive e olio in una ciotola, perché il tofu da solo sa di poco e deve prendere sapore.",
-        "Passa la pasta sotto acqua fredda per 1 min, così ferma la cottura e non si incolla.",
-        "Unisci la pasta al condimento e aggiungi il prezzemolo tritato alla fine, perché resti fresco."
-      ],
-      "steps_en": [
-        "Boil the gluten-free pasta in salted water for 10 min and drain it al dente, because it keeps softening once dressed cold.",
-        "While the pasta cooks, dice the tofu and halve the cherry tomatoes, so their juice goes into the dressing.",
-        "Mix the tofu, cherry tomatoes, olives and oil in a bowl, because plain tofu is mild and needs to take on flavour.",
-        "Rinse the pasta under cold water for 1 min, to stop the cooking and keep it from sticking.",
-        "Combine the pasta with the dressing and add the chopped parsley at the end, so it stays fresh."
       ]
     },
     {
@@ -4964,6 +4597,114 @@
         "Turn the slices and warm for 1 min, until golden on both sides.",
         "Drizzle the oil over the bread while still hot, because it absorbs it better.",
         "Add a pinch of salt and eat it right away, while it is crisp."
+      ]
+    },
+    {
+      "name": "Yogurt con avena e banana",
+      "name_en": "Yogurt with oats and banana",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.8,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "frutta"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171284": 140,
+        "avena_it": 25,
+        "banana_it": 90
+      },
+      "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-gli-abbinamenti-furbi-per-evitare-il-pieno-di-zuccheri-e-i-capricci-del-pomeriggio.html",
+      "steps": [
+        "Mescola lo yogurt per 1 min, così torna cremoso.",
+        "Unisci l'avena e lasciala 3 min, perché assorbe un po' di yogurt e si ammorbidisce.",
+        "Taglia la banana a pezzetti, che dolcificano senza zucchero.",
+        "Aggiungi la banana alla fine, così resta soda e chiara.",
+        "Mangia subito, perché tagliata la banana diventa scura in poco tempo."
+      ],
+      "steps_en": [
+        "Stir the yogurt for 1 min, so it turns creamy again.",
+        "Add the oats and leave them for 3 min, because they absorb some yogurt and soften.",
+        "Cut the banana into small pieces, which sweeten without sugar.",
+        "Add the banana last, so it stays firm and pale.",
+        "Eat at once, because cut banana turns brown quickly."
+      ]
+    },
+    {
+      "name": "Yogurt con fiocchi di mais",
+      "name_en": "Yogurt with corn flakes",
+      "meal_slot": "spuntino",
+      "prep_min": 5,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "171284": 160,
+        "fiocchi_mais_sg_it": 32
+      },
+      "fonte": "https://www.pianetamamma.it/la-famiglia/ricette/merenda-dei-bambini-cosa-dare-davvero-a-meta-pomeriggio-per-evitare-i-cali-di-energia-e-i-capricci-a-cena.html",
+      "steps": [
+        "Mescola lo yogurt per 1 min, così torna cremoso.",
+        "Versalo in una tazza larga, perché i fiocchi devono restare in superficie.",
+        "Assaggia lo yogurt prima di aggiungere altro, perché quello non zuccherato è già gradevole con i fiocchi.",
+        "Aggiungi i fiocchi di mais solo al momento di mangiare, perché bagnati perdono croccantezza.",
+        "Mescola dal basso solo una parte, così gli altri fiocchi restano asciutti."
+      ],
+      "steps_en": [
+        "Stir the yogurt for 1 min, so it turns creamy again.",
+        "Pour it into a wide bowl, because the flakes must stay on the surface.",
+        "Taste the yogurt before adding anything, because the unsweetened kind already works with the flakes.",
+        "Add the corn flakes only when you are about to eat, because once wet they lose their crunch.",
+        "Stir up only a part from the bottom, so the other flakes stay dry."
+      ]
+    },
+    {
+      "name": "Latte con fiocchi di mais",
+      "name_en": "Milk with corn flakes",
+      "meal_slot": "spuntino",
+      "prep_min": 3,
+      "tecnica": "semplice",
+      "health_score": 7.5,
+      "ruolo_primario": "latticino",
+      "ruoli_coperti": [
+        "latticino",
+        "base_amidacea"
+      ],
+      "trasportabile": false,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "sempre",
+      "ingredienti": {
+        "latte_ps_it": 200,
+        "fiocchi_mais_sg_it": 45
+      },
+      "fonte": "https://www.altroconsumo.it/alimentazione/fare-la-spesa/consigli/merenda-segreto-variare",
+      "steps": [
+        "Togli il latte dal frigorifero qualche minuto prima, così non è troppo freddo.",
+        "Versa il latte in una tazza larga, freddo o appena tiepido come preferisci.",
+        "Pesa i fiocchi di mais, perché a occhio se ne mettono facilmente troppi.",
+        "Aggiungi metà dei fiocchi e mangiali, così restano croccanti.",
+        "Unisci gli altri fiocchi alla fine, perché nel latte si ammorbidiscono in fretta."
+      ],
+      "steps_en": [
+        "Take the milk out of the fridge a few minutes earlier, so it is not too cold.",
+        "Pour the milk into a wide cup, cold or just warm as you prefer.",
+        "Weigh the corn flakes, because by eye it is easy to use too many.",
+        "Add half of the flakes and eat them, so they stay crisp.",
+        "Add the remaining flakes at the end, because they soften quickly in the milk."
       ]
     }
   ]

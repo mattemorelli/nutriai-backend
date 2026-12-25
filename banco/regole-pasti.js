@@ -31,6 +31,14 @@ function senzaLattosio(p) {
   return v.includes('intolleranza') && !v.includes('allergia');
 }
 
+/** Che cosa evita la persona: latte (o lattosio), uova, glutine, soia. */
+function evitaSpeciali(p) {
+  const out = new Set(p.dieta === 'vegano' ? ['latte', 'uova'] : []);
+  const nomi = {lattosio:'latte', latte:'latte', proteine_latte:'latte', latticini:'latte', uova:'uova', glutine:'glutine', soia:'soia'};
+  for (const v of p.vincoli || []) if (nomi[v.categoria] && !(v.tipo === 'non_gradito' && v.severita === 'preferibile')) out.add(nomi[v.categoria]);
+  return out;
+}
+
 /** Limiti in kcal di un pasto; `spuntini` è il numero di spuntini del giorno (null con i pasti scelti). */
 function limitiPasto(tipo, kcal, spuntini) {
   let [basso, alto] = LIMITI[tipo];
@@ -50,6 +58,8 @@ function valuta(p, piano, foto) {
   const bocciature = [], no = (criterio, dati) => bocciature.push({criterio, ...dati});
   const alimenti = new Map(foto.tabelle.foods.righe.map(f => [f.id, f])), categorie = {};
   for (const r of foto.tabelle.categorie_alimenti.righe) (categorie[r.food_id] ??= new Set()).add(r.categoria);
+  const evitati = evitaSpeciali(p);
+  let pancake = 0;
   const kcal = Math.min(p.kcal, 5000), inizio = p.inizio_settimana || piano?.inizio_settimana;
   const tutti = (piano?.copertura?.scelta ?? 'tutti') === 'tutti';
   const mq = (p.altezza_cm/100)**2, peso = p.peso_kg/mq > 30 ? 25*mq : p.peso_kg;
@@ -63,7 +73,17 @@ function valuta(p, piano, foto) {
       const dove = {giorno:g.giorno, pasto:m.tipo}, somme = {}, principale = ['pranzo','cena'].includes(m.tipo);
       const somma = (k, x) => { somme[k] = (somme[k] || 0) + x; };
       let energia = 0, proteine = 0, massa = 0, zuppa = false;
+      if (m.piatti.filter(d => d.ingredienti.some(i => i.food_id === 'pangrattato_it' && i.grammi > 0)).length > 1) no('due_piatti_col_pangrattato', dove);
       for (const d of m.piatti) {
+        // Filtro «piatto normale» (REGOLE-PIATTI.md, parte I), dai soli ingredienti e dal nome.
+        const ids = d.ingredienti.filter(i => i.grammi > 0).map(i => i.food_id);
+        const serve = new Set(ids.flatMap(id => R.solo_per_chi_evita[id] || []));
+        if (m.tipo === 'colazione' && /^(pancake|cr[eê]pes|crespelle)/i.test(d.nome || '')) {
+          pancake++;
+          if (ids.includes('farina_riso_it')) serve.add('glutine');
+          if (!ids.includes('uovo_grande_it')) serve.add('uova');
+        }
+        if ([...serve].some(x => !evitati.has(x))) no('piatto_speciale_a_tutti', {...dove, alimento:d.nome});
         zuppa ||= Object.hasOwn(R.zuppe, d.dish_id);
         if (!glutine && /senza glutine/i.test(d.nome || '')) no('senza_glutine_a_tutti', {...dove, alimento:d.nome});
         for (const i of d.ingredienti) {
@@ -114,6 +134,7 @@ function valuta(p, piano, foto) {
       if (tipo === 'spuntino' && x > colazione+EPS) no('spuntino_sopra_colazione', {giorno:g.giorno, valore:x, limite:colazione});
     if (secca > Q.frutta_secca_giorno+EPS) no('frutta_secca_giorno', {giorno:g.giorno, valore:secca, limite:Q.frutta_secca_giorno});
   }
+  if (pancake > R.pancake_max_settimana) no('troppi_pancake', {valore:pancake, limite:R.pancake_max_settimana});
   if (colazioni < colazioneMin-EPS || colazioni > colazioneMax+EPS)
     no('colazione_media', {valore:colazioni, limite:[colazioneMin, colazioneMax]});
   return bocciature;

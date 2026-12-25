@@ -3,20 +3,13 @@ from dataclasses import dataclass
 from fractions import Fraction
 import hashlib,json,math
 from pathlib import Path
-from . import regole as R
+from . import piatto_normale, regole as R
 
 CAMPI={'kcal':'kcal_100g','proteine_g':'protein_100g','saturi_g':'sat_fat_100g','sale_g':'salt_100g','fibra_g':'fibre_100g'}
-PANE_SENZA_GLUTINE_CONTORNO = '950107bb-00a2-4b6b-9983-b01e4f8c779e'
-PANE_SENZA_GLUTINE_SPUNTINO = 'c5f5ece7-1ad9-51cf-b400-27ab28557479'
 
 
 def ricette_riservate(profilo):
-    esclude_glutine = any(
-        v.get('categoria') == 'glutine'
-        and (v.get('tipo'), v.get('severita')) != ('non_gradito', 'preferibile')
-        for v in profilo.get('vincoli', [])
-    )
-    return set() if esclude_glutine else {PANE_SENZA_GLUTINE_CONTORNO, PANE_SENZA_GLUTINE_SPUNTINO}
+    return piatto_normale.piatti_riservati(profilo)
 
 
 def canonica_categoria(c):
