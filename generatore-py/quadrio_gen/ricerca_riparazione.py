@@ -18,12 +18,17 @@ from . import obiettivo, regole as R, regole_pasti
 # Primi semplici e secondi da soli sono leggeri, ma insieme fanno il pasto completo, che è il più ricco di tutti.
 # Il pane sta a parte: da solo ha meno calorie di tante insalate, ma si aggiunge a loro.
 ACCESI = {'unico': 30, 'primo': 12, 'secondo': 20, 'contorno': 40, 'pane': 10}
+# Con tante ricette possibili ogni zona costa di più: si accendono meno piatti, e anche a colazione e spuntino solo i ricchi.
+SCELTA_AMPIA = 4000
+ACCESI_SCELTA_AMPIA = {'unico': 24, 'primo': 8, 'secondo': 14, 'contorno': 24, 'pane': 6, 'colazione': 12, 'spuntino': 20}
 MODELLO_GRANDE = 1500        # con meno voci conviene cercare sul modello intero
 DIETA_STRETTA = 2600         # con poche ricette possibili i campioni a caso sbagliano quasi sempre
 THREAD = 6                   # chi arriva qui fa smettere presto gli altri gradini: sei zone per giro
 FERMI = 2                    # giri senza progressi prima di riaprire tre giorni alla volta
 LIMITE_PARTENZA, LIMITE_PASSO, PASSO_MASSIMO_S = 12.0, 1.5, 15
 PESO_MANCA, GUSTO_MASSIMO = 20, 500   # il gusto vale al massimo mezza kcal in tutta la zona
+LIMITE_UNIONE = .4
+PESO_PROTEINE = 10           # un grammo di proteine che manca conta come 10 kcal
 LIMITE_PASTI, RIPETI_PASTI = 3.0, 4   # stesso pasto su tutta la settimana
 DENSITA_PARTENZA = ((2, 3, 4), (4, 5, 6), (7, 7, 7))   # una per partenza: dalla più svelta alla più larga
 PARTENZE = 3                 # per thread
@@ -32,11 +37,9 @@ SCALA = R.SCALA_NUTRIENTI // 1000 or 1
 
 
 def _energie(w):
-    """Kcal massime di ogni piatto a pranzo o cena, divise per il posto che ha nel pasto."""
-    gruppi = {nome: {} for nome in ACCESI}
+    """Kcal massime di ogni piatto, divise per il posto che ha nel pasto."""
+    gruppi = {nome: {} for nome in ACCESI_SCELTA_AMPIA}
     for v in w.voci:
-        if v.pasto not in ('pranzo', 'cena'):
-            continue
         riga = v.ricetta.riga
         massimo = sum(k * list(w.m.proto.variables[x.index].domain)[-1] for x, k in v.nutrienti['kcal'])
         unico = riga['meal_slot'] == 'primo' and 'proteina_principale' in (riga.get('ruoli_coperti') or [])
@@ -60,24 +63,29 @@ def serve(w):
     return sum(migliori) / len(migliori) <= float(sum(fasce) / 4) * R.SCALA_NUTRIENTI
 
 
+def _minimi(w):
+    """I minimi che la settimana di partenza può mancare: energia e proteine del giorno (per una dieta vegana pesano di più)."""
+    return [*w.minimi_energia, *w.minimi_proteine]
+
+
 def _con_scarti(w, fissi):
-    """Modello senza obiettivo, con i soli piatti ricchi e una variabile «manca» in ogni minimo di energia."""
+    """Modello senza obiettivo, con i soli piatti ricchi e una variabile «manca» in ogni minimo di energia o proteine."""
     base = w.m.clone()
     obiettivo.togli(w, base)
     base.clear_hints()
     scarti = []
-    for i in w.minimi_energia:
+    for i in _minimi(w):
         manca = base.new_int_var(0, 10**7, f'manca_{i}')
         lineare = base.proto.constraints[i].linear
         lineare.vars.append(manca.index)
-        lineare.coeffs.append(SCALA)
+        lineare.coeffs.append(SCALA if i in w.minimi_energia else SCALA // PESO_PROTEINE)
         scarti.append(manca)
-    accesi = set()
+    accesi, quanti_accesi = set(), ACCESI_SCELTA_AMPIA if len(w.voci) >= SCELTA_AMPIA else ACCESI
     for nome, energie in _energie(w).items():
-        quanti = ACCESI[nome]
+        quanti = quanti_accesi.get(nome, len(energie))
         accesi.update(sorted(energie, key=lambda r: (-energie[r], r))[:quanti])
     for v in w.voci:
-        if v.pasto in ('pranzo', 'cena') and v.ricetta.riga['id'] not in accesi and v.scelta.index not in fissi:
+        if v.ricetta.riga['id'] not in accesi and v.scelta.index not in fissi:
             for x in (v.scelta, v.fattore, *v.oli.values()):
                 dominio = base.proto.variables[x.index].domain
                 dominio.clear()
@@ -102,7 +110,7 @@ def _zone(w, quanti):
 def _giorni_dei_minimi(w):
     """Per ogni minimo di energia, i giorni dei piatti che lo riempiono."""
     di_variabile = {x.index: v.giorno for v in w.voci for x, _ in v.nutrienti['kcal']}
-    return [{di_variabile[i] for i in w.m.proto.constraints[c].linear.vars if i in di_variabile} for c in w.minimi_energia]
+    return [{di_variabile[i] for i in w.m.proto.constraints[c].linear.vars if i in di_variabile} for c in _minimi(w)]
 
 
 def _scegli(zone, giorni, quante):
@@ -113,6 +121,20 @@ def _scegli(zone, giorni, quante):
     for z in utili:
         zone.remove(z)
     return utili
+
+
+def _da_unire(esiti, prima):
+    """Gruppi di miglioramenti fatti su giorni diversi, dal più ricco: `esiti` sono (manca, giorni), dal migliore."""
+    buoni = [i for i, (manca, _) in enumerate(esiti) if manca < prima]
+    gruppi = [g for n in (3, 2) for g in combinations(buoni, n)
+              if len(set().union(*(esiti[i][1] for i in g))) == sum(len(esiti[i][1]) for i in g)]
+    return sorted(gruppi, key=lambda g: -sum(prima - esiti[i][0] for i in g))
+
+
+def _unisci(w, esiti):
+    """Le scelte accese prendendo ogni giorno dalla zona che l'ha migliorato, gli altri dal primo."""
+    di_giorno = {g: e[1] for e in esiti for g in e[4]}
+    return {v.scelta.index for v in w.voci if di_giorno.get(v.giorno, esiti[0][1])[v.scelta.index]}
 
 
 def cerca(w, seme, scadenza, thread, accetta):
@@ -171,6 +193,15 @@ def cerca(w, seme, scadenza, thread, accetta):
                 dominio.extend([punto[v.scelta.index]] * 2)
         return risolvi(modello, limite, numero)
 
+    def porzioni(pronto, accese, numero):
+        """Piatti già decisi, solo le porzioni da trovare: dice se due miglioramenti stanno insieme."""
+        modello = pronto.clone()
+        for v in w.voci:
+            dominio = modello.proto.variables[v.scelta.index].domain
+            dominio.clear()
+            dominio.extend([v.scelta.index in accese] * 2)
+        return risolvi(modello, LIMITE_UNIONE, numero)
+
     traccia, caso, gruppi, numero = [], random.Random(seme), {2: [], 3: []}, thread
     migliore, fermi = None, 0
     with ThreadPoolExecutor(thread) as squadra:
@@ -203,10 +234,19 @@ def cerca(w, seme, scadenza, thread, accetta):
                 giro = [(pronto, migliore[1], zona, numero + i, fermi and i % 2) for i, zona in enumerate(scelte)]
                 numero += thread
                 prima = migliore[0]
-                for solver, stato in squadra.map(lambda x: ripara(*x), giro):
+                esiti = []
+                for zona, (solver, stato) in zip(scelte, squadra.map(lambda x: ripara(*x), giro)):
                     # Anche a pari merito si cambia settimana: restare sempre sulla stessa blocca la ricerca.
-                    if stato in FATTIBILE and (manca := sum(solver.value(x) for x in scarti)) <= migliore[0]:
-                        migliore = manca, valori(solver), solver, stato
+                    if stato in FATTIBILE and (manca := sum(solver.value(x) for x in scarti)) <= prima:
+                        esiti.append((manca, valori(solver), solver, stato, zona[2]))
+                if esiti:
+                    esiti.sort(key=lambda e: e[0])
+                    migliore = esiti[0][:4]
+                    insiemi = _da_unire([(e[0], e[4]) for e in esiti], prima)[:thread]
+                    unioni = [(pronto, _unisci(w, [esiti[i] for i in gruppo]), numero + n) for n, gruppo in enumerate(insiemi)]
+                    for solver, stato in squadra.map(lambda x: porzioni(*x), unioni):
+                        if stato in FATTIBILE and (manca := sum(solver.value(x) for x in scarti)) < migliore[0]:
+                            migliore = manca, valori(solver), solver, stato
                 # Sotto l'1% di progresso il giro conta come fermo.
                 fermi = 0 if migliore[0] < .99 * prima and quanti == 2 else fermi + 1 if migliore[0] >= .99 * prima else fermi
         finally:

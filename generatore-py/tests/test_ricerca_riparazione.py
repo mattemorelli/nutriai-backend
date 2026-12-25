@@ -56,3 +56,25 @@ def test_vegano_senza_glutine_ha_un_piano_anche_con_il_seme_che_falliva():
         out, stato, traccia = ricerca_riparazione.cerca(
             w, 202, inizio + 55, 3, lambda punto: _recupera_punto(req, w, inizio, inizio + 55, punto))
     assert stato == 'piano' and out['esito'] == 'piano'
+
+
+def test_si_uniscono_solo_miglioramenti_di_giorni_diversi():
+    # Prima si teneva solo la zona migliore di ogni giro e le altre cinque erano lavoro perso.
+    esiti = [(50, {1, 2}), (60, {3, 4}), (70, {2, 5}), (100, {6, 7})]
+    assert ricerca_riparazione._da_unire(esiti, 100) == [(0, 1), (1, 2)]
+
+
+def test_si_riaprono_solo_i_giorni_a_cui_manca_energia():
+    zone = [(None, 1, {1, 2}), (None, 1, {3, 4}), (None, 1, {4, 5})]
+    scelte = ricerca_riparazione._scegli(zone, {4}, 2)
+    assert [z[2] for z in scelte] == [{3, 4}, {4, 5}] and len(zone) == 1
+    assert ricerca_riparazione._scegli(zone, {4}, 1) is None
+
+
+def test_la_partenza_puo_mancare_anche_le_proteine_del_giorno():
+    # BR-E11, seme 202: vegana senza soia e senza glutine, in 50 s non si trovava nemmeno la settimana di partenza.
+    req, cat, profilo, componenti, passo = modello('BR-E11')
+    with ab.contesto(profilo, passo, componenti):
+        w = ab.ModelloAB(cat, profilo, 101, None, step=passo)
+    assert ricerca_riparazione.serve(w)
+    assert len(w.minimi_proteine) == 7 and set(w.minimi_proteine) <= set(ricerca_riparazione._minimi(w))
