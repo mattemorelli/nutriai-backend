@@ -510,6 +510,12 @@ def _gradino_piu_largo_impossibile(risultati, passo):
         'integrale_iniziale', {}).get('esito') == 'INFEASIBLE'
 
 
+def _impossibile_anche_senza_budget(risultati, passo):
+    """Il gradino piu' largo ha dimostrato che con questa quota non c'e' un piano, nemmeno senza tetto di spesa."""
+    out = risultati.get(passo, (None, None))[0]
+    return bool(out) and out['diagnostica'].get('budget_controprova', {}).get('stato_senza_budget') == 'INFEASIBLE'
+
+
 def _nessun_menu_compatibile(request, inizio, verifica=None, *, minima_provata=False):
     frase = 'Con i pasti e le regole che hai scelto non riusciamo a comporre un menu.'
     frase_en = 'We cannot put together a menu that meets your meal choices and requirements.'
@@ -756,6 +762,10 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
             risultati, troncati = _attendi_gradini(dati, gradini, dati['deadline'] - RISERVA_FASE_S)
         else:
             risultati, troncati = _attendi_gradini(dati, gradini, dati['deadline'] - RISERVA_FASE_S, partenze)
+        # Col budget la quota scende solo se la centrale e' impossibile per le regole, non perche' costa troppo.
+        if (budget_attivo and verifica_quota is not None and not variante and not lineare
+                and verifica_quota['limite_quota_minima'] is None and _impossibile_anche_senza_budget(risultati, piu_largo)):
+            minima_da_provare = True
         if (minima_da_provare and not any(out and out['esito'] == 'piano' for out, _ in risultati.values())
                 and not any(errore for _, errore in risultati.values())):
             centrale_impossibile = _gradino_piu_largo_impossibile(risultati, piu_largo)

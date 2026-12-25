@@ -245,6 +245,31 @@ def test_pasti_scelti_senza_prova_completa_invita_a_riprovare(monkeypatch, catal
     assert 'try again' in out['motivo']['frase_en']
 
 
+@pytest.mark.parametrize('senza_budget', ['INFEASIBLE', 'UNKNOWN'])
+def test_col_budget_si_prova_la_quota_minima_se_la_centrale_e_impossibile(monkeypatch, catalogo, senza_budget):
+    r = richiesta('P09', 'pranzo_e_cena')
+    r['profilo']['budget_settimanale_eur'] = 90
+    monkeypatch.setattr(df, '_precontrollo_quota', lambda *args, **kwargs: {
+        'quota_minima': False,
+        'limite_quota_centrale': {'impossibile': False, 'limite_media_kcal': 2400, 'minimo_media_kcal': 1900},
+        'limite_quota_minima': None,
+    })
+    quote = []
+
+    def attendi(dati, gradini, *args):
+        quote.append(bool(dati['richiesta']['profilo'].get(df.FLAG_QUOTA_MINIMA)))
+        if quote[-1]:
+            return {gradini[0][0]: ({'esito': 'piano', 'tempo_ms': 100, 'diagnostica': {}, 'avvisi': []}, None)}, False
+        out = df._senza_piano(r, dati['inizio'], 'UNKNOWN')
+        out['diagnostica']['budget_controprova'] = {'stato_senza_budget': senza_budget}
+        return {passo: (out, None) for passo, _ in gradini}, False
+
+    monkeypatch.setattr(df, '_attendi_gradini', attendi)
+    esito = df.genera_due_fasi(r, catalogo)['esito']
+    # Se manca solo il tempo il tetto si dice onestamente, non si cambia quota di nascosto.
+    assert (quote, esito) == (([False, True], 'piano') if senza_budget == 'INFEASIBLE' else ([False], 'impossibile'))
+
+
 @pytest.mark.parametrize('scelta', ['solo_pranzo', 'solo_cena'])
 @pytest.mark.parametrize('limite', [1189, 1500])
 def test_finestra_estesa_per_il_pasto_singolo_vicino_al_minimo(monkeypatch, catalogo, scelta, limite):
