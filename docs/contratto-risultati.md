@@ -181,8 +181,13 @@ Per il futuro, `piano.copertura.giorni` riporta il nuovo stato. Un pasto
 `fuori`, `non_richiesto` o `libero` non contiene piatti. I giorni già fissi e i pasti
 fissi del giorno in corso restano identici. Le calorie dei pasti modificabili
 di ciascun giorno devono rientrare nel ±3% delle quote dei pasti ancora da
-pianificare (20% colazione, 40% pranzo, 40% cena). Gli eventuali spuntini
-modificabili contano verso questa quota. Se nel giorno restano solo spuntini
+pianificare (`generatore-py/dati/quote-pasti.json`, per fascia di calorie).
+Gli eventuali spuntini modificabili contano verso questa quota. Un pasto grande
+già fatto (per esempio una colazione oltre il 23% delle calorie) lascia posto a
+un solo spuntino o a nessuno, e lo stesso vale se la persona ne chiede meno di
+due: la parte degli spuntini che non ci stanno si divide in proporzione fra i
+tre pasti principali, e qui conta solo quella dei pasti ancora da pianificare.
+Per esempio a 1.500 kcal, senza spuntini, la cena vale 33/88 e non 33/100. Se nel giorno restano solo spuntini
 e i pasti principali sono già fissi, gli spuntini esistenti restano fissi.
 Ogni pasto principale modificabile ha una fascia del ±20% della sua quota
 se il piano di partenza è parziale oppure il giorno risultante ha una quota

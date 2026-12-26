@@ -17,6 +17,7 @@ from .calendario import (
 from .catalogo import carica
 from .modello import lin
 from .quote import assetto, gruppo as gruppo_quota
+from .regole_pasti import limiti, spuntini_possibili
 from .solve_scadenza import entro, nuovo_solver
 from .storico_ab import colazioni_storiche
 
@@ -96,7 +97,7 @@ def _differenza(prima, dopo):
 
 
 class CalorieModificabili:
-    def __init__(self, cal, kcal, limite, gia_parziale):
+    def __init__(self, cal, kcal, limite, gia_parziale, fatti=None, numero_spuntini=None):
         def futuro(g, p):
             return (g, ORDINE.index(p)) > limite
 
@@ -110,15 +111,31 @@ class CalorieModificabili:
             self.principali[g] = principali
             self.pasti[g] = tuple(p for p in ORDINE if futuro(g, p) and (
                 p in principali or p.startswith('spuntino_') and (principali or not cal.quota(g))))
+        # Un pasto grande già fatto è ammesso solo con un certo numero di spuntini nel giorno: oltre non se ne pretendono.
+        # Lo stesso vale per il numero di spuntini chiesto dalla persona.
+        self.spuntini = {}
+        chiesti = min(2, max(spuntini_possibili(cal, {'kcal': kcal, 'numero_spuntini': numero_spuntini})))
+        for (g, p), energia in (fatti or {}).items():
+            ammessi, gia = self.spuntini.get(g, (chiesti, 0))
+            if p.startswith('spuntino_'):
+                gia += 1
+            else:
+                while ammessi and Fraction(str(energia)) > limiti(p, kcal, ammessi)[1] - R.MARGINE_KCAL:
+                    ammessi -= 1
+            self.spuntini[g] = ammessi, gia
 
     def obiettivo(self, g):
         if not self.principali[g]:
             return Fraction(0)
         quota = sum(self.cal.quota_pasto(p) for p in self.principali[g])
         if self.cal.scelta == 'tutti':
-            # A giornata iniziata conta solo la parte degli spuntini ancora da mangiare.
+            # A giornata iniziata conta solo la parte degli spuntini ancora da mangiare. Quella degli spuntini
+            # che non ci stanno più passa ai pasti principali, in proporzione.
+            ammessi, gia = self.spuntini.get(g, (2, 0))
+            spuntino = self.cal.quota_pasto('spuntini') / 2
+            quota *= 1 + spuntino * (2 - ammessi) / sum(self.cal.quota_pasto(p) for p in PASTI)
             restano = sum(p in self.pasti[g] for p in ('spuntino_1', 'spuntino_2'))
-            quota += self.cal.quota_pasto('spuntini') * restano / 2
+            quota += spuntino * max(0, min(restano, ammessi - gia))
         return self.kcal * quota
 
     def verifica(self, g, energie):
@@ -181,7 +198,7 @@ def _vincola_pasti(w, pasti, fissi):
                 if componenti:
                     preservato = w.m.new_bool_var(f'colazione_preferita_{g}')
                     w.m.add_min_equality(preservato, variabili)
-                preferiti.append(preservato)
+                preferiti.append((g, preservato))
                 selezionati.update(ids)
         for rid, v in per_id.items():
             hints.setdefault(v.scelta.index, int(rid in selezionati))
@@ -201,31 +218,76 @@ def _vincola_pasti(w, pasti, fissi):
     return preferiti
 
 
-def _risolvi(w, preferiti, scadenza, massimo=None):
+def _solver(w, scadenza, massimo_s, prima):
+    s = nuovo_solver()
+    s.parameters.max_time_in_seconds = min(massimo_s, scadenza - time.monotonic())
+    s.parameters.random_seed = w.seme % 2147483648
+    s.parameters.stop_after_first_solution = prima
+    # Con quasi tutti i pasti fissi l'analisi iniziale non serve.
+    s.parameters.cp_model_probing_level = 0
+    s.parameters.symmetry_level = 0
+    return s
+
+
+def _settimana_vicina(w, preferiti, cambiati, scadenza):
+    """Prima soluzione che tiene i piatti di tutti i giorni, tranne quelli cambiati e al massimo un altro.
+    Serve da partenza, e da risposta se la ricerca larga non trova di meglio.
+
+    Su tutta la settimana insieme la ricerca può non finire; qui ogni prova dura pochi decimi di secondo.
+    """
+    giorni = sorted({g for g, _ in preferiti} - cambiati, key=lambda g: (min(abs(g - c) for c in cambiati), g))
+    for liberi in [cambiati, *(cambiati | {g} for g in giorni)]:
+        if scadenza - time.monotonic() <= .15:
+            break
+        m = w.m.clone()
+        m.clear_objective()
+        for g, v in preferiti:
+            if g not in liberi:
+                m.add(v == 1)
+        with entro(scadenza):
+            s = _solver(w, scadenza, 3, True)
+            try:
+                stato = s.solve(m)
+            except RuntimeError as exc:
+                # È solo una partenza: se OR-Tools cade si passa alla ricerca normale, che sa ripartire.
+                if not str(exc).startswith('Processo CP-SAT terminato'):
+                    raise
+                break
+        if stato in FATTIBILE:
+            scelte = ab.scelte_risolte(w, s)
+            if not servizio_ab.duplicati_colazioni(w, scelte, aggiungi_tagli=False):
+                return stato, scelte, s
+    return None
+
+
+def _risolvi(w, preferiti, cambiati, scadenza, massimo=None):
     # Prova prima a conservare tutti gli ID. Con quell'esito l'obiettivo è già ottimo.
-    # Se serve cambiare ricette, il secondo solve massimizza lo stesso conteggio.
+    # Se serve cambiare ricette, il secondo solve massimizza lo stesso conteggio, partendo da una settimana vicina.
     obiettivo.togli(w, w.m)
-    w.m.maximize(sum(preferiti) if massimo is None else massimo)
+    tenuti = [v for _, v in preferiti]
+    w.m.maximize(sum(tenuti) if massimo is None else massimo)
     suggerimenti = True
+    vicina = None
     for tutti in (True, False) if preferiti and massimo is None else (False,):
         fine = min(scadenza, time.monotonic() + 5) if tutti else scadenza
+        if not tutti and preferiti:
+            vicina = _settimana_vicina(w, preferiti, cambiati, min(scadenza, time.monotonic() + 10))
+            if vicina is not None:
+                w.m.clear_hints()
+                for idx, valore in enumerate(vicina[2].response_proto.solution):
+                    w.m.add_hint(w.m.get_int_var_from_proto_index(idx), valore)
+                if massimo is None:   # il piano c'è già: resta solo da conservare qualche piatto in più
+                    fine = min(scadenza, time.monotonic() + 10)
         while fine - time.monotonic() > .15:
             m = w.m
             if tutti:
                 m = m.clone()
                 m.clear_objective()
-                m.add(sum(preferiti) == len(preferiti))
-            residuo = fine - time.monotonic()
-            if residuo <= .15:
+                m.add(sum(tenuti) == len(tenuti))
+            if fine - time.monotonic() <= .15:
                 break
             with entro(fine):
-                s = nuovo_solver()
-                s.parameters.max_time_in_seconds = min(29, residuo)
-                s.parameters.random_seed = w.seme % 2147483648
-                s.parameters.stop_after_first_solution = tutti
-                # Con quasi tutti i pasti fissi l'analisi iniziale non serve.
-                s.parameters.cp_model_probing_level = 0
-                s.parameters.symmetry_level = 0
+                s = _solver(w, fine, 29, tutti)
                 try:
                     stato = s.solve(m)
                 except RuntimeError as exc:
@@ -237,12 +299,12 @@ def _risolvi(w, preferiti, scadenza, massimo=None):
                     continue
             if stato not in FATTIBILE:
                 if not tutti:
-                    return stato, None, None
+                    return vicina or (stato, None, None)
                 break
             scelte = ab.scelte_risolte(w, s)
             if not servizio_ab.duplicati_colazioni(w, scelte):
                 return stato, scelte, s
-    return cp_model.UNKNOWN, None, None
+    return vicina or (cp_model.UNKNOWN, None, None)
 
 
 def _minimi_persi(cat, profilo, pasti, fissi, restano):
@@ -319,7 +381,9 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
             raise Incompatibile('Il cambio riguarda un pasto bloccato.')
         stati[giorno][pasto] = nuovo_stato
     cal = Calendario(stati, cal_orig.giorni_cucina, scelta, **quote)
-    ambito = CalorieModificabili(cal, kcal, limite, cal_orig.parziale)
+    ambito = CalorieModificabili(cal, kcal, limite, cal_orig.parziale, {
+        (g, p): sum(d['totali']['kcal'] for d in m['piatti']) for (g, p), m in pasti.items()
+        if (g, ORDINE.index(p)) <= limite}, profilo.get('numero_spuntini'))
     fissi = {(g, p) for g in GIORNI for i, p in enumerate(ORDINE) if (g, i) <= limite
              or p.startswith('spuntino_') and p not in ambito.pasti[g]}
     profilo['calendario'] = cal.come_dict()
@@ -357,14 +421,16 @@ def _rigenera(piano, giorni, pasto, nuovo_stato, limite, scelta, stati, pasti, i
         preferiti = _vincola_pasti(w, pasti, fissi)
         budget_ab.applica(w)
         avviso_calcio = avviso_calcio and w.vincolo_ar_calcio is not None
-        stato, scelte, solver = _risolvi(w, preferiti, inizio + (35 if avviso_calcio else 53))
+        cambiati = set(giorni)
+        stato, scelte, solver = _risolvi(w, preferiti, cambiati, inizio + (35 if avviso_calcio else 53))
         if avviso_calcio and stato not in FATTIBILE:
-            # Con i pasti rimasti non si arriva al calcio: si tiene la settimana che ne ha di più.
+            # Con i pasti rimasti non si arriva al calcio: si tiene la settimana che ne ha di più fra quelle trovate.
             riga = w.m.proto.constraints[w.vincolo_ar_calcio].linear
             quantita = sum(c * w.m.get_int_var_from_proto_index(i) for i, c in zip(riga.vars, riga.coeffs))
             calcio.togli_vincolo(w.m, w)
             w.calcio_tollerato = True
-            stato, scelte, solver = _risolvi(w, preferiti, min(inizio + 53, time.monotonic() + 18), quantita)
+            stato, scelte, solver = _risolvi(
+                w, preferiti, cambiati, min(inizio + 53, time.monotonic() + 18), quantita)
         if stato == cp_model.INFEASIBLE:
             raise Incompatibile('I vincoli dei pasti rimanenti sono incompatibili (INFEASIBLE).')
         if stato not in FATTIBILE:

@@ -9,8 +9,9 @@ from fractions import Fraction
 import pytest
 from ortools.sat.python import cp_model
 
-from quadrio_gen import ab, regole, servizio_ab
-from quadrio_gen.cambio_pasto import cambia_pasto
+from quadrio_gen import ab, cambio_pasto, regole, regole_pasti, servizio_ab
+from quadrio_gen.calendario import GIORNI, PASTI, Calendario
+from quadrio_gen.cambio_pasto import ORDINE, CalorieModificabili, cambia_pasto
 from quadrio_gen.catalogo import carica
 from quadrio_gen.modello import lin
 from _campione import scelte_e_punto
@@ -90,17 +91,98 @@ def test_futuro_e_ultimo_giorno(base, giorno):
         assert .97 * obiettivo <= g['totali']['kcal'] <= 1.03 * obiettivo
 
 
+def senza_posto_per_spuntini(piano, giorno, kcal):
+    """Una colazione così grande è ammessa solo in un giorno senza spuntini (REGOLE-PASTI.md, punto 1)."""
+    colazione = sum(d['totali']['kcal'] for d in pasto(piano, giorno, 'colazione')['piatti'])
+    return colazione > regole_pasti.limiti('colazione', kcal, 1)[1]
+
+
+def controlla_pasto_in_corso(base, giorno, quota):
+    piano, opzioni = base
+    out = cambia_pasto(piano, giorno, 'pranzo', oggi={'giorno': giorno, 'pasto': 'colazione'}, **opzioni)
+    assert out['esito'] == 'piano', out.get('motivo')
+    assert serializza(pasto(out['piano'], giorno, 'colazione')) == serializza(pasto(piano, giorno, 'colazione'))
+    assert 'pranzo' in out['piano']['copertura']['giorni'][giorno]['fuori']
+    assert 'colazione' not in out['piano']['copertura']['giorni'][giorno]['fuori']
+    assert 'pranzo' not in {m['id'] for m in out['piano']['giorni'][giorno]['pasti']}
+    kcal = sum(d['totali']['kcal'] for m in out['piano']['giorni'][giorno]['pasti']
+               if m['id'] != 'colazione' for d in m['piatti'])
+    assert .97 * quota * opzioni['kcal'] <= kcal <= 1.03 * quota * opzioni['kcal']
+    return out['piano']
+
+
 def test_oggi_con_pasto_in_corso(base):
     piano, opzioni = base
-    out = cambia_pasto(piano, 0, 'pranzo', oggi={'giorno': 0, 'pasto': 'colazione'}, **opzioni)
-    assert out['esito'] == 'piano', out.get('motivo')
-    assert serializza(pasto(out['piano'], 0, 'colazione')) == serializza(pasto(piano, 0, 'colazione'))
-    assert 'pranzo' in out['piano']['copertura']['giorni'][0]['fuori']
-    assert 'colazione' not in out['piano']['copertura']['giorni'][0]['fuori']
-    assert 'pranzo' not in {m['id'] for m in out['piano']['giorni'][0]['pasti']}
-    kcal = sum(d['totali']['kcal'] for m in out['piano']['giorni'][0]['pasti']
-               if m['id'] != 'colazione' for d in m['piatti'])
-    assert .97 * .45 * opzioni['kcal'] <= kcal <= 1.03 * .45 * opzioni['kcal']  # cena e due spuntini
+    giorno = next(g for g in range(7) if sum(d['totali']['kcal'] for d in pasto(piano, g, 'colazione')['piatti'])
+                  < regole_pasti.limiti('colazione', opzioni['kcal'])[1] - 1)
+    controlla_pasto_in_corso(base, giorno, .45)  # cena e due spuntini
+
+
+def test_oggi_con_colazione_da_giorno_senza_spuntini(base):
+    """Dopo una colazione così grande gli spuntini non ci stanno: la loro parte va agli altri pasti, non si pretende."""
+    piano, opzioni = base
+    giorni = [g for g in range(7) if senza_posto_per_spuntini(piano, g, opzioni['kcal'])]
+    assert giorni, 'il piano di prova non ha più una colazione grande: cambiare seme'
+    nuovo = controlla_pasto_in_corso(base, giorni[0], 33/88)
+    assert {m['id'] for m in nuovo['giorni'][giorni[0]]['pasti']} == {'colazione', 'cena'}
+
+
+@pytest.mark.parametrize(('ultimo', 'fatti', 'quota'), [
+    # 1.500 kcal: colazione fino a 330 con due spuntini, 347 con uno, oltre con nessuno. Quote 19/36/33/12.
+    ('colazione', {'colazione': 300}, .33 + .12),
+    ('colazione', {'colazione': 340}, .33*94/88 + .06),
+    ('colazione', {'colazione': 347.36842}, .33/.88),   # sul filo il modello ha un margine: niente spuntini
+    ('colazione', {'colazione': 366}, .33/.88),
+    # L'unico spuntino possibile è già stato mangiato.
+    ('spuntino_1', {'colazione': 340, 'spuntino_1': 100}, .33*94/88),
+    ('pranzo', {'colazione': 300, 'spuntino_1': 100}, .33 + .06),
+    # Anche un pranzo grande toglie il posto agli spuntini (fino a 600 con due, 631 con uno).
+    ('pranzo', {'colazione': 300, 'pranzo': 660}, .33/.88),
+])
+def test_obiettivo_del_resto_della_giornata(ultimo, fatti, quota):
+    stati = {g: dict.fromkeys(PASTI, 'a_casa') for g in GIORNI}
+    if 'pranzo' not in fatti:
+        stati[1]['pranzo'] = 'fuori'
+    ambito = CalorieModificabili(Calendario(stati, kcal=1500), 1500, (1, ORDINE.index(ultimo)), False,
+                                 {(1, p): k for p, k in fatti.items()})
+    assert float(ambito.obiettivo(1)) == pytest.approx(1500*quota)
+    assert float(ambito.obiettivo(2)) == 1500
+
+
+def test_piano_anche_se_la_ricerca_larga_non_conclude(base, monkeypatch):
+    """P29/202, pranzo di oggi saltato: su tutta la settimana insieme 40 s non bastavano. Si parte da una vicina."""
+    piano, opzioni = base
+    giorno = next(g for g in range(7) if senza_posto_per_spuntini(piano, g, opzioni['kcal']))
+    vero = cambio_pasto._solver
+    larghe = []
+
+    def corto(w, scadenza, massimo_s, prima):
+        s = vero(w, scadenza, massimo_s, prima)
+        if not prima:
+            larghe.append(1)
+            s.parameters.max_time_in_seconds = .01
+        return s
+
+    monkeypatch.setattr(cambio_pasto, '_solver', corto)
+    out = cambia_pasto(piano, giorno, 'pranzo', oggi={'giorno': giorno, 'pasto': 'colazione'}, **opzioni)
+    assert larghe and out['esito'] == 'piano', out.get('motivo')
+    ids = [[{(m['id'], d['dish_id']) for m in g['pasti'] for d in m['piatti']} for g in p['giorni']]
+           for p in (piano, out['piano'])]
+    assert sum(not prima <= dopo for i, (prima, dopo) in enumerate(zip(*ids)) if i != giorno) <= 1
+
+
+@pytest.mark.parametrize(('kcal', 'numero', 'quota'), [
+    (1500, 1, .33*94/88),    # un solo spuntino chiesto e già mangiato: non se ne pretende un altro
+    (1500, None, .33 + .06),
+    (1500, 2, .33 + .06),
+    (3400, 1, .30 + .095),   # da 3.300 kcal gli spuntini sono almeno due
+])
+def test_obiettivo_col_numero_di_spuntini_chiesto(kcal, numero, quota):
+    stati = {g: dict.fromkeys(PASTI, 'a_casa') for g in GIORNI}
+    fatti = {(1, 'colazione'): .19*kcal, (1, 'spuntino_1'): .06*kcal, (1, 'pranzo'): .35*kcal}
+    ambito = CalorieModificabili(Calendario(stati, kcal=kcal), kcal, (1, 2), False, fatti, numero)
+    assert float(ambito.obiettivo(1)) == pytest.approx(kcal*quota)
+    assert float(ambito.obiettivo(2)) == kcal
 
 
 def test_oggi_intero_fisso_senza_pasto_in_corso(base):
