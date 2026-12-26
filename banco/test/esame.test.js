@@ -27,7 +27,8 @@ test('sola colazione da 5.000 kcal: avviso contato a parte solo per il caso deci
       motivo:{codice:'COLAZIONE_NON_BASTA', kcal_massime_colazione:741, kcal_minime_colazione:750}}}]});
   const deciso = await conta(caso());
   assert.deepEqual([deciso.con_avviso, deciso.senza_piano], [1, 0]);
-  for (const altro of [{kcal:4900}, {vincoli:vincoli.slice(0, 2)}]) {
+  for (const altro of [{kcal:4900}, {vincoli:vincoli.slice(0, 2)}, {dieta:'vegetariano'},
+    {vincoli:[...vincoli, {categoria:'soia', tipo:'allergia', severita:'assoluto'}]}]) {
     const r = await conta(caso(altro));
     assert.deepEqual([r.con_avviso, r.senza_piano], [0, 1]);
   }

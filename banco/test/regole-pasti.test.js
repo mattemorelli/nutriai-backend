@@ -84,6 +84,13 @@ test('la media settimanale della colazione resta fra 15 e 20%', () => {
   assert.ok(criteri(p).includes('colazione_media') === false);
   assert.ok(criteri(p, {...persona, kcal:2300}).includes('colazione_media'));
 });
+test('nessuna bevanda o yogurt di soia conta come legumi pronti (criterio del 24/12)', () => {
+  const tabella = require('../buon-senso.json'), nomi = require('../../generatore-py/dati/ruoli-colazione.json');
+  const soia = Object.entries(tabella.alimenti).filter(([, a]) => /(latte|bevanda|yogurt) di soia/i.test(a.nome)).map(([id]) => id);
+  assert.ok(soia.length >= 3 && nomi);
+  assert.deepEqual(soia.filter(id => !JSON.stringify(tabella).match(new RegExp(`"non_legumi_pronti":\\[[^\\]]*"${id}"`))), []);
+});
+
 test('i numeri del giudice sono uguali a quelli del generatore', () => {
   assert.deepEqual(regole.regole_pasti, carica('generatore-py/dati/regole-pasti.json'));
 });

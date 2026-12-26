@@ -36,7 +36,7 @@ test('/salta: se il calcio scende sotto il minimo il salto si accetta con un avv
   const { chiedi, nuovoPiano, item } = await avvia(t, { risposte: [rispondi, r => {
     richieste.push(r);
     return { esito: 'piano_preparato', piano: structuredClone(r.piano), sessione_sostituzioni: 's' };
-  }] });
+  }, r => { richieste.push(r); return { esito: 'calcio', avviso: null }; }] });
   const id = nuovoPiano(), contorno = item('mar-contorno');
   const r = await chiedi('/salta', { item_id: contorno });
   assert.equal(r.stato, 200);
@@ -47,4 +47,19 @@ test('/salta: se il calcio scende sotto il minimo il salto si accetta con un avv
   assert.equal(annullato.stato, 200);
   assert.equal(annullato.json.avviso, undefined);
   assert.equal(richieste[1].calcio_avvisato, true);
+  assert.equal(richieste[2].operazione, 'controlla_calcio');
+});
+
+const BASSO = { codice: 'CALCIO_BASSO_DOPO_CAMBIO', frase: 'x', frase_en: 'y', calcio_previsto_mg: 1, calcio_minimo_mg: 2 };
+
+test('/salta e rimetti: l’avviso nato da «mangio fuori» resta finché il calcio è basso, anche se il controllo va in errore', async t => {
+  for (const controllo of [() => ({ esito: 'calcio', avviso: BASSO }), () => { throw new Error('giù'); }]) {
+    const { chiedi, nuovoPiano, item } = await avvia(t, { risposte: [controllo, prepara, controllo] });
+    const piano = pianoEsempio();
+    piano.avvisi = [BASSO];
+    nuovoPiano(piano);
+    const contorno = item('mar-contorno');
+    assert.deepEqual((await chiedi('/salta', { item_id: contorno })).json.avviso, BASSO);
+    assert.deepEqual((await chiedi('/salta', { item_id: contorno, annulla: true })).json.avviso, BASSO);
+  }
 });

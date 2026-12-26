@@ -25,6 +25,17 @@ test('/sposta: scambia i due giorni mantenendo gli identificativi', async t => {
   assert.equal(giorni[0].pasti.find(p => p.plan_item_id === riso).dish_id, 'riso');
 });
 
+test('/sposta: con un piatto saltato l’avviso sul calcio si ricalcola e non sparisce', async t => {
+  const avviso = { codice: 'CALCIO_BASSO_DOPO_CAMBIO', frase: 'x', frase_en: 'y', calcio_previsto_mg: 1, calcio_minimo_mg: 2 };
+  const calcio = () => ({ esito: 'calcio', avviso });
+  const { chiedi, nuovoPiano, item } = await avvia(t, { risposte: [calcio, prepara, calcio] });
+  nuovoPiano(conDiverso());
+  assert.deepEqual((await chiedi('/salta', { item_id: item('mar-contorno') })).json.avviso, avviso);
+  const r = await chiedi('/sposta', { item_id: item('mar-primo'), giorno: 3 });
+  assert.equal(r.stato, 200);
+  assert.deepEqual(r.json.avviso, avviso);
+});
+
 test('/sposta: senza conferma del generatore il piano non cambia', async t => {
   const { chiedi, nuovoPiano, item, archivio } = await avvia(t, { risposte: [rifiuta, rifiuta] });
   const id = nuovoPiano(conDiverso()).slice('locale:'.length);

@@ -16,11 +16,14 @@ const LIMITE_MS = 60000;
 // Decisione di Matteo, 25/12/2026 (STATO.md e REGOLE-PIATTI.md, parte F): solo per questa persona un avviso dimostrato, con
 // la proposta verificata, sta al posto del piano. Si conta a parte, mai come piano. Per tutti gli altri è «senza piano».
 const AVVISO_DECISO = 'BR-E14';
-// Seconda decisione, 25/12 ore 22:06: sola colazione da 5.000 kcal con allergia a glutine, lattosio e uova.
+// Seconda decisione, 25/12 ore 22:06: sola colazione da 5.000 kcal con allergia a glutine, lattosio e uova, con o
+// senza frutta a guscio. Con un'altra allergia o un'altra dieta il caso non è deciso: resta «senza piano».
 const colazioneDecisa = c => {
   const p = c.profilo, m = c.piano?.motivo;
   const allergia = x => (p.vincoli || []).some(v => v.categoria === x && v.tipo === 'allergia' && v.severita === 'assoluto');
-  return m?.codice === 'COLAZIONE_NON_BASTA' && c.piano.stato_ricerca === 'impossibilita_dimostrata'
+  const altro = (p.dieta || 'onnivoro') !== 'onnivoro' || (p.vincoli || []).some(v => v.severita === 'assoluto'
+    && !['glutine', 'lattosio', 'uova', 'frutta_guscio'].includes(v.categoria));
+  return !altro && m?.codice === 'COLAZIONE_NON_BASTA' && c.piano.stato_ricerca === 'impossibilita_dimostrata'
     && (c.scelta || p?.scelta) === 'solo_colazione' && p?.kcal === 5000
     && ['glutine', 'lattosio', 'uova'].every(allergia) && m.kcal_massime_colazione < m.kcal_minime_colazione;
 };

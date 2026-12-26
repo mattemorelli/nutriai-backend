@@ -122,6 +122,10 @@ def test_sola_colazione_a_5000_kcal(catalogo, id_profilo, evita):
     sola_colazione(catalogo, id_profilo, evita, 5000)
 
 
+def test_sola_colazione_a_5000_kcal_senza_glutine_e_con_allergia_al_latte(catalogo):
+    sola_colazione(catalogo, 'P01', ('glutine', 'lattosio'), 5000, lattosio='allergia')
+
+
 @pytest.mark.parametrize('lattosio', ['intolleranza', 'allergia'])
 @pytest.mark.parametrize('evita', TRE_O_PIU, ids='-'.join)
 def test_sola_colazione_a_4000_kcal_anche_con_tre_o_quattro_allergie(catalogo, evita, lattosio):

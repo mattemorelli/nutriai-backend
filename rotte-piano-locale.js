@@ -143,16 +143,25 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
   const senzaAvvisoCalcio = avvisi => (avvisi ?? []).filter(a => a?.codice !== CALCIO);
   const haAvvisoCalcio = piano => (piano.avvisi ?? []).some(a => a?.codice === CALCIO);
 
-  // Il salto si accetta sempre: qui si dice solo se la settimana senza quei piatti ha poco calcio.
+  // Il calcio della settimana senza i piatti saltati. Si ricontrolla dopo ogni modifica se ci sono piatti saltati
+  // o se c'era già l'avviso: togliendolo senza controllare, la settimana resterebbe bassa senza dirlo.
   async function avvisoCalcio(utente, x, piano) {
-    if (!x.stato.contesto || ![...portate(piano)].some(y => y.piatto.stato === 'saltato')) return null;
+    const prima = (x.piano.avvisi ?? []).find(a => a?.codice === CALCIO) ?? null;
+    if (!prima && (!x.stato.contesto || ![...portate(piano)].some(y => y.piatto.stato === 'saltato'))) return null;
     try {
       const richiesta = await locale.richiestaModifica(utente, x.stato.contesto, piano);
-      if (richiesta.esito) return null;
-      return (await locale.richiedi({ ...richiesta, operazione: 'controlla_calcio', piano })).avviso ?? null;
+      if (richiesta.esito) return prima;
+      const risposta = await locale.richiedi({ ...richiesta, operazione: 'controlla_calcio', piano });
+      return risposta.esito === 'calcio' ? risposta.avviso ?? null : prima;
     } catch {
-      return null;
+      return prima;
     }
+  }
+
+  async function aggiornaAvvisoCalcio(utente, x, piano) {
+    const avviso = await avvisoCalcio(utente, x, piano);
+    piano.avvisi = [...(avviso ? [avviso] : []), ...senzaAvvisoCalcio(piano.avvisi)];
+    return avviso ? { avviso } : {};
   }
 
   // `giorniModificabili`: i due giorni di uno spostamento in cui le porzioni possono cambiare.
@@ -255,10 +264,9 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
       delete piatto.ripristino_salto;
       if (!await conferma(utente, x, piano, { calcioAvvisato: haAvvisoCalcio(x.piano) })) throw NON_VERIFICABILE();
     }
-    const avviso = await avvisoCalcio(utente, x, piano);
-    piano.avvisi = [...(avviso ? [avviso] : []), ...senzaAvvisoCalcio(piano.avvisi)];
+    const avviso = await aggiornaAvvisoCalcio(utente, x, piano);
     scrivi(utente, x, piano);
-    res.json({ ok: true, item_id: piatto.plan_item_id, stato: piatto.stato, ...(avviso ? { avviso } : {}) });
+    res.json({ ok: true, item_id: piatto.plan_item_id, stato: piatto.stato, ...avviso });
   }));
 
   app.post('/sposta', auth, rotta(async (req, res) => {
@@ -312,8 +320,9 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
         return ingredienti.some(i => Math.abs(i.grammi_dopo - i.grammi_prima) > 1e-6)
           ? [{ item_id: z.piatto.plan_item_id, giorno: z.giorno.giorno, pasto: z.pasto.id, nome: z.piatto.nome, ingredienti }] : [];
       });
+      const avviso = await aggiornaAvvisoCalcio(utente, x, nuovo);
       scrivi(utente, x, nuovo);
-      return res.json({ ok: true, scambiato: true, con_item: scelto.y.piatto.plan_item_id, porzioni_cambiate });
+      return res.json({ ok: true, scambiato: true, con_item: scelto.y.piatto.plan_item_id, porzioni_cambiate, ...avviso });
     }
     throw errore(422, 'spostamento_non_compatibile',
       'No compatible swap was found for that day. Your plan has not changed.');
@@ -400,8 +409,9 @@ function montaRotteLocali(app, { locale, supabase, auth, isPro, rispondiServePro
       throw errore(422, 'porzione_non_valida', 'This portion does not match the suggestion.');
     }
     if (!await conferma(utente, x, proposta.piano)) throw NON_VERIFICABILE();
+    const avviso = await aggiornaAvvisoCalcio(utente, x, proposta.piano);
     scrivi(utente, x, proposta.piano);
-    res.json({ ok: true, item_id, nuovo_dish_id: dish_id });
+    res.json({ ok: true, item_id, nuovo_dish_id: dish_id, ...avviso });
   }));
 }
 

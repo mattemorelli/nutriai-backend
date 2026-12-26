@@ -160,6 +160,8 @@ spostamenti e sgarro (`libero`) devono sempre arrivare al minimo.
 `POST /salta` accetta sempre il salto. Se la settimana senza i piatti saltati è sotto il minimo, la risposta
 contiene `avviso` con gli stessi campi e il piano salvato lo riporta fra gli avvisi. Il conto è fatto
 dall'operazione Python `controlla_calcio` (`piano`, `profilo`, fotografia), che non cambia il piano.
+Finché ci sono piatti saltati o c'era già l'avviso, si ricalcola anche dopo un piatto rimesso, `/sposta` e
+`/sostituisci/applica`, che lo riportano in `avviso`. Se il controllo non risponde, l'avviso di prima resta.
 
 Una settimana con questo avviso resta modificabile: Node manda `calcio_avvisato: true` a `prepara_sostituzioni`,
 che lo accetta solo se `calendario_origine` mostra pasti tolti. Le proposte devono comunque arrivare al minimo.
