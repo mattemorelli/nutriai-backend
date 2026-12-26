@@ -80,7 +80,7 @@ def test_avviso_sui_nutrienti_che_mancano(catalogo, kcal, evita, campi, attesi):
     assert attesi <= {n['nutriente'] for n in m['mancano']}
     assert all(n['massimo'] < n['minimo'] for n in m['mancano'])
     for n in m['mancano'][:3]:
-        assert n['nutriente'] in m['frase'] and n['nutriente_en'] in m['frase_en']
+        assert n['nutriente'].capitalize() + ': ' in m['frase'] and n['nutriente_en'].capitalize() + ': ' in m['frase_en']
     assert out['tempo_ms'] < 60000
     json.dumps(out, allow_nan=False)
 
@@ -97,6 +97,23 @@ def test_nutrienti_col_tempo_finito_o_col_piano_nessun_avviso(catalogo):  # noqa
         return colazione_corta.prova_nutrienti(c, p, componenti, 101, None, df.time.monotonic() + tempo)
     assert nutrienti(persona(1500, SENZA_TRE), 0) is None
     assert nutrienti(persona(2000, ('glutine',)), 20) is None
+
+
+def test_la_frase_dice_se_vale_per_un_giorno_o_in_media():
+    # Il massimo del giorno più scarso non vale per tutti i giorni: la frase non deve dirlo.
+    base = {'nutriente': 'proteine', 'nutriente_en': 'protein', 'unita': 'g', 'massimo': 5.2, 'minimo': 8.1}
+    it, en = colazione_corta._frasi_nutrienti([{**base, 'criterio': 'giorno'}])
+    assert 'Proteine: in almeno un giorno della settimana al massimo 5 g, ne servono 8.' in it
+    assert 'Protein: on at least one day of the week at most 5 g, you need 8.' in en
+    assert 'Proteine: in media ogni giorno al massimo 5 g' in colazione_corta._frasi_nutrienti(
+        [{**base, 'criterio': 'media_settimanale'}])[0]
+
+
+def test_niente_avviso_coi_sostenibili_o_a_tempo_quasi_finito(catalogo):  # noqa: F811
+    r = persona(1500, SENZA_TRE)
+    assert not colazione_corta.da_controllare({**r, 'sostenibili': True})
+    ora = df.time.monotonic()
+    assert df._avviso_colazione(r, catalogo, ora, ora + 4) is None
 
 
 def test_i_numeri_della_frase_restano_diversi():

@@ -15,7 +15,7 @@ from time import monotonic
 
 from ortools.sat.python import cp_model
 
-from . import ab, regole as R, servizio_ab
+from . import ab, regole as R, servizio_ab, sostenibili
 from .calendario import da_profilo
 from .capacita_ab import prova_limite
 from .budget_ab import FATTIBILE
@@ -25,7 +25,8 @@ from .regole_pasti import KCAL_MINIME
 INFINITO = 2**62
 
 TEMPO_CALORIE_S = 8.0
-TEMPO_PROVA_S = 30.0
+TEMPO_PROVA_S = 45.0    # la prova sulle proteine dura da 5 a 14 s: con 30 s in tutto ogni tanto non si chiudeva
+TEMPO_MINIMO_S = 5.0   # costruire i modelli costa: con meno di così l'avviso non si prova nemmeno
 SCARTO = .03   # al massimo si dice il 3% in più di quello che si può dare davvero
 THREAD = 8   # la ricerca è già finita: i core sono liberi
 
@@ -49,6 +50,8 @@ def da_controllare(request):
     profilo = request.get('profilo', {})
     # Con un piatto bloccato, un tetto di spesa o tempi diversi la causa può essere un'altra: niente avviso.
     if any(request.get(k) or profilo.get(k) for k in ('bloccati', 'tempi_pasti', 'budget_fascia', 'budget_settimanale_eur')):
+        return False
+    if sostenibili.attivi(request):   # toglie altri alimenti: la causa può essere quella, non le esclusioni
         return False
     return 'calendario' in profilo and da_profilo(profilo).scelta == 'solo_colazione' and _scelte_assolute(profilo)
 
@@ -117,8 +120,15 @@ def prova_nutrienti(cat, profilo, componenti, seme, proteine, scadenza):
         w = _ConMinimi(cat, profilo, seme, proteine, step=passo, preferenze=False)
         minimi, giorni = w.__dict__.get('minimi_nutrienti', {}), w.giorni_attivi
 
+        esempio = []   # l'ultima settimana trovata: la prova riparte da lì
+
         def senza(gruppi):
-            return _libera(w.m, [i for gr in gruppi for i, _ in minimi[gr]])
+            m = _libera(w.m, [i for gr in gruppi for i, _ in minimi[gr]])
+            if esempio:
+                m.clear_hints()
+                m.proto.solution_hint.vars.extend(range(len(esempio)))
+                m.proto.solution_hint.values.extend(esempio)
+            return m
 
         def esiste(gruppi):
             residuo = scadenza - monotonic()
@@ -127,7 +137,10 @@ def prova_nutrienti(cat, profilo, componenti, seme, proteine, scadenza):
             solver = cp_model.CpSolver()
             solver.parameters.num_workers = THREAD
             solver.parameters.max_time_in_seconds = residuo
-            return solver.solve(senza(gruppi)) in FATTIBILE
+            trovata = solver.solve(senza(gruppi)) in FATTIBILE
+            if trovata:
+                esempio[:] = solver.response_proto.solution
+            return trovata
 
         tolti = [gr for gr in NUTRIENTI if gr in minimi]
         if not esiste(tolti):
@@ -184,10 +197,6 @@ def _numeri(massimo, minimo):
     return a, b
 
 
-def _elenco(parti, e):
-    return parti[0] if len(parti) == 1 else ', '.join(parti[:-1]) + f' {e} ' + parti[-1]
-
-
 def _frasi_calorie(trovata):
     massime, minime = round(trovata['kcal_massime_colazione']), round(trovata['kcal_minime_colazione'])
     quando, when = (('in almeno un giorno della settimana', 'on at least one day of the week') if trovata['criterio'] == 'giorno'
@@ -200,13 +209,16 @@ def _frasi_calorie(trovata):
 
 
 def _frasi_nutrienti(mancano):
-    it, en = [], []
+    frase = 'Con la sola colazione e le tue esclusioni alimentari non riusciamo a darti tutto quello che serve a colazione.'
+    frase_en = 'With breakfast only and your food exclusions, we cannot give you everything you need at breakfast.'
     for n in mancano[:3]:   # i più importanti: l'elenco intero sta in «mancano»
         a, b = _numeri(n['massimo'], n['minimo'])
-        it.append(f"{n['nutriente']} (al massimo {a.replace('.', ',')} {n['unita']} al giorno, ne servono {b.replace('.', ',')})")
-        en.append(f"{n['nutriente_en']} (at most {a} {n['unita']} a day, you need {b})")
-    return (f"Con la sola colazione e le tue esclusioni alimentari non riusciamo a darti abbastanza {_elenco(it, 'e')}.",
-            f"With breakfast only and your food exclusions, we cannot give you enough {_elenco(en, 'and')}.")
+        # Il massimo «giorno» è quello del giorno più scarso: gli altri giorni possono dare di più.
+        quando, when = (('in almeno un giorno della settimana', 'on at least one day of the week') if n['criterio'] == 'giorno'
+                        else ('in media ogni giorno', 'on average each day'))
+        frase += f" {n['nutriente'].capitalize()}: {quando} al massimo {a.replace('.', ',')} {n['unita']}, ne servono {b.replace('.', ',')}."
+        frase_en += f" {n['nutriente_en'].capitalize()}: {when} at most {a} {n['unita']}, you need {b}."
+    return frase, frase_en
 
 
 def avviso(request, cat0, inizio, scadenza):

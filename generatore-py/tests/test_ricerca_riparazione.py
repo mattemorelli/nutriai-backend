@@ -1,4 +1,5 @@
 """Tante kcal in pochi pasti: si parte da una settimana povera e la si ripara fino a rispettare tutto."""
+from types import SimpleNamespace
 import json
 from pathlib import Path
 import random
@@ -125,6 +126,19 @@ def test_si_uniscono_solo_miglioramenti_di_giorni_diversi():
     # Prima si teneva solo la zona migliore di ogni giro e le altre cinque erano lavoro perso.
     esiti = [(50, {1, 2}), (60, {3, 4}), (70, {2, 5}), (100, {6, 7})]
     assert ricerca_riparazione._da_unire(esiti, 100) == [(0, 1), (1, 2)]
+
+
+def test_i_miglioramenti_di_giorni_singoli_si_sommano_tutti():
+    # Prima si univano al massimo tre zone: con un giorno per zona gli altri miglioramenti andavano persi.
+    esiti = [(50 + g, {g}) for g in range(1, 8)]
+    assert ricerca_riparazione._da_unire(esiti, 100)[0] == tuple(range(7))
+
+
+def test_zone_di_un_giorno():
+    # Con un giorno solo il tempo della zona era zero.
+    w = SimpleNamespace(voci=[])
+    zone = ricerca_riparazione._zone(w, 1)
+    assert [z[2] for z in zone] == [{g} for g in range(1, 8)] and all(z[1] == ricerca_riparazione.LIMITE_PASSO for z in zone)
 
 
 def test_si_riaprono_solo_i_giorni_a_cui_manca_energia():

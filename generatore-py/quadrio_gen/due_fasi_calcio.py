@@ -502,7 +502,8 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
 
 def _avviso_colazione(request, cat0, inizio, deadline):
     """La sola colazione impossibile, spiegata coi numeri; None se il motivo non è dimostrato."""
-    if cat0 is None and 'fotografia' not in request or not colazione_corta.da_controllare(request):
+    if (cat0 is None and 'fotografia' not in request or not colazione_corta.da_controllare(request)
+            or deadline - time.monotonic() < colazione_corta.TEMPO_MINIMO_S):
         return None
     cat0 = cat0 if cat0 is not None else carica(request['fotografia'], request['fotografia_sha256'])
     return colazione_corta.avviso(request, cat0, inizio, min(deadline, time.monotonic() + colazione_corta.TEMPO_PROVA_S))

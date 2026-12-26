@@ -1,7 +1,7 @@
 """Ricerca per chi deve mangiare molto in pochi pasti: si parte da una settimana povera e la si ripara.
 
 Qui quasi ogni pranzo e ogni cena deve stare vicino ai tetti: scegliere a caso non basta. Si trova subito una settimana
-che rispetta tutto tranne i minimi di energia, poi si riaprono due giorni alla volta e si riduce l'energia che manca.
+che rispetta tutto tranne i minimi di energia, poi si riaprono uno o due giorni alla volta e si riduce l'energia che manca.
 Quando non manca più niente il piano rispetta il modello intero. Non trovare un piano non prova che non esista.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -38,6 +38,9 @@ LIMITE_UNIONE = .4
 # Una zona non finisce mai nel suo limite: conta quanto migliora prima. Provate a parità di tempo su 18 zone vere di
 # BR-C11 e BR-C13, queste due togliono circa il doppio dell'energia mancante; tutte e due insieme non tolgono niente.
 MODI_ZONA = ({'cp_model_presolve': False}, {'linearization_level': 2})
+# Un giorno solo con tutti i piatti si risolve quasi fino in fondo, e i giorni migliorati si sommano. Su una corsa vera di
+# BR-A17, a 1.369 kcal mancanti, i sette giorni ne toglievano 2.512 in tutto e sette coppie 356. Poi servono le coppie.
+MODO_UN_GIORNO = MODI_ZONA[0]
 PESO_PROTEINE = 10           # un grammo di proteine che manca conta come 10 kcal
 LIMITE_PASTI, RIPETI_PASTI = 3.0, 4   # stesso pasto su tutta la settimana
 DENSITA_PARTENZA = ((2, 3, 4), (4, 5, 6), (7, 7, 7))   # una per partenza: dalla più svelta alla più larga
@@ -130,7 +133,7 @@ def _zone(w, quanti):
 
     Un primo si usa una volta a settimana: per scambiarlo fra giorni lontani non basta riaprirne due o tre.
     """
-    zone = [(lambda v, g=g: v.giorno in g, LIMITE_PASSO * (quanti - 1), set(g)) for g in combinations(range(1, 8), quanti)]
+    zone = [(lambda v, g=g: v.giorno in g, LIMITE_PASSO * max(1, quanti - 1), set(g)) for g in combinations(range(1, 8), quanti)]
     if quanti == 3:
         pasti = sorted({v.pasto for v in w.voci})
         leggeri = tuple(p for p in pasti if p not in ('pranzo', 'cena'))
@@ -163,7 +166,7 @@ def _scegli(zone, giorni, quante, completa=False):
 def _da_unire(esiti, prima):
     """Gruppi di miglioramenti fatti su giorni diversi, dal più ricco: `esiti` sono (manca, giorni), dal migliore."""
     buoni = [i for i, (manca, _) in enumerate(esiti) if manca < prima]
-    gruppi = [g for n in (3, 2) for g in combinations(buoni, n)
+    gruppi = [g for n in range(min(len(buoni), 7), 1, -1) for g in combinations(buoni, n)
               if len(set().union(*(esiti[i][1] for i in g))) == sum(len(esiti[i][1]) for i in g)]
     return sorted(gruppi, key=lambda g: -sum(prima - esiti[i][0] for i in g))
 
@@ -200,7 +203,8 @@ def cerca(w, seme, scadenza, thread, accetta):
         return solver, solver.solve(modello)
 
     def valori(solver):
-        return [solver.value(base.get_int_var_from_proto_index(i)) for i in variabili]
+        # Uno alla volta sono 44 ms, sei volte per giro: per BR-A17 un sesto di tutto il tempo.
+        return list(solver.response_proto.solution)
 
     def partenza(k):
         if fine_partenze.is_set():
@@ -217,7 +221,7 @@ def cerca(w, seme, scadenza, thread, accetta):
         modello.minimize(sum(modello.get_int_var_from_proto_index(x.index) for x in scarti))
         return modello
 
-    def ripara(pronto, punto, zona, numero, cambia, pazienza):
+    def ripara(pronto, punto, zona, numero, cambia, pazienza, modo):
         libera, limite, _ = zona
         modello = pronto.clone()
         if cambia:
@@ -232,7 +236,7 @@ def cerca(w, seme, scadenza, thread, accetta):
                 dominio = modello.proto.variables[v.scelta.index].domain
                 dominio.clear()
                 dominio.extend([punto[v.scelta.index]] * 2)
-        return risolvi(modello, limite * pazienza, numero, MODI_ZONA[numero % len(MODI_ZONA)])
+        return risolvi(modello, limite * pazienza, numero, modo)
 
     def porzioni(pronto, accese, numero):
         """Piatti già decisi, solo le porzioni da trovare: dice se due miglioramenti stanno insieme."""
@@ -244,7 +248,7 @@ def cerca(w, seme, scadenza, thread, accetta):
         return risolvi(modello, LIMITE_UNIONE, numero)
 
     traccia, caso, gruppi, numero = [], random.Random(seme), {2: [], 3: []}, thread
-    migliore, fermi = None, 0
+    migliore, fermi, un_giorno = None, 0, True
     with ThreadPoolExecutor(thread) as squadra:
         try:
             # Vince la prima partenza che arriva: i secondi servono a riparare, non a scegliere da dove iniziare.
@@ -264,20 +268,27 @@ def cerca(w, seme, scadenza, thread, accetta):
                         return out, 'piano', traccia
                     traccia[-1]['ricontrollo'] = 'non superato'
                     break
-                quanti = 3 if fermi >= FERMI else 2
+                quanti = 1 if un_giorno else 3 if fermi >= FERMI else 2
                 mancanti = {g for x, giorni in zip(scarti, dei_minimi) if migliore[2].value(x) for g in giorni}
-                scelte = _scegli(gruppi[quanti], mancanti, thread)
+                if un_giorno:
+                    scelte = [z for z in _zone(w, 1) if z[2] & mancanti]
+                    caso.shuffle(scelte)
+                    scelte = scelte[:thread]
+                else:
+                    scelte = _scegli(gruppi[quanti], mancanti, thread)
                 if scelte is None:
                     gruppi[quanti] = _zone(w, quanti)
                     caso.shuffle(gruppi[quanti])
                     scelte = _scegli(gruppi[quanti], mancanti, thread, completa=True)
-                pronto = prepara(migliore[1], base)
                 finale = migliore[0] < FINALE * 1000
-                if finale and intera is None:
+                if (finale or un_giorno) and intera is None:
                     intera = _con_scarti(w, fissi, tutti=True)[0]
-                largo = prepara(migliore[1], intera) if finale else pronto
+                pronto = None if un_giorno else prepara(migliore[1], base)
+                largo = prepara(migliore[1], intera) if finale or un_giorno else pronto
                 pazienza = PAZIENZA_FINALE if quanti == 2 and finale else 1
-                giro = [(largo if i // 2 % 2 else pronto, migliore[1], zona, numero + i, fermi and i % 2, pazienza) for i, zona in enumerate(scelte)]
+                giro = [(largo, migliore[1], zona, numero + i, False, 1, MODO_UN_GIORNO) if un_giorno else
+                        (largo if i // 2 % 2 else pronto, migliore[1], zona, numero + i, fermi and i % 2, pazienza,
+                         MODI_ZONA[(numero + i) % len(MODI_ZONA)]) for i, zona in enumerate(scelte)]
                 numero += thread
                 prima = migliore[0]
                 esiti = []
@@ -294,7 +305,10 @@ def cerca(w, seme, scadenza, thread, accetta):
                         if stato in FATTIBILE and (manca := sum(solver.value(x) for x in scarti)) < migliore[0]:
                             migliore = manca, valori(solver), solver, stato
                 # Sotto l'1% di progresso il giro conta come fermo.
-                fermi = 0 if migliore[0] < .99 * prima and quanti == 2 else fermi + 1 if migliore[0] >= .99 * prima else fermi
+                meglio = migliore[0] < .99 * prima
+                if not un_giorno:
+                    fermi = 0 if meglio and quanti == 2 else fermi if meglio else fermi + 1
+                un_giorno = meglio     # finché si migliora si torna ai giorni da soli, se no si passa alle coppie
         finally:
             for solver in attivi:
                 solver.stop_search()
