@@ -500,6 +500,14 @@ def _calorie_non_raggiungibili(request, inizio, verifica):
     return out
 
 
+def _avviso_colazione(request, cat0, inizio, deadline):
+    """La sola colazione impossibile, spiegata coi numeri; None se il motivo non è dimostrato."""
+    if cat0 is None and 'fotografia' not in request or not colazione_corta.da_controllare(request):
+        return None
+    cat0 = cat0 if cat0 is not None else carica(request['fotografia'], request['fotografia_sha256'])
+    return colazione_corta.avviso(request, cat0, inizio, min(deadline, time.monotonic() + colazione_corta.TEMPO_PROVA_S))
+
+
 def _gradino_piu_largo_impossibile(risultati, passo):
     """La prova del modello integrale vale solo sul gradino con piu' concessioni."""
     out = risultati.get(passo, (None, None))[0]
@@ -722,6 +730,9 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
         if prova['impossibile']:
             prove_budget = [p for p in (senza, con) if p is not None and p['criterio'] == 'budget']
             if not prove_budget:
+                corta = _avviso_colazione(request, cat0, inizio, deadline) if not variante and not lineare else None
+                if corta is not None:
+                    return corta
                 if prova['criterio'] == 'nessun_menu_compatibile':
                     return _nessun_menu_compatibile(request, inizio, verifica_quota)
                 return _calorie_non_raggiungibili(request, inizio, verifica_quota)
@@ -820,11 +831,9 @@ def _genera_due_fasi(request, cat0, inizio=None, *, variante='', lineare=False, 
             out = _nessun_menu_compatibile(request, inizio, minima_provata=True)
             if capacita_esaurita:
                 out['motivo'].update(status='IMPOSSIBILE_CAPACITA', chiusura='impossibile_capacita')
-            elif not variante and not lineare and cat0 is not None and colazione_corta.da_controllare(request):
-                fine_prova = min(deadline, time.monotonic() + colazione_corta.TEMPO_PROVA_S)
-                corta = colazione_corta.avviso(request, cat0, inizio, fine_prova)
-                if corta is not None:
-                    return corta
+            corta = _avviso_colazione(request, cat0, inizio, deadline) if not variante and not lineare else None
+            if corta is not None:
+                return corta
         if status == 'IMPOSSIBILE_CAPACITA':
             out['motivo']['capacita_per_gradino'] = {
                 f'AB_{step}': risultati[step][0]['motivo']['capacita'] for step, _ in gradini

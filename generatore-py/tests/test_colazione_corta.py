@@ -58,3 +58,47 @@ def test_si_controlla_solo_la_sola_colazione_con_esclusioni():
     altra = richiesta('P01', 'solo_pranzo')
     altra['profilo']['vincoli'] = persona(5000)['profilo']['vincoli']
     assert not colazione_corta.da_controllare(altra)
+
+
+# Decisione di Matteo, 26/12/2026, ore 01:53: anche quando mancano nutrienti l'avviso dice quali, coi numeri.
+SENZA_TRE = ('glutine', 'lattosio', 'soia')
+ANZIANA = {'sesso': 'F', 'eta': 72, 'altezza_cm': 153, 'peso_kg': 63}
+
+
+@pytest.mark.parametrize('kcal,evita,campi,attesi', [
+    (1500, SENZA_TRE, {}, {'proteine', 'calcio'}),
+    (2800, SENZA_TRE, {}, {'proteine', 'calorie'}),
+    (4300, (*SENZA_TRE, 'frutta_guscio'), {}, {'proteine', 'calcio', 'calorie'}),   # prima si fermava al precontrollo
+    (4300, ('glutine', 'soia'), {'dieta': 'vegano'}, {'proteine', 'calcio', 'calorie'}),
+    (1278, ('glutine', 'frutta_guscio'), ANZIANA, {'proteine'}),
+])
+def test_avviso_sui_nutrienti_che_mancano(catalogo, kcal, evita, campi, attesi):  # noqa: F811
+    out = df.genera_due_fasi(persona(kcal, evita, **campi), catalogo)
+    m = out['motivo']
+    assert out['esito'] == 'impossibile' and out['stato_ricerca'] == 'impossibilita_dimostrata' and not out['giorni']
+    assert m['codice'] == 'COLAZIONE_POCHI_NUTRIENTI' and 'proposta' not in m
+    assert attesi <= {n['nutriente'] for n in m['mancano']}
+    assert all(n['massimo'] < n['minimo'] for n in m['mancano'])
+    for n in m['mancano'][:3]:
+        assert n['nutriente'] in m['frase'] and n['nutriente_en'] in m['frase_en']
+    assert out['tempo_ms'] < 60000
+    json.dumps(out, allow_nan=False)
+
+
+def test_vegano_senza_glutine_e_frutta_a_guscio_a_5000(catalogo):  # noqa: F811
+    m = df.genera_due_fasi(persona(5000, ('glutine', 'frutta_guscio'), dieta='vegano'), catalogo)['motivo']
+    assert m['codice'] == 'COLAZIONE_NON_BASTA' and m['kcal_massime_colazione'] < m['kcal_minime_colazione']
+
+
+def test_nutrienti_col_tempo_finito_o_col_piano_nessun_avviso(catalogo):  # noqa: F811
+    def nutrienti(req, tempo):
+        c, p, componenti = servizio_ab.prepara_richiesta(req, catalogo)
+        p[df.FLAG_QUOTA_MINIMA] = True
+        return colazione_corta.prova_nutrienti(c, p, componenti, 101, None, df.time.monotonic() + tempo)
+    assert nutrienti(persona(1500, SENZA_TRE), 0) is None
+    assert nutrienti(persona(2000, ('glutine',)), 20) is None
+
+
+def test_i_numeri_della_frase_restano_diversi():
+    assert colazione_corta._numeri(13.116, 13.168) == ('13.1', '13.2')
+    assert colazione_corta._numeri(5.2, 8.1) == ('5', '8')

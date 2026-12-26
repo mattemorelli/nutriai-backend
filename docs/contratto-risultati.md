@@ -581,6 +581,10 @@ Per chi ha meno di 20 minuti a cena ed esclusioni assolute, quando è dimostrato
 
 Per chi sceglie la sola colazione con esclusioni assolute, quando la ricerca vera ha dimostrato che non c'è un piano ed è dimostrato che mancano le calorie (`stato_ricerca` `impossibilita_dimostrata`, risposta 422). `motivo` contiene `criterio` (`giorno` o `media_settimanale`), `kcal_massime_colazione`, `kcal_minime_colazione`, `frase` e `frase_en`. Nessuna proposta. Una ricerca finita per tempo non dà mai questo codice.
 
+### `COLAZIONE_POCHI_NUTRIENTI` (esito `impossibile`, nessun piano)
+
+Come il precedente, quando la sola colazione non può dare abbastanza di uno o più nutrienti (`stato_ricerca` `impossibilita_dimostrata`, risposta 422). `motivo` contiene `frase`, `frase_en` (nominano al massimo tre nutrienti, coi numeri) e `mancano`, l'elenco completo: `nutriente`, `nutriente_en`, `unita`, `criterio` (`giorno` o `media_settimanale`), `massimo` e `minimo` al giorno. Per ogni voce è dimostrato che `massimo` è sotto `minimo`. Nessuna proposta. Una ricerca finita per tempo non dà mai questo codice.
+
 ### `GRAVE_SOTTOPESO_MEDICO` (esito `impossibile`, nessun piano)
 
 Con BMI sotto 16 il generatore non prepara un piano e consiglia un medico, con tono gentile. `stato_ricerca` vale `nessun_piano`, `giorni` è vuoto.

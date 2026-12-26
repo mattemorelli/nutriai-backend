@@ -1,0 +1,1191 @@
+[
+ {
+  "id": "B26-0",
+  "sesso": "F",
+  "eta": 65,
+  "altezza_cm": 179,
+  "peso_kg": 91,
+  "kcal": 2178,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 97,
+  "budget_fascia": "bassa",
+  "descrizione": "F, 65 anni, 179 cm, 91 kg, 2178 kcal, onnivoro, senza uova, senza pesce, pranzo_e_cena, bassa"
+ },
+ {
+  "id": "B26-1",
+  "sesso": "F",
+  "eta": 65,
+  "altezza_cm": 179,
+  "peso_kg": 91,
+  "kcal": 2178,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 1000,
+  "budget_fascia": "bassa"
+ },
+ {
+  "id": "B26-2",
+  "sesso": "F",
+  "eta": 34,
+  "altezza_cm": 165,
+  "peso_kg": 60,
+  "kcal": 1650,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "pranzo_e_cena",
+  "seme": 1037
+ },
+ {
+  "id": "B26-3",
+  "sesso": "F",
+  "eta": 45,
+  "altezza_cm": 168,
+  "peso_kg": 66,
+  "kcal": 1850,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-02-08",
+  "scelta": "pranzo_e_cena",
+  "seme": 1074,
+  "budget_fascia": "media"
+ },
+ {
+  "id": "B26-4",
+  "sesso": "F",
+  "eta": 28,
+  "altezza_cm": 170,
+  "peso_kg": 63,
+  "kcal": 2050,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 1111
+ },
+ {
+  "id": "B26-5",
+  "sesso": "F",
+  "eta": 55,
+  "altezza_cm": 162,
+  "peso_kg": 70,
+  "kcal": 1500,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "pranzo_e_cena",
+  "seme": 1148
+ },
+ {
+  "id": "B26-6",
+  "sesso": "M",
+  "eta": 40,
+  "altezza_cm": 178,
+  "peso_kg": 76,
+  "kcal": 2300,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-02-08",
+  "scelta": "pranzo_e_cena",
+  "seme": 1185,
+  "budget_fascia": "media"
+ },
+ {
+  "id": "B26-7",
+  "sesso": "M",
+  "eta": 30,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 2600,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 1222
+ },
+ {
+  "id": "B26-8",
+  "sesso": "M",
+  "eta": 52,
+  "altezza_cm": 176,
+  "peso_kg": 82,
+  "kcal": 2150,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "pranzo_e_cena",
+  "seme": 1259,
+  "budget_fascia": "bassa"
+ },
+ {
+  "id": "B26-9",
+  "sesso": "M",
+  "eta": 68,
+  "altezza_cm": 172,
+  "peso_kg": 78,
+  "kcal": 2000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-02-08",
+  "scelta": "pranzo_e_cena",
+  "seme": 1296,
+  "budget_fascia": "media"
+ },
+ {
+  "id": "B26-10",
+  "sesso": "M",
+  "eta": 25,
+  "altezza_cm": 185,
+  "peso_kg": 85,
+  "kcal": 3000,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 60,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "pranzo_e_cena",
+  "seme": 1333
+ },
+ {
+  "id": "B26-11",
+  "sesso": "F",
+  "eta": 38,
+  "altezza_cm": 160,
+  "peso_kg": 58,
+  "kcal": 1750,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 40,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   3,
+   4,
+   5,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-01-11",
+  "scelta": "pranzo_e_cena",
+  "seme": 1370,
+  "budget_fascia": "bassa"
+ },
+ {
+  "id": "B26-12",
+  "sesso": "M",
+  "eta": 47,
+  "altezza_cm": 180,
+  "peso_kg": 88,
+  "kcal": 2450,
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "pesce",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 2,
+  "inizio_settimana": "2027-02-08",
+  "scelta": "pranzo_e_cena",
+  "seme": 1407
+ },
+ {
+  "id": "A26-1",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "F",
+  "eta": 34,
+  "altezza_cm": 163,
+  "peso_kg": 58,
+  "kcal": 1278,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-2",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "F",
+  "eta": 34,
+  "altezza_cm": 163,
+  "peso_kg": 58,
+  "kcal": 1500,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-3",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "F",
+  "eta": 34,
+  "altezza_cm": 163,
+  "peso_kg": 58,
+  "kcal": 1800,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "uova",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-4",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 2200,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-5",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 2800,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-6",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 3500,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-7",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 5000,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "lattosio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-8",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 2200,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "soia",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-9",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "F",
+  "eta": 34,
+  "altezza_cm": 163,
+  "peso_kg": 75,
+  "kcal": 1500,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-10",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 68,
+  "altezza_cm": 170,
+  "peso_kg": 80,
+  "kcal": 1500,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-11",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 4600,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "A26-12",
+  "cena_min": 30,
+  "pranzo_fuori": false,
+  "pranzo_fuori_giorni": [],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "forno",
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": null,
+  "inizio_settimana": "2026-12-21",
+  "obiettivo": "mantenimento",
+  "attivita_lavorativa": "sedentario",
+  "forza_min_settimana": 0,
+  "scelta": "solo_colazione",
+  "seme": 101,
+  "sesso": "M",
+  "eta": 45,
+  "altezza_cm": 182,
+  "peso_kg": 80,
+  "kcal": 5000,
+  "dieta": "vegano",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ]
+ },
+ {
+  "id": "N777123-258",
+  "sesso": "F",
+  "eta": 72,
+  "altezza_cm": 153,
+  "peso_kg": 63,
+  "kcal": 1278,
+  "obiettivo": "dimagrimento",
+  "attivita_lavorativa": "in_piedi",
+  "forza_min_settimana": 0,
+  "dieta": "onnivoro",
+  "vincoli": [
+   {
+    "categoria": "glutine",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   },
+   {
+    "categoria": "frutta_guscio",
+    "tipo": "allergia",
+    "severita": "assoluto"
+   }
+  ],
+  "cena_min": 20,
+  "pranzo_fuori": true,
+  "pranzo_fuori_giorni": [
+   3,
+   4
+  ],
+  "giorni_cucina": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attrezzi": [
+   "microonde",
+   "frullatore"
+  ],
+  "numero_spuntini": 1,
+  "inizio_settimana": "2026-12-21",
+  "scelta": "solo_colazione",
+  "seme": 72409
+ }
+]

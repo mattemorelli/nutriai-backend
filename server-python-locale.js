@@ -92,7 +92,7 @@ function creaServerPythonLocale({ fotografia, servizio = new ServizioPythonLocal
         const rifiutoMedico = risultato.motivo?.codice === 'GRAVE_SOTTOPESO_MEDICO';
         const provato = rifiutoMedico || vincoli || (risultato.ricerca_esaurita === true &&
           (risultato.motivo?.minimo_dimostrato === true ||
-            ['BUDGET_TROPPO_BASSO', 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI', 'CENA_TROPPO_BREVE', 'COLAZIONE_NON_BASTA'].includes(risultato.motivo?.codice)));
+            ['BUDGET_TROPPO_BASSO', 'CALORIE_NON_RAGGIUNGIBILI_PASTI_SCELTI', 'CENA_TROPPO_BREVE', 'COLAZIONE_NON_BASTA', 'COLAZIONE_POCHI_NUTRIENTI'].includes(risultato.motivo?.codice)));
         const messaggio = ((vincoli || rifiutoMedico) && risultato.motivo.frase) || risultato.motivo?.spiegazione?.join(' ') ||
           (provato ? 'Nessun piano possibile.' : 'Nessun piano trovato in tempo.');
         return rispostaJSON(res, provato ? 422 : 503, { ...risultato, messaggio });

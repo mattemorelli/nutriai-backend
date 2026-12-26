@@ -68,7 +68,7 @@ class _ModelloCapacita(ab.ModelloAB):
                     self.m.add(scelti == numero)
 
 
-def prova_limite(modello, quantita, soglia, scadenza, *, massimizza):
+def prova_limite(modello, quantita, soglia, scadenza, *, massimizza, thread=1, scarto=0):
     """Legge solo il limite intero del solutore, con gap zero e confronto esatto."""
     residuo = scadenza - monotonic()
     if residuo <= 0.02:
@@ -79,9 +79,11 @@ def prova_limite(modello, quantita, soglia, scadenza, *, massimizza):
     else:
         modello.minimize(quantita - offset)
     solver = cp_model.CpSolver()
-    solver.parameters.num_workers = 1
+    solver.parameters.num_workers = thread
     solver.parameters.max_time_in_seconds = residuo
     solver.parameters.absolute_gap_limit = 0
+    if scarto:
+        solver.parameters.relative_gap_limit = scarto   # il limite resta vero, solo meno stretto
     solver.parameters.cp_model_probing_level = 0
     solver.parameters.symmetry_level = 0
     solver.parameters.linearization_level = 2

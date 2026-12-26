@@ -26034,7 +26034,7 @@
         "trasportabile",
         "stagione_piatto"
       ],
-      "conteggio": 592,
+      "conteggio": 593,
       "chiavi_distinte": 390,
       "righe": [
         {
@@ -57559,6 +57559,64 @@
           "tecnica": "semplice",
           "trasportabile": false,
           "stagione_piatto": "sempre"
+        },
+        {
+          "alt_dish_id": null,
+          "attrezzi": [],
+          "attrezzi_da_controllare": false,
+          "attrezzi_stimato": false,
+          "base_amidacea": false,
+          "contiene_frutta_secca": true,
+          "contiene_glutine": false,
+          "contiene_lattosio": false,
+          "cucina": "europea",
+          "famiglia": "neutra",
+          "fonti_sicurezza": null,
+          "freddo": true,
+          "freddo_stimato": false,
+          "ha_amido": false,
+          "ha_proteina": true,
+          "health_score": 9,
+          "id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "meal_slot": "secondo",
+          "mercati": [
+            "it"
+          ],
+          "name": "Insalata di ceci, cavolo cappuccio, mela e noci",
+          "name_en": "Chickpea, cabbage, apple and walnut salad",
+          "note_conservazione": null,
+          "note_ingredienti": null,
+          "occasione": "quotidiano",
+          "paese": "italia",
+          "prep_min": 15,
+          "profilo": "neutro",
+          "ruoli_coperti": [
+            "proteina_principale",
+            "verdura"
+          ],
+          "ruolo_primario": "proteina_principale",
+          "salsa_industriale": false,
+          "steps": [
+            "Scola i ceci in scatola e sciacquali, così perdono il sale del liquido di conserva.",
+            "Affetta il cavolo cappuccio molto sottile, senza la parte centrale più dura: così si mastica bene anche crudo.",
+            "Taglia la carota a listarelle e la mela a fettine.",
+            "Condisci subito la mela con l'olio e l'aceto, perché non diventi scura.",
+            "Unisci cavolo, carota, ceci e noci spezzettate e mescola.",
+            "Lascia riposare 5 min, così il cavolo si ammorbidisce."
+          ],
+          "steps_detailed_at": null,
+          "steps_en": [
+            "Drain the canned chickpeas and rinse them, so they lose the salt of the canning liquid.",
+            "Slice the cabbage very thinly, without the hard core: this way it is easy to chew even raw.",
+            "Cut the carrot into thin strips and the apple into slices.",
+            "Dress the apple straight away with the oil and vinegar, so it does not turn brown.",
+            "Add the cabbage, carrot, chickpeas and roughly broken walnuts and toss.",
+            "Let it rest 5 min, so the cabbage softens."
+          ],
+          "steps_en_backup": null,
+          "tecnica": "semplice",
+          "trasportabile": true,
+          "stagione_piatto": "inverno"
         }
       ]
     },
@@ -58287,7 +58345,7 @@
         "food_id",
         "grams"
       ],
-      "conteggio": 2334,
+      "conteggio": 2341,
       "chiavi_distinte": 1378,
       "righe": [
         {
@@ -69958,6 +70016,41 @@
         {
           "dish_id": "9863af37-9f07-5b9d-9aab-e7fa556ec1e5",
           "food_id": "marmellata_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "food_id": "ceci_scatola_sciacquati_it",
+          "grams": 160
+        },
+        {
+          "dish_id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "food_id": "169975",
+          "grams": 80
+        },
+        {
+          "dish_id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "food_id": "mela_it",
+          "grams": 60
+        },
+        {
+          "dish_id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "food_id": "170393",
+          "grams": 40
+        },
+        {
+          "dish_id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "food_id": "noci_it",
+          "grams": 10
+        },
+        {
+          "dish_id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "food_id": "aceto_vino_it",
+          "grams": 5
+        },
+        {
+          "dish_id": "48782fc8-482d-511a-81c4-bb65e5878540",
+          "food_id": "171413",
           "grams": 10
         }
       ]

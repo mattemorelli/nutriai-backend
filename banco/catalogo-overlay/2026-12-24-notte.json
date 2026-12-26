@@ -8462,6 +8462,49 @@
         "Spread the ricotta on the hot bread, which softens it further.",
         "Finish with small spoonfuls of jam, because this way a little is enough."
       ]
+    },
+    {
+      "name": "Insalata di ceci, cavolo cappuccio, mela e noci",
+      "name_en": "Chickpea, cabbage, apple and walnut salad",
+      "meal_slot": "secondo",
+      "prep_min": 15,
+      "tecnica": "semplice",
+      "health_score": 9,
+      "ruolo_primario": "proteina_principale",
+      "ruoli_coperti": [
+        "proteina_principale",
+        "verdura"
+      ],
+      "trasportabile": true,
+      "freddo": true,
+      "attrezzi": [],
+      "stagione_piatto": "inverno",
+      "ingredienti": {
+        "ceci_scatola_sciacquati_it": 160,
+        "169975": 80,
+        "mela_it": 60,
+        "170393": 40,
+        "noci_it": 10,
+        "aceto_vino_it": 5,
+        "171413": 10
+      },
+      "fonte": "https://blog.giallozafferano.it/asilannablu/insalata-ceci-cavolo-viola-noci/",
+      "steps": [
+        "Scola i ceci in scatola e sciacquali, così perdono il sale del liquido di conserva.",
+        "Affetta il cavolo cappuccio molto sottile, senza la parte centrale più dura: così si mastica bene anche crudo.",
+        "Taglia la carota a listarelle e la mela a fettine.",
+        "Condisci subito la mela con l'olio e l'aceto, perché non diventi scura.",
+        "Unisci cavolo, carota, ceci e noci spezzettate e mescola.",
+        "Lascia riposare 5 min, così il cavolo si ammorbidisce."
+      ],
+      "steps_en": [
+        "Drain the canned chickpeas and rinse them, so they lose the salt of the canning liquid.",
+        "Slice the cabbage very thinly, without the hard core: this way it is easy to chew even raw.",
+        "Cut the carrot into thin strips and the apple into slices.",
+        "Dress the apple straight away with the oil and vinegar, so it does not turn brown.",
+        "Add the cabbage, carrot, chickpeas and roughly broken walnuts and toss.",
+        "Let it rest 5 min, so the cabbage softens."
+      ]
     }
   ]
 }

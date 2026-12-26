@@ -361,6 +361,23 @@
   "minuti": 15,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/asilannablu/insalata-ceci-cavolo-viola-noci/": {
+  "titolo": "Insalata di ceci con cavolo viola e noci, fresca e croccante",
+  "ingredienti": [
+   "150 g cavolo viola",
+   "1 mela Red Delicious (Stark)",
+   "120 g ceci cotti",
+   "30 g gherigli di noci",
+   "1 carota (a listarelle)",
+   "q.b. olio extravergine d'oliva",
+   "q.b. timo",
+   "q.b. sale",
+   "q.b. pepe"
+  ],
+  "data": "2026-12-26",
+  "minuti": 15,
+  "porzioni": 2
+ },
  "https://blog.giallozafferano.it/asilannablu/insalata-misticanza-mele-feta-uvetta/": {
   "titolo": "Insalata misticanza con mele, feta e uvetta",
   "ingredienti": [
@@ -457,6 +474,20 @@
    "in caso di intolleranza al lattosio o di ospiti vegani è possibile sostituirlo con una bevanda vegetale come soia o mandorle"
   ],
   "data": "2026-12-24"
+ },
+ "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/": {
+  "titolo": "FRENCH TOAST ricetta originale",
+  "ingredienti": [
+   "12 fette pan brioche (o pancarrè a fette)",
+   "3 uova (intere)",
+   "150 ml latte",
+   "100 g burro",
+   "2 cucchiai zucchero",
+   "miele (o sciroppo d'acero)",
+   "frutti di bosco",
+   "marmellata (o confettura)"
+  ],
+  "data": "2026-12-26"
  },
  "https://blog.giallozafferano.it/atavolacontea/ricetta-overnight-oats-banana/": {
   "titolo": "OVERNIGHT OATS BANANA",
@@ -1328,6 +1359,23 @@
   "minuti": 30,
   "porzioni": 1
  },
+ "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/": {
+  "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
+  "ingredienti": [
+   "4 fette pan brioche (senza glutine e lattosio)",
+   "200 ml latte vegetale",
+   "3 uova",
+   "50 g zucchero di canna",
+   "1 baccello di vaniglia",
+   "1/2 limone",
+   "olio di cocco"
+  ],
+  "frasi": [
+   "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
+   "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
+  ],
+  "data": "2026-12-26"
+ },
  "https://blog.giallozafferano.it/incucinaconlucy/porridge-con-avena-banana-e-kiwi/": {
   "titolo": "Porridge con avena, banana e kiwi",
   "ingredienti": [
@@ -2117,6 +2165,18 @@
    "è possibile usare qualsiasi tipo di frutta e anche abbinarlo al latte invece che allo yogurt . Dura anche tanto tempo, tro"
   ]
  },
+ "https://blog.giallozafferano.it/msp/pane-ricotta-e-marmellata/": {
+  "titolo": "Pane, ricotta e marmellata",
+  "ingredienti": [
+   "50 g pane o panino",
+   "50 g ricotta",
+   "2 cucchiaini (10 g) marmellata light o una delle mie composte di frutta"
+  ],
+  "frasi": [
+   "Stempera la ricotta in una ciotolina e distribuiscila sul pane caldo schiacciandola bene."
+  ],
+  "data": "2026-12-26"
+ },
  "https://blog.giallozafferano.it/msp/ricetta-muesli-con-yogurt-e-frutta/": {
   "titolo": "Muesli con yogurt e frutta",
   "ingredienti": [
@@ -2799,6 +2859,18 @@
   "minuti": 20,
   "porzioni": 4
  },
+ "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/": {
+  "titolo": "French toast senza glutine",
+  "ingredienti": [
+   "2 fette pane per tramezzini senza glutine",
+   "1 cucchiaio crema di nocciole",
+   "1 uovo",
+   "20 ml latte",
+   "1 noce burro",
+   "q.b. zucchero a velo senza glutine"
+  ],
+  "data": "2026-12-26"
+ },
  "https://blog.giallozafferano.it/ritaamordicucina/porridge-speziato-alla-mela-deliziosa/": {
   "titolo": "Porridge speziato alla mela deliziosa",
   "ingredienti": [
@@ -3349,6 +3421,14 @@
   ],
   "data": "2026-12-25"
  },
+ "https://italysegreta.com/it/colazione-italiana/": {
+  "titolo": "Colazione all'Italiana",
+  "frasi": [
+   "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
+   "Pane ricotta, miele e noci, imbattibile."
+  ],
+  "data": "2026-12-26"
+ },
  "https://lospicchiodaglio.it/ricetta/pasta-fagioli-pomodorini": {
   "titolo": "Pasta fagioli e pomodorini",
   "ingredienti": [
@@ -3365,6 +3445,27 @@
   "minuti": 45,
   "porzioni": 2,
   "kcal_dichiarate": 410
+ },
+ "https://melarossa.it/?p=12102": {
+  "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
+  "frasi": [
+   "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
+  ],
+  "data": "2026-12-26"
+ },
+ "https://nutrizionistatocco.it/insalata-con-cavolo-rosso-mela-e-ceci/": {
+  "titolo": "Insalata con cavolo rosso, mela e ceci: fresca e proteica",
+  "ingredienti": [
+   "150 g di cavolo cappuccio rosso",
+   "½ mela (preferibilmente croccante)",
+   "1 carota",
+   "100 g di ceci cotti (in scatola o lessati)",
+   "Olio extravergine d'oliva q.b.",
+   "Aceto di mele q.b.",
+   "Scaglie di parmigiano q.b.",
+   "Sale e pepe q.b."
+  ],
+  "data": "2026-12-26"
  },
  "https://primochef.it/braciole-di-maiale-in-padella/ricette/": {
   "titolo": "Braciole di maiale in padella",
@@ -9321,6 +9422,25 @@
   ],
   "data": "2026-12-24"
  },
+ "https://www.dissapore.com/ricette/french-toast/": {
+  "titolo": "French toast, una ricetta veloce per la colazione",
+  "ingredienti": [
+   "8 Fette Pane casereccio",
+   "4 Uova",
+   "170 ml Latte intero",
+   "40 g Farina bianca",
+   "1 Pizzico Sale fino",
+   "50 g Zucchero semolato bianco",
+   "1 Pizzico Cannella in polvere",
+   "1 Cucchiaino Vaniglia essenza",
+   "q.b. Burro",
+   "q.b. Zucchero a velo"
+  ],
+  "frasi": [
+   "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
+  ],
+  "data": "2026-12-26"
+ },
  "https://www.dissapore.com/ricette/frullato-banana-e-cioccolato/": {
   "titolo": "Frullato banana e cioccolato",
   "ingredienti": [
@@ -11702,6 +11822,13 @@
   "minuti": 60,
   "porzioni": 8,
   "kcal_dichiarate": 218
+ },
+ "https://www.greenme.it/?p=1433703": {
+  "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
+  "frasi": [
+   "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
+  ],
+  "data": "2026-12-26"
  },
  "https://www.greenme.it/salute-e-alimentazione/nutrizione/pane-e-olio/": {
   "titolo": "Perché mangiare pane e olio a merenda fa bene",
@@ -15736,14 +15863,19 @@
  "https://www.salepepe.it/vegetariano/insalata-di-cavolo-cappuccio-ceci-mele-e-noci/": {
   "titolo": "Insalata di cavolo cappuccio, ceci, mele e noci",
   "ingredienti": [
-   "300 g di",
-   "200 g di",
-   "20 g di",
-   "1 cucchiaino di",
-   "1 cucchiaio di"
+   "300 g di cavolo cappuccio viola",
+   "2 carote",
+   "1 mela",
+   "1 melagrana",
+   "200 g di ceci",
+   "20 g di noci",
+   "1 cucchiaino di miele",
+   "1 cucchiaio di aceto balsamico",
+   "olio extravergine di oliva",
+   "sale"
   ],
-  "data": "2026-12-25",
-  "minuti": 4500,
+  "data": "2026-12-26",
+  "minuti": 75,
   "porzioni": 4
  },
  "https://www.salepepe.it/vegetariano/insalata-winter-salad-con-radicchio-melagrana-noci-e-mela/": {
@@ -16882,101 +17014,5 @@
    "1 grappolo d’uva"
   ],
   "data": "2026-12-25"
- },
- "https://blog.giallozafferano.it/ilricettariotimoelavanda/ricetta-french-toast-senza-glutine-e-senza-lattosio/": {
-  "titolo": "French toast senza glutine e senza lattosio, facili e veloci",
-  "ingredienti": [
-   "4 fette pan brioche (senza glutine e lattosio)",
-   "200 ml latte vegetale",
-   "3 uova",
-   "50 g zucchero di canna",
-   "1 baccello di vaniglia",
-   "1/2 limone",
-   "olio di cocco"
-  ],
-  "frasi": [
-   "servire i French toast con fragole, mirtilli, lamponi o fettine di banana.",
-   "Sì, il latte vaccino può essere sostituito con una bevanda vegetale, come quella di riso, mandorla o avena certificata senza glutine."
-  ],
-  "data": "2026-12-26"
- },
- "https://blog.giallozafferano.it/risomaisefantasia/ricetta-french-toast-senza-glutine/": {
-  "titolo": "French toast senza glutine",
-  "ingredienti": [
-   "2 fette pane per tramezzini senza glutine",
-   "1 cucchiaio crema di nocciole",
-   "1 uovo",
-   "20 ml latte",
-   "1 noce burro",
-   "q.b. zucchero a velo senza glutine"
-  ],
-  "data": "2026-12-26"
- },
- "https://www.dissapore.com/ricette/french-toast/": {
-  "titolo": "French toast, una ricetta veloce per la colazione",
-  "ingredienti": [
-   "8 Fette Pane casereccio",
-   "4 Uova",
-   "170 ml Latte intero",
-   "40 g Farina bianca",
-   "1 Pizzico Sale fino",
-   "50 g Zucchero semolato bianco",
-   "1 Pizzico Cannella in polvere",
-   "1 Cucchiaino Vaniglia essenza",
-   "q.b. Burro",
-   "q.b. Zucchero a velo"
-  ],
-  "frasi": [
-   "possono essere accompagnati da frutta fresca come fragole , banane o frutti di bosco"
-  ],
-  "data": "2026-12-26"
- },
- "https://blog.giallozafferano.it/atavolacontea/ricetta-french-toast-ricetta-originale/": {
-  "titolo": "FRENCH TOAST ricetta originale",
-  "ingredienti": [
-   "12 fette pan brioche (o pancarrè a fette)",
-   "3 uova (intere)",
-   "150 ml latte",
-   "100 g burro",
-   "2 cucchiai zucchero",
-   "miele (o sciroppo d'acero)",
-   "frutti di bosco",
-   "marmellata (o confettura)"
-  ],
-  "data": "2026-12-26"
- },
- "https://www.greenme.it/?p=1433703": {
-  "titolo": "Le colazioni tipiche della tradizione italiana regione per regione: la mappa completa",
-  "frasi": [
-   "Una colazione di montagna può essere composta semplicemente da pane, burro, miele e marmellata, insieme a latte o caffè d'orzo."
-  ],
-  "data": "2026-12-26"
- },
- "https://melarossa.it/?p=12102": {
-  "titolo": "Cosa mangiare a colazione: idee per una colazione sana",
-  "frasi": [
-   "La classica colazione italiana , con latte, pane o biscotti, può essere una buona scelta."
-  ],
-  "data": "2026-12-26"
- },
- "https://italysegreta.com/it/colazione-italiana/": {
-  "titolo": "Colazione all'Italiana",
-  "frasi": [
-   "Il burro aspetta impaziente di essere spalmato sul pane accompagnato dalla marmellata di stagione.",
-   "Pane ricotta, miele e noci, imbattibile."
-  ],
-  "data": "2026-12-26"
- },
- "https://blog.giallozafferano.it/msp/pane-ricotta-e-marmellata/": {
-  "titolo": "Pane, ricotta e marmellata",
-  "ingredienti": [
-   "50 g pane o panino",
-   "50 g ricotta",
-   "2 cucchiaini (10 g) marmellata light o una delle mie composte di frutta"
-  ],
-  "frasi": [
-   "Stempera la ricotta in una ciotolina e distribuiscila sul pane caldo schiacciandola bene."
-  ],
-  "data": "2026-12-26"
  }
 }

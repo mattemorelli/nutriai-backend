@@ -662,6 +662,7 @@
   "1c8f3594-3cc3-5749-8072-4fac0bc6deea": {"nome": "French toast senza glutine con banana e latte di mandorla", "per": ["glutine", "latte", "soia"]},
   "fb127282-27ee-5329-8830-abb710313f95": {"nome": "French toast senza glutine con miele e latte di mandorla", "per": ["glutine", "latte", "soia"]},
   "365638fb-1896-50a6-8a18-0c31cbd63501": {"nome": "Latte di mandorla, pane senza glutine e marmellata", "per": ["glutine", "latte", "soia"]},
-  "9863af37-9f07-5b9d-9aab-e7fa556ec1e5": {"nome": "Pane senza glutine con ricotta e marmellata", "per": ["glutine"]}
+  "9863af37-9f07-5b9d-9aab-e7fa556ec1e5": {"nome": "Pane senza glutine con ricotta e marmellata", "per": ["glutine"]},
+  "48782fc8-482d-511a-81c4-bb65e5878540": {"nome": "Insalata di ceci, cavolo cappuccio, mela e noci", "per": "tutti"}
  }
 }

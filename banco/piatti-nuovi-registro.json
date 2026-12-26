@@ -11745,5 +11745,64 @@
   ],
   "differenze": "",
   "casi": {}
+ },
+ {
+  "id": "48782fc8-482d-511a-81c4-bb65e5878540",
+  "nome": "Insalata di ceci, cavolo cappuccio, mela e noci",
+  "esito": "tenuto",
+  "motivo": "Secondo freddo invernale: mancava a chi non mangia uova e pesce e non cucina per due giorni (decisione di Matteo del 26/12, ore 01:53). Secondo parere del 26/12: «dubbio» (poco diffusa come secondo di casa); tenuto perché c'è una terza fonte che la dà come piatto intero, come vuole la parte D.",
+  "fonti": [
+   {
+    "indirizzo": "https://www.salepepe.it/vegetariano/insalata-di-cavolo-cappuccio-ceci-mele-e-noci/",
+    "titolo": "Insalata di cavolo cappuccio, ceci, mele e noci",
+    "ingredienti_letti": [
+     "300 g di cavolo cappuccio viola",
+     "2 carote",
+     "1 mela",
+     "1 melagrana",
+     "200 g di ceci",
+     "20 g di noci",
+     "1 cucchiaino di miele",
+     "1 cucchiaio di aceto balsamico",
+     "olio extravergine di oliva",
+     "sale"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://blog.giallozafferano.it/asilannablu/insalata-ceci-cavolo-viola-noci/",
+    "titolo": "Insalata di ceci con cavolo viola e noci, fresca e croccante",
+    "ingredienti_letti": [
+     "150 g cavolo viola",
+     "1 mela Red Delicious (Stark)",
+     "120 g ceci cotti",
+     "30 g gherigli di noci",
+     "1 carota (a listarelle)",
+     "q.b. olio extravergine d'oliva",
+     "q.b. timo",
+     "q.b. sale",
+     "q.b. pepe"
+    ],
+    "letta_il": "2026-12-26"
+   },
+   {
+    "indirizzo": "https://nutrizionistatocco.it/insalata-con-cavolo-rosso-mela-e-ceci/",
+    "titolo": "Insalata con cavolo rosso, mela e ceci: fresca e proteica",
+    "ingredienti_letti": [
+     "150 g di cavolo cappuccio rosso",
+     "½ mela (preferibilmente croccante)",
+     "1 carota",
+     "100 g di ceci cotti (in scatola o lessati)",
+     "Olio extravergine d'oliva q.b.",
+     "Aceto di mele q.b.",
+     "Scaglie di parmigiano q.b.",
+     "Sale e pepe q.b."
+    ],
+    "letta_il": "2026-12-26"
+   }
+  ],
+  "differenze": "Più ceci, perché qui è un secondo. Senza melagrana, miele, timo e parmigiano; aceto di vino al posto del balsamico o di mele.",
+  "spiegazione": "I 75 minuti di Sale&Pepe comprendono un'ora di riposo; l'altra fonte lascia riposare 5-10 minuti.",
+  "casi": {}
  }
 ]

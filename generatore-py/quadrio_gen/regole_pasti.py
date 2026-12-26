@@ -162,6 +162,8 @@ def limiti_fattore(w, ricetta, tipo):
     chiave = ricetta.riga['id'], tipo
     if chiave not in w._porzioni_pasto:
         basso, alto = limiti_larghi(tipo, w.calendario, w.profilo)
+        if getattr(w, 'anche_piatti_piccoli', False):
+            basso = 0   # solo per spiegare un'impossibilità: quante kcal si possono dare davvero (colazione_corta)
         olio = sum((F(str(i['grams'])) for i in ricetta.oli), F(0))
         kcal_olio = sum((F(str(i['grams']))*F(str(w.catalogo.foods[i['food_id']]['kcal_100g']))/100 for i in ricetta.oli), F(0))
         base = ricetta.nutrienti_base['kcal'] - kcal_olio

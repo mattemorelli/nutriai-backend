@@ -27,9 +27,24 @@ const colazioneDecisa = c => {
     && (c.scelta || p?.scelta) === 'solo_colazione' && p?.kcal === 5000
     && ['glutine', 'lattosio', 'uova'].every(allergia) && m.kcal_massime_colazione < m.kcal_minime_colazione;
 };
+// Terza decisione, 26/12 ore 01:53: sola colazione, solo se è dimostrato che cosa manca. «Circa» = 100 kcal in più o in
+// meno (scritto in STATO.md prima di misurare). Fuori da questi tre casi resta «senza piano».
+const nutrientiDecisi = c => {
+  const p = c.profilo, m = c.piano?.motivo, dieta = p?.dieta || 'onnivoro', vegano = dieta === 'vegano';
+  if (!['COLAZIONE_POCHI_NUTRIENTI','COLAZIONE_NON_BASTA'].includes(m?.codice) || c.piano.stato_ricerca !== 'impossibilita_dimostrata'
+    || (c.scelta || p.scelta) !== 'solo_colazione') return false;
+  const dimostrato = m.codice === 'COLAZIONE_NON_BASTA' ? m.kcal_massime_colazione < m.kcal_minime_colazione
+    : m.mancano?.length > 0 && m.mancano.every(n => n.massimo < n.minimo);
+  const assoluti = new Set((p.vincoli || []).filter(v => v.severita === 'assoluto').map(v => v.categoria || 'alimento'));
+  const evita = x => assoluti.has(x), circa = n => Math.abs(p.kcal-n) <= 100;
+  const solo = (...x) => [...assoluti].every(v => x.includes(v));
+  return dimostrato && ((evita('lattosio') || evita('latticini') || vegano) && evita('soia') && evita('glutine')
+    || vegano && evita('glutine') && (evita('frutta_guscio') && solo('glutine','frutta_guscio') || solo('glutine') && circa(1500))
+    || dieta === 'onnivoro' && evita('glutine') && evita('frutta_guscio') && solo('glutine','frutta_guscio') && circa(1280));
+};
 const avvisoDeciso = c => c.profilo?.id === AVVISO_DECISO && c.piano?.motivo?.codice === 'CENA_TROPPO_BREVE'
   && c.piano.stato_ricerca === 'impossibilita_dimostrata' && Boolean(c.piano.motivo.proposta)
-  || colazioneDecisa(c);
+  || colazioneDecisa(c) || nutrientiDecisi(c);
 const foto = new Map();
 const fotografia = file => {
   const f = path.resolve(ROOT, file);
